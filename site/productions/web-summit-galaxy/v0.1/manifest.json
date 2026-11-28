@@ -2,11 +2,11 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "web-summit-galaxy",
  "version": "v0.1",
- "digest": "b04f09acf5b0ecb60fddf005c43edd7cc4ef6b1013ae695a7dd62894338d76d9",
+ "digest": "5cd87eb9f62fd41a5ddfb21838a8bbad5aa56533e7888075013a260159b1bd06",
  "files": [
   {
    "path": "assets/player.js",
-   "sha256": "90dc1cf28b7d8b4ff28297b45e0a2f58c2a4f443d76d032406ff8f382fae0012"
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
   },
   {
    "path": "web-summit-galaxy/v0.1/scenes.json",

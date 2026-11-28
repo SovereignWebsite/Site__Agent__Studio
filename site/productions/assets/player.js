@@ -187,7 +187,7 @@ export async function mount(root) {
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   } else say('This browser has no WebGL: the transcript below has the whole story.');
-  function size(w, h) { canvas.width = text.width = w; canvas.height = text.height = h; L = layout(w, h); if (P.safe_area) L.yB = Math.min(L.yB, h * (P.safe_area.captions || 0.76) - 6 * L.U); root.classList.toggle('portrait', h > w); if (gl) gl.viewport(0, 0, w, h); }
+  function size(w, h) { canvas.width = text.width = w; canvas.height = text.height = h; L = layout(w, h); if (P.safe_area) L.yB = Math.min(L.yB, h * (P.safe_area.captions || 0.76) - (P.captions_in_frame ? 19 : 6) * L.U); /* room for a scene's foot line above the two-line words band */ root.classList.toggle('portrait', h > w); if (gl) gl.viewport(0, 0, w, h); }
   size(P.format?.w || 1280, P.format?.h || 720);
   for (const u of [P.brand_logo, ...scenes.map((x) => x.mark)].filter(Boolean)) { if (IMGS[u]) continue; try { const im = new Image(); im.src = u; await im.decode(); IMGS[u] = im; } catch { /* drawn without it */ } }
   // scene components (built in the lab): each draws into its own canvas, which this player lays under the words
