@@ -23,6 +23,12 @@
    "date": "2026-11-28",
    "status": "review",
    "notes": "From a critic and five synthetic viewers of v0.1 (v0.1/notes): every line true when played as a recording; illustrations and estimates labelled; the agents' writing shown on the energy chart as not yet measured; 'in minutes' and 'four productions' gone; larger type in portrait; 117.5 s."
+  },
+  {
+   "version": "v0.2-horizontal",
+   "date": "2026-11-28",
+   "status": "review",
+   "notes": "The horizontal cut of v0.2, 1280 by 720, without the safe area: the same scenes, words and voice."
   }
  ],
  "rules": "Storyboard before any scene. The lab's house look; agents are lights, never figures. Every number on screen carries its source, every estimate says it is one; no claim that the whole production is greener. No model names in the narration. One AI voice, labelled on the last scene. 90 to 120 seconds, vertical first, then horizontal. Nothing is published before Dinis Cruz signs the exact version.",

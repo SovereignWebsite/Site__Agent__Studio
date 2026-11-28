@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "6eb6ecc",
+   "date_utc": "2026-11-28 23:30",
+   "what": "build-not-run v0.2: true in a recording, estimates labelled, 117.5 s",
+   "detail": "From a critic and five synthetic viewers of v0.1 (v0.1/notes/critics.json):\nno \"on your device, right now\" or \"this device\"; no \"in minutes\" or\n\"tested\"; the inline chart labelled as an illustration; the tablet bar as\nan upper bound with its two-hour assumption on screen; the agents' writing\nshown on the energy chart as not yet measured, and said; \"every\nproduction\" instead of \"all four\"; larger portrait type; the label says\nthe sources are on the page. Not signed; nothing published."
+  },
+  {
    "commit": "e9bf719",
    "date_utc": "2026-11-28 23:24",
    "what": "build-not-run: larger type in the portrait layout of the build-* scenes",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 15:48",
    "what": "Review pages: sign in where you review, and no note box until notes can be sent",
    "detail": "Dinis Cruz, 28 Nov 2026, after notes he wrote on his iPad could not be sent: notes must not be creatable when\nthey cannot be sent, and he should be able to paste the sign-in code there. assets/signin.js: until the browser\nis signed in to the feedback lane, the storyboard and scene-review pages show a panel to paste the sign-in code\nor a picture of its QR (or open the sign-in link there), and their note boxes, Send and Speak buttons are closed."
-  },
-  {
-   "commit": "cf90999",
-   "date_utc": "2026-11-28 14:10",
-   "what": "Productions plan: the replies of c.history and instagram.c",
-   "detail": ""
   }
  ]
 }

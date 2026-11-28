@@ -1,0 +1,260 @@
+{
+ "production": "build-not-run",
+ "version": "v0.2-horizontal",
+ "made": "2026-11-28",
+ "how": "Player frames taken in headless Chromium (software GL) at 30%, 60% and 93% of each scene.",
+ "frames": [
+  {
+   "scene": "open",
+   "n": 1,
+   "k": 1,
+   "t": 3,
+   "file": "01-open-1.png"
+  },
+  {
+   "scene": "open",
+   "n": 1,
+   "k": 2,
+   "t": 6,
+   "file": "01-open-2.png"
+  },
+  {
+   "scene": "open",
+   "n": 1,
+   "k": 3,
+   "t": 9.3,
+   "file": "01-open-3.png"
+  },
+  {
+   "scene": "two",
+   "n": 2,
+   "k": 1,
+   "t": 13.4,
+   "file": "02-two-1.png"
+  },
+  {
+   "scene": "two",
+   "n": 2,
+   "k": 2,
+   "t": 16.8,
+   "file": "02-two-2.png"
+  },
+  {
+   "scene": "two",
+   "n": 2,
+   "k": 3,
+   "t": 20.5,
+   "file": "02-two-3.png"
+  },
+  {
+   "scene": "game",
+   "n": 3,
+   "k": 1,
+   "t": 25.6,
+   "file": "03-game-1.png"
+  },
+  {
+   "scene": "game",
+   "n": 3,
+   "k": 2,
+   "t": 29.9,
+   "file": "03-game-2.png"
+  },
+  {
+   "scene": "game",
+   "n": 3,
+   "k": 3,
+   "t": 34.6,
+   "file": "03-game-3.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 1,
+   "t": 39,
+   "file": "04-making-1.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 2,
+   "t": 42.4,
+   "file": "04-making-2.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 3,
+   "t": 46.2,
+   "file": "04-making-3.png"
+  },
+  {
+   "scene": "day",
+   "n": 5,
+   "k": 1,
+   "t": 50.1,
+   "file": "05-day-1.png"
+  },
+  {
+   "scene": "day",
+   "n": 5,
+   "k": 2,
+   "t": 53.3,
+   "file": "05-day-2.png"
+  },
+  {
+   "scene": "day",
+   "n": 5,
+   "k": 3,
+   "t": 56.8,
+   "file": "05-day-3.png"
+  },
+  {
+   "scene": "inline",
+   "n": 6,
+   "k": 1,
+   "t": 60.3,
+   "file": "06-inline-1.png"
+  },
+  {
+   "scene": "inline",
+   "n": 6,
+   "k": 2,
+   "t": 63,
+   "file": "06-inline-2.png"
+  },
+  {
+   "scene": "inline",
+   "n": 6,
+   "k": 3,
+   "t": 66,
+   "file": "06-inline-3.png"
+  },
+  {
+   "scene": "energy",
+   "n": 7,
+   "k": 1,
+   "t": 70.9,
+   "file": "07-energy-1.png"
+  },
+  {
+   "scene": "energy",
+   "n": 7,
+   "k": 2,
+   "t": 75.1,
+   "file": "07-energy-2.png"
+  },
+  {
+   "scene": "energy",
+   "n": 7,
+   "k": 3,
+   "t": 79.8,
+   "file": "07-energy-3.png"
+  },
+  {
+   "scene": "change",
+   "n": 8,
+   "k": 1,
+   "t": 83.6,
+   "file": "08-change-1.png"
+  },
+  {
+   "scene": "change",
+   "n": 8,
+   "k": 2,
+   "t": 86.4,
+   "file": "08-change-2.png"
+  },
+  {
+   "scene": "change",
+   "n": 8,
+   "k": 3,
+   "t": 89.6,
+   "file": "08-change-3.png"
+  },
+  {
+   "scene": "viewers",
+   "n": 9,
+   "k": 1,
+   "t": 92,
+   "file": "09-viewers-1.png"
+  },
+  {
+   "scene": "viewers",
+   "n": 9,
+   "k": 2,
+   "t": 93.8,
+   "file": "09-viewers-2.png"
+  },
+  {
+   "scene": "viewers",
+   "n": 9,
+   "k": 3,
+   "t": 95.8,
+   "file": "09-viewers-3.png"
+  },
+  {
+   "scene": "tools",
+   "n": 10,
+   "k": 1,
+   "t": 99.7,
+   "file": "10-tools-1.png"
+  },
+  {
+   "scene": "tools",
+   "n": 10,
+   "k": 2,
+   "t": 103.1,
+   "file": "10-tools-2.png"
+  },
+  {
+   "scene": "tools",
+   "n": 10,
+   "k": 3,
+   "t": 106.9,
+   "file": "10-tools-3.png"
+  },
+  {
+   "scene": "limit",
+   "n": 11,
+   "k": 1,
+   "t": 109.4,
+   "file": "11-limit-1.png"
+  },
+  {
+   "scene": "limit",
+   "n": 11,
+   "k": 2,
+   "t": 111,
+   "file": "11-limit-2.png"
+  },
+  {
+   "scene": "limit",
+   "n": 11,
+   "k": 3,
+   "t": 112.8,
+   "file": "11-limit-3.png"
+  },
+  {
+   "scene": "close",
+   "n": 12,
+   "k": 1,
+   "t": 114.5,
+   "file": "12-close-1.png"
+  },
+  {
+   "scene": "close",
+   "n": 12,
+   "k": 2,
+   "t": 115.7,
+   "file": "12-close-2.png"
+  },
+  {
+   "scene": "close",
+   "n": 12,
+   "k": 3,
+   "t": 117.2,
+   "file": "12-close-3.png"
+  }
+ ]
+}
