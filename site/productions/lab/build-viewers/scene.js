@@ -35,7 +35,7 @@ export async function create({ canvas, reduced }) {
     x.restore();
     text(x, 'Server drawing the film: none', w / 2, sy + sh + U * 4, { size: U * 2.4, align: 'center', color: DIM, a: sa, weight: 600 });
     // the phones
-    const n = P ? 3 : 5, rows = P ? 2 : 1, ph = P ? h * 0.25 : h * 0.44, pw = ph * 9 / 16, gap = P ? (w - 3 * pw) / 4 : (w - n * pw) / (n + 1), top = P ? h * 0.24 : h * 0.3;
+    const n = P ? 3 : 5, rows = P ? 2 : 1, ph = P ? h * 0.235 : h * 0.44, pw = ph * 9 / 16, gap = P ? (w - 3 * pw) / 4 : (w - n * pw) / (n + 1), top = P ? h * 0.285 : h * 0.3;
     let k = 0;
     for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++, k++) {
       const px = gap + i * (pw + gap), py = top + r * (ph + U * 9), a = win(t, 0.6 + k * 0.18, 1.2 + k * 0.18), c = k % CLIPS.length;
@@ -46,7 +46,7 @@ export async function create({ canvas, reduced }) {
       glow(x, px + pw / 2, py + ph + U * 0.6, TEA, 0.25 * a, U * 1.2);
       text(x, CLIPS[c].film, px + pw / 2, py + ph + U * 3.6, { size: U * 1.7, align: 'center', color: INK, a, weight: 600 });
     }
-    const cy2 = P ? top + 2 * ph + U * 17.5 : top + ph + U * 10, ca = win(t, 2.5, 3.2);
+    const cy2 = P ? sy + sh + U * 8.5 : top + ph + U * 10, ca = win(t, 2.5, 3.2);
     text(x, 'Recorded on an iPad by Dinis Cruz.', w / 2, cy2, { size: U * 2.1, align: 'center', color: TEAL, a: ca, weight: 600 });
     text(x, 'On the site, each device draws the film itself.', w / 2, cy2 + U * 3.2, { size: U * 2.1, align: 'center', color: TEAL, a: ca, weight: 600 });
   }

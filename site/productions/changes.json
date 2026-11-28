@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e9bf719",
+   "date_utc": "2026-11-28 23:24",
+   "what": "build-not-run: larger type in the portrait layout of the build-* scenes",
+   "detail": "Type and spacing scale up by a quarter in portrait; the opening and closing\nlines, the diff, the code panel and the viewers caption fit the frame.\nTowards v0.2; the critic and synthetic viewers of v0.1 are running."
+  },
+  {
    "commit": "c09ece2",
    "date_utc": "2026-11-28 23:18",
    "what": "build-not-run v0.1: the clips are labelled as Dinis Cruz's iPad recordings",
@@ -355,12 +361,6 @@
    "commit": "cf90999",
    "date_utc": "2026-11-28 14:10",
    "what": "Productions plan: the replies of c.history and instagram.c",
-   "detail": ""
-  },
-  {
-   "commit": "fdefc92",
-   "date_utc": "2026-11-28 14:08",
-   "what": "Productions: the changes list, rebuilt after the plan commit",
    "detail": ""
   }
  ]

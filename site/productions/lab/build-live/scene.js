@@ -35,7 +35,7 @@ export async function create({ canvas, THREE, reduced }) {
     const fw = P ? w * 0.88 : w * 0.56, fh = fw * 9 / 16, fx = P ? (w - fw) / 2 : w * 0.06, fy = P ? h * 0.09 : h * 0.12;
     const st = close ? 9 + u * 0.45 : 5.2 + t * 0.95, inA = close ? 1 : win(t, 0, 0.6);
     framed(x, snow.draw(st), fx, fy, fw, fh, { a: inA * (1 - 0.85 * end), r: U * 1.4 });
-    text(x, close ? 'Still drawn by this device, live' : 'Drawn by this device, live', fx + U * 1.6, fy - U * 1.4, { size: U * 2.3, color: DIM, a: inA * (1 - end), weight: 500 });
+    text(x, close ? 'Still drawn by code, as it plays' : 'Drawn by code, as it plays', fx + U * 1.6, fy - U * 1.4, { size: U * 2.3, color: DIM, a: inA * (1 - end), weight: 500 });
     // the meters
     const mx = P ? fx : w * 0.66, my = P ? fy + fh + U * 12 : h * 0.17, step = P ? U * 12 : U * 11.5;
     const rows = [

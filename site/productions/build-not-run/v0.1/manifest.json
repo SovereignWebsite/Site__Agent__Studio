@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "build-not-run",
  "version": "v0.1",
- "digest": "f4af6c1b24931e9174048592bb1fb7505a1c3a3256457ca8696aa869a8c9d3f9",
+ "digest": "c5c5d40812e4bb190457484e5c0fd980214ef2ba1756a596a2145b7c02f8de6d",
  "files": [
   {
    "path": "assets/player.js",
@@ -66,15 +66,15 @@
   },
   {
    "path": "lab/build-code/scene.js",
-   "sha256": "ae54f216533c749369df0e8a5475fa32d14f01e3684c529ba1d0d519c71f35cd"
+   "sha256": "0ce7aa607ec8fe844cbcd3253b43ae2466acd1c8e91f1416833d6450956628b2"
   },
   {
    "path": "lab/build-day/scene.js",
-   "sha256": "1c1905b6a722ff24def5f65d5172f3260dda249075b6efe56d65fd7d5305a466"
+   "sha256": "c91afa5fdec84018ab44be75eecac8832a748a870bb4dab2b2df4554c96726e0"
   },
   {
    "path": "lab/build-energy/scene.js",
-   "sha256": "dcec309bb2e852b8ce60f63d7666b5021db6e8a35a7db01e3ec1f6f94ccff5b4"
+   "sha256": "0cf00639c30da354c1a73337a83ea344c662959b6d825e8122a524a37e5c28c2"
   },
   {
    "path": "lab/build-fix/scene.js",
@@ -82,15 +82,15 @@
   },
   {
    "path": "lab/build-live/scene.js",
-   "sha256": "1893cd0734dfc7d4db1a859bdd66c8a481c7c051687fce9ac3cb823f62102684"
+   "sha256": "f6d31e18c0a13ddaabdc20576082ed97b29c0a88f3c31d92fa7fddb17326786d"
   },
   {
    "path": "lab/build-reuse/scene.js",
-   "sha256": "5f7798f1704b7a5df195e2e96b4272794e958c1fb2afec4adbf26dc5da0877ef"
+   "sha256": "254db5ddb38e8e4c0cd40cd42c636ffd89614d02f9abb4d6a608097662c83034"
   },
   {
    "path": "lab/build-split/scene.js",
-   "sha256": "4c2609ad0467d7fd08dc3cac2e964b4d76dd5ef46986c33787a40357ae3ce417"
+   "sha256": "53149d3d66cd559a2046752731fd7d7e2877cdbff9f2af2e74bd693a2ebcd719"
   },
   {
    "path": "lab/build-two-ways/scene.js",
@@ -98,7 +98,7 @@
   },
   {
    "path": "lab/build-viewers/scene.js",
-   "sha256": "362326d26cf94d27df8572bfcedca307f499aa7e21378c6999c4b9f7baccca7d"
+   "sha256": "430cd8ab333a38d01ac526da1a34086b6d3288994d337d76e47deead6294d3a9"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

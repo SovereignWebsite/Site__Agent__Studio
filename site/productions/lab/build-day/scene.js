@@ -51,7 +51,7 @@ export async function create({ canvas, reduced }) {
       if (!P) { x.save(); x.strokeStyle = `rgba(244,241,232,0.25)`; x.lineWidth = 1; x.beginPath(); x.moveTo(px, ly); x.lineTo(px, yl + U); x.stroke(); x.restore(); }
       text(x, `${s}  ${l}`, P ? w * 0.12 : px + U, yl, { size: U * (P ? 2.6 : 1.9), color: fresh > 0.3 ? CORAL : INK, weight: 600 });
     });
-    text(x, 'Each fix found, made and tested by the agents', w / 2, P ? ly + U * 61 : h * 0.66 + U * 2, { size: U * 2.3, align: 'center', color: TEAL, weight: 700, a: win(t, RUN[1] - 0.2, RUN[1] + 0.6) });
+    text(x, 'Each fix made by the agents: commit times, UTC', w / 2, P ? ly + U * 61 : h * 0.66 + U * 2, { size: U * 2.3, align: 'center', color: TEAL, weight: 700, a: win(t, RUN[1] - 0.2, RUN[1] + 0.6) });
   }
   return { render, dispose() {} };
 }

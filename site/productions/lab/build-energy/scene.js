@@ -22,7 +22,8 @@ export const meta = {
 const BARS = [
   { wh: 3600, v: 'about 3.6 kWh', l: 'Generated video, largest open model measured', rgb: '255,107,94' },
   { wh: 760, v: 'about 0.8 kWh', l: 'Generated video, a mid-sized open model', rgb: '255,107,94' },
-  { wh: 0.72, v: 'under 1 Wh', l: 'Our film, drawn and recorded by a tablet', rgb: TEA },
+  { wh: 0.72, v: 'under 1 Wh', l: 'Our film, drawn by a tablet (upper bound)', rgb: TEA },
+  { wh: 0, v: 'not yet measured', l: 'Our film: the agents\' writing', rgb: AMB },
 ];
 const LO = -1, HI = 4; // log10 Wh: 0.1 Wh to 10 kWh
 const TICKS = [[0.1, '0.1 Wh'], [1, '1 Wh'], [10, '10 Wh'], [100, '100 Wh'], [1000, '1 kWh'], [10000, '10 kWh']];
@@ -39,16 +40,18 @@ export async function create({ canvas, reduced }) {
       const X = (wh) => L + (R - L) * (Math.log10(wh) - LO) / (HI - LO);
       text(x, 'Energy for the picture of a three-minute film', L, top, { size: U * 3, weight: 800, a: p1 });
       text(x, 'An estimate: arithmetic on published measurements, log scale', L, top + U * 4, { size: U * 2.1, color: AMBER, weight: 600, a: p1 });
-      const y0 = top + U * 10, axisY = y0 + 3 * gap + U * 1;
+      const y0 = top + U * 10, axisY = y0 + 4 * gap + U * 1;
       TICKS.forEach(([v, s]) => { const tx = X(v); x.save(); x.globalAlpha = p1 * 0.5; x.strokeStyle = 'rgba(244,241,232,0.3)'; x.lineWidth = 1; x.beginPath(); x.moveTo(tx, y0 - U); x.lineTo(tx, axisY); x.stroke(); x.restore(); text(x, s, tx, axisY + U * 3, { size: U * 1.8, align: 'center', color: DIM, a: p1, weight: 500 }); });
       BARS.forEach((b, i) => {
         const y = y0 + i * gap, g = win(t, 0.8 + i * 1.6, 2.2 + i * 1.6), end = lerp(X(0.1), X(b.wh), g);
         text(x, b.l, L, y + U * 0.4, { size: U * 2.1, color: INK, a: p1 * win(t, 0.6 + i * 1.6, 1.2 + i * 1.6), weight: 600 });
-        x.save(); x.globalAlpha = p1; x.fillStyle = `rgba(${b.rgb},0.85)`; rrect(x, X(0.1), y + U * 1.4, Math.max(2, end - X(0.1)), bh * 0.6, U * 0.5); x.fill(); x.restore();
-        text(x, b.v, R, y + U * 0.4, { size: U * 2.6, align: 'right', color: i === 2 ? TEAL : CORAL, weight: 800, a: p1 * win(t, 2 + i * 1.6, 2.5 + i * 1.6) });
+        if (b.wh) { x.save(); x.globalAlpha = p1; x.fillStyle = `rgba(${b.rgb},0.85)`; rrect(x, X(0.1), y + U * 1.4, Math.max(2, end - X(0.1)), bh * 0.6, U * 0.5); x.fill(); x.restore(); }
+        else { x.save(); x.globalAlpha = p1 * g; x.setLineDash([U * 0.8, U * 0.6]); x.strokeStyle = AMBER; x.lineWidth = 1.5; rrect(x, X(0.1), y + U * 1.4, R - X(0.1), bh * 0.6, U * 0.5); x.stroke(); x.restore(); }
+        text(x, b.v, R, y + U * 0.4, { size: U * 2.6, align: 'right', color: i === 3 ? AMBER : i === 2 ? TEAL : CORAL, weight: 800, a: p1 * win(t, 2 + i * 1.6, 2.5 + i * 1.6) });
       });
-      text(x, 'Sources: Hugging Face, July 2025 (one data-centre GPU); Apple, iPad Air battery 28.93 Wh', L, axisY + U * 7.5, { size: U * (P ? 1.35 : 1.7), color: DIM, a: p1 * win(t, 5.5, 6.2), weight: 500 });
-      text(x, 'Every change: generate again, or edit a file and record again.', L, axisY + U * 11.5, { size: U * 2.2, color: INK, a: p1 * win(t, 6.4, 7.1), weight: 700 });
+      text(x, 'Source: Hugging Face, July 2025, one data-centre GPU.', L, axisY + U * 7, { size: U * (P ? 1.6 : 1.8), color: INK, a: p1 * win(t, 5.5, 6.2), weight: 500 });
+      text(x, 'Tablet: Apple, 28.93 Wh battery, assumed drained in two hours.', L, axisY + U * 9.6, { size: U * (P ? 1.6 : 1.8), color: INK, a: p1 * win(t, 5.5, 6.2), weight: 500 });
+      text(x, 'Every change: generate again, or edit a file and record again.', L, axisY + U * 14, { size: U * 2.2, color: INK, a: p1 * win(t, 6.4, 7.1), weight: 700 });
     }
     if (p2 > 0.01) {
       const L = P ? w * 0.14 : w * 0.3, R = P ? w * 0.9 : w * 0.72, B = P ? h * 0.56 : h * 0.68, T = P ? h * 0.2 : h * 0.2, v = t - CURVE;
@@ -58,8 +61,8 @@ export async function create({ canvas, reduced }) {
       for (let i = 0; i <= 60; i++) { const q = (i / 60) * k, px = L + (R - L) * q, py = B - (B - T) * q * q; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.restore();
       text(x, 'length of the video', (L + R) / 2, B + U * 4, { size: U * 2, align: 'center', color: DIM, a: p2, weight: 500 });
       text(x, 'energy', L - U * 1.2, T + U * 1, { size: U * 2, align: 'right', color: DIM, a: p2 * (P ? 0 : 1), weight: 500 });
-      for (const [q, s] of [[0.5, 'x1'], [1, 'x4']]) { const a = p2 * win(v, 1 + q * 1.6, 1.5 + q * 1.6), px = L + (R - L) * q, py = B - (B - T) * q * q; glow(x, px, py, '255,107,94', 0.8 * a, U * 0.9); text(x, s, px - U * 1.5, py - U * 2, { size: U * 3, align: 'right', color: CORAL, weight: 800, a }); }
-      text(x, 'Double the length: about four times the energy', w / 2, B + U * 10, { size: U * 2.6, align: 'center', weight: 700, color: INK, a: p2 * win(v, 3, 3.6) });
+      for (const [q, s] of [[0.5, 'x1'], [1, 'about x4']]) { const a = p2 * win(v, 1 + q * 1.6, 1.5 + q * 1.6), px = L + (R - L) * q, py = B - (B - T) * q * q; glow(x, px, py, '255,107,94', 0.8 * a, U * 0.9); text(x, s, px - U * 1.5, py - U * 2, { size: U * 3, align: 'right', color: CORAL, weight: 800, a }); }
+      text(x, 'Double the length: about four times the energy (estimate)', w / 2, B + U * 10, { size: U * 2.6, align: 'center', weight: 700, color: INK, a: p2 * win(v, 3, 3.6) });
       text(x, 'Source: Video Killed the Energy Budget, arXiv 2509.19222, September 2025', w / 2, B + U * 14, { size: U * 1.7, align: 'center', color: DIM, a: p2 * win(v, 3, 3.6), weight: 500 });
     }
     if (p3 > 0.01) {

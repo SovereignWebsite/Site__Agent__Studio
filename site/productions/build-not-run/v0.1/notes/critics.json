@@ -1,0 +1,27 @@
+{
+ "about": "A critic's and five synthetic viewers' notes on build-not-run v0.1, recorded as unsigned notes, not a review signature. The lead (c.productions-build) chose from them what to change in v0.2.",
+ "version": "v0.1",
+ "made": "2026-11-28",
+ "critics": [
+  {
+   "who": "A critic sub-agent of the cell (Claude), judging the 36 player frames against lab/critic.md and the brief",
+   "scores": {
+    "so_what": 1,
+    "one_story": 1,
+    "best_line_first": 1,
+    "picture_of_the_idea": 1,
+    "one_visual_language": 2,
+    "motion_that_means_something": 1,
+    "sound": 1,
+    "true_and_labelled": 1
+   },
+   "top_three": [
+    "Restructure around the energy story; a Reel cut of 60 s or less.",
+    "Make every line true in a recording: no 'on your device, right now'; 'almost entirely by AI'; no 'in minutes' or 'tested'; label illustrations; fix 'four productions'.",
+    "Each number's source and 'estimate' on screen and readable; the two-hour drain assumption; an 'AI writing: not yet measured' bar."
+   ],
+   "said": "Single change: Put the energy comparison straight after the opening, with the unmeasured making cost on the same chart, and make a Reel cut of 60 s or less.\n\nSynthetic viewers:\n- a video maker: stops day, about 51 s; remembers 0 of 230,400 pixels differ.\n- worried about AI energy: stops risks leaving 40 to 62 s; energy comes late; remembers 3.6 kWh against under 1 Wh.\n- a developer building with agents: stops viewers and tools, about 96 s; remembers build, not inline; tokens per play 0.\n- a sceptic of AI hype: stops watches to the end hunting holes; remembers they admit the writing is not measured.\n- Instagram, sound off: stops 11 to 14 s, small diagram labels; remembers the opening contradiction."
+  }
+ ],
+ "what_the_lead_did": "In v0.2: 'on your device, right now' and 'this device' removed; 'in minutes' and 'tested' removed; the inline chart labelled as an illustration; the tablet bar as an upper bound with its assumption; 'about x4 (estimate)'; an 'agents' writing: not yet measured' bar on the energy chart, said in the voice too; 'every production' instead of 'all four'; Agile Cells named; larger portrait type; clipping fixed; 117.5 s; the label says 'sources on the page'. Left for Dinis Cruz: The brief's opening line 'This film was made by AI' is kept as he wrote it; the critic asks for 'almost entirely'. His beat order is kept; the critic would move energy up and cut a Reel of 60 s or less. A music bed and a slower voice."
+}

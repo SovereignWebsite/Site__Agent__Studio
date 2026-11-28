@@ -78,7 +78,7 @@ export async function create({ canvas, THREE, reduced }) {
       const res = win(v, 6.2, 6.9), ry = my + fh + U * 7;
       text(x, 'Pixels that differ', w / 2, ry, { size: U * 2.4, align: 'center', color: DIM, a: res, weight: 500 });
       text(x, `${fmt(differ)} of ${fmt(total)}`, w / 2, ry + U * 6.4, { size: U * 5.6, align: 'center', color: differ ? CORAL : TEAL, a: res, weight: 800 });
-      text(x, 'compared on this device when the film loaded', w / 2, ry + U * 10, { size: U * 1.9, align: 'center', color: DIM, a: res, weight: 500 });
+      text(x, 'counted by the device that drew this film', w / 2, ry + U * 10, { size: U * 1.9, align: 'center', color: DIM, a: res, weight: 500 });
     }
   }
   return { render, dispose() { snow.dispose(); } };

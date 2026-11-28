@@ -59,7 +59,7 @@ export async function create({ canvas, reduced }) {
     if (bw > 1) {
       for (let r = 0; r < 4; r++) { const lx = bx + bw * (0.12 + r * 0.25); x.strokeStyle = `rgba(${TEA},${0.35 * win(t, T_BAR[1] - 0.4, T_BAR[1] + 0.4)})`; x.lineWidth = 1.5; x.beginPath(); x.moveTo(lx, by); x.lineTo(lx, rowY(r) + th + U * 0.8); x.stroke(); }
       x.fillStyle = `rgba(${TEA},0.85)`; rrect(x, bx, by, bw, U * 2.6, U * 1.3); x.fill(); glow(x, bx + bw, by + U * 1.3, TEA, 0.6, U * 1.2);
-      text(x, 'One player, under all four productions', bx, by + U * 7, { size: U * 2.6, weight: 700, color: TEAL, a: win(t, T_BAR[1] - 0.3, T_BAR[1] + 0.4) });
+      text(x, 'One player, under every production', bx, by + U * 7, { size: U * 2.6, weight: 700, color: TEAL, a: win(t, T_BAR[1] - 0.3, T_BAR[1] + 0.4) });
     }
     text(x, '3 of 8 scenes came from earlier films', w / 2, P ? h * 0.075 : h * 0.09, { size: U * 3.6, align: 'center', weight: 800, color: AMBER, a: win(t, T_SUM, T_SUM + 0.7) });
   }
