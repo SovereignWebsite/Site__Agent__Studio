@@ -1,0 +1,208 @@
+{
+ "id": "build-not-run",
+ "title": "We use AI to write the film, not to be the film",
+ "status": "storyboard",
+ "format": {
+  "first": "1280x720",
+  "then": "720x1280 with safe_area {scale 0.82, top 0.04, captions 0.76}"
+ },
+ "through_line": "We use AI to write the software, not to be the software: the models build the film once, then plain code plays it on your device, with no model and no tokens each time.",
+ "look": "House look of the lab: navy #0b1420 to #12263a, ink #f4f1e8, amber #ffc857 for the models at work, teal #5fd0c5 for code playing. The real scenes appear inside frames, as what they are.",
+ "audience": "People who use AI and pay for it, and people curious how a small team makes films. Practical, not a pitch.",
+ "measured": {
+  "at": "origin/dev 70b2516, 28 November 2026 22:55 UTC",
+  "scene_programs": 22,
+  "scene_lines": 6290,
+  "player_and_assets_lines": 829,
+  "player_js_lines": 340,
+  "build_tool_lines": 1164,
+  "commits_touching_productions_27_to_28_nov": 119,
+  "productions": 4,
+  "agile_cells_v0_6_scenes": 8,
+  "reused_in_agile_cells": [
+   "snowbird-page",
+   "refresh-cell",
+   "refresh-trailer"
+  ]
+ },
+ "not_claimed": [
+  "No energy figure: the measurement is owed.",
+  "No multiple against manual work: no baseline was counted.",
+  "No commit count on screen (it is not the through-line)."
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "title": "No model is drawing this",
+   "seconds": 8,
+   "component": "build-live (new), first part",
+   "words": "No model is drawing this film. Code is, on your screen, right now. We use AI to write the software, not to be the software.",
+   "picture": "A real scene of ours (lab/snowbird-page) plays live in a frame. Beside it three counters: frames drawn on this device, rising; model calls, 0; tokens, 0. A strip of four small cards previews what is coming: the code, the same second twice, a one-line fix, the shelf of reused scenes.",
+   "motion": "The frame counter races while the other two never move: the contrast is the point.",
+   "sources": [
+    {
+     "claim": "Dinis Cruz, 28 November 2026: 'I use LLMs to write the software, not to be the software'; a much more effective use of technology.",
+     "url": "https://studio.agents.sovereignweb.site/productions/plans/2026-11-28-build-not-run-film-start-prompt.md"
+    },
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "The best line first, and the picture proves it as it plays."
+  },
+  {
+   "id": "make",
+   "title": "The models work before the film exists",
+   "seconds": 14,
+   "component": "build-split (new), first part",
+   "words": "The models do their work before the film exists. They research the facts, write the script, write and test each scene's code, and critique every version. Then they step out.",
+   "picture": "Amber lights, each a job (research, script, scene code, critique, review), work round a block of code that grows line by line. When it is done they dim and leave the frame.",
+   "motion": "Busy, converging, then a clean exit: making is a phase that ends.",
+   "sources": [
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "The AI cost is real, and it is paid once, while making."
+  },
+  {
+   "id": "play",
+   "title": "What plays is plain code",
+   "seconds": 10,
+   "component": "build-split (new), second part",
+   "words": "What is left is plain code. It plays on your device, like a game: no model runs, and no tokens are spent each time it plays.",
+   "picture": "The block of code alone sends out frame after frame, a loop of plays: 1, 10, 100, 1,000. A token meter beside it stays flat at zero.",
+   "motion": "Repetition with no cost line rising.",
+   "sources": [
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "Every play and every re-recording after making is free of model cost."
+  },
+  {
+   "id": "code",
+   "title": "The code beside the frame it draws",
+   "seconds": 11,
+   "component": "build-code (new), first part",
+   "words": "This is a real scene: its code on the left, the frame it draws on the right. Give it a moment, say second four, and it draws that frame.",
+   "picture": "Real lines from lab/snowbird-page/scene.js scroll on the left; the same scene runs live on the right, its time readout beside the line that draws it.",
+   "motion": "The highlighted code line and the picture move together.",
+   "sources": [
+    {
+     "claim": "The scene's source file.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/snowbird-page/scene.js"
+    }
+   ],
+   "so_what": "The footage is the code itself running."
+  },
+  {
+   "id": "twice",
+   "title": "The same second, twice",
+   "seconds": 9,
+   "component": "build-code (new), second part",
+   "words": "Draw the same second twice and compare them, pixel by pixel: they are the same. What was reviewed is exactly what plays.",
+   "picture": "Two copies of second four, drawn separately on the viewer's own device, slide together; a scan line compares them and counts the pixels that differ. The count is computed live, not written in.",
+   "motion": "Two become one; the counter settles.",
+   "sources": [
+    {
+     "claim": "The lab contract: render(t) must give the same frame for the same t.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/harness.js"
+    },
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "Repeatable means what is signed is what is published."
+  },
+  {
+   "id": "fix",
+   "title": "Fixes are edits",
+   "seconds": 13,
+   "component": "build-fix (new)",
+   "words": "Fixes are edits, not regenerations. When the platforms' buttons covered the words on our vertical films, the fix was a few lines in the player. This is one of them. Every vertical film had it at its next play.",
+   "picture": "A vertical frame with a scene's foot line crowding the words on screen; the one changed line of the player (commit d0dea64, 6 becomes 19 when words are in frame) is typed over the old one, and the foot line lifts clear.",
+   "motion": "Before, the edit, after: cause and effect in one shot.",
+   "sources": [
+    {
+     "claim": "Commit d0dea64, 28 November 2026: one line of player.js changed.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commit/d0dea64"
+    },
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "Change is cheap and exact."
+  },
+  {
+   "id": "films",
+   "title": "Our films, made this way",
+   "seconds": 11,
+   "component": "refresh-trailer (reused), span 5 to 14",
+   "words": "These are our films, made this way this week. To keep one, Dinis records it on his iPad: the tablet draws it, and the browser records it.",
+   "picture": "The real opening of How we refresh a session, playing live: its own lab scenes as cards.",
+   "motion": "Its own.",
+   "sources": [
+    {
+     "claim": "How we refresh a session.",
+     "url": "https://studio.agents.sovereignweb.site/productions/session-refresh/how-we-refresh-a-session/"
+    },
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "Real footage, shown as what it is."
+  },
+  {
+   "id": "reuse",
+   "title": "Cheaper with every film",
+   "seconds": 14,
+   "component": "build-reuse (new)",
+   "words": "And it gets cheaper with every film. Our Agile Cells film has eight scenes: three came from earlier films. All four of our productions share one player. A new film costs its new ideas.",
+   "picture": "Shelves of scene tiles, one shelf per film. Three tiles (Snowbird, the cell, the trailer) lift off earlier shelves into the Agile Cells shelf. One long bar, the player, runs under every shelf.",
+   "motion": "Tiles travel forward in time; the new film's shelf fills with fewer new tiles.",
+   "sources": [
+    {
+     "claim": "Agile Cells v0.6 uses seven lab scenes; snowbird-page, refresh-cell and refresh-trailer were built for earlier films.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/agile-cells/v0.6/scenes.json"
+    },
+    {
+     "claim": "productions.json lists four productions.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/productions.json"
+    },
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "The library grows, the cost of the next film falls."
+  },
+  {
+   "id": "close",
+   "title": "Build, not inline",
+   "seconds": 11,
+   "component": "build-live (new), last part",
+   "words": "So we use AI to build, not to run. What it costs in energy, we have not measured yet, and we will not claim more until we have.",
+   "picture": "Back to the opening frame: the scene still playing, frames in the thousands, model calls and tokens still at zero. The end card: Sovereign Website, sovereignwebsite.org. The AI voice label, on this scene only.",
+   "motion": "The bookend: nothing has changed in the meters, which is the point.",
+   "sources": [
+    {
+     "claim": "c.productions's draft article 'We use AI to write the film, not to be the film' (28 November 2026, not yet published), read by Dinis Cruz.",
+     "url": "https://studio.agents.sovereignweb.site/productions/build-not-run/document/article-draft.md"
+    }
+   ],
+   "so_what": "Honest limit stated; the line repeated."
+  }
+ ],
+ "seconds_total": 101,
+ "open_questions": [
+  "A few seconds of the iPad recording itself (vault 5q2erx8p) in beat 'films'? Left out for now: the live scene is the footage.",
+  "End card address: sovereignwebsite.org, as the Agile Cells film."
+ ]
+}
