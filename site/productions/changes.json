@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "d0dea64",
+   "date_utc": "2026-11-28 21:43",
+   "what": "Player: under the safe area, a scene's foot line sits above the words on screen",
+   "detail": "Dinis Cruz's recording of agile-history v0.6-vertical (28 Nov 2026) showed the closing scene's foot line\n('One author says the page will endure') faintly behind the two-line words band. With captions_in_frame the\ntext block now ends 19 units above the band's baseline, leaving room for the foot line. Checked on that\nscene at three moments. Dinis posted the recording as it was; this is for the next film.\nplayer.js changed: self-check reviews re-signed."
+  },
+  {
    "commit": "5f534a3",
    "date_utc": "2026-11-28 19:45",
    "what": "A safe area for social media, and the Agile film's vertical v0.6 ready for Instagram and LinkedIn",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 12:53",
    "what": "Productions: the Higgsfield renewal trial as a page",
    "detail": "Dinis Cruz, relayed by c.maestro: \"it needs to be a web page, correct?\". The four tests from\ntrial.json for a person: what each makes, estimated credits, how it is measured, who judges, and\nwhere it stands (no spend cap, every cost recorded). Path claimed by conductor.c (ea0388e)."
-  },
-  {
-   "commit": "b686484",
-   "date_utc": "2026-11-28 12:51",
-   "what": "Productions: the media desk, its cost ledger and the ask-for-media skill",
-   "detail": "Dinis Cruz, 28 Nov 2026, in higgsfield.c's session: \"your whole point here is to serve and to help\nthe other agents ... if they need an image, if they need something, they should come through you\",\nand \"we should be building skills\". desk.json says what any agent can ask higgsfield.c for and how;\nskill/SKILL.md is a skill any agent can load to write the brief; ledger.json records every\ngeneration's cost and outcome from the first call (\"no spending cap for now ... just record every\ncost\"). Paths claimed by conductor.c (dc4a76d)."
   }
  ]
 }
