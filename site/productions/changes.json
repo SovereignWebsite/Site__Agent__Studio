@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "42fd7e1",
+   "date_utc": "2026-11-28 23:34",
+   "what": "build-not-run v0.2-horizontal: the 1280 by 720 cut of v0.2",
+   "detail": "The same scenes, words and voice without the safe area. The viewers scene's\ncaption moves under the server in both layouts."
+  },
+  {
    "commit": "6eb6ecc",
    "date_utc": "2026-11-28 23:30",
    "what": "build-not-run v0.2: true in a recording, estimates labelled, 117.5 s",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 15:53",
    "what": "Words on screen as they are spoken: How we refresh a session v0.7, first part",
    "detail": "From Dinis Cruz's review of v0.6, 28 Nov 2026 (the film must work without sound):\n- The player can draw the narration in the frame as it is spoken (captions_in_frame): the sentence being said,\n  the word being said in amber, the rest dimmed; the chapter line moves to the top under the logo.\n- v0.7 turns it on, with a new opening line that says what is coming and a closing line that calls the team an\n  agile cell that will be archived when the film is done. The opening and closing pictures are being built.\n- player.js changed: self-check reviews re-signed. Other productions do not use the new option."
-  },
-  {
-   "commit": "873f9f4",
-   "date_utc": "2026-11-28 15:48",
-   "what": "Review pages: sign in where you review, and no note box until notes can be sent",
-   "detail": "Dinis Cruz, 28 Nov 2026, after notes he wrote on his iPad could not be sent: notes must not be creatable when\nthey cannot be sent, and he should be able to paste the sign-in code there. assets/signin.js: until the browser\nis signed in to the feedback lane, the storyboard and scene-review pages show a panel to paste the sign-in code\nor a picture of its QR (or open the sign-in link there), and their note boxes, Send and Speak buttons are closed."
   }
  ]
 }

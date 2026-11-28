@@ -29,13 +29,25 @@
    "date": "2026-11-28",
    "status": "review",
    "notes": "The horizontal cut of v0.2, 1280 by 720, without the safe area: the same scenes, words and voice."
+  },
+  {
+   "version": "v0.3",
+   "date": "2026-11-28",
+   "status": "review",
+   "notes": "v0.2 without the honest-limit scene, at Dinis Cruz's word; the energy scene keeps 'not yet measured'. Approved by Dinis Cruz's word in c.productions-build's session on 28 November 2026, to be recorded with Record and send. No approver key has signed it here: his recording is his choice of the exact version."
+  },
+  {
+   "version": "v0.3-horizontal",
+   "date": "2026-11-28",
+   "status": "review",
+   "notes": "v0.2-horizontal without the honest-limit scene, at Dinis Cruz's word; the energy scene keeps 'not yet measured'. Approved by Dinis Cruz's word in c.productions-build's session on 28 November 2026, to be recorded with Record and send. No approver key has signed it here: his recording is his choice of the exact version."
   }
  ],
  "rules": "Storyboard before any scene. The lab's house look; agents are lights, never figures. Every number on screen carries its source, every estimate says it is one; no claim that the whole production is greener. No model names in the narration. One AI voice, labelled on the last scene. 90 to 120 seconds, vertical first, then horizontal. Nothing is published before Dinis Cruz signs the exact version.",
  "storyboard": "storyboard.json, 28 November 2026 by c.productions-build",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio uses AI to write its films, not to be them: a vertical film of about two minutes, drawn with WebGL in your browser, with real recordings of our films and an energy estimate from published measurements, with a voice made by AI.",
- "status_note": "Version v0.2. Nobody has signed it. Nothing is published anywhere.",
+ "status_note": "v0.3 (vertical) and v0.3-horizontal approved by Dinis Cruz's word on 28 November 2026, to be recorded on his iPad with Record and send. No key signature yet; not posted anywhere.",
  "links": [
   {
    "label": "The storyboard (data)",
@@ -52,5 +64,16 @@
    "url": "/productions/build-not-run/storyboard.json"
   }
  ],
- "owner_feedback": []
+ "owner_feedback": [
+  {
+   "text": "Okay, this is great. I actually think we should take that measure of the writing still costs, because I think we already mentioned before that we haven't measured it, and it's kind of a break between that and the final one. And then, yeah, I'm happy to sign it off and just make that small change on both, and then send it, and let's record it.",
+   "from": "Dinis Cruz, in c.productions-build's session, 2026-11-28, on v0.2 and v0.2-horizontal",
+   "done": "Done in v0.3 and v0.3-horizontal: the scene 'The writing still costs. We will measure it.' is removed; the energy scene still says the agents' writing is not yet measured."
+  },
+  {
+   "text": "Yes, I sign it off. ... By the way, you're not shooting this thing here. I will record the video for you. And that's me signing it off also.",
+   "from": "Dinis Cruz, in c.productions-build's session, 2026-11-28 (about 23:58 UTC), on v0.3 and v0.3-horizontal",
+   "done": "Recorded here. No frames shot for v0.3: his Record and send recording on his iPad is the master copy and his signature of the exact version."
+  }
+ ]
 }
