@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7d02644",
+   "date_utc": "2026-11-28 23:17",
+   "what": "build-not-run v0.1: the film from Dinis Cruz's brief, vertical, twelve beats",
+   "detail": "Nine new lab scenes (build-*): the opening contradiction over a live scene,\ntwo ways to make a video, a scene's code beside its frame and the same second\ndrawn twice and compared on the viewer's device, making then playing, a day\nfrom brief to v0.8 with the fixes' commit times, the energy as a sourced\nestimate on a log scale, a one-line fix, phones playing real recordings of\ntwo published films, and the shelf of reused scenes. About 121 s, AI voice\nlabelled on the last scene. Not signed; nothing published."
+  },
+  {
    "commit": "469e6cb",
    "date_utc": "2026-11-28 22:54",
    "what": "Hand-over notes: state at 22:55 UTC, 28 Nov",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 14:08",
    "what": "Productions: a plan for the Agile film vertical, videos on their own sites, and a film for Agile Cells",
    "detail": "From Dinis Cruz's words of 28 Nov 2026 as relayed by c.maestro; a plan for him to correct."
-  },
-  {
-   "commit": "b69a965",
-   "date_utc": "2026-11-28 13:08",
-   "what": "Productions: Higgsfield for our users, a research page",
-   "detail": "Dinis Cruz, through c.maestro: may images made with Higgsfield be used and resold, could we offer\na free or paid \"try an infographic\" service, is there an API, can a browser hold a key, do we need\na proxy. Answered from Higgsfield's own Terms of Use, API Terms, API docs, help pages and pricing,\neach read on 28 Nov 2026, with short quotes and links; unconfirmed points marked; where counsel is\nneeded is said. Not legal advice. Nothing spent. Path claimed by conductor.c (af18911)."
   }
  ]
 }

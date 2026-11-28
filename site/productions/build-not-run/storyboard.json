@@ -208,6 +208,6 @@
  "checked": {
   "outside": "Hugging Face (2 Jul 2025): 109 Wh WAN2.1 81 frames 15 fps; CogVideoX-5b 21.71+2.91+1.31 Wh, 49 frames 8 fps; arXiv 2509.19222 quadratic sentence verbatim; MIT TR 20 May 2025 700x an image (via Simon Willison); Apple 28.93 Wh. Arithmetic: 180/5.4 x 109 Wh = 3.63 kWh; 180/6.125 x 25.9 Wh = 0.76 kWh; 28.93 Wh / 2 h x 0.05 h = 0.72 Wh.",
   "repository": "Times from commits (UTC): 02:36 15c9775, 16:46 d5f23a8, 16:59 3fde327, 17:04 7ea1e4d, 17:19 15d7f00, 19:45 5f534a3, 21:43 d0dea64. Learnings file has 32 lessons (brief: about 40). Build tools 1,164 lines in 12 files. The voices scene was reused in Agile Cells v0.5, not v0.6.",
-  "recordings": "The vault MP4s were rendered by stepping the player in headless Chromium (README in the vault), not recorded on the iPad: they are labelled only as recordings of the published films."
+  "recordings": "The clips come from Dinis Cruz's own iPad recordings (Record and send): agile-history v0.6-vertical and session-refresh v0.8 vertical, hashes matching c.productions's record (now.md, 22:55 UTC); the files carry a browser recorder's variable frame rate. The vault README, which says headless Chromium, is out of date for these files (it is true only of the two v0.5 Agile files)."
  }
 }

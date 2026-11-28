@@ -262,14 +262,14 @@
    "narration": "On our site, every viewer's own device draws the film, like a game. No server draws it for them.",
    "sources": [
     {
-     "claim": "Real recordings of The story of Agile v0.6-vertical and How we refresh a session v0.8, from the video vault 5q2erx8p.",
+     "claim": "Dinis Cruz's iPad recordings (Record and send) of The story of Agile v0.6-vertical and How we refresh a session v0.8, in the video vault 5q2erx8p (SHA-256 6ae5a3b4...b4fe and 734341f1...2cfd5, checked by c.productions).",
      "url": "https://studio.agents.sovereignweb.site/productions/",
      "title": "Productions",
      "publisher": "studio.agents.sovereignweb.site"
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Server drawing the film: none. Six phones play real recordings of The story of Agile and How we refresh a session.",
+   "on_screen": "Server drawing the film: none. Six phones play iPad recordings of The story of Agile and How we refresh a session. Recorded on an iPad by Dinis Cruz.",
    "audio": "audio/09-viewers.mp3",
    "lead": 0.25,
    "tail": 0.7

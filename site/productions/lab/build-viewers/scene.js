@@ -1,7 +1,7 @@
-// Every viewer draws their own. A row of phones, each playing a real recording of one of our published films (three
+// Every viewer draws their own. A row of phones, each playing Dinis Cruz's own iPad recording (Record and send) of one of our published films (three
 // seconds cut from the MP4s in the video vault 5q2erx8p, kept here as small sheets of frames at 10 a second, so the scene
 // stays a pure function of t), each labelled with the film it shows. Above them a server, dark: nothing renders the film
-// for anyone. The recordings were made by stepping the player in a browser; they are shown as what they are.
+// for anyone. Shown as what they are: recordings, labelled as such.
 // render(t) is a pure function of t. A lab scene component (see ../harness.js). Apache-2.0. By c.productions-build.
 import { ctx2d, backdrop, text, glow, rrect, win, clamp, INK, DIM, AMBER, TEAL, AMB, TEA } from '../build-kit/kit.js';
 
@@ -46,7 +46,7 @@ export async function create({ canvas, reduced }) {
       glow(x, px + pw / 2, py + ph + U * 0.6, TEA, 0.25 * a, U * 1.2);
       text(x, CLIPS[c].film, px + pw / 2, py + ph + U * 3.6, { size: U * 1.7, align: 'center', color: INK, a, weight: 600 });
     }
-    text(x, 'Real recordings of our published films. On the site, each device draws the film itself.', w / 2, P ? top + 2 * ph + U * 15.5 : top + ph + U * 10, { size: U * 2.1, align: 'center', color: TEAL, a: win(t, 2.5, 3.2), weight: 600 });
+    text(x, 'Recorded on an iPad by Dinis Cruz. On the site, each device draws the film itself.', w / 2, P ? top + 2 * ph + U * 15.5 : top + ph + U * 10, { size: U * 2.1, align: 'center', color: TEAL, a: win(t, 2.5, 3.2), weight: 600 });
   }
   return { render, dispose() {} };
 }
