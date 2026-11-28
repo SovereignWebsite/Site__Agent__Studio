@@ -4,10 +4,16 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
-   "commit": "26c45eb",
+   "commit": "469e6cb",
    "date_utc": "2026-11-28 22:54",
    "what": "Hand-over notes: state at 22:55 UTC, 28 Nov",
    "detail": "The refresh film and the Agile film are published in both cuts from Dinis Cruz's iPad recordings; the\nvideo vault holds all four MP4s. Agile Cells v0.6 waits for sign-off; the new agile cell c.productions-build\nhas its brief and the draft article. restart.md: successors start on Opus, final videos are recordings."
+  },
+  {
+   "commit": "1a2927b",
+   "date_utc": "2026-11-28 22:55",
+   "what": "build-not-run: storyboard and source for the film on using AI to build, not to run",
+   "detail": "Nine beats, about 101 seconds; numbers re-measured from git at 70b2516.\nThe source article is kept as an unpublished draft, labelled so."
   },
   {
    "commit": "70b2516",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 13:08",
    "what": "Productions: Higgsfield for our users, a research page",
    "detail": "Dinis Cruz, through c.maestro: may images made with Higgsfield be used and resold, could we offer\na free or paid \"try an infographic\" service, is there an API, can a browser hold a key, do we need\na proxy. Answered from Higgsfield's own Terms of Use, API Terms, API docs, help pages and pricing,\neach read on 28 Nov 2026, with short quotes and links; unconfirmed points marked; where counsel is\nneeded is said. Not legal advice. Nothing spent. Path claimed by conductor.c (af18911)."
-  },
-  {
-   "commit": "42bea95",
-   "date_utc": "2026-11-28 13:01",
-   "what": "c.productions: record the Agile helper's run and v0.4 in the cell and the state note",
-   "detail": ""
   }
  ]
 }

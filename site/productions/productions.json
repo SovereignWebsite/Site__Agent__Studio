@@ -13,7 +13,8 @@
   "session-refresh",
   "agile-history",
   "web-summit-galaxy",
-  "agile-cells"
+  "agile-cells",
+  "build-not-run"
  ],
  "candidates": [
   {
