@@ -33,7 +33,7 @@ function tile(x, px, py, w, h, rgb, a, U, hot = 0) {
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 13 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 13 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, w * 0.5, h * 0.3);
     const tw = P ? w * 0.105 : w * 0.072, gap = P ? w * 0.011 : w * 0.008, th = tw * 9 / 16, x0 = P ? w * 0.04 : w * 0.3;
     const rowY = (r) => P ? h * (0.15 + r * 0.115) : h * (0.18 + r * 0.125), tx = (i) => x0 + i * (tw + gap);

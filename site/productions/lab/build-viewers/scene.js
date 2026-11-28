@@ -26,7 +26,7 @@ export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   const sheets = await Promise.all(CLIPS.map((c) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('clip ' + c.file)); im.src = new URL(`./clips/${c.file}.jpg`, import.meta.url).href; })));
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 8 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 8 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, w * 0.5, h * 0.2);
     // the server, dark
     const sw = P ? w * 0.34 : w * 0.16, sh = sw * 0.42, sx = (w - sw) / 2, sy = P ? h * 0.07 : h * 0.08, sa = win(t, 0.2, 0.8);
@@ -46,7 +46,9 @@ export async function create({ canvas, reduced }) {
       glow(x, px + pw / 2, py + ph + U * 0.6, TEA, 0.25 * a, U * 1.2);
       text(x, CLIPS[c].film, px + pw / 2, py + ph + U * 3.6, { size: U * 1.7, align: 'center', color: INK, a, weight: 600 });
     }
-    text(x, 'Recorded on an iPad by Dinis Cruz. On the site, each device draws the film itself.', w / 2, P ? top + 2 * ph + U * 15.5 : top + ph + U * 10, { size: U * 2.1, align: 'center', color: TEAL, a: win(t, 2.5, 3.2), weight: 600 });
+    const cy2 = P ? top + 2 * ph + U * 17.5 : top + ph + U * 10, ca = win(t, 2.5, 3.2);
+    text(x, 'Recorded on an iPad by Dinis Cruz.', w / 2, cy2, { size: U * 2.1, align: 'center', color: TEAL, a: ca, weight: 600 });
+    text(x, 'On the site, each device draws the film itself.', w / 2, cy2 + U * 3.2, { size: U * 2.1, align: 'center', color: TEAL, a: ca, weight: 600 });
   }
   return { render, dispose() {} };
 }

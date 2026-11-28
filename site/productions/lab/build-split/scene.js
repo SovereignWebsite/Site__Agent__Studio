@@ -23,7 +23,7 @@ function sstepLocal(x) { x = clamp(x); return x * x * (3 - 2 * x); }
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 20 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100, v = t - PLAY;
+    const x = get(w, h), t = reduced ? 20 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100), v = t - PLAY;
     backdrop(x, w, h, P ? w * 0.5 : w * 0.3, h * 0.35);
     // the block of code
     const bw = P ? w * 0.5 : w * 0.22, bx = P ? w * 0.1 : w * 0.2, by = P ? h * 0.1 : h * 0.16, lh = P ? U * 1.85 : U * 1.75;

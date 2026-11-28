@@ -20,7 +20,7 @@ const T_OLD = 3.6, T_NEW = [5.6, 8.2], T_LIFT = [8.4, 9.6];
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 12 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 12 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, P ? w * 0.5 : w * 0.25, h * 0.4);
     // the phone
     const ph = P ? h * 0.44 : h * 0.66, pw = ph * 9 / 16, px = P ? (w - pw) / 2 : w * 0.1, py = P ? h * 0.06 : h * 0.12, pa = win(t, 0, 0.8), r = pw * 0.07;
@@ -48,7 +48,7 @@ export async function create({ canvas, reduced }) {
       text(x, 'clear', px + pw + U * 2.2, fy + U * 0.6, { size: U * 2.3, color: TEAL, weight: 700, a: ok * (P ? 0 : 1) });
     }
     // the diff
-    const dx = P ? w * 0.04 : w * 0.38, dy = P ? h * 0.58 : h * 0.26, dw = P ? w * 0.92 : w * 0.58, cs = P ? U * 1.75 : U * 1.95, lh = cs * 2.4, da = win(t, T_OLD - 1, T_OLD);
+    const dx = P ? w * 0.04 : w * 0.38, dy = P ? h * 0.58 : h * 0.26, dw = P ? w * 0.92 : w * 0.58, cs = P ? U * 1.3 : U * 1.95, lh = cs * 2.4, da = win(t, T_OLD - 1, T_OLD);
     x.save(); x.globalAlpha = da; x.fillStyle = 'rgba(8,16,25,0.9)'; rrect(x, dx, dy, dw, lh * 2 + U * 4, U); x.fill(); x.strokeStyle = `rgba(${TEA},0.5)`; x.lineWidth = 1.5; x.stroke(); x.restore();
     text(x, 'assets/player.js, commit d0dea64, 28 Nov 2026 (shortened)', dx + U, dy - U * 1.4, { size: U * 2, color: DIM, mono: true, weight: 500, a: da });
     const oy = dy + U * 2 + lh * 0.7, struck = win(t, T_NEW[0] - 0.6, T_NEW[0]);

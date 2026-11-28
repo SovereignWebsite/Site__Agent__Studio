@@ -41,12 +41,12 @@ export async function create({ canvas, THREE, reduced }) {
   const total = SW * SH;
 
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 19 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100, v = t - TWICE;
+    const x = get(w, h), t = reduced ? 19 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100), v = t - TWICE;
     backdrop(x, w, h, w * 0.5, h * 0.3);
     const one = 1 - win(v, 0, 0.8), two = win(v, 0.4, 1.2);
     if (one > 0.01) {
       // the code panel
-      const cs = P ? U * 2.35 : U * 2.2, lh = cs * 1.55, pw = P ? w * 0.9 : w * 0.45, ph = lh * CODE.length + U * 6, px = P ? w * 0.05 : w * 0.04, py = P ? h * 0.42 : h * 0.22;
+      const cs = P ? U * 1.85 : U * 2.2, lh = cs * 1.55, pw = P ? w * 0.9 : w * 0.45, ph = lh * CODE.length + U * 6, px = P ? w * 0.05 : w * 0.04, py = P ? h * 0.42 : h * 0.22;
       x.save(); x.globalAlpha = one * win(t, 0, 0.6); x.fillStyle = 'rgba(8,16,25,0.9)'; rrect(x, px, py, pw, ph, U); x.fill(); x.strokeStyle = `rgba(${TEA},0.5)`; x.lineWidth = 1.5; x.stroke(); x.restore();
       text(x, 'lab/snowbird-page/scene.js (shortened)', px + U, py - U * 1.3, { size: U * 2, color: DIM, a: one, weight: 500, mono: true });
       const hot = t < 2.6 ? 0 : t < SET ? 2 + Math.floor((t - 2.6) / 0.6) % 8 : 1;

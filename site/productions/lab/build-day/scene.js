@@ -21,7 +21,7 @@ const FIXES = [['16:59', 'words over two lines'], ['17:04', 'a turn to landscape
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 13 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 13 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, w * 0.5, h * 0.3);
     const now = lerp(H0, H1, clamp((t - RUN[0]) / (RUN[1] - RUN[0]))), L = w * 0.07, R = w * 0.93, X = (hh) => L + (R - L) * (hh - H0) / (H1 - H0);
     const ly = P ? h * 0.38 : h * 0.46, a = win(t, 0, 0.6);

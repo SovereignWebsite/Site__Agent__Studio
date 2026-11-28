@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c09ece2",
+   "date_utc": "2026-11-28 23:18",
+   "what": "build-not-run v0.1: the clips are labelled as Dinis Cruz's iPad recordings",
+   "detail": "c.productions confirmed, and the hashes and file metadata agree, that the\ntwo recordings used are Record and send recordings from his iPad; the vault\nREADME is out of date for them."
+  },
+  {
    "commit": "7d02644",
    "date_utc": "2026-11-28 23:17",
    "what": "build-not-run v0.1: the film from Dinis Cruz's brief, vertical, twelve beats",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 14:08",
    "what": "Productions: the changes list, rebuilt after the plan commit",
    "detail": ""
-  },
-  {
-   "commit": "aa4a804",
-   "date_utc": "2026-11-28 14:08",
-   "what": "Productions: a plan for the Agile film vertical, videos on their own sites, and a film for Agile Cells",
-   "detail": "From Dinis Cruz's words of 28 Nov 2026 as relayed by c.maestro; a plan for him to correct."
   }
  ]
 }

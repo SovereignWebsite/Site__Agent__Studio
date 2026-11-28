@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "build-not-run",
  "version": "v0.1",
- "digest": "710074a97d240d33581a1fe231f506919231021e6a2b9fa1318e824bddc2c27c",
+ "digest": "f4af6c1b24931e9174048592bb1fb7505a1c3a3256457ca8696aa869a8c9d3f9",
  "files": [
   {
    "path": "assets/player.js",
@@ -66,39 +66,39 @@
   },
   {
    "path": "lab/build-code/scene.js",
-   "sha256": "99ea2ef133ab42edaf772a7c64abf30dfb63dae8b6bd6fe270e0507eef4f829f"
+   "sha256": "ae54f216533c749369df0e8a5475fa32d14f01e3684c529ba1d0d519c71f35cd"
   },
   {
    "path": "lab/build-day/scene.js",
-   "sha256": "0ae9c87a6a0f8bdc12e779c0f74907283d81a50d1f5c3c49d938b8a0216753bc"
+   "sha256": "1c1905b6a722ff24def5f65d5172f3260dda249075b6efe56d65fd7d5305a466"
   },
   {
    "path": "lab/build-energy/scene.js",
-   "sha256": "9fe4ff8c2a9732ff0acff8c411f7fce3fd111495caaca40f1a6dc50ebbdd76f2"
+   "sha256": "dcec309bb2e852b8ce60f63d7666b5021db6e8a35a7db01e3ec1f6f94ccff5b4"
   },
   {
    "path": "lab/build-fix/scene.js",
-   "sha256": "864ca647d9f4194295f0057d1138360791300dda15576379571b1d119085fb54"
+   "sha256": "94f026625c5d420dea480c6c489167fafd25af2f1a97900f081b7e7233b89f35"
   },
   {
    "path": "lab/build-live/scene.js",
-   "sha256": "6cabe4275e7fdd8bc34bd117b214696667fe69ca909a63e146fa6f4ccf7e2961"
+   "sha256": "1893cd0734dfc7d4db1a859bdd66c8a481c7c051687fce9ac3cb823f62102684"
   },
   {
    "path": "lab/build-reuse/scene.js",
-   "sha256": "dffe139400bee936bc1d6d59e225c9cd123f1323b21e42c17d40f3ae8f5e0425"
+   "sha256": "5f7798f1704b7a5df195e2e96b4272794e958c1fb2afec4adbf26dc5da0877ef"
   },
   {
    "path": "lab/build-split/scene.js",
-   "sha256": "afc9f90b211d9398b45de8476b15da7bad5ea15b8c9c383f6a433ffe69ceaf4c"
+   "sha256": "4c2609ad0467d7fd08dc3cac2e964b4d76dd5ef46986c33787a40357ae3ce417"
   },
   {
    "path": "lab/build-two-ways/scene.js",
-   "sha256": "20a9e5cfba1fbe26caa4bce760cc3c2736bfc18cc5210ee6557a284e60095b99"
+   "sha256": "41572ef0aded9b01d32fd13e2c54a64f240de7140e70f9a2ddc236069bdc8654"
   },
   {
    "path": "lab/build-viewers/scene.js",
-   "sha256": "6fce92cfdcd9f26c528c453cb183d7fab4d21c5f863e95ffb0e93e06c160120d"
+   "sha256": "362326d26cf94d27df8572bfcedca307f499aa7e21378c6999c4b9f7baccca7d"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

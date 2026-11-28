@@ -31,7 +31,7 @@ const CURVE = 9, LIMIT = 14;
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 7 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 7 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, w * 0.5, h * 0.3);
     const p1 = win(t, 0, 0.6) * (1 - win(t, CURVE - 0.6, CURVE)), p2 = win(t, CURVE, CURVE + 0.6) * (1 - win(t, LIMIT - 0.6, LIMIT)), p3 = win(t, LIMIT, LIMIT + 0.7);
     if (p1 > 0.01) {
@@ -47,7 +47,7 @@ export async function create({ canvas, reduced }) {
         x.save(); x.globalAlpha = p1; x.fillStyle = `rgba(${b.rgb},0.85)`; rrect(x, X(0.1), y + U * 1.4, Math.max(2, end - X(0.1)), bh * 0.6, U * 0.5); x.fill(); x.restore();
         text(x, b.v, R, y + U * 0.4, { size: U * 2.6, align: 'right', color: i === 2 ? TEAL : CORAL, weight: 800, a: p1 * win(t, 2 + i * 1.6, 2.5 + i * 1.6) });
       });
-      text(x, 'Sources: Hugging Face, July 2025 (one data-centre GPU); Apple, iPad Air battery 28.93 Wh', L, axisY + U * 7.5, { size: U * 1.7, color: DIM, a: p1 * win(t, 5.5, 6.2), weight: 500 });
+      text(x, 'Sources: Hugging Face, July 2025 (one data-centre GPU); Apple, iPad Air battery 28.93 Wh', L, axisY + U * 7.5, { size: U * (P ? 1.35 : 1.7), color: DIM, a: p1 * win(t, 5.5, 6.2), weight: 500 });
       text(x, 'Every change: generate again, or edit a file and record again.', L, axisY + U * 11.5, { size: U * 2.2, color: INK, a: p1 * win(t, 6.4, 7.1), weight: 700 });
     }
     if (p2 > 0.01) {

@@ -26,7 +26,7 @@ function meter(x, px, py, w, k, running, rgb, U, label, a) {
 export async function create({ canvas, reduced }) {
   const get = ctx2d(canvas);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 10 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100;
+    const x = get(w, h), t = reduced ? 10 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100);
     backdrop(x, w, h, w * 0.5, h * 0.3);
     const half = (i) => P ? [w * 0.06, h * (0.06 + i * 0.36), w * 0.88, h * 0.3] : [w * (0.04 + i * 0.49), h * 0.12, w * 0.43, h * 0.6];
     // one: generated

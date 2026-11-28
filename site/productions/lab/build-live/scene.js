@@ -28,7 +28,7 @@ function icon(x, k, px, py, w, h, a) {
 export async function create({ canvas, THREE, reduced }) {
   const get = ctx2d(canvas), snow = await sub('snowbird-page', THREE, 640, 360);
   function render(time, w, h) {
-    const x = get(w, h), t = reduced ? 8 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / 100, close = t >= CLOSE, u = t - CLOSE;
+    const x = get(w, h), t = reduced ? 8 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100), close = t >= CLOSE, u = t - CLOSE;
     backdrop(x, w, h, w * 0.3, h * 0.3);
     const end = close ? win(u, CARD - CLOSE, CARD - CLOSE + 1.2) : 0; // the end card takes over
     // the live frame
@@ -61,7 +61,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
     // the opening contradiction, over the dimmed frame
     if (!close && t < 4) {
-      const ha = win(t, 0.1, 0.5) * (1 - win(t, 3.1, 3.8)), s = P ? U * 6.4 : U * 6, cy = P ? h * 0.32 : h * 0.4;
+      const ha = win(t, 0.1, 0.5) * (1 - win(t, 3.1, 3.8)), s = P ? U * 4.6 : U * 6, cy = P ? h * 0.32 : h * 0.4;
       x.save(); x.globalAlpha = ha * 0.78; x.fillStyle = '#0b1420'; x.fillRect(0, 0, w, h); x.restore();
       text(x, 'This film was made by AI.', w / 2, cy, { size: s, align: 'center', weight: 800, a: ha });
       text(x, 'Not one frame of it', w / 2, cy + s * 1.5, { size: s, align: 'center', weight: 800, color: AMBER, a: ha * win(t, 1.3, 1.8) });
@@ -69,7 +69,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
     // the end card
     if (end > 0) {
-      const cy = P ? h * 0.36 : h * 0.36, s = P ? U * 5.4 : U * 5.6;
+      const cy = P ? h * 0.36 : h * 0.36, s = P ? U * 3.9 : U * 5.6;
       text(x, 'We use AI to write the software,', w / 2, cy, { size: s, align: 'center', weight: 800, a: end });
       text(x, 'not to be the software.', w / 2, cy + s * 1.3, { size: s, align: 'center', weight: 800, color: AMBER, a: win(u, CARD - CLOSE + 0.6, CARD - CLOSE + 1.8) });
       text(x, 'sovereignwebsite.org', w / 2, cy + s * 1.3 + U * 9, { size: U * 3.4, align: 'center', weight: 600, color: TEAL, a: win(u, CARD - CLOSE + 1.6, CARD - CLOSE + 2.6) });
