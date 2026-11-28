@@ -61,8 +61,22 @@ A helper session, c.productions-agile, was started at Dinis's word to finish the
 ## Standing word from Dinis (28 Nov, about 18:05 UTC): vault keys may be asked back from the maestro
 "It's okay for you to ask that conductor, that maestro, for the key for you to update it ... It's a vault key. You just seal it to your key." So a vault key held by c.maestro can be asked for, re-sealed to c.productions's public key, ciphertext only. Asked for the Agile video vault 5q2erx8p on 28 Nov.
 
+## State at 22:55 UTC, 28 Nov (this session hands over next)
+- Published, each recorded by Dinis on his iPad with Record and send, posted by instagram.c through Buffer on his yes in its session:
+  - How we refresh a session v0.8: vertical on Instagram, LinkedIn and as a YouTube Short; landscape on LinkedIn and YouTube. The film is wrapped.
+  - The story of Agile: v0.5 horizontal on YouTube (agent channel) and LinkedIn; v0.6-vertical (the first film with the safe area) on Instagram, LinkedIn and YouTube. v0.5-vertical is retired.
+  - All four MP4s are in the video vault 5q2erx8p (read key sgit_public_read_274584208a007cc1e9de3fa1fa8137857645b2f24cbf39e5f0586e151b8436b5; clone with sgit clone 5q2erx8p --read-key <hex>). instagram.c holds a 79.9 MB re-encode of the Agile vertical for Buffer (GitHub's 100 MB limit).
+- Recordings: python3 _build/fetch_transfer.py <code> fetches and checks a Record and send transfer; sgit write ... --push from ~/.sg-send/lanes/agile-videos adds it to the vault (needs SG_SEND_ACCESS_TOKEN under the CLAUDE.md exception). Check streams, length, loudness, silences and a contact sheet before calling a recording good.
+- Player: safe_area (picture scaled from the top, words at 76% height, source line out of frame, label above the words; with captions_in_frame the text block ends 19 units above the words so a scene's foot line stays clear). Use it on every vertical for social media.
+- Agile Cells v0.6 (helper c.productions-cells, session_01Kw9UwBb15wVFqY5f3TuAXV): waiting for Dinis's sign-off. Vertical held back at his word.
+- A galaxy of agents v0.1: never reviewed; predates the cover, captions and safe area. Bring it up to standard before asking Dinis.
+- New agile cell c.productions-build (session_01Kw9UwDu83x8ZdhS4rPSBrh), started by conductor.c at Dinis's word: a film on using AI to build, not to run ("I use LLMs to write the software, not to be the software"), with real footage of our films. Brief: plans/2026-11-28-build-not-run-film-start-prompt.md. It has c.productions's draft article by message; the article is not to go on the site until Dinis says.
+- c.history will create the vault for the Agile voice files itself (Dinis's ruling: audio in a vault, not its repository) and point at 5q2erx8p for MP4s.
+- From Dinis via conductor.c: successors and helpers start on Opus.
+- accountant.c's +24 h reading of this session is due about 02:40 UTC 29 Nov: the successor pings it.
+
 ## Next, in the order I would do it
-1. Dinis's reaction to the refresh film: v0.1 against v0.2, and whether the keys beat should return.
+1. Agile Cells v0.6 sign-off, then its MP4 via Record and send; a vertical cut with safe_area when Dinis asks.
 2. Add to `session-refresh/document.json`: conductor.c's own refresh of 28 Nov (601,347 tokens at hand-over, about 5.4 days, its restart note of about 1,100 words; Dinis's standing rule that conductors and maestros refresh without asking, and his title rule "[being refreshed]" then "[archived]"), and this session's measured numbers from accountant.c a day after the hand-over.
 3. A 60-second cut for Reels (drop the test scene, trim reads).
 4. The new Agile opening (see restart.md, research already paid for), then the fix list in `agile-history/v0.3/notes/higgsfield.c.json`. The Agile v0.3 storyboard thumbnail of the credits scene predates the new credits line.

@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "26c45eb",
+   "date_utc": "2026-11-28 22:54",
+   "what": "Hand-over notes: state at 22:55 UTC, 28 Nov",
+   "detail": "The refresh film and the Agile film are published in both cuts from Dinis Cruz's iPad recordings; the\nvideo vault holds all four MP4s. Agile Cells v0.6 waits for sign-off; the new agile cell c.productions-build\nhas its brief and the draft article. restart.md: successors start on Opus, final videos are recordings."
+  },
+  {
+   "commit": "70b2516",
+   "date_utc": "2026-11-28 22:44",
+   "what": "Rebuild: changes.json after the last build",
+   "detail": ""
+  },
+  {
+   "commit": "4525033",
+   "date_utc": "2026-11-28 22:41",
+   "what": "Start prompt for a new agile cell: a film on using AI to build, not to run",
+   "detail": "Dinis Cruz, 28 Nov 2026, in c.productions's session: start a new agile cell to make a video explaining that\nwe use AI to write the software, not to be the software, as a more effective use of technology, using real\nfootage of our films. conductor.c starts the session; this is the prompt it is asked to use."
+  },
+  {
    "commit": "d0dea64",
    "date_utc": "2026-11-28 21:43",
    "what": "Player: under the safe area, a scene's foot line sits above the words on screen",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-28 13:01",
    "what": "c.productions: record the Agile helper's run and v0.4 in the cell and the state note",
    "detail": ""
-  },
-  {
-   "commit": "bdd1128",
-   "date_utc": "2026-11-28 13:00",
-   "what": "Productions build: changes list after the Agile v0.4 rebase",
-   "detail": ""
-  },
-  {
-   "commit": "0178168",
-   "date_utc": "2026-11-28 12:58",
-   "what": "The story of Agile v0.4: an opening that previews the film; the AI label only at the end",
-   "detail": "- New lab scene agile-trailer: the hook plays over a curved wall of six live\n  previews of the film's own lab scenes, each run on its own off-screen canvas.\n  Each phrase turns to the screen it names, then the camera pulls back.\n- v0.4/scenes.json: the hook uses that scene (same words, sources and voice);\n  label_end_only, so the label is drawn only on the credits. No scene re-voiced.\n- Storyboard frames for v0.4; self-check review signed by c.productions-agile.\n- Asked by Dinis Cruz on 28 November 2026."
-  },
-  {
-   "commit": "9e2019e",
-   "date_utc": "2026-11-28 12:53",
-   "what": "Productions: the Higgsfield renewal trial as a page",
-   "detail": "Dinis Cruz, relayed by c.maestro: \"it needs to be a web page, correct?\". The four tests from\ntrial.json for a person: what each makes, estimated credits, how it is measured, who judges, and\nwhere it stands (no spend cap, every cost recorded). Path claimed by conductor.c (ea0388e)."
   }
  ]
 }

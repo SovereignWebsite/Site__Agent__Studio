@@ -10,6 +10,11 @@ If this session ends, a new one starts from these files, not from memory. To sta
 3. Run `python3 site/productions/_build/build.py`, then `bash tools/check.sh`, before any push. Push to dev only.
 4. Make your own signing key (`tools/setup-signing.sh`) and publish it before your first commit. Never reuse mine.
 
+## Since 28 Nov evening
+- Successors and helpers start on Opus (Dinis, via conductor.c). Sessions are started by conductor.c on Dinis's word, never by c.productions.
+- Final videos are Dinis's own iPad recordings (Record and send), not renders here. See now.md for fetching, checking and the video vault.
+- Read the "State at 22:55 UTC, 28 Nov" section of now.md first: it supersedes the older state sections.
+
 ## What dies with a session (learnt at the hand-over of 28 Nov 2026)
 
 These exist only in the running session's container. Their values are written nowhere.
