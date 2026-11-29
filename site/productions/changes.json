@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0feb234",
+   "date_utc": "2026-11-29 23:04",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "c2f6b98",
    "date_utc": "2026-11-29 23:04",
    "what": "newsreel v0.4: the voice in sync with the pictures (one scene per spoken line, at the picture's own cue), slower voice (1.15), player 2",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 21:34",
    "what": "crm-for-cells: Issues-FS and Email-FS lite worded as built to run, not in use, until confirmed",
    "detail": ""
-  },
-  {
-   "commit": "43f182b",
-   "date_utc": "2026-11-29 21:34",
-   "what": "sgit: film 1 treatment v2.3 and the horizontal cover redrawn",
-   "detail": "\"encrypted data\", not \"scrambled data\" (c.sgit, S2); design.c's geometry\nfor the horizontal cover: top 10% and bottom fifth clear."
   }
  ]
 }
