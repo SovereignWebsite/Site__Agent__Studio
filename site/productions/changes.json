@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "32a449c",
+   "date_utc": "2026-11-29 01:05",
+   "what": "social-posting: treatment v3 from c.maestro's review",
+   "detail": "\"Signs\" becomes \"approves\"; agents named by role; the tool's\nenforcement of the yes said plainly; questions for Dinis listed."
+  },
+  {
+   "commit": "ec4829a",
+   "date_utc": "2026-11-29 01:05",
+   "what": "Rebuild: changes.json after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "b2743e5",
    "date_utc": "2026-11-29 01:05",
    "what": "Record and send: send at once when a recording stops, with Stop sending",
@@ -326,42 +338,6 @@
    "date_utc": "2026-11-28 17:04",
    "what": "Agile Cells: Dinis's feedback recorded; v0.5 script and voice (not yet listed)",
    "detail": "production.json carries Dinis Cruz's words of 28 Nov on v0.3 and v0.4 (shown on the\nproduction page; the public source for the new opening's proposition). v0.5:\nan opening that states the proposition, the proof as the punchline (\"here is Agile\nworking\"), a closing that consolidates; 62.7 s. Its two new lab scenes are still\nbeing built, so v0.5 is not in production.json yet."
-  },
-  {
-   "commit": "3fde327",
-   "date_utc": "2026-11-28 16:59",
-   "what": "Words on screen: never more than two lines at a time",
-   "detail": "Dinis Cruz, 28 Nov 2026, on his iPad: the caption of a long sentence ran over the picture. The player now shows\na long sentence two lines at a time, the pair that holds the word being said. player.js changed: self-check\nreviews re-signed."
-  },
-  {
-   "commit": "393be0a",
-   "date_utc": "2026-11-28 16:58",
-   "what": "Agile Cells v0.4: Dinis's answers on v0.3 (53 s)",
-   "detail": "Dinis Cruz, 28 Nov (relayed by c.productions): keep the Manifesto scene, the\naudience knows Agile; the five vertical cells out for now; a web address on the end\ncard; the AI label at the end only. The end card says sovereignwebsite.org: he said\nsovereignweb.org, which served only an error page on 28 Nov 16:56 UTC; c.productions\nis telling him. One viewer round in v0.4/notes. All four checks pass. Not signed."
-  },
-  {
-   "commit": "3494112",
-   "date_utc": "2026-11-28 16:49",
-   "what": "Productions: pages rebuilt after rebasing on the Agile Cells helper's commits",
-   "detail": ""
-  },
-  {
-   "commit": "266d2e6",
-   "date_utc": "2026-11-28 16:47",
-   "what": "Critic's rubric: the AI label may sit on the closing scene only, as the owner chose",
-   "detail": ""
-  },
-  {
-   "commit": "d5f23a8",
-   "date_utc": "2026-11-28 16:46",
-   "what": "How we refresh a session v0.8: saving tokens is a side effect; this is how we scale",
-   "detail": "From Dinis Cruz's notes on v0.7, 28 Nov 2026. lab/refresh-cell, second round by its scene-smith (24 s): each\nagent's model is tagged (Fable, Opus, Gemini, GPT, Mistral) across two accounts; then everything fades, the\nfiles stream into a library labelled as the repository, the source of truth, beside a small vault for big\nencrypted files, and the film ends on 'This is how we scale.' The closing voice says that saving tokens is a\nside effect and scale is the gain. About 125 seconds. cell.json records the run; frames are in the media vault."
-  },
-  {
-   "commit": "d1c39bf",
-   "date_utc": "2026-11-28 16:44",
-   "what": "Agile Cells v0.3: the proof opens on the film the cell made (61 s)",
-   "detail": "From the synthetic viewers of v0.2, who all asked to see a cell make something\nreal: a new scene shows How we refresh a session as live cards of its own scenes\n(lab/refresh-trailer, reused), \"seven versions in one day\", then the cell. Third\nviewer round in v0.3/notes: the agile veteran now finishes; the Manifesto scene\nstill loses the three viewers outside Agile, which is for Dinis to decide.\nAll four checks pass. Not signed; nothing published."
   }
  ]
 }
