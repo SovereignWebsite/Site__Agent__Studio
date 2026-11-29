@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "87b2cd0",
+   "date_utc": "2026-11-29 12:58",
+   "what": "embed: cover with links to the post and the live film; build-not-run MP4s removed; decision records",
+   "detail": "At Dinis Cruz's word, 29 Nov: the two build-not-run recordings (42 MB) leave\nthe site; the embed shows the cover and links to the YouTube post and to the\nfilm drawn live by code (no YouTube player: it would set cookies and track).\nthree.js recorded as an exception to the 500 KB rule; a second player for\nnew films agreed; published posts stay as learnings."
+  },
+  {
    "commit": "1d34e64",
    "date_utc": "2026-11-29 12:55",
    "what": "newsreel: the journalist's notes on mock-up 1 applied; script v0.2",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 11:34",
    "what": "productions: not-an-ai-video cell plan and brief, copied from journalist@newsroom",
    "detail": "From SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__not-an-ai-video-cell.md,\nbrief__not-an-ai-video.md), written by journalist@newsroom (writer-13), at\nconductor.c's request. The brief is verbatim. In the plan, an outside\ncollaborator's name is held back (three places), as no consent is on record."
-  },
-  {
-   "commit": "4618502",
-   "date_utc": "2026-11-29 11:06",
-   "what": "social-posting v0.4: 0.6 s of clean cover first, for the posts' thumbnail frame",
-   "detail": ""
   }
  ]
 }
