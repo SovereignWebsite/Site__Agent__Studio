@@ -1,8 +1,8 @@
 {
- "about": "Kanban board of sprint S1, made from backlog.json by the film lead.",
- "updated": "2026-11-29T17:20Z",
+ "about": "Kanban board of sprint S1, made from backlog.json by the film lead (columns from the operating model, section 8).",
+ "updated": "2026-11-29T16:40Z",
  "columns": {
-  "backlog": [
+  "to-do": [
    "B7",
    "B8",
    "B9",
@@ -12,25 +12,24 @@
    "B14",
    "B16"
   ],
-  "ready": [],
-  "in-progress": [
+  "doing": [
    "B3",
    "B4",
    "B5"
   ],
-  "review": [
-   "B1",
-   "B2"
-  ],
-  "done": [
-   "B6"
-  ],
-  "blocked": [
+  "review": [],
+  "waiting-on-owner": [
    "B12",
    "B15"
+  ],
+  "done": [
+   "B1",
+   "B2",
+   "B6"
   ]
  },
  "wip_limit": {
-  "in-progress": 3
+  "doing": 3,
+  "review": 3
  }
 }

@@ -1,5 +1,5 @@
 {
- "about": "The sprint backlog of the SSC folk heritage film cell, kept by the film lead. Status: backlog, ready, in-progress, review, done, blocked.",
+ "about": "The sprint backlog of the SSC folk heritage film cell, ordered, with acceptance criteria (done_when). Status columns follow the operating model, section 8: to-do, doing, review, waiting-on-owner, done.",
  "sprint": {
   "id": "S1",
   "goal": "A first voiced version (v0.1, then v0.2 after one round) for Dinis Cruz, made by the studio's full workflow.",
@@ -11,7 +11,7 @@
    "title": "Brief written and signed off by the cell",
    "where": "brief.md",
    "owner": "c.productions-ssc",
-   "status": "review",
+   "status": "done",
    "done_when": "Signed off by design.c, the journalist and c.maestro, then Dinis"
   },
   {
@@ -19,7 +19,7 @@
    "title": "Treatment: script, storyboard and sources, signed off",
    "where": "treatment.md",
    "owner": "c.productions-ssc",
-   "status": "review",
+   "status": "done",
    "done_when": "Every line sourced; card rules kept; signed off"
   },
   {
@@ -27,7 +27,7 @@
    "title": "Scene: cover and close (ssc-open)",
    "where": "lab/ssc-open",
    "owner": "scene-smith",
-   "status": "in-progress",
+   "status": "doing",
    "done_when": "Both formats; frames looked at; no Math.random, Date or fetch"
   },
   {
@@ -35,7 +35,7 @@
    "title": "Scene: the bena and Kushan Gaan (ssc-bena)",
    "where": "lab/ssc-bena",
    "owner": "scene-smith",
-   "status": "in-progress",
+   "status": "doing",
    "done_when": "Performers as lights; labels readable at phone size"
   },
   {
@@ -43,7 +43,7 @@
    "title": "Scene: Oi Nitom across the fields (ssc-fields)",
    "where": "lab/ssc-fields",
    "owner": "scene-smith",
-   "status": "in-progress",
+   "status": "doing",
    "done_when": "No ritual elements; February sowing shown"
   },
   {
@@ -59,7 +59,7 @@
    "title": "Assemble v0.1 vertical and build the site",
    "where": "v0.1/scenes.json",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Site check passes; 7 to 10 frames per block"
   },
   {
@@ -67,7 +67,7 @@
    "title": "Screenshot round 1: cell, critic, synthetic viewers",
    "where": "v0.1/reviews",
    "owner": "cell",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Notes per frame recorded; answered"
   },
   {
@@ -75,7 +75,7 @@
    "title": "Design pass by design.c",
    "where": "design.md",
    "owner": "design.c",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Notes applied or answered"
   },
   {
@@ -83,7 +83,7 @@
    "title": "v0.2 from the round's notes",
    "where": "v0.2",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Cell signs off"
   },
   {
@@ -91,7 +91,7 @@
    "title": "Landscape cut 1280x720",
    "where": "v0.2-horizontal",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Frames round passes"
   },
   {
@@ -99,7 +99,7 @@
    "title": "Pronunciation check by the requester or his adviser",
    "where": "pronunciation.md",
    "owner": "requester",
-   "status": "blocked",
+   "status": "waiting-on-owner",
    "done_when": "Every name checked; say fields set; re-voiced"
   },
   {
@@ -107,7 +107,7 @@
    "title": "Definition of done check",
    "where": "done.md",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Sources, honesty, privacy, readability, files under 2 MB"
   },
   {
@@ -115,7 +115,7 @@
    "title": "Render MP4 and send to Dinis through SG/Send",
    "where": "release",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "Dinis's recording received through SG/Send"
   },
   {
@@ -123,7 +123,7 @@
    "title": "Move the cell to the cell repository with FORKING.md",
    "where": "AgileCell__Video__SSC-Folk-Heritage",
    "owner": "c.productions-ssc",
-   "status": "blocked",
+   "status": "waiting-on-owner",
    "done_when": "Repository exists (factory.c); nothing depends on our secrets"
   },
   {
@@ -131,7 +131,7 @@
    "title": "Final video as a GitHub Release of the cell repository",
    "where": "release",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "to-do",
    "done_when": "After Dinis's approval"
   }
  ]
