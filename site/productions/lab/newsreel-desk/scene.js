@@ -1,32 +1,34 @@
-// The desk, mock-up 1 of the PrompTugal.news newsreel (setting A): the cold open and story 1, about 20 seconds.
-// [0,4] cold open: a dark studio. The PrompTugal.news mark lands, "The latest · Sunday 29 November 2026" under it,
-// the studio lights come up while the synthetic presenter straightens his tie, and the mark settles into its corner.
-// The ticker runs the three real headlines. At 4 s one amber bar wipes across into the desk shot.
-// [4,20] the desk: Duarte (the library's 'anchor') reads story 1 with mouth shapes from approximate cues (no audio).
-// The video wall behind him shows the article as a page drawn in code, panning slowly. The lower-third slides in.
-// From 12 s he turns to the wall and the fact panel comes out of it: the call closed on 12 November, today is
-// 29 November, selection is expected early 2027; the line fills to today and waits, dashed, for the decision.
-// The camera pushes in slowly from the cut to the end of the story. The ticker leaves the gigafactory headline out
-// while the story is being told. "synthetic presenter · voice made by AI" is on screen in every frame, and the
-// library's own label is kept.
+// The desk, mock-up 1 of the PrompTugal.news newsreel (setting A): a cover, the ident and story 1, 20 seconds. v0.2.
+// [0,0.5] the cover, held still: "The EU will back up to 7 AI gigafactories" over seven slots, one aimed at by an amber
+// "Iberian bid" chip; the bug and the AI label. [0.5,0.8] one amber bar wipes it into the ident.
+// [0.8,2.6] the ident: the mark lands, "The latest · Sunday 29 November 2026", the studio lights come up while the
+// synthetic presenter straightens his tie, the wall switches on, the mark settles into its corner. [2.6,2.9] the wipe.
+// [2.9,7.5] the desk: Duarte (the library's 'anchor') opens story 1 with an open-palmed gesture; the wall behind him
+// shows the article, drawn in code; the lower-third slides in. [7.5,14.8] the stakes: a cut, he turns to the wall and
+// the stakes come out of it: up to seven EU AI gigafactories, the Iberian bid aiming at one of them, Portugal's money,
+// and the two caveats. [14.8,20] the timeline: call closed 12 November, today 29 November, selection early 2027, the
+// dashed line still waiting, the ring pulsing once at the end. The sources sit under the panel.
 // Uses the PrompTugal.news presenters library 0.1.0 (./presenters-0.1.0, Apache-2.0) driving its Stage and Director on
 // the lab's canvas. A lab scene component (see ../harness.js). render(t) is a pure function of t. Apache-2.0.
 
 import { Stage, Director, loadData, LABEL } from './presenters-0.1.0/presenters.js';
 
+const ART = 'https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html';
 export const meta = {
   id: 'newsreel-desk',
-  title: 'PrompTugal.news, the desk: the open and story 1',
-  beat: 'The mark lands and the studio comes up; at the desk a synthetic presenter reads the gigafactory story while the article sits on the wall behind him, and the facts come out of it: the call closed on 12 November, the decision waits until early 2027.',
+  title: 'PrompTugal.news, the desk: the cover, the open and story 1',
+  beat: 'The EU will back up to seven AI gigafactories and an Iberian bid is aiming at one; at the desk a synthetic presenter reads the story, the stakes come out of the wall behind him, and the timeline waits: call closed on 12 November, selection early 2027.',
   seconds: 20,
   sources: [
-    { title: "Portugal's AI gigafactory plan and where the EU call stands (PrompTugal.news, 29 Nov 2026)", url: 'https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html' },
+    { title: "Portugal's AI gigafactory plan and where the EU call stands (PrompTugal.news, 29 Nov 2026)", url: ART },
+    { title: 'Portuguese Government, 25 Jun 2026 (linked from the article)', url: ART },
+    { title: 'EuroHPC, 30 Jul 2026 (linked from the article)', url: ART },
     { title: 'PrompTugal.news feed (the ticker headlines)', url: 'https://promptugal.news/feed.xml' },
     { title: 'PrompTugal.news presenters library 0.1.0', url: 'https://bulletins.promptugal.news/lib/presenters/' },
   ],
 };
 
-const NAVY = '#0b1420', NAVY2 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5', DIM = '#8fa3b8';
+const NAVY = '#0b1420', NAVY2 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5', SOFT = '#b8c6d4';
 const FONT = 'Inter, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif';
 const SERIF = 'Georgia, "DejaVu Serif", "Liberation Serif", serif';
 
@@ -38,10 +40,17 @@ const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the l
 const AI_LABEL = 'synthetic presenter · voice made by AI';
 const LIB_LABEL = '1 ' + LABEL + ' · made by code, no real person';   // the library's own corner label, kept
 const CLOCK = 'LISBON 13:00 · LONDON 13:00';
+const COVER = 'The EU will back up to 7 AI gigafactories';
+const STAKES = {
+  head: 'Up to 7 AI gigafactories for the EU', bid: 'Iberian bid: Portugal and Spain',
+  money: 'Portugal: up to €200 million in computing time, matched by EuroHPC',
+  c1: "The government's figures, not checked", c2: 'Not confirmed: whether the bid was submitted',
+};
+const SOURCES = 'Sources: Portuguese Government, 25 Jun 2026; EuroHPC, 30 Jul 2026; via PrompTugal.news';
 
 // timings, seconds
-const T_MARK = [0.25, 1.1], T_LINE = 1.0, T_LIGHTS = [1.2, 3.0], T_SETTLE = [3.15, 3.8], T_WIPE = [3.85, 4.15];
-const T_LOWER = 5.0, T_FACT = 12.0, SECONDS = 20;
+const T_COVER = 0.5, W_COVER = [0.5, 0.8], T_MARK = [0.8, 1.35], T_LINE = 1.15, T_LIGHTS = [0.9, 2.2], T_SCREEN = 1.9;
+const T_SETTLE = [2.15, 2.55], T_WIPE = [2.6, 2.9], T_DESK = 2.75, T_LOWER = 3.6, T_CUT = 7.5, T_STAKES = 7.6, T_TL = 14.8, SECONDS = 20;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -60,31 +69,37 @@ function mouthCues(text, seconds) {
   const onset = (ch) => ('mbp'.includes(ch) ? 'A' : 'fv'.includes(ch) ? 'G' : ch === 'l' ? 'H' : ch === 'w' ? 'F' : 'B');
   for (const tok of text.toLowerCase().split(/(\s+|[,.])/)) {
     if (!tok) continue;
-    if (tok === ',' ) { push('X', 0.22); continue; } if (tok === '.') { push('X', 0.38); continue; } if (/^\s+$/.test(tok)) { push('B', 0.03); continue; }
+    if (tok === ',') { push('X', 0.22); continue; } if (tok === '.') { push('X', 0.38); continue; } if (/^\s+$/.test(tok)) { push('B', 0.03); continue; }
     const syl = tok.match(/[^aeiouy]*[aeiouy]+/g) || [tok];
     for (const s of syl) { const c = s.match(/^[^aeiouy]+/); if (c) push(onset(c[0][c[0].length - 1]), 0.06); push(vowel(s.replace(/^[^aeiouy]+/, '')[0]), 0.12); }
   }
   const k = seconds / t; for (const c of out) { c.start *= k; c.end *= k; }
   out.push({ start: seconds, end: seconds + 5, value: 'X' }); return { mouthCues: out };
 }
-const LINE1 = "Portugal's bid for an EU AI gigafactory. In June, the government said Portugal would join an Iberian bid.";
-const LINE2 = 'The EuroHPC call closed on the twelfth of November, and a decision is expected in early twenty twenty-seven.';
-const SAY = [[4.45, 11.55, 's1', LINE1], [12.35, 19.3, 's2', LINE2]];
+// script.md, story 1, split where the pictures change
+const SAY = [
+  [3.15, 6.5, 's1a', "Portugal's bid for an EU AI gigafactory."],
+  [8.6, 12.3, 's1b', 'In June, the government said Portugal would join an Iberian bid.'],
+  [14.95, 19.25, 's2', 'The EuroHPC call closed on the twelfth of November, and a decision is expected in early twenty twenty-seven.'],
+];
 
 // camera shots: [pos, look, fov]
 const SHOTS = {
   land: { cold0: [[0.3, 3.0, 12.0], [-0.3, 1.45, -1.5], 36], cold1: [[0.15, 2.65, 10.6], [-0.3, 1.4, -1.5], 36],
-    desk0: [[0.22, 1.6, 4.15], [-0.18, 1.4, -1.2], 30], desk1: [[0.36, 1.6, 3.8], [-0.06, 1.42, -1.2], 30] },
+    a0: [[0.22, 1.6, 4.15], [-0.18, 1.4, -1.2], 30], a1: [[0.3, 1.6, 3.9], [-0.1, 1.41, -1.2], 30],
+    b0: [[-0.35, 1.56, 3.75], [-0.6, 1.46, -1.2], 30], b1: [[-0.25, 1.56, 3.45], [-0.5, 1.47, -1.2], 30] },
   port: { cold0: [[0.4, 3.2, 15.5], [0.3, 2.0, -1.5], 54], cold1: [[0.4, 2.9, 13.8], [0.3, 1.95, -1.5], 54],
-    desk0: [[0.72, 1.95, 5.0], [0.7, 2.15, -1.0], 50], desk1: [[0.74, 1.95, 4.6], [0.72, 2.2, -1.0], 50] },
+    a0: [[0.72, 1.95, 5.0], [0.7, 2.15, -1.0], 50], a1: [[0.73, 1.95, 4.75], [0.71, 2.18, -1.0], 50],
+    b0: [[0.95, 1.55, 5.6], [0.72, 2.45, -1.0], 50], b1: [[0.93, 1.58, 5.2], [0.72, 2.5, -1.0], 50] },
 };
+const WALL = { land: { pos: [-1.3, 1.56, -2.6], rotY: 0.16 }, port: { pos: [0.6, 3.15, -2.6], rotY: 0 } };
 
 export async function create({ canvas, THREE, reduced }) {
   const data = await loadData();
-  try { await Promise.all(['700 80px Inter', '600 32px Inter', '500 24px Inter'].map((f) => document.fonts.load(f))); } catch (e) { /* system fallback */ }
+  try { await Promise.all(['800 80px Inter', '700 32px Inter', '600 32px Inter', '500 24px Inter'].map((f) => document.fonts.load(f))); } catch (e) { /* system fallback */ }
   const spec = { ...data.characters.presenters.find((p) => p.id === 'anchor'), slot: [0.75, -0.25] };
   const stage = new Stage(canvas, [spec], { set: false, flat: true, background: NAVY });
-  const renderer = stage.renderer, scene = stage.scene, anchor = stage.byId.anchor;
+  const renderer = stage.renderer, scene = stage.scene;
   const disposables = [], keep = (x) => { disposables.push(x); return x; };
   const rand = mulberry32(20261129);
 
@@ -93,24 +108,31 @@ export async function create({ canvas, THREE, reduced }) {
   scene.traverse((o) => { if (o.isLight) lights.push({ o, base: o.intensity }); });
   for (const l of lights) { if (l.o.isHemisphereLight) { l.o.color.set('#c9d6ea'); l.o.groundColor.set('#1a1a22'); } else if (l.o.position.z > 0 && l.o.position.x < 0) l.o.color.set('#ffe2b0'); else if (l.o.position.z < 0) l.o.color.set(TEAL); }
 
-  // speech and the presenter's own beats
+  // speech and the presenter's own beats. Two directors: in portrait the wall is above him, so he points up at it.
   const tracks = {}; for (const [a, b, id, text] of SAY) tracks[id] = mouthCues(text, b - a);
-  const cues = [
-    { t: 2.1, who: 'anchor', do: 'straightenTie' },          // readying himself while the lights come up
-    { t: 3.9, who: 'anchor', do: 'look', dir: 'camera' },
-    { t: 4.2, who: 'anchor', do: 'expression', name: 'smile', dur: 1.2 },
+  const wallC = (o) => { const w = WALL[o].pos; return [w[0], w[1], w[2]]; };
+  const common = [
+    { t: 0.9, who: 'anchor', do: 'straightenTie', dur: 1.8 },  // readying himself while the lights come up
+    { t: 2.7, who: 'anchor', do: 'look', dir: 'camera' },
+    { t: 2.9, who: 'anchor', do: 'expression', name: 'smile', dur: 1.0 },
     ...SAY.map(([a, b, id]) => ({ t: a, who: 'anchor', do: 'speak', track: id, dur: b - a })),
-    { t: 6.2, who: 'anchor', do: 'nod', amount: 0.6 },
-    { t: 9.3, who: 'anchor', do: 'nod', amount: 0.5 },
-    { t: 11.6, who: 'anchor', do: 'look', dir: 'content' },  // to the wall, where the facts come from
-    { t: 11.85, who: 'anchor', do: 'present', dur: 2.4 },
-    { t: 13.9, who: 'anchor', do: 'look', dir: 'camera' },
-    { t: 15.6, who: 'anchor', do: 'nod', amount: 0.5 },
-    { t: 17.4, who: 'anchor', do: 'expression', name: 'concerned', dur: 1.8 },
-    { t: 19.35, who: 'anchor', do: 'nod', amount: 0.7 },
-  ].sort((a, b) => a.t - b.t);
-  const chor = { duration: SECONDS, auto: { idle: true, blink: true, fidget: false }, groups: { all: ['anchor'] }, beats: [], camera: [], cues };
-  const director = new Director({ specs: [spec], moves: data.moves, chor, chars: stage.byId, tracks });
+    { t: 4.5, who: 'anchor', do: 'openPalms', dur: 2.0 },     // "an EU AI gigafactory": here it is
+    { t: 6.7, who: 'anchor', do: 'nod', amount: 0.5 },
+    { t: 9.9, who: 'anchor', do: 'look', dir: 'camera' },
+    { t: 11.2, who: 'anchor', do: 'nod', amount: 0.5 },
+    { t: 15.0, who: 'anchor', do: 'nod', amount: 0.35 },
+    { t: 17.2, who: 'anchor', do: 'expression', name: 'concerned', dur: 1.8 },
+    { t: 19.3, who: 'anchor', do: 'nod', amount: 0.7 },
+  ];
+  const own = {
+    land: [{ t: 7.3, who: 'anchor', do: 'look', dir: 'content' }, { t: 7.45, who: 'anchor', do: 'present', dur: 2.3 },
+      { t: 12.5, who: 'anchor', do: 'look', dir: 'content' }, { t: 13.9, who: 'anchor', do: 'look', dir: 'camera' }],
+    port: [{ t: 7.4, who: 'anchor', do: 'lookAt', target: wallC('port'), dur: 2.4 },
+      { t: 12.5, who: 'anchor', do: 'lookAt', target: wallC('port'), dur: 1.5 }],
+  };
+  const makeDirector = (o) => new Director({ specs: [spec], moves: data.moves, chars: stage.byId, tracks,
+    chor: { duration: SECONDS, auto: { idle: true, blink: true, fidget: false }, groups: { all: ['anchor'] }, beats: [], camera: [], cues: [...common, ...own[o]].sort((a, b) => a.t - b.t) } });
+  const directors = { land: makeDirector('land'), port: makeDirector('port') };
 
   // ---------- the set ----------
   const set = new THREE.Group(); scene.add(set);
@@ -199,6 +221,12 @@ export async function create({ canvas, THREE, reduced }) {
     vertexShader: VS, fragmentShader: 'uniform float uOn; varying vec2 vU; void main(){ vec2 p = (vU - 0.5) * vec2(1.7, 1.9); vec2 q = max(abs(p) - vec2(0.5), 0.0); float d = length(q); gl_FragColor = vec4(vec3(0.30, 0.42, 0.50) * exp(-d * d * 30.0) * 0.55 * uOn, 1.0); }' })));
   halo.position.z = -0.1; vwall.add(halo);
 
+  // when the stakes come out of it, the wall stops showing the article: a plain navy screen with seven faint slots
+  const stk = document.createElement('canvas'); stk.width = 1024; stk.height = 576;
+  { const g = stk.getContext('2d'); g.fillStyle = NAVY2; g.fillRect(0, 0, 1024, 576);
+    for (let i = 0; i < 7; i++) { g.strokeStyle = 'rgba(95,208,197,0.35)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.strokeRect(70 + i * 128, 210, 100, 156); } }
+  const stakesTex = keep(new THREE.CanvasTexture(stk)); stakesTex.colorSpace = THREE.SRGBColorSpace;
+
   // ---------- the HUD: every word, drawn on a 2D canvas each frame and laid over the 3D in one quad ----------
   const hudCv = document.createElement('canvas'), hud = hudCv.getContext('2d');
   const hudTex = keep(new THREE.CanvasTexture(hudCv)); hudTex.colorSpace = THREE.SRGBColorSpace; hudTex.minFilter = THREE.LinearFilter; hudTex.generateMipmaps = false;
@@ -212,159 +240,234 @@ export async function create({ canvas, THREE, reduced }) {
     hud.font = `${weight} ${size}px ${FONT}`; hud.fillStyle = color; hud.textAlign = align; hud.letterSpacing = spacing + 'px'; hud.fillText(s, x, y); hud.letterSpacing = '0px';
   }
   const tw = (s, size, weight, spacing = 0) => { hud.font = `${weight} ${size}px ${FONT}`; hud.letterSpacing = spacing + 'px'; const w = hud.measureText(s).width; hud.letterSpacing = '0px'; return w; };
+  const wrap = (s, size, weight, maxW) => { const out = []; let line = ''; for (const wd of s.split(' ')) { const t2 = line ? line + ' ' + wd : wd; if (line && tw(t2, size, weight) > maxW) { out.push(line); line = wd; } else line = t2; } out.push(line); return out; };
+  const rrect = (x, y, w, h, r) => { hud.beginPath(); hud.moveTo(x + r, y); hud.arcTo(x + w, y, x + w, y + h, r); hud.arcTo(x + w, y + h, x, y + h, r); hud.arcTo(x, y + h, x, y, r); hud.arcTo(x, y, x + w, y, r); hud.closePath(); };
 
-  function mark(x, y, size, alpha = 1) { // "PrompTugal.news", left baseline at x, y
-    hud.globalAlpha = alpha; hud.textBaseline = 'alphabetic';
+  function mark(x, y, size) { // "PrompTugal.news", left baseline at x, y
+    hud.textBaseline = 'alphabetic';
     const w1 = tw('PrompTugal', size, 800, -size * 0.02); txt('PrompTugal', x, y, size, 800, INK, 'left', -size * 0.02); txt('.news', x + w1, y, size, 800, AMBER, 'left', -size * 0.02);
-    hud.globalAlpha = 1; return w1 + tw('.news', size, 800, -size * 0.02);
+    return w1 + tw('.news', size, 800, -size * 0.02);
   }
 
-  function ticker(t, W, H, items, P) {
+  // tt: the ticker's own clock; lead: how far in from the label the first item starts, so it begins whole
+  function ticker(tt, W, H, items, P) {
     const bh = P.tickH, y0 = H - bh;
     hud.fillStyle = '#050a11'; hud.fillRect(0, y0, W, bh); hud.fillStyle = AMBER; hud.fillRect(0, y0, W, 2);
     const lab = 'THE LATEST', ls = P.tickS * 0.78, lw = tw(lab, ls, 800, 1.5) + 28;
     hud.save(); hud.beginPath(); hud.rect(lw, y0, W - lw, bh); hud.clip();
     const parts = items.map(([d, s]) => [d + ' · ', s]), sep = 64;
     const widths = parts.map(([d, s]) => tw(d, P.tickS, 700) + tw(s, P.tickS, 500) + sep), total = widths.reduce((a, b) => a + b, 0);
-    const speed = P.crawl; let x = lw + 24 - ((t * speed) % total); const by = y0 + bh / 2 + P.tickS * 0.36;
-    for (let rep = 0; x < W; rep++) for (let i = 0; i < parts.length && x < W; i++) {
-      const [d, s] = parts[i], dw = tw(d, P.tickS, 700);
-      txt(d, x, by, P.tickS, 700, AMBER); txt(s, x + dw, by, P.tickS, 500, INK);
-      const mx = x + widths[i] - sep / 2; hud.fillStyle = TEAL; hud.beginPath(); hud.arc(mx, y0 + bh / 2, 4, 0, Math.PI * 2); hud.fill();
+    const lead = 70, off = tt * P.crawl; let x = lw + 24 + lead - off;
+    while (x + total < lw) x += total;   // skip whole cycles that have gone by
+    const by = y0 + bh / 2 + P.tickS * 0.36;
+    for (let n = 0; x < W && n < 40; n++) {
+      const i = ((n % parts.length) + parts.length) % parts.length, [d, s] = parts[i], dw = tw(d, P.tickS, 700);
+      if (x + widths[i] > lw) { txt(d, x, by, P.tickS, 700, AMBER); txt(s, x + dw, by, P.tickS, 500, INK); const mx = x + widths[i] - sep / 2; hud.fillStyle = TEAL; hud.beginPath(); hud.arc(mx, y0 + bh / 2, 4, 0, Math.PI * 2); hud.fill(); }
       x += widths[i];
     }
     hud.restore();
     hud.fillStyle = TEAL; hud.fillRect(0, y0 + 2, lw, bh - 2); txt(lab, 14, by, ls, 800, NAVY, 'left', 1.5);
   }
 
-  function persistent(t, W, H, P, bug) {
-    // bug top left (or the landing mark when the open is still running), the AI label under it, the clock top right
-    const gr = hud.createLinearGradient(0, 0, P.portrait ? W * 0.9 : W * 0.42, 0); gr.addColorStop(0, 'rgba(5,10,17,0.72)'); gr.addColorStop(0.7, 'rgba(5,10,17,0.45)'); gr.addColorStop(1, 'rgba(5,10,17,0)');
-    hud.fillStyle = gr; hud.fillRect(0, 0, P.portrait ? W : W * 0.42, P.bugY + P.aiS * 2 + 40);
+  function persistent(W, H, P, bug) {
+    const gw = P.portrait ? W * 0.9 : W * 0.42, gr = hud.createLinearGradient(0, 0, gw, 0); gr.addColorStop(0, 'rgba(5,10,17,0.72)'); gr.addColorStop(0.7, 'rgba(5,10,17,0.45)'); gr.addColorStop(1, 'rgba(5,10,17,0)');
+    hud.fillStyle = gr; hud.fillRect(0, 0, P.portrait ? W : gw, P.bugY + P.aiS * 2 + 40);
     if (bug) mark(P.m, P.bugY, P.bugS);
     txt(AI_LABEL, P.m, P.bugY + P.aiS + 12, P.aiS, 600, INK);
-    txt(LIB_LABEL, P.m, P.bugY + P.aiS * 2 + 22, P.libS, 500, '#b8c6d4');
-    hud.textBaseline = 'alphabetic';
-    const cw = tw(CLOCK, P.clockS, 700, 1); const cx = W - P.m, cy = P.clockY;
+    txt(LIB_LABEL, P.m, P.bugY + P.aiS * 2 + 22, P.libS, 500, SOFT);
+    const cw = tw(CLOCK, P.clockS, 700, 1), cx = W - P.m, cy = P.clockY;
     hud.fillStyle = 'rgba(5,10,17,0.72)'; hud.fillRect(cx - cw - 16, cy - P.clockS - 6, cw + 32, P.clockS + 18);
     hud.fillStyle = AMBER; hud.fillRect(cx - cw - 16, cy - P.clockS - 6, 4, P.clockS + 18);
     txt(CLOCK, cx + 4, cy + 2, P.clockS, 700, INK, 'right', 1);
   }
 
+  // the stakes as a picture: seven open slots; the amber chip aims at one of them (a bid, not a win)
+  function slots(x, y, w, h, shown, chipK, label, chipS, chipY) {
+    const gap = Math.round(w * 0.022), sw = (w - gap * 6) / 7, aim = 3;
+    for (let i = 0; i < 7; i++) {
+      const k = outBack(clamp(shown - i)); if (k <= 0) continue;
+      const cx = x + i * (sw + gap) + sw / 2, cy = y + h / 2, ww = sw * k, hh = h * k;
+      const hot = i === aim && chipK > 0.5;
+      hud.fillStyle = hot ? 'rgba(255,200,87,0.12)' : 'rgba(95,208,197,0.07)'; rrect(cx - ww / 2, cy - hh / 2, ww, hh, 8); hud.fill();
+      hud.save(); hud.setLineDash([9, 7]); hud.lineWidth = 3; hud.strokeStyle = hot ? AMBER : TEAL; rrect(cx - ww / 2, cy - hh / 2, ww, hh, 8); hud.stroke(); hud.restore();
+      hud.fillStyle = hot ? 'rgba(255,200,87,0.6)' : 'rgba(95,208,197,0.45)';
+      for (let j = 0; j < 3; j++) hud.fillRect(cx - ww * 0.28, cy - hh * 0.22 + j * hh * 0.2, ww * 0.56 * k, Math.max(2, h * 0.05));
+    }
+    if (chipK <= 0) return;
+    const cw = tw(label, chipS, 700) + chipS * 1.4, ch = chipS * 1.6, ax = x + aim * (sw + gap) + sw / 2;
+    const cxL = clamp(ax - cw / 2, x, x + w - cw), yy = chipY + (1 - chipK) * 24;
+    hud.save(); hud.globalAlpha *= clamp(chipK * 1.5);
+    hud.strokeStyle = AMBER; hud.lineWidth = 3; hud.beginPath(); hud.moveTo(ax, yy); hud.lineTo(ax, y + h + 6); hud.stroke();
+    hud.fillStyle = AMBER; hud.beginPath(); hud.moveTo(ax - 8, y + h + 14); hud.lineTo(ax + 8, y + h + 14); hud.lineTo(ax, y + h + 3); hud.closePath(); hud.fill();
+    rrect(cxL, yy, cw, ch, ch / 2); hud.fill(); txt(label, cxL + chipS * 0.7, yy + ch / 2 + chipS * 0.36, chipS, 700, NAVY);
+    hud.restore();
+  }
+
+  function cover(W, H, P) {
+    const C = P.cover;
+    hud.fillStyle = 'rgba(11,20,32,0.9)'; hud.fillRect(0, 0, W, H);
+    const g = hud.createRadialGradient(W / 2, C.y + C.h * 0.55, 20, W / 2, C.y + C.h * 0.55, C.w * 0.8); g.addColorStop(0, 'rgba(255,200,87,0.10)'); g.addColorStop(1, 'rgba(255,200,87,0)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
+    const lines = wrap(COVER, C.headS, 800, C.w); let y = C.y + C.headS;
+    for (const l of lines) { txt(l, W / 2, y, C.headS, 800, INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; }
+    slots(C.x, y + C.gap - C.headS * 0.5, C.w, C.slotH, 7, 1, 'Iberian bid', C.chipS, y + C.gap - C.headS * 0.5 + C.slotH + 26);
+    const my = C.y + C.h; const mw = tw('PrompTugal.news', C.markS, 800, -C.markS * 0.02);
+    mark(W / 2 - mw / 2, my - P.aiS - 14, C.markS); txt(AI_LABEL, W / 2, my, P.aiS, 600, SOFT, 'center');
+  }
+
   function coldOpen(t, W, H, P) {
-    const k = outBack(prog(t, T_MARK[0], T_MARK[1])), s = prog(t, T_SETTLE[0], T_SETTLE[1]), e = ease(s);
+    const k = outBack(prog(t, T_MARK[0], T_MARK[1])), e = ease(prog(t, T_SETTLE[0], T_SETTLE[1]));
     const sa = (1 - e) * clamp(k * 1.4), sg = hud.createRadialGradient(W / 2, P.markY, 10, W / 2, P.markY, Math.max(W, 600) * 0.55);
     sg.addColorStop(0, `rgba(5,10,17,${0.78 * sa})`); sg.addColorStop(1, 'rgba(5,10,17,0)'); hud.fillStyle = sg; hud.fillRect(0, 0, W, H);
     const big = P.markS, size = lerp(big, P.bugS, e), mw = tw('PrompTugal.news', big, 800, -big * 0.02) * size / big;
     const x = lerp(W / 2 - mw / 2, P.m, e), y = lerp(P.markY, P.bugY, e) + (1 - k) * 40;
     hud.save(); hud.globalAlpha = clamp(k * 1.4); mark(x, y, size); hud.restore();
-    // an amber rule draws under the mark from its centre, then shrinks away as the mark settles
-    const rw = mw * sstep(prog(t, 0.7, 1.4)) * (1 - e); hud.fillStyle = AMBER; hud.fillRect(W / 2 - rw / 2, P.markY + 22, rw, 5);
-    const la = sstep(prog(t, T_LINE, T_LINE + 0.6)) * (1 - sstep(prog(t, T_SETTLE[0] - 0.2, T_SETTLE[0] + 0.25)));
+    const rw = mw * sstep(prog(t, T_MARK[0] + 0.3, T_MARK[1] + 0.3)) * (1 - e); hud.fillStyle = AMBER; hud.fillRect(W / 2 - rw / 2, P.markY + 22, rw, 5);
+    const la = sstep(prog(t, T_LINE, T_LINE + 0.4)) * (1 - sstep(prog(t, T_SETTLE[0] - 0.15, T_SETTLE[0] + 0.15)));
     hud.globalAlpha = la; txt('The latest · Sunday 29 November 2026', W / 2, P.markY + 30 + P.lineS * 1.35 + (1 - la) * 12, P.lineS, 500, INK, 'center'); hud.globalAlpha = 1;
   }
 
   function lowerThird(t, W, H, P) {
     const k = ease(prog(t, T_LOWER, T_LOWER + 0.3)); if (k <= 0) return;
-    const x = P.m, yb = P.ltBottom, h1 = P.ltS * 1.6, h2 = P.lt2S * 1.75, title = "Portugal's AI gigafactory bid", ctr = '1 of 5';
-    const w = Math.min(W - 2 * P.m, tw(title, P.ltS, 700) + tw(ctr, P.lt2S, 700) + 76);
-    hud.save(); hud.beginPath(); hud.rect(x, yb - h1 - h2 - 4, w * k, h1 + h2 + 8); hud.clip();
+    const x = P.m, yb = P.ltBottom, h1 = P.ltS * 1.55, h2 = P.lt2S * 1.7, title = "Portugal's AI gigafactory plan", ctr = '1 of 5';
+    const tW = tw(title, P.ltS, 700), cW = tw(ctr, P.lt2S, 700), avail = W - 2 * P.m, inTop = tW + cW + 76 <= avail;
+    const w = Math.min(avail, inTop ? tW + cW + 76 : tW + 40), w2 = inTop ? Math.max(tw('29 Nov · PrompTugal.news', P.lt2S, 500) + 40, w * 0.7) : w;
+    hud.save(); hud.beginPath(); hud.rect(x, yb - h1 - h2 - 4, Math.max(w, w2) * k, h1 + h2 + 8); hud.clip();
     hud.fillStyle = AMBER; hud.fillRect(x, yb - h1 - h2, w, h1);
     txt(title, x + 20, yb - h2 - h1 / 2 + P.ltS * 0.36, P.ltS, 700, NAVY);
-    hud.fillStyle = 'rgba(11,20,32,0.25)'; hud.fillRect(x + w - tw(ctr, P.lt2S, 700) - 38, yb - h2 - h1 + 8, 1.5, h1 - 16);
-    txt(ctr, x + w - 18, yb - h2 - h1 / 2 + P.lt2S * 0.36, P.lt2S, 700, NAVY, 'right');
-    hud.fillStyle = 'rgba(11,20,32,0.94)'; hud.fillRect(x, yb - h2, w * 0.78, h2);
+    hud.fillStyle = 'rgba(11,20,32,0.95)'; hud.fillRect(x, yb - h2, w2, h2);
     txt('29 Nov · PrompTugal.news', x + 20, yb - h2 / 2 + P.lt2S * 0.36, P.lt2S, 500, INK);
+    if (inTop) { hud.fillStyle = 'rgba(11,20,32,0.25)'; hud.fillRect(x + w - cW - 38, yb - h2 - h1 + 9, 1.5, h1 - 18); txt(ctr, x + w - 18, yb - h2 - h1 / 2 + P.lt2S * 0.36, P.lt2S, 700, NAVY, 'right'); }
+    else txt(ctr, x + w2 - 18, yb - h2 / 2 + P.lt2S * 0.36, P.lt2S, 700, AMBER, 'right');
     hud.restore();
   }
 
-  // the fact panel comes out of the video wall: it grows from the wall's projected rectangle into its own place
-  function factPanel(t, W, H, P, wallRect) {
-    const k = ease(prog(t, T_FACT, T_FACT + 0.55)); if (k <= 0) return;
-    const R0 = wallRect, R1 = P.fact, r = { x: lerp(R0.x, R1.x, k), y: lerp(R0.y, R1.y, k), w: lerp(R0.w, R1.w, k), h: lerp(R0.h, R1.h, k) };
+  // one panel grows out of the wall at 7.6 s: the stakes first, then (from 14.8 s) the timeline
+  function panel(t, W, H, P, wallRect) {
+    const k = ease(prog(t, T_STAKES, T_STAKES + 0.55)); if (k <= 0) return;
+    const R1 = P.panel, r = { x: lerp(wallRect.x, R1.x, k), y: lerp(wallRect.y, R1.y, k), w: lerp(wallRect.w, R1.w, k), h: lerp(wallRect.h, R1.h, k) };
     hud.save(); hud.globalAlpha = clamp(k * 2);
-    hud.fillStyle = 'rgba(11,20,32,1)'; hud.fillRect(r.x, r.y, r.w, r.h); hud.fillStyle = AMBER; hud.fillRect(r.x, r.y, 6, r.h);
+    hud.fillStyle = NAVY; hud.fillRect(r.x, r.y, r.w, r.h); hud.fillStyle = AMBER; hud.fillRect(r.x, r.y, 6, r.h);
     hud.strokeStyle = 'rgba(95,208,197,0.35)'; hud.lineWidth = 1.5; hud.strokeRect(r.x + 0.75, r.y + 0.75, r.w - 1.5, r.h - 1.5);
     hud.beginPath(); hud.rect(r.x, r.y, r.w, r.h); hud.clip();
-    const a = sstep(prog(t, T_FACT + 0.35, T_FACT + 0.8)); hud.globalAlpha = a;
-    const px = R1.x + 32, S = P.factS;
-    txt('EuroHPC, the EU’s supercomputing body', px, R1.y + 24 + S, S, 700, INK);
-    // the line: call closed (amber, past) to today (29 Nov) to selection (teal, still to come)
-    const ly = R1.y + R1.h * 0.5, x0 = px + 14, x2 = R1.x + R1.w - 46, x1 = lerp(x0, x2, P.todayAt);
-    const f1 = ease(prog(t, T_FACT + 0.9, T_FACT + 2.0)), f2 = ease(prog(t, T_FACT + 2.0, T_FACT + 3.4));
-    hud.fillStyle = 'rgba(244,241,232,0.16)'; hud.fillRect(x0, ly - 2, x2 - x0, 4);
-    hud.fillStyle = AMBER; hud.fillRect(x0, ly - 3, (x1 - x0) * f1, 6);
-    // still waiting: the dashed part crawls slowly towards the decision, it never arrives inside the scene
-    if (f2 > 0) { hud.save(); hud.strokeStyle = TEAL; hud.lineWidth = 4; hud.setLineDash([12, 10]); hud.lineDashOffset = -t * 14; hud.beginPath(); hud.moveTo(x1, ly); hud.lineTo(lerp(x1, x2, f2), ly); hud.stroke(); hud.restore(); }
-    const dot = (x, fill, col, s) => { hud.beginPath(); hud.arc(x, ly, 11 * s, 0, Math.PI * 2); if (fill) { hud.fillStyle = col; hud.fill(); } else { hud.fillStyle = NAVY; hud.fill(); hud.strokeStyle = col; hud.lineWidth = 4; hud.stroke(); } };
-    const s0 = outBack(prog(t, T_FACT + 0.7, T_FACT + 1.1)), s1 = outBack(prog(t, T_FACT + 1.9, T_FACT + 2.3)), s2 = outBack(prog(t, T_FACT + 3.2, T_FACT + 3.6));
-    if (s0 > 0) dot(x0, true, AMBER, s0);
-    if (s1 > 0) { hud.fillStyle = INK; hud.fillRect(x1 - 1.5, ly - 22 * s1, 3, 44 * s1); }
-    if (s2 > 0) dot(x2, false, TEAL, s2);
-    hud.globalAlpha = a * clamp(s0); txt('Call closed: 12 November', x0 - 12, ly - 26, P.fact2S, 600, AMBER);
-    hud.globalAlpha = a * clamp(s1); txt('29 Nov', x1, ly + 22 + P.fact3S, P.fact3S, 600, INK, 'center');
-    hud.globalAlpha = a * clamp(s2); txt('Selection expected: early 2027', x2 + 12, ly + 64 + P.fact2S, P.fact2S, 600, TEAL, 'right');
+    const px = R1.x + 32, avail = R1.w - 64, sp = P.portrait ? 1.35 : 1;
+    // the stakes
+    const out = sstep(prog(t, T_TL, T_TL + 0.35)), sA = sstep(prog(t, T_STAKES + 0.3, T_STAKES + 0.7)) * (1 - out);
+    if (sA > 0) {
+      hud.save(); hud.globalAlpha = sA; hud.translate(0, -out * 30);
+      let y = R1.y + 14 + P.headS;
+      const Q = P.gaps; txt(STAKES.head, px, y, P.headS, 700, INK); y += Q[0];
+      const sh = P.slotH, shown = clamp((t - (T_STAKES + 0.7)) / 0.15, 0, 7);
+      slots(px, y, avail, sh, shown, sstep(prog(t, T_STAKES + 2.0, T_STAKES + 2.5)), STAKES.bid, P.chipS, y + sh + Q[1]);
+      y += sh + Q[1] + P.chipS * 1.6 + Q[2];
+      const a1 = sstep(prog(t, T_STAKES + 3.0, T_STAKES + 3.4)); hud.globalAlpha = sA * a1;
+      const ml = wrap(STAKES.money, P.bodyS, 600, avail - 18), y0m = y;
+      for (const l of ml) { y += P.bodyS * Q[3]; txt(l, px + 18, y, P.bodyS, 600, INK); }
+      hud.fillStyle = AMBER; hud.fillRect(px, y0m + P.bodyS * 0.25, 5, y - y0m);
+      y += Q[2];
+      for (const [s, tA] of [[STAKES.c1, T_STAKES + 4.0], [STAKES.c2, T_STAKES + 4.8]]) {
+        hud.globalAlpha = sA * sstep(prog(t, tA, tA + 0.4));
+        wrap(s, P.noteS, 500, avail - 18).forEach((l, i) => { y += P.noteS * Q[4]; if (!i) { hud.strokeStyle = SOFT; hud.lineWidth = 2; hud.beginPath(); hud.arc(px + 6, y - P.noteS * 0.35, 5, 0, Math.PI * 2); hud.stroke(); } txt(l, px + 18, y, P.noteS, 500, SOFT); });
+      }
+      hud.restore();
+    }
+    // the timeline
+    const T0 = T_TL + 0.15, a = sstep(prog(t, T0, T0 + 0.4));
+    if (a > 0) {
+      hud.globalAlpha = a; const S = P.headS;
+      txt('EuroHPC, the EU’s supercomputing body', px, R1.y + 14 + S + (1 - a) * 20, S, 700, INK);
+      const ly = R1.y + R1.h * 0.5, x0 = px + 14, x2 = R1.x + R1.w - 46, x1 = lerp(x0, x2, 0.27);
+      const f1 = ease(prog(t, T0 + 0.6, T0 + 1.4)), f2 = ease(prog(t, T0 + 1.4, T0 + 2.8));
+      hud.fillStyle = 'rgba(244,241,232,0.16)'; hud.fillRect(x0, ly - 2, x2 - x0, 4);
+      hud.fillStyle = AMBER; hud.fillRect(x0, ly - 3, (x1 - x0) * f1, 6);
+      // still waiting: the dashed part crawls towards the decision, which does not arrive inside the scene
+      if (f2 > 0) { hud.save(); hud.strokeStyle = TEAL; hud.lineWidth = 4; hud.setLineDash([12, 10]); hud.lineDashOffset = -t * 14; hud.beginPath(); hud.moveTo(x1, ly); hud.lineTo(lerp(x1, x2, f2), ly); hud.stroke(); hud.restore(); }
+      const s0 = outBack(prog(t, T0 + 0.45, T0 + 0.8)), s1 = outBack(prog(t, T0 + 1.3, T0 + 1.65)), s2 = outBack(prog(t, T0 + 2.6, T0 + 2.95));
+      if (s0 > 0) { hud.beginPath(); hud.arc(x0, ly, 11 * s0, 0, Math.PI * 2); hud.fillStyle = AMBER; hud.fill(); }
+      if (s1 > 0) { hud.fillStyle = INK; hud.fillRect(x1 - 1.5, ly - 22 * s1, 3, 44 * s1); }
+      if (s2 > 0) {
+        const pu = prog(t, 18.9, 19.6), bump = Math.sin(Math.PI * pu);
+        hud.beginPath(); hud.arc(x2, ly, 11 * s2 * (1 + 0.25 * bump), 0, Math.PI * 2); hud.fillStyle = NAVY; hud.fill(); hud.strokeStyle = TEAL; hud.lineWidth = 4; hud.stroke();
+        if (pu > 0 && pu < 1) { hud.save(); hud.globalAlpha = a * (1 - pu); hud.lineWidth = 3; hud.beginPath(); hud.arc(x2, ly, 11 + 30 * pu, 0, Math.PI * 2); hud.stroke(); hud.restore(); }
+      }
+      hud.globalAlpha = a * clamp(s0); txt('Call closed: 12 November', x0 - 12, ly - 26, P.bodyS, 600, AMBER);
+      hud.globalAlpha = a * clamp(s1); txt('29 Nov', x1, ly + 24 + P.noteS, P.noteS, 600, INK, 'center');
+      hud.globalAlpha = a * clamp(s2); txt('Selection expected: early 2027', x2 + 12, ly + 66 + P.bodyS, P.bodyS, 600, TEAL, 'right');
+    }
+    hud.restore();
+    // the sources, under the panel
+    const sa = sstep(prog(t, T_STAKES + 0.5, T_STAKES + 0.9)); if (sa <= 0) return;
+    hud.save(); hud.globalAlpha = sa; let y = R1.y + R1.h + 8;
+    const ls = wrap(SOURCES, P.srcS, 500, R1.w - 24);
+    hud.fillStyle = 'rgba(5,10,17,0.8)'; hud.fillRect(R1.x, y, R1.w, ls.length * P.srcS * 1.25 + 12);
+    for (const l of ls) { y += P.srcS * 1.25; txt(l, R1.x + 14, y - 2, P.srcS, 500, SOFT); }
     hud.restore();
   }
 
   const LAYOUT = {
     land: { portrait: false, m: 40, bugY: 68, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 58, markS: 92, markY: 330, lineS: 30,
-      tickH: 50, tickS: 26, crawl: 80, ltBottom: 612, ltS: 32, lt2S: 26, fact: { x: 40, y: 160, w: 600, h: 256 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
-      wall: { pos: [-1.3, 1.56, -2.6], rotY: 0.16 } },
-    port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 176, markS: 70, markY: 420, lineS: 28,
-      tickH: 64, tickS: 26, crawl: 80, ltBottom: 1090, ltS: 32, lt2S: 26, fact: { x: 32, y: 300, w: 656, h: 256 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
-      wall: { pos: [0.6, 3.15, -2.6], rotY: 0 } },
+      tickH: 50, tickS: 26, crawl: 80, ltBottom: 612, ltS: 34, lt2S: 26,
+      panel: { x: 40, y: 136, w: 720, h: 294 }, headS: 30, slotH: 40, chipS: 24, bodyS: 26, noteS: 24, srcS: 26, gaps: [12, 12, 8, 1.1, 1.2],
+      cover: { x: 352, y: 150, w: 576, h: 410, headS: 52, slotH: 96, chipS: 30, gap: 40, markS: 30 } },
+    port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 176, markS: 70, markY: 820, lineS: 28,
+      tickH: 64, tickS: 26, crawl: 80, ltBottom: 1090, ltS: 34, lt2S: 26,
+      panel: { x: 32, y: 214, w: 656, h: 420 }, headS: 30, slotH: 80, chipS: 26, bodyS: 28, noteS: 26, srcS: 26, gaps: [20, 22, 16, 1.2, 1.3],
+      cover: { x: 48, y: 300, w: 624, h: 680, headS: 64, slotH: 150, chipS: 34, gap: 70, markS: 34 } },
   };
 
-  const coldShot = (t, S) => { const k = sstep(Math.min(t, 4) / 4); return { pos: L3(S.cold0[0], S.cold1[0], k), look: L3(S.cold0[1], S.cold1[1], k), fov: S.cold0[2] }; };
-  const deskShot = (t, S) => { const k = ease(prog(t, 4.0, SECONDS)); return { pos: L3(S.desk0[0], S.desk1[0], k), look: L3(S.desk0[1], S.desk1[1], k), fov: lerp(S.desk0[2], S.desk1[2], k) }; };
+  const shot = (S, A, B, k) => ({ pos: L3(S[A][0], S[B][0], k), look: L3(S[A][1], S[B][1], k), fov: lerp(S[A][2], S[B][2], k) });
+  const coldShot = (t, S) => shot(S, 'cold0', 'cold1', sstep(prog(t, T_COVER, T_WIPE[1])));
+  const deskShot = (t, S) => t < T_CUT ? shot(S, 'a0', 'a1', ease(prog(t, T_DESK, T_CUT))) : shot(S, 'b0', 'b1', ease(prog(t, T_CUT, SECONDS)));
 
-  function render(t, w, h) {
-    if (reduced) t = 16;
-    t = clamp(t, 0, SECONDS);
-    const portrait = h > w, P = portrait ? LAYOUT.port : LAYOUT.land, S = portrait ? SHOTS.port : SHOTS.land;
+  function render(t0, w, h) {
+    let t = reduced ? 17 : clamp(t0, 0, SECONDS);
+    const cov = t < T_COVER; t = Math.max(t, T_COVER);   // the cover is held still: nothing moves before 0.5 s
+    const portrait = h > w, o = portrait ? 'port' : 'land', P = LAYOUT[o], S = SHOTS[o], WL = WALL[o], director = directors[o];
     stage.setSize(w, h);
     if (hudCv.width !== w || hudCv.height !== h) { hudCv.width = w; hudCv.height = h; }
-    // the studio comes up during the open
     const on = lerp(0.18, 1, sstep(prog(t, T_LIGHTS[0], T_LIGHTS[1]))); uOn.value = on;
     for (const l of lights) l.o.intensity = l.base * lerp(0.35, 1, on);
     for (const m of pillars) m.opacity = 0.15 + 0.7 * on;
-    const sOn = t < 2.55 ? 0.04 : t < 2.62 ? 0.7 : t < 2.68 ? 0.2 : 1; screenMat.color.setScalar(sOn * (1 - 0.3 * sstep(prog(t, T_FACT, T_FACT + 0.6))));
-    // the wall's page pans slowly from the headline down towards the picture
-    const scroll = lerp(0, 120, ease(prog(t, 4.2, 11.5))) + lerp(0, 520, ease(prog(t, 12.0, 13.6))) + lerp(0, 70, prog(t, 13.6, SECONDS));
-    pageTex.offset.set(0, 1 - VIS - scroll / PH);
-    vwall.position.set(...P.wall.pos); vwall.rotation.set(0, P.wall.rotY, 0);
-    floorMat.uniforms.uWall.value.set(P.wall.pos[0], P.wall.pos[2]);
+    // the wall: dark until it switches on, the article until the stakes, then a plain screen behind the panel
+    const sOn = t < T_SCREEN ? 0 : t < T_SCREEN + 0.07 ? 0.7 : t < T_SCREEN + 0.13 ? 0.2 : 1;
+    screenMat.map = t < T_STAKES + 0.3 ? pageTex : stakesTex;
+    screenMat.color.setScalar(sOn * (1 - 0.3 * sstep(prog(t, T_STAKES, T_STAKES + 0.6))));
+    pageTex.offset.set(0, 1 - VIS - lerp(0, 150, ease(prog(t, 3.0, T_CUT))) / PH);
+    vwall.position.set(...WL.pos); vwall.rotation.set(0, WL.rotY, 0);
+    floorMat.uniforms.uWall.value.set(WL.pos[0], WL.pos[2]);
 
     const f = director.frame(t);
     const inWipe = t > T_WIPE[0] && t < T_WIPE[1], wk = prog(t, T_WIPE[0], T_WIPE[1]), bar = Math.round(w * 0.14);
-    const split = Math.round(lerp(-bar, w + bar, wk)); // left of split: the desk; right: the open
+    const split = Math.max(0, Math.round(lerp(-bar, w + bar, wk)));
     if (inWipe) {
       renderer.setScissorTest(true);
-      stage.setCamera(deskShot(t, S)); renderer.setScissor(0, 0, Math.max(0, split), h); renderer.setViewport(0, 0, w, h); stage.render(f.poses, f.springs, t);
-      stage.setCamera(coldShot(t, S)); renderer.setScissor(Math.max(0, split), 0, w - Math.max(0, split), h); stage.render(f.poses, f.springs, t);
+      stage.setCamera(deskShot(t, S)); renderer.setScissor(0, 0, split, h); stage.render(f.poses, f.springs, t);
+      stage.setCamera(coldShot(t, S)); renderer.setScissor(split, 0, w - split, h); stage.render(f.poses, f.springs, t);
       renderer.setScissorTest(false);
-    } else { stage.setCamera(t < 4 ? coldShot(t, S) : deskShot(t, S)); stage.render(f.poses, f.springs, t); }
+    } else { stage.setCamera(t < T_DESK ? coldShot(t, S) : deskShot(t, S)); stage.render(f.poses, f.springs, t); }
 
     // ---- HUD ----
-    hud.setTransform(1, 0, 0, 1, 0, 0); hud.clearRect(0, 0, w, h); hud.textBaseline = 'alphabetic';
-    const drawOpen = () => { coldOpen(t, w, h, P); persistent(t, w, h, P, false); ticker(t, w, h, TICK_OPEN, P); };
+    hud.setTransform(1, 0, 0, 1, 0, 0); hud.clearRect(0, 0, w, h); hud.textBaseline = 'alphabetic'; hud.globalAlpha = 1;
+    const tickOpen = () => ticker(t - T_COVER, w, h, TICK_OPEN, P);
+    const drawCover = () => { cover(w, h, P); persistent(w, h, P, true); tickOpen(); };
+    const drawOpen = () => { coldOpen(t, w, h, P); persistent(w, h, P, false); tickOpen(); };
     const drawDesk = () => {
       stage.setCamera(deskShot(t, S)); stage.camera.updateMatrixWorld();
-      // the wall's rectangle on screen, for the fact panel to grow out of
-      const c = P.wall.pos, cr = Math.cos(P.wall.rotY), sr = Math.sin(P.wall.rotY), hx = SW / 2, hy = SH / 2;
+      const c = WL.pos, cr = Math.cos(WL.rotY), sr = Math.sin(WL.rotY), hx = SW / 2, hy = SH / 2;
       const pts = [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([a, b]) => project(c[0] + a * cr, c[1] + b, c[2] - a * sr, w, h));
       const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
       const wr = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
-      factPanel(t, w, h, P, wr); lowerThird(t, w, h, P); persistent(t, w, h, P, true); ticker(t, w, h, TICK_DESK, P);
+      panel(t, w, h, P, wr); lowerThird(t, w, h, P); persistent(w, h, P, true); ticker(t - T_WIPE[0], w, h, TICK_DESK, P);
     };
-    if (inWipe) {
-      hud.save(); hud.beginPath(); hud.rect(Math.max(0, split), 0, w, h); hud.clip(); drawOpen(); hud.restore();
-      // the 3D desk shot was drawn with the desk camera, so the HUD left of the bar is the desk's
-      hud.save(); hud.beginPath(); hud.rect(0, 0, Math.max(0, split), h); hud.clip(); drawDesk(); hud.restore();
-      // the amber bar, with a teal leading edge
-      hud.fillStyle = AMBER; hud.fillRect(split - bar, 0, bar, h); hud.fillStyle = TEAL; hud.fillRect(split - 6, 0, 6, h);
-    } else if (t < 4) drawOpen();
+    const wipeBetween = (k, left, right) => {
+      const sx = Math.max(0, Math.round(lerp(-bar, w + bar, k)));
+      hud.save(); hud.beginPath(); hud.rect(sx, 0, w, h); hud.clip(); right(); hud.restore();
+      hud.save(); hud.beginPath(); hud.rect(0, 0, sx, h); hud.clip(); left(); hud.restore();
+      hud.fillStyle = AMBER; hud.fillRect(sx - bar, 0, bar, h); hud.fillStyle = TEAL; hud.fillRect(sx - 6, 0, 6, h);
+    };
+    if (cov) drawCover();
+    else if (t < W_COVER[1]) wipeBetween(prog(t, W_COVER[0], W_COVER[1]), drawOpen, drawCover);
+    else if (inWipe) wipeBetween(wk, drawDesk, drawOpen);
+    else if (t < T_DESK) drawOpen();
     else drawDesk();
     hudTex.needsUpdate = true;
     renderer.autoClear = false; renderer.render(hudScene, hudCam); renderer.autoClear = true;
