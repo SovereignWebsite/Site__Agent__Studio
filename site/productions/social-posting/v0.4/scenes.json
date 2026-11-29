@@ -32,6 +32,28 @@
  },
  "scenes": [
   {
+   "id": "thumb",
+   "kind": "component",
+   "component": "social-cover",
+   "span": [
+    0,
+    0.05
+   ],
+   "seconds": 0.6,
+   "title": "How we publish (cover)",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "Dinis Cruz's notes of 29 November 2026: the cover and the hook.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/direction.md",
+     "title": "How we publish: Dinis Cruz's direction",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "The cover, without captions, for the posts' thumbnail."
+  },
+  {
    "id": "cover",
    "kind": "component",
    "component": "social-cover",
