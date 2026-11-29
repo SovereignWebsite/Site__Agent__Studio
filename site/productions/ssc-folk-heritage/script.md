@@ -1,4 +1,4 @@
-# One string, many fields (SSC folk heritage): script, v0.2
+# One string, many fields (SSC folk heritage): script, v0.3
 
 1. **thumb** (1 s): 
 2. **cover** (8 s): One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam.
@@ -7,6 +7,6 @@
 5. **troupe** (7 s): A comic assistant, the Dowari, answers back. The Pails sing the chorus, and drummers keep time on the khol.
 6. **river** (12 s): Far to the east, along the Brahmaputra, the Mising people sing love songs, laments and lullabies. Best known are the love songs, Oi Nitom.
 7. **sowing** (9 s): Young people sing them as they work in the fields, and dance to them at Ali-Aye-Ligang, the festival that opens the sowing of Ahu paddy each February.
-8. **workshop** (13 s): Traditions like these are the music of the North East. The Seven Sisters Conservatoire plans its second International Music Workshop in Guwahati, from the thirty-first of May to the fifth of June 2027, subject to suitable sponsorship.
+8. **workshop** (12 s): Traditions like these are part of the music of the North East. The Seven Sisters Conservatoire plans its second International Music Workshop in Guwahati, from the thirty-first of May to the fifth of June 2027, subject to suitable sponsorship.
 9. **involved** (7 s): Its page asks for ideas and offers of help. To get involved, visit seven sisters conservatoire dot org.
 10. **credits** (5 s): 

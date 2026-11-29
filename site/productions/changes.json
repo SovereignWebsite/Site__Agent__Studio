@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9396014",
+   "date_utc": "2026-11-29 17:21",
+   "what": "lab/ssc-bena: v0.3 round (26 px capitals, 'the Mul: lead singer', pill band kept dark)",
+   "detail": ""
+  },
+  {
+   "commit": "317c1de",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "411ffb4",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "cb0efe6",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9c3ee5e",
+   "date_utc": "2026-11-29 17:17",
+   "what": "ssc-folk-heritage v0.2: 'part of the music of the North East' (c.maestro), re-voiced (83.4 s)",
+   "detail": ""
+  },
+  {
+   "commit": "5c867ce",
+   "date_utc": "2026-11-29 17:16",
+   "what": "ssc-folk-heritage v0.2: built, 30 review frames",
+   "detail": ""
+  },
+  {
    "commit": "a466179",
    "date_utc": "2026-11-29 17:14",
    "what": "lab/ssc-open: v0.2 work in progress (not yet reviewed)",
@@ -325,42 +361,6 @@
    "commit": "2ff6b2b",
    "date_utc": "2026-11-29 12:46",
    "what": "newsreel: chronicle",
-   "detail": ""
-  },
-  {
-   "commit": "62880d8",
-   "date_utc": "2026-11-29 12:52",
-   "what": "pipeline: debrief v0.3 and showreel v0.4 waiting on Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "4cbae0a",
-   "date_utc": "2026-11-29 12:51",
-   "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
-   "detail": ""
-  },
-  {
-   "commit": "e71af20",
-   "date_utc": "2026-11-29 12:50",
-   "what": "dev-debriefs: cover test result (tapped first by all three viewers)",
-   "detail": ""
-  },
-  {
-   "commit": "1bd471d",
-   "date_utc": "2026-11-29 12:50",
-   "what": "Higgsfield showreel v0.4: critic and viewer filed, with the v0.5 questions",
-   "detail": ""
-  },
-  {
-   "commit": "84f94f9",
-   "date_utc": "2026-11-29 12:49",
-   "what": "dev-debriefs film-01 v0.3: cover block dd-cover (frame 0 shows the payoff), hook first; registered",
-   "detail": ""
-  },
-  {
-   "commit": "8ac6a02",
-   "date_utc": "2026-11-29 12:48",
-   "what": "productions: rebuild (menus on dev-debriefs pages, change list)",
    "detail": ""
   }
  ]

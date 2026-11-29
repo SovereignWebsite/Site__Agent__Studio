@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-folk-heritage",
  "version": "v0.2",
- "digest": "bf2b833630f0fffd6dee6b7e699f6636c1d3286792c507dd6161559b7bdac67c",
+ "digest": "624d20f5cf7d820e4c63e223ccf84dc63927506d1faa4c39f3c7c622e1aaba1d",
  "files": [
   {
    "path": "assets/player.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "ssc-folk-heritage/v0.2/scenes.json",
-   "sha256": "88fe327f7c56cb9a70a3b6b01e279959123a19258467e1c8dc012cfabf6b8f0a"
+   "sha256": "388bec91eeb86aa3691981f335c2f49de828f900d1f1df96afe27c40da897698"
   },
   {
    "path": "ssc-folk-heritage/v0.2/audio/01-cover.mp3",
@@ -38,7 +38,7 @@
   },
   {
    "path": "ssc-folk-heritage/v0.2/audio/07-workshop.mp3",
-   "sha256": "6d2446f724f715bcc467b87a77162b3cfdf5a32db32328d8c4964de277fc5ba2"
+   "sha256": "49fecdf198111d8bfc888f2ee827cefcbe568d904e4b8e5094c56790666b9b9c"
   },
   {
    "path": "ssc-folk-heritage/v0.2/audio/08-involved.mp3",
@@ -46,15 +46,15 @@
   },
   {
    "path": "lab/ssc-bena/scene.js",
-   "sha256": "8ff9373ab9a9e1fbd2ffef42ffb1477838ead9771bfd3fb96cb23d0eda2f69f2"
+   "sha256": "339883cae7e886a6562af532e54a8fc67018e6d11f1ae375c5326cd96c4c1e83"
   },
   {
    "path": "lab/ssc-fields/scene.js",
-   "sha256": "de86cdd47e42be898159e96f0052f178740e1002baa1407a1b4647c838e747fb"
+   "sha256": "da64e70d5a1f9412fbbd811be9e5a712007759b8f3d8966bc6c7454ae690ce29"
   },
   {
    "path": "lab/ssc-open/scene.js",
-   "sha256": "6114cf72d328c224986f1c655690a2cb19c0c81fa1691a583cfd4b66e21ef3d5"
+   "sha256": "ebc9b5b24290842b3bf183ad81c8c2452d7de1259c6e751a31453de62fed622d"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",
