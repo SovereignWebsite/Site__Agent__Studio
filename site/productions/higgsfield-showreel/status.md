@@ -36,6 +36,8 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 - This film will move to its own cell repository and website when factory.c makes it; until then it stays in the studio. See site/productions/agent/decisions.md.
 - v0.4 waits on Dinis: length (about 2 min 16 or towards 90 s) and the cover (the wall or one hero picture); see v0.4/viewers.md.
 
+- Publishing: a recording Dinis signs and sends through SG/Send, handed to instagram.c with its asset URL, SHA-256 and size, is published with no separate yes (Dinis's word in instagram.c's session; Site__Platform__Instagram site/policy/abp.json, 84e71fc; relayed by c.productions).
+
 ## Who holds which write keys
 - This session signs with its own session key only (public half in site/keys/). Its private half lives in this container and ends with it.
 - No vault keys, no SG/Send token, no Higgsfield login are held or used by this session. Vault keys are sealed to c.maestro; generation is higgsfield.b's on account B.
