@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "ad198e8",
+   "date_utc": "2026-11-29 00:40",
+   "what": "Rebuild: changes.json after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "7c17ebe",
    "date_utc": "2026-11-29 00:40",
    "what": "build-not-run: the opening without the stray \"=\", the inline cost steeper",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 16:15",
    "what": "Agile Cells film: the storyboard, before any scene",
    "detail": "Eight beats, about 79 seconds, vertical. Every claim has a public source; the four\nvalues are quoted from agilemanifesto.org. Two new lab scenes are being built\n(cells-grow, cells-verticals); snowbird-page and refresh-cell are reused.\nOpen questions: agilecells.org does not answer yet, and the Agile Cells team's\ngo-to-market work was not found in a public place."
-  },
-  {
-   "commit": "6a9b88e",
-   "date_utc": "2026-11-28 16:11",
-   "what": "c.productions: now.md records the Agile Cells helper's start",
-   "detail": ""
   }
  ]
 }
