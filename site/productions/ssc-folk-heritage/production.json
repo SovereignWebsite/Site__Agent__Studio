@@ -35,6 +35,18 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "The landscape cut (1280x720) of v0.3: same scenes, voice and words."
+  },
+  {
+   "version": "v0.4",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "v0.3 with the research's corrections (c.maestro): the 2027 venue is 'Guwahati or the Bodoland Territorial Region', decided at the end of February 2027; the conservatoire's wish to give living folk traditions a place, presented with the communities that keep them (preparations page, read 29 Nov 2026). 86.5 s."
+  },
+  {
+   "version": "v0.4-horizontal",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "The landscape cut of v0.4."
   }
  ],
  "rules": "Cards 1 and 2 only; card 3 is sacred and out. 'Subject to suitable sponsorship' with every workshop mention. No photos, no logos, no people drawn, no AI music. Every Rajbongshi and Mising name checked before anything is shown outside. Nothing is posted.",
@@ -65,5 +77,5 @@
  "owner_feedback": [],
  "pages": [],
  "storyboard": "treatment.md, the script and the storyboard",
- "status_note": "v0.3: for Dinis Cruz to watch. A draft: names not yet checked. Not approved; nothing published."
+ "status_note": "v0.4 being built (venue correction) for Dinis Cruz to watch in place of v0.3. A draft: names not yet checked. Not approved; nothing published."
 }

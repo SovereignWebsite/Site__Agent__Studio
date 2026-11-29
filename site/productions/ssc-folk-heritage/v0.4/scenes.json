@@ -1,0 +1,359 @@
+{
+ "id": "ssc-folk-heritage",
+ "version": "v0.4",
+ "title": "One string, many fields",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI · drawn in code · draft: names to be checked",
+ "label_end_only": false,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25
+ },
+ "from": {
+  "what": "Treatment v1 of the SSC folk heritage cell",
+  "page": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/work/c.productions-ssc/site/productions/ssc-folk-heritage/treatment.md"
+ },
+ "captions_in_frame": true,
+ "safe_area": {
+  "scale": 1,
+  "top": 0,
+  "captions": 0.76
+ },
+ "scenes": [
+  {
+   "id": "thumb",
+   "kind": "component",
+   "component": "ssc-open",
+   "span": [
+    0,
+    0.1
+   ],
+   "seconds": 0.6,
+   "title": "One string, many fields (cover)",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "The research: SSC folk heritage story cards (draft, 29 Nov 2026), the requester's working draft, cards 1 and 2 (not public in this repository).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/work/c.productions-ssc/site/productions/ssc-folk-heritage/brief.md",
+     "title": "The brief of this film",
+     "publisher": "the SSC folk heritage cell"
+    }
+   ],
+   "source_line": "Cards 1 and 2 of the research",
+   "on_screen": "One string, many fields. Two folk traditions from Assam."
+  },
+  {
+   "id": "cover",
+   "kind": "component",
+   "component": "ssc-open",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 7.82,
+   "title": "One string, many fields",
+   "narration": "One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam.",
+   "sources": [
+    {
+     "claim": "The research: SSC folk heritage story cards (draft, 29 Nov 2026), the requester's working draft, cards 1 and 2 (not public in this repository).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/work/c.productions-ssc/site/productions/ssc-folk-heritage/brief.md",
+     "title": "The brief of this film",
+     "publisher": "the SSC folk heritage cell"
+    }
+   ],
+   "source_line": "Cards 1 and 2 of the research",
+   "on_screen": "One string, many fields. Two folk traditions from Assam.",
+   "audio": "audio/01-cover.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "night",
+   "kind": "component",
+   "component": "ssc-bena",
+   "span": [
+    0,
+    9
+   ],
+   "seconds": 10.07,
+   "title": "The night drama",
+   "narration": "In western Assam, the Ramayana is not only read. In Kushan Gaan, a folk drama of the Koch-Rajbongshi people, it is sung, danced and acted.",
+   "sources": [
+    {
+     "claim": "Kushan Gaan: Rajbongshi folk drama based on the Krittivasi Ramayan; the mool or geedal narrates; the doari is the jester.",
+     "url": "https://en.wikipedia.org/wiki/Kushan_dance",
+     "title": "Kushan dance",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
+     "url": "https://arghadeepbarua.blogspot.com/2015/05/different-styles-of-folk-drama-of.html",
+     "title": "Different styles of folk drama of Goalpara",
+     "publisher": "A. Barua (2015 blog citing an Asom Sahitya Sabha paper)"
+    }
+   ],
+   "source_line": "Wikipedia; A. Barua (2015)",
+   "on_screen": "Kushan Gaan: a folk drama of the Koch-Rajbongshi people. The Ramayana: sung, danced, acted.",
+   "audio": "audio/02-night.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "string",
+   "kind": "component",
+   "component": "ssc-bena",
+   "span": [
+    9,
+    17
+   ],
+   "seconds": 11.01,
+   "title": "One string",
+   "narration": "At its centre, the lead singer, the Mul, plays the bena: a small bowed instrument with a single string. With it, the Mul leads the story.",
+   "sources": [
+    {
+     "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
+     "url": "https://arghadeepbarua.blogspot.com/2015/05/different-styles-of-folk-drama-of.html",
+     "title": "Different styles of folk drama of Goalpara",
+     "publisher": "A. Barua (2015 blog citing an Asom Sahitya Sabha paper)"
+    },
+    {
+     "claim": "Kushan Gaan: Rajbongshi folk drama based on the Krittivasi Ramayan; the mool or geedal narrates; the doari is the jester.",
+     "url": "https://en.wikipedia.org/wiki/Kushan_dance",
+     "title": "Kushan dance",
+     "publisher": "Wikipedia"
+    }
+   ],
+   "source_line": "A. Barua (2015); Wikipedia",
+   "on_screen": "The Mul: lead singer. Bena: one string, bowed.",
+   "audio": "audio/03-string.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "troupe",
+   "kind": "component",
+   "component": "ssc-bena",
+   "span": [
+    17,
+    25
+   ],
+   "seconds": 8.06,
+   "title": "The troupe",
+   "narration": "A comic assistant, the Dowari, answers back. The Pails sing the chorus, and drummers keep time on the khol.",
+   "sources": [
+    {
+     "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
+     "url": "https://arghadeepbarua.blogspot.com/2015/05/different-styles-of-folk-drama-of.html",
+     "title": "Different styles of folk drama of Goalpara",
+     "publisher": "A. Barua (2015 blog citing an Asom Sahitya Sabha paper)"
+    },
+    {
+     "claim": "Kushan Gaan: Rajbongshi folk drama based on the Krittivasi Ramayan; the mool or geedal narrates; the doari is the jester.",
+     "url": "https://en.wikipedia.org/wiki/Kushan_dance",
+     "title": "Kushan dance",
+     "publisher": "Wikipedia"
+    }
+   ],
+   "source_line": "A. Barua (2015); Wikipedia",
+   "on_screen": "Dowari: comic assistant. Pails: chorus. Khol: drum.",
+   "audio": "audio/04-troupe.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "river",
+   "kind": "component",
+   "component": "ssc-fields",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 9.57,
+   "title": "The river people",
+   "narration": "Far to the east, along the Brahmaputra, the Mising people sing love songs, laments and lullabies. Best known are the love songs, Oi Nitom.",
+   "sources": [
+    {
+     "claim": "Largest Mising populations in Dhemaji, Lakhimpur and Majuli; Oi Nitom, the most popular form of Mising folk song, sung by youths working or moving about the fields.",
+     "url": "https://en.wikipedia.org/wiki/Mising_people",
+     "title": "Mising people",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Oi Nitom, songs of love; Kaban, laments; Ko-ni-nam, lullabies; danced to at Ali Aye Ligang.",
+     "url": "https://en.wikipedia.org/wiki/Oi_Nitom",
+     "title": "Oi Nitom",
+     "publisher": "Wikipedia"
+    }
+   ],
+   "source_line": "Wikipedia",
+   "on_screen": "Mising community, along the Brahmaputra: Dhemaji, Lakhimpur, Majuli. Oi Nitom: love songs.",
+   "audio": "audio/05-river.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "sowing",
+   "kind": "component",
+   "component": "ssc-fields",
+   "span": [
+    10,
+    20
+   ],
+   "seconds": 9.1,
+   "title": "Songs at the sowing",
+   "narration": "Young people sing them as they work in the fields, and dance to them at Ali-Aye-Ligang, the festival that opens the sowing of Ahu paddy each February.",
+   "sources": [
+    {
+     "claim": "Largest Mising populations in Dhemaji, Lakhimpur and Majuli; Oi Nitom, the most popular form of Mising folk song, sung by youths working or moving about the fields.",
+     "url": "https://en.wikipedia.org/wiki/Mising_people",
+     "title": "Mising people",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Ali A:yé Lígang marks the beginning of Ahu paddy cultivation, from the first Wednesday of Gimur Polo, in February.",
+     "url": "https://en.wikipedia.org/wiki/Ali_A:y%C3%A9_L%C3%ADgang",
+     "title": "Ali A:yé Lígang",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Ali-Aye-Ligang celebrated on the first Wednesday of Phagun; Oi:Nitom sung.",
+     "url": "https://sentinelassam.com/north-east-india-news/assam-news/ali-aye-ligang-festival-of-mising-tribe-celebrated-across-golaghat-in-assam",
+     "title": "Ali-Aye-Ligang festival of Mising tribe celebrated across Golaghat in Assam",
+     "publisher": "The Sentinel (15 Feb 2024)"
+    }
+   ],
+   "source_line": "Wikipedia; The Sentinel (2024)",
+   "on_screen": "Ali-Aye-Ligang: the first sowing of Ahu paddy, each February.",
+   "audio": "audio/06-sowing.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "workshop",
+   "kind": "component",
+   "component": "ssc-open",
+   "span": [
+    6,
+    16
+   ],
+   "seconds": 18.27,
+   "title": "The 2027 workshop",
+   "narration": "The Seven Sisters Conservatoire wants its 2027 week to give a place to living folk traditions like these, presented with the communities that keep them. Its second International Music Workshop is planned for the thirty-first of May to the fifth of June 2027, in Guwahati or the Bodoland Territorial Region, subject to suitable sponsorship.",
+   "sources": [
+    {
+     "claim": "Second Seven Sisters International Music Workshop, Guwahati, 31 May to 5 June 2027; subject to suitable sponsorship; ways to help.",
+     "url": "https://sevensistersconservatoire.org/get-involved/",
+     "title": "2027 Events & Collaboration",
+     "publisher": "Seven Sisters Conservatoire"
+    },
+    {
+     "claim": "The 2027 venue: 'Guwahati or the Bodoland Territorial Region (BTC area)', decided at the end of February 2027; the conservatoire will only present a tradition at the workshop with the community that keeps it (read 29 Nov 2026).",
+     "url": "https://sevensistersconservatoire.org/get-involved/preparations/",
+     "title": "Preparations for May 2027",
+     "publisher": "Seven Sisters Conservatoire"
+    }
+   ],
+   "source_line": "sevensistersconservatoire.org",
+   "on_screen": "Seven Sisters International Music Workshop, for young musicians from across the North East. 31 May to 5 June 2027. Guwahati or the Bodoland Territorial Region. Subject to suitable sponsorship. A place for the living folk traditions of Assam, presented with the communities that keep them.",
+   "audio": "audio/07-workshop.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "involved",
+   "kind": "component",
+   "component": "ssc-open",
+   "span": [
+    16,
+    24
+   ],
+   "seconds": 7.01,
+   "title": "Get involved",
+   "narration": "Its page asks for ideas and offers of help. To get involved, visit seven sisters conservatoire dot org.",
+   "sources": [
+    {
+     "claim": "Second Seven Sisters International Music Workshop, Guwahati, 31 May to 5 June 2027; subject to suitable sponsorship; ways to help.",
+     "url": "https://sevensistersconservatoire.org/get-involved/",
+     "title": "2027 Events & Collaboration",
+     "publisher": "Seven Sisters Conservatoire"
+    }
+   ],
+   "source_line": "sevensistersconservatoire.org",
+   "on_screen": "From its page: share an idea or offer. sevensistersconservatoire.org/get-involved. Ideas, sponsors, venues, artists, broadcasters, educators, volunteers.",
+   "audio": "audio/08-involved.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "credits",
+   "kind": "component",
+   "component": "ssc-open",
+   "span": [
+    24,
+    29
+   ],
+   "seconds": 5,
+   "title": "Credits",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "Kushan Gaan: Rajbongshi folk drama based on the Krittivasi Ramayan; the mool or geedal narrates; the doari is the jester.",
+     "url": "https://en.wikipedia.org/wiki/Kushan_dance",
+     "title": "Kushan dance",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
+     "url": "https://arghadeepbarua.blogspot.com/2015/05/different-styles-of-folk-drama-of.html",
+     "title": "Different styles of folk drama of Goalpara",
+     "publisher": "A. Barua (2015 blog citing an Asom Sahitya Sabha paper)"
+    },
+    {
+     "claim": "Largest Mising populations in Dhemaji, Lakhimpur and Majuli; Oi Nitom, the most popular form of Mising folk song, sung by youths working or moving about the fields.",
+     "url": "https://en.wikipedia.org/wiki/Mising_people",
+     "title": "Mising people",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Oi Nitom, songs of love; Kaban, laments; Ko-ni-nam, lullabies; danced to at Ali Aye Ligang.",
+     "url": "https://en.wikipedia.org/wiki/Oi_Nitom",
+     "title": "Oi Nitom",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Ali A:yé Lígang marks the beginning of Ahu paddy cultivation, from the first Wednesday of Gimur Polo, in February.",
+     "url": "https://en.wikipedia.org/wiki/Ali_A:y%C3%A9_L%C3%ADgang",
+     "title": "Ali A:yé Lígang",
+     "publisher": "Wikipedia"
+    },
+    {
+     "claim": "Ali-Aye-Ligang celebrated on the first Wednesday of Phagun; Oi:Nitom sung.",
+     "url": "https://sentinelassam.com/north-east-india-news/assam-news/ali-aye-ligang-festival-of-mising-tribe-celebrated-across-golaghat-in-assam",
+     "title": "Ali-Aye-Ligang festival of Mising tribe celebrated across Golaghat in Assam",
+     "publisher": "The Sentinel (15 Feb 2024)"
+    },
+    {
+     "claim": "Second Seven Sisters International Music Workshop, Guwahati, 31 May to 5 June 2027; subject to suitable sponsorship; ways to help.",
+     "url": "https://sevensistersconservatoire.org/get-involved/",
+     "title": "2027 Events & Collaboration",
+     "publisher": "Seven Sisters Conservatoire"
+    },
+    {
+     "claim": "The 2027 venue: 'Guwahati or the Bodoland Territorial Region (BTC area)', decided at the end of February 2027; the conservatoire will only present a tradition at the workshop with the community that keeps it (read 29 Nov 2026).",
+     "url": "https://sevensistersconservatoire.org/get-involved/preparations/",
+     "title": "Preparations for May 2027",
+     "publisher": "Seven Sisters Conservatoire"
+    }
+   ],
+   "source_line": "Sources on the page",
+   "on_screen": "Kushan Gaan: Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam). Oi Nitom: Mising community, Dhemaji, Lakhimpur, Majuli (Assam). Sources. A draft for review; not yet approved by the Seven Sisters Conservatoire. Drawn in code, voice made by AI."
+  }
+ ]
+}

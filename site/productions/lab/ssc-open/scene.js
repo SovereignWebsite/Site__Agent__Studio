@@ -30,8 +30,10 @@ const W = {
   sub: 'Two folk traditions from Assam',
   title: ['Seven Sisters', 'International Music Workshop'],
   young: 'for young musicians from across the North East',
-  date: 'Guwahati · 31 May to 5 June 2027',
-  place: 'Guwahati',
+  date: '31 May to 5 June 2027',
+  venue: 'Guwahati or the Bodoland Territorial Region', // the venue is still open (decided end of February 2027)
+  living: 'a place for the living folk traditions of Assam, presented with the communities that keep them',
+  place: 'Assam',
   spons: 'Subject to suitable sponsorship',
   kick: 'From its page: share an idea or offer',
   addr: ['sevensistersconservatoire.org', '/get-involved'],
@@ -52,16 +54,18 @@ const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, inv
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
-    thread: [[34, 852], [360, 772], [690, 840]], answer: [[650, 858], [330, 806], [70, 856]], threadB: [[700, 850], [540, 690], [360, 672]],
-    title: [[360, 150, 54], [360, 206, 38]], young: [360, 250, 26], date: [360, 300, 34], spons: [360, 344, 34], strW: 404, gw: [360, 672], place: [360, 744, 34],
-    arc: { x0: 92, x1: 628, y: 548, lift: 92 },
+    thread: [[34, 852], [360, 772], [690, 840]], answer: [[650, 858], [330, 806], [70, 856]], threadB: [[700, 850], [540, 708], [360, 690]],
+    title: [[360, 130, 46], [360, 178, 34]], young: [360, 218, 26], date: [360, 264, 30], venue: [360, 302, 30], spons: [360, 340, 30], living: [360, 398, 26, 620],
+    strW: 476, gw: [360, 690], place: [360, 750, 34],
+    arc: { x0: 92, x1: 628, y: 600, lift: 76 },
     kick: [360, 560, 26], addr: [[360, 616], [360, 672], 46, 640], roles: [[360, 796], null, 26, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
-    thread: [[70, 472], [640, 410], [1210, 466]], answer: [[1100, 476], [700, 444], [230, 470]], threadB: [[1220, 474], [960, 440], [640, 430]],
-    title: [[640, 84, 46], null], young: [640, 124, 26], date: [640, 168, 32], spons: [640, 208, 32], strW: 252, gw: [640, 430], place: [640, 484, 32],
-    arc: { x0: 250, x1: 1030, y: 352, lift: 66 },
+    thread: [[70, 472], [640, 410], [1210, 466]], answer: [[1100, 476], [700, 444], [230, 470]], threadB: [[1220, 474], [960, 456], [640, 450]],
+    title: [[640, 82, 44], null], young: [640, 118, 26], date: [640, 156, 30], venue: [640, 192, 30], spons: [640, 228, 30], living: [640, 276, 26, 1000],
+    strW: 326, gw: [640, 450], place: [640, 498, 30],
+    arc: { x0: 250, x1: 1030, y: 404, lift: 48 },
     kick: [640, 290, 26], addr: [[640, 346], null, 50, 1120], roles: [[640, 446], null, 26, 1120],
     cred: { top: 112, w: 1080, px: 28, gap: 22 }, credStr: 70 },
 };
@@ -241,6 +245,8 @@ export async function create({ canvas, THREE, reduced }) {
     o.young = block([[[W.young, C.dim]]], L.young[2], 400);
     o.kick = block([[[W.kick, C.ink]]], L.kick[2], 400);
     o.date = block([[[W.date, C.ink, 600]]], L.date[2], 600);
+    o.venue = block([[[W.venue, C.ink, 600]]], L.venue[2], 600);
+    o.living = block(W.living.split(/(?<=,) /).map((ln) => [[ln, C.dim, 400]]), L.living[2], 400, 1.28); // broken after the comma, in both formats
     o.place = block([[[W.place, C.ink]]], L.place[2], 600);
     o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600);
     if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 600, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 600, 1.1), block([[[W.addr[1], C.ink]]], px, 600, 1.1)]; }
@@ -252,7 +258,7 @@ export async function create({ canvas, THREE, reduced }) {
     o.cred = W.credits.map((runs) => { const lines = wrap(runs, L.cred.px, L.cred.w, 400); const m = block(lines, L.cred.px, 400, 1.3); m.userData.lines = lines.length; return m; });
     words[k] = o;
   }
-  const allWords = (o) => [...o.head, o.sub, ...o.title, o.young, o.kick, o.date, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
+  const allWords = (o) => [...o.head, o.sub, ...o.title, o.young, o.kick, o.date, o.venue, o.living, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
   const show = (m, x, y, a, dy = 0) => { m.visible = a > 0.003; m.position.set(x, -(y + dy * (1 - a)), 0); m.material.opacity = a; };
 
   // ---- the frame at time t ----
@@ -280,6 +286,8 @@ export async function create({ canvas, THREE, reduced }) {
     O.title.forEach((m, i) => show(m, ...P(L.title[i]), sstep((t - 6.6 - i * 0.25) / 0.6) * wOut, 14));
     show(O.young, ...P(L.young), sstep((t - 7.0) / 0.6) * wOut, 10);
     show(O.date, ...P(L.date), sstep((t - 7.3) / 0.6) * wOut, 10);
+    show(O.venue, ...P(L.venue), sstep((t - 7.5) / 0.6) * wOut, 10);
+    show(O.living, ...P(L.living), sstep((t - 9.0) / 0.7) * wOut, 8);
     show(O.spons, ...P(L.spons), sstep((t - 7.8) / 0.5) * wOut, 8);
     show(O.place, ...P(L.place), sstep((t - 10.9) / 0.6) * wOut, 8); // only once both threads have met at the point
     const iOut = 1 - sstep((t - 23.6) / 0.5);
