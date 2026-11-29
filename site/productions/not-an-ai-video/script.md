@@ -1,4 +1,4 @@
-# Not one frame is an AI image: script, v0.1
+# Not one frame is an AI image: script, v0.2
 
 1. **hook** (3 s): You think this was made by AI.
 2. **turn** (7 s): Not one frame of it was. It's drawn by code, on an iPad, the way video games are drawn.
