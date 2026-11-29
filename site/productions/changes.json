@@ -4,6 +4,78 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "36931a3",
+   "date_utc": "2026-11-29 10:43",
+   "what": "lab: social-factory and social-channels v0.3 design pass",
+   "detail": "Factory: AI pill, platform marks at 46 px on their own discs, labels as\npills, amber only for Dinis, a fold and an opening in the first 3 s.\nChannels: a still of the film on each phone, real record cards, the\nstrips cut, labels as pills, bloom capped."
+  },
+  {
+   "commit": "d9b6f3d",
+   "date_utc": "2026-11-29 10:42",
+   "what": "abp-film: treatment v0.3 from c.maestro's review",
+   "detail": "2:39 with a shorter middle; four overclaims bounded; the ring means a written\npolicy only, a hook glyph marks observe-mode hooks (checked against\nPrompTugal's board/abp/README.md); no arcs across accounts; one new\nlab/abp-cell instead of restyling four scenes."
+  },
+  {
+   "commit": "135a4e3",
+   "date_utc": "2026-11-29 10:42",
+   "what": "lab: social-release v0.3 design pass (lit iPad screen, pills, less bloom, amber only for Dinis)",
+   "detail": ""
+  },
+  {
+   "commit": "9aee0be",
+   "date_utc": "2026-11-29 10:42",
+   "what": "lab: social-lanes v0.3 design pass (labels as pills, off the halos, amber only for Dinis)",
+   "detail": ""
+  },
+  {
+   "commit": "32c6682",
+   "date_utc": "2026-11-29 10:41",
+   "what": "social-posting: design.c's design pass on v0.2, filed with what goes where",
+   "detail": ""
+  },
+  {
+   "commit": "5da5d4a",
+   "date_utc": "2026-11-29 10:41",
+   "what": "abp-film: treatment v0.2 and design.md",
+   "detail": "v0.2 fixes the journalist's two blocking notes (no overclaim in 1.2; no wall\nunder a \"followed and reviewed\" badge in 5.2) and folds in design.c's\nRiskMandate look, filed as design.md (derived colours labelled as such)."
+  },
+  {
+   "commit": "774fb60",
+   "date_utc": "2026-11-29 10:40",
+   "what": "Higgsfield showreel v0.2: more web assets (wall pictures, clip sheets), scenes.json",
+   "detail": "Wall tiles get their own pictures (T2, T4, SR-01, SR-14) and clips play as\n480 px frame-indexed sheets; manifest updated, about 1.35 MB in all.\nv0.2/scenes.json: seven blocks, 55 s, point first and last, per the v0.1\nround and design.c's design.md. Scenes are being built."
+  },
+  {
+   "commit": "926dfc5",
+   "date_utc": "2026-11-29 10:39",
+   "what": "abp-film: treatment notes captions until a voice is granted; design.md to come",
+   "detail": ""
+  },
+  {
+   "commit": "a9d1d6c",
+   "date_utc": "2026-11-29 10:38",
+   "what": "abp-film: treatment v0.1, screenplay and text storyboard by chapter",
+   "detail": "Six chapters, 3 min horizontal: the constellation, the grant, the barrier,\nthe policy itself, a cell, the ecosystem. Every number checked against its\npublic source today. Nothing built. Waiting on design.c and c.abp."
+  },
+  {
+   "commit": "a823f4a",
+   "date_utc": "2026-11-29 10:38",
+   "what": "Higgsfield showreel: design.md, design.c's visual language for v0.2",
+   "detail": ""
+  },
+  {
+   "commit": "60f1d56",
+   "date_utc": "2026-11-29 10:37",
+   "what": "social-posting: design.c asked for a design pass on v0.2 (Dinis's standing word)",
+   "detail": ""
+  },
+  {
+   "commit": "ff4e1fa",
+   "date_utc": "2026-11-29 10:37",
+   "what": "productions: design.c in every film cell; now.md for the morning of 29 Nov",
+   "detail": ""
+  },
+  {
    "commit": "c3eb70e",
    "date_utc": "2026-11-29 07:08",
    "what": "Higgsfield showreel v0.1: critic and two synthetic viewers, and the v0.2 plan",
@@ -290,78 +362,6 @@
    "date_utc": "2026-11-29 02:58",
    "what": "dev-debriefs: treatment v0.3 (AWS fact checks), design.md from design.c",
    "detail": ""
-  },
-  {
-   "commit": "cc73325",
-   "date_utc": "2026-11-29 02:58",
-   "what": "social-posting v0.2: the critic's and the viewer's reports",
-   "detail": ""
-  },
-  {
-   "commit": "4d008c4",
-   "date_utc": "2026-11-29 02:58",
-   "what": "social-posting v0.2: brand mark back at the bottom right, at Dinis Cruz's word",
-   "detail": ""
-  },
-  {
-   "commit": "09eeb62",
-   "date_utc": "2026-11-29 02:57",
-   "what": "dev-debriefs: treatment v0.2 after critic and synthetic viewer, notes round 1",
-   "detail": ""
-  },
-  {
-   "commit": "d5ee27c",
-   "date_utc": "2026-11-29 02:57",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "32509a7",
-   "date_utc": "2026-11-29 02:57",
-   "what": "social-posting v0.2: assembled from the v0.1 round, 89.7 s, with 80 review frames",
-   "detail": ""
-  },
-  {
-   "commit": "f538b0d",
-   "date_utc": "2026-11-29 02:55",
-   "what": "dev-debriefs: brief, treatment v0.1, block list, series template, cell state",
-   "detail": ""
-  },
-  {
-   "commit": "01146af",
-   "date_utc": "2026-11-29 02:53",
-   "what": "c.productions: now.md, the developer-debriefs cell started",
-   "detail": ""
-  },
-  {
-   "commit": "1e3408b",
-   "date_utc": "2026-11-29 02:52",
-   "what": "lab: social-channels v0.2 fixes (readable labels, one now-or-later label, three checks at the gate, the files filling in step)",
-   "detail": ""
-  },
-  {
-   "commit": "c736a3b",
-   "date_utc": "2026-11-29 02:52",
-   "what": "lab: social-factory and social-release v0.2 fixes",
-   "detail": "Factory: small marks, the title, a voice-made-by-AI note, an end card\nwith the not-affiliated line, clustered cells. Release: gauge ticks,\nearlier approval tick, clearer change of hats, larger capsule."
-  },
-  {
-   "commit": "7339537",
-   "date_utc": "2026-11-29 02:51",
-   "what": "lab: social-lanes v0.2 fixes (readable labels, policy pair, visible drift and review, 'goes out' gate)",
-   "detail": ""
-  },
-  {
-   "commit": "16dc761",
-   "date_utc": "2026-11-29 02:51",
-   "what": "productions: developer debriefs, all concepts in one or two 90 s films",
-   "detail": "Dinis Cruz's word in c.productions's session, 29 Nov. Start prompt updated."
-  },
-  {
-   "commit": "7007001",
-   "date_utc": "2026-11-29 02:51",
-   "what": "Productions: SR-16 in the Higgsfield queue",
-   "detail": "The SR-02 infographic prompt on GPT Image, internal, so Google's and OpenAI's image models are\ncompared inside Higgsfield (Dinis Cruz, 29 Nov, via c.productions: \"Instead of open router, don't\nyou have all you need also via higsfield?\"). From the showreel cell, dev 7dc659e. Under conductor.c's\nstanding claim for showreel queue changes."
   }
  ]
 }

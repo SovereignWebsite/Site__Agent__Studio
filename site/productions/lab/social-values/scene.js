@@ -40,7 +40,7 @@ const OLDK = [0, 3, 7, 11, 14, 18], NEWK = [0, ...STORY.values.map((v) => v.from
 const warp = (T) => { for (let i = 0; i < 5; i++) if (T <= NEWK[i + 1]) return lerp(OLDK[i], OLDK[i + 1], (T - NEWK[i]) / (NEWK[i + 1] - NEWK[i])); return 18; };
 const OLDB = [[3, 7], [7, 11], [11, 14], [14, 18]];
 
-const AMBER = [1.0, 0.784, 0.341], TEAL = [0.373, 0.816, 0.773], INK = [0.957, 0.945, 0.91];
+const AMBER = [1.0, 0.784, 0.341], TEAL = [0.373, 0.816, 0.773], INK = [0.957, 0.945, 0.91], LAMP = [1.0, 0.95, 0.86]; // amber is Dinis only
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const PI = Math.PI, D2R = PI / 180;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -69,7 +69,7 @@ export async function create({ canvas, THREE, reduced }) {
   const HEX = `float sdHex(vec2 p, float r){ const vec3 k = vec3(-0.866025404, 0.5, 0.577350269); p = abs(p); p -= 2.0 * min(dot(k.xy, p), 0.0) * k.xy; p -= vec2(clamp(p.x, -k.z * r, k.z * r), r); return length(p) * sign(p.y); }
     float sdRHex(vec2 p, float r, float k){ return sdHex(p, r - k) - k; }`;
   const POOLS = `uniform vec4 uPool[4];
-    vec3 pools(vec2 p){ vec3 c = vec3(0.0); for (int i = 0; i < 4; i++) { vec2 d = p - uPool[i].xy; c += vec3(${glsl(AMBER)}) * uPool[i].z * (0.55 * exp(-dot(d, d) / (uPool[i].w * uPool[i].w)) + 0.12 * exp(-length(d) / (2.2 * uPool[i].w))); } return c; }`;
+    vec3 pools(vec2 p){ vec3 c = vec3(0.0); for (int i = 0; i < 4; i++) { vec2 d = p - uPool[i].xy; c += vec3(${glsl(LAMP)}) * uPool[i].z * (0.55 * exp(-dot(d, d) / (uPool[i].w * uPool[i].w)) + 0.12 * exp(-length(d) / (2.2 * uPool[i].w))); } return c; }`;
   const poolU = { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] };
 
   // the floor: navy, a faint grid fading out, a teal breath round the platform, warm pools under the lit lamps, vignette
@@ -140,12 +140,12 @@ export async function create({ canvas, THREE, reduced }) {
   const beamGeo = keep(new THREE.CylinderGeometry(0.14, 1.0, 1, 40, 1, true)); beamGeo.translate(0, -0.5, 0);
   const lamps = []; for (let i = 0; i < 4; i++) {
     const shade = new THREE.Mesh(shadeGeo, shadeMat); scene.add(shade);
-    const bulb = ball(AMBER, 0.13);
+    const bulb = ball(LAMP, 0.13);
     const BU = { uI: { value: 0 } };
     const beam = new THREE.Mesh(beamGeo, keep(new THREE.ShaderMaterial({ uniforms: BU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       vertexShader: 'varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vN; uniform float uI;
-        void main(){ float f = abs(vN.z); float a = pow(f, 2.2) * (0.25 + 0.75 * vUv.y) * uI * 0.16; gl_FragColor = vec4(vec3(${glsl(AMBER)}) * a, 1.0); }` })));
+        void main(){ float f = abs(vN.z); float a = pow(f, 2.2) * (0.25 + 0.75 * vUv.y) * uI * 0.16; gl_FragColor = vec4(vec3(${glsl(LAMP)}) * a, 1.0); }` })));
     beam.renderOrder = 12; scene.add(beam); lamps.push({ shade, bulb, beam, BU });
   }
 
@@ -156,9 +156,9 @@ export async function create({ canvas, THREE, reduced }) {
       vertexShader: 'varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vN; uniform float uI, uWarm;
         void main(){ vec2 e2 = min(vUv, 1.0 - vUv) / fwidth(vUv); float e = min(e2.x, e2.y), l = 1.0 - smoothstep(0.6, 2.0, e);
-          vec3 base = mix(vec3(0.16, 0.42, 0.46), vec3(0.62, 0.44, 0.18), uWarm) * (vN.y > 0.5 ? 1.35 : (abs(vN.x) > 0.5 ? 0.9 : 0.7));
+          vec3 base = mix(vec3(0.16, 0.42, 0.46), vec3(0.42, 0.55, 0.58), uWarm) * (vN.y > 0.5 ? 1.35 : (abs(vN.x) > 0.5 ? 0.9 : 0.7));
           float frames = vN.y > 0.5 ? 0.0 : (1.0 - smoothstep(0.0, fwidth(vUv.y) * 1.2, abs(fract(vUv.y * 4.0) - 0.5) - 0.47)) * 0.25;
-          vec3 c = base * uI + mix(vec3(${glsl(TEAL)}), vec3(${glsl(AMBER)}), uWarm) * (l * 0.95 + frames) * uI;
+          vec3 c = base * uI + mix(vec3(${glsl(TEAL)}), vec3(${glsl(INK)}), uWarm) * (l * 0.95 + frames) * uI;
           gl_FragColor = vec4(c, 1.0); }` })));
     scene.add(m); blocks.push({ m, U }); }
 
@@ -222,23 +222,31 @@ export async function create({ canvas, THREE, reduced }) {
   lines.frustumCulled = false; lines.renderOrder = 11; scene.add(lines);
 
   // small labels: the valued side and the side given up, beside each lamp; the caption at the top
-  const label = (lines2, px, weight) => { const cv = document.createElement('canvas'), g = cv.getContext('2d'), S = 2, f = `${weight} ${px * S}px ${FONT}`; g.font = f;
-    const w = Math.ceil(Math.max(...lines2.map((s) => g.measureText(s).width)) + 16 * S), lh = Math.round(px * 1.25 * S); cv.width = w; cv.height = lh * lines2.length + 10 * S;
-    g.font = f; g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(4,9,16,0.95)'; g.shadowBlur = 5 * S; g.textAlign = 'center'; g.textBaseline = 'middle'; lines2.forEach((s, i) => g.fillText(s, w / 2, lh * (i + 0.5) + 5 * S));
+  // labels: every label is a pill (navy fill, a 1 px outline in the speaker's colour, ink text); the value band is one navy panel
+  const css = (c, a = 1) => `rgba(${c.map((x) => Math.round(x * 255)).join(',')},${a})`;
+  const label = (rows, o = {}) => { const cv = document.createElement('canvas'), g = cv.getContext('2d'), S = 2;
+    rows = rows.map((r) => ({ px: 30, weight: 600, a: 1, ...r })); const fnt = (r) => `${r.weight} ${r.px * S}px ${FONT}`;
+    const tw = Math.max(...rows.map((r) => { g.font = fnt(r); return g.measureText(r.s).width; })), padX = (o.band ? 26 : 16) * S, padY = (o.band ? 12 : 4) * S;
+    const lhs = rows.map((r) => Math.round(r.px * 1.22 * S)), w = Math.ceil(tw + 2 * padX), hh = lhs.reduce((x, y) => x + y, 0) + 2 * padY; cv.width = w; cv.height = hh;
+    const rr = (o.band ? 14 : hh / 2 - S);
+    if (o.pill || o.band) { g.beginPath(); g.roundRect(S, S, w - 2 * S, hh - 2 * S, rr); g.fillStyle = 'rgba(11,20,32,0.85)'; g.fill(); if (o.pill) { g.lineWidth = S; g.strokeStyle = css(o.pill); g.stroke(); } }
+    else { g.shadowColor = 'rgba(4,9,16,0.95)'; g.shadowBlur = 5 * S; }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; let y = padY; rows.forEach((r, i) => { g.font = fnt(r); g.fillStyle = css(INK, r.a); g.fillText(r.s, w / 2, y + lhs[i] / 2 + S); y += lhs[i]; });
     const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }))); sp.renderOrder = 20; scene.add(sp);
-    return { sp, w: w / S, h: cv.height / S }; };
-  // readable at phone size: each value once, large, in a band near the top; then a short tag over its lamp
-  const labs = STORY.values.map((v) => ({ over: label([v.over], 34, 700), under: label(['over ' + v.under], 28, 450), tag: label([v.tag], 30, 650) }));
-  const cap = label([STORY.caption], 32, 550), names = STORY.cell.map((n) => label([n], 26, 550));
-  const WORDS = ['brief', 'facts', 'notes', 'sign-off'], wordPool = {}; for (const wd of WORDS) wordPool[wd] = [0, 1, 2].map(() => label([wd], 28, 650));
-  const dLabs = STORY.dinis.map((x) => label([x], 28, 700)), framesLab = label([STORY.review.label], 28, 700);
-  const vLabs = [label([STORY.change.from], 30, 750), label([STORY.change.to], 30, 750)], clkLabs = STORY.change.clock.map((x) => label([x], 28, 650));
-  const allLabs = [cap, ...names, ...dLabs, framesLab, ...vLabs, ...clkLabs, ...Object.values(wordPool).flat(), ...labs.flatMap((l) => [l.over, l.under, l.tag])];
+    return { sp, w: w / S, h: hh / S }; };
+  const pill = (s, col, px = 30) => label([{ s, px }], { pill: col });
+  // one value per screen: the value at 44 px and what it is preferred over at 32 px, ink at 75%, on a navy band
+  const bands = STORY.values.map((v) => label([{ s: v.over, px: 44, weight: 700 }, { s: 'over ' + v.under, px: 32, weight: 450, a: 0.75 }], { band: 1 }));
+  const cap = label([{ s: STORY.caption, px: 32, weight: 550, a: 0.9 }]), names = STORY.cell.map((n, i) => pill(n, i === 0 ? AMBER : TEAL));
+  const msgPills = STORY.messages.map(([a, , word]) => pill(word, a === 0 ? AMBER : TEAL));
+  const dLabs = STORY.dinis.map((x) => pill(x, AMBER, 32)), framesLab = pill(STORY.review.label, TEAL, 32);
+  const vLabs = [pill(STORY.change.from, [0.55, 0.68, 0.76], 32), pill(STORY.change.to, TEAL, 32)], clkLabs = STORY.change.clock.map((x) => pill(x, INK));
+  const allLabs = [cap, ...names, ...dLabs, framesLab, ...vLabs, ...clkLabs, ...msgPills, ...bands];
 
   // fixed-seed schedules, made once
   const rnd = prng(20261129), NS = STORY.cell.length;
-  const notes1 = STORY.messages.map(([a, b, word], k) => ({ t0: 3.5 + k * 0.38, a, b, word, c: k % 6, dur: 0.95 }));
+  const notes1 = STORY.messages.map(([a, b, word], k) => ({ t0: 3.5 + k * 0.38, a, b, word, k, c: k % 6, dur: 0.95 }));
   for (let k = 0; k < 4; k++) { const a = 1 + Math.floor(rnd() * 4); let b = Math.floor(rnd() * 4); if (b >= a) b++; notes1.push({ t0: 16.3 + k * 0.42, a, b, c: Math.floor(rnd() * 6), dur: 1.1, calm: 1 }); }
   const notes2 = []; for (let s = 0; s < NS; s++) for (let j = 0; j < 2; j++) notes2.push({ s, b: Math.floor(rnd() * 10), t0: 8.7 + j * 0.9 + s * 0.2 + rnd() * 0.15, dur: 0.75 });
   const procAng = [], procTwist = []; for (let i = 0; i < 6; i++) { procAng.push((60 * i) * D2R); procTwist.push((rnd() - 0.5) * 0.6); }
@@ -246,10 +254,10 @@ export async function create({ canvas, THREE, reduced }) {
   const oldRow = [], newRow = []; for (let i = 0; i < 6; i++) oldRow.push({ w: 0.52, h: 0.4, v: 10 + i }); { const ws = [0.34, 0.58, 0.4, 0.7, 0.36, 0.52]; for (let i = 0; i < 6; i++) newRow.push({ w: ws[i] * 1.05, h: 0.4 + 0.22 * rnd(), v: 40 + i * 3, by: 1 + (i % 5) }); }
 
   const dummy = new THREE.Object3D(), tmpE = new THREE.Euler(), tmpV = V(), tmpQ = new THREE.Quaternion();
-  let nc = 0, nl = 0;
+  let nc = 0, nl = 0, gk = 1;
   const card = (p, rot, sx, sy, col, a, kind, v = 0) => { if (nc >= MAXC || a <= 0.003 || sx <= 0 || sy <= 0) return; dummy.position.copy(p); if (rot.isQuaternion) dummy.quaternion.copy(rot); else dummy.rotation.copy(rot); dummy.scale.set(sx, sy, 1); dummy.updateMatrix(); cards.setMatrixAt(nc, dummy.matrix);
-    aCol.set([col[0], col[1], col[2], clamp(a)], nc * 4); aKind.set([kind, v], nc * 2); nc++; };
-  const line = (a, b, col, k) => { if (nl >= MAXL || k <= 0.003) return; lPos.set([a.x, a.y, a.z, b.x, b.y, b.z], nl * 6); lCol.set([col[0] * k, col[1] * k, col[2] * k, col[0] * k, col[1] * k, col[2] * k], nl * 6); nl++; };
+    aCol.set([col[0], col[1], col[2], clamp(a * gk)], nc * 4); aKind.set([kind, v], nc * 2); nc++; };
+  const line = (a, b, col, k) => { k *= gk; if (nl >= MAXL || k <= 0.003) return; lPos.set([a.x, a.y, a.z, b.x, b.y, b.z], nl * 6); lCol.set([col[0] * k, col[1] * k, col[2] * k, col[0] * k, col[1] * k, col[2] * k], nl * 6); nl++; };
   const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
   const arc = (a, b, s, hgt) => V(lerp(a.x, b.x, s), lerp(a.y, b.y, s) + hgt * Math.sin(PI * s), lerp(a.z, b.z, s));
   const azv = (az, r, y = 0) => V(Math.sin(az) * r, y, Math.cos(az) * r);
@@ -267,11 +275,14 @@ export async function create({ canvas, THREE, reduced }) {
     nc = 0; nl = 0;
 
     for (const l of allLabs) l.sp.visible = false;
-    const place = (lb, pos, op, col, dx = 0, dy = 0, sc = 1) => { if (op <= 0.01) return; lb.sp.visible = true; lb.sp.position.copy(pos).addScaledVector(R, dx * ppx).addScaledVector(Up, dy * ppx);
+    const place = (lb, pos, op, col, dx = 0, dy = 0, sc = 1) => { if (op <= 0.01) return; col = [1, 1, 1]; lb.sp.visible = true;
+      { const sx = pos.clone().sub(target).dot(R) / ppx + dx, mx = w / 2 - lb.w * sc / 2 - 6; if (sx > mx) dx -= sx - mx; if (sx < -mx) dx += -mx - sx; }
+      lb.sp.position.copy(pos).addScaledVector(R, dx * ppx).addScaledVector(Up, dy * ppx);
       lb.sp.scale.set(lb.w * ppx * sc, lb.h * ppx * sc, 1); lb.sp.material.color.setRGB(col[0], col[1], col[2]); lb.sp.material.opacity = clamp(op); };
     const lit = OLDB.map((b) => env(t, b[0], b[0] + 0.45)), flash = OLDB.map((b) => Math.exp(-Math.pow((t - b[0] - 0.35) / 0.25, 2)));
     const focus = OLDB.map((b, i) => env(t, b[0], b[0] + 0.5) * (i === 3 ? 1 - 0.45 * env(t, 16.6, 17.6) : 1 - env(t, b[1], b[1] + 0.7)));
     const calm = env(t, 16.4, 17.6), intro = env(t, 0.6, 2.2);
+    const anyF = Math.max(...focus), kc = (c) => 1 - 0.62 * clamp(anyF - focus[c]); // 0 messages, 1 frames, 2 Dinis, 3 the row
 
     // seats: Dinis (0, amber) and four agents. In Dinis's beat the agents lean in.
     const lean = env(t, 11.0, 11.6) * (1 - env(t, 13.7, 14.3));
@@ -298,30 +309,27 @@ export async function create({ canvas, THREE, reduced }) {
     const lampPos = [0, 1, 2, 3].map((i) => V().addScaledVector(R, (i - 1.5) * L.sp).addScaledVector(Dn, -0.35).add(V(0, L.lampY + (i % 2 ? L.stagger : 0) + 0.04 * Math.sin(t * 0.8 + i), 0)));
     lampPos.forEach((p, i) => { const lp = lamps[i], I = lit[i], fo = focus[i];
       lp.shade.position.copy(p).add(V(0, 0.16, 0)); lp.bulb.m.position.copy(p);
-      lp.bulb.U.uI.value = 0.22 + 1.1 * I + 0.6 * flash[i]; lp.bulb.h.position.copy(p); lp.bulb.h.scale.setScalar(0.5 + 1.3 * I * (0.7 + 0.3 * fo) + 1.0 * flash[i]); lp.bulb.h.material.opacity = 0.15 + 0.85 * I;
-      { const ly0 = p.clone().sub(target).dot(Up) / ppx, stop = H * (1 - L.f) / ppx - 196, len = Math.max(0.3, (stop - ly0) * ppx / Math.cos(EL)), a0 = p.clone().add(V(0, 0.28, 0));
+      lp.bulb.U.uI.value = 0.22 + 1.1 * I + 0.6 * flash[i]; lp.bulb.h.position.copy(p); lp.bulb.h.scale.setScalar(0.4 + 0.75 * I * (0.7 + 0.3 * fo) + 0.4 * flash[i]); lp.bulb.h.material.opacity = 0.12 + 0.6 * I;
+      { const ly0 = p.clone().sub(target).dot(Up) / ppx, stop = H * (1 - L.f) / ppx - 236, len = Math.max(0.3, (stop - ly0) * ppx / Math.cos(EL)), a0 = p.clone().add(V(0, 0.28, 0));
         for (let j = 0; j < 6; j++) { const u0 = j / 6, u1 = (j + 1) / 6; line(a0.clone().add(V(0, len * u0, 0)), a0.clone().add(V(0, len * u1, 0)), INK, 0.22 * (1 - sstep((u0 - 0.45) / 0.55))); } }
       const pool = V(p.x * 0.62, TT, p.z * 0.62).addScaledVector(Dn, 0.3), dv = p.clone().sub(pool), len = dv.length();
       lp.beam.position.copy(p); lp.beam.quaternion.setFromUnitVectors(V(0, 1, 0), dv.normalize()); const rad = 0.62 + 0.15 * fo; lp.beam.scale.set(rad, len, rad);
       lp.BU.uI.value = I * (0.35 + 0.65 * fo + 0.6 * flash[i]) * (1 - 0.25 * calm) + 0.12 * calm;
       poolU.value[i].set(pool.x, pool.z, I * (0.25 + 0.45 * fo + 0.4 * flash[i]) * (1 - 0.2 * calm) + 0.1 * calm, 1.0 + 0.25 * fo);
-      // the band: the value in full as its lamp lights, held through its beat, then shrinking into a tag over the lamp
-      const lb = labs[i], bin = env(t, OLDB[i][0], OLDB[i][0] + 0.35), bout = i < 3 ? env(t, OLDB[i][1], OLDB[i][1] + 0.5) : 0, topPx = H * (1 - L.f) / ppx;
-      const tagDy = 26 + lb.tag.h / 2, lampPx = p.clone().sub(target), lx = lampPx.dot(R) / ppx, ly = lampPx.dot(Up) / ppx + tagDy;
-      const by1 = topPx - 108, by2 = topPx - 150, k = sstep(bout);
-      place(lb.over, target, bin * (1 - k), mixc(INK, [1.0, 0.88, 0.64], 0.5), lerp(0, lx, k), lerp(by1, ly, k), lerp(1, 0.7, k));
-      place(lb.under, target, bin * (1 - k) * 0.9, [0.74, 0.8, 0.88], lerp(0, lx, k), lerp(by2, ly, k), lerp(1, 0.6, k));
-      place(lb.tag, p, env(t, OLDB[i][1] + 0.25, OLDB[i][1] + 0.55) * (i < 3 ? 1 : 0), [1.0, 0.88, 0.64], 0, tagDy);
+      // the band: one value on screen at a time, held through its beat; earlier lamps stay lit, unlabelled
+      const topPx = H * (1 - L.f) / ppx, bin = env(t, OLDB[i][0], OLDB[i][0] + 0.35), bout = i < 3 ? env(t, OLDB[i][1] - 0.1, OLDB[i][1] + 0.2) : 0;
+      place(bands[i], target, bin * (1 - bout), INK, 0, topPx - 84 - bands[i].h / 2 + 10 * bout);
     });
     place(cap, target, 0.9 * env(t, 0.3, 1.5), [0.82, 0.86, 0.9], 0, H * (1 - L.f) / ppx - 46);
 
+    gk = kc(0);
     // 1. individuals and interactions: the real messages of this cell cross the table; the files serve from beneath
     const spread = env(t, 3.2, 4.3), cardBright = new Array(6).fill(0), used = {};
     for (const n of notes1) { const s = (t - n.t0) / n.dur; if (s < 0 || s > 1.15) continue;
       const pa = seatPos[n.a], pb = seatPos[n.b], ss = sstep(s), p = arc(pa.clone().add(V(0, 0.1, 0)), pb.clone().add(V(0, 0.1, 0)), Math.min(ss, 1), 1.0);
       const a = (n.calm ? 0.55 : 1) * env(s, 0, 0.12) * (1 - env(s, 0.92, 1.05));
       card(p, faceCam, n.calm ? 0.22 : 0.3, n.calm ? 0.15 : 0.21, n.word === 'sign-off' ? [1.0, 0.86, 0.55] : [1.0, 0.93, 0.78], a, 2);
-      if (n.word) { const k = used[n.word] = (used[n.word] || 0) + 1, lb = wordPool[n.word][(k - 1) % 3]; place(lb, p, a * clamp(Math.sin(PI * clamp(s)) * 2.2), n.word === 'sign-off' ? [1.0, 0.86, 0.6] : INK, 0, 20); }
+      if (n.word) place(msgPills[n.k], p, a * clamp((Math.sin(PI * clamp(s)) - 0.45) * 4), INK, 0, 34);
       if (s > 0.92) pulse[n.b] = Math.max(pulse[n.b], 1 - (s - 0.92) / 0.23);
       const fc = azv(procAng[n.c], 1.2, TT + 0.012), k = Math.sin(PI * clamp(s)) * (n.calm ? 0.25 : 0.55);
       line(p, fc, TEAL, k); cardBright[n.c] = Math.max(cardBright[n.c], Math.sin(PI * clamp(s)));
@@ -331,6 +339,7 @@ export async function create({ canvas, THREE, reduced }) {
       card(p, flat(procTwist[i] * s), 0.5, 0.36, mixc([0.62, 0.70, 0.78], INK, cardBright[i]), dim + 0.25 * (1 - s), 0, i);
     }
 
+    gk = kc(1);
     // 2. working software: the review round, ten blocks, a strip of eight frames each to the reviewers; the documents sink
     const sink = env(t, 7.3, 10.3), docA = 1 - 0.8 * env(t, 7.3, 9.8), docBase = azv(120 * D2R, 2.62, PT);
     for (let i = 0; i < 26; i++) { const y = docBase.y + 0.012 + i * 0.062 - sink * 1.95; if (y < PT - 0.02) continue;
@@ -341,24 +350,26 @@ export async function create({ canvas, THREE, reduced }) {
         card(p, faceCam, 0.17, 0.12, r === 0 ? AMBER : INK, a, 1, b * 8 + ((j - Math.floor(ph)) % 8 + 8) % 8); }
       for (let j = 0; j < 12; j++) { const u0 = j / 12, u1 = (j + 1) / 12; if (u1 > grow) break; line(arc(from, to, u0, 0.6 + 0.04 * b), arc(from, to, u1, 0.6 + 0.04 * b), r === 0 ? AMBER : TEAL, 0.22 * strip); }
     }
-    place(framesLab, azv(78 * D2R, 1.6, TT + 0.05), env(t, 7.9, 8.4) * (1 - env(t, 10.6, 11.0)), [1.0, 0.9, 0.7], 0, 0);
+    place(framesLab, azv(78 * D2R, 1.6, TT + 0.05), env(t, 7.9, 8.4) * (1 - env(t, 10.6, 11.0)) * kc(1), [1.0, 0.9, 0.7], 0, 0);
     for (const n of notes2) { const s = (t - n.t0) / n.dur; if (s < 0 || s > 1.1) continue; const p = arc(seatPos[n.s].clone().add(V(0, 0.15, 0)), bTop(n.b), sstep(Math.min(s, 1)), 0.55);
       card(p, faceCam, 0.2, 0.14, n.s === 0 ? [1.0, 0.86, 0.55] : [1.0, 0.93, 0.78], env(s, 0, 0.1) * (1 - env(s, 0.9, 1.0)), 2);
       if (s > 0.9) bPulse[n.b] = Math.max(bPulse[n.b], 0.7 * (1 - (s - 0.9) / 0.2)); }
 
+    gk = kc(2);
     // 3. customer collaboration: Dinis drops his two notes, in his words, onto the blocks; the agents gather to them
     DROP.forEach((d, k) => { const held = env(t, d.td - 0.5, d.td - 0.25); if (held <= 0) return;
       const fall = sstep(clamp((t - d.td) / 0.45)), land = bTop(d.b).add(V(0, 0.01 + 0.012 * k, 0)), hold = cp.clone().add(V(0, -0.2, 0));
       const from = t < d.td ? hold : over(d.b).add(V(0, -0.2, 0)), p = V(lerp(from.x, land.x, fall), lerp(from.y, land.y, fall), lerp(from.z, land.z, fall));
       const rot = fall < 1 ? faceCam.clone().slerp(new THREE.Quaternion().setFromEuler(flat(0.25 - 0.5 * k)), fall) : flat(0.25 - 0.5 * k);
       card(p, rot, 0.58, 0.38, [1.0, 0.84, 0.5], held, 2);
-      place(dLabs[k], p, held * (1 - 0.15 * calm), [1.0, 0.86, 0.6], (k === 0 ? -62 : 78) * fall, -42 * fall);
+      place(dLabs[k], p, held * (0.35 + 0.65 * kc(2)), [1.0, 0.86, 0.6], (k === 0 ? -62 : 78) * fall, -42 * fall);
       const landed = env(t, d.td + 0.4, d.td + 0.6); bWarm[d.b] = Math.max(bWarm[d.b], 0.6 * landed); bPulse[d.b] = Math.max(bPulse[d.b], Math.exp(-Math.pow((t - d.td - 0.5) / 0.25, 2)));
       const gather = landed * (1 - env(t, 13.7, 14.3)), near = k === 0 ? [4, 3] : [1, 2];
       for (const j of near) { line(seatPos[j], bTop(d.b), TEAL, 0.55 * gather); pulse[j] = Math.max(pulse[j], 0.5 * gather); } });
     blocks.forEach((b, i) => { const p = bPos[i]; b.m.position.copy(p); b.m.rotation.set(0, az, 0); b.m.scale.set(bW, Math.max(0.001, bH * bIn[i]), bW); b.m.visible = bIn[i] > 0.01;
-      b.U.uI.value = 0.85 + 0.5 * bPulse[i]; b.U.uWarm.value = Math.max(bWarm[i], 0.85 * bPulse[i] * (bWarm[i] > 0 ? 1 : 0.4)); });
+      b.U.uI.value = (0.85 + 0.5 * bPulse[i]) * Math.max(kc(1), kc(2) * (bWarm[i] > 0 ? 1 : 0.75), 0.45); b.U.uWarm.value = Math.max(bWarm[i], 0.85 * bPulse[i] * (bWarm[i] > 0 ? 1 : 0.4)); });
 
+    gk = kc(3);
     // 4. responding to change: storyboard v4 folds away; v5 forms; the clock goes from 01:09 to 01:20
     const rowBase = V(0, TT + 0.2, 0).addScaledVector(Dn, -1.3);
     const call = env(t, 14.2, 14.55) * (1 - env(t, 14.75, 15.0));
@@ -366,7 +377,7 @@ export async function create({ canvas, THREE, reduced }) {
     const placeRow = (row, gap) => { const tot = row.reduce((s, c) => s + c.w, 0) + gap * (row.length - 1); let x = -tot / 2; return row.map((c) => { const cx = x + c.w / 2; x += c.w + gap; return cx; }); };
     const ox = placeRow(oldRow, 0.05), nx = placeRow(newRow, 0.05);
     const oldA = 1 - env(t, 15.0, 15.4), newA = env(t, 15.3, 15.8), clkC = rowBase.clone().add(V(0, 0.78, 0)).addScaledVector(R, -0.75);
-    const vDx = 0.17 / ppx + 46 + clkLabs[0].w / 2 + 16 + vLabs[0].w / 2;
+    const vDx = 0.17 / ppx + 10 + clkLabs[0].w + 10 + vLabs[0].w / 2;
     place(vLabs[0], clkC, intro * oldA * (0.55 + 0.45 * env(t, 13.8, 14.2)), [0.7, 0.8, 0.86], vDx, 0);
     place(vLabs[1], clkC, newA, [1.0, 0.86, 0.6], vDx, 0);
     oldRow.forEach((c, i) => { const f = env(t, 14.55 + i * 0.06, 14.9 + i * 0.06), g = env(t, 14.85 + i * 0.06, 15.25 + i * 0.06), a = 0.8 * (1 - env(t, 15.1 + i * 0.05, 15.45 + i * 0.05)) * env(t, 0.2, 1.4); if (a <= 0) return;
@@ -376,22 +387,23 @@ export async function create({ canvas, THREE, reduced }) {
     newRow.forEach((c, i) => { const t0 = 15.15 + i * 0.09, s = sstep(clamp((t - t0) / 0.55)); if (t < t0) return;
       const slot = rowBase.clone().addScaledVector(R, nx[i]), from = seatPos[c.by % NS].clone().add(V(0, 0.15, 0)), e = upright(1 - s), q = arc(from, slot, s, 0.9);
       tmpV.set(0, c.h / 2 * s, 0).applyEuler(e); const p = q.clone().add(tmpV), k = 0.35 + 0.65 * s;
-      card(p, s < 1 ? faceCam : e, c.w * k, c.h * k, mixc(INK, AMBER, 0.7), 0.95, 3, c.v);
-      if (s >= 1) line(slot, V(slot.x, TT, slot.z), AMBER, 0.3);
+      card(p, s < 1 ? faceCam : e, c.w * k, c.h * k, mixc(INK, TEAL, 0.3), 0.95, 3, c.v);
+      if (s >= 1) line(slot, V(slot.x, TT, slot.z), TEAL, 0.3);
       const build = Math.sin(PI * clamp((t - t0) / 0.75)); if (build > 0) { line(from, p, TEAL, 0.6 * build); pulse[c.by % NS] = Math.max(pulse[c.by % NS], build * 0.8); } });
     // the clock: a small dial over the storyboard; its hand runs while the story is rewritten
     const clkA = env(t, 13.9, 14.3);
     if (clkA > 0) { const cr = 0.17, turn = 0.15 + 1.6 * env(t, 15.1, 16.1);
       for (let j = 0; j < 32; j++) { const a0 = j / 32 * 2 * PI, a1 = (j + 1) / 32 * 2 * PI;
         line(clkC.clone().addScaledVector(R, cr * Math.cos(a0)).addScaledVector(Up, cr * Math.sin(a0)), clkC.clone().addScaledVector(R, cr * Math.cos(a1)).addScaledVector(Up, cr * Math.sin(a1)), INK, 0.7 * clkA); }
-      const ha = PI / 2 - turn * 2 * PI; line(clkC, clkC.clone().addScaledVector(R, cr * 0.8 * Math.cos(ha)).addScaledVector(Up, cr * 0.8 * Math.sin(ha)), AMBER, 0.95 * clkA);
+      const ha = PI / 2 - turn * 2 * PI; line(clkC, clkC.clone().addScaledVector(R, cr * 0.8 * Math.cos(ha)).addScaledVector(Up, cr * 0.8 * Math.sin(ha)), INK, 0.95 * clkA);
       const sw2 = env(t, 15.6, 15.95);
-      place(clkLabs[0], clkC, clkA * (1 - sw2), INK, cr / ppx + 46, 0); place(clkLabs[1], clkC, clkA * sw2, [1.0, 0.86, 0.6], cr / ppx + 46, 0); }
+      const cdx = cr / ppx + 10 + clkLabs[0].w / 2; place(clkLabs[0], clkC, clkA * (1 - sw2) * kc(3), INK, cdx, 0); place(clkLabs[1], clkC, clkA * sw2 * kc(3), INK, cdx, 0); }
 
+    gk = 1;
     // names on the spheres
     const away = env(t, 11.25, 11.6) * (1 - env(t, 13.9, 14.15));
     const inPlay = env(t, 2.6, 3.2) * (1 - env(t, 7.0, 7.4));
-    seats.forEach((sp, i) => place(names[i], seatPos[i], 0.92 * (i === 0 ? intro * (1 - away) : inPlay), i === 0 ? [1.0, 0.88, 0.62] : [0.72, 0.92, 0.9], 0, -(sp.r / ppx + 5 + names[i].h / 2)));
+    seats.forEach((sp, i) => place(names[i], seatPos[i], 0.92 * (i === 0 ? intro * (1 - away) : inPlay), INK, ...(i === 2 || i === 3 ? [Math.sign(seatPos[i].clone().sub(target).dot(R)) * (sp.r / ppx + 8 + names[i].w / 2), 0] : [0, -(sp.r / ppx + 5 + names[i].h / 2)])));
 
     // the chronicle: the scroll grows; the writer works at its end
     const sDir = V(1, 0, 0), sOrig = V(-1.45, 0, 3.75), sLen = lerp(0.8, 3.6, t / 18), sw = scrollU.uW.value;
@@ -404,8 +416,8 @@ export async function create({ canvas, THREE, reduced }) {
     line(wp, V(wp.x, 0.012, wp.z), TEAL, 0.5);
 
     // spheres last: pulses from what reached them
-    seats.forEach((s, i) => { const p = seatPos[i], pu = pulse[i]; s.m.position.copy(p); s.h.position.copy(p); s.U.uI.value = 0.95 + 0.45 * pu;
-      s.h.scale.setScalar(s.r * (i === 0 ? 6.5 : 5.5) * (1 + 0.5 * pu)); s.h.material.opacity = 0.55 + 0.35 * pu; });
+    seats.forEach((s, i) => { const p = seatPos[i], pu = pulse[i], sk = i === 0 ? Math.max(kc(2), 0.6) : Math.max(kc(0), kc(1) * 0.85, kc(3) * 0.75, 0.45); s.m.position.copy(p); s.h.position.copy(p); s.U.uI.value = (0.95 + 0.45 * pu) * sk;
+      s.h.scale.setScalar(s.r * (i === 0 ? 4.6 : 4.2) * (1 + 0.25 * pu)); s.h.material.opacity = (0.5 + 0.3 * pu) * sk; });
     tableU.uEdgeI.value = 0.45 + 0.25 * calm; platU.uEdgeI.value = 0.9 + 0.1 * Math.sin(t * 0.9);
 
     cards.count = nc; cards.instanceMatrix.needsUpdate = true; cAttr.needsUpdate = true; kAttr.needsUpdate = true;

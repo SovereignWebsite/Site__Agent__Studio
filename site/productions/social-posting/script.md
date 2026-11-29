@@ -1,4 +1,4 @@
-# How we publish: script, v0.2
+# How we publish: script, v0.3
 
 1. **factory** (7 s): This is how our films reach your feed: Agile Cells. Small teams of agents, and one person thinking across them.
 2. **cell** (6 s): This cell publishes our films to Instagram, LinkedIn and YouTube. Each film is one sprint.

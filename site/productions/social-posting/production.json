@@ -23,13 +23,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "From the v0.1 frames round (journalist, instagram.c, c.maestro, a critic, two synthetic viewers) and Dinis Cruz's answers: the values block reworked as real moments of this film's sprint; readable labels; the agent behaviour policy as written and as enforced today; one now-or-later label over all four channels; the title and an end card with the not-affiliated line; the brand mark moved out of the bottom fifth; 89.7 s."
+  },
+  {
+   "version": "v0.3",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.2 (signed off by the cell) with design.c's design pass applied in the five scenes: every label a pill in its speaker's colour, amber only for Dinis, bloom capped, the iPad screen lit, a still of the film on each phone and real record cards, the values block lighting one proof per value, larger platform marks. Same narration and voice as v0.2 (90.6 s). Design notes about the shared player are with c.productions and Dinis."
   }
  ],
  "rules": "Treatment before any scene. Agents are lights, never figures. Every fact on screen from facts.md or a public source. No model names. One AI voice, labelled. About 85 seconds, at most 90; vertical first, then horizontal. Nothing is published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md, sections 2 and 3",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio publishes its films: an Agile Cell at work, drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "v0.2 signed off by the cell (journalist@newsroom, instagram.c, c.maestro) on 29 November 2026; waiting for Dinis Cruz to watch and approve. Not approved; nothing published.",
+ "status_note": "v0.3: v0.2 with design.c's design pass; waiting for Dinis Cruz to watch and approve. Not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",
