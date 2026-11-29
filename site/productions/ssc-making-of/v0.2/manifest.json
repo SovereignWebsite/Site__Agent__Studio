@@ -2,11 +2,11 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-making-of",
  "version": "v0.2",
- "digest": "cb75287d3fad57aad2837fb3aa185598630d5d4205e3577e5971ebe1986e8eb4",
+ "digest": "b3a4d9e1d578254b82ae8b137fce23c7c5af95674978fb84671df0c0322c333f",
  "files": [
   {
    "path": "assets/player2.js",
-   "sha256": "b1e1e834da103a78bf7367018d8fe80bc2f066ae75a0cad6f769a935198706cc"
+   "sha256": "32383855eb717133e5c1140e821fd33618886d6141e5b1130bc8a2564b1b6ec8"
   },
   {
    "path": "ssc-making-of/v0.2/scenes.json",
