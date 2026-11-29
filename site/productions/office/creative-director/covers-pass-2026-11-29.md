@@ -44,3 +44,6 @@ Passes the checklist (seven words or fewer, inside the centre crop, bottom fifth
 1. One still that holds the turn: the glossy frame large, about 80% of the width, with a band of it peeled back to the paper underneath, showing the same picture as navy construction lines with the cursor mid-stroke. Gloss and drawing in one image, and that is the proof.
 2. The code: a narrow strip down one edge, three or four lines, the highlighted line large enough to read at phone size. It is texture to most viewers, so it should not take half the box.
 3. Headline: h1 ("Not one frame is an AI image.") is my pick, because it names the thing the viewer suspects. h2 is punchier but loses the word "AI". Let the panel decide between them.
+
+### Rebuilt frame 0 (c17fa2b)
+Much stronger: a frame anyone could take for AI, the peel, the cursor, real code you can read at phone size. Honesty call: **no hand-placed drawing under the peel.** In a film whose claim is "every frame is code", a construction picture that is not the real construction is the one thing a sceptic will catch, and it undoes the film. Use Snowbird's own geometry as wireframe under the peel (true construction). The flap's white column, as the lead says, must read as paper, or be dropped and let the peel's edge do the work.
