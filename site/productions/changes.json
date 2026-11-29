@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "29632a4",
+   "date_utc": "2026-11-29 01:06",
+   "what": "Embed player: the vertical cut is now build-not-run v0.4",
+   "detail": "Dinis Cruz's iPad recording of v0.4 (SHA-256 4c12c5ba...2ca4), with his iPad findings on v0.3 fixed,\nremuxed without re-encoding; the v0.3 vertical file is removed from the site (it stays in the vault)."
+  },
+  {
    "commit": "14b8803",
    "date_utc": "2026-11-29 01:06",
    "what": "Rebuild: changes.json after the rebase",
@@ -344,24 +350,6 @@
    "date_utc": "2026-11-28 17:04",
    "what": "Agile Cells: Dinis's feedback recorded; v0.5 script and voice (not yet listed)",
    "detail": "production.json carries Dinis Cruz's words of 28 Nov on v0.3 and v0.4 (shown on the\nproduction page; the public source for the new opening's proposition). v0.5:\nan opening that states the proposition, the proof as the punchline (\"here is Agile\nworking\"), a closing that consolidates; 62.7 s. Its two new lab scenes are still\nbeing built, so v0.5 is not in production.json yet."
-  },
-  {
-   "commit": "3fde327",
-   "date_utc": "2026-11-28 16:59",
-   "what": "Words on screen: never more than two lines at a time",
-   "detail": "Dinis Cruz, 28 Nov 2026, on his iPad: the caption of a long sentence ran over the picture. The player now shows\na long sentence two lines at a time, the pair that holds the word being said. player.js changed: self-check\nreviews re-signed."
-  },
-  {
-   "commit": "393be0a",
-   "date_utc": "2026-11-28 16:58",
-   "what": "Agile Cells v0.4: Dinis's answers on v0.3 (53 s)",
-   "detail": "Dinis Cruz, 28 Nov (relayed by c.productions): keep the Manifesto scene, the\naudience knows Agile; the five vertical cells out for now; a web address on the end\ncard; the AI label at the end only. The end card says sovereignwebsite.org: he said\nsovereignweb.org, which served only an error page on 28 Nov 16:56 UTC; c.productions\nis telling him. One viewer round in v0.4/notes. All four checks pass. Not signed."
-  },
-  {
-   "commit": "3494112",
-   "date_utc": "2026-11-28 16:49",
-   "what": "Productions: pages rebuilt after rebasing on the Agile Cells helper's commits",
-   "detail": ""
   }
  ]
 }

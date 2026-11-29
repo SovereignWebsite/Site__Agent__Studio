@@ -1,14 +1,14 @@
-# Treatment v3: On his yes
+# Treatment v4: How we publish
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes. v2 applied the journalist's notes and instagram.c's fact check; v3 applies c.maestro's review (all in notes.md).
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes. v2 applied the journalist's notes and instagram.c's fact check; v3 applied c.maestro's review (all in notes.md); v4 applies Dinis's answers of 29 Nov (section 7).
 
 ## 1. The line and the shape
 
-**The point:** every film we make reaches Instagram, LinkedIn and YouTube through a short chain of small, checked steps, each one a file, with agents doing the work and one person saying yes.
+**The point:** this is how we publish, as a service: every film we make reaches Instagram, LinkedIn and YouTube through a short chain of small, checked steps, each one a file, with agents doing the work and one person saying yes.
 
 **For:** people who make content with AI and doubt the control: who decides, what stops an agent posting the wrong thing, is it real. Not for anyone after growth tips or a tool review.
 
-**Length:** about 81 s (brief: 60 to 75, at most 90). Vertical first with safe_area on, then horizontal.
+**Length:** about 84 s (brief: 60 to 75, at most 90). Vertical first with safe_area on, then horizontal.
 
 | # | Beat | s | From |
 |---|---|---|---|
@@ -19,12 +19,12 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 | 5 | Drawn on the iPad | 23 to 30 | facts 1.1, learnings |
 | 6 | Checked and sealed | 30 to 36 | now.md |
 | 7 | The hash must match | 36 to 43 | facts 1.3, 1.5 |
-| 8 | Four drafts | 43 to 49 | facts 1.6, 2 |
-| 9 | On his yes | 49 to 59 | facts 1.7, 1.8, 4, 5 |
-| 10 | The links come back | 59 to 64 | facts 1.9, 3 |
-| 11 | Small limits | 64 to 74 | facts 1.4, 4 |
-| 12 | The line | 74 to 79 | brief |
-| 13 | Credits | 79 to 81 | |
+| 8 | Four channels | 43 to 52 | facts 1.6, 2 |
+| 9 | On his yes | 52 to 62 | facts 1.7, 1.8, 4, 5 |
+| 10 | The links come back | 62 to 67 | facts 1.9, 3 |
+| 11 | Small limits | 67 to 77 | facts 1.4, 4 |
+| 12 | The line | 77 to 82 | brief |
+| 13 | Credits | 82 to 84 | |
 
 ## 2. What changed from the brief, and why
 
@@ -85,7 +85,7 @@ SOURCES
 BEAT 3 · "The question" · 4 s
 
 VOICE (made by AI)
-    So how does a film get from our studio to your feed?
+    So this is how we publish a film, from our studio to your feed.
 
 PICTURE
     The phones pull back and become the last stop of an empty shelf
@@ -173,19 +173,27 @@ SOURCES
 ```
 
 ```
-BEAT 8 · "Four drafts" · 6 s
+BEAT 8 · "Four channels" · 9 s
 
 VOICE (made by AI)
-    It saves one draft per channel in Buffer,
-    and reads each one back.
+    Then it fans out to our four channels: Instagram, LinkedIn,
+    and two YouTube channels. One draft each in Buffer,
+    each with its own settings, each read back.
 
 PICTURE
-    The post splits into one card per channel on the shelf (three or four,
-    by film; four here): Instagram, LinkedIn, and the two YouTube channels. Each card flips over and back (read back), showing
-    the same text, length and AI label.
+    The checked post rises into a single hub labelled Buffer. Four lines
+    fan out from it to four phone frames standing in a row, each one
+    labelled with its channel and its own settings:
+      Instagram: a Reel, AI label on
+      LinkedIn: the Agent RM profile
+      YouTube: the agent channel, a Short, AI label on
+      YouTube: Dinis Cruz's channel, a Short, AI label on
+    A draft card lands in each phone, face down. Each card flips over and
+    back in turn (read back): the same text, the same length. Nothing is
+    live yet: the phones' screens stay grey.
 
 ON SCREEN
-    Instagram · LinkedIn · YouTube ×2
+    Buffer -> Instagram · LinkedIn · YouTube · YouTube
 
 SOURCES
     facts.md 1.6 and 2.
@@ -202,7 +210,7 @@ VOICE (made by AI)
 PICTURE
     Everything on the shelf holds still and dims. A pause of a full second.
     The amber light at the top brightens and sends one line down the shelf;
-    the four cards light up and move to the phones.
+    the four grey phone screens light up, one after another, live.
 
 ON SCREEN
     yes · "on my yes", Dinis Cruz
@@ -236,7 +244,7 @@ BEAT 11 · "Small limits" · 10 s
 VOICE (made by AI)
     The limits are real, and small. GitHub refuses files over 100 megabytes,
     so one film was re-encoded. And Buffer allowed two YouTube uploads a day,
-    until a paid plan raised it.
+    until a paid Buffer plan raised it to a hundred.
 
 PICTURE
     Card one: a bar labelled 126.6 MB pushes against a line at 100 MB and
@@ -245,7 +253,7 @@ PICTURE
     slots multiply past the edge of the card.
 
 ON SCREEN
-    126.6 MB -> 79.9 MB · 2 a day -> 100 a day (28 Nov)
+    126.6 MB -> 79.9 MB · paid Buffer plan: 2 a day -> 100 a day (28 Nov)
     small print: Buffer fetches each film from a page on GitHub
 
 SOURCES
@@ -256,6 +264,7 @@ SOURCES
 BEAT 12 · "The line" · 5 s
 
 VOICE (made by AI)
+    That is how we publish.
     Agents do the work. Every step is a file. One person says yes.
 
 PICTURE
@@ -276,7 +285,7 @@ ON SCREEN
     Voice made by AI · drawn by code · approved by Dinis Cruz
 ```
 
-Narration: about 200 words, at the pace of our other films about 79 s, plus the held pauses.
+Narration: about 215 words, at the pace of our other films about 82 s, plus the held pauses.
 
 ## 4. The storyboard, in text pictures (vertical, safe area on)
 
@@ -324,6 +333,39 @@ BEAT 10                 BEAT 11                 BEAT 12
 +------------------+    +------------------+    +------------------+
 ```
 
+Beat 8, the four channels, larger: this is the frame the film is built round.
+
+```
+BEAT 8 (vertical)
++--------------------------------------+
+|                 (*)  Dinis           |
+|                                      |
+|          [ checked post ]           |
+|                 |                    |
+|            +---------+               |
+|            | Buffer  |               |
+|            +---------+               |
+|        /     |      |      \         |
+|       /      |      |       \        |
+|   +----+  +----+  +----+  +----+     |
+|   |    |  |    |  |    |  |    |     |
+|   |[d] |  |[d] |  |[d] |  |[d] |     |
+|   |    |  |    |  |    |  |    |     |
+|   +----+  +----+  +----+  +----+     |
+|   Insta-  Linked- YouTube YouTube    |
+|   gram    In      agent   Dinis      |
+|   Reel    Agent   Short   Cruz       |
+|   AI on   RM      AI on   AI on      |
+|                                      |
+| Buffer -> Instagram · LinkedIn ·     |
+|           YouTube · YouTube          |  <- words at 76%
+|                                      |
+|      (bottom fifth kept empty)       |
++--------------------------------------+
+ [d] = draft, face down, flips to be read back;
+ screens stay grey until the yes in beat 9 lights them, one by one.
+```
+
 The horizontal cut comes after the vertical is approved: the shelf runs left to right, the phones stand at the right, the words sit under the picture.
 
 ## 5. How it will be built
@@ -340,15 +382,17 @@ Four lab scenes, one scene-smith each, played under the voice with safe_area, ca
 3. **The yes is enforced by the tool, and the film says so** (beat 9): tools/ig-post.mjs refuses a post with no approval line (facts 1.5). Honest limit: the posting agent writes that line when Dinis says yes in its session (facts 1.7); the tool checks it is there.
 4. **"No server draws it" stays** (journalist) rather than "renders" (c.maestro): "drawn" is the word in every film and article.
 5. **The late pause is in** (both asked for it).
-6. **Buffer's paid plan on screen is a money detail**: question for Dinis below.
+6. **Buffer's paid plan on screen is a money detail**: Dinis said name it (section 7).
 7. **Build the shelf with c.motion's hand-off chain block (Cell Reel)** if it is ready, so this film is its first reuse. Today it is a proof on branch work/c.motion (95b9a5a), not on dev: I will ask c.motion at build time, and fall back to a lab scene if it is not ready.
 
 ## 7. Questions for Dinis
 
-Answered by the journalist and c.maestro; Dinis has the final word.
-1. Third person, with one quoted card in beat 9: "on my yes", Dinis Cruz.
-2. The late pause is in beat 9, as one line.
-3. Beat 7 stays; "a dash" leaves the voice and stays as small print.
-4. Title "On his yes", subtitled the first time: "On his yes: how our films reach your feed".
-5. May the paid Buffer plan be named on screen (beat 11), or only "until the limit was raised"?
+Dinis's answers, 29 Nov 2026, in this session:
+1. **Third person: yes**, "because I want to present this as a service". The film is framed as how we publish (beats 3 and 12).
+2. **Title: "How we publish"** ("Or you can say, yes, how we publish"). "On his yes" stays as the heart of beat 9.
+3. **The four current targets, visualised**: "I want to really visualize how our workflow to go into these 4 ... the current 4 targets". Beat 8 is now the film's central frame: Buffer fanning out to Instagram, LinkedIn, and the two YouTube channels, each with its own settings (storyboard above).
+4. **Name the paid Buffer plan**: "you should name paid buffer ... for now it's okay". Beat 11 says it.
+
+Still open:
+5. The late pause in beat 9, and beat 7 as it stands: the cell's view is keep both.
 6. "Approves", not "signs", until approvals are signed with your key: agreed?
