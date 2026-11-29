@@ -34,7 +34,7 @@
  "waiting_on_dinis": [
   {
    "film": "newsreel",
-   "ask": "Watch v0.2 (the overnight block reworked; v0.1 beside it; about 69 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in newsreel/brief.md: the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it. For you only: v0.1 and v0.2 carry your personal overnight brief and are not for posting as they stand; a public cut will leave it out.",
+   "ask": "Watch v0.2 (the overnight block reworked; v0.1 beside it; about 69 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in the brief (https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md): the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it. For you only: v0.1 and v0.2 carry your personal overnight brief and are not for posting as they stand; a public cut will leave it out.",
    "link": "newsreel/v0.2/"
   },
   {
@@ -296,7 +296,8 @@
     "design.c",
     "c.maestro"
    ],
-   "posts": []
+   "posts": [],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting."
   }
  },
  "upcoming": [

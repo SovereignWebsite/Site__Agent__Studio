@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e46d5d9",
+   "date_utc": "2026-11-29 16:34",
+   "what": "pipeline: the Higgsfield showreel's cell repository",
+   "detail": ""
+  },
+  {
    "commit": "498cbee",
    "date_utc": "2026-11-29 16:34",
    "what": "Higgsfield showreel: status, the cell has moved to its own repository",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 12:44",
    "what": "Higgsfield showreel v0.4: lab scene hf4-words",
    "detail": "The two generated infographics shown large (SR-02 Nano Banana 2, SR-16\nGPT Image; public at Dinis Cruz's word), checked word by word to 5/5,\nthen a loupe on the same word in both from the pictures' own pixels.\nBuilt by a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "e2d7465",
-   "date_utc": "2026-11-29 12:44",
-   "what": "guides: the Instagram grid as the cover reference; a synthetic cover review and a six-point checklist",
-   "detail": ""
   }
  ]
 }
