@@ -36,12 +36,8 @@
   {
    "title": "How RiskMandate helps (reach, mandate, gap)",
    "status": "idea",
-   "what": "A Portuguese and English explainer with a Play simulation that places each agent action inside or outside its mandate. Inline SVG and CSS. The nearest thing on the site to the two infographics asked for in WS-171.",
+   "what": "A Portuguese and English explainer with a Play simulation that places each agent action inside or outside its mandate. Inline SVG and CSS. The nearest thing on the site to the two infographics asked for in WS-171. (On the Web Summit site; its address is held back because it names a person.)",
    "links": [
-    {
-     "label": "The explainer",
-     "url": "https://web-summit.sgit.ai/people/silvio/riskmandate-explicado/index.html"
-    },
     {
      "label": "Reach, Mandate, Gap (53 s video)",
      "url": "https://web-summit.sgit.ai/videos/reach-mandate-gap/index.html"
@@ -51,24 +47,14 @@
   {
    "title": "Behaviour policies you can watch",
    "status": "idea",
-   "what": "A player that replays recorded agent runs against their behaviour policies. Inline SVG, driven by data.",
-   "links": [
-    {
-     "label": "The player",
-     "url": "https://web-summit.sgit.ai/people/angelo/proposals/abp-live/player.htm"
-    }
-   ]
+   "what": "A player that replays recorded agent runs against their behaviour policies. Inline SVG, driven by data. (On the Web Summit site; its address is held back because it names a person.)",
+   "links": []
   },
   {
    "title": "The live AI office",
    "status": "idea",
-   "what": "A newsroom's agents as figures in an office, walking to their desks when a run is due. Plain Canvas 2D.",
-   "links": [
-    {
-     "label": "The office",
-     "url": "https://web-summit.sgit.ai/people/vicky/office/index.html"
-    }
-   ]
+   "what": "A newsroom's agents as figures in an office, walking to their desks when a run is due. Plain Canvas 2D. (On the Web Summit site; its address is held back because it names a person.)",
+   "links": []
   },
   {
    "title": "The RiskMandate X-ray",
@@ -84,13 +70,8 @@
   {
    "title": "Set up your AI agents",
    "status": "idea",
-   "what": "A step-by-step guide whose opening picture is a person with three agents in orbit. Inline SVG.",
-   "links": [
-    {
-     "label": "The guide",
-     "url": "https://web-summit.sgit.ai/people/angelo/guide/index.html"
-    }
-   ]
+   "what": "A step-by-step guide whose opening picture is a person with three agents in orbit. Inline SVG. (On the Web Summit site; its address is held back because it names a person.)",
+   "links": []
   },
   {
    "title": "The storm: an incident as a dashboard",

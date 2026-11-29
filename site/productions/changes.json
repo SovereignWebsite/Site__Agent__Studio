@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "ba4ba62",
+   "date_utc": "2026-11-29 04:08",
+   "what": "lab: dd-* scenes, work in progress (scene-smiths still iterating)",
+   "detail": ""
+  },
+  {
+   "commit": "1a6c79c",
+   "date_utc": "2026-11-29 04:08",
+   "what": "productions: ABP film cell plan and brief, copied from journalist@newsroom",
+   "detail": "Verbatim from SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__abp-film-cell.md, brief__abp-film.md),\nwritten by journalist@newsroom (writer-13), at conductor.c's request. One\naddress in the brief is held back because its path names a person."
+  },
+  {
    "commit": "db80bfe",
    "date_utc": "2026-11-29 04:08",
    "what": "lab: dd-door, dd-token-gate, dd-world work in progress (not listed, not reviewed)",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 01:37",
    "what": "social-posting: instagram.c on v6 (a separate yes still applies today)",
    "detail": ""
-  },
-  {
-   "commit": "07fdec4",
-   "date_utc": "2026-11-29 01:37",
-   "what": "social-posting: Dinis Cruz's answers on v5.2; treatment v6",
-   "detail": "Agile Cells and the four values; lanes from the agent behaviour\npolicies; approval is the download sent through SG/Send; Buffer now\nor scheduled; the late pause cut."
-  },
-  {
-   "commit": "3729f7c",
-   "date_utc": "2026-11-29 01:32",
-   "what": "build-not-run: v0.4 live links, both cuts",
-   "detail": "instagram.c posted both v0.4 recordings on Dinis Cruz's yes at 01:35 UTC\n29 Nov; the status note lists the seven posts."
   }
  ]
 }
