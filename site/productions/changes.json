@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "75915c0",
+   "date_utc": "2026-11-29 02:12",
+   "what": "social-posting: production entry and v0.1 scenes, voiced (88 s)",
+   "detail": "Not yet in productions.json: the lab scenes are still being built."
+  },
+  {
    "commit": "737d0c0",
    "date_utc": "2026-11-29 02:08",
    "what": "social-posting: Dinis Cruz: the SG/Send hand-over is the yes; build starts",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:56",
    "what": "c.productions: now.md records that vault keys may be asked back from the maestro, sealed",
    "detail": ""
-  },
-  {
-   "commit": "bd8f1b7",
-   "date_utc": "2026-11-28 17:52",
-   "what": "Productions: the cell's roles include Render, so the build runs again",
-   "detail": "My 3b9b514 added a run with the role Render but no such role, and build.py stopped (found by c.productions-cells)."
   }
  ]
 }
