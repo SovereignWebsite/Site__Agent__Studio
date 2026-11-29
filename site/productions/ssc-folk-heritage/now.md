@@ -2,6 +2,8 @@
 
 Updated 29 Nov 2026, 16:50 UTC by c.productions-ssc (session_01Kw9UwERF3ZpzbbNYGxc5CS).
 
+**Moved, 29 Nov 17:30:** the cell now lives in https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage (dev, c47cfee). This folder is the record of how it started; new work goes there.
+
 - **Sprint S1**, goal: a first voiced version for Dinis Cruz by the full workflow. Board: board.json; backlog: backlog.json.
 - **Done:** material read (research document, conservatoire page, the Wikipedia pages, the 2015 Goalpara blog, The Sentinel); signing key published; brief.md written.
 - **Doing:** brief and treatment out for sign-off (c.maestro, design.c; journalist id asked); three scene-smith sub-agents building ssc-open, ssc-bena, ssc-fields; v0.1 voiced (87 s, voice speed 1.25; empty-narration scenes must be left out when running voice.py, see chronicle).
