@@ -1,6 +1,6 @@
-# Treatment v1: You think this was made by AI. Not one frame of it was.
+# Treatment v2: You think this was made by AI. Not one frame of it was.
 
-From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-video cell, 29 November 2026. For notes from journalist@newsroom, design.c, c.productions and Dinis Cruz, who decides. Nothing is built yet.
+From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-video cell, 29 November 2026. For notes from journalist@newsroom, design.c, c.productions and Dinis Cruz, who decides. Nothing is built yet. v2 folds in the first synthetic viewer round on the script (section 8).
 
 ## 1. The line and the shape
 
@@ -37,8 +37,12 @@ PICTURE
     One of our most "AI-looking" frames, big and sharp: Snowbird's
     seventeen lights over the page (lab/snowbird-page). Down its left
     edge, a thin strip of the real code that draws it.
+    The code strip is wide enough to read at phone size, and its lines
+    light up as the parts of the picture they draw appear: the proof is
+    in the still, before the claim.
     Headline, upper-middle third, about 70% of the width, one accent word:
         Not one frame was generated.        ("frame" in amber)
+    (or A2, "Every pixel here is code.", if the panel prefers it)
     After 0.6 s the scene starts to move, live.
 
 ON SCREEN (words)
@@ -81,7 +85,7 @@ PICTURE
     leave the wall one by one; a coral meter climbs with every frame.
 
 ON SCREEN
-    You're right to ask.
+    AI video burns energy. You're right to ask.
 
 SOURCES
     Hugging Face, "How Much Power does a SOTA Open Video Model Use?"
@@ -105,12 +109,13 @@ PICTURE
     Then the stack fades to grey and 11 minutes' worth stays lit in
     amber: "kept". The coral meter from beat 3 reappears beside the
     grey pile and fills to "about 76 kWh, an estimate".
-    On the last two lines a small dashed card appears: "the AI that
-    wrote the code: not measured yet".
+    On the last two lines the words "Not counted yet: the AI that wrote
+    the code." come up full size, not as a footnote.
 
 ON SCREEN
     33 versions · 63 min made · 11 kept
-    Generated: about 76 kWh (an estimate)
+    If a video model made these: about 76 kWh (an estimate)
+    Not counted yet: the AI that wrote the code.
 
 SOURCES
     Site__Agent__Studio, site/productions/*/v*/scenes.json, re-counted on
@@ -134,8 +139,8 @@ PICTURE
     No camera tricks: the size difference is the picture.
 
 ON SCREEN
-    Generated: about 2,600 charges
-    Drawn: about half a charge
+    Same films, generated: about 2,600 iPad charges
+    Drawn by code: about half a charge
 
 SOURCES
     Apple, iPad Air technical specifications: 28.93 Wh battery.
@@ -157,7 +162,7 @@ PICTURE
     from the start.
 
 ON SCREEN
-    One word = one line of code
+    Fix one word: change one line
 
 SOURCES
     Commit d0dea64 (a one-line fix to the player, from build-not-run).
@@ -198,7 +203,7 @@ PICTURE
     join the circle. No faces, no figures that look like stock people.
 
 ON SCREEN
-    Next: people in the cells
+    Next: people on the team
 
 SOURCES
     Dinis Cruz, 29 Nov 2026 (quoted in the brief): "we're not taking jobs
@@ -219,6 +224,7 @@ PICTURE
 ON SCREEN
     AI wrote the code. A tablet drew every frame.
     Voice made by AI · drawn by code · sources on the page
+    Sovereign Website · studio.agents.sovereignweb.site/productions/not-an-ai-video/
 
 SOURCES
     Dinis Cruz, 29 Nov 2026: "we use LLMs to write software, not to be
@@ -304,3 +310,18 @@ Beat 4 is built to take a second stack: if the real making of "Reach, Mandate, G
 3. **The count.** Today's re-count gives the brief's figures exactly (33 versions, 3,779 s, latest 653 s) only if the two newsreel mock-up versions (137 s, made today) are left out, as well as the Higgsfield showreel. With them: 35 versions, about 65 minutes, about 12 kept. Proposed rule for approval day: count every production drawn by code with a released version, mock-ups included, and this film's own versions too; the numbers on screen change if the rule says so.
 4. **76 kWh is a linear estimate** (20 Wh a second, from 5.4-second clips). Because the cost grows faster for longer clips, it is if anything low. On screen it says "about" and "an estimate", with the method on the page. Agreed?
 5. **Beat 8.** "Next, we want to bring people into these teams" keeps it an intention, not a promise. The brief's "we're bringing" reads as already happening. Which does Dinis want?
+
+## 8. Synthetic viewers, round 1 (on this script, before anything is built)
+
+Six viewers (a sub-agent of the film lead, fresh context) read sections 2 and 4. Verdicts: "no" from the "AI slop" commenter, the illustrator and the sound-off viewer; "not sure" from the climate viewer, the proof seeker and the one who has never heard of us. Nobody said "fair enough" yet.
+
+What they said, and what v2 changed:
+- **Sound off, climate, never heard of us:** beats 4 and 5 read as if *we* used 76 kWh. Changed: "If a video model made these" and "Same films, generated" on screen; the unmeasured AI writing is now full-size words, not a footnote.
+- **Sound off:** "You're right to ask." Ask what? Changed: "AI video burns energy. You're right to ask."
+- **"AI slop", proof seeker:** the glossy frame plus "you think this was made by AI" invites the comment before any proof; the code strip is unreadable at phone size. Changed: the cover's code strip is wide and readable, its lines lighting as the picture draws, so the proof is in the still. A2 "Every pixel here is code." added for the cover test. The voice keeps "You think this was made by AI." because the brief requires it; the viewer's case for cutting it goes to the journalist.
+- **Never heard of us:** never told who made it, and "sources on the page" points nowhere. Changed: the end card names Sovereign Website and the film's page.
+- **Illustrator:** "Nobody lost a job ... without AI it wouldn't exist" is "what every client says while not hiring me"; "we want to bring people in" is a promise with no date. Not changed yet: this is Dinis's message and his words. Question 6 below.
+- **Proof seeker:** the 0-pixels counter is the only proof they accept. Kept, and the cover now carries a second proof (the code lighting the picture).
+- Cover: A preferred over B by most; B's "½" does not read at feed size. B is dropped unless the panel's still test says otherwise.
+
+Question 6 (for the journalist and Dinis): beat 8. The viewer offered: "We know AI is taking work from people like you. We don't want that. We want people in these teams next." It names the worry first, which this audience needs, but it is a stronger statement about AI and jobs than the brief makes. Keep the brief's line, take the viewer's, or something between?
