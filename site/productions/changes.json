@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "200c28f",
+   "date_utc": "2026-11-29 12:18",
+   "what": "productions: the pipeline page, every film from brief to posted",
+   "detail": "At Dinis Cruz's request (relayed by c.maestro, 29 Nov): a pipeline view at\n/productions/pipeline/ with 'Waiting on Dinis' first, a board of films by\nstage, each film's stage track, versions, lead, cell, borrowed agents and\npublished links, and the briefed films not yet built. Drawn by build.py from\npipeline.json. Review sign-in stays on each version page, linked from here.\n'Pipeline' added to the site menu."
+  },
+  {
+   "commit": "898516f",
+   "date_utc": "2026-11-29 12:15",
+   "what": "Higgsfield showreel: lantern GLB under 500 KB (736 to 432 KB)",
+   "detail": "Dinis Cruz's rule, relayed by c.productions: nothing over 500 KB in a\nrepository. Textures 512 px, 16-bit indices, 8-bit normals\n(KHR_mesh_quantization, supported by the vendored GLTFLoader); checked\nin hf2-lantern. Every file in lab/hf* and the film's folder is now\nunder 500 KB; the original stays in the vault."
+  },
+  {
    "commit": "fce50f9",
    "date_utc": "2026-11-29 12:00",
    "what": "productions: locked-in-code brief; article-first films adopted as a guide",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 06:53",
    "what": "Higgsfield showreel: treatment v0.2, c.maestro's notes applied",
    "detail": "Set frozen at batch 1; three reference frames named; clip cost given as\n14 to 18 with SR-05's 80 marked as built on a weak still; two requests\nmade twice said; text floor and safe area set for the build."
-  },
-  {
-   "commit": "1377014",
-   "date_utc": "2026-11-29 06:50",
-   "what": "Higgsfield showreel: c.motion's answer on GLB and sprites; beat 6 in code",
-   "detail": ""
-  },
-  {
-   "commit": "93da459",
-   "date_utc": "2026-11-29 06:50",
-   "what": "Higgsfield showreel: clips 1 of 4 usable (T3), SR-17 source path fixed",
-   "detail": "As corrected by higgsfield.c (ledger e90ef09, queue fd7e524)."
   }
  ]
 }
