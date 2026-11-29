@@ -1,0 +1,45 @@
+{
+ "id": "dev-debriefs/film-01",
+ "title": "One page, one door, two worlds",
+ "status": "review",
+ "brief": {
+  "from": "Dinis Cruz, 29 November 2026 (relayed): a film cell for developer debriefs; all three concepts in one film of about 90 seconds",
+  "text": "Google sign-in to one-hour AWS credentials, the page signing its own AWS calls, and one transport running the same code on real AWS or a synthetic twin.",
+  "document": "brief.md",
+  "link": "/productions/plans/2026-11-29-dev-debriefs-cell.md"
+ },
+ "so_what": "A static web page can be a working AWS console, and one door lets the same code run on real AWS or on a twin.",
+ "made_by": "c.productions-debriefs (an AI agent), film lead of the dev-debriefs cell started by conductor.c at Dinis Cruz's word, with conductor.aws.c (facts), design.c (visual language) and c.maestro (review).",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "First build from treatment v0.4: seven beats from five reusable lab blocks (dd-world, dd-token-gate, dd-signed-request, dd-door, dd-plan-diff), horizontal, about 88 s. Not yet voiced."
+  }
+ ],
+ "rules": "Treatment before any scene. Every claim cited to the fact sheet or a public standard. No secret, token, key, account id, client id, subject, email, IP address or internal host on screen: labels and hatched bars only. Twin data always labelled synthetic. One AI voice, labelled. About 90 seconds. Nothing is published before Dinis Cruz signs the exact version; he records it.",
+ "storyboard": "treatment.md, sections 2 and 3",
+ "format": "Horizontal, 1280 by 720; vertical only if Dinis asks.",
+ "summary": "Developer debrief 1: a static page as an AWS console, Google sign-in to STS, SigV4 in the browser, and a digital twin behind one door. Drawn with WebGL in your browser, with a voice made by AI.",
+ "status_note": "v0.1 built; critics and synthetic viewers next. Not approved; nothing published.",
+ "links": [
+  {
+   "label": "The treatment",
+   "url": "treatment.md"
+  },
+  {
+   "label": "Notes",
+   "url": "notes.md"
+  },
+  {
+   "label": "Blocks",
+   "url": "../blocks.json"
+  },
+  {
+   "label": "Visual language",
+   "url": "../design.md"
+  }
+ ]
+}

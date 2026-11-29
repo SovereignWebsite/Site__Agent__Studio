@@ -1,0 +1,178 @@
+{
+ "id": "dev-debriefs/film-01",
+ "version": "v0.1",
+ "title": "One page, one door, two worlds",
+ "theme": "ink",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Voice made by AI · no presenter · sources on the page",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "note": "Not yet voiced: c.productions runs voice.py (the film lead holds no token)."
+ },
+ "from": {
+  "what": "Treatment v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis Cruz's answers)",
+  "page": "https://studio.agents.sovereignweb.site/productions/dev-debriefs/film-01/treatment.md"
+ },
+ "brand": "Sovereign Website",
+ "captions_in_frame": true,
+ "scenes": [
+  {
+   "id": "one-page",
+   "kind": "component",
+   "component": "dd-world",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 8,
+   "title": "One page, two worlds",
+   "narration": "One web page. One door. Two worlds: real AWS, or a twin of it. No server. No long-lived AWS keys. Here is how.",
+   "sources": [
+    {
+     "claim": "FS section 1 and block e.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "One web page. One door. Two worlds: real AWS, or a twin of it. No server. No long-lived AWS keys. Here is how."
+  },
+  {
+   "id": "sign-in",
+   "kind": "component",
+   "component": "dd-token-gate",
+   "span": [
+    0,
+    15
+   ],
+   "seconds": 15,
+   "title": "Your Google sign-in is the key",
+   "narration": "You sign in with Google. Google gives the page a signed ID token: who you are. The page trades it at AWS STS for credentials that last one hour, accepted only for this site, and only for you.",
+   "sources": [
+    {
+     "claim": "FS block a; Google Identity Services; OpenID Connect Core 1.0; AWS STS.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "You sign in with Google. Google gives the page a signed ID token: who you are. The page trades it at AWS STS for credentials that last one hour, accepted only for this site, and only for you."
+  },
+  {
+   "id": "signing",
+   "kind": "component",
+   "component": "dd-signed-request",
+   "span": [
+    0,
+    14
+   ],
+   "seconds": 14,
+   "title": "The page signs its own calls",
+   "narration": "After that, the page signs every AWS call itself, with Signature Version 4, in WebCrypto. No SDK. No server in between. Where a service answers a browser, the call is live. The rest are read from the twin.",
+   "sources": [
+    {
+     "claim": "FS block b and section 3; AWS SigV4 reference.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "After that, the page signs every AWS call itself, with Signature Version 4, in WebCrypto. No SDK. No server in between. Where a service answers a browser, the call is live. The rest are read from the twin."
+  },
+  {
+   "id": "two-worlds",
+   "kind": "component",
+   "component": "dd-door",
+   "span": [
+    0,
+    25
+   ],
+   "seconds": 25,
+   "title": "One door, two worlds",
+   "narration": "Every one of those calls goes through one door. Behind it: real AWS, or the twin, answering in AWS's own formats, quirks included. The same code runs against both. In twin mode, an unknown call stops at the door, and a test checks no twin call reaches AWS. So load an attack, or a surge, and break it safely.",
+   "sources": [
+    {
+     "claim": "FS block e, sections 4 and 6.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "Every one of those calls goes through one door. Behind it: real AWS, or the twin, answering in AWS's own formats, quirks included. The same code runs against both. In twin mode, an unknown call stops at the door, and a test checks no twin call reaches AWS. So load an attack, or a surge, and break it safely."
+  },
+  {
+   "id": "plans",
+   "kind": "component",
+   "component": "dd-plan-diff",
+   "span": [
+    0,
+    12
+   ],
+   "seconds": 12,
+   "title": "Nothing by surprise",
+   "narration": "Nothing changes AWS by surprise. Every change is a plan: now, and after. You press Approve. For a policy, the page re-reads AWS first, then applies.",
+   "sources": [
+    {
+     "claim": "FS block d.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "Nothing changes AWS by surprise. Every change is a plan: now, and after. You press Approve. For a policy, the page re-reads AWS first, then applies."
+  },
+  {
+   "id": "today",
+   "kind": "component",
+   "component": "dd-world",
+   "span": [
+    8,
+    16
+   ],
+   "seconds": 8,
+   "title": "What is real today",
+   "narration": "Where the stack is deployed, sign-in, S3, costs, stacks and IAM answer live. Six services still run on the twin.",
+   "sources": [
+    {
+     "claim": "FS block c and section 3; conductor.aws.c's line, 29 Nov.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "Where the stack is deployed, sign-in, S3, costs, stacks and IAM answer live. Six services still run on the twin."
+  },
+  {
+   "id": "close",
+   "kind": "component",
+   "component": "dd-world",
+   "span": [
+    16,
+    22
+   ],
+   "seconds": 6,
+   "title": "Close",
+   "narration": "One page. One door. Two worlds. The Sovereign Website AWS platform.",
+   "sources": [
+    {
+     "claim": "FS section 1.",
+     "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/4d355ca/docs/team/briefs/2026-11-29__dev-debrief-01-facts.md",
+     "title": "Developer debrief 01: technical fact sheet",
+     "publisher": "Site__Platform__AWS (conductor.aws.c)"
+    }
+   ],
+   "source_line": "github.com/SovereignWebsite/Site__Platform__AWS",
+   "on_screen": "One page. One door. Two worlds. The Sovereign Website AWS platform."
+  }
+ ]
+}
