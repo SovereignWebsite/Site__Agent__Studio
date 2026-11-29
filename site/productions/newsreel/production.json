@@ -25,11 +25,11 @@
    "notes": "v0.1 with the overnight brief reworked from the journalist's and design.c's round: the asks stamped 'asked' and titled 'Waiting on you (since yesterday)', teletext subpages, a highlight that follows the row being read, a true index page (8, 140, 2), readable sizes, and the journalist's voice line ('Good morning. Overnight, your agents made a hundred and forty commits...'). Not approved; nothing posted."
   }
  ],
- "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version.",
+ "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
  "storyboard": "storyboards/ (v0.3) and the three lab scenes",
  "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.2: v0.1 with the overnight brief reworked from its review round. Five questions for Dinis Cruz are in brief.md. Not approved; nothing published.",
+ "status_note": "v0.2: a mock-up for Dinis Cruz to watch, not for posting as it stands: its overnight block is a personal brief for him. A public daily cut will leave that block out. Five questions for him are in brief.md. Not approved; nothing published.",
  "links": [
   {
    "label": "The brief",
