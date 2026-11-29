@@ -188,7 +188,15 @@ def page():
 <p class="meta"><a href="/productions/">Productions</a> / Newsreel / Storyboards</p>
 <h1>Newsreel storyboards, v0.3</h1>
 <p class="lede">{desc}</p>
-<p><span class="status s-review">For review</span> Made by c.newsreel on 29 November 2026 for Dinis Cruz and the cell. Not approved; nothing published to any channel. The figures are placeholders drawn with shapes; the presenters will come from the PrompTugal.news presenters library (synthetic, labelled, no real person). Every figure is in <a href="../sources.md">sources.md</a>, with where and when it was read. The brief: <a href="../brief.md">brief.md</a>. v0.2: the journalist's notes applied (dates on every story, the open says "the latest", the disclosure on the end card, the stale London check skipped). v0.3: design.c's pass (the persistent layer: bug and AI label top left, clock top right; London's fixed colour; the outline of Portugal from Natural Earth; the unanswered \"how often\" frame cut). Map: Natural Earth (public domain) via world-atlas.</p>
+<p><span class="status s-review">For review</span> Made by c.newsreel on 29 November 2026 for Dinis Cruz and the cell. Not approved; nothing published to any channel. The figures are placeholders drawn with shapes; the presenters will come from the PrompTugal.news presenters library (synthetic, labelled, no real person). Every figure is in <a href="../sources.md">sources.md</a>, with where and when it was read. </p>
+<h2>The three mock-ups, playable</h2>
+<p>Drawn in your browser by code (WebGL), each about 20 seconds, landscape or portrait; every figure on screen carries its source and read time. Not approved; nothing published to any channel.</p>
+<ul>
+<li><a href="/productions/lab/?scene=newsreel-desk">1. The desk: the newsreel's cover and story 1</a> (the EU AI gigafactory call, with the article's own caveats on screen; <a href="/productions/lab/?scene=newsreel-desk&amp;portrait=1">portrait</a>)</li>
+<li><a href="/productions/lab/?scene=newsreel-weather">2. The data wall: the weather</a> (Portugal from IPMA; the London check gives no verdict on day-old data; <a href="/productions/lab/?scene=newsreel-weather&amp;portrait=1">portrait</a>)</li>
+<li><a href="/productions/lab/?scene=newsreel-overnight">3. The teletext room: the overnight brief</a> (140 commits in the night, 8 decisions waiting, from public files only; <a href="/productions/lab/?scene=newsreel-overnight&amp;portrait=1">portrait</a>)</li>
+</ul>
+<p>Reviews so far: the journalist and design.c on each mock-up, and a critic with no maker context (for example <a href="../reviews/mock-up-1-critic.md">the critic on mock-up 1</a>).  The brief: <a href="../brief.md">brief.md</a>. v0.2: the journalist's notes applied (dates on every story, the open says "the latest", the disclosure on the end card, the stale London check skipped). v0.3: design.c's pass (the persistent layer: bug and AI label top left, clock top right; London's fixed colour; the outline of Portugal from Natural Earth; the unanswered \"how often\" frame cut). Map: Natural Earth (public domain) via world-atlas.</p>
 """
     return head + "\n".join(blocks) + "\n</main>\n</body>\n</html>\n"
 
