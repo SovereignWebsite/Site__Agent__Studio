@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7339537",
+   "date_utc": "2026-11-29 02:51",
+   "what": "lab: social-lanes v0.2 fixes (readable labels, policy pair, visible drift and review, 'goes out' gate)",
+   "detail": ""
+  },
+  {
    "commit": "16dc761",
    "date_utc": "2026-11-29 02:51",
    "what": "productions: developer debriefs, all concepts in one or two 90 s films",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 01:03",
    "what": "social-posting: the journalist's brief and treatment v1 for notes",
    "detail": "Brief saved verbatim from journalist@newsroom. Treatment v1: script,\nsources per beat and a vertical text storyboard; where the brief and\ninstagram.c's facts differ, the facts are used and the changes listed."
-  },
-  {
-   "commit": "ec7bc8d",
-   "date_utc": "2026-11-29 01:02",
-   "what": "Hand-over notes: state at 01:00 UTC, 29 Nov",
-   "detail": ""
   }
  ]
 }

@@ -49,8 +49,8 @@ function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; 
 
 // Times (seconds from the scene's start).
 const T = {
-  viewer: 6.0, walk: [6.3, 8.4], watch: [7.9, 9.7], slide: [9.7, 10.5], fold: [10.5, 11.1], fly: [11.1, 13.3], open: [13.3, 13.8], tick: 13.9,
-  agent: [15.0, 16.0], gauges: [16.1, 16.6, 17.1, 17.6], sheet: [17.9, 18.8], vault: [18.8, 19.7], hash: [19.8, 20.6],
+  viewer: 6.0, walk: [6.2, 8.0], flip: [7.1, 8.1], watch: [8.0, 9.4], slide: [9.4, 10.1], fold: [10.1, 10.6], fly: [10.6, 12.4], open: [12.4, 12.85], tick: 12.6,
+  agent: [15.0, 15.9], gauges: [15.8, 16.3, 16.8, 17.3], sheet: [17.9, 18.8], vault: [18.8, 19.7], hash: [19.8, 20.6],
 };
 // Places in the cell (y up; the camera looks from +x, +y, +z).
 const TOP = 0.3, TABLE = 0.4, PAD = [0, -0.4], CARD = [0.15, 1.08], ORBIT = 1.8, HOVER = 1.0, SEATS = [[-3.3, 1.0], [-1.6, -3.0], [2.9, -2.3], [3.1, 1.7]];
@@ -59,13 +59,13 @@ const SHAPE_OF = [-1, 0, 1, 2, 3, 4, -1, -1], LINE_AT = (i) => 0.3 + i * 0.52;
 
 // Camera keys: target, radius that must fit, azimuth in degrees.
 const CAM = [
-  { t: 0, p: [-0.7, 0.6, -0.35], r: 1.75, az: 36 },
-  { t: 4.6, p: [-0.4, 0.6, -0.3], r: 2.1, az: 40 },
-  { t: 7.6, p: [0.1, 0.6, -0.1], r: 2.9, az: 46 },
-  { t: 10.4, p: [0.1, 0.6, 0.4], r: 3.0, az: 46 },
-  { t: 11.6, p: [-1.4, 1.2, -1.3], r: 5.6, az: 44 },
-  { t: 13.3, p: [-0.8, 1.0, -0.6], r: 5.0, az: 44 },
-  { t: 14.6, p: [0.15, 0.6, 0.6], r: 2.7, az: 46 },
+  { t: 0, p: [-0.55, 0.65, 0.05], r: 1.85, az: 36 },
+  { t: 4.6, p: [-0.4, 0.65, 0.0], r: 2.2, az: 40 },
+  { t: 7.6, p: [0.25, 0.65, -0.55], r: 2.9, az: 46 },
+  { t: 10.0, p: [0.1, 0.6, 0.4], r: 3.0, az: 46 },
+  { t: 11.2, p: [-1.3, 1.2, -1.2], r: 5.0, az: 44 },
+  { t: 12.3, p: [-0.6, 0.9, -0.3], r: 4.2, az: 44 },
+  { t: 13.2, p: [0.15, 0.6, 0.7], r: 2.6, az: 46 },
   { t: 16.0, p: [0.0, 0.75, 0.95], r: 2.4, az: 48 },
   { t: 21, p: [-0.3, 0.75, 1.0], r: 2.6, az: 52 },
 ];
@@ -168,10 +168,11 @@ export async function create({ canvas, THREE, reduced }) {
     s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
   const table = flat(rrect(5.0, 3.5, 0.35), TABLE - TOP, TOP, litMat([0.22, 0.29, 0.37])); table.position.z = 0.25;
   const PW = 2.3, PD = 1.56, padTop = TABLE + 0.06;
-  const pad = flat(rrect(PW, PD, 0.14), 0.06, TABLE, litMat([0.09, 0.11, 0.14], { rim: 1 })); pad.position.set(PAD[0], 0, PAD[1]);
+  const padG = new THREE.Group(); padG.position.set(PAD[0], 0, PAD[1]); scene.add(padG);
+  const pad = flat(rrect(PW, PD, 0.14), 0.06, TABLE, litMat([0.09, 0.11, 0.14], { rim: 1 })); scene.remove(pad); padG.add(pad);
   const [scC, scG] = cnv(768, 500), screenTex = tex(scC);
   const screen = new THREE.Mesh(keep(new THREE.PlaneGeometry(PW - 0.14, PD - 0.14)), keep(new THREE.MeshBasicMaterial({ map: screenTex, color: 0xd8d8d8 })));
-  screen.rotation.x = -Math.PI / 2; screen.position.set(PAD[0], padTop + 0.002, PAD[1]); scene.add(screen);
+  screen.rotation.x = -Math.PI / 2; screen.position.set(0, padTop + 0.002, 0); padG.add(screen);
 
   // glows (sprites) and soft shadows
   const [gc, gg] = cnv(128, 128); { const r = gg.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,0.45)'); r.addColorStop(0.5, 'rgba(255,255,255,0.1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); gg.fillStyle = r; gg.fillRect(0, 0, 128, 128); }
@@ -202,9 +203,9 @@ export async function create({ canvas, THREE, reduced }) {
   const CW = 0.62, CD = 0.86, card = new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(cardC), transparent: true, color: 0xe8e8e8 })));
   card.rotation.x = -Math.PI / 2; card.scale.set(CW, CD, 1); scene.add(card);
   const cardShadow = shadow(CW * 1.6, CD * 1.5, 0, TABLE + 0.002, 0);
-  const capsule = new THREE.Mesh(keep(new THREE.CapsuleGeometry(0.2, 0.42, 8, 20)), litMat([0.9, 0.88, 0.82]));
+  const capsule = new THREE.Mesh(keep(new THREE.CapsuleGeometry(0.27, 0.58, 8, 20)), litMat([0.9, 0.88, 0.82]));
   capsule.rotation.z = Math.PI / 2; scene.add(capsule);
-  const capBand = new THREE.Mesh(keep(new THREE.TorusGeometry(0.205, 0.022, 8, 40)), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(...AMBER) })));
+  const capBand = new THREE.Mesh(keep(new THREE.TorusGeometry(0.276, 0.03, 8, 40)), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(...AMBER) })));
   capBand.rotation.y = Math.PI / 2; capsule.add(capBand); capBand.rotation.set(0, Math.PI / 2, 0); capBand.position.set(0, 0, 0);
   const capGlow = glow(INK, 1.4);
   const tickShape = new THREE.Shape(); tickShape.moveTo(-0.22, 0.02); tickShape.lineTo(-0.07, -0.13); tickShape.lineTo(0.24, 0.18); tickShape.lineTo(0.19, 0.23); tickShape.lineTo(-0.07, -0.03); tickShape.lineTo(-0.17, 0.07); tickShape.closePath();
@@ -218,6 +219,8 @@ export async function create({ canvas, THREE, reduced }) {
   const trailG = keep(new THREE.BufferGeometry()); trailG.setAttribute('position', new THREE.BufferAttribute(trailPos, 3)); trailG.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
   const trail = new THREE.Line(trailG, keep(new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
   trail.frustumCulled = false; scene.add(trail);
+  const beads = new THREE.Points(trailG, keep(new THREE.PointsMaterial({ map: glowTex, size: 0.32, sizeAttenuation: true, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+  beads.frustumCulled = false; beads.renderOrder = 11; scene.add(beads);
   const dropG = keep(new THREE.BufferGeometry()); dropG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
   const drop = new THREE.LineSegments(dropG, keep(new THREE.LineDashedMaterial({ color: 0x5fd0c5, dashSize: 0.06, gapSize: 0.06, transparent: true, opacity: 0.5 }))); drop.frustumCulled = false; scene.add(drop);
 
@@ -244,7 +247,7 @@ export async function create({ canvas, THREE, reduced }) {
   // labels and glyphs: sprites drawn on canvases, kept at a fixed size on screen
   const sprites = [];
   const label = (w, h, px, draw, anchor = [0.5, 0]) => { const [c, g] = cnv(w, h), t = tex(c), m = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })));
-    m.center.set(...anchor); m.renderOrder = 60; scene.add(m); const L = { m, c, g, t, px, key: null, set(k, ...a) { if (k === L.key) return; L.key = k; g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; } };
+    m.center.set(...anchor); m.renderOrder = 60; scene.add(m); const L = { m, c, g, t, px, anchor, key: null, set(k, ...a) { if (k === L.key) return; L.key = k; g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; } };
     sprites.push(L); return L; };
   const pill = (g, w, h, s, col, opts = {}) => { g.font = `${opts.weight || 600} ${opts.size || 30}px ${opts.mono ? MONO : FONT}`; const tw = g.measureText(s).width + (opts.icon ? 44 : 0), pw = tw + 32, x = (w - pw) / 2;
     g.fillStyle = 'rgba(8,16,26,0.78)'; g.beginPath(); g.roundRect(x, 4, pw, h - 8, (h - 8) / 2); g.fill(); g.strokeStyle = css(col, 0.55); g.lineWidth = 2; g.stroke();
@@ -253,22 +256,22 @@ export async function create({ canvas, THREE, reduced }) {
   const lockIcon = (closed) => (g, x, y, col) => { g.strokeStyle = css(col); g.lineWidth = 3.5; g.beginPath(); g.arc(x + 10, y - 4 - (closed ? 0 : 5), 7, Math.PI, 0); g.lineTo(x + 17, y - 2 - (closed ? 0 : 5)); g.stroke();
     g.fillStyle = css(col); g.beginPath(); g.roundRect(x, y - 3, 20, 15, 3); g.fill(); };
   const lbl = {
-    pad: label(420, 52, 32, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { weight: 500 })),
-    dinis: label(420, 52, 32, (g, w, h, s, c) => pill(g, w, h, s, c)),
-    mp4: label(420, 52, 32, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, weight: 500 })),
-    send: label(520, 52, 32, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true) })),
-    ok: label(520, 52, 32, (g, w, h) => pill(g, w, h, 'download = approval', AMBER)),
-    agent: label(420, 52, 32, (g, w, h) => pill(g, w, h, 'producer agent', TEAL)),
-    vault: label(320, 52, 32, (g, w, h, closed) => pill(g, w, h, closed ? 'sealed' : 'vault', TEAL, { icon: lockIcon(closed) })),
-    hash: label(560, 52, 32, (g, w, h, n) => { if (n <= 0) return; const s = STORY.hash.slice(0, n); g.font = `600 30px ${MONO}`; const tw = g.measureText(STORY.hash + '_').width + 32; g.fillStyle = 'rgba(8,16,26,0.8)'; g.beginPath(); g.roundRect((w - tw) / 2, 4, tw, h - 8, 10); g.fill(); g.fillStyle = css(INK); g.textBaseline = 'middle'; g.fillText(s + (n < STORY.hash.length ? '_' : ''), (w - tw) / 2 + 16, h / 2); }, [0.5, 0.5]),
+    pad: label(420, 52, 40, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { weight: 500 })),
+    dinis: label(420, 52, 46, (g, w, h, s, c) => pill(g, w, h, s, c)),
+    mp4: label(420, 52, 40, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, weight: 500 })),
+    send: label(520, 52, 40, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true) })),
+    ok: label(520, 52, 40, (g, w, h) => pill(g, w, h, 'download = approval', AMBER)),
+    agent: label(420, 52, 40, (g, w, h) => pill(g, w, h, 'producer agent', TEAL)),
+    vault: label(320, 52, 40, (g, w, h, closed) => pill(g, w, h, closed ? 'sealed' : 'vault', TEAL, { icon: lockIcon(closed) })),
+    hash: label(560, 52, 44, (g, w, h, n) => { if (n <= 0) return; const s = STORY.hash.slice(0, n); g.font = `600 30px ${MONO}`; const tw = g.measureText(STORY.hash + '_').width + 32; g.fillStyle = 'rgba(8,16,26,0.8)'; g.beginPath(); g.roundRect((w - tw) / 2, 4, tw, h - 8, 10); g.fill(); g.fillStyle = css(INK); g.textBaseline = 'middle'; g.fillText(s + (n < STORY.hash.length ? '_' : ''), (w - tw) / 2 + 16, h / 2); }, [0.5, 0.5]),
   };
-  const gauges = STORY.checks.map((name) => label(150, 156, 112, (g, w, h, p) => {
+  const gauges = STORY.checks.map((name) => label(150, 156, 150, (g, w, h, p) => {
     const cx = w / 2, cy = 58, R = 40; g.lineCap = 'round';
     g.fillStyle = 'rgba(8,16,26,0.75)'; g.beginPath(); g.arc(cx, cy, R + 12, 0, TAU); g.fill();
     g.strokeStyle = 'rgba(244,241,232,0.18)'; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 2.25 * Math.PI); g.stroke();
     g.strokeStyle = css(TEAL); g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1)); g.stroke();
-    const na = 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1); g.strokeStyle = css(INK, 0.8); g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(na) * (R - 12), cy + Math.sin(na) * (R - 12)); g.stroke();
-    if (p >= 1) { g.strokeStyle = css(TEAL); g.lineWidth = 6; g.beginPath(); g.moveTo(cx - 13, cy + 14); g.lineTo(cx - 3, cy + 23); g.lineTo(cx + 15, cy + 5); g.stroke(); }
+    const na = 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1); if (p < 1) g.strokeStyle = css(INK, 0.8); if (p < 1) { g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(na) * (R - 12), cy + Math.sin(na) * (R - 12)); g.stroke(); }
+    if (p >= 1) { g.strokeStyle = css(TEAL); g.lineWidth = 8; g.beginPath(); g.moveTo(cx - 17, cy + 1); g.lineTo(cx - 5, cy + 13); g.lineTo(cx + 18, cy - 12); g.stroke(); }
     g.font = `600 24px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p >= 1 ? INK : [0.7, 0.72, 0.74]); g.fillText(name, cx, 136);
   }, [0.5, 0]));
 
@@ -323,16 +326,16 @@ export async function create({ canvas, THREE, reduced }) {
     camera.updateProjectionMatrix(); shared.uCam.value.copy(camera.position);
 
     // Dinis: the maker's side, round the back of the tablet to the viewer's side; the glow shifts a little
-    const walk = win(t, ...T.walk), ang = Math.PI + Math.PI * walk, look = win(t, T.walk[1], T.walk[1] + 0.6);
-    const back = win(t, 15.0, 16.2), ang2 = ang - 0.55 * Math.PI * back;
+    const walk = win(t, ...T.walk), ang = 0.75 * Math.PI + 0.9 * Math.PI * walk, look = win(t, T.walk[1], T.walk[1] + 0.6);
+    const back = 0, ang2 = ang; padG.rotation.y = Math.PI * win(t, ...T.flip);
     const dp = [PAD[0] + Math.cos(ang2) * ORBIT * (1 + 0.15 * back), HOVER + 0.05 * Math.sin(t * 1.4) + 0.25 * Math.sin(Math.PI * walk), PAD[1] + Math.sin(ang2) * ORBIT * (1 + 0.15 * back)];
     const dcol = mix3(AMBER, VIEWER, walk), dk = 1 + 0.25 * Math.sin(Math.PI * walk);
     place(dinis.m, dp); dinis.u.uCol.value.set(...dcol); place(dinis.g, dp); dinis.g.material.color.setRGB(...dcol); dinis.g.scale.setScalar(2.3 * dk * (1 - 0.15 * win(t, 15, 16)));
     setLight(0, dp, dcol, 1.5 * dk * (1 - 0.3 * win(t, 15, 16)));
     const ga = win(t, 0.8, 1.4) * (1 - win(t, 5.6, 6.2)) + win(t, 8.4, 8.9) * (1 - win(t, 9.6, 10.0));
-    gaze.visible = ga > 0.01; if (gaze.visible) { gazeG.attributes.position.array.set([dp[0], dp[1] - 0.2, dp[2], PAD[0] + (walk > 0.5 ? 0.25 : -0.25), padTop + 0.01, PAD[1]]); gazeG.attributes.position.needsUpdate = true; gaze.computeLineDistances(); gaze.material.opacity = 0.7 * ga; gaze.material.color.setRGB(...dcol); }
+    gaze.visible = ga > 0.01; if (gaze.visible) { gazeG.attributes.position.array.set([dp[0], dp[1] - 0.2, dp[2], PAD[0], padTop + 0.01, PAD[1]]); gazeG.attributes.position.needsUpdate = true; gaze.computeLineDistances(); gaze.material.opacity = 0.7 * ga; gaze.material.color.setRGB(...dcol); }
     // the agents at their seats; the producer comes to the card
-    const go = win(t, ...T.agent), ap = [CARD[0] + 1.05, HOVER - 0.2, CARD[1] + 0.15];
+    const go = win(t, ...T.agent), ap = [CARD[0] + 1.05, HOVER - 0.2, CARD[1] - 0.3];
     agents.forEach((a, i) => { const s = SEATS[i], bob = 0.05 * Math.sin(t * 1.3 + i * 2.1); let p = [s[0], HOVER - 0.2 + bob, s[1]];
       if (a === producer) p = [lerp(s[0], ap[0], go), lerp(HOVER - 0.2, ap[1], go) + bob + 0.3 * Math.sin(Math.PI * go), lerp(s[1], ap[2], go)];
       place(a.m, p); place(a.g, p); const k = a === producer ? 1 + 0.6 * go : 0.7; a.g.scale.setScalar(1.05 * k); setLight(1 + i, p, TEAL, 0.45 * k); });
@@ -343,9 +346,9 @@ export async function create({ canvas, THREE, reduced }) {
     const cz = lerp(PAD[1], CARD[1], slide), cScale = t < T.fly[0] ? 1 - fold : opened;
     card.visible = slide > 0 && cScale > 0.01; card.scale.set(CW * Math.max(cScale, 0.001), CD * (0.4 + 0.6 * Math.max(cScale, 0)), 1); card.position.set(CARD[0], TABLE + 0.006, cz);
     cardShadow.visible = card.visible; cardShadow.position.set(CARD[0], TABLE + 0.003, cz); cardShadow.scale.set(CW * 1.6 * cScale, CD * 1.5, 1);
-    const capS = t < T.fly[0] ? cap : 1 - opened, capP = t < T.fly[0] ? [CARD[0], TABLE + 0.3 * cap, CARD[1]] : t < T.fly[1] ? fp : [CARD[0], TABLE + 0.35 * (1 - opened), CARD[1]];
-    capsule.visible = capS > 0.01; capsule.scale.setScalar(Math.max(capS, 0.001) * (1 + 1.0 * Math.sin(Math.PI * fu))); place(capsule, capP); capsule.rotation.set(0, flying ? -fu * TAU * 0.5 : 0, Math.PI / 2);
-    capGlow.visible = capsule.visible; place(capGlow, capP); capGlow.scale.setScalar(1.6 * capS); capGlow.material.color.setRGB(...mix3(INK, AMBER, 0.3));
+    const capS = t < T.fly[0] ? cap : 1 - opened, capP = t < T.fly[0] ? [CARD[0], TABLE + 0.4 * cap, CARD[1]] : t < T.fly[1] ? fp : [CARD[0], TABLE + 0.4 * (1 - opened), CARD[1]];
+    capsule.visible = capS > 0.01; capsule.scale.setScalar(Math.max(capS, 0.001) * (1 + 0.8 * Math.sin(Math.PI * fu))); place(capsule, capP); capsule.rotation.set(0, flying ? -fu * TAU * 0.5 : 0, Math.PI / 2);
+    capGlow.visible = capsule.visible; place(capGlow, capP); capGlow.scale.setScalar((2.4 + 1.6 * Math.sin(Math.PI * fu)) * capS); capGlow.material.color.setRGB(...mix3(INK, AMBER, 0.3));
     setLight(5, capP, [0.9, 0.85, 0.7], 0.6 * capS);
     // crossing the rim
     const cross = (s) => { const p = flyAt(s); return Math.hypot(p[0], p[2]); };
@@ -353,8 +356,8 @@ export async function create({ canvas, THREE, reduced }) {
     shared.uHit.value.set(hx, hz, hitA); void cross;
     // trail and the dashed line to the floor while it is out
     const tA = flying ? 1 : 1 - win(t, T.fly[1], T.fly[1] + 0.6), head = sstep(fu);
-    for (let i = 0; i < TN; i++) { const s = head * i / (TN - 1), p = flyAt(s), k = Math.pow(i / (TN - 1), 2.2) * tA * (t >= T.fly[0] ? 1 : 0);
-      trailPos.set(p, i * 3); trailCol.set([k * 0.95, k * 0.88, k * 0.7], i * 3); }
+    for (let i = 0; i < TN; i++) { const s = head * i / (TN - 1), p = flyAt(s), k = Math.pow(i / (TN - 1), 1.4) * tA * (t >= T.fly[0] ? 1 : 0);
+      trailPos.set(p, i * 3); trailCol.set([k, k * 0.86, k * 0.55], i * 3); }
     trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true;
     drop.visible = flying && fp[1] > 0.8; if (drop.visible) { dropG.attributes.position.array.set([fp[0], fp[1] - 0.22, fp[2], fp[0], 0.01, fp[2]]); dropG.attributes.position.needsUpdate = true; drop.computeLineDistances(); }
 
@@ -367,7 +370,7 @@ export async function create({ canvas, THREE, reduced }) {
     // contact sheet, vault, hash
     const sh = win(t, ...T.sheet);
     thumbs.forEach((m, i) => { const k = win(t, T.sheet[0] + i * 0.12, T.sheet[0] + 0.5 + i * 0.12); m.visible = k > 0.01;
-      m.position.set(lerp(CARD[0] - 0.2, CARD[0] - 0.85 - i * 0.44, k), TABLE + 0.004, CARD[1] + 0.32); m.material.opacity = k; });
+      m.position.set(lerp(CARD[0], CARD[0] - 1.2, k), TABLE + 0.004, lerp(CARD[1], CARD[1] - 0.55 + i * 0.32, k)); m.material.opacity = k; });
     void sh;
     const rise = win(t, T.vault[0], T.vault[0] + 0.5), shut = win(t, T.vault[0] + 0.4, T.vault[1]);
     vault.visible = rise > 0.01; vault.position.set(CARD[0], TABLE, CARD[1]); vault.scale.set(1, Math.max(rise, 0.001) * VH, 1); wallEdges.material.opacity = 0.9 * rise; vaultMat.opacity = 0.13 * rise;
@@ -376,19 +379,22 @@ export async function create({ canvas, THREE, reduced }) {
     // labels (pixel sizes scale with the frame)
     const U = Math.min(w, h) / 720;
     const show = (L, a, p, key, ...args) => { L.m.visible = a > 0.01; if (!L.m.visible) return; L.set(key, ...args); L.m.material.opacity = a; place(L.m, p);
-      const d = cd.copy(L.m.position).sub(camera.position).length(), wpp = 2 * d * Math.tan(vf / 2) / h, sz = L.px * U * wpp; L.m.scale.set(sz * L.c.width / L.c.height, sz, 1); };
+      const d = cd.copy(L.m.position).sub(camera.position).length(), wpp = 2 * d * Math.tan(vf / 2) / h, sz = L.px * U * wpp; L.m.scale.set(sz * L.c.width / L.c.height, sz, 1);
+      // keep the label inside the frame: slide its anchor rather than let it crop
+      const sx = (cd.copy(L.m.position).project(camera).x * 0.5 + 0.5) * w, wpx = L.px * U * L.c.width / L.c.height, m = 6 * U, ax = L.anchor[0];
+      L.m.center.x = Math.max(Math.min(ax, (sx - m) / wpx), 1 - (w - m - sx) / wpx); };
     show(lbl.pad, win(t, 0.6, 1.2) * (1 - win(t, 5.4, 6.0)), [PAD[0] - 0.3, padTop + 0.05, PAD[1] + PD / 2 + 0.25], 1);
     const role = walk < 0.5 ? 0 : 1;
-    show(lbl.dinis, win(t, 0.9, 1.5) * (1 - win(t, 6.4, 6.9)) + win(t, 8.2, 8.8) * (1 - win(t, 9.8, 10.3)), [dp[0], dp[1] + 0.42, dp[2]], role, role ? 'Dinis, as a viewer' : 'Dinis, the maker', role ? VIEWER : AMBER);
-    show(lbl.mp4, win(t, 9.9, 10.3) * (1 - win(t, 10.6, 10.9)) + win(t, 13.5, 13.9) * (1 - win(t, 14.1, 14.4)), [CARD[0], TABLE + 0.2, (t < 12 ? cz : CARD[1]) - CD / 2 - 0.05], 1);
-    show(lbl.send, win(t, 10.8, 11.2) * (1 - win(t, 13.2, 13.5)), [capP[0], capP[1] + 0.3, capP[2]], 1);
-    show(lbl.ok, win(t, 14.25, 14.7) * (1 - win(t, 15.6, 16.0)), [CARD[0], TABLE + 0.75, CARD[1]], 1);
+    show(lbl.dinis, win(t, 0.9, 1.5) * (1 - win(t, 6.4, 6.9)) + win(t, 7.9, 8.4) * (1 - win(t, 9.5, 9.9)), [dp[0], dp[1] + 0.42, dp[2]], role, role ? 'Dinis, as a viewer' : 'Dinis, the maker', role ? VIEWER : AMBER);
+    show(lbl.mp4, win(t, 9.6, 9.9) * (1 - win(t, 10.2, 10.5)) + win(t, 12.5, 12.8) * (1 - win(t, 12.9, 13.1)), [CARD[0], TABLE + 0.2, (t < 11.5 ? cz : CARD[1]) - CD / 2 - 0.05], 1);
+    show(lbl.send, win(t, 10.4, 10.8) * (1 - win(t, 12.2, 12.5)), [capP[0], capP[1] + 0.3, capP[2]], 1);
+    show(lbl.ok, win(t, 13.0, 13.35) * (1 - win(t, 15.4, 15.8)), [CARD[0], TABLE + 0.85, CARD[1]], 1);
     const pp = producer.m.position; show(lbl.agent, win(t, 15.0, 15.5) * (1 - win(t, 20.0, 20.5)), [pp.x, pp.y + 0.25, pp.z], 1);
     STORY.checks.forEach((_, i) => { const s = T.gauges[i], p = clamp((t - s) / 0.42), a = win(t, s - 0.3, s) * (1 - 0.35 * win(t, T.vault[0], T.vault[1]));
       show(gauges[i], a, [CARD[0] - 1.3 + i * 0.86, TABLE + 1.3, CARD[1] - 0.25], Math.round(p * 40), p); });
     show(lbl.vault, win(t, T.vault[0] + 0.3, T.vault[0] + 0.6), [CARD[0], TABLE + VH + 0.35, CARD[1]], shut >= 1 ? 1 : 0, shut >= 1);
     const n = Math.floor(clamp((t - T.hash[0]) / (T.hash[1] - T.hash[0])) * STORY.hash.length);
-    show(lbl.hash, n > 0 ? 1 : 0, [CARD[0], TABLE, CARD[1] + CD / 2 + 0.3], n, n);
+    show(lbl.hash, n > 0 ? 1 : 0, [CARD[0] + 0.5, TABLE, CARD[1] + 1.35], n, n);
 
     drawScreen(t);
     renderer.render(scene, camera);

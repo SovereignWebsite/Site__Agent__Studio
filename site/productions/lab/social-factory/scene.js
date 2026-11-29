@@ -23,7 +23,9 @@ const STORY = {
   lead: { label: 'Dinis', role: 'the one person, thinking across the cells' },
   members: ['producer agent', 'maestro', 'conductor', 'journalist', 'posting agent'], // the publishing cell's agents (not drawn as text)
   files: ['the film', 'the checks', 'the posts'], // the publishing cell's three stacks
-  growth: { forming: 4, folding: 3, formingLate: 3 }, // cells that form and fold on the floor while we watch
+  growth: { forming: [0.4, 1.6, 3.0, 4.2], folding: [0.8, 2.4, 3.6], formingLate: [11.4, 12.3, 13.2] }, // cells that form and fold while we watch (start times)
+  words: { voice: 'voice made by AI', title: 'How we publish', end: 'How we publish \u00b7 Agile Cells', disclaimer: 'not affiliated with or endorsed by Instagram, LinkedIn or YouTube' },
+  timing: { voice: [0, 4], title: [6.4, 10.9], end: [14.5, 17] },
   sprint: { label: 'one sprint', film: [6.2, 7.0], ring: [6.6, 9.4], marks: ['instagram', 'linkedin', 'youtube'], out: [8.7, 9.0, 9.3] },
   close: { pullBack: [11.0, 14.4], calmFrom: 14.0 },
   end: { t: 17, still: 16.4 },
@@ -71,13 +73,17 @@ export async function create({ canvas, THREE, reduced }) {
   const hero = slots.findIndex((s) => s.q === 0 && s.r === 0), WIDE_T = [0.4, -1.2];
   const near = (s) => Math.hypot(s.x - WIDE_T[0], s.z - WIDE_T[1]);
   // every slot: formed from the start, or forming, folding, or an empty place on the floor
-  for (const s of slots) { s.form = -99; s.fold = 99; s.on = rnd() < 0.58; }
+  // the floor is not an even board: cells gather in a few clusters, in three sizes, on pedestals of gently varying height
+  const CL = [[0, 0], ...Array.from({ length: 5 }, () => [(rnd() - 0.5) * 16, (rnd() - 0.5) * 16])];
+  for (const s of slots) { s.form = -99; s.fold = 99; const dm = Math.min(...CL.map((c) => Math.hypot(s.x - c[0], s.z - c[1])));
+    s.on = rnd() < 0.1 + 0.85 * Math.exp(-dm * dm / 9); s.sz = [0.72, 0.86, 1][Math.floor(rnd() * 3)];
+    s.hk = 0.65 + 1.3 * (0.5 + 0.5 * Math.sin(s.x * 0.33 + 1.3) * Math.cos(s.z * 0.29 - 0.4)); }
   const pick = (pool, n) => { const out = []; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return out; };
   const pool = slots.map((s, i) => i).filter((i) => i !== hero && Math.abs(slots[i].q) + Math.abs(slots[i].r) > 1 && near(slots[i]) < 7.5);
-  for (const i of pick(pool, STORY.growth.forming)) { slots[i].on = true; slots[i].form = 0.5 + rnd() * 4.4; }
-  for (const i of pick(pool, STORY.growth.folding)) { slots[i].on = true; slots[i].fold = 1.6 + rnd() * 3.6; }
-  for (const i of pick(pool, STORY.growth.formingLate)) { slots[i].on = true; slots[i].form = 11.4 + rnd() * 2.6; }
-  slots[hero].on = true;
+  STORY.growth.forming.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].form = ft; slots[i].sz = 1; });
+  STORY.growth.folding.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].fold = ft; slots[i].sz = 1; });
+  STORY.growth.formingLate.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].form = ft; });
+  slots[hero].on = true; slots[hero].sz = 1; slots[hero].hk = 1;
   for (const [i, s] of slots.entries()) {
     const isHero = i === hero, nS = isHero ? 3 : 2 + (rnd() < 0.55 ? 1 : 0), rot = rnd() * Math.PI * 2;
     s.stacks = Array.from({ length: nS }, (_, k) => { const a = rot + (k / nS) * Math.PI * 2 + (rnd() - 0.5) * 0.4, rr = nS === 2 ? 0.42 : 0.46;
@@ -85,7 +91,7 @@ export async function create({ canvas, THREE, reduced }) {
     const nA = isHero ? 5 : 2 + Math.floor(rnd() * 3);
     s.agents = Array.from({ length: nA }, (_, j) => ({ P: 2.0 + rnd() * 1.1, ph: rnd() * 3, st: j % nS, dir: rnd() < 0.5 ? 1 : -1, bob: rnd() * 6.28, h: 0.24 + rnd() * 0.08 }));
     s.jit = Array.from({ length: CARD_CAP * 3 + 4 }, () => [(rnd() - 0.5) * 0.03, (rnd() - 0.5) * 0.03, (rnd() - 0.5) * 0.16]);
-    s.start = s.form > -50 ? s.form + 1.1 : -20;
+    s.start = s.form > -50 ? s.form + 1.7 : -20;
   }
   const HERO = slots[hero];
 
@@ -109,6 +115,9 @@ export async function create({ canvas, THREE, reduced }) {
     O.pts.forEach((p, i) => { for (const s of [-1, 1]) { pos.push(p[0] + O.nrm[i][0] * w * s, 0, -(p[1] + O.nrm[i][1] * w * s)); aA.push(len[i] / L); aS.push(s); } if (i) { const b = i * 2; idx.push(b - 2, b - 1, b, b - 1, b + 1, b); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aA', new THREE.Float32BufferAttribute(aA, 1));
     g.setAttribute('aS', new THREE.Float32BufferAttribute(aS, 1)); g.setIndex(idx); return keep(g); };
+  const HL = [0]; for (let i = 1; i < HEX.pts.length; i++) HL.push(HL[i - 1] + Math.hypot(HEX.pts[i][0] - HEX.pts[i - 1][0], HEX.pts[i][1] - HEX.pts[i - 1][1]));
+  const headAt = (k) => { const L = k * HL[HL.length - 1]; let i = 1; while (i < HL.length - 1 && HL[i] < L) i++; const u = (L - HL[i - 1]) / (HL[i] - HL[i - 1] || 1);
+    return [lerp(HEX.pts[i - 1][0], HEX.pts[i][0], u), lerp(HEX.pts[i - 1][1], HEX.pts[i][1], u)]; };
   const RW = 0.17, hexRibbon = ribbonGeo(HEX, RW), ringRibbon = ribbonGeo(circleOutline(1.42), 0.12);
 
   // the floor itself: navy, a faint grid, a warm pool under the amber sphere, depth fading into the night
@@ -142,7 +151,7 @@ export async function create({ canvas, THREE, reduced }) {
   const ribVert = 'attribute float aA, aS; varying float vA, vS, vD; void main(){ vA = aA; vS = aS; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }';
   const ribFrag = `precision highp float; varying float vA, vS, vD; uniform float uProg, uI, uDash, uW, uHead; uniform vec3 uCol; ${FOG_GLSL}
     void main(){ if (vA > uProg) discard; float d = abs(vS) * uW, core = exp(-d / 0.011), glow = exp(-d / 0.055) * 0.42 + exp(-d / 0.16) * 0.12;
-      float dash = mix(1.0, step(0.45, fract(vA * 54.0)) * (core + 0.15) / (core + glow + 1e-3), uDash), head = 1.0 + uHead * 3.0 * exp(-(uProg - vA) * 60.0);
+      float dash = mix(1.0, step(0.45, fract(vA * 54.0)) * (core + 0.15) / (core + glow + 1e-3), uDash), head = 1.0 + uHead * 5.0 * exp(-(uProg - vA) * 60.0);
       gl_FragColor = vec4(uCol * (core + glow) * uI * dash * head * fogK(vD), 1.0); }`;
   const ribbon = (geo, w) => { const u = { ...FOG, uProg: { value: 1 }, uI: { value: 1 }, uDash: { value: 0 }, uW: { value: w }, uHead: { value: 0 }, uCol: { value: new THREE.Color() } };
     const m = new THREE.Mesh(geo, keep(new THREE.ShaderMaterial({ uniforms: u, vertexShader: ribVert, fragmentShader: ribFrag, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })));
@@ -184,12 +193,25 @@ export async function create({ canvas, THREE, reduced }) {
   const label = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false, depthWrite: false, fog: false, opacity: 0 })));
   label.renderOrder = 9; scene.add(label);
 
+  // the few words on screen: drawn in pixels over the frame by a second, flat camera
+  const hud = new THREE.Scene(), hudCam = new THREE.OrthographicCamera(0, 720, 0, -1280, -1, 1);
+  const plate = (text, px, weight, alpha) => { const f = `${weight} ${px * 2}px ${FONT}`, c0 = document.createElement('canvas').getContext('2d'); c0.font = f;
+    const cw = Math.ceil(c0.measureText(text).width) + px * 2, ch = Math.ceil(px * 2 * 1.6);
+    const tx = tex(cw, ch, (g, w, hh) => { g.font = f; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(5, 10, 18, 0.85)'; g.shadowBlur = px * 0.5;
+      g.fillStyle = `rgba(244, 241, 232, ${alpha})`; g.fillText(text, w / 2, hh / 2 + px * 0.08); });
+    const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, opacity: 0 })));
+    m.scale.set(cw / 2, ch / 2, 1); m.frustumCulled = false; hud.add(m); return m; };
+  const W = STORY.words, voiceP = plate(W.voice, 18, 500, 0.7), titleP = plate(W.title, 40, 600, 1), endP = plate(W.end, 40, 600, 1), discP = plate(W.disclaimer, 16, 400, 0.85);
+  const place = (m, w, h, yk, op) => { m.position.set(Math.round(w / 2), -Math.round(h * yk), 0); m.material.opacity = op; m.visible = op > 0.004; };
+
   // a final soft overlay: vignette, and in the vertical cut a darker band under the captions
-  const ovU = { uPortrait: { value: 1 } };
+  const ovU = { uPortrait: { value: 1 }, uTop: { value: 0 }, uDim: { value: 0 }, uCardY: { value: 0.7 } };
   const overlay = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: ovU, transparent: true, depthTest: false, depthWrite: false,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-    fragmentShader: `precision highp float; varying vec2 vUv; uniform float uPortrait; void main(){ vec2 c = vUv - 0.5; float v = smoothstep(0.35, 0.85, length(c * vec2(1.0, 1.25))) * 0.55;
-      float band = uPortrait * smoothstep(0.30, 0.08, vUv.y) * 0.5; gl_FragColor = vec4(0.027, 0.05, 0.08, clamp(v + band, 0.0, 0.85)); }` })));
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform float uPortrait, uTop, uDim, uCardY; void main(){ vec2 c = vUv - 0.5; float v = smoothstep(0.35, 0.85, length(c * vec2(1.0, 1.25))) * 0.55;
+      float band = uPortrait * smoothstep(0.30, 0.08, vUv.y) * 0.5, top = uTop * smoothstep(0.78, 0.95, vUv.y) * 0.45;
+      float dim = uDim * (0.36 + 0.42 * exp(-pow((vUv.y - uCardY) / 0.09, 2.0)));
+      gl_FragColor = vec4(0.027, 0.05, 0.08, clamp(v + band + top + dim, 0.0, 0.88)); }` })));
   overlay.frustumCulled = false; overlay.renderOrder = 20; scene.add(overlay);
 
   // ---- per-frame state ---------------------------------------------------------------------------------------------
@@ -255,22 +277,26 @@ export async function create({ canvas, THREE, reduced }) {
       if (!s.on) { // an empty place on the floor
         o.u.uProg.value = 1; o.u.uDash.value = 1; o.u.uI.value = 0.12; o.u.uHead.value = 0; o.u.uCol.value.copy(cInk); o.m.position.y = 0.004;
         M.makeScale(0, 0, 0); plats.setMatrixAt(i, M); return; }
-      const fk = sstep((t - s.form) / 1.1), dk = sstep((t - s.fold) / 1.3);   // formed, folded
-      const sy = fk * (1 - dk), sxz = lerp(0.55, 1, sstep((t - s.form) / 0.8)) * lerp(1, 0.75, dk), top = H * sy;
-      Q.identity(); M.compose(V.set(s.x, 0, s.z), Q, SC.set(sxz, Math.max(sy, 0.0001), sxz)); plats.setMatrixAt(i, sy > 0.002 ? M : M.makeScale(0, 0, 0));
-      // outline: draws in as the cell forms, runs back as it folds; brightens as the amber sphere passes
-      const dd = Math.hypot(D.x - s.x, D.z - s.z), touch = Math.exp(-dd * dd / 1.6), prog = clamp((t - s.form) / 0.9) * (1 - clamp((t - s.fold - 0.2) / 0.9));
-      if (prog <= 0.001) { o.u.uProg.value = 1; o.u.uDash.value = 1; o.u.uI.value = 0.16; o.u.uHead.value = 0; o.u.uCol.value.copy(cInk); o.m.position.y = 0.004; }
-      else { o.u.uProg.value = prog; o.u.uDash.value = 0; o.u.uHead.value = prog < 0.999 ? 1 : 0; o.m.position.y = top + 0.006; o.m.scale.set(sxz, 1, sxz);
-        o.u.uCol.value.copy(cTeal).lerp(cInk, 0.45).lerp(cAmber, touch * 0.55); o.u.uI.value = (isHero ? 0.95 + 0.5 * zoom : 0.75) + touch * 0.9; }
-      if (prog <= 0.001) o.m.scale.set(1, 1, 1);
+      const fk = sstep((t - s.form) / 1.6), dk = sstep((t - s.fold) / 2.0);   // formed, folded
+      const sy = fk * (1 - sstep((t - s.fold - 0.6) / 1.2)), sxz = s.sz * lerp(0.55, 1, sstep((t - s.form) / 1.2)) * lerp(1, 0.7, dk), top = H * s.hk * sy;
+      Q.identity(); M.compose(V.set(s.x, 0, s.z), Q, SC.set(sxz, Math.max(sy * s.hk, 0.0001), sxz)); plats.setMatrixAt(i, sy > 0.002 ? M : M.makeScale(0, 0, 0));
+      // outline: draws in with a bright head as the cell forms; as it folds it closes in, bright, round the pile of files,
+      // and stays there as a small faint ring; brightens as the amber sphere passes
+      const dd = Math.hypot(D.x - s.x, D.z - s.z), touch = Math.exp(-dd * dd / 1.6);
+      o.u.uDash.value = 0; o.u.uHead.value = 0;
+      if (t < s.form) { o.u.uProg.value = 1; o.u.uDash.value = 1; o.u.uI.value = 0.14; o.u.uCol.value.copy(cInk); o.m.position.y = 0.004; o.m.scale.set(s.sz, 1, s.sz); }
+      else if (t < s.fold) { const prog = clamp((t - s.form) / 1.5); o.u.uProg.value = prog; o.u.uHead.value = prog < 0.999 ? 1 : 0; o.m.position.y = top + 0.006; o.m.scale.set(sxz, 1, sxz);
+        o.u.uCol.value.copy(cTeal).lerp(cInk, 0.45).lerp(cAmber, touch * 0.55); o.u.uI.value = (isHero ? 0.95 + 0.5 * zoom : 0.75) + touch * 0.9 + (prog < 0.999 ? 0.5 : 0);
+        if (prog < 0.999) { const hp = headAt(prog); addHalo(s.x + hp[0] * sxz, top + 0.03, s.z - hp[1] * sxz, 1.0, cInk, 1.6); } }
+      else { const oc = s5((t - s.fold) / 2.0), sc = s.sz * lerp(1, 0.3, oc); o.u.uProg.value = 1; o.m.position.y = top + 0.008; o.m.scale.set(sc, 1, sc);
+        o.u.uCol.value.copy(cInk).lerp(cTeal, 0.3); o.u.uI.value = lerp(1.7, 0.45, sstep((t - s.fold - 1.6) / 1.0)); }
       const working = fk * (1 - dk);
       if (working > 0.01) addPool(s.x, 0.003, s.z, 3.6 * sxz, cTeal, 0.16 * working * (isHero ? 1 + zoom : 1));
 
       // stacks of files, merged into one pile as the cell folds
       const n = deliveries(s, tau, s.fold);
       if (isHero && t >= STORY.sprint.film[1]) n[0] = Math.min(CARD_CAP, n[0] + 1);
-      const appear = s.form > -50 ? sstep((t - s.form - 0.5) / 0.6) : 1;
+      const appear = s.form > -50 ? sstep((t - s.form - 0.7) / 0.6) : 1;
       let below = 0;
       s.stacks.forEach((k, ki) => { for (let c = 0; c < n[ki]; c++) {
         const jt = s.jit[(ki * CARD_CAP + c) % s.jit.length], fx = lerp(k.x, 0, dk) * sxz, fz = lerp(k.z, 0, dk) * sxz;
@@ -283,7 +309,7 @@ export async function create({ canvas, THREE, reduced }) {
 
       // agents
       s.agents.forEach((a) => {
-        const sc = s.form > -50 ? sstep((t - s.form - 0.6) / 0.5) : 1, gone = 1 - sstep((t - s.fold) / 0.9); if (sc * gone <= 0.01) return;
+        const sc = s.form > -50 ? sstep((t - s.form - 1.0) / 0.6) : 1, gone = 1 - sstep((t - s.fold) / 0.9); if (sc * gone <= 0.01) return;
         agentState(s, a, tau, st);
         let x, y, z;
         if (st.mode === 0) { x = 0; z = 0; y = a.h * sc; } else { x = st.x; z = st.z; y = st.y; }
@@ -317,8 +343,9 @@ export async function create({ canvas, THREE, reduced }) {
       const pk = clamp((t - tOut + 0.6) / 0.6);
       if (pk > 0 && pk < 1) { const sx = HERO.x + HERO.stacks[0].x, sz = HERO.z - HERO.stacks[0].z, e = s5(pk);
         addHalo(lerp(sx, foot[0], e), H + 0.15 + Math.sin(e * Math.PI) * 0.25, lerp(sz, foot[2], e), 0.55, cInk, 1.0); }
-      const on = sstep((t - tOut) / 0.35), mark = marks[j], hgt = (port ? 0.36 : 0.34) * lerp(0.6, 1, backOut((t - tOut) / 0.5)) * on;
-      mark.m.position.set(foot[0], H + 0.26 + hgt * 0.5, foot[2]); mark.m.scale.set(Math.max(hgt, 1e-4) * markAspect[k], Math.max(hgt, 1e-4), 1);
+      const on = sstep((t - tOut) / 0.35), mark = marks[j], depth = camera.position.distanceTo(V.set(foot[0], foot[1] + 0.3, foot[2]));
+      const hgt = Math.min(0.3, ((port ? 31 : 26) * (h / (port ? 1280 : 720)) * depth) / hU.uScale.value) * lerp(0.6, 1, backOut((t - tOut) / 0.5)) * on;
+      mark.m.position.set(foot[0], H + 0.12 + hgt * 0.5, foot[2]); mark.m.scale.set(Math.max(hgt, 1e-4) * markAspect[k], Math.max(hgt, 1e-4), 1);
       mark.m.material.opacity = on * lerp(1, 0.75, sstep((t - 12) / 2));
       if (on > 0) { addPool(foot[0], H + 0.012, foot[2], 0.8, cInk, 0.35 * on); addHalo(foot[0], H + 0.04, foot[2], 0.3, cInk, 0.7 * on + Math.exp(-Math.max(0, t - tOut) * 4) * 1.2); }
     });
@@ -332,7 +359,14 @@ export async function create({ canvas, THREE, reduced }) {
     cards.instanceMatrix.needsUpdate = true; cards.instanceColor.needsUpdate = true; spheres.instanceMatrix.needsUpdate = true; spheres.instanceColor.needsUpdate = true;
     pools.instanceMatrix.needsUpdate = true; pools.instanceColor.needsUpdate = true; plats.instanceMatrix.needsUpdate = true;
     hGeo.setDrawRange(0, nh); hGeo.attributes.position.needsUpdate = true; hGeo.attributes.aCol.needsUpdate = true; hGeo.attributes.aSize.needsUpdate = true;
-    renderer.render(scene, camera);
+    // words: the AI voice note at the start, the title over the close shot, the end card over a dimmed floor
+    const TM = STORY.timing, endK = sstep((t - TM.end[0]) / 0.6), titleK = sstep((t - TM.title[0]) / 0.5) * (1 - sstep((t - TM.title[1] + 0.5) / 0.5));
+    const voiceK = 1 - sstep((t - TM.voice[1] + 0.5) / 0.5);
+    place(voiceP, w, h, port ? 0.045 : 0.05, voiceK); place(titleP, w, h, port ? 0.115 : 0.085, titleK);
+    place(endP, w, h, 0.3, endK); place(discP, w, h, 0.3 + 46 / h, endK);
+    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.3 - 20 / h;
+    hudCam.right = w; hudCam.bottom = -h; hudCam.updateProjectionMatrix();
+    renderer.autoClear = true; renderer.render(scene, camera); renderer.autoClear = false; renderer.render(hud, hudCam); renderer.autoClear = true;
   }
   function dispose() { for (const d of disposables) d.dispose(); renderer.dispose(); }
   return { render, dispose };
