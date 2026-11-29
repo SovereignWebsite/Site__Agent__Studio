@@ -302,6 +302,17 @@
  },
  "upcoming": [
   {
+   "id": "ssc-folk-heritage",
+   "title": "SSC folk heritage",
+   "stage": "building",
+   "lead": "c.productions-ssc (v0.1, 81.5 s, vertical, a draft with names still to be checked; on branch work/c.productions-ssc; cell repository AgileCell__Video__SSC-Folk-Heritage)",
+   "brief": "pipeline/",
+   "borrowed": [
+    "design.c",
+    "c.maestro"
+   ]
+  },
+  {
    "id": "abp-film",
    "title": "Agent Behaviour Policies, from one agent to hundreds (RiskMandate)",
    "stage": "treatment",

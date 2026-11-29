@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c83b70b",
+   "date_utc": "2026-11-29 16:37",
+   "what": "productions: rebuild after rebase",
+   "detail": ""
+  },
+  {
    "commit": "daefaa9",
    "date_utc": "2026-11-29 16:35",
    "what": "newsreel: keep the studio copies (frozen, marked moved) until the cell's site plays the film",
@@ -355,12 +361,6 @@
    "commit": "cddeb02",
    "date_utc": "2026-11-29 12:46",
    "what": "lab: register newsreel-desk in scenes.json (append only)",
-   "detail": ""
-  },
-  {
-   "commit": "f6c1850",
-   "date_utc": "2026-11-29 12:45",
-   "what": "newsreel: critic round 1 on mock-up 1, and the lead's response",
    "detail": ""
   }
  ]
