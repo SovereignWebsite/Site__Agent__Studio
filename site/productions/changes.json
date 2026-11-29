@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7007001",
+   "date_utc": "2026-11-29 02:51",
+   "what": "Productions: SR-16 in the Higgsfield queue",
+   "detail": "The SR-02 infographic prompt on GPT Image, internal, so Google's and OpenAI's image models are\ncompared inside Higgsfield (Dinis Cruz, 29 Nov, via c.productions: \"Instead of open router, don't\nyou have all you need also via higsfield?\"). From the showreel cell, dev 7dc659e. Under conductor.c's\nstanding claim for showreel queue changes."
+  },
+  {
+   "commit": "7dc659e",
+   "date_utc": "2026-11-29 02:50",
+   "what": "Higgsfield showreel: Dinis's answers recorded; SR-16 infographic comparison",
+   "detail": "Comparison stays inside Higgsfield, as Dinis asked: SR-16 runs the SR-02\ninfographic on GPT Image 2.6. OpenRouter key not used."
+  },
+  {
+   "commit": "3160d6f",
+   "date_utc": "2026-11-29 02:50",
+   "what": "productions: Dinis Cruz's answers on the Higgsfield work",
+   "detail": "Presenters and Explainer internal only; PrompTugal.news; the showreel may\nbe published; no API key yet, stay with account B; comparisons inside\nHiggsfield, no OpenRouter."
+  },
+  {
    "commit": "699f9a4",
    "date_utc": "2026-11-29 02:49",
    "what": "social-posting v0.2: brand mark at the top, not in the bottom fifth",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-29 01:01",
    "what": "social-posting: instagram.c's checked facts of the posting flow",
    "detail": "Saved verbatim from instagram.c's reply; every fact on screen will cite it."
-  },
-  {
-   "commit": "768b154",
-   "date_utc": "2026-11-29 00:55",
-   "what": "Plan: a film cell on how we post to social media",
-   "detail": "Dinis Cruz, 29 Nov 2026: wire up a cell for a film about our social media posting, bringing in existing\nsessions (the newsroom journalist, c.maestro) and asking which roles a cell always has and which it\nborrows. The plan sets out new, standing and borrowed roles, how to use costly long-running sessions\nsparingly, the rounds, and the start prompt for conductor.c."
-  },
-  {
-   "commit": "0d1aa19",
-   "date_utc": "2026-11-29 00:48",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "201c399",
-   "date_utc": "2026-11-29 00:48",
-   "what": "build-not-run v0.4 and v0.4-horizontal: Dinis Cruz's fixes and a frame-by-frame pass",
-   "detail": "From his look at v0.3 on his iPad and a pass over a frame every second of\nboth cuts: the stray \"=\" gone; the opening lines alone on a dark frame; the\ninline cost climbing exponentially; the job lights orbiting clear of the\ngrowing code; \"Made once\" gone before the plays count; the plays stream and\nthe chart's note clear of the curve; the fix labels inside the frame; the\nphones clear of the words; no connector lines through the row names; the\nend card on a clean frame. Same words and voice, 112 s."
   }
  ]
 }
