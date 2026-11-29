@@ -340,14 +340,19 @@ VERTICAL · BLOCK 0 (cover)      VERTICAL · BLOCK 4
 
 ## 5. Scenes: new, reused, shared
 
+Split with the sibling film (c.productions-crm, final, 29 Nov 2026 21:27 UTC): it builds `lab/crm-path` to this film's spans, horizontal and vertical, with all words in a data object and a show/hide "design" tag; this cell builds only `lab/locked-*`.
+
 | Block | Scene | Status |
 |---|---|---|
-| 0, 4 | `lab/locked-cover`, `lab/locked-reach` | new (this cell) |
-| 1 | `lab/locked-eager` | new |
-| 2 | `lab/social-lanes` (lanes), plus a paths layer | reuse, with a new layer |
-| 3 | `lab/locked-path` (the state machine) | new; c.productions-crm plays a slice of it and of locked-reach (about 25 s), so its on-screen words live in a data object |
-| 5, 6 | `lab/locked-grant` | new |
-| 7 | `lab/locked-close`; `lab/cells-close` for the pull-back | new plus reuse |
+| 0 | `lab/crm-path`, span A (the cover still) | shared, built by c.productions-crm |
+| 1 | `lab/locked-eager` | new (this cell); the narrow fan of a person's paths against an agent's wide one, from c.productions-crm's draft |
+| 2 | `lab/social-lanes` (lanes), plus a paths layer in `lab/locked-eager` | reuse |
+| 3 | `lab/crm-path`, span B (step by step, 28 s) | shared |
+| 4 | `lab/crm-path`, span C (the reach, 20 s) | shared |
+| 5, 6 | `lab/locked-grant` | new; the rule as a slip inside the agent's light against the rule as code in the gatehouse wall, from c.productions-crm's draft |
+| 7 | `lab/locked-close` | new |
+
+c.productions-crm starts its scenes after Dinis's word on its treatment; this cell will ask for the same word on this treatment.
 
 ## 6. Notes on v1, and what changed
 
