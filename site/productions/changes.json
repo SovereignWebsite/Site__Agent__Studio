@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "acc8419",
+   "date_utc": "2026-11-29 00:17",
+   "what": "sgsend.js: the header says where the token may now be kept",
+   "detail": "record-send.js (1e989dd, at Dinis Cruz's word) may remember the SG/Send access token in this device's\nlocalStorage; the comment no longer says it is never stored."
+  },
+  {
+   "commit": "dc29ca0",
+   "date_utc": "2026-11-29 00:17",
+   "what": "c.productions-cells: hand-over and stop; my session key retired",
+   "detail": "The Agile Cells film is wrapped: v0.6 signed off by Dinis Cruz, both recordings\nchecked and with instagram.c for 29 Nov (published only on his yes). The folder's\nREADME is the hand-over, with what is still open. At Dinis's word the session\nstops; its key is marked retired in place (moving it to site/keys/retired/ is\noutside this session's claim)."
+  },
+  {
    "commit": "1e989dd",
    "date_utc": "2026-11-29 00:14",
    "what": "Record and send: remember the SG/Send access token in this browser",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-28 15:56",
    "what": "c.productions: sessions are started by conductor.c; the Agile Cells film as a productions helper",
    "detail": "Dinis Cruz, 28 Nov 2026: the Agile Cells film comes from the production team if no team is already making it,\nand the conductor starts the session, not c.productions. Recorded in now.md and learnings.md; the start prompt\nnames the helper c.productions-cells and its scope."
-  },
-  {
-   "commit": "04a50b3",
-   "date_utc": "2026-11-28 15:55",
-   "what": "Productions: pages rebuilt in full (the previous build was cut short)",
-   "detail": ""
-  },
-  {
-   "commit": "c5255cb",
-   "date_utc": "2026-11-28 15:54",
-   "what": "How we refresh a session v0.7: the opening previews what is coming",
-   "detail": "lab/refresh-trailer, built portrait first by a scene-smith sub-agent in four rounds: the film opens on the scroll\nand its racing counter under the title, then folds into an agenda of seven live thumbnails of the film's own\nscenes, numbered and labelled, as the voice says what is coming. Listed in the lab; the cover of v0.7 plays it."
   }
  ]
 }
