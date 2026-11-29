@@ -1,0 +1,298 @@
+{
+ "id": "not-an-ai-video",
+ "version": "v0.1",
+ "player": 2,
+ "title": "Not one frame is an AI image",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI · drawn by code · sources on the page",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25
+ },
+ "from": {
+  "what": "The brief from journalist@newsroom, in Dinis Cruz's voice, 29 November 2026",
+  "page": "https://studio.agents.sovereignweb.site/productions/not-an-ai-video/brief.md"
+ },
+ "brand": "Sovereign Website",
+ "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
+ "brand_corner": true,
+ "captions_in_frame": true,
+ "studio_line": false,
+ "safe_area": {
+  "scale": 0.82,
+  "top": 0.04,
+  "captions": 0.76
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "kind": "component",
+   "component": "notai-cover",
+   "span": [
+    0,
+    3
+   ],
+   "seconds": 2.52,
+   "title": "The hook",
+   "narration": "You think this was made by AI.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/notai-cover/scene.js",
+     "title": "lab/notai-cover/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/snowbird-page/scene.js",
+     "title": "lab/snowbird-page/scene.js",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Not one frame is an AI image. A glossy night scene, with a band peeled back to its own wireframe and three lines of the code that draws it.",
+   "audio": "audio/01-hook.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "turn",
+   "kind": "component",
+   "component": "notai-cover",
+   "span": [
+    3,
+    12
+   ],
+   "seconds": 6.88,
+   "title": "The turn",
+   "narration": "Not one frame of it was. It's drawn by code, on an iPad, the way video games are drawn.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/notai-cover/scene.js",
+     "title": "lab/notai-cover/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Drawn like a game; the same frame drawn twice, zero pixels different.",
+     "url": "https://newsroom.sgit.ai/",
+     "title": "We use AI to write the film, not to be the film (29 November 2026)",
+     "publisher": "newsroom.sgit.ai"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "The wireframe spreads; the lights and their trails appear as their lines of code light up; the picture returns; a tablet closes round it.",
+   "audio": "audio/02-turn.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "ask",
+   "kind": "component",
+   "component": "notai-ask",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 6.85,
+   "title": "You're right to ask",
+   "narration": "And you're right to be suspicious. AI video is made in data centres, frame by frame, and that takes a lot of energy.",
+   "sources": [
+    {
+     "claim": "About 109 Wh for one 5.4-second clip from the largest open video model measured, on one H100 (about 20 Wh a second).",
+     "url": "https://huggingface.co/blog/jdelavande/text-to-video-energy-cost",
+     "title": "How Much Power does a SOTA Open Video Model Use?",
+     "publisher": "Hugging Face (Delavande, Luccioni, Pierrard, 2 July 2025)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "AI video burns energy. You're right to ask. A drawn wall of servers; every frame that leaves it adds to a meter.",
+   "audio": "audio/03-ask.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "making",
+   "kind": "component",
+   "component": "notai-making",
+   "span": [
+    0,
+    22
+   ],
+   "seconds": 16.05,
+   "title": "The making",
+   "narration": "But a film isn't made once. Our films went through 33 versions: 63 minutes of film, to keep 11. Made by a video model, that would be about 76 kilowatt-hours. The AI that wrote our code used energy too. We haven't measured that yet.",
+   "say": "But a film isn't made once. Our films went through thirty-three versions: sixty-three minutes of film, to keep eleven. Made by a video model, that would be about seventy-six kilowatt-hours. The AI that wrote our code used energy too. We haven't measured that yet.",
+   "sources": [
+    {
+     "claim": "Six productions drawn by code, 33 versions, 3,779 s of film; latest versions 653 s. Counted from site/productions/*/v*/scenes.json on 29 November 2026 (Higgsfield showreel excluded: generated media; newsreel mock-ups to be included on the day of approval).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions",
+     "title": "The studio's version files",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "About 109 Wh for one 5.4-second clip from the largest open video model measured, on one H100 (about 20 Wh a second).",
+     "url": "https://huggingface.co/blog/jdelavande/text-to-video-energy-cost",
+     "title": "How Much Power does a SOTA Open Video Model Use?",
+     "publisher": "Hugging Face (Delavande, Luccioni, Pierrard, 2 July 2025)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "33 versions · 63 min made · 11 kept. If a video model made these: about 76 kWh (an estimate). Not counted yet: the AI that wrote the code.",
+   "audio": "audio/04-making.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "piles",
+   "kind": "component",
+   "component": "notai-batteries",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 6.64,
+   "title": "The two piles",
+   "narration": "That's about 2,600 charges of an iPad's battery. Drawn by code: about half a charge.",
+   "say": "That's about two thousand six hundred charges of an iPad's battery. Drawn by code: about half a charge.",
+   "sources": [
+    {
+     "claim": "About 109 Wh for one 5.4-second clip from the largest open video model measured, on one H100 (about 20 Wh a second).",
+     "url": "https://huggingface.co/blog/jdelavande/text-to-video-energy-cost",
+     "title": "How Much Power does a SOTA Open Video Model Use?",
+     "publisher": "Hugging Face (Delavande, Luccioni, Pierrard, 2 July 2025)"
+    },
+    {
+     "claim": "iPad Air battery: 28.93 Wh.",
+     "url": "https://www.apple.com/ipad-air/specs/",
+     "title": "iPad Air technical specifications",
+     "publisher": "Apple"
+    },
+    {
+     "claim": "Six productions drawn by code, 33 versions, 3,779 s of film; latest versions 653 s. Counted from site/productions/*/v*/scenes.json on 29 November 2026 (Higgsfield showreel excluded: generated media; newsreel mock-ups to be included on the day of approval).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions",
+     "title": "The studio's version files",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Same films, generated: about 2,600 iPad charges. Drawn by code: about half a charge. iPad Air battery, 28.93 Wh; an estimate.",
+   "audio": "audio/05-piles.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "change",
+   "kind": "component",
+   "component": "notai-fix",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 6.7,
+   "title": "A change",
+   "narration": "Want to change one word? We change one line, and record it again. A generated video starts again.",
+   "sources": [
+    {
+     "claim": "A real one-line fix to the player, recorded again with nothing regenerated.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commit/d0dea64",
+     "title": "Commit d0dea64",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Fix one word: change one line. Drawn by code: one word and one line change. Generated: every frame made again.",
+   "audio": "audio/06-change.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "same",
+   "kind": "component",
+   "component": "notai-same",
+   "span": [
+    0,
+    9
+   ],
+   "seconds": 10.48,
+   "title": "Honest by design",
+   "narration": "Same code, same frame, every time. The picture can't make things up: code draws it. Every file is listed, and every fact is checked against a source.",
+   "sources": [
+    {
+     "claim": "Drawn like a game; the same frame drawn twice, zero pixels different.",
+     "url": "https://newsroom.sgit.ai/",
+     "title": "We use AI to write the film, not to be the film (29 November 2026)",
+     "publisher": "newsroom.sgit.ai"
+    },
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/notai-same/scene.js",
+     "title": "lab/notai-same/scene.js",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "The same second drawn twice: 0 pixels different, counted on this device. The files that make these scenes, each with its SHA-256, and one fingerprint. Every file listed. Every fact sourced.",
+   "audio": "audio/07-same.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "people",
+   "kind": "component",
+   "component": "notai-people",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 10.28,
+   "title": "People",
+   "narration": "AI is taking work from some people, and that worry is fair. This film took no one's: without AI, it wouldn't exist. Next, we want people in these teams.",
+   "sources": [
+    {
+     "claim": "Dinis Cruz, 29 November 2026: \"we use LLMs to write software, not to be software\"; \"we're not taking jobs from humans. In fact, we are creating opportunities for humans\" (an intention).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/not-an-ai-video/brief.md",
+     "title": "The brief for this film",
+     "publisher": "journalist@newsroom, in Dinis Cruz's voice"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A cell of agents round the owner; people join it as open rings: ideas, voice, review. One seat waits, empty. Next: people on the team.",
+   "audio": "audio/08-people.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "line",
+   "kind": "component",
+   "component": "notai-cover",
+   "span": [
+    9.6,
+    12
+   ],
+   "seconds": 4.63,
+   "title": "The line",
+   "narration": "AI wrote the code. A tablet drew every frame.",
+   "sources": [
+    {
+     "claim": "Dinis Cruz, 29 November 2026: \"we use LLMs to write software, not to be software\"; \"we're not taking jobs from humans. In fact, we are creating opportunities for humans\" (an intention).",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/not-an-ai-video/brief.md",
+     "title": "The brief for this film",
+     "publisher": "journalist@newsroom, in Dinis Cruz's voice"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "AI wrote the code. A tablet drew every frame.",
+   "audio": "audio/09-line.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  }
+ ]
+}
