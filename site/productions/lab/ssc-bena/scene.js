@@ -58,9 +58,9 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // Design layouts, in pixels. Portrait keeps words below the top 8% and everything key above the bottom 26%;
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
-  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 200, 244, 300] }, lab: { y: [140, 200, 260] },
+  port: { W: 720, H: 1280, fov: 62, fieldK: 1.14, shift: [0, 0.1], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 200, 244, 300] }, lab: { y: [140, 200, 260] },
     str: { A: [168, 700], B: [580, 290], amp: 62 }, troupeK: 1.0 },
-  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 154, 198, 252] }, lab: { y: [96, 156, 216] },
+  land: { W: 1280, H: 720, fov: 40, fieldK: 1.0, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 154, 198, 252] }, lab: { y: [96, 156, 216] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
 
@@ -97,7 +97,7 @@ export async function create({ canvas, THREE, reduced }) {
   // light on the floor, and the khol's pulses spreading over the ground
   // in portrait, every light fades out above the band the player keeps for its pill and captions (68% down and below)
   const FADE = { value: new THREE.Vector2(1280, 1) };
-  const fadeGL = 'float fadeY(){ float y = 1.0 - gl_FragCoord.y / uFade.x; return mix(1.0, 0.04, smoothstep(0.58, 0.67, y) * uFade.y); }';
+  const fadeGL = 'float fadeK(){ float y = 1.0 - gl_FragCoord.y / uFade.x; return smoothstep(0.50, 0.67, y) * uFade.y; } float fadeY(){ return 1.0 - 0.97 * fadeK(); }';
   const gU = { uLamp: { value: 1 }, uMul: { value: new THREE.Vector4() }, uDow: { value: new THREE.Vector4() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uLit: { value: 1 }, uFade: FADE };
   const groundGeo = keep(new THREE.PlaneGeometry(320, 320)); groundGeo.rotateX(-Math.PI / 2);
   const ground = new THREE.Mesh(groundGeo, keep(new THREE.ShaderMaterial({ uniforms: gU,
@@ -122,7 +122,7 @@ export async function create({ canvas, THREE, reduced }) {
         col += vec3(0.722, 0.510, 0.227) * ring * 0.75;
         float fog = 1.0 - exp(-max(vD - 18.0, 0.0) * 0.03);
         col = mix(col, vec3(0.075, 0.082, 0.19), fog);
-        col *= uLit * fadeY();
+        col = mix(col * uLit, vec3(0.055, 0.060, 0.135) * uLit, fadeK());
         col += (h(gl_FragCoord.xy) - 0.5) * 2.0 / 255.0;
         gl_FragColor = vec4(col, 1.0); }` })));
   ground.frustumCulled = false; world.add(ground);
@@ -248,13 +248,13 @@ export async function create({ canvas, THREE, reduced }) {
   const tmp = new THREE.Vector3();
 
   // the camera, by time: high and slow over the field; down into the circle to the Mul; back up for the troupe
-  const poseField = (t) => { const k = sstep(t / 9); return { hr: lerp(17, 14.2, k), hy: lerp(17.5, 13.6, k), look: [0, 0, 0] }; };
+  const poseField = (t, L) => { const k = sstep(t / 9); return { hr: lerp(17, 14.2, k) * L.fieldK, hy: lerp(17.5, 13.6, k) * L.fieldK, look: [0, 0, 0] }; };
   const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(6.4, 5.8, k) * L.troupeK, hy: lerp(3.9, 3.5, k) * L.troupeK, look: [0.12, 0.7, 0] }; };
   const poseMul = { hr: 4.0, hy: 2.3, look: [0, 1.0, 0] };
   const mixPose = (a, b, k) => ({ hr: lerp(a.hr, b.hr, k), hy: lerp(a.hy, b.hy, k), look: a.look.map((v, i) => lerp(v, b.look[i], k)) });
   const pose = (t, L) => {
-    if (t < T.dolly[0]) return poseField(t);
-    if (t < 14.4) return mixPose(poseField(T.dolly[0]), poseMul, s5((t - T.dolly[0]) / (T.dolly[1] - T.dolly[0])));
+    if (t < T.dolly[0]) return poseField(t, L);
+    if (t < 14.4) return mixPose(poseField(T.dolly[0], L), poseMul, s5((t - T.dolly[0]) / (T.dolly[1] - T.dolly[0])));
     return mixPose(poseMul, poseTroupe(t, L), s5((t - 14.4) / 1.6));
   };
 
@@ -362,7 +362,7 @@ export async function create({ canvas, THREE, reduced }) {
       const dispJ = (s) => E * (Math.sin(Math.PI * s) * Math.cos(W) + 0.22 * Math.sin(2 * Math.PI * s) * Math.cos(2 * W + 1) + 0.12 * Math.sin(3 * Math.PI * s) * Math.cos(3 * W + 2.1));
       const cpD = dispJ(sb), cx = A[0] + tt[0] * sb * Ls + nn[0] * cpD, cy = A[1] + tt[1] * sb * Ls + nn[1] * cpD;
       const ang = Math.atan2(nn[1], nn[0]) + 0.28; cU.uBowC.value.set(cx, cy); cU.uBowD.value.set(Math.cos(ang), Math.sin(ang)); cU.uBow.value.set(off, bowLen, bowA);
-      bok.forEach((b, i) => cU.uBok.value[i].set((b.x * L.W + b.sp * t) * k, (b.y * L.H + 40) * k, b.r * k, b.i));
+      bok.forEach((b, i) => cU.uBok.value[i].set((b.x * L.W + b.sp * t) * k, (b.y * (port ? 0.62 : 1) * L.H + 40) * k, b.r * (port ? 0.8 : 1) * k, b.i));
     }
 
     // ---- words
