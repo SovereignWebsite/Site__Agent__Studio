@@ -236,12 +236,12 @@ export async function create({ canvas, THREE, reduced }) {
     const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }))); sp.renderOrder = 20; scene.add(sp);
     return { sp, w: w / S, h: hh / S }; };
   const pill = (s, col, px = 30) => label([{ s, px }], { pill: col });
-  // one value per screen: the value at 44 px and what it is preferred over at 32 px, ink at 75%, on a navy band
-  const bands = STORY.values.map((v) => label([{ s: v.over, px: 44, weight: 700 }, { s: 'over ' + v.under, px: 32, weight: 450, a: 0.75 }], { band: 1 }));
+  // one value per screen: the value at 44 px and what it is preferred over at 36 px, ink at 85%, on a navy band
+  const bands = STORY.values.map((v) => label([{ s: v.over, px: 44, weight: 700 }, { s: 'over ' + v.under, px: 36, weight: 500, a: 0.85 }], { band: 1 }));
   const cap = label([{ s: STORY.caption, px: 32, weight: 550, a: 0.9 }]), names = STORY.cell.map((n, i) => pill(n, i === 0 ? AMBER : TEAL));
   const msgPills = STORY.messages.map(([a, , word]) => pill(word, a === 0 ? AMBER : TEAL));
   const dLabs = STORY.dinis.map((x) => pill(x, AMBER, 32)), framesLab = pill(STORY.review.label, TEAL, 32);
-  const vLabs = [pill(STORY.change.from, [0.55, 0.68, 0.76], 32), pill(STORY.change.to, TEAL, 32)], clkLabs = STORY.change.clock.map((x) => pill(x, INK));
+  const vLabs = [pill(STORY.change.from, TEAL, 32), pill(STORY.change.to, TEAL, 32)], clkLabs = STORY.change.clock.map((x) => pill(x, INK));
   const allLabs = [cap, ...names, ...dLabs, framesLab, ...vLabs, ...clkLabs, ...msgPills, ...bands];
 
   // fixed-seed schedules, made once
@@ -378,7 +378,7 @@ export async function create({ canvas, THREE, reduced }) {
     const ox = placeRow(oldRow, 0.05), nx = placeRow(newRow, 0.05);
     const oldA = 1 - env(t, 15.0, 15.4), newA = env(t, 15.3, 15.8), clkC = rowBase.clone().add(V(0, 0.78, 0)).addScaledVector(R, -0.75);
     const vDx = 0.17 / ppx + 10 + clkLabs[0].w + 10 + vLabs[0].w / 2;
-    place(vLabs[0], clkC, intro * oldA * (0.55 + 0.45 * env(t, 13.8, 14.2)), [0.7, 0.8, 0.86], vDx, 0);
+    place(vLabs[0], clkC, intro * oldA, INK, vDx, 0);
     place(vLabs[1], clkC, newA, [1.0, 0.86, 0.6], vDx, 0);
     oldRow.forEach((c, i) => { const f = env(t, 14.55 + i * 0.06, 14.9 + i * 0.06), g = env(t, 14.85 + i * 0.06, 15.25 + i * 0.06), a = 0.8 * (1 - env(t, 15.1 + i * 0.05, 15.45 + i * 0.05)) * env(t, 0.2, 1.4); if (a <= 0) return;
       const e = upright(f), base = rowBase.clone().addScaledVector(R, ox[i] * (1 - 0.85 * g)); base.y = lerp(base.y, TT + 0.02, f) + i * 0.012 * g; tmpV.set(0, c.h / 2, 0).applyEuler(e);

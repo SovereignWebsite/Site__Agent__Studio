@@ -53,7 +53,7 @@
    ],
    "list": [
     "has no approval line;",
-    "has an en or em dash;",
+    "has an en or em dash (our house style);",
     "is missing the disclosure phrases where they apply (\"voice made by AI\" when there is speech);",
     "has EXIF or authoring metadata in its media;",
     "is marked on hold."
@@ -65,7 +65,7 @@
    "alt": "Four phones under a hub labelled Buffer, paid plan, with a list of channels and their settings.",
    "caption": "One draft per channel, read back before anything goes out.",
    "p": [
-    "The film and a cover still are committed to the posting agent's own site, where GitHub Pages serves them at a public address: Buffer has no upload, it fetches media from a plain public link. That is why a file must be under GitHub's 100 MB limit. One recording of the Agile film was 126,602,759 bytes, so it was re-encoded to 79,922,865 bytes (30 fps, H.264 at 3.3 Mb/s, the audio copied unchanged, metadata stripped), and both hashes are recorded.",
+    "The film and a cover still are committed to the posting agent's own site, where GitHub Pages serves them at a public address: the way the posting agent drafts in Buffer, media comes from a plain public link, not an upload. That is why a file must be under GitHub's 100 MB limit. One recording of the Agile film was 126,602,759 bytes, so it was re-encoded to 79,922,865 bytes (30 fps, H.264 at 3.3 Mb/s, the audio copied unchanged, metadata stripped), and both hashes are recorded.",
     "A GitHub Actions run saves one draft per channel in Buffer, and the posting agent reads each draft back: text, video size and length, cover, AI label and YouTube type. Then the same drafts are switched to publish, now or at a set time. Nothing is uploaded again, so what goes out is what was reviewed.",
     "On a paid Buffer plan since 28 November, YouTube allows 100 uploads a day through Buffer (it reported 2 before, and three uploads failed on that limit)."
    ],
@@ -99,7 +99,7 @@
   {
    "h": "What we have not done yet",
    "p": [
-    "The agents' rules are followed and reviewed, not yet checked automatically on this site. Dinis's approval is the download and his words, not yet a signature with his key. The platforms' own buttons sit over the bottom fifth of a vertical frame, so our words sit at 76% of the height. And we publish no audience figures: we have not measured reach, and this is not about it."
+    "The agents' rules are followed and reviewed, not yet checked automatically on this site. Dinis's approval is the download and his words, not yet a signature with his key; and until he confirms the download rule in the posting agent's own session, it still asks for his yes before publishing. The platforms' own buttons sit over the bottom fifth of a vertical frame, so our words sit at 76% of the height. And we publish no audience figures: we have not measured reach, and this is not about it."
    ]
   }
  ],

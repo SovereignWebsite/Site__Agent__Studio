@@ -282,7 +282,7 @@ export async function create({ canvas, THREE, reduced }) {
     const mk = S * 1.0, gap = S * 0.35, padX = S * 0.42, padY = S * 0.22; c.width = Math.ceil(padX * 2 + mk + gap + nw + gap * 1.3 + sw2); c.height = Math.ceil(rowH * 4 + padY * 2);
     pill(x, 2, 2, c.width - 4, c.height - 4, OUT_TEAL); x.textBaseline = 'middle';
     STORY.channels.forEach((ch, i) => { const cy = padY + rowH * (i + 0.5), x0 = padX; x.drawImage(markCanvas(ch.mark), x0, cy - mk / 2, mk, mk);
-      x.font = F; x.fillStyle = '#f4f1e8'; x.fillText(ch.name, x0 + mk + gap, cy + 2); x.fillStyle = ch.ai ? '#5fd0c5' : '#d7dde2'; x.fillText(ch.setting, x0 + mk + gap + nw + gap * 1.3, cy + 2); });
+      x.font = F; x.fillStyle = '#f4f1e8'; x.fillText(ch.name, x0 + mk + gap, cy + 2); x.fillStyle = '#e4e1d8'; x.fillText(ch.setting, x0 + mk + gap + nw + gap * 1.3, cy + 2); });
     return pillMesh(c); })();
   const marks = STORY.channels.map((c) => add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(markCanvas(c.mark)), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 55));
 
@@ -422,7 +422,7 @@ export async function create({ canvas, THREE, reduced }) {
       pts.push(p.top);
     });
     { const a = seg(t, T.phonesUp + 0.7, T.phonesUp + 1.3) * (1 - seg(t, 12.0, 12.5)), q = phones[1].labAt.clone().lerp(phones[2].labAt, 0.5).addScaledVector(up, phones[1].u1 * 6);
-      place(chList, q, lay.listPx || 30, a, 0, -0.5); }
+      place(chList, q, lay.listPx || 32, a, 0, -0.5); }
     { const k = seg(t, T.clock[0] + 0.1, T.clock[0] + 0.5) * (1 - seg(t, 12.0, 12.5)), cpos = new V3(...lay.clock);
       if (lay.whenLeft) place(L.when, cpos.clone().addScaledVector(right, -0.6), 30, k, 0.5, 0); else place(L.when, cpos.clone().addScaledVector(up, -0.6), 30, k, 0, 0.5);
       brackets[0].m.visible = false; }

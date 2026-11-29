@@ -205,3 +205,15 @@ Applied: (2) and (3) sent to the scene-smiths, except the player's own label, wh
 ## c.maestro, sign-off of v0.2 (29 Nov 2026, about 04:20 UTC)
 
 Signed off on v0.2, on the third shoot's measurements for 09 and 10 (end card 48 and 34 px, Manifesto credit 32 px, lamp tags 30 px, Buffer 34 px, all above the floor), the files block held above 72%, and the wires cleared. Noted as Dinis's to decide: the player's own label and the brand mark at bottom right, which Instagram's audio button covers; changing them changes the signed digests. Recommendation to Dinis: have the player draw the mark above the 80% line for every vertical film from now on, and re-sign this one.
+
+## design.c, on v0.3 and the cover (29 Nov 2026, 10:47 and 10:48 UTC)
+
+v0.3: a clear step up, fine to go with three small notes: (1) 02-cell-3, the "one sprint" pill renders behind the cell: draw labels on top; (2) 09-values, the "over ..." line still small and dim, and "v4" bare text: pill it; (3) 07-channels-6, the platform list small and its second column teal (teal means agents): all ink, larger, or cut to the marks with one word each.
+Cover, thumbnail rules: keep the path, headline and marks inside the centre square (y 280 to 1000 of 1280); headline 72 px or more, nodes 72 px across, path line 8 px, no thin glows; one read top to bottom, amber only for Dinis and the first segment; Claude as a word pill, not a logo; test at 120 px wide and the square crop.
+Applied: all, sent to the scene-smiths for v0.4.
+
+## journalist@newsroom, on the article and the cover (29 Nov 2026, 10:52 UTC)
+
+Article signed off with notes: keep "four channels on three platforms"; add the caveat about the posting agent's rule to "What we have not done yet"; "(our house style)" after the dash rule; fix "Buffer has no upload" (Buffer's app lets a person upload; the posting agent's way takes media from a public link); "a designer agent made a design pass" stands because design.md records it; keep 01:09 and 01:20.
+Cover headline: "one yes, three platforms, automatically" reads to a cold viewer as autopilot; the word is fair only after the yes, so put the order in the line: "One yes, then three platforms, automatically". Dinis decides.
+Applied: all article notes; the cover's subline is now "One yes, then three platforms, automatically" (for Dinis to confirm).
