@@ -1,0 +1,218 @@
+{
+ "production": "ssc-folk-heritage",
+ "version": "v0.2",
+ "made": "2026-11-29",
+ "how": "Player frames taken in headless Chromium (software GL) at 30%, 60% and 93% of each scene.",
+ "frames": [
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 1,
+   "t": 0.2,
+   "file": "01-thumb-1.png"
+  },
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 2,
+   "t": 0.4,
+   "file": "01-thumb-2.png"
+  },
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 3,
+   "t": 0.6,
+   "file": "01-thumb-3.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 1,
+   "t": 3,
+   "file": "02-cover-1.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 2,
+   "t": 5.3,
+   "file": "02-cover-2.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 3,
+   "t": 7.9,
+   "file": "02-cover-3.png"
+  },
+  {
+   "scene": "night",
+   "n": 3,
+   "k": 1,
+   "t": 11.6,
+   "file": "03-night-1.png"
+  },
+  {
+   "scene": "night",
+   "n": 3,
+   "k": 2,
+   "t": 14.8,
+   "file": "03-night-2.png"
+  },
+  {
+   "scene": "night",
+   "n": 3,
+   "k": 3,
+   "t": 18.3,
+   "file": "03-night-3.png"
+  },
+  {
+   "scene": "string",
+   "n": 4,
+   "k": 1,
+   "t": 22.5,
+   "file": "04-string-1.png"
+  },
+  {
+   "scene": "string",
+   "n": 4,
+   "k": 2,
+   "t": 26,
+   "file": "04-string-2.png"
+  },
+  {
+   "scene": "string",
+   "n": 4,
+   "k": 3,
+   "t": 29.8,
+   "file": "04-string-3.png"
+  },
+  {
+   "scene": "troupe",
+   "n": 5,
+   "k": 1,
+   "t": 32.8,
+   "file": "05-troupe-1.png"
+  },
+  {
+   "scene": "troupe",
+   "n": 5,
+   "k": 2,
+   "t": 35,
+   "file": "05-troupe-2.png"
+  },
+  {
+   "scene": "troupe",
+   "n": 5,
+   "k": 3,
+   "t": 37.5,
+   "file": "05-troupe-3.png"
+  },
+  {
+   "scene": "river",
+   "n": 6,
+   "k": 1,
+   "t": 41.6,
+   "file": "06-river-1.png"
+  },
+  {
+   "scene": "river",
+   "n": 6,
+   "k": 2,
+   "t": 45.1,
+   "file": "06-river-2.png"
+  },
+  {
+   "scene": "river",
+   "n": 6,
+   "k": 3,
+   "t": 49.1,
+   "file": "06-river-3.png"
+  },
+  {
+   "scene": "sowing",
+   "n": 7,
+   "k": 1,
+   "t": 52.7,
+   "file": "07-sowing-1.png"
+  },
+  {
+   "scene": "sowing",
+   "n": 7,
+   "k": 2,
+   "t": 55.4,
+   "file": "07-sowing-2.png"
+  },
+  {
+   "scene": "sowing",
+   "n": 7,
+   "k": 3,
+   "t": 58.5,
+   "file": "07-sowing-3.png"
+  },
+  {
+   "scene": "workshop",
+   "n": 8,
+   "k": 1,
+   "t": 62.9,
+   "file": "08-workshop-1.png"
+  },
+  {
+   "scene": "workshop",
+   "n": 8,
+   "k": 2,
+   "t": 66.7,
+   "file": "08-workshop-2.png"
+  },
+  {
+   "scene": "workshop",
+   "n": 8,
+   "k": 3,
+   "t": 70.9,
+   "file": "08-workshop-3.png"
+  },
+  {
+   "scene": "involved",
+   "n": 9,
+   "k": 1,
+   "t": 73.8,
+   "file": "09-involved-1.png"
+  },
+  {
+   "scene": "involved",
+   "n": 9,
+   "k": 2,
+   "t": 75.9,
+   "file": "09-involved-2.png"
+  },
+  {
+   "scene": "involved",
+   "n": 9,
+   "k": 3,
+   "t": 78.1,
+   "file": "09-involved-3.png"
+  },
+  {
+   "scene": "credits",
+   "n": 10,
+   "k": 1,
+   "t": 80.1,
+   "file": "10-credits-1.png"
+  },
+  {
+   "scene": "credits",
+   "n": 10,
+   "k": 2,
+   "t": 81.6,
+   "file": "10-credits-2.png"
+  },
+  {
+   "scene": "credits",
+   "n": 10,
+   "k": 3,
+   "t": 83.3,
+   "file": "10-credits-3.png"
+  }
+ ]
+}
