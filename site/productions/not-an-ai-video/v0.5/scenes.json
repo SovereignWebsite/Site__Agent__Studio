@@ -326,7 +326,8 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Not one frame is an AI image. Sources: studio.agents.sovereignweb.site/productions/not-an-ai-video."
+   "on_screen": "Not one frame is an AI image. Sources: studio.agents.sovereignweb.site/productions/not-an-ai-video.",
+   "logo": "navy"
   }
  ],
  "ground": "paper",

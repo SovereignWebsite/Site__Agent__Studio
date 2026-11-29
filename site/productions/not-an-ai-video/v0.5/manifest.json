@@ -2,15 +2,15 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "not-an-ai-video",
  "version": "v0.5",
- "digest": "5335b099cf32f2d005550d51078b2db12867e0e9c7b256a0277df8dc4e1d4a23",
+ "digest": "3c47cdf907c658363e99490a75f6e5bd1b32db85c676b845817147a94dfa94a3",
  "files": [
   {
    "path": "assets/player2.js",
-   "sha256": "182200f48c1313e2cc7b67d9d88bb22d328b2b48dffe76a65e34e0999e2eb377"
+   "sha256": "4087807adb4e26d195c7f1d14dadfada9630ff24ea9e9dc79eef057a8b5e9f03"
   },
   {
    "path": "not-an-ai-video/v0.5/scenes.json",
-   "sha256": "24a859984bbffbba8475a0b0c6ec6d0bf04b2f12d95dcd52331ae35805c9cfc7"
+   "sha256": "d8a6a3b360fb24f648476b692bf810f74ac5052b605c6c0fac8a85f5b738b1a3"
   },
   {
    "path": "not-an-ai-video/v0.5/audio/01-hook.mp3",
@@ -51,6 +51,10 @@
   {
    "path": "assets/brand/sws-wordmark.svg",
    "sha256": "ede7cfad399d721917d8c7f9b854b0d71b81e9b0d96c45dcbb117cefebce2188"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
   },
   {
    "path": "lab/notai-ask/scene.js",
