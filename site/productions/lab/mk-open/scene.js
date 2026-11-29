@@ -51,13 +51,13 @@ const helperOf = DATA.subagents.map((s) => (/c\.maestro/.test(s.id) ? MAESTRO : 
 // Layouts in pixels at the design size. c: the constellation's centre, R its radius; txt: centre and width of the words.
 const LAY = {
   port: { W: 720, H: 1280, str: 150, head: [[360, 268], [360, 352], 78], sub: [360, 432, 36],
-    c: [360, 662], R: 160, txt: [360, 316, 620, 44], card0: [800, 470],
+    c: [360, 672], R: 172, txt: [360, 316, 620, 44], card0: [800, 470],
     forkA: [[206, 662], 0.6], forkB: [[520, 690], 0.6],
     cred: { c: [360, 300], s: 0.34, top: 470, w: 620, px: 32, gap: 34 } },
   land: { W: 1280, H: 720, str: 78, head: [[360, 262], [360, 346], 78], sub: [360, 424, 36],
-    c: [900, 330], R: 150, txt: [360, 320, 540, 44], card0: [1360, 150],
-    forkA: [[790, 330], 0.72], forkB: [[1096, 352], 0.72],
-    cred: { c: [640, 180], s: 0.3, top: 300, w: 1060, px: 30, gap: 26 } },
+    c: [900, 322], R: 172, txt: [360, 320, 540, 44], card0: [1360, 150],
+    forkA: [[812, 322], 0.68], forkB: [[1110, 344], 0.68],
+    cred: { c: [640, 180], s: 0.3, top: 300, w: 1140, px: 30, gap: 26 } },
 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -177,7 +177,7 @@ export async function create({ canvas, THREE, reduced }) {
           vec2 q = p / uSize + 0.5; float bars = 0.0;
           for (int i = 0; i < 4; i++) { float y = 0.24 + float(i) * 0.17, w = i == 0 ? 0.5 : (i == 3 ? 0.42 : 0.68);
             bars += smoothstep(0.03, 0.012, abs(q.y - y)) * step(0.16, q.x) * step(q.x, 0.16 + w) * (i == 0 ? 1.0 : 0.6); }
-          vec3 c = uCol * (inside * uFill * 0.85 + edge * uEdge + glow * (uFill * 0.9 + uEdge * 0.6)) + vec3(1.0) * inside * uFill * 0.18 + uCol * bars * inside * uBars;
+          vec3 c = uCol * (inside * uFill * 0.85 + edge * uEdge + glow * (uFill * 0.9 + uEdge * 0.6)) + vec3(1.0) * inside * uFill * 0.05 + uCol * bars * inside * uBars;
           gl_FragColor = vec4(c * uI, 1.0); }` })));
     m.frustumCulled = false; m.renderOrder = order; scene.add(m); return { m, u }; };
   const setPanel = (pn, x, y, wd, ht, I, o = {}) => { pn.m.visible = I > 0.003; if (!pn.m.visible) return; const pad = o.pad ?? 22; pn.u.uPad.value = pad; pn.u.uSize.value.set(wd, ht);
@@ -265,7 +265,7 @@ export async function create({ canvas, THREE, reduced }) {
     const wake = (t - 11.2) / 2.2;                                               // the word runs out along the spokes
     const frIn = s5((t - 14.2) / 1.8), frOut = sstep((t - 18.6) / 0.8);
     const yes = sstep((t - 16.35) / 0.35);                                      // "approves"
-    const fork = s5((t - 19.0) / 3.2);
+    const fork = s5((t - 19.0) / 2.4);
     const toCred = s5((t - 24.0) / 1.3);
 
     // words
@@ -323,8 +323,8 @@ export async function create({ canvas, THREE, reduced }) {
       // ties from each helper to the agent that started it
       helpers.forEach((hp) => seg(Q(agents[hp.ai]), Q(hp), tint(V.silver), 0.22 * I * dim));
       // the repositories: three small solid blocks; agents tie to them faintly
-      repos.forEach((rp, i) => { const q = Q(rp), pn = repoP[isCopy ? 1 : 0][i], bs = 26 * sc * ps;
-        setPanel(pn, q[0], q[1], bs, bs, 0.85 * I * dim, { col: tint(V.green), rad: 4 * sc, pad: 16 * sc * ps, fill: 1 });
+      repos.forEach((rp, i) => { const q = Q(rp), pn = repoP[isCopy ? 1 : 0][i], bs = 22 * sc * ps;
+        setPanel(pn, q[0], q[1], bs, bs, 0.8 * I * dim, { col: tint(V.green), rad: 4 * sc, pad: 18 * sc * ps, fill: 0.75, edge: 0.5 });
         seg(person, q, tint(V.green), 0.14 * I * dim); });
       // helpers
       helpers.forEach((hp) => { const q = Q(hp), ag = agents[hp.ai];
@@ -361,7 +361,7 @@ export async function create({ canvas, THREE, reduced }) {
     // the beam from the middle light to the frame, and the seal
     if (t > 16.1 && t < 17.4) seg(cA0, [fp[0] - fw / 2, fp[1]], V.amber, 0.6 * (1 - sstep((t - 16.9) / 0.5)), clamp((t - 16.1) / 0.35));
     const pop = sstep((t - 16.45) / 0.25), sealS = (52 + 18 * Math.exp(-Math.max(0, t - 16.45) * 5) * pop) * sc;
-    seal.visible = pop > 0.003 && fI > 0.003; seal.position.set(fp[0] + fw * 0.42, -(fp[1] + fh * 0.36), 0); seal.scale.set(sealS * 1.6, sealS * 1.6, 1); seal.material.opacity = pop * fI;
+    seal.visible = pop > 0.003 && fI > 0.003; seal.position.set(fp[0], -fp[1], 0); seal.scale.set(sealS * 1.5, sealS * 1.5, 1); seal.material.opacity = pop * fI;
 
     pGeo.setDrawRange(0, pi);
     for (const a of ['position', 'aSize', 'aCol', 'aI', 'aCore']) pGeo.attributes[a].needsUpdate = true;
