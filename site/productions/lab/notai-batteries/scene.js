@@ -1,19 +1,22 @@
 // Beat 5 of not-an-ai-video, "The two piles". One half-full battery draws itself, close and large; then the camera pulls
 // back while 2,600 identical batteries, at the same true scale, fill in row by row beside it, until the half battery is
 // one tiny cell ringed in amber. The size difference is the picture: one block battery is exactly the half battery's
-// full outline, so the zoom is the only thing that changes. render(t) is a pure function of t. WebGL through the THREE
+// full outline, so the zoom is the only thing that changes. The first 560 batteries (top-left, row by row) are solid,
+// the rest outline only: a mid-sized open model against the largest one measured. Beside the half battery, one more,
+// dashed, with a "?": the AI that wrote the code, not measured yet. render(t) is a pure function of t. WebGL through the THREE
 // passed in: one InstancedMesh for the block, one quad for paper and grid, one quad for the flat type. A lab scene
 // component (see ../harness.js). Apache-2.0. By c.productions-notai.
 import { C, FONT } from '../notai-style/tokens.js';
 
 export const meta = {
   id: 'notai-batteries',
-  title: 'The two piles: 2,600 charges and a half',
-  beat: 'Beat 5. The same films, generated, would take about 2,600 charges of an iPad battery; drawn by code, about half a charge. Both piles at the same scale.',
+  title: 'The two piles: 560 to 2,600 charges and a half',
+  beat: 'Beat 5. The same films, made by a video model, would take between about 560 and 2,600 charges of an iPad battery, depending on the model; drawn by code, about half a charge, plus the AI writing not measured yet. Both piles at the same scale.',
   seconds: 10,
   sources: [
     { title: 'Hugging Face, How Much Power does a SOTA Open Video Model Use?', url: 'https://huggingface.co/blog/jdelavande/text-to-video-energy-cost' },
     { title: 'Apple, iPad Air technical specifications (28.93 Wh battery)', url: 'https://www.apple.com/ipad-air/specs/' },
+    { title: 'Upper bound for drawing: an iPad Air battery (28.93 Wh) drained in two hours, about 14.5 W', url: 'https://www.apple.com/ipad-air/specs/' },
     { title: 'The studio\'s scenes.json (3,779 s of film made by code)', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions' },
   ],
 };
@@ -21,15 +24,19 @@ export const meta = {
 // ---- The numbers, computed here from their inputs ----
 const FILM_S = 3779;                     // seconds of film the studio has made by code (scenes.json, 33 versions)
 const CLIP_WH = 109, CLIP_S = 5.4;       // Hugging Face: about 109 Wh for one 5.4-second clip from the largest open model
+const MID_WH = 26, MID_S = 6.1;          // Hugging Face, same article: about 26 Wh for one 6.1-second clip from a mid-sized open model
 const IPAD_WH = 28.93;                   // Apple: iPad Air battery
 const TABLET_W = 14.5;                   // drawn: a 28.93 Wh battery drained in about two hours, an upper bound
 const GEN_WH = FILM_S * CLIP_WH / CLIP_S;                // 3,779 x 20.19 = about 76,280 Wh, about 76 kWh (linear, an estimate)
 const CHARGES_RAW = GEN_WH / IPAD_WH;                    // about 2,637
 const CHARGES = Math.round(CHARGES_RAW / 100) * 100;     // "about 2,600": to the nearest hundred
+const MID_RAW = FILM_S * MID_WH / MID_S / IPAD_WH;      // 3,779 x 26 / 6.1 / 28.93 = about 557
+const MID = Math.round(MID_RAW / 10) * 10;               // "about 560": to the nearest ten
 const DRAWN_WH = FILM_S * TABLET_W / 3600;               // about 15.2 Wh
 const DRAWN_CHARGE = DRAWN_WH / IPAD_WH;                 // about 0.53: "about half a charge"
 const COLS = 52, ROWS = CHARGES / COLS;                  // 52 by 50: exactly the 2,600 claimed, one battery each
 if (!Number.isInteger(ROWS)) throw new Error(`charges ${CHARGES} do not make a ${COLS}-wide block`);
+const MID_ROWS = Math.floor(MID / COLS), MID_REST = MID % COLS;   // 560 = 10 full rows of 52 and 40 more, from the top-left
 const HALF = 0.5;                                        // the amber fill shown: "about half" (0.53 computed)
 
 // ---- One battery, in world units (at the end, 1 unit = 1 px): body 9 x 7, nub 1 x 3, pitch 12 x 9 ----
@@ -48,12 +55,19 @@ const LAY = {
 // rule: in portrait an ink rule under the labels, the edge of the block's zone.
 // Everything that matters sits above y 830 in portrait and y 520 in landscape: the player's captions sit below.
 // half: the "½" marker's type size; tagEnd: the marker's top relative to the half battery's centre at rest.
-  port: { block: [49, 300], hero: [0, 53], start: [230, 600], top: [49, 122], lab: [100, 132], tag: 'below', small: [416, 128], smallLines: 4, keep: [0, 0, 720, 296], rule: 294, half: 68, tagEnd: [42, -28.5] },
-  land: { block: [64, 40], hero: [54, 49], start: [880, 380], top: [760, 40], lab: [108, 146], tag: 'right', small: [760, 252], smallLines: 2, keep: [748, 0, 1280, 330], half: 96, tagEnd: [0, -84] },
+// head: the headline's type size; labs: [dy from top, words, size, weight]; leader: a line from the block's edge to the
+// labels (landscape); bracket: x of the 560 bracket in the block's left margin; q: the "?" battery (centre, body size,
+// words' top-left, type size, line gap); drawn: the "Drawn by code" lines' type size and gap.
+  port: { block: [49, 246], hero: [0, 53], start: [230, 600], top: [49, 128], head: 68, labs: [[76, 'largest model measured: about 2,600', 28, 700]], tag: 'below',
+    small: [470, 696], smallLines: 4, keep: [0, 0, 720, 242], rule: 240, bracket: 38, half: 60, tagEnd: [42, -30.5], drawn: [30, 34],
+    q: { c: [54, 792], b: [40, 28], txt: [96, 776], size: 24, gap: 26 } },
+  land: { block: [64, 40], hero: [54, 36], start: [880, 380], top: [760, 40], head: 72, labs: [[92, 'largest model measured:', 32, 400], [130, 'about 2,600 charges', 32, 700]], tag: 'right',
+    small: [760, 190], smallLines: 2, keep: [748, 0, 1280, 290], leader: [692, 149, 748], bracket: 52, half: 80, tagEnd: [0, -50.5], drawn: [32, 40],
+    q: { c: [717, 450], b: [40, 28], txt: [761, 430], size: 30, gap: 36 } },
 };
 
 const T_DRAW = [-0.45, 0.9], T_NUB = 1.0, T_FILL = [1.05, 1.45], T_HALF = 1.45;   // the outline is a third drawn at t = 0
-const T_PULL = [2, 8], T_FILLIN = [2.4, 7.4], T_RING = [7.4, 7.9], T_HOLD = 8;
+const T_PULL = [2, 8], T_FILLIN = [2.4, 7.4], T_RING = [7.4, 7.9], T_MID = 7.4, T_HOLD = 8, T_Q = 8.6, T_SMALL = 9.0;
 
 export async function create({ canvas, THREE, reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
@@ -87,16 +101,17 @@ export async function create({ canvas, THREE, reduced }) {
   const bGeo = new THREE.InstancedBufferGeometry(); 
   bGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0], 3));
   bGeo.setIndex([0, 2, 1, 2, 3, 1]);
-  const offs = new Float32Array(CHARGES * 2), order = new Float32Array(CHARGES);
+  const offs = new Float32Array(CHARGES * 2), order = new Float32Array(CHARGES), mid = new Float32Array(CHARGES);
   bGeo.setAttribute('aOff', new THREE.InstancedBufferAttribute(offs, 2)); bGeo.setAttribute('aIdx', new THREE.InstancedBufferAttribute(order, 1));
+  bGeo.setAttribute('aMid', new THREE.InstancedBufferAttribute(mid, 1));
   bGeo.instanceCount = CHARGES;
   const bMat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
-    vertexShader: `${head} attribute vec2 aOff; attribute float aIdx; uniform float uCount; varying vec2 vTL;
-      void main() { vTL = toScreen(aOff);
+    vertexShader: `${head} attribute vec2 aOff; attribute float aIdx; attribute float aMid; uniform float uCount; varying vec2 vTL; varying float vMid;
+      void main() { vTL = toScreen(aOff); vMid = aMid;
         if (aIdx >= uCount) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
         vec2 p = vTL + position.xy * vec2(${BW}.0, ${BH}.0) * uS + (position.xy * 2.0 - 1.0) * 2.0;
         gl_Position = toClip(p); }`,
-    fragmentShader: `${fhead} uniform vec4 uKeep; uniform float uLine; uniform float uGap; uniform vec3 uCoral; uniform vec3 uGround; varying vec2 vTL;
+    fragmentShader: `${fhead} uniform vec4 uKeep; uniform float uLine; uniform float uGap; uniform vec3 uCoral; uniform vec3 uGround; varying vec2 vTL; varying float vMid;
       bool inR(vec2 q, vec2 a, vec2 b) { return q.x >= a.x && q.x < b.x && q.y >= a.y && q.y < b.y; }
       void main() { vec2 q = fragPx() - floor(vTL + 0.5); float s = uS;
         vec2 body = floor(vec2(9.0, 7.0) * s + 0.5);
@@ -105,7 +120,7 @@ export async function create({ canvas, THREE, reduced }) {
         if (!inB && !nub) discard;
         vec2 f = fragPx(); if (f.x >= uKeep.x && f.x < uKeep.z && f.y >= uKeep.y && f.y < uKeep.w) discard;
         bool edge = nub || !inR(q, vec2(uLine), body - uLine);
-        bool fill = inR(q, vec2(uLine + uGap), body - uLine - uGap);
+        bool fill = vMid > 0.5;   // the mid-sized model's 560: solid; the rest of the 2,600: outline only
         gl_FragColor = vec4((edge || fill) ? uCoral : uGround, 1.0); }` });
   const block = new THREE.Mesh(bGeo, bMat); block.frustumCulled = false; block.renderOrder = 1; scene.add(block);
 
@@ -121,12 +136,13 @@ export async function create({ canvas, THREE, reduced }) {
   function layout(w, h) {
     const P = h >= w, key = P ? 'port' : 'land'; L = LAY[key];
     if (orient === key) return; orient = key;
-    // Fill order: row by row from the row nearest the half battery, starting at its side.
+    // Fill order: row by row outward from the row nearest the half battery, starting at its side.
+    const near = Math.min(L.hero[1], ROWS - 1), rows = [...Array(ROWS).keys()].sort((a, b) => Math.abs(a - near) - Math.abs(b - near) || b - a);
     let k = 0;
-    for (let r = ROWS - 1; r >= 0; r--) for (let i = 0; i < COLS; i++) {
-      const c = P ? i : COLS - 1 - i; offs[2 * k] = c * PX; offs[2 * k + 1] = r * PY; order[k] = k; k++;
+    for (const r of rows) for (let i = 0; i < COLS; i++) {
+      const c = P ? i : COLS - 1 - i; offs[2 * k] = c * PX; offs[2 * k + 1] = r * PY; order[k] = k; mid[k] = r * COLS + c < MID ? 1 : 0; k++;
     }
-    bGeo.attributes.aOff.needsUpdate = true; bGeo.attributes.aIdx.needsUpdate = true;
+    bGeo.attributes.aOff.needsUpdate = true; bGeo.attributes.aIdx.needsUpdate = true; bGeo.attributes.aMid.needsUpdate = true;
   }
 
   function text(s, x, y, { size = 32, weight = 400, color = C.ink, align = 'left', base = 'top', bg = false } = {}) {
@@ -203,24 +219,55 @@ export async function create({ canvas, THREE, reduced }) {
     const tagX = Math.round(hc[0] + off[0]), tagY = Math.round(hc[1] + off[1]);
     const tagW = halfTag(tagX, tagY, tagIn, L.half), kt = L.half / 96;
     if (tagIn && t >= T_HOLD) { // the drawn line beside the "½"
-      const dl = Math.min(2, Math.floor((tq - T_HOLD) * 6) + 1), x = tagX + tagW + 20;
+      const dl = Math.min(2, Math.floor((tq - T_HOLD) * 6) + 1), x = tagX + tagW + 20, [ds, dg] = L.drawn;
       const lines = ['Drawn by code:', 'about half a charge'];
-      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + (kt < 1 ? 0 : 12) + i * (kt < 1 ? 36 : 42), { size: 32, weight: i ? 700 : 400 });
+      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + Math.round(6 * kt) + i * dg, { size: ds, weight: i ? 700 : 400 });
     }
 
-    // The generated pile's count, top: it counts while the block fills, then rests on "~2,600".
+    // The generated pile's count, top: it counts while the block fills, then rests on "560 to 2,600".
+    const [bx, by] = L.block;
     if (n > 0) {
       const [lx, ly] = L.top, bg = e < 1;
       const done = n >= CHARGES && t >= T_RING[0];
-      text(done ? `~${fmt(CHARGES)}` : fmt(n), lx, ly, { size: 96, weight: 700, color: C.coral, bg });
-      text('Same films, generated:', lx, ly + L.lab[0], { size: 32, bg });
-      text(`about ${fmt(CHARGES)} iPad charges`, lx, ly + L.lab[1], { size: 32, weight: 700, bg });
+      if (done) { let hx = lx; hx += text(fmt(MID), hx, ly, { size: L.head, weight: 700, color: C.coral }); hx += text(' to ', hx, ly, { size: L.head, weight: 400, color: C.coral }); text(fmt(CHARGES), hx, ly, { size: L.head, weight: 700, color: C.coral }); }
+      else text(fmt(n), lx, ly, { size: L.head, weight: 700, color: C.coral, bg });
+      L.labs.forEach(([dy, s, size, weight]) => text(s, lx, ly + dy, { size, weight, bg }));
     }
-    if (L.rule && n > 0) { g.fillStyle = C.ink; g.fillRect(L.top[0], L.rule, w - 2 * L.top[0], 2); }
-    if (t >= T_HOLD) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };
-      if (L.smallLines === 4) { ['iPad Air battery,', `${IPAD_WH} Wh`, 'an estimate ·', 'sources on the page'].forEach((s, i) => text(s, sx, sy + i * 26, o)); } // portrait: beside the count
-      else if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh`, sx, sy, o); text('an estimate · sources on the page', sx, sy + 30, o); }
-      else text(`iPad Air battery, ${IPAD_WH} Wh · an estimate · sources on the page`, sx, sy, o);
+    if (L.rule && n > 0) { // portrait: an ink bracket over the whole block, under its label
+      g.fillStyle = C.ink; const rw = COLS * PX - 2; g.fillRect(bx, L.rule, rw, 2); g.fillRect(bx, L.rule, 2, 6); g.fillRect(bx + rw - 2, L.rule, 2, 6);
+    }
+    if (L.leader && n > 0 && e >= 1) { const [x0, y0, x1] = L.leader; g.fillStyle = C.ink; g.fillRect(x0, y0, x1 - x0, 2); g.fillRect(x0, y0 - 4, 2, 10); } // landscape: block to its label
+
+    // The mid-sized model's 560: a bracket in the block's left margin (10 full rows and 40 more), then its words on the
+    // solid rows, paper on coral.
+    if (tq >= T_MID && e >= 1) {
+      const ms = Math.floor((tq - T_MID) * 12 + 1e-6), bh = MID_ROWS * PY + 7, xb = L.bracket, grow = Math.min(1, (ms + 1) / 4);
+      g.fillStyle = C.ink; g.fillRect(xb, by, 2, Math.round(bh * grow)); g.fillRect(xb, by, 8, 2);
+      if (grow >= 1) g.fillRect(xb, by + bh - 2, 8, 2);
+      if (ms >= 4) {
+        const words = `mid-sized model: about ${fmt(MID)}`.split(' '), k = Math.min(words.length, ms - 3), s = words.slice(0, k).join(' ');
+        g.font = `700 30px ${FONT}`; const full = g.measureText(words.join(' ')).width, py = by + Math.round((MID_ROWS * PY - 2 - 44) / 2);
+        g.fillStyle = C.coral; g.fillRect(bx + 8, py, Math.round(full + 24), 44); text(s, bx + 20, py + 6, { size: 30, weight: 700, color: C.ground });
+      }
+    }
+
+    // One more battery beside the half one: dashed slate, a "?" inside, what is not measured yet.
+    if (tq >= T_Q) {
+      const qs = Math.floor((tq - T_Q) * 12 + 1e-6), { c, b, txt, size, gap } = L.q, f = Math.min(1, (qs + 1) / 6);
+      const x0 = Math.round(c[0] - (b[0] + 4) / 2), y0 = Math.round(c[1] - b[1] / 2), per = 2 * (b[0] + b[1]);
+      g.strokeStyle = C.slate; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); let left = per * f, px = x0 + 1, py = y0 + 1; g.moveTo(px, py);
+      for (const [dx, dy] of [[b[0] - 2, 0], [0, b[1] - 2], [2 - b[0], 0], [0, 2 - b[1]]]) { const len = Math.abs(dx + dy), u = Math.min(1, left / len); px += dx * u; py += dy * u; g.lineTo(px, py); left -= len; if (left <= 0) break; }
+      g.stroke(); g.setLineDash([]);
+      if (f >= 1) { g.fillStyle = C.slate; g.fillRect(x0 + b[0], y0 + Math.round(b[1] * 0.3), 4, Math.round(b[1] * 0.4)); text('?', c[0] - 2, y0 + Math.round(b[1] / 2), { size: 22, weight: 700, color: C.slate, align: 'center', base: 'middle' }); }
+      if (qs >= 6) {
+        const lines = [['+ the AI that wrote the code:', 400], ['not measured yet', 700]], k = Math.min(2, Math.floor((qs - 6) / 3) + 1);
+        for (let i = 0; i < k; i++) text(lines[i][0], txt[0], txt[1] + i * gap, { size, weight: lines[i][1] });
+      }
+    }
+    if (tq >= T_SMALL) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };
+      if (L.smallLines === 4) { ['iPad Air battery,', `${IPAD_WH} Wh ·`, 'estimates ·', 'sources on the page'].forEach((s, i) => text(s, sx, sy + i * 26, o)); } // portrait: beside the half battery
+      else if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh ·`, sx, sy, o); text('estimates · sources on the page', sx, sy + 30, o); }
+      else text(`iPad Air battery, ${IPAD_WH} Wh · estimates · sources on the page`, sx, sy, o);
     }
     tex.needsUpdate = true;
     renderer.render(scene, camera);
@@ -232,4 +279,4 @@ export async function create({ canvas, THREE, reduced }) {
   };
 }
 
-export const numbers = { GEN_WH, CHARGES_RAW, CHARGES, DRAWN_WH, DRAWN_CHARGE };
+export const numbers = { GEN_WH, CHARGES_RAW, CHARGES, MID_RAW, MID, DRAWN_WH, DRAWN_CHARGE };
