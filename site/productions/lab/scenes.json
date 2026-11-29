@@ -185,6 +185,11 @@
    "id": "dd-world",
    "title": "One page, two worlds",
    "beat": "dev-debriefs film-01 beats 1, 6 and 7: one web page, a door, real AWS and its synthetic twin; which doors answer live today; the end card."
+  },
+  {
+   "id": "dd-door",
+   "title": "One door, two worlds",
+   "beat": "dev-debriefs film-01 beat 4: one transport sends the same call to real AWS or to a synthetic twin and gets the same answer; an unknown call stops at the door; the twin's log under three demo packs."
   }
  ]
 }
