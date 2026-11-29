@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "074c5d9",
+   "date_utc": "2026-11-29 10:47",
+   "what": "Higgsfield showreel: v0.2 in production.json; status",
+   "detail": ""
+  },
+  {
+   "commit": "6e71803",
+   "date_utc": "2026-11-29 10:47",
+   "what": "Higgsfield showreel v0.2: lab scene hf2-plate-look",
+   "detail": "The title set and measured by code on the T1-2 plate, with a loupe that\nshows the letters crisp against the softer generated picture; then each\nof our three frames large in turn, SR-15 large, and all four side by\nside. Built by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "9a011f7",
+   "date_utc": "2026-11-29 10:47",
+   "what": "social-posting v0.3: v0.2 with design.c's design pass; review frames",
+   "detail": ""
+  },
+  {
+   "commit": "fa1cd5a",
+   "date_utc": "2026-11-29 10:47",
+   "what": "Higgsfield showreel v0.2: lab scene hf2-wall (open, wall, close)",
+   "detail": "Opens on the point (a 2-credit still against an 80-credit clip), fills\nthe wall with every result's own picture per design.md, and closes on\nthe verdict over the wall with all eleven usable tiles countable. Built\nby a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "c44db80",
+   "date_utc": "2026-11-29 10:46",
+   "what": "Higgsfield showreel v0.2: lab scene hf2-lantern",
+   "detail": "The generated lantern walks a code-drawn path across the generated T1-2\nplate, its light worked into the ground; then the 3D model in the same\nspot, relit by a key light that swings with t, with a real shadow. The\nteal fill was cut to 0.1: the model's texture has no green, the v0.1\npatches came from the light. Built by a scene-smith sub-agent, frames\nchecked."
+  },
+  {
+   "commit": "1fd21f6",
+   "date_utc": "2026-11-29 10:46",
+   "what": "Higgsfield showreel v0.2: lab scene hf2-clips",
+   "detail": "The mist loop played large, the three failed clips played then demoted\n(design.md states), and the cost on one scale. Built by a scene-smith\nsub-agent, frames checked."
+  },
+  {
    "commit": "36931a3",
    "date_utc": "2026-11-29 10:43",
    "what": "lab: social-factory and social-channels v0.3 design pass",
@@ -325,42 +361,6 @@
    "commit": "a1acf30",
    "date_utc": "2026-11-29 03:02",
    "what": "dev-debriefs: close names the site, Dinis's yes recorded",
-   "detail": ""
-  },
-  {
-   "commit": "4b4fffd",
-   "date_utc": "2026-11-29 03:02",
-   "what": "lab: social-factory readability (Voice made by AI, two-line disclaimer, 30 px floor)",
-   "detail": ""
-  },
-  {
-   "commit": "1432a28",
-   "date_utc": "2026-11-29 03:01",
-   "what": "social-posting v0.2: c.maestro's candidate review; block 6 narration matches its gauges (90.6 s)",
-   "detail": ""
-  },
-  {
-   "commit": "ff19fed",
-   "date_utc": "2026-11-29 03:01",
-   "what": "dev-debriefs: treatment v0.4 after c.maestro's review; text floor in design.md",
-   "detail": ""
-  },
-  {
-   "commit": "23e9f4a",
-   "date_utc": "2026-11-29 03:00",
-   "what": "dev-debriefs: record Dinis's answers (site named aloud, one film)",
-   "detail": ""
-  },
-  {
-   "commit": "7f7a145",
-   "date_utc": "2026-11-29 02:59",
-   "what": "social-posting v0.2: the journalist and instagram.c sign off",
-   "detail": ""
-  },
-  {
-   "commit": "925f689",
-   "date_utc": "2026-11-29 02:58",
-   "what": "dev-debriefs: treatment v0.3 (AWS fact checks), design.md from design.c",
    "detail": ""
   }
  ]

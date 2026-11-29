@@ -220,6 +220,26 @@
    "id": "hf-words-clips",
    "title": "Higgsfield: words and clips",
    "beat": "Two models spell the same five steps; four clips, their cost counted in stills, one that landed."
+  },
+  {
+   "id": "hf2-wall",
+   "title": "Higgsfield v0.2: open, wall, close",
+   "beat": "A 2-credit still against an 80-credit clip; the wall filled with every result and its state; the verdict over it."
+  },
+  {
+   "id": "hf2-plate-look",
+   "title": "Higgsfield v0.2: plate and look",
+   "beat": "A title set and measured by code on a generated plate, with a loupe; three of our frames large, then the new one in their look."
+  },
+  {
+   "id": "hf2-lantern",
+   "title": "Higgsfield v0.2: the lantern",
+   "beat": "The generated lantern walks a code-drawn path across a generated plate, then the 3D model relit by a swinging key light."
+  },
+  {
+   "id": "hf2-clips",
+   "title": "Higgsfield v0.2: clips",
+   "beat": "The mist loop played large, three failed clips demoted, the cost on one scale."
   }
  ]
 }

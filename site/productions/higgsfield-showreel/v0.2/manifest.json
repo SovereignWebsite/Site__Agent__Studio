@@ -1,0 +1,40 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "higgsfield-showreel",
+ "version": "v0.2",
+ "digest": "33bf99c50b0e1a2487f9df4c17209f72e36aa67153e6f083c9a491899cc7e198",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/scenes.json",
+   "sha256": "ab601721dce631d9867de54591240e2615692c757230a3f25d5e6ea0b8276840"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/hf2-clips/scene.js",
+   "sha256": "4b8805f833de9b273286276e5169d45ec7eaa3e904ef8407e66694e5252ed626"
+  },
+  {
+   "path": "lab/hf2-lantern/scene.js",
+   "sha256": "a81f67b04cc2a803885483d7b4d1fd9fbe2f043761c517c7fefa1dd4fd412203"
+  },
+  {
+   "path": "lab/hf2-plate-look/scene.js",
+   "sha256": "b42df70ce3bd79388002d9bd09adef0fb40bc39dfd82eafad08c5d8b8f38643c"
+  },
+  {
+   "path": "lab/hf2-wall/scene.js",
+   "sha256": "713a5f4d3130aefc8e5b303da42b1b0ceabd1e386013655ce28268f9b7066f55"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

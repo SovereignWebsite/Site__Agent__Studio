@@ -1,11 +1,9 @@
-# The art of the possible: Higgsfield: script, v0.1
+# The art of the possible: Higgsfield: script, v0.2
 
-1. **wall** (7 s): We asked one AI service for twenty things, and put what came back on one wall.
-2. **plate** (8 s): A still costs about two credits. Our code sets the words on top, so they are always right.
-3. **look** (9 s): Shown three of our frames, all drawn by our code, it made a new one in the same look.
-4. **icons** (7 s): It drew icons as vectors, in our exact colours, so our code can draw and move them.
-5. **lantern** (12 s): One small lantern, made three ways: a picture, a sprite sheet, and a 3D model. The code decides where it walks and how it is lit.
-6. **words** (8 s): Two image models were asked to spell the same five steps. Both got the words right. One was crisper.
-7. **clips** (9 s): A moving clip costs fourteen to eighteen credits, seven to nine stills. Of four, one was good enough to use: a slow mist loop.
-8. **closed** (5 s): We also tested a talking presenter who is not a real person. It stays with us.
-9. **count** (7 s): Seventeen came back. Eleven were usable, for two hundred and thirty-seven credits, two of them made twice.
+1. **open** (7 s): A still costs two credits. A clip costs fourteen to eighty. Here is what one AI service made for us, and what our code did with it.
+2. **wall** (6 s): We asked for twenty things. Every tile is what came back.
+3. **plate** (7 s): Code sets the words on a picture, so the words are always exact.
+4. **look** (8 s): Shown three frames our code drew, it made a new one in the same look.
+5. **lantern** (10 s): It made a lantern as a sprite sheet and a 3D model. Our code decides where it walks and how the light falls.
+6. **clips** (9 s): Clips cost far more. Of four, one was worth keeping: a slow mist loop. One failed because it started from a weak still.
+7. **close** (8 s): Eleven of seventeen were usable. A talking presenter was tested and kept internal. Stills, yes. Clips, not yet.
