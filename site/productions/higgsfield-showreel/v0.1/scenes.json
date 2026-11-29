@@ -1,0 +1,235 @@
+{
+ "id": "higgsfield-showreel",
+ "version": "v0.1",
+ "title": "The art of the possible: Higgsfield",
+ "theme": "ink",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Pictures made by AI, labelled in frame · voice made by AI · sources on the page",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25,
+  "status": "not yet spoken: this session has no leave to use MISTRAL_API_KEY; to be voiced by a session that has"
+ },
+ "from": {
+  "what": "Treatment v0.2, reviewed by c.maestro",
+  "page": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/treatment.md",
+  "data": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/features.json"
+ },
+ "brand": "Sovereign Website",
+ "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
+ "brand_corner": true,
+ "captions_in_frame": true,
+ "scenes": [
+  {
+   "id": "wall",
+   "kind": "component",
+   "component": "hf-wall",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 7,
+   "title": "The wall",
+   "narration": "We asked one AI service for twenty things, and put what came back on one wall.",
+   "sources": [
+    {
+     "claim": "Twenty requests: T1 to T4 and SR-01 to SR-16, in the queue on 29 Nov 2026.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/requests.json",
+     "title": "The request queue",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Batch 1, 29 November: twenty requests, one wall."
+  },
+  {
+   "id": "plate",
+   "kind": "component",
+   "component": "hf-plate-look",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 8,
+   "title": "A plate under a title",
+   "narration": "A still costs about two credits. Our code sets the words on top, so they are always right.",
+   "sources": [
+    {
+     "claim": "Stills about 2 credits (T1: usable).",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A still costs about 2 credits. Code sets the words."
+  },
+  {
+   "id": "look",
+   "kind": "component",
+   "component": "hf-plate-look",
+   "span": [
+    8,
+    17
+   ],
+   "seconds": 9,
+   "title": "Our own look",
+   "narration": "Shown three of our frames, all drawn by our code, it made a new one in the same look.",
+   "sources": [
+    {
+     "claim": "SR-15: our look learnt from our frames, usable, 1.5 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Shown three of our frames, it made a new one in our look."
+  },
+  {
+   "id": "icons",
+   "kind": "component",
+   "component": "hf-icons-lantern",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 7,
+   "title": "Icons that code can move",
+   "narration": "It drew icons as vectors, in our exact colours, so our code can draw and move them.",
+   "sources": [
+    {
+     "claim": "SR-04: six vector icons, SVG, usable, 10 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Vector icons in our colours, moved by our code."
+  },
+  {
+   "id": "lantern",
+   "kind": "component",
+   "component": "hf-icons-lantern",
+   "span": [
+    7,
+    19
+   ],
+   "seconds": 12,
+   "title": "A lantern, three ways",
+   "narration": "One small lantern, made three ways: a picture, a sprite sheet, and a 3D model. The code decides where it walks and how it is lit.",
+   "sources": [
+    {
+     "claim": "SR-10 sprite sheet (2.25 credits) and SR-11 3D model (9 credits), usable; the model checked in three.js on 29 Nov 2026.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    },
+    {
+     "claim": "three.js check of SR-11",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/features.json",
+     "title": "Capability map",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A picture, a sprite sheet, a 3D model: all played by code."
+  },
+  {
+   "id": "words",
+   "kind": "component",
+   "component": "hf-words-clips",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 8,
+   "title": "Words",
+   "narration": "Two image models were asked to spell the same five steps. Both got the words right. One was crisper.",
+   "sources": [
+    {
+     "claim": "SR-02 (Nano Banana 2) and SR-16 (GPT Image): words exact in both; GPT Image crisper.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Two models, the same five words: both right, one crisper."
+  },
+  {
+   "id": "clips",
+   "kind": "component",
+   "component": "hf-words-clips",
+   "span": [
+    8,
+    17
+   ],
+   "seconds": 9,
+   "title": "Clips",
+   "narration": "A moving clip costs fourteen to eighteen credits, seven to nine stills. Of four, one was good enough to use: a slow mist loop.",
+   "sources": [
+    {
+     "claim": "Clips 1 of 4 usable (T3 mist loop, 14.5); SR-06 14, SR-08 18; SR-05 80, built on the weak SR-01 still.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A clip costs 14 to 18 credits. One of four was usable."
+  },
+  {
+   "id": "closed",
+   "kind": "component",
+   "component": "hf-wall",
+   "span": [
+    7,
+    12
+   ],
+   "seconds": 5,
+   "title": "What we did not show",
+   "narration": "We also tested a talking presenter who is not a real person. It stays with us.",
+   "sources": [
+    {
+     "claim": "SR-09: internal only, 44.66 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A synthetic presenter: tested, not shown."
+  },
+  {
+   "id": "count",
+   "kind": "component",
+   "component": "hf-wall",
+   "span": [
+    12,
+    19
+   ],
+   "seconds": 7,
+   "title": "The count",
+   "narration": "Seventeen came back. Eleven were usable, for two hundred and thirty-seven credits, two of them made twice.",
+   "sources": [
+    {
+     "claim": "Totals: 236.77 credits, 17 judged, 11 usable; T1 and T4 made twice.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "17 back, 11 usable, 237 credits."
+  }
+ ]
+}

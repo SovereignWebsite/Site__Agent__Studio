@@ -1,0 +1,153 @@
+{
+ "about": "Web copies of the Higgsfield results used by the showreel's lab scenes (lab/hf-*). Originals stay in vault dc25nk5g (read key: https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio'). Metadata stripped. Every frame shown carries its label. Made by c.productions-higgsfield, 29 Nov 2026, on c.productions's route.",
+ "licence": "CC BY 4.0, as the vault (Dinis Cruz, 29 Nov 2026)",
+ "files": [
+  {
+   "file": "t1-2-plate.webp",
+   "bytes": 13056,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/T1/T1-2.png"
+   },
+   "sha256_original": "8157fd094bdb0d22c7123df437c52cd1baf794dbf6b4e1ca0ec77201cae0abdb",
+   "request": "T1",
+   "model": "as recorded by higgsfield.b in ledger.json",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr15-our-look.webp",
+   "bytes": 74336,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-15/SR-15.png"
+   },
+   "sha256_original": "aacbb3d8209ea08612011f057d63af084159318ef75fe6d7c43e819f75884bb3",
+   "request": "SR-15",
+   "model": "Seedream (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr10-lantern-source.webp",
+   "bytes": 8158,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-10/SR-10-source.png"
+   },
+   "sha256_original": "ec7b755c2607508176cbb259d1e1daaec81bc9ec2462cdeea1a051f385faf6ed",
+   "request": "SR-10",
+   "model": "GPT Image (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr10-lantern-sprite-16x1.webp",
+   "bytes": 98754,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-10/SR-10-sprite-16x1.png"
+   },
+   "sha256_original": "8cf7e57b2a9474caacc125e83fc63950475314924645e0ae4988098db92f7379",
+   "request": "SR-10",
+   "model": "GPT Image (ledger.json)",
+   "kind": "sprite-sheet",
+   "label": "Image made by AI",
+   "frames": 16,
+   "cols": 16,
+   "rows": 1,
+   "frame_px": 256,
+   "fps": 10,
+   "frame_at_t": "min(15, floor(t*10)) or floor(t*10) mod 16 for a loop"
+  },
+  {
+   "file": "sr04-icons.svg",
+   "bytes": 11471,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-04/SR-04.svg"
+   },
+   "sha256_original": "57237feb737f95936ab570c81670be79693ee397a307c5ecf3746195cdb46d6e",
+   "request": "SR-04",
+   "model": "Recraft V4.1 vector (ledger.json)",
+   "kind": "vector",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr05-frame.webp",
+   "bytes": 3116,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-05/SR-05-moving-plate.mp4"
+   },
+   "sha256_original": "47213bddedadb9386316f8a8da2a4044c09c896bd42c72f04518127b015e532d",
+   "request": "SR-05",
+   "model": "Seedance (ledger.json)",
+   "kind": "clip-frame",
+   "label": "Video made by AI"
+  },
+  {
+   "file": "sr06-frame.webp",
+   "bytes": 14286,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-06/SR-06-veo-loop.mp4"
+   },
+   "sha256_original": "c001f24175a3b005c0315dfe860b6328dae781f1a0f32d6e40c934e147c94700",
+   "request": "SR-06",
+   "model": "Veo 3.1 Lite (ledger.json)",
+   "kind": "clip-frame",
+   "label": "Video made by AI"
+  },
+  {
+   "file": "sr08-frame.webp",
+   "bytes": 1908,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-08/SR-08-16x9.mp4"
+   },
+   "sha256_original": "788882881155eb95d7ab1010819626c1558bfb3f24e0a4e5d0b1b1df20d36198",
+   "request": "SR-08",
+   "model": "Grok Imagine (ledger.json)",
+   "kind": "clip-frame",
+   "label": "Video made by AI"
+  },
+  {
+   "file": "t3-mist-sheet-6x4.webp",
+   "bytes": 60854,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t3-mist-clip.mp4"
+   },
+   "sha256_original": "ba1045de1e27926bce2508f08c68d872460bce6679386a739f7177a5cac89f78",
+   "request": "T3",
+   "model": "image to video (ledger.json)",
+   "kind": "sprite-sheet",
+   "label": "Image made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    320,
+    180
+   ],
+   "loop_seconds": 5.2,
+   "frame_at_t": "floor((t mod 5.2) / 5.2 * 24)"
+  },
+  {
+   "file": "sr11-lantern.glb",
+   "bytes": 751024,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-11/SR-11-lantern.glb"
+   },
+   "sha256_original": "cc0c10bea8f59ebda64d95578af02d71ddfe2e6396dea6c2003add49d6c0f802",
+   "request": "SR-11",
+   "model": "image to 3D (ledger.json)",
+   "kind": "model",
+   "label": "Image made by AI",
+   "triangles": 19136
+  }
+ ],
+ "total_bytes": 1036963
+}
