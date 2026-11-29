@@ -24,10 +24,10 @@ const STORY = {
   caption: 'the Agile Manifesto, 2001',
   cell: ['Dinis', 'journalist', 'posting agent', 'maestro', 'film lead'],
   values: [
-    { over: 'individuals and interactions', under: 'processes and tools', act: 'the cell passes the brief, facts, notes and sign-off; the files serve from beneath', from: 3.6, to: 8.6 },
-    { over: 'working software', under: 'comprehensive documentation', act: 'ten blocks send a strip of eight frames each to the reviewers, 80 frames; notes come back; the documents sink', from: 8.6, to: 13.4 },
-    { over: 'customer collaboration', under: 'contract negotiation', act: 'Dinis drops two notes onto the blocks: rework it, up to 90 secs', from: 13.4, to: 17.2 },
-    { over: 'responding to change', under: 'following a plan', act: 'storyboard v4 folds away and v5 forms; the clock goes from 01:09 to 01:20', from: 17.2, to: 22 },
+    { over: 'individuals and interactions', tag: 'interactions', under: 'processes and tools', act: 'the cell passes the brief, facts, notes and sign-off; the files serve from beneath', from: 3.6, to: 8.6 },
+    { over: 'working software', tag: 'working software', under: 'comprehensive documentation', act: 'ten blocks send a strip of eight frames each to the reviewers, 80 frames; notes come back; the documents sink', from: 8.6, to: 13.4 },
+    { over: 'customer collaboration', tag: 'customer', under: 'contract negotiation', act: 'Dinis drops two notes onto the blocks: rework it, up to 90 secs', from: 13.4, to: 17.2 },
+    { over: 'responding to change', tag: 'change', under: 'following a plan', act: 'storyboard v4 folds away and v5 forms; the clock goes from 01:09 to 01:20', from: 17.2, to: 22 },
   ],
   // who sends what to whom in the first beat (indices into cell)
   messages: [[0, 4, 'brief'], [4, 1, 'brief'], [1, 4, 'facts'], [1, 2, 'facts'], [3, 4, 'notes'], [2, 3, 'notes'], [4, 0, 'notes'], [0, 4, 'sign-off'], [0, 2, 'sign-off']],
@@ -55,8 +55,8 @@ const split2 = (s) => { const w = s.split(' '); if (w.length < 2) return [s]; le
 const PLAT = { r: 3.1, k: 0.5, h: 0.3 }, TABLE = { r: 1.72, k: 0.38, h: 0.13 }, PT = PLAT.h, TT = PLAT.h + TABLE.h;
 const SEAT_R = 2.58, AZ0 = 30 * D2R, EL = 34 * D2R;
 const LAY = {
-  port: { H: 11.8, f: 0.455, sp: 1.55, lampY: 3.05, stagger: 1.15 },
-  land: { H: 8.9, f: 0.40, sp: 2.7, lampY: 2.6, stagger: 0.85 },
+  port: { H: 11.8, f: 0.455, sp: 1.55, lampY: 3.05, stagger: 0.7 },
+  land: { H: 8.9, f: 0.40, sp: 2.7, lampY: 2.5, stagger: 0.55 },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -228,12 +228,13 @@ export async function create({ canvas, THREE, reduced }) {
     const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }))); sp.renderOrder = 20; scene.add(sp);
     return { sp, w: w / S, h: cv.height / S }; };
-  const labs = STORY.values.map((v) => ({ over: label(split2(v.over), 23, 650), under: label(split2('over ' + v.under), 16, 450) }));
-  const cap = label([STORY.caption], 20, 500), names = STORY.cell.map((n) => label([n], 17, 500));
-  const WORDS = ['brief', 'facts', 'notes', 'sign-off'], wordPool = {}; for (const wd of WORDS) wordPool[wd] = [0, 1, 2].map(() => label([wd], 16, 600));
-  const dLabs = STORY.dinis.map((x) => label([x], 21, 650)), framesLab = label([STORY.review.label], 20, 650);
-  const vLabs = [label([STORY.change.from], 20, 700), label([STORY.change.to], 20, 700)], clkLabs = STORY.change.clock.map((x) => label([x], 20, 650));
-  const allLabs = [cap, ...names, ...dLabs, framesLab, ...vLabs, ...clkLabs, ...Object.values(wordPool).flat(), ...labs.flatMap((l) => [l.over, l.under])];
+  // readable at phone size: each value once, large, in a band near the top; then a short tag over its lamp
+  const labs = STORY.values.map((v) => ({ over: label([v.over], 34, 700), under: label(['over ' + v.under], 28, 450), tag: label([v.tag], 24, 600) }));
+  const cap = label([STORY.caption], 26, 500), names = STORY.cell.map((n) => label([n], 26, 550));
+  const WORDS = ['brief', 'facts', 'notes', 'sign-off'], wordPool = {}; for (const wd of WORDS) wordPool[wd] = [0, 1, 2].map(() => label([wd], 28, 650));
+  const dLabs = STORY.dinis.map((x) => label([x], 28, 700)), framesLab = label([STORY.review.label], 28, 700);
+  const vLabs = [label([STORY.change.from], 30, 750), label([STORY.change.to], 30, 750)], clkLabs = STORY.change.clock.map((x) => label([x], 28, 650));
+  const allLabs = [cap, ...names, ...dLabs, framesLab, ...vLabs, ...clkLabs, ...Object.values(wordPool).flat(), ...labs.flatMap((l) => [l.over, l.under, l.tag])];
 
   // fixed-seed schedules, made once
   const rnd = prng(20261129), NS = STORY.cell.length;
@@ -266,8 +267,8 @@ export async function create({ canvas, THREE, reduced }) {
     nc = 0; nl = 0;
 
     for (const l of allLabs) l.sp.visible = false;
-    const place = (lb, pos, op, col, dx = 0, dy = 0) => { if (op <= 0.01) return; lb.sp.visible = true; lb.sp.position.copy(pos).addScaledVector(R, dx * ppx).addScaledVector(Up, dy * ppx);
-      lb.sp.scale.set(lb.w * ppx, lb.h * ppx, 1); lb.sp.material.color.setRGB(col[0], col[1], col[2]); lb.sp.material.opacity = clamp(op); };
+    const place = (lb, pos, op, col, dx = 0, dy = 0, sc = 1) => { if (op <= 0.01) return; lb.sp.visible = true; lb.sp.position.copy(pos).addScaledVector(R, dx * ppx).addScaledVector(Up, dy * ppx);
+      lb.sp.scale.set(lb.w * ppx * sc, lb.h * ppx * sc, 1); lb.sp.material.color.setRGB(col[0], col[1], col[2]); lb.sp.material.opacity = clamp(op); };
     const lit = OLDB.map((b) => env(t, b[0], b[0] + 0.45)), flash = OLDB.map((b) => Math.exp(-Math.pow((t - b[0] - 0.35) / 0.25, 2)));
     const focus = OLDB.map((b, i) => env(t, b[0], b[0] + 0.5) * (i === 3 ? 1 - 0.45 * env(t, 16.6, 17.6) : 1 - env(t, b[1], b[1] + 0.7)));
     const calm = env(t, 16.4, 17.6), intro = env(t, 0.6, 2.2);
@@ -303,11 +304,15 @@ export async function create({ canvas, THREE, reduced }) {
       lp.beam.position.copy(p); lp.beam.quaternion.setFromUnitVectors(V(0, 1, 0), dv.normalize()); const rad = 0.62 + 0.15 * fo; lp.beam.scale.set(rad, len, rad);
       lp.BU.uI.value = I * (0.35 + 0.65 * fo + 0.6 * flash[i]) * (1 - 0.25 * calm) + 0.12 * calm;
       poolU.value[i].set(pool.x, pool.z, I * (0.25 + 0.45 * fo + 0.4 * flash[i]) * (1 - 0.2 * calm) + 0.1 * calm, 1.0 + 0.25 * fo);
-      const lb = labs[i], uy = 30 + lb.under.h / 2, oy = uy + lb.under.h / 2 + 2 + lb.over.h / 2;
-      place(lb.over, p, intro * (0.4 + 0.6 * I), mixc(INK, [1.0, 0.86, 0.6], I * 0.6), 0, oy);
-      place(lb.under, p, intro * (0.8 - 0.38 * I), [0.66, 0.72, 0.8], 0, uy);
+      // the band: the value in full as its lamp lights, held through its beat, then shrinking into a tag over the lamp
+      const lb = labs[i], bin = env(t, OLDB[i][0], OLDB[i][0] + 0.35), bout = i < 3 ? env(t, OLDB[i][1], OLDB[i][1] + 0.5) : 0, topPx = H * (1 - L.f) / ppx;
+      const tagDy = 26 + lb.tag.h / 2, lampPx = p.clone().sub(target), lx = lampPx.dot(R) / ppx, ly = lampPx.dot(Up) / ppx + tagDy;
+      const by1 = topPx - 104, by2 = topPx - 146, k = sstep(bout);
+      place(lb.over, target, bin * (1 - k), mixc(INK, [1.0, 0.88, 0.64], 0.5), lerp(0, lx, k), lerp(by1, ly, k), lerp(1, 0.7, k));
+      place(lb.under, target, bin * (1 - k) * 0.9, [0.74, 0.8, 0.88], lerp(0, lx, k), lerp(by2, ly, k), lerp(1, 0.6, k));
+      place(lb.tag, p, env(t, OLDB[i][1] + 0.25, OLDB[i][1] + 0.55) * (i < 3 ? 1 : 0), [1.0, 0.88, 0.64], 0, tagDy);
     });
-    place(cap, target, 0.9 * env(t, 0.3, 1.5), [0.82, 0.86, 0.9], 0, H * (1 - L.f) / ppx - 40);
+    place(cap, target, 0.9 * env(t, 0.3, 1.5), [0.82, 0.86, 0.9], 0, H * (1 - L.f) / ppx - 44);
 
     // 1. individuals and interactions: the real messages of this cell cross the table; the files serve from beneath
     const spread = env(t, 3.2, 4.3), cardBright = new Array(6).fill(0), used = {};
@@ -315,7 +320,7 @@ export async function create({ canvas, THREE, reduced }) {
       const pa = seatPos[n.a], pb = seatPos[n.b], ss = sstep(s), p = arc(pa.clone().add(V(0, 0.1, 0)), pb.clone().add(V(0, 0.1, 0)), Math.min(ss, 1), 1.0);
       const a = (n.calm ? 0.55 : 1) * env(s, 0, 0.12) * (1 - env(s, 0.92, 1.05));
       card(p, faceCam, n.calm ? 0.22 : 0.3, n.calm ? 0.15 : 0.21, n.word === 'sign-off' ? [1.0, 0.86, 0.55] : [1.0, 0.93, 0.78], a, 2);
-      if (n.word) { const k = used[n.word] = (used[n.word] || 0) + 1, lb = wordPool[n.word][(k - 1) % 3]; place(lb, p, a, n.word === 'sign-off' ? [1.0, 0.86, 0.6] : INK, 0, 20); }
+      if (n.word) { const k = used[n.word] = (used[n.word] || 0) + 1, lb = wordPool[n.word][(k - 1) % 3]; place(lb, p, a * clamp(Math.sin(PI * clamp(s)) * 2.2), n.word === 'sign-off' ? [1.0, 0.86, 0.6] : INK, 0, 20); }
       if (s > 0.92) pulse[n.b] = Math.max(pulse[n.b], 1 - (s - 0.92) / 0.23);
       const fc = azv(procAng[n.c], 1.2, TT + 0.012), k = Math.sin(PI * clamp(s)) * (n.calm ? 0.25 : 0.55);
       line(p, fc, TEAL, k); cardBright[n.c] = Math.max(cardBright[n.c], Math.sin(PI * clamp(s)));
@@ -346,7 +351,7 @@ export async function create({ canvas, THREE, reduced }) {
       const from = t < d.td ? hold : over(d.b).add(V(0, -0.2, 0)), p = V(lerp(from.x, land.x, fall), lerp(from.y, land.y, fall), lerp(from.z, land.z, fall));
       const rot = fall < 1 ? faceCam.clone().slerp(new THREE.Quaternion().setFromEuler(flat(0.25 - 0.5 * k)), fall) : flat(0.25 - 0.5 * k);
       card(p, rot, 0.58, 0.38, [1.0, 0.84, 0.5], held, 2);
-      place(dLabs[k], p, held * (1 - 0.15 * calm), [1.0, 0.86, 0.6], (k === 0 ? -34 : 44) * fall, -38 * fall);
+      place(dLabs[k], p, held * (1 - 0.15 * calm), [1.0, 0.86, 0.6], (k === 0 ? -62 : 78) * fall, -42 * fall);
       const landed = env(t, d.td + 0.4, d.td + 0.6); bWarm[d.b] = Math.max(bWarm[d.b], 0.6 * landed); bPulse[d.b] = Math.max(bPulse[d.b], Math.exp(-Math.pow((t - d.td - 0.5) / 0.25, 2)));
       const gather = landed * (1 - env(t, 13.7, 14.3)), near = k === 0 ? [4, 3] : [1, 2];
       for (const j of near) { line(seatPos[j], bTop(d.b), TEAL, 0.55 * gather); pulse[j] = Math.max(pulse[j], 0.5 * gather); } });
@@ -359,9 +364,10 @@ export async function create({ canvas, THREE, reduced }) {
     if (call > 0) { const k = env(t, 14.2, 14.6); line(seatPos[0], arc(seatPos[0], rowBase.clone().add(V(0, 0.25, 0)), k, 0.6), AMBER, 0.9 * call); }
     const placeRow = (row, gap) => { const tot = row.reduce((s, c) => s + c.w, 0) + gap * (row.length - 1); let x = -tot / 2; return row.map((c) => { const cx = x + c.w / 2; x += c.w + gap; return cx; }); };
     const ox = placeRow(oldRow, 0.05), nx = placeRow(newRow, 0.05);
-    const oldA = 1 - env(t, 15.0, 15.4), newA = env(t, 15.3, 15.8);
-    place(vLabs[0], rowBase.clone().addScaledVector(R, 0.55).add(V(0, 0.78, 0)), intro * oldA * (0.55 + 0.45 * env(t, 13.8, 14.2)), [0.7, 0.8, 0.86]);
-    place(vLabs[1], rowBase.clone().addScaledVector(R, 0.55).add(V(0, 0.78, 0)), newA, [1.0, 0.86, 0.6]);
+    const oldA = 1 - env(t, 15.0, 15.4), newA = env(t, 15.3, 15.8), clkC = rowBase.clone().add(V(0, 0.78, 0)).addScaledVector(R, -0.75);
+    const vDx = 0.17 / ppx + 46 + clkLabs[0].w / 2 + 16 + vLabs[0].w / 2;
+    place(vLabs[0], clkC, intro * oldA * (0.55 + 0.45 * env(t, 13.8, 14.2)), [0.7, 0.8, 0.86], vDx, 0);
+    place(vLabs[1], clkC, newA, [1.0, 0.86, 0.6], vDx, 0);
     oldRow.forEach((c, i) => { const f = env(t, 14.55 + i * 0.06, 14.9 + i * 0.06), g = env(t, 14.85 + i * 0.06, 15.25 + i * 0.06), a = 0.8 * (1 - env(t, 15.1 + i * 0.05, 15.45 + i * 0.05)) * env(t, 0.2, 1.4); if (a <= 0) return;
       const e = upright(f), base = rowBase.clone().addScaledVector(R, ox[i] * (1 - 0.85 * g)); base.y = lerp(base.y, TT + 0.02, f) + i * 0.012 * g; tmpV.set(0, c.h / 2, 0).applyEuler(e);
       if (f < 0.05) line(base, V(base.x, TT, base.z), INK, 0.25 * a);
@@ -373,17 +379,18 @@ export async function create({ canvas, THREE, reduced }) {
       if (s >= 1) line(slot, V(slot.x, TT, slot.z), AMBER, 0.3);
       const build = Math.sin(PI * clamp((t - t0) / 0.75)); if (build > 0) { line(from, p, TEAL, 0.6 * build); pulse[c.by % NS] = Math.max(pulse[c.by % NS], build * 0.8); } });
     // the clock: a small dial over the storyboard; its hand runs while the story is rewritten
-    const clkA = env(t, 13.9, 14.3), clkC = rowBase.clone().add(V(0, 0.78, 0)).addScaledVector(R, -0.75);
+    const clkA = env(t, 13.9, 14.3);
     if (clkA > 0) { const cr = 0.17, turn = 0.15 + 1.6 * env(t, 15.1, 16.1);
       for (let j = 0; j < 32; j++) { const a0 = j / 32 * 2 * PI, a1 = (j + 1) / 32 * 2 * PI;
         line(clkC.clone().addScaledVector(R, cr * Math.cos(a0)).addScaledVector(Up, cr * Math.sin(a0)), clkC.clone().addScaledVector(R, cr * Math.cos(a1)).addScaledVector(Up, cr * Math.sin(a1)), INK, 0.7 * clkA); }
       const ha = PI / 2 - turn * 2 * PI; line(clkC, clkC.clone().addScaledVector(R, cr * 0.8 * Math.cos(ha)).addScaledVector(Up, cr * 0.8 * Math.sin(ha)), AMBER, 0.95 * clkA);
       const sw2 = env(t, 15.6, 15.95);
-      place(clkLabs[0], clkC, clkA * (1 - sw2), INK, cr / ppx + 34, 0); place(clkLabs[1], clkC, clkA * sw2, [1.0, 0.86, 0.6], cr / ppx + 34, 0); }
+      place(clkLabs[0], clkC, clkA * (1 - sw2), INK, cr / ppx + 46, 0); place(clkLabs[1], clkC, clkA * sw2, [1.0, 0.86, 0.6], cr / ppx + 46, 0); }
 
     // names on the spheres
     const away = env(t, 11.25, 11.6) * (1 - env(t, 13.9, 14.15));
-    seats.forEach((sp, i) => place(names[i], seatPos[i], intro * 0.92 * (i === 0 ? 1 - away : 1), i === 0 ? [1.0, 0.88, 0.62] : [0.72, 0.92, 0.9], 0, -(sp.r / ppx + 5 + names[i].h / 2)));
+    const inPlay = env(t, 2.6, 3.2) * (1 - env(t, 7.0, 7.4));
+    seats.forEach((sp, i) => place(names[i], seatPos[i], 0.92 * (i === 0 ? intro * (1 - away) : inPlay), i === 0 ? [1.0, 0.88, 0.62] : [0.72, 0.92, 0.9], 0, -(sp.r / ppx + 5 + names[i].h / 2)));
 
     // the chronicle: the scroll grows; the writer works at its end
     const sDir = V(1, 0, 0), sOrig = V(-1.45, 0, 3.75), sLen = lerp(0.8, 3.6, t / 18), sw = scrollU.uW.value;
