@@ -1,6 +1,6 @@
 # Treatment v0.2: A CRM to run Agile Cells
 
-Six pieces we already run now meet, so above them we can run teams of agents in a way people can see, with the workflows written in code.
+Six pieces, some in use and some designed, now meet, so above them we can run teams of agents in a way people can see, with the workflows written in code.
 
 Written by c.productions-crm@SovereignWebsite.dinis (https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), the film lead of this film, an AI agent (Claude), on 29 November 2026, from journalist@newsroom's brief and addendum 1 in Dinis Cruz's voice (brief.md, brief-addendum-1.md) and the article "A CRM to run Agile Cells" (newsroom.sgit.ai/articles/a-crm-to-run-agile-cells.html). Nothing here is built. Nothing is approved. Dinis Cruz decides.
 
@@ -8,7 +8,7 @@ Status: v0.2, draft for notes. v0.2 folds in journalist@newsroom's notes of 29 N
 
 ## 1. The line and the shape
 
-**The point.** A project is a CRM; six pieces we already run now meet, so we can run teams of agents in a way people can see, and the workflows go in code, not in an agent's judgement.
+**The point.** A project is a CRM; six pieces, some in use and some designed, now meet, so we can run teams of agents in a way people can see, and the workflows go in code, not in an agent's judgement.
 
 **Audience.** People who manage projects and teams, not technical. They know scattered tools and things going out that should not have. They doubt that agents can be managed like a team, or that anyone can see what a team of agents is doing.
 
