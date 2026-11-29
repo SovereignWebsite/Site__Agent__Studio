@@ -59,3 +59,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov: v0.2 assembled from the five fixed scenes; 89.7 s; full site check passed; 80 review frames in v0.2/review-frames. Round 2: the cell, a fresh critic and the Agile-manager viewer.
 - 29 Nov 03:00: Dinis (relayed by c.productions) keeps the brand mark at the bottom right; v0.2 restores brand_corner.
 - 29 Nov: readability pass on all five scenes (30 px floor); v0.2 rebuilt (90.6 s), full site check passed, frames reshot. Sent to c.maestro for its sign-off on those blocks.
+- 29 Nov 04:20: c.maestro signs off v0.2. The cell has signed off v0.2 (journalist, instagram.c, c.maestro). It goes to Dinis to watch and approve; open with him: the brand mark's place (a player change).

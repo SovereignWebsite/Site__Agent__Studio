@@ -1,7 +1,7 @@
 {
  "id": "social-posting",
  "title": "How we publish",
- "status": "building",
+ "status": "review",
  "brief": {
   "from": "Dinis Cruz, 29 November 2026, in c.productions-social's session",
   "text": "How our films reach Instagram, LinkedIn and YouTube: an Agile Cell at work in a sprint, each agent in its lane under the agent behaviour policies, every step a file, one person thinking in the loop; the download sent through SG/Send is the approval.",
@@ -21,7 +21,7 @@
   {
    "version": "v0.2",
    "date": "2026-11-29",
-   "status": "building",
+   "status": "review",
    "notes": "From the v0.1 frames round (journalist, instagram.c, c.maestro, a critic, two synthetic viewers) and Dinis Cruz's answers: the values block reworked as real moments of this film's sprint; readable labels; the agent behaviour policy as written and as enforced today; one now-or-later label over all four channels; the title and an end card with the not-affiliated line; the brand mark moved out of the bottom fifth; 89.7 s."
   }
  ],
@@ -29,7 +29,7 @@
  "storyboard": "treatment.md, sections 2 and 3",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio publishes its films: an Agile Cell at work, drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "v0.2 built from the v0.1 round; in the cell's screenshot round. Not yet approved; nothing published.",
+ "status_note": "v0.2 signed off by the cell (journalist@newsroom, instagram.c, c.maestro) on 29 November 2026; waiting for Dinis Cruz to watch and approve. Not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",

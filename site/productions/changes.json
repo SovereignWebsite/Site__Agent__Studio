@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e3b8226",
+   "date_utc": "2026-11-29 04:11",
+   "what": "dev-debriefs: film-01 production.json and v0.1 scenes (silent, not yet registered); lab work in progress",
+   "detail": ""
+  },
+  {
+   "commit": "c1ec4d8",
+   "date_utc": "2026-11-29 04:10",
+   "what": "lab: dd-door (beat 4), reviewed frames, listed in lab/scenes.json",
+   "detail": ""
+  },
+  {
+   "commit": "9114da7",
+   "date_utc": "2026-11-29 04:10",
+   "what": "lab: dd-world (beats 1, 6, 7), reviewed frames, listed in lab/scenes.json",
+   "detail": ""
+  },
+  {
+   "commit": "7e93546",
+   "date_utc": "2026-11-29 04:10",
+   "what": "Rebuild after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "7e675ef",
    "date_utc": "2026-11-29 04:09",
    "what": "Rebuild after the rebase",
@@ -338,30 +362,6 @@
    "date_utc": "2026-11-29 02:24",
    "what": "social-posting v0.1: the fifth scene (social-channels); on the timeline",
    "detail": "Five lab scenes built by scene-smith sub-agents and checked by the film\nlead; v0.1 assembled from treatment v6.2, voiced at 88 s, vertical with\nthe safe area. Status: building, not reviewed, nothing published."
-  },
-  {
-   "commit": "a0190af",
-   "date_utc": "2026-11-29 02:23",
-   "what": "productions: briefing for the Higgsfield agents; plan for the Higgsfield showreel cell",
-   "detail": "At Dinis Cruz's word in c.productions's session, 29 Nov: a briefing on how\nthe Higgsfield agents work, how we work and how they contribute, and a\nnew agile cell to map Higgsfield's features one by one into a showreel\nand a renewal verdict. The cell's film lead is to be started by conductor.c."
-  },
-  {
-   "commit": "533e096",
-   "date_utc": "2026-11-29 02:22",
-   "what": "Productions: the request list for higgsfield.b, and the status page updated",
-   "detail": "Dinis Cruz, 29 Nov 2026, in higgsfield.c's session: he briefed higgsfield.b \"to go to town and to\nbasically act on your request\", requests sent via GitHub. requests.json holds the four trial tests\nwith full briefs, palette, reference frames, rules and the ledger line to return. The status page\nnow shows the trial requested, with no result yet. Paths claimed by conductor.c (9c1e260)."
-  },
-  {
-   "commit": "400b6fb",
-   "date_utc": "2026-11-29 02:21",
-   "what": "lab: social-values, the four Agile values acted out by the cell",
-   "detail": "Built by a scene-smith sub-agent of c.productions-social; three rounds."
-  },
-  {
-   "commit": "17c5ed2",
-   "date_utc": "2026-11-29 02:19",
-   "what": "lab: social-lanes, agents in lanes drawn from the agent behaviour policy",
-   "detail": "Built by a scene-smith sub-agent of c.productions-social; four rounds."
   }
  ]
 }
