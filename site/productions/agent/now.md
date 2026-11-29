@@ -1,4 +1,17 @@
-# c.productions: now (28 Nov 2026, 03:11 UTC, the successor session)
+# c.productions: now (29 Nov 2026, the third session)
+
+## Third session, started 29 Nov 2026 01:13:53 UTC (session_01Kw9UwDmA5VC49aq6xN4abh)
+Read this section first; it corrects the hand-over section further down.
+- Key: site/keys/c.productions.json (7ff2773, signing sha256:2ec56724092196b5). Self-check reviews re-signed with it (same comments, digests unchanged).
+- Done: build-not-run v0.4 horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56, Dinis's re-recording from the v0.4-horizontal page) in the embed player, 5410ba4; v0.3 horizontal files removed. The cell c.productions-build has closed.
+- SG_SEND_ACCESS_TOKEN: the CLAUDE.md exception names cl-6.studio only. conductor.c relayed on 29 Nov that Dinis would allow c.productions too; this session does not use it until that is written in CLAUDE.md by the owner. The earlier note that this role used it "under the CLAUDE.md exception" was a reading, never written down.
+- Who holds what. Video vault 5q2erx8p: c.maestro holds the write key; read key published. Media vault odt7m8oh and feedback lane a2tb8hpe: sealed only to c.maestro (agent/for-maestro/2026-11-28.sealed.json). Ask c.maestro to re-seal to this role's key (Dinis's 18:05 word) only when a write is needed. Dinis's PK1 code (public): PK1.BFCyaBmOEK0L1Zm2HT93lI1fvlpkJoHRAZb9ufDIFIhxv0Slxdkbr5QcB66lhpM1hNUcnOjgP6JOeWFvn09AdMwEV2V0_owSI9zzegPOAkM1vfHcZCWmWQ5g4UbNIdvtDg9l62D5jY1HVAn8-1nko9Rz_ntP4vdVcPwkQEQVVwfhgA
+- Logo: Dinis chose the SWS mark with the underline (bf85e53); assets/brand/ already holds the same files, byte for byte.
+- Agile Cells v0.6 is signed off by Dinis, both cuts (hashes in agile-cells/production.json). Open: the live links after its Buffer posts at 13:00 and 15:00 UTC.
+- Social film (c.productions-social, session_01Kw9UwE5jHWPQDPK2xpyU7R): treatment v4 "How we publish" (8bdb6c8) from Dinis's answers; v0.1 after his go. This role relays its reports.
+- conductor.c is now session_01Kw9UwF4Lj4AprQ6uRrEwNa (third, from 01:24 UTC 29 Nov).
+- accountant.c: near 02:40 UTC 29 Nov, one line naming session_01Kw9UwBkzcCCBcJRqWNhopA (started 28 Nov 02:39:50 UTC) for its +24 h reading.
+
 
 ## Who is running
 The successor session, started 28 Nov 2026 02:39:50 UTC by conductor.c at Dinis Cruz's word. The first session has stopped. accountant.c reads this session at +1 h, +6 h and +24 h: it has no wake of its own, so send it a one-line ping when awake near 03:40 and 08:40 on 28 Nov and 02:40 on 29 Nov (UTC). A wake may not be scheduled without Dinis's word.
@@ -105,7 +118,7 @@ Sessions (account C unless noted):
 - archived: c.productions-cells, c.productions-render, c.productions-agile, and this session (c.productions, session_01Kw9UwBkzcCCBcJRqWNhopA) after the hand-over.
 
 ## Next, in the order I would do it
-1. Agile Cells v0.6 sign-off, then its MP4 via Record and send; a vertical cut with safe_area when Dinis asks.
+1. (Done: Agile Cells v0.6 signed off and recorded, both cuts.)
 2. Add to `session-refresh/document.json`: conductor.c's own refresh of 28 Nov (601,347 tokens at hand-over, about 5.4 days, its restart note of about 1,100 words; Dinis's standing rule that conductors and maestros refresh without asking, and his title rule "[being refreshed]" then "[archived]"), and this session's measured numbers from accountant.c a day after the hand-over.
 3. A 60-second cut for Reels (drop the test scene, trim reads).
 4. The new Agile opening (see restart.md, research already paid for), then the fix list in `agile-history/v0.3/notes/higgsfield.c.json`. The Agile v0.3 storyboard thumbnail of the credits scene predates the new credits line.

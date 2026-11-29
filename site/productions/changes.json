@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5410ba4",
+   "date_utc": "2026-11-29 01:24",
+   "what": "build-not-run: v0.4 horizontal recording in the embed player",
+   "detail": "Dinis Cruz's re-recording from the v0.4-horizontal page (transfer\nhazel-ivory-1133), fetched from vault 5q2erx8p with its read key,\nSHA-256 79b3b7ea...6e56 checked, 1280x720, 112.5 s. Remuxed with\n-c copy -movflags +faststart -map_metadata -1 (23.0 MB); poster at 2.5 s.\nThe embed's horizontal cut points at it; the v0.3 horizontal files go."
+  },
+  {
    "commit": "9f1657f",
    "date_utc": "2026-11-29 01:24",
    "what": "build-not-run: done; both v0.4 recordings handed over, the cell closed",
