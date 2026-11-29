@@ -48,9 +48,9 @@ COVER (horizontal, 1280x720)                    COVER (vertical cut, 720x1280)
 ```
 
 - **Headline (7 words):** "Git, but the server cannot read it." Bold 60 px, ink; "cannot" in lower case on an amber marker (navy on amber). Horizontal: two lines at 56 px, y 80 to 204, cards and blocks 96 px tall with 16 px gaps, rows from y 240 to 560, nothing in the top 10% or the bottom fifth; vertical: y 140 to 280. Sizes and positions as design.md section 2.
-- **Three and three:** three file cards (180x120) and three sealed blocks (120x120), large, inside the centre 4:5; in the vertical cut stacked, never four in a row. No small print on frame 0.
-- **Picture:** the same three files on both sides of the edge: readable on the left, sealed blocks with short hash names on the right. A closed lock on the edge. File names are generic and invented for the picture; the hash names are short (four characters and an ellipsis), so they read as names, not secrets.
-- **Why it should be tapped:** it is a tension a Git user feels at once (my host reads everything) with a payoff in seven words. To be tested as a still in a grid by the audience panel before Dinis sees it.
+- **Layout:** horizontal, note and block side by side either side of the edge (x 352 to 928, rows y 272 to 542); vertical, the headline at y 236 to 376 (inside the 4:5 and 3:4 crops), the note above the edge at y 650, the block below; the bottom fifth clear. No small print on frame 0.
+- **Picture (v2 of the cover, after the audience panel's round 1, cover-test.md):** one large before and after. On your machine (amber label): one note card, "plan.md", with a readable line, "Launch on Friday." (invented for the picture). The edge and the lock between. What the server sees (teal label): the same file as a sealed block of static, a grid of cells at varying strength, never characters, so nothing reads as a key or a hash. The note is the before, the static the after: the payoff in the picture.
+- **Why it should be tapped:** the cover shows what the server holds, not only says it. Round 1 (three files over three hash-named blocks) drew 1 tap in 6; round 2 is with the panel.
 
 ## 3. The script
 

@@ -15,9 +15,12 @@ From design.c (art director, session_01Kw9UwDW2Fr5V1kErtGd4Te), 29 November 2026
 - **No small print on frame 0** (creative director). The version line ("sgit-ai 0.27.0 · beta · Apache-2.0") may appear in running frames only.
 - Test at 120 px wide: two kinds of shape either side of a line, one lock, the amber "cannot".
 
+### Revised after the cover test (29 Nov)
+The audience panel's round 1 (film-01/cover-test.md) replaced three files over three blocks with one before and after: a note card you can read, and the same file as the server holds it, a sealed block of static (a grid of cells at varying teal strength, never characters). In the vertical the headline moves down to y 236 to 376, inside the 4:5 and 3:4 crops. Labels "on your machine" (amber) and "what the server sees" (teal).
+
 ## 3. Shared shapes
 Drawn once as SVG symbols with titles, reused by every film and by the platform site's pages.
-- **Sealed block:** a square with 6 px radius, fill #12263a, 2 px teal outline, a seam line across the top third (closed). Hash name in mono, centred, four characters and an ellipsis.
+- **Sealed block:** a square with 6 px radius, fill #12263a, 2 px teal outline, a seam line across the top third (closed). Hash name in mono, centred, four characters and an ellipsis; where the block stands for a file's content, it is filled with static instead (cover).
 - **Labelled key bar:** a small label above (for example "access key", 24 px, muted); then the prefix in ink mono; then a solid bar of fixed width (the same for every key, never its true length), ink at 60%. No characters inside the bar, ever.
 - **The edge:** 2 px dashed line, ink at 70%, full height (full width in vertical), labelled once per film at the top: "the edge of your machine", 24 px.
 - **The lock:** a simple padlock, 3 px ink outline, body 40x32, shackle closed. Amber only during the moment of locking (0.3 s), then ink again. Amber is "your side acting".
