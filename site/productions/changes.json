@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c8b631f",
+   "date_utc": "2026-11-29 12:20",
+   "what": "dev-debriefs: cell.md records the 500 KB rule and build-last rule",
+   "detail": ""
+  },
+  {
+   "commit": "26fe8e9",
+   "date_utc": "2026-11-29 12:19",
+   "what": "pipeline: published links for the refresh and Agile films, from instagram.c",
+   "detail": ""
+  },
+  {
    "commit": "4d02275",
    "date_utc": "2026-11-29 12:18",
    "what": "productions: rebuild after rebase",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 07:04",
    "what": "Higgsfield showreel: lab scene hf-plate-look (beats 2 and 3)",
    "detail": "The T1-2 plate under a title set and measured by code; three of our code\nframes passing their look into SR-15. Built by a scene-smith sub-agent,\nframes checked. Known weakness: beat 3 leaves empty navy in landscape."
-  },
-  {
-   "commit": "1e170bf",
-   "date_utc": "2026-11-29 07:02",
-   "what": "Higgsfield showreel: lab scene hf-words-clips (beats 6 and 7)",
-   "detail": "Beat 6 drawn in code (the two infographic tests not shown until Dinis\ndecides); beat 7 the four clips, their cost counted in stills, the mist\nloop the one that landed. Built by a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "aef82f6",
-   "date_utc": "2026-11-29 06:57",
-   "what": "Higgsfield showreel: web assets for the lab scenes, v0.1 scenes.json draft",
-   "detail": "lab/hf-assets: web copies of the usable Higgsfield results (about 1 MB in\nall, metadata stripped), a manifest naming each vault original and its\nSHA-256, and three.js r187's GLTFLoader (MIT) pointed at our vendored\nthree. v0.1/scenes.json: nine scenes, 72 s, narration and sources; not yet\nvoiced. Scenes themselves are still being built."
   }
  ]
 }

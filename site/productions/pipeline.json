@@ -49,6 +49,11 @@
   },
   {
    "film": null,
+   "ask": "ABP film: notes on the treatment (abp-film/treatment.md), and whether the closing line \"We can. This is how.\" claims too much.",
+   "link": "abp-film/treatment.md"
+  },
+  {
+   "film": null,
    "ask": "Start the waiting film cells in conductor.c's session: not-an-ai-video, crm-for-cells, locked-in-code (and whether one lead makes both CRM and locked-in-code).",
    "link": null
   },
@@ -265,9 +270,9 @@
   {
    "id": "abp-film",
    "title": "Agent Behaviour Policies, from one agent to hundreds (RiskMandate)",
-   "stage": "brief",
-   "lead": "c.productions-abp (started 29 Nov)",
-   "brief": "abp-film/brief.md",
+   "stage": "treatment",
+   "lead": "c.productions-abp (treatment 2:42, six chapters, awaiting Dinis's notes)",
+   "brief": "abp-film/treatment.md",
    "borrowed": [
     "journalist@newsroom",
     "c.abp",
