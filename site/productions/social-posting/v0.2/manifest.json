@@ -1,0 +1,84 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "social-posting",
+ "version": "v0.2",
+ "digest": "bc6d9a0a577c116c7e0f68a8a00551344af4426ff5bada59717233d2c86ec1a8",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "social-posting/v0.2/scenes.json",
+   "sha256": "9b4c83b5a1f6f1560ffb8021fcd38f92a53ed11be79a4c47413f89075e3a661e"
+  },
+  {
+   "path": "social-posting/v0.2/audio/01-factory.mp3",
+   "sha256": "6b52904de14a82e1fba10b432e429f27ed9682c4afb85f535e24a6613888353b"
+  },
+  {
+   "path": "social-posting/v0.2/audio/02-cell.mp3",
+   "sha256": "b5f42e10d4eca4645755997db49ff45690b3f2d6b402e355140e33cc0ac11392"
+  },
+  {
+   "path": "social-posting/v0.2/audio/03-lanes.mp3",
+   "sha256": "fed3454e84a07a781ed89fdc4d6653253cc58e91cdf8dc886831c1bbdd86745b"
+  },
+  {
+   "path": "social-posting/v0.2/audio/04-ipad.mp3",
+   "sha256": "658dfaecf69c52217c63856090d95ac290094460ab3408e86d6976b7acbdb056"
+  },
+  {
+   "path": "social-posting/v0.2/audio/05-release.mp3",
+   "sha256": "f4ccd8e9251cab2a55873f41b06e1f29852006b43f0f1029042a2bfd81934846"
+  },
+  {
+   "path": "social-posting/v0.2/audio/06-sealed.mp3",
+   "sha256": "46144a85f162f4b00e51323e0ade7996626d4e3101338a97163fea2377b2fa87"
+  },
+  {
+   "path": "social-posting/v0.2/audio/07-channels.mp3",
+   "sha256": "f9b6b7ab4b3f47b8e92935f527521c7debdd74463e30eb1f679def91900a117d"
+  },
+  {
+   "path": "social-posting/v0.2/audio/08-files.mp3",
+   "sha256": "6d2d69815c271daceaf74cd7f424c87f36d681b3280b7d285f51637d946c9134"
+  },
+  {
+   "path": "social-posting/v0.2/audio/09-values.mp3",
+   "sha256": "76b4b111091334bc485e34f9702d47fdd8cfdf8f035f71981ad7ddc328513b6c"
+  },
+  {
+   "path": "social-posting/v0.2/audio/10-close.mp3",
+   "sha256": "4754beb5e63b1fb73afef43bcbea11a141e82cf11f8081d130f64394b36307f6"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/social-channels/scene.js",
+   "sha256": "6c108e71acc3428caf8200d74e0c3c3296dbabe386f8ca68f68187ed7f8e10fd"
+  },
+  {
+   "path": "lab/social-factory/scene.js",
+   "sha256": "3e041083ac708d1d9d61d2afcbd88977066ac5e04da1c52357eb1346fd2e41c6"
+  },
+  {
+   "path": "lab/social-lanes/scene.js",
+   "sha256": "7df8e8a60245264bd7c8727c8a227b8fbbd582a92c24e4444bbd7f0a43b41666"
+  },
+  {
+   "path": "lab/social-release/scene.js",
+   "sha256": "92ed4b75b8a4a04bcd4e7e1e229acb4a675ccf524816e1f49563e0b655f640e3"
+  },
+  {
+   "path": "lab/social-values/scene.js",
+   "sha256": "e30daa8930bd0d5f1e369351255612326ddcd3fd35f1dc47d5b7c8f3e285418d"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

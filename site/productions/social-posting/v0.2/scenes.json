@@ -101,7 +101,7 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Agent behaviour policy. Written: anything not listed is not allowed. Today: logged, reviewed, and the pipeline blocks.",
+   "on_screen": "Agent behaviour policy. Written: anything not listed is not allowed. Today: logged, reviewed, and the pipeline blocks. Only checked work goes out.",
    "lead": 0.25,
    "tail": 0.7,
    "audio": "audio/03-lanes.mp3"
@@ -201,7 +201,7 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Hash matches. Buffer, paid plan: Instagram, LinkedIn, YouTube, YouTube. Now or scheduled.",
+   "on_screen": "Checks: hash, approval, AI disclosure. No approval, no post. Buffer, paid plan: Instagram (a Reel, AI label on), LinkedIn (Agent RM profile), YouTube (agent channel, AI label on), YouTube (Dinis Cruz, AI label on). Now, or at a set time.",
    "lead": 0.25,
    "tail": 0.7,
    "audio": "audio/07-channels.mp3"
@@ -237,7 +237,7 @@
    "component": "social-values",
    "span": [
     0,
-    18
+    22
    ],
    "seconds": 22.79,
    "title": "The four values",
@@ -257,7 +257,7 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "The Agile Manifesto (2001): individuals and interactions, working software, customer collaboration, responding to change.",
+   "on_screen": "The Agile Manifesto, 2001: individuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan. This film's moments: brief, facts, notes, sign-off; 80 frames reviewed; Dinis's notes 'rework it' and 'up to 90 secs'; v4 at 01:09, v5 at 01:20.",
    "lead": 0.25,
    "tail": 0.7,
    "audio": "audio/09-values.mp3"

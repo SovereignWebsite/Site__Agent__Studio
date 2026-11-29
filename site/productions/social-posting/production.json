@@ -15,15 +15,21 @@
   {
    "version": "v0.1",
    "date": "2026-11-29",
-   "status": "building",
+   "status": "review",
    "notes": "First build from treatment v6.2 (signed off by the journalist, instagram.c and c.maestro, and built on Dinis Cruz's word): ten blocks, five new lab scenes (social-factory, social-lanes, social-release, social-channels, social-values), vertical with the safe area."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "From the v0.1 frames round (journalist, instagram.c, c.maestro, a critic, two synthetic viewers) and Dinis Cruz's answers: the values block reworked as real moments of this film's sprint; readable labels; the agent behaviour policy as written and as enforced today; one now-or-later label over all four channels; the title and an end card with the not-affiliated line; the brand mark moved out of the bottom fifth; 89.7 s."
   }
  ],
  "rules": "Treatment before any scene. Agents are lights, never figures. Every fact on screen from facts.md or a public source. No model names. One AI voice, labelled. About 85 seconds, at most 90; vertical first, then horizontal. Nothing is published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md, sections 2 and 3",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio publishes its films: an Agile Cell at work, drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "Building v0.1 from the signed-off treatment. Not yet reviewed; nothing published.",
+ "status_note": "v0.2 built from the v0.1 round; in the cell's screenshot round. Not yet approved; nothing published.",
  "links": [
   {
    "label": "The treatment",

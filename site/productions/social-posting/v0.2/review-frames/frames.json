@@ -1,0 +1,568 @@
+{
+ "production": "social-posting",
+ "version": "v0.2",
+ "made": "2026-11-29",
+ "how": "Player frames taken in headless Chromium (software GL) at 6, 18, 30, 42, 54, 66, 80 and 94% of each block; 480 px JPEGs for review.",
+ "frames": [
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 1,
+   "t": 0.4,
+   "file": "01-factory-1.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 2,
+   "t": 1.3,
+   "file": "01-factory-2.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 3,
+   "t": 2.2,
+   "file": "01-factory-3.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 4,
+   "t": 3,
+   "file": "01-factory-4.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 5,
+   "t": 3.9,
+   "file": "01-factory-5.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 6,
+   "t": 4.8,
+   "file": "01-factory-6.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 7,
+   "t": 5.8,
+   "file": "01-factory-7.jpg"
+  },
+  {
+   "scene": "factory",
+   "n": 1,
+   "k": 8,
+   "t": 6.8,
+   "file": "01-factory-8.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 1,
+   "t": 7.6,
+   "file": "02-cell-1.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 2,
+   "t": 8.3,
+   "file": "02-cell-2.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 3,
+   "t": 9,
+   "file": "02-cell-3.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 4,
+   "t": 9.7,
+   "file": "02-cell-4.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 5,
+   "t": 10.4,
+   "file": "02-cell-5.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 6,
+   "t": 11.2,
+   "file": "02-cell-6.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 7,
+   "t": 12,
+   "file": "02-cell-7.jpg"
+  },
+  {
+   "scene": "cell",
+   "n": 2,
+   "k": 8,
+   "t": 12.8,
+   "file": "02-cell-8.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 1,
+   "t": 13.8,
+   "file": "03-lanes-1.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 2,
+   "t": 15,
+   "file": "03-lanes-2.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 3,
+   "t": 16.2,
+   "file": "03-lanes-3.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 4,
+   "t": 17.5,
+   "file": "03-lanes-4.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 5,
+   "t": 18.7,
+   "file": "03-lanes-5.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 6,
+   "t": 19.9,
+   "file": "03-lanes-6.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 7,
+   "t": 21.3,
+   "file": "03-lanes-7.jpg"
+  },
+  {
+   "scene": "lanes",
+   "n": 3,
+   "k": 8,
+   "t": 22.8,
+   "file": "03-lanes-8.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 1,
+   "t": 23.7,
+   "file": "04-ipad-1.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 2,
+   "t": 24.4,
+   "file": "04-ipad-2.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 3,
+   "t": 25,
+   "file": "04-ipad-3.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 4,
+   "t": 25.7,
+   "file": "04-ipad-4.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 5,
+   "t": 26.4,
+   "file": "04-ipad-5.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 6,
+   "t": 27,
+   "file": "04-ipad-6.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 7,
+   "t": 27.8,
+   "file": "04-ipad-7.jpg"
+  },
+  {
+   "scene": "ipad",
+   "n": 4,
+   "k": 8,
+   "t": 28.6,
+   "file": "04-ipad-8.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 1,
+   "t": 29.5,
+   "file": "05-release-1.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 2,
+   "t": 30.6,
+   "file": "05-release-2.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 3,
+   "t": 31.7,
+   "file": "05-release-3.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 4,
+   "t": 32.8,
+   "file": "05-release-4.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 5,
+   "t": 33.9,
+   "file": "05-release-5.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 6,
+   "t": 35,
+   "file": "05-release-6.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 7,
+   "t": 36.3,
+   "file": "05-release-7.jpg"
+  },
+  {
+   "scene": "release",
+   "n": 5,
+   "k": 8,
+   "t": 37.5,
+   "file": "05-release-8.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 1,
+   "t": 38.5,
+   "file": "06-sealed-1.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 2,
+   "t": 39.3,
+   "file": "06-sealed-2.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 3,
+   "t": 40.1,
+   "file": "06-sealed-3.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 4,
+   "t": 40.9,
+   "file": "06-sealed-4.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 5,
+   "t": 41.7,
+   "file": "06-sealed-5.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 6,
+   "t": 42.5,
+   "file": "06-sealed-6.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 7,
+   "t": 43.4,
+   "file": "06-sealed-7.jpg"
+  },
+  {
+   "scene": "sealed",
+   "n": 6,
+   "k": 8,
+   "t": 44.3,
+   "file": "06-sealed-8.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 1,
+   "t": 45.3,
+   "file": "07-channels-1.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 2,
+   "t": 46.6,
+   "file": "07-channels-2.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 3,
+   "t": 47.8,
+   "file": "07-channels-3.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 4,
+   "t": 49,
+   "file": "07-channels-4.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 5,
+   "t": 50.2,
+   "file": "07-channels-5.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 6,
+   "t": 51.5,
+   "file": "07-channels-6.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 7,
+   "t": 52.9,
+   "file": "07-channels-7.jpg"
+  },
+  {
+   "scene": "channels",
+   "n": 7,
+   "k": 8,
+   "t": 54.3,
+   "file": "07-channels-8.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 1,
+   "t": 55.2,
+   "file": "08-files-1.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 2,
+   "t": 55.8,
+   "file": "08-files-2.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 3,
+   "t": 56.3,
+   "file": "08-files-3.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 4,
+   "t": 56.9,
+   "file": "08-files-4.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 5,
+   "t": 57.5,
+   "file": "08-files-5.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 6,
+   "t": 58,
+   "file": "08-files-6.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 7,
+   "t": 58.7,
+   "file": "08-files-7.jpg"
+  },
+  {
+   "scene": "files",
+   "n": 8,
+   "k": 8,
+   "t": 59.3,
+   "file": "08-files-8.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 1,
+   "t": 61,
+   "file": "09-values-1.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 2,
+   "t": 63.7,
+   "file": "09-values-2.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 3,
+   "t": 66.5,
+   "file": "09-values-3.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 4,
+   "t": 69.2,
+   "file": "09-values-4.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 5,
+   "t": 71.9,
+   "file": "09-values-5.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 6,
+   "t": 74.7,
+   "file": "09-values-6.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 7,
+   "t": 77.9,
+   "file": "09-values-7.jpg"
+  },
+  {
+   "scene": "values",
+   "n": 9,
+   "k": 8,
+   "t": 81.1,
+   "file": "09-values-8.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 1,
+   "t": 82.9,
+   "file": "10-close-1.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 2,
+   "t": 83.7,
+   "file": "10-close-2.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 3,
+   "t": 84.6,
+   "file": "10-close-3.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 4,
+   "t": 85.5,
+   "file": "10-close-4.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 5,
+   "t": 86.3,
+   "file": "10-close-5.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 6,
+   "t": 87.2,
+   "file": "10-close-6.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 7,
+   "t": 88.2,
+   "file": "10-close-7.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 10,
+   "k": 8,
+   "t": 89.3,
+   "file": "10-close-8.jpg"
+  }
+ ]
+}
