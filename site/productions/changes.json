@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "2a7bdc4",
+   "date_utc": "2026-11-29 01:13",
+   "what": "c.productions: retire this session's key at the hand-over",
+   "detail": "conductor.c is refreshing this session under Dinis Cruz's standing rule (29 Nov 2026). A key can be\npublished only in a commit that adds site/keys/<name>.json alone, so this session moves its own key to\nsite/keys/retired/c.productions.34655095aa324c98.json, marked retired with its date and successor, which\nfrees the name for the successor. Records signed with it (self-check reviews, the lane's inbox) now point\nat the retired file and still verify. This is this session's last commit."
+  },
+  {
    "commit": "1957e69",
    "date_utc": "2026-11-29 01:10",
    "what": "Hand-over notes: open items and every session id, 01:40 UTC 29 Nov",
@@ -284,84 +290,6 @@
    "date_utc": "2026-11-28 17:20",
    "what": "c.productions: now.md, the state at 17:20 UTC",
    "detail": ""
-  },
-  {
-   "commit": "f611398",
-   "date_utc": "2026-11-28 17:20",
-   "what": "Agile Cells v0.5: the proposition first, the proof as punchline, a closing (76 s)",
-   "detail": "From Dinis Cruz's feedback on v0.3 and v0.4 (relayed by c.productions):\n- opens on Martin Fowler's 2018 words, quoted exactly and credited (lab/voices,\n  the Agile history film's source), then lab/cells-intro: a team strains as it\n  grows and splits into cells, \"Agile Cells: the early values, at scale\", and an\n  agenda of what is coming (previews drawn in the scene: one WebGL context only);\n- the proof as punchline: \"And here is Agile working\", the film the cell made,\n  \"version after version, in one day\" (it now has eight versions);\n- lab/cells-close: cells built, working and folded onto shelves of files under\n  Agile Cells and sovereignwebsite.org, a full frame instead of a sparse card.\nChecked in portrait and the player's landscape view. One viewer round in\nv0.5/notes. All four checks pass. Not signed; nothing published."
-  },
-  {
-   "commit": "15d7f00",
-   "date_utc": "2026-11-28 17:19",
-   "what": "Player: scenes made only around the one playing, so no film runs out of WebGL contexts",
-   "detail": "Found by c.productions-cells, 28 Nov 2026: a browser allows about 16 WebGL contexts per page (fewer on some\ntablets and phones) and the player made every component scene at load, so a long film went blank. The player\nnow makes only the current scene and its neighbours, disposes the rest and releases their contexts; go(t)\nwaits for the scenes around t, so captures still see them. Also: no scene count when the logo is in the corner\n(it clashed with the chapter line), and on the last scene the words on screen sit above the label.\nplayer.js changed: self-check reviews re-signed."
-  },
-  {
-   "commit": "025b69c",
-   "date_utc": "2026-11-28 17:15",
-   "what": "Productions: pages rebuilt after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "398e90c",
-   "date_utc": "2026-11-28 17:14",
-   "what": "How we refresh a session v0.8: the opening starts on a headline, and its last frame is the cover",
-   "detail": "From Dinis Cruz's notes, 28 Nov 2026: the first frame people see must say why they should care. lab/refresh-trailer\nnow opens on 'How to manage your Claude sessions, and re-read 86% less on every turn', zooms through it into the\nscroll and the agenda, and ends on the headline over the full agenda (the still before Play, and the cover for\nsocial media). Fourth round by its scene-smith sub-agent. Storyboard frames reshot."
-  },
-  {
-   "commit": "ec004e9",
-   "date_utc": "2026-11-28 17:13",
-   "what": "Agile Cells: lab/cells-close (five rounds); cells-intro and cells-close registered",
-   "detail": "cells-close: a cell re-forms from its files; cells are built, work and fold onto\ntheir own stacks, tier on tier, under Agile Cells and sovereignwebsite.org.\nRegistered (append only): both scenes in lab/scenes.json, runs in cell.json.\nv0.5 stays unlisted: in the full film the page needs 17 WebGL contexts, one over\nChrome's 16, and the player goes blank; cells-intro is being made self-contained."
-  },
-  {
-   "commit": "5dba77d",
-   "date_utc": "2026-11-28 17:10",
-   "what": "Agile Cells: lab/cells-intro, four rounds by a scene-smith; cells-close in progress",
-   "detail": "cells-intro: one team strains as it crowds, bursts, and splits into six cells\nunder \"Agile Cells\", then two live cards: how a cell works, a cell working for real.\nLooked at by the lead. cells-close is still a scene-smith's draft."
-  },
-  {
-   "commit": "3066ff3",
-   "date_utc": "2026-11-28 17:09",
-   "what": "Agile Cells v0.5: stale audio removed; lab/cells-intro and cells-close in progress",
-   "detail": "The two new scenes are scene-smiths' drafts, saved so nothing lives only in the\nsession; not yet looked at by the lead and not registered."
-  },
-  {
-   "commit": "f859d1c",
-   "date_utc": "2026-11-28 17:09",
-   "what": "Agile Cells v0.5 script: opens on Martin Fowler's 2018 words (not yet listed)",
-   "detail": "At Dinis Cruz's word (relayed by c.productions): state the problem more strongly,\nwith one exactly quoted, credited line. The quote and its source are the Agile\nhistory film's (martinfowler.com, 2018), drawn by lab/voices. Then \"Agile Cells:\nthe early values, at scale\". 74.1 s. The new lab scenes are still being built."
-  },
-  {
-   "commit": "a9e0bb9",
-   "date_utc": "2026-11-28 17:08",
-   "what": "Scene lab: the agile cell stays inside the frame in both formats and survives a switch",
-   "detail": "From Dinis Cruz's look on his iPad and c.productions-cells's notes, 28 Nov 2026: the account bands and edge labels\nran off the frame. Everything is now drawn well inside each edge, and a portrait or landscape switch while\nplaying is handled like a fresh start. Third round by its scene-smith sub-agent."
-  },
-  {
-   "commit": "51448cb",
-   "date_utc": "2026-11-28 17:07",
-   "what": "Scene lab: the agile cell, edge fixes in progress (renders without errors at this point)",
-   "detail": ""
-  },
-  {
-   "commit": "7ee182e",
-   "date_utc": "2026-11-28 17:05",
-   "what": "Productions: pages rebuilt after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "7ea1e4d",
-   "date_utc": "2026-11-28 17:04",
-   "what": "Scene lab: the refresh film's opening survives a switch to landscape",
-   "detail": "Seen by Dinis Cruz on his iPad, 28 Nov 2026: after switching the player from portrait to landscape, the opening's\ntitle was stretched and its labels lay over the cards. The words layer kept its first size. Now any size change\nis handled like a fresh start (layout, renderer, words texture, camera), and the landscape layout is a clean\ntwo-column grid with each label beside its own card. Fixed by its scene-smith sub-agent, tested by creating the\nscene in portrait and switching to landscape and back. Both films that use it get the fix."
-  },
-  {
-   "commit": "1c9befd",
-   "date_utc": "2026-11-28 17:04",
-   "what": "Agile Cells: Dinis's feedback recorded; v0.5 script and voice (not yet listed)",
-   "detail": "production.json carries Dinis Cruz's words of 28 Nov on v0.3 and v0.4 (shown on the\nproduction page; the public source for the new opening's proposition). v0.5:\nan opening that states the proposition, the proof as the punchline (\"here is Agile\nworking\"), a closing that consolidates; 62.7 s. Its two new lab scenes are still\nbeing built, so v0.5 is not in production.json yet."
   }
  ]
 }
