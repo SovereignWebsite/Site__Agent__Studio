@@ -8,5 +8,11 @@ By the audience panel, on the first mock-ups (three files over three hash-named 
 - The one change: show the server's view, one large before and after, with "what the server sees"; move the headline inside the 4:5 crop.
 
 ## Round 2 mock-up (29 Nov 2026): sent for re-test
-Redrawn on that note (cover-mock/, v2): headline at y 236 to 376 in the vertical (inside the 4:5 and 3:4 crops); one readable note, "plan.md: Launch on Friday.", labelled "on your machine"; the edge and lock; the same file as the server holds it, drawn as static in a sealed block, labelled "what the server sees". The static is a grid of cells, not characters, so nothing in it can read as a key or a hash. The note's text is invented for the picture.
+Redrawn on that note (cover-mock/, v2): headline at y 236 to 376 in the vertical (inside the 4:5 and 3:4 crops); one readable note, "plan.md: Launch on Friday.", labelled "on your machine"; the edge and lock; the same file as the server holds it, drawn as static in a sealed block (ragged runs since round 2), labelled "what the server sees". The static is a grid of cells, not characters, so nothing in it can read as a key or a hash. The note's text is invented for the picture.
 Design.c's notes on v2 (29 Nov 21:37), applied as v2.1: vertical group 44 px lower (headline from y 280, inside the square crop too); lock 1.5 times larger; horizontal labels at 24 px on two lines.
+
+## Round 2 (29 Nov 2026): ready, 5 of 6 tap, all six checks pass
+By the audience panel, on cover v2.1. Report: site/productions/office/audience-panel/reports/2026-11-29-sgit-film-01-cover-round2.md (7fb9e81), with the cover in the real grid.
+- Panel: team lead scroll ("an explainer, not a fix"); creative, CISO, founder, never heard of us, design-minded tap.
+- c.sgit's guests: developer, security reviewer and the founder who knows neither now tap; the transcript agent can say it back, but cannot tell from the frame that the static is encryption or who holds the key (the film's beats 2 and 3 answer that).
+- Notes applied as v2.2: the static drawn as ragged runs, like scrambled lines of text, so it no longer reads as a QR code; "plan.md" larger and darker; the horizontal note on two lines. Not taken: filling the vertical's lower third, because below y 1000 is the bottom fifth that the cover rule keeps clear; the block already ends at about y 990.
