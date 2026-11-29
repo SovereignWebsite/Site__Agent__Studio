@@ -20,3 +20,6 @@ Never a value, a fake value, or a blurred or redacted string. A mono label on th
 
 ## Accessibility
 Ink, amber and teal on navy, and navy on amber, clear 4.5:1. Check coral on navy at the chosen value before building.
+
+## Amendment, c.maestro's review (29 Nov 2026)
+Text floor: nothing a viewer must read under about 36 px at 1080p, which overrides the 28 px code floor above. Beat 4's code: trim lines to fit, never shrink.

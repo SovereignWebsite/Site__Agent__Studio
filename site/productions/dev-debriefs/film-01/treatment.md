@@ -1,6 +1,6 @@
-# Treatment v0.3: One page, one door, two worlds
+# Treatment v0.4: One page, one door, two worlds
 
-Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.3 applies conductor.aws.c's fact checks and design.c's visual language (../design.md); v0.2 applied the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: ../design.md (design.c, 29 Nov): amber solid = LIVE, teal dashed = TWIN, coral only for refused; everything else ink.
+Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.4 applies c.maestro's review and Dinis's answers (one film, the site may be named); v0.3 applied conductor.aws.c's fact checks and design.c's visual language (../design.md); v0.2 applied the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: ../design.md (design.c, 29 Nov): amber solid = LIVE, teal dashed = TWIN, coral only for refused; everything else ink.
 
 ## 1. The line and the shape
 
@@ -8,7 +8,7 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 
 **For:** developers who know AWS and doubt that a browser can do this safely, or that a mock can be faithful.
 
-**Length:** about 85 s, 204 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
+**Length:** about 87 s, 210 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
 
 **Sound:** one quiet bed; soft ticks for the stamps, a click for the switch, a low knock for the guard, all under the voice.
 
@@ -21,8 +21,8 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 | 3 | The page signs its own calls | 23 to 37 | LIVE, some TWIN ONLY | signed-request, aws-ring |
 | 4 | One door, two worlds | 37 to 62 | TWIN | transport-switch, twin-world |
 | 5 | Nothing by surprise | 62 to 74 | TWIN (shown on synthetic data) | plan-diff |
-| 6 | What is real today | 74 to 81 | strip | badge-strip, roles-keyring |
-| 7 | Close | 81 to 86 | | browser, end-card |
+| 6 | What is real today | 74 to 82 | strip | badge-strip, roles-keyring |
+| 7 | Close | 82 to 87 | | browser, end-card |
 
 ## 2. The script
 
@@ -32,7 +32,7 @@ BEAT 1 · "One page, two worlds" · 0 to 8 s · 23 words
 VOICE (made by AI)
     One web page. One door. Two worlds:
     real AWS, or a twin of it.
-    No server. No stored AWS keys. Here is how.
+    No server. No long-lived AWS keys. Here is how.
 
 PICTURE
     Open wide on the payoff: a browser window with a door, a real AWS
@@ -60,7 +60,7 @@ PICTURE
     gate, "STS · AssumeRoleWithWebIdentity". Zoom into the gate: a lock
     with two tumblers, "aud = this site", "sub = you" (the trust policy's
     two StringEquals). Both turn. A card comes back: "credentials", no
-    values, a ring timer at 60:00 burning down. Zoom out: a thin path
+    values, a ring timer at 60:00, large enough to read, burning down. Zoom out: a thin path
     now joins window and AWS. On screen: "OpenID Connect, on OAuth 2.0".
 
 SOURCES
@@ -92,14 +92,14 @@ SOURCES
 ```
 
 ```
-BEAT 4 · "One door, two worlds" · 37 to 62 s · 57 words · TWIN
+BEAT 4 · "One door, two worlds" · 37 to 62 s · 59 words · TWIN
 
 VOICE (made by AI)
     Every one of those calls goes through one door.
     Behind it: real AWS, or the twin, answering in AWS's own formats,
-    quirks included. The code above cannot tell which.
+    quirks included. The same code runs against both.
     In twin mode, an unknown call stops at the door,
-    and a test proves nothing leaks out.
+    and a test checks no twin call reaches AWS.
     So load an attack, or a surge, and break it safely.
 
 PICTURE
@@ -126,7 +126,7 @@ BEAT 5 · "Nothing by surprise" · 62 to 74 s · 26 words · TWIN
 VOICE (made by AI)
     Nothing changes AWS by surprise.
     Every change is a plan: now, and after.
-    You press Approve. The page checks AWS has not changed since, then applies.
+    You press Approve. For a policy, the page re-reads AWS first, then applies.
 
 PICTURE
     Zoom in to a split pane on a role trust-policy plan, "Now" and "After
@@ -141,10 +141,10 @@ SOURCES
 ```
 
 ```
-BEAT 6 · "What is real today" · 74 to 81 s · 16 words · strip
+BEAT 6 · "What is real today" · 74 to 82 s · 20 words · strip
 
 VOICE (made by AI)
-    Sign-in, S3, costs, stacks and IAM answer live today.
+    Where the stack is deployed, sign-in, S3, costs, stacks and IAM answer live.
     Six services still run on the twin.
 
 PICTURE
@@ -159,7 +159,7 @@ SOURCES
 ```
 
 ```
-BEAT 7 · "Close" · 81 to 86 s · 6 words
+BEAT 7 · "Close" · 82 to 87 s · 6 words
 
 VOICE (made by AI)
     One page. One door. Two worlds.

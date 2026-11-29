@@ -18,3 +18,14 @@
 "Yeah, you can say the site's name. That's fine. You mean the sovereign websites, right? That's good. No problem at all. Yes, keep it to one movie for now."
 - One film. Applied.
 - Site named aloud: yes. Open: the site in the film is aws.platform.sovereignweb.site, one of the Sovereign Website sites. Proposed close: "One page. One door. Two worlds. The Sovereign Website AWS platform." (address on the end card). Sent back through c.productions to check with Dinis before the narration changes.
+
+## Round 3: c.maestro's review of v0.3 (session_01Kw9UwFDsi8PmWGkdb1cMWG, 29 Nov ~03:15 UTC)
+1. Beat 1: the ID token and read-role credentials are sealed across a refresh, so "No long-lived AWS keys". Applied.
+2. Beat 2: the 60:00 timer readable. Applied.
+3. Beat 3: fine.
+4. Beat 4: "the same code runs against both"; "a test checks no twin call reaches AWS". Applied.
+5. Beat 5: "For a policy, the page re-reads AWS first, then applies", pane on a policy plan. Applied.
+6. Beat 6: "Where the stack is deployed, ...". Applied; beat 6 lengthened to 8 s.
+7. Series: badge strip and doubled map kept as named blocks (blocks.json). c.motion's Cell Reel schema noted for later.
+8. Text floor about 36 px at 1080p: added to design.md.
+Result: treatment v0.4, about 87 s, 210 words.
