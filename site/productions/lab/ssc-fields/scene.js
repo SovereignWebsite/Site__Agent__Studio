@@ -225,7 +225,7 @@ export async function create({ canvas, THREE, reduced }) {
   // when the song first reaches each light
   const reached = people.map(() => 99); segs.forEach((s) => { reached[s.a] = Math.min(reached[s.a], s.t0); reached[s.b] = Math.min(reached[s.b], s.t0 + s.dur); });
   // the lights that gather into the line, nearest the field first, ordered by z so the paths do not cross much
-  const NL = FIELD.N, gather = [...people.keys()].sort((a, b) => Math.hypot(people[a].x - FIELD.x0, people[a].z - FIELD.z0) - Math.hypot(people[b].x - FIELD.x0, people[b].z - FIELD.z0)).slice(0, NL);
+  const NL = FIELD.N, gather = [...people.keys()].filter((i) => !people[i].near).sort((a, b) => Math.hypot(people[a].x - FIELD.x0, people[a].z - FIELD.z0) - Math.hypot(people[b].x - FIELD.x0, people[b].z - FIELD.z0)).slice(0, NL);
   const sortedG = [...gather].sort((a, b) => people[a].z - people[b].z), slotOf = new Map(sortedG.map((p, j) => [p, j]));
   // seeds along every furrow, released as the line passes
   const seeds = [];
@@ -320,7 +320,7 @@ export async function create({ canvas, THREE, reduced }) {
       let x = p.x, y = 0.6 + 0.08 * Math.sin(t * 1.3 + p.ph), z = p.z, k = 1;
       if (slot !== undefined) { const kk = gK(10.0 + slot * 0.06), [lx, ly, lz] = lineLight(slot, t); x = lerp(p.x, lx, kk); z = lerp(p.z, lz, kk); y = lerp(y, ly, kk) + 9 * Math.sin(Math.PI * kk) * (1 - 0.5 * kk);
         setP(n++, x, y, z, AMBER, lerp(lit, 1.25, kk), lerp(p.near ? 1.0 : 2.6, 0.75, kk)); }
-      else { k = 1 - 0.6 * ss(10, 12.5, t); setP(n++, x, y, z, AMBER, lit * k, p.near ? 1.0 : 2.6); }
+      else { k = p.near ? 1 - ss(9.4, 10.2, t) : 1 - 0.6 * ss(10, 12.5, t); setP(n++, x, y, z, AMBER, lit * k, p.near ? 1.0 : 2.6); }
     });
     const song = 1 + 0.4 * ss(5.8, 6.8, t) * (1 - ss(9, 10.5, t)); // the threads brighten as their name appears
     // threads: drawn light to light; from 10 s each becomes the trail of one light of the line
@@ -331,7 +331,8 @@ export async function create({ canvas, THREE, reduced }) {
         const pulse = 0.5 * Math.exp(-(((u - ((t * 0.32 + g.ph) % 1.4) + 0.2) / 0.08) ** 2));
         let [x, y, z] = threadAt(g, u, t);
         let k = song * (0.75 + pulse + 1.2 * Math.exp(-(((head - u) * 14) ** 2)) * (head < 1 ? 1 : 0)) * vis;
-        const kk = s5((t - 10.1 - 0.9 * u - (si % 4) * 0.12) / 2.4);
+        const kk = g.near ? 0 : s5((t - 10.1 - 0.9 * u - (si % 4) * 0.12) / 2.4);
+        if (g.near) k *= 1 - ss(9.4, 10.2, t); // the near song fades as the camera moves on, so it never sweeps into the caption band
         if (kk > 0) { const [tx, ty, tz] = trailAt(j, u, t); x = lerp(x, tx, kk); z = lerp(z, tz, kk); y = lerp(y, ty, kk) + 6 * Math.sin(Math.PI * kk) * (1 - u * 0.5);
           k = lerp(k, 0.62 * (1 - u) ** 1.3 * (si % NL === j || slotOf.has(g.b) ? 1 : 0.6), kk) * (head > 0 || kk > 0.02 ? 1 : 0); }
         setP(n++, x, y, z, THREAD, k * (g.near ? 0.8 : 1), lerp(g.near ? 0.32 : 0.9, 0.22, kk));
