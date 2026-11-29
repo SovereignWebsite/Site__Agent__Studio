@@ -1,4 +1,6 @@
-# The newsreel cell: brief v0.2
+# The newsreel cell: brief v0.3
+
+v0.3 (29 Nov 12:55 UTC): design.c's pass applied (design.md): A leads, B for weather and one-chart stories, C only for the overnight brief and lists; one persistent graphics layer; no LIVE or BREAKING; the teletext room uses our own grid, never a broadcaster's name or look.
 
 v0.2 (29 Nov 12:35 UTC): the journalist's ten notes applied (journalist-round-1.md, signed off with notes). v0.1 was the first draft.
 
@@ -27,9 +29,19 @@ One beat every day: Faro against London, maximum temperature, rain and sun. We e
 |---|---|---|---|
 | **A. The desk**: a 24-hour news studio | the newsreel's headlines | Duarte (`anchor`, newsreader, suit) | navy and amber set, lower-third, live ticker of real headlines, clock in Lisbon and London time, screenshot of the article on the video wall |
 | **B. The data wall**: WebGL map and charts | weather, the London check, data stories | Tejo (`holo`, hologram) beside a 3D Portugal | the map rises from the floor; districts coloured by IPMA warnings; bars grow from real figures |
-| **C. The teletext room**: retro, dense, honest | the overnight brief, quick lists | Ceefax (`teletext` mosaic) | page numbers as on bulletins (100, 200, 500, 700); every line shows its fact id |
+| **C. The teletext room**: retro, dense, honest | the overnight brief, quick lists only | the library's teletext mosaic presenter (id `teletext`; its library name copies a broadcaster's service name, so on screen it is not named) | our own grid and colours, page numbers as on bulletins (100, 200, 500, 700); every line shows its fact id |
 
-One test each, same facts, so Dinis can compare the settings, not the stories.
+One test each, same facts, so Dinis can compare the settings, not the stories. design.c's advice: A leads the newsreel; B is the weather setting and the home of any one-chart story (cut to it and back); C is a mood for the overnight brief only.
+
+### The graphics layer (design.c, 29 Nov; px at 1080 tall)
+- **Persistent, in every shot and setting:** bug "PrompTugal.news" top left (about 60 px) with "synthetic presenter · voice made by AI" under it (26 px); clock "LISBON 13:00 · LONDON 13:00" top right (28 px, tabular); ticker 56 px at the bottom, constant crawl, every item dated and sourced, never repeating what is being read.
+- **Lower third:** two tiers (headline 44 px ink on amber with "n of 5"; date and source 26 px on navy), slides in over 0.3 s.
+- **Camera and cuts:** slow push-in (about 3 % a story), a cut at each story; one house wipe (amber bar, 0.3 s) with a short sting; no fades.
+- **Data panels:** full frame, headline 48 px, chart, source 26 px; bars grow from zero in 0.6 s, the value lands at the bar's end.
+- **Type:** one condensed sans for straps and ticker (Inter Tight or Roboto Condensed, OFL), one regular sans for panels, tabular figures, two weights, floor 26 px.
+- **Colour per place:** Faro amber, London cool grey-blue, other Portuguese cities one teal.
+- **Maps from real boundary data**, credited (storyboards now use Natural Earth, public domain).
+- **No question marks on air:** the "how often London wins" frame is cut until the count exists.
 
 ## Who is at the table
 | Seat | Who | Why | How |
@@ -42,7 +54,7 @@ One test each, same facts, so Dinis can compare the settings, not the stories.
 | Producer | c.productions (session_01Kw9UwDmA5VC49aq6xN4abh) | player, voice, versions, vaults | borrowed |
 | Motion | c.motion (session_01Kw9UwFhtgjn47iC3fRu3qr) | Cell Reel blocks: lower-thirds, tickers, transitions | borrowed |
 | Media desk | higgsfield.c (session_01Kw9UwDnbQcmkg41QpgtgNi) | Higgsfield talking heads, at the end only | borrowed |
-| Designer | design.c (session_01Kw9UwDW2Fr5V1kErtGd4Te) | Dinis: always involved; one pass per version | borrowed |
+| Designer | design.c (session_01Kw9UwDW2Fr5V1kErtGd4Te) | Dinis: always involved; one pass per version; pass 1 done (design.md) | borrowed |
 | Keeper | conductor.c (session_01Kw9UwF4Lj4AprQ6uRrEwNa) | starts sessions, claims paths | standing |
 | Makers | sub-agents of the lead: developer, scene-smiths | one block each | new |
 | Reviewers | critics (lab/critic.md) and synthetic viewers, no maker context | judge what is on screen | new |
@@ -82,6 +94,6 @@ Every fact with its URL and date read; public data only; fictional presenters on
 5. The description of PrompTugal names the three editors as the about page lists them: fine to keep in the entry?
 
 ## Next
-1. The table signs this off (time box 6 hours). Journalist: signed off with notes (applied). Waiting: c.maestro, design.c.
+1. The table signs this off (time box 6 hours). Journalist: signed off with notes (applied). design.c: pass 1 applied. Waiting: c.maestro.
 2. Storyboards v0.1 (storyboards/index.html) reviewed by the table and a critic.
 3. Mock-up 1: setting A with Duarte reading today's five headlines, from the presenters library, in the scene lab.

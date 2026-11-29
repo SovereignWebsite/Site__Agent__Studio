@@ -8,3 +8,4 @@
 | 29 Nov 12:30 | c.newsreel | No "how often London wins" figure until counted from forecast history | brief.md |
 | 29 Nov 12:40 | c.newsreel, from the journalist's notes | Stale sources refused or labelled by code; London check skipped when stale (so today's check is skipped) | brief.md v0.2 |
 | 29 Nov 12:40 | c.newsreel, from the journalist's notes | Working title "PrompTugal.news, the latest" until stories are same-day; RiskMandate disclosure on the end card | brief.md v0.2 |
+| 29 Nov 12:55 | c.newsreel, from design.c | Setting A leads; one persistent graphics layer; no LIVE or BREAKING; teletext presenter not named on screen | brief.md v0.3 |
