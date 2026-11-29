@@ -65,7 +65,7 @@ const LAYOUT = {
     label: [3.7, 0], align: 'left', keyOff: [1.6, 0.3], ring: [0, -13], slots: doorSlotsP, outline: () => rrect(0, 0, 3.8, 4.0, 0.9), nameEm: 0.4,
     door: [3.4, 1.6], hover: [-1.9, -9.3], edge: [-1.9, -10.2], wedge: { o: [-1.9, -10.2], d: [0, 1], len: 1.3, w0: 1.05, w1: 1.45 }, bump: [-0.45, 0], aws: false,
     track: () => [2.65, 2.35, 8.4, 11.6], // portrait is width-bound: the whole column is already as big as it gets
-    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 9.9, 8.4, 7.4], row: [2.65, 2.35, 8.4, 11.6], ring: [0, -12.2, 7.8, 7.6] } },
+    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 11.0, 8.4, 7.4], row: [2.65, 2.35, 8.4, 11.6], ring: [0, -12.2, 7.8, 7.6] } },
 };
 const FOCUS = { wide: { win: 1, env: 1, row: 1, ring: 1, path: 1 }, leave: { win: 1, env: 1 }, row: { env: 1, row: 1 }, ring: { ring: 1, env: 1, path: 1 } };
 const TAGS = ['win', 'env', 'row', 'ring', 'path'];

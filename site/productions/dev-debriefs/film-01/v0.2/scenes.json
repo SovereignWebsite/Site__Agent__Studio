@@ -199,8 +199,9 @@
   }
  ],
  "safe_area": {
-  "scale": 1,
-  "top": 0,
-  "captions": 0.78
- }
+  "scale": 0.86,
+  "top": 0.02,
+  "captions": 0.8
+ },
+ "captions_in_frame": true
 }

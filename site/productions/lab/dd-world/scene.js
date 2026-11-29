@@ -47,12 +47,12 @@ const pop = (x) => { x = clamp(x); return x <= 0 ? 0 : 1 + 0.28 * Math.sin(Math.
 const LAND = (() => {
   const doors = params.services.map((_, i, a) => { const th = (157 + (46 * i) / (a.length - 1)) * Math.PI / 180; return [800 + 500 * Math.cos(th), 40 + 500 * Math.sin(th)]; });
   return { portrait: false, win: [-340, 40], wdoor: [-160, 40], wdoorOut: [-146, 40], page: [-340, -105], keys: [[-300, -125], [-185, -125]], keyLabelBelow: false,
-    server: [60, 40], serverLabel: [60, -24, 0.5, 0], doors, pillSide: 'left', real: [0, 200], twin: [0, -200], ringS: 0.8, wideZ: 0.68, wideC: [-35, -40], set1: [70, -20], six: [200, 11], z6: 1.2 };
+    server: [60, 40], serverLabel: [60, -24, 0.5, 0], doors, pillSide: 'left', real: [0, 200], twin: [0, -200], ringS: 0.8, wideZ: 0.68, wideC: [-35, -40], set1: [70, -20], six: [200, 6], z6: 1.16 };
 })();
 const PORT = (() => {
   const n = params.services.length, doors = params.services.map((_, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2); return [262 - 18 * (1 - u * u) - 360, 640 - (470 + i * 48)]; });
   return { portrait: true, win: [0, 425], wdoor: [-160, 310], wdoorOut: [-160, 292], page: [0, 268], keys: [[70, 246], [200, 246]], keyLabelBelow: false,
-    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-120, 75], set1: [0, 0], six: [0, -40], z6: 1.12 };
+    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 136, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.85, wideC: [-120, 60], set1: [0, 0], six: [0, -40], z6: 1.12 };
 })();
 
 export async function create({ canvas, THREE, reduced }) {
