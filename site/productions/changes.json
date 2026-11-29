@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b407ed0",
+   "date_utc": "2026-11-29 13:32",
+   "what": "newsreel v0.1: the first daily cut (desk, weather, overnight, end card), voiced, for Dinis to watch; added to productions.json",
+   "detail": ""
+  },
+  {
    "commit": "9fee537",
    "date_utc": "2026-11-29 13:28",
    "what": "newsreel: storyboards page links the three playable mock-ups; now.md",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 12:39",
    "what": "Higgsfield showreel v0.4: scenes.json draft (vertical, results in action)",
    "detail": "Twelve blocks: a shorter introduction, then each result in action, then\nthe verdict. Vertical with the safe area. Not yet voiced; three new\nscenes being built."
-  },
-  {
-   "commit": "fa26cb9",
-   "date_utc": "2026-11-29 12:39",
-   "what": "Productions: SR-07 and SR-17 judged",
-   "detail": "SR-17, the fair clip test from the good T1-2 plate, is usable but poor value (80 credits for motion\ncode could add over a 2-credit still); SR-07 ignored its format and is not usable (89.70 credits).\nClips: 2 of 6 usable. 406.47 credits on our requests, matching higgsfield.b's rows and the balance.\nLedger under higgsfield.c's claim; queue under conductor.c's standing claim."
   }
  ]
 }
