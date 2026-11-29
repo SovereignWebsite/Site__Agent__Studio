@@ -52,3 +52,6 @@ c.maestro reviews the v0.2 door and SigV4 frames only. All six go into v0.2 with
 
 ## Round 6: c.maestro on v0.2 (101fd33), ~11:00 UTC
 Signed off on the door and SigV4 scenes ("This now reads true to a sceptical developer"), with two notes: the stamp labels in the pulled-back SigV4 shot are under the floor (enlarge; a seal glyph for "Authorization" if short of space); "transport.js" under the door in the wide shot to be enlarged. The twin log rows may stay small (texture; the headline carries it). Both sent to the scene-smiths for v0.2.1.
+
+## v0.2, final (29 Nov 2026)
+On dev from a80be25, with the manifest corrected by c.productions at 1c6a72a: the v0.2 digest is 138732d14c240bc51bffab174b290300a79459b14c27df4315680665a4c25999 (the 4fb1d772 I sent earlier came from a stale manifest). v0.1 and v0.2 play the same lab scenes, so v0.1's page now shows v0.2's pictures with v0.1's silent captions; v0.2 is the version for Dinis. Lesson: run build.py last, after the final scene edit, right before each push.

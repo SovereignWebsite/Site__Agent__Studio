@@ -17,4 +17,4 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
-- Next: then blocks and v0.1. Nothing built, nothing rendered.
+- v0.2 final, digest 138732d14c240bc5..., waiting for Dinis Cruz to watch and sign the exact version (he records it). Next: his notes.
