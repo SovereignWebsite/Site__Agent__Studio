@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f52e475",
+   "date_utc": "2026-11-29 11:56",
+   "what": "crm-for-cells: brief addendum 1, copied verbatim from journalist@newsroom",
+   "detail": "From SGit-AI__Website__Newsroom commit 7b933386399,\nadmin/notes/2026-11-28__writer-13/brief__crm-for-cells__addendum-1.md.\nNo private person named."
+  },
+  {
    "commit": "47750e7",
    "date_utc": "2026-11-29 11:45",
    "what": "crm-for-cells: brief, copied verbatim from journalist@newsroom",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 06:49",
    "what": "Higgsfield showreel: status after batch 1 and the treatment",
    "detail": ""
-  },
-  {
-   "commit": "b7c99d6",
-   "date_utc": "2026-11-29 06:49",
-   "what": "Higgsfield showreel: treatment v0.1 (screenplay and text storyboard)",
-   "detail": "Nine beats, about 70 s, horizontal first: generated stills, sprites and a\n3D model framed and moved by code, the clips' cost told plainly, the\npresenter kept internal. For c.maestro's review; nothing built."
   }
  ]
 }
