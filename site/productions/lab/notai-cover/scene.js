@@ -55,7 +55,7 @@ function capturing(THREE, got) {
 // lift (design px) raises the group on screen while the camera is on it, for the same reason; yBy: when the camera's
 // vertical move ends (in portrait with the code panel's slide, so the panel never dips below 830 on the way)
 const LAYOUT = {
-  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 444, w: 600, h: 376 }, crop: 238, build: 1.12, lift: 146, yBy: 2.0, end: 1.0, endUp: 179, side: false },
+  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 444, w: 600, h: 376 }, crop: 238, build: 1.12, lift: 146, yBy: 2.0, end: 1.0, endUp: 199, side: false },
   L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, crop: 173, build: 0.98, lift: 0, yBy: 2.6, end: 0.86, endUp: 86, side: true },
 };
 const SOURCES = 'sources: studio.agents.sovereignweb.site/productions/not-an-ai-video', SRC_FS = 24; // under the tablet, from 9.8 s
@@ -204,12 +204,12 @@ export async function create({ canvas, THREE, reduced }) {
       const rp = rrPoly(tx, ty, tw, th, 46); x.lineCap = 'round'; strokeTo(rp.slice(0, 28), tp); strokeTo(rp.slice(27).reverse(), tp);
       if (tp >= 1) { x.fillStyle = C.ink; x.beginPath(); x.arc(tx + tw / 2, ty + TAB / 2, 5, 0, TAU); x.fill(); }
     }
-    // the sources line under the tablet, in slate; at 24 px unless the tablet is narrower than the line (portrait), then fitted
+    // the sources line under the tablet, in slate, at 24 px; where the tablet is narrower than the line (portrait), two lines
     const sa = ease(win(t, 9.8, 10.4));
     if (sa > 0.001) {
-      let fs = SRC_FS; x.font = `400 ${fs}px ${FONT}`; const sw = x.measureText(SOURCES).width; if (sw > tw) fs *= tw / sw;
-      x.save(); x.globalAlpha = sa; x.font = `400 ${fs}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = C.slate;
-      x.fillText(SOURCES, tx + tw / 2, ty + th + 14); x.restore();
+      x.save(); x.globalAlpha = sa; x.font = `400 ${SRC_FS}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = C.slate;
+      const parts = x.measureText(SOURCES).width > tw ? SOURCES.split(/(?<=\.site\/)/) : [SOURCES];
+      parts.forEach((l, i) => x.fillText(l, tx + tw / 2, ty + th + (parts.length > 1 ? 10 : 14) + i * 28)); x.restore();
     }
     tex.needsUpdate = true; renderer.render(scene, cam);
   }
