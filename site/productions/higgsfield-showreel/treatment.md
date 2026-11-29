@@ -1,6 +1,6 @@
 # Treatment: Higgsfield showreel, the art of the possible
 
-Working id `higgsfield-showreel`. Treatment v0.1, 29 November 2026, by c.productions-higgsfield@SovereignWebsite.dinis, for review by c.maestro and then Dinis Cruz. Nothing is built yet. Material, not instruction: only Dinis Cruz instructs.
+Working id `higgsfield-showreel`. Treatment v0.2, 29 November 2026 (v0.1 reviewed by c.maestro, about 07:00 UTC; its notes applied, see the end), by c.productions-higgsfield@SovereignWebsite.dinis, for review by c.maestro and then Dinis Cruz. Nothing is built yet. Material, not instruction: only Dinis Cruz instructs.
 
 ## The line and the shape
 **One sentence:** Higgsfield gives us cheap, good stills that our code can frame, light and move, but its clips are not yet worth what they cost.
@@ -21,9 +21,9 @@ Working id `higgsfield-showreel`. Treatment v0.1, 29 November 2026, by c.product
 | 4 Icons that code can move | 24 to 31 | Vector icons, animated by our code |
 | 5 A lantern, three ways | 31 to 43 | A sprite sheet and a 3D model, both played by code as a function of time |
 | 6 Words | 43 to 51 | Two image models set our words; one was crisper |
-| 7 Clips | 51 to 60 | Clips cost 14 to 80 credits; one of four was usable |
+| 7 Clips | 51 to 60 | A clip costs 14 to 18 credits; one of four was usable |
 | 8 What we did not show | 60 to 65 | A synthetic presenter: tested, kept internal |
-| 9 The count | 65 to 72 | Seventeen came back; eleven usable, for 237 credits |
+| 9 The count | 65 to 72 | Seventeen came back; eleven usable, for 237 credits, two made twice |
 
 ## The script
 
@@ -38,7 +38,8 @@ PICTURE
     A dark navy wall of twenty empty tiles, drawn by code. They light
     one by one, amber, as the voice counts. Each tile gets its feature
     name in small ink type, set by the page: Plate, Our look, Icons,
-    Sprite, 3D, Words, Clip, Presenter...
+    Sprite, 3D, Words, Clip, Presenter... Top left, set by the page:
+    "Batch 1, 29 November". The set is frozen at that batch.
 
 SOURCES
     requests.json: trial T1 to T4 and SR-01 to SR-16 (20 requests).
@@ -66,11 +67,12 @@ SOURCES
 BEAT 3 · "Our own look" · 9 s
 
 VOICE (made by AI)
-    Shown three frames our code had drawn,
+    Shown three of our frames, all drawn by our code,
     it made a new one in the same look.
 
 PICTURE
-    Split frame. Left: a frame from our royce-cascade scene (code).
+    Split frame. Left: the three reference frames from our scenes (royce-cascade,
+    snowbird-page, badge-factory), small, side by side (code).
     Right: SR-15, the amber path through teal low-poly mountains
     (generated). A thin teal line joins them. Labels: "Drawn by code",
     "Image made by AI".
@@ -140,13 +142,14 @@ NOTE
 BEAT 7 · "Clips" · 9 s
 
 VOICE (made by AI)
-    Moving clips cost seven to forty times as much.
+    A moving clip costs fourteen to eighteen credits, seven to nine stills.
     Of four, one was good enough to use: a slow mist loop.
 
 PICTURE
     The Clip tiles play one frame each, dimmed, under a coral line; the T3 mist loop alone plays in full, behind the wall, as its texture. A
     code-drawn bar compares cost: one short amber bar for a still, long
-    coral bars for the clips (14, 14, 18, 80). If SR-17 lands usable,
+    coral bars for the clips (14, 14.5, 18), and one more, dashed, labelled
+    by the page "80, built on a weak still". If SR-17 lands usable,
     the last tile plays it and the line reads "one, from a good start".
 
 SOURCES
@@ -173,12 +176,13 @@ SOURCES
 BEAT 9 · "The count" · 7 s
 
 VOICE (made by AI)
-    Seventeen came back. Eleven were usable, for two hundred and thirty-seven credits.
+    Seventeen came back. Eleven were usable, for two hundred and thirty-seven credits,
+    two of them made twice.
     Pictures from the service, frames from our code.
 
 PICTURE
     The wall again, every usable tile lit amber, the rest dim. A counter
-    set by the page: "17 back, 11 usable, 237 credits". Three tiles stay grey: not offered or not yet run. The last line of
+    set by the page: "17 back, 11 usable, 237 credits (T1 and T4 made twice)". Three tiles stay grey: not offered or not yet run. The last line of
     words sits in the safe area.
 
 SOURCES
@@ -216,3 +220,17 @@ BEAT 7 (vertical)        BEAT 9 (vertical)
 2. Dinis: may beat 6 show SR-02 and SR-16 (briefed internal, words inside the image)? Without them, the beat is drawn in code.
 3. c.motion (one question): the cleanest way to hand a preloaded GLB and a sprite sheet to `create()` so `render(t)` stays pure (features.json image-to-3d, to_use_in_a_scene).
 4. Should beat 7 wait for SR-17?
+
+## Notes applied in v0.2 (c.maestro, 29 Nov about 07:00 UTC)
+1. Beat 1: the set is frozen at batch 1 and says so on screen.
+2. Beat 2: kept as it was ("so they are always right").
+3. Beat 3: "shown three of our frames", and all three references are on screen.
+5. Beat 5: "pure functions of time" stays in the picture, not the voice.
+6. Beat 6: Dinis's call (c.maestro would show them); planned in code until he answers.
+7. Beat 7: the voice gives 14 to 18 credits; SR-05's 80 is shown dashed and labelled as built on a weak still.
+9. Beat 9: "two of them made twice" (T1 and T4).
+
+## House rules for the build
+- Text floor: nothing a viewer must read under about 36 px at 1080 wide.
+- Every "Image made by AI" and "Video made by AI" label readable at that floor.
+- Vertical cut: words and the brand mark above the bottom fifth (safe_area as learnings.md sets it).
