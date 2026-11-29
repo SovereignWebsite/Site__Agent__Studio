@@ -6,14 +6,12 @@ Specified by design.c (art director) on 29 November 2026, adopted by creative-di
 - From y 520, in order:
   1. The film's one line: 64 px Bold, white, at most 2 lines of about 24 characters; one accent word in amber `#ffc857` if the cover used one.
   2. 120 px gap.
-  3. The SWS wordmark (`sws-wordmark-navy.svg`), about 54 px tall, clear space of one S-height all round.
-  4. 24 px gap.
-  5. "Sovereign Web Studio": 40 px Regular, white. Only if Dinis Cruz says yes; if he says no, the line is left out, not replaced.
-  6. 64 px gap.
-  7. Source line: 30 px Regular, white at 75%, at most 2 lines.
-  8. 16 px gap.
-  9. AI disclosure: 30 px Regular, white at 75% ("Voice made by AI", or what is true for the film).
-  10. 40 px gap.
-  11. "Approved by Dinis Cruz": 34 px Semibold, white, only once he has approved; before that the line is absent, with no placeholder.
-- The player's bottom-right mark on running frames stays as it is (Dinis's word); this card is in addition to it.
+  3. A reserved empty slot, 40 px tall, for "Sovereign Web Studio" (40 px Regular, white): no words until Dinis Cruz answers; if he says no, the slot closes, nothing replaces it.
+  4. 64 px gap.
+  5. Source line: 30 px Regular, white at 75%, at most 2 lines.
+  6. 16 px gap.
+  7. AI disclosure: 30 px Regular, white at 75% ("Voice made by AI", or what is true for the film).
+  8. 40 px gap.
+  9. "Approved by Dinis Cruz": 34 px Semibold, white, only once he has approved; before that the line is absent, with no placeholder.
+- The mark: the player's SWS mark stays at the bottom right on the end card too, as on running frames (Dinis's word); no centred mark in the stack (design.c's revision, 29 Nov).
 - Note: covers and end cards use the brand navy `#0f1e3d`; running scenes keep the films' own ground (`#0b1420`).

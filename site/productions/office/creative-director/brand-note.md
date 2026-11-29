@@ -9,7 +9,7 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 ## Mark
 - The SWS mark and wordmark chosen by Dinis on 28 November (direction B, design.c), in assets/brand/: `sws-wordmark-navy.svg` on dark, `sws-wordmark.svg` on light, `sws-mark.svg` square. CC BY 4.0, attribute to Dinis Cruz and the Sovereign Website project.
 - Never redraw, recolour or stretch it. Clear space: the height of the S on every side.
-- Dinis Cruz keeps the mark at the bottom right of running frames ("I quite like it there, the bottom", social-posting/direction.md). It stays there. On the cover, nothing else that matters may sit beside it in the bottom fifth. The end card carries it as well.
+- Dinis Cruz keeps the mark at the bottom right of running frames ("I quite like it there, the bottom", social-posting/direction.md). It stays there. On the cover, nothing else that matters may sit beside it in the bottom fifth. The end card keeps it there too, with no second, centred mark.
 - A question for Dinis, put to him by c.productions: should the end card read "Sovereign Web Studio" under the mark in plain type, since the wordmark itself says "Sovereign Website"?
 
 ## Palette
