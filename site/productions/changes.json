@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "d7bf16f",
+   "date_utc": "2026-11-29 04:09",
+   "what": "social-posting v0.2: last small fixes (channels files part, Buffer label); frames reshot",
+   "detail": ""
+  },
+  {
+   "commit": "b7690e7",
+   "date_utc": "2026-11-29 04:09",
+   "what": "abp-film: reference the replay player without its address, as journalist@newsroom asked",
+   "detail": ""
+  },
+  {
    "commit": "a382dd6",
    "date_utc": "2026-11-29 04:09",
    "what": "productions: hold back candidate links whose address names a person",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 02:12",
    "what": "social-posting: production entry and v0.1 scenes, voiced (88 s)",
    "detail": "Not yet in productions.json: the lab scenes are still being built."
-  },
-  {
-   "commit": "737d0c0",
-   "date_utc": "2026-11-29 02:08",
-   "what": "social-posting: Dinis Cruz: the SG/Send hand-over is the yes; build starts",
-   "detail": ""
-  },
-  {
-   "commit": "241551c",
-   "date_utc": "2026-11-29 01:39",
-   "what": "social-posting: treatment v6.2, block 3 true to the ABP as enforced today",
-   "detail": ""
   }
  ]
 }
