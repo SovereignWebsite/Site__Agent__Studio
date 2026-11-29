@@ -1,5 +1,5 @@
 // The desk, mock-up 1 of the PrompTugal.news newsreel (setting A): a cover, the ident and story 1, 20 seconds. v0.2.
-// [0,0.5] the cover, held still: "EU to back up to 7 AI gigafactories" over seven slots, one aimed at by an amber
+// [0,0.5] the cover, held still: "Europe to back up to 7 AI gigafactories" over seven slots, one aimed at by an amber
 // "Iberian bid" chip; the bug and the AI label. [0.5,0.8] one amber bar wipes it into the ident.
 // [0.8,2.6] the ident: the mark lands, "The latest · Sunday 29 November 2026", the studio lights come up while the
 // synthetic presenter straightens his tie, the wall switches on, the mark settles into its corner. [2.6,2.9] the wipe.
@@ -40,10 +40,10 @@ const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the l
 const AI_LABEL = 'synthetic presenter · voice made by AI';
 const LIB_LABEL = '1 ' + LABEL + ' · made by code, no real person';   // the library's own corner label, kept
 const CLOCK = 'LISBON 13:00 · LONDON 13:00';
-const COVER = 'EU to back up to 7 AI gigafactories';
+const COVER = 'Europe to back up to 7 AI gigafactories';
 const STAKES = {
   head: 'Up to 7 AI gigafactories for the EU', bid: 'Iberian bid: Portugal and Spain',
-  money: 'Portugal: up to €200 million in computing time, matched by EuroHPC',
+  money: 'Portugal: up to €200 million (first stage), matched by EuroHPC',
   c1: "The government's figures, not checked", c2: 'Not confirmed: whether the bid was submitted',
 };
 const SOURCES = 'Sources: Portuguese Government, 25 Jun 2026; EuroHPC, 30 Jul 2026; via PrompTugal.news';
@@ -79,7 +79,9 @@ function mouthCues(text, seconds) {
 // script.md, story 1, split where the pictures change
 const SAY = [
   [3.15, 6.5, 's1a', "Portugal's bid for an EU AI gigafactory."],
+  [6.6, 8.45, 's1x', 'Europe will support up to seven.'],
   [8.6, 12.3, 's1b', 'In June, the government said Portugal would join an Iberian bid.'],
+  [12.4, 14.85, 's1y', "Portugal's share may reach two hundred million."],
   [14.95, 19.25, 's2', 'The EuroHPC call closed on the twelfth of November, and a decision is expected in early twenty twenty-seven.'],
 ];
 
@@ -366,7 +368,9 @@ export async function create({ canvas, THREE, reduced }) {
       y += Q[2];
       for (const [s, tA] of [[STAKES.c1, T_STAKES + 4.0], [STAKES.c2, T_STAKES + 4.8]]) {
         hud.globalAlpha = sA * sstep(prog(t, tA, tA + 0.4));
-        wrap(s, P.noteS, 500, avail - 18).forEach((l, i) => { y += P.noteS * Q[4]; if (!i) { hud.strokeStyle = SOFT; hud.lineWidth = 2; hud.beginPath(); hud.arc(px + 6, y - P.noteS * 0.35, 5, 0, Math.PI * 2); hud.stroke(); } txt(l, px + 18, y, P.noteS, 500, SOFT); });
+        // "Not confirmed" carries the same weight as the figures (journalist, 29 Nov); the other caveat stays a note
+        const big = s === STAKES.c2, fs = big ? P.bodyS : P.noteS, fw = big ? 600 : 500, fc = big ? INK : SOFT;
+        wrap(s, fs, fw, avail - 18).forEach((l, i) => { y += fs * Q[4]; if (!i) { hud.strokeStyle = fc; hud.lineWidth = 2; hud.beginPath(); hud.arc(px + 6, y - fs * 0.35, 5, 0, Math.PI * 2); hud.stroke(); } txt(l, px + 18, y, fs, fw, fc); });
       }
       hud.restore();
     }

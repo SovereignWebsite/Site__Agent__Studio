@@ -1,4 +1,6 @@
-# First newsreel script, v0.1.1
+# First newsreel script, v0.2
+
+v0.2 (29 Nov 14:05 UTC): two stakes lines for story 1 from the journalist's round on mock-up 1, from the article only: "Europe will support up to seven." and "Portugal's share may reach two hundred million." ("may reach" is the government's own hedge). On screen with them: "Portugal: up to €200 million (first stage), matched by EuroHPC", "The government's figures, not checked", "Not confirmed: whether the bid was submitted".
 
 By journalist@newsroom, 29 Nov 2026, verbatim from journalist-round-1.md section 2 (with its notes for the check there). Every figure is from the cited article's headline and standfirst. Not voiced yet. v0.1.1 (29 Nov 12:45): "The EuroHPC call" for "The EU's call", agreed with the journalist; on screen the first time: "EuroHPC, the EU's supercomputing body".
 
@@ -11,7 +13,7 @@ This is PrompTugal.news, with the latest from Portugal, for Sunday the twenty-ni
   (source: https://promptugal.news/about/)
 
 [1 · 29 NOV]
-Portugal's bid for an EU AI gigafactory. In June, the government said Portugal would join an Iberian bid.
+Portugal's bid for an EU AI gigafactory. Europe will support up to seven. In June, the government said Portugal would join an Iberian bid. Portugal's share may reach two hundred million.
   (source: https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html)
 The EuroHPC call closed on the twelfth of November, and a decision is expected in early 2027.
   (source: same)
