@@ -1,0 +1,138 @@
+{
+ "about": "The sprint backlog of the SSC folk heritage film cell, kept by the film lead. Status: backlog, ready, in-progress, review, done, blocked.",
+ "sprint": {
+  "id": "S1",
+  "goal": "A first voiced version (v0.1, then v0.2 after one round) for Dinis Cruz, made by the studio's full workflow.",
+  "started": "2026-11-29T16:24Z"
+ },
+ "items": [
+  {
+   "id": "B1",
+   "title": "Brief written and signed off by the cell",
+   "where": "brief.md",
+   "owner": "c.productions-ssc",
+   "status": "in-progress",
+   "done_when": "Signed off by design.c, the journalist and c.maestro, then Dinis"
+  },
+  {
+   "id": "B2",
+   "title": "Treatment: script, storyboard and sources, signed off",
+   "where": "treatment.md",
+   "owner": "c.productions-ssc",
+   "status": "ready",
+   "done_when": "Every line sourced; card rules kept; signed off"
+  },
+  {
+   "id": "B3",
+   "title": "Scene: cover and close (ssc-open)",
+   "where": "lab/ssc-open",
+   "owner": "scene-smith",
+   "status": "backlog",
+   "done_when": "Both formats; frames looked at; no Math.random, Date or fetch"
+  },
+  {
+   "id": "B4",
+   "title": "Scene: the bena and Kushan Gaan (ssc-bena)",
+   "where": "lab/ssc-bena",
+   "owner": "scene-smith",
+   "status": "backlog",
+   "done_when": "Performers as lights; labels readable at phone size"
+  },
+  {
+   "id": "B5",
+   "title": "Scene: Oi Nitom across the fields (ssc-fields)",
+   "where": "lab/ssc-fields",
+   "owner": "scene-smith",
+   "status": "backlog",
+   "done_when": "No ritual elements; February sowing shown"
+  },
+  {
+   "id": "B6",
+   "title": "Voice v0.1 through _build/voice.py",
+   "where": "v0.1/audio",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Labelled made by AI; 60 to 90 s"
+  },
+  {
+   "id": "B7",
+   "title": "Assemble v0.1 vertical and build the site",
+   "where": "v0.1/scenes.json",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Site check passes; 7 to 10 frames per block"
+  },
+  {
+   "id": "B8",
+   "title": "Screenshot round 1: cell, critic, synthetic viewers",
+   "where": "v0.1/reviews",
+   "owner": "cell",
+   "status": "backlog",
+   "done_when": "Notes per frame recorded; answered"
+  },
+  {
+   "id": "B9",
+   "title": "Design pass by design.c",
+   "where": "design.md",
+   "owner": "design.c",
+   "status": "backlog",
+   "done_when": "Notes applied or answered"
+  },
+  {
+   "id": "B10",
+   "title": "v0.2 from the round's notes",
+   "where": "v0.2",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Cell signs off"
+  },
+  {
+   "id": "B11",
+   "title": "Landscape cut 1280x720",
+   "where": "v0.2-horizontal",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Frames round passes"
+  },
+  {
+   "id": "B12",
+   "title": "Pronunciation check by the requester or his adviser",
+   "where": "pronunciation.md",
+   "owner": "requester",
+   "status": "blocked",
+   "done_when": "Every name checked; say fields set; re-voiced"
+  },
+  {
+   "id": "B13",
+   "title": "Definition of done check",
+   "where": "done.md",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Sources, honesty, privacy, readability, files under 2 MB"
+  },
+  {
+   "id": "B14",
+   "title": "Render MP4 and send to Dinis through SG/Send",
+   "where": "release",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "Dinis's recording received through SG/Send"
+  },
+  {
+   "id": "B15",
+   "title": "Move the cell to the cell repository with FORKING.md",
+   "where": "AgileCell__Video__SSC-Folk-Heritage",
+   "owner": "c.productions-ssc",
+   "status": "blocked",
+   "done_when": "Repository exists (factory.c); nothing depends on our secrets"
+  },
+  {
+   "id": "B16",
+   "title": "Final video as a GitHub Release of the cell repository",
+   "where": "release",
+   "owner": "c.productions-ssc",
+   "status": "backlog",
+   "done_when": "After Dinis's approval"
+  }
+ ]
+}

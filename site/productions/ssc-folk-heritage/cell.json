@@ -1,0 +1,46 @@
+{
+ "id": "ssc-folk-heritage",
+ "kind": "video",
+ "title": "SSC folk heritage: one string, many fields",
+ "lead": {
+  "agent": "c.productions-ssc@SovereignWebsite.dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwERF3ZpzbbNYGxc5CS"
+ },
+ "started_by": "c.maestro (session_01Kw9UwFDsi8PmWGkdb1cMWG) at Dinis Cruz's word, 29 Nov 2026",
+ "owner": "Dinis Cruz, until the cell is handed to the requester's account",
+ "members": [
+  {
+   "role": "Owner, approves",
+   "who": "Dinis Cruz"
+  },
+  {
+   "role": "Big picture, reviews",
+   "who": "c.maestro"
+  },
+  {
+   "role": "Paths and claims",
+   "who": "conductor.c"
+  },
+  {
+   "role": "Designer, always",
+   "who": "design.c"
+  },
+  {
+   "role": "Words",
+   "who": "the journalist (borrowed)"
+  },
+  {
+   "role": "Developer, scene-smiths, critic, synthetic viewers",
+   "who": "sub-agents of the film lead"
+  },
+  {
+   "role": "Repository",
+   "who": "factory.c"
+  }
+ ],
+ "repository": {
+  "planned": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+  "site": "ssc-folk-heritage.video.cells.sovereignweb.site",
+  "until_then": "Site__Agent__Studio, branch work/c.productions-ssc, site/productions/ssc-folk-heritage/"
+ }
+}

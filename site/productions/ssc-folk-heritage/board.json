@@ -1,0 +1,35 @@
+{
+ "about": "Kanban board of sprint S1, made from backlog.json by the film lead.",
+ "updated": "2026-11-29T16:50Z",
+ "columns": {
+  "backlog": [
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B9",
+   "B10",
+   "B11",
+   "B13",
+   "B14",
+   "B16"
+  ],
+  "ready": [
+   "B2"
+  ],
+  "in-progress": [
+   "B1"
+  ],
+  "review": [],
+  "done": [],
+  "blocked": [
+   "B12",
+   "B15"
+  ]
+ },
+ "wip_limit": {
+  "in-progress": 3
+ }
+}
