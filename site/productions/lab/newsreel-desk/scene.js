@@ -1,5 +1,5 @@
 // The desk, mock-up 1 of the PrompTugal.news newsreel (setting A): a cover, the ident and story 1, 20 seconds. v0.2.
-// [0,0.5] the cover, held still: "The EU will back up to 7 AI gigafactories" over seven slots, one aimed at by an amber
+// [0,0.5] the cover, held still: "EU to back up to 7 AI gigafactories" over seven slots, one aimed at by an amber
 // "Iberian bid" chip; the bug and the AI label. [0.5,0.8] one amber bar wipes it into the ident.
 // [0.8,2.6] the ident: the mark lands, "The latest · Sunday 29 November 2026", the studio lights come up while the
 // synthetic presenter straightens his tie, the wall switches on, the mark settles into its corner. [2.6,2.9] the wipe.
@@ -40,7 +40,7 @@ const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the l
 const AI_LABEL = 'synthetic presenter · voice made by AI';
 const LIB_LABEL = '1 ' + LABEL + ' · made by code, no real person';   // the library's own corner label, kept
 const CLOCK = 'LISBON 13:00 · LONDON 13:00';
-const COVER = 'The EU will back up to 7 AI gigafactories';
+const COVER = 'EU to back up to 7 AI gigafactories';
 const STAKES = {
   head: 'Up to 7 AI gigafactories for the EU', bid: 'Iberian bid: Portugal and Spain',
   money: 'Portugal: up to €200 million in computing time, matched by EuroHPC',
@@ -305,7 +305,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   function cover(W, H, P) {
     const C = P.cover;
-    hud.fillStyle = 'rgba(11,20,32,0.9)'; hud.fillRect(0, 0, W, H);
+    hud.fillStyle = 'rgba(11,20,32,0.95)'; hud.fillRect(0, 0, W, H);
     const g = hud.createRadialGradient(W / 2, C.y + C.h * 0.55, 20, W / 2, C.y + C.h * 0.55, C.w * 0.8); g.addColorStop(0, 'rgba(255,200,87,0.10)'); g.addColorStop(1, 'rgba(255,200,87,0)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
     const lines = wrap(COVER, C.headS, 800, C.w); let y = C.y + C.headS;
     for (const l of lines) { txt(l, W / 2, y, C.headS, 800, INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; }
@@ -407,7 +407,7 @@ export async function create({ canvas, THREE, reduced }) {
     land: { portrait: false, m: 40, bugY: 68, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 58, markS: 92, markY: 330, lineS: 30,
       tickH: 50, tickS: 26, crawl: 80, ltBottom: 612, ltS: 34, lt2S: 26,
       panel: { x: 40, y: 136, w: 720, h: 294 }, headS: 30, slotH: 40, chipS: 24, bodyS: 26, noteS: 24, srcS: 26, gaps: [12, 12, 8, 1.1, 1.2],
-      cover: { x: 352, y: 150, w: 576, h: 410, headS: 52, slotH: 96, chipS: 30, gap: 40, markS: 30 } },
+      cover: { x: 352, y: 150, w: 576, h: 410, headS: 52, slotH: 80, chipS: 30, gap: 30, markS: 30 } },
     port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 176, markS: 70, markY: 820, lineS: 28,
       tickH: 64, tickS: 26, crawl: 80, ltBottom: 1090, ltS: 34, lt2S: 26,
       panel: { x: 32, y: 214, w: 656, h: 420 }, headS: 30, slotH: 80, chipS: 26, bodyS: 28, noteS: 26, srcS: 26, gaps: [20, 22, 16, 1.2, 1.3],
