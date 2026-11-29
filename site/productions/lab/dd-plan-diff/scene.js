@@ -61,23 +61,23 @@ const outBack = (x) => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.
 const PW = 7.0, PH = 4.4, LH = 0.6, FS = 0.32, RW = 6.3;
 const LAYOUT = {
   land: {
-    win: [0.15, 0.3, 15.9, 8.2], header: [-7.3, 3.0], panes: [[-3.65, 0.2], [3.95, 0.2]], button: [6.6, -2.9], bw: 2.4, result: [-7.3, -2.9], wrap: false,
+    win: [0.15, 0.6, 15.9, 7.6], header: [-7.3, 2.9], panes: [[-3.65, 0.2], [3.95, 0.2]], button: [6.6, -2.75], bw: 2.4, result: [-7.3, -2.75], wrap: false,
     role: [12.2, 0.3], roleWH: [4.4, 3.0], label: [12.2, 2.45], out: [[8.3, 0.9], [9.85, 0.9]], back: [[9.85, -0.3], [8.3, -0.3]], vertical: false,
-    cursor: [[8.6, -1.6], [6.85, -3.08]],
-    shots: { wide: [3.0, 0.3, 23.2, 10.0], pane: [0.15, 0.0, 14.8, 6.6], read: [3.6, 0.4, 22.0, 8.6] },
+    cursor: [[8.6, -1.45], [6.85, -2.93]],
+    shots: { wide: [3.0, 0.3, 23.2, 10.0], pane: [0.15, -0.02, 14.8, 6.35], read: [3.6, 0.4, 22.0, 8.6] },
   },
   port: {
-    win: [0, 1.55, 7.9, 14.1], header: [-3.55, 7.2], panes: [[0, 4.4], [0, -0.6]], button: [2.45, -3.6], bw: 2.4, result: [-3.55, -4.35], wrap: true,
+    win: [0, 2.2, 7.9, 12.8], header: [-3.55, 7.2], panes: [[0, 4.4], [0, -0.6]], button: [2.45, -3.6], bw: 2.4, result: [-3.55, -3.45], wrap: true, btnGoes: true,
     role: [0, 11.55], roleWH: [4.4, 3.0], label: [0, 13.6], out: [[-0.55, 8.75], [-0.55, 9.95]], back: [[0.55, 9.95], [0.55, 8.75]], vertical: true,
     cursor: [[3.4, -5.0], [2.7, -3.78]],
-    shots: { wide: [0, 4.0, 9.2, 19.0], pane: [0, 0.95, 8.4, 13.3], read: [0, 6.45, 8.4, 14.8] },
+    shots: { wide: [0, 4.0, 9.2, 19.0], pane: [0, 1.75, 8.4, 11.8], read: [0, 6.45, 8.4, 14.8] },
   },
 };
 // How much each part is in focus in each shot (non-targets fade to 25%).
 const FOCUS = {
-  wide: { chrome: 1, bar: 1, now: 1, after: 1, btn: 1, role: 1, read: 1 },
-  pane: { chrome: 1, bar: 0, now: 1, after: 1, btn: 1, role: 0.25, read: 0.25 },
-  read: { chrome: 0.25, bar: 0.25, now: 1, after: 0.25, btn: 0.25, role: 1, read: 1 },
+  wide: { chrome: 1, bar: 1, code: 1, now: 1, after: 1, btn: 1, role: 1, read: 1 },
+  pane: { chrome: 1, bar: 0, code: 1, now: 1, after: 1, btn: 1, role: 0.25, read: 0.25 },
+  read: { chrome: 0.25, bar: 0.25, code: 0.12, now: 1, after: 0.25, btn: 0.25, role: 1, read: 1 },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -157,15 +157,15 @@ export async function create({ canvas, THREE, reduced }) {
         [0.45, 0.75, 1.05].forEach((x) => p.circle(x, 0.47, 0.08, { stroke: 'rgba(244,241,232,0.55)', lw: 0.03 }));
         p.text(P.page, 1.45, 0.48, { size: 0.4, weight: 600 });
       }, root); }
-    const hw = measure(P.planTitle, 0.44, { weight: 600 }) + 0.3;
-    o.header = block(hw, 0.7, K, (p) => p.text(P.planTitle, 0.05, 0.36, { size: 0.44, weight: 600 }), root); o.headerW = hw;
+    const hw = measure(P.planTitle, 0.5, { weight: 600 }) + 0.3;
+    o.header = block(hw, 0.7, K, (p) => p.text(P.planTitle, 0.05, 0.36, { size: 0.5, weight: 600 }), root); o.headerW = hw;
     // the two panes: outline, heading, a rule under it
     o.panes = P.paneTitles.map((title) => block(PW + 0.2, PH + 0.2, K, (p) => {
       p.rr(0.1, 0.1, PW, PH, 0.12, { stroke: C.ink, lw: 0.04 });
-      p.text(title, 0.45, 0.6, { size: 0.42, weight: 600 });
+      p.text(title, 0.45, 0.6, { size: 0.47, weight: 600 });
       p.line([[0.1, 1.05], [PW + 0.1, 1.05]], { stroke: 'rgba(244,241,232,0.35)', lw: 0.03 });
     }, root));
-    o.titleW = P.paneTitles.map((s) => measure(s, 0.42, { weight: 600 }));
+    o.titleW = P.paneTitles.map((s) => measure(s, 0.47, { weight: 600 }));
     // "what you were shown": a dashed teal outline round the Now pane while the role is read again
     o.nowFill = block(PW, PH, 30, (p, w, h) => p.rr(0, 0, w, h, 0.12, { fill: 'rgba(95,208,197,0.12)' }), root);
     o.nowRing = block(PW + 0.5, PH + 0.5, 60, (p) => p.rr(0.1, 0.1, PW + 0.3, PH + 0.3, 0.2, { stroke: C.teal, lw: 0.05, dash: [0.18, 0.13] }), root);
@@ -194,7 +194,7 @@ export async function create({ canvas, THREE, reduced }) {
     o.role = block(rw + 0.2, rh + 0.2, K, (p) => {
       p.rr(0.1, 0.1, rw, rh, 0.14, { stroke: C.teal, lw: 0.045, dash: [0.16, 0.12], fill: 'rgba(95,208,197,0.08)' });
       p.text(P.role, 0.4, 0.62, { size: 0.5, weight: 600 });
-      p.text(P.roleWorld, rw - 0.2, 0.62, { size: 0.34, weight: 600, color: C.teal, align: 'right' });
+      p.text(P.roleWorld, rw - 0.2, 0.62, { size: 0.46, weight: 600, color: C.teal, align: 'right' });
       mini.forEach(([x, y, l], i) => { if (i !== 0) p.line([[0.1 + x, y], [0.1 + x + l, y]], { stroke: 'rgba(244,241,232,0.5)', lw: 0.05 }); });
     }, root);
     o.roleLit = block(rw + 0.2, rh + 0.2, 40, (p) => p.rr(0.1, 0.1, rw, rh, 0.14, { fill: 'rgba(95,208,197,0.1)' }), root);
@@ -236,7 +236,7 @@ export async function create({ canvas, THREE, reduced }) {
   // ---- one continuous camera: in to the panes, wider for the read, back in for the landing ----
   const KEYS = [[0, 'wide'], [T.zoom[0], 'wide'], [T.zoom[1], 'pane'], [T.readCam[0], 'pane'], [T.readCam[1], 'read'], [T.backCam[0], 'read'], [T.backCam[1], 'pane']];
   // The box sits between the badge row (top) and the caption band (bottom 15%).
-  const band = (w, h) => { const top = 0.05 * h + 56 * Math.min(w, h) / 720; return [top, 0.85 * h - top]; };
+  const band = (w, h) => { const top = 0.05 * h + 56 * Math.min(w, h) / 720; return [top, 0.8 * h - top]; }; // bottom 20% clear: captions sit at 78%
   const fit = (b, w, h) => Math.min((w * 0.9) / b[2], band(w, h)[1] / b[3]);
 
   function draw(t, w, h) {
@@ -254,31 +254,32 @@ export async function create({ canvas, THREE, reduced }) {
     const [wx, wy, , wh] = L.win; show(o.win, wx, wy, F.chrome); show(o.bar, wx, wy + wh / 2 + 0.1 - 0.5, F.chrome * F.bar);
     show(o.header, L.header[0] + o.headerW / 2, L.header[1], F.chrome);
     const settle = win(t, T.settle, 0.4), roleT = win(t, T.roleTakes, 0.4);
-    const paneF = [F.now, F.after * (1 - 0.55 * settle)];
+    const paneF = [F.now, F.after * (1 - 0.55 * settle)], codeF = [F.now * F.code, paneF[1] * F.code];
     o.panes.forEach((m, j) => show(m, L.panes[j][0], L.panes[j][1], paneF[j]));
     const rowAt = (j, r) => { const [px, py] = L.panes[j]; return [px - PW / 2 + 0.6 + RW / 2, py + PH / 2 - 1.42 - r * LH]; };
     const glyphX = (j) => L.panes[j][0] - PW / 2 + 0.34;
     // context rows draw on, both panes together
     o.rows.forEach((pair, r) => { if (!pair) return; const kr = win(t, T.rows + T.rowStep * r, T.rowDur);
-      pair.forEach((m, j) => { const [x, y] = rowAt(j, r); wipe(m, x, y, paneF[j], kr); }); });
+      pair.forEach((m, j) => { const [x, y] = rowAt(j, r); wipe(m, x, y, codeF[j], kr); }); });
     // the removed line: drawn with the rest, then struck, dimmed to 45%, "-"; gone once the new line lands
     const kRem = win(t, T.rows + T.rowStep * changeRow, T.rowDur), kS = win(t, T.strike, 0.5), gone = 1 - win(t, T.fly + 0.1, 0.35);
-    { const [x, y] = rowAt(0, changeRow); wipe(o.removed, x, y, F.now * mix(1, 0.45, kS) * gone, kRem);
-      wipe(o.strike, x - RW / 2 + o.strikeX, y - 0.01, F.now * gone, kS); show(o.minus, glyphX(0), y, F.now * win(t, T.strike, 0.25) * gone); }
+    { const [x, y] = rowAt(0, changeRow); wipe(o.removed, x, y, codeF[0] * mix(1, 0.45, kS) * gone, kRem);
+      wipe(o.strike, x - RW / 2 + o.strikeX, y - 0.01, codeF[0] * gone, kS); show(o.minus, glyphX(0), y, codeF[0] * win(t, T.strike, 0.25) * gone); }
     // the added line: rule grows, band, "+", the text draws on
     const placeAdd = (a, x, y, op, kRule, kText, plusOp, bandOp, s = 1) => {
       wipe(a.rule, x - RW / 2 - 0.62 + 0.06, y, op, kRule, 't'); show(a.band, x - RW / 2 - 0.5 + (PW - 0.2) / 2, y, op * bandOp);
       show(a.plus, x - RW / 2 - 0.26, y, op * plusOp); wipe(a.text, x, y, op, kText); };
     { const [x, y] = rowAt(1, changeRow), kR = win(t, T.added, 0.3);
-      placeAdd(o.add, x, y, paneF[1], kR, win(t, T.added + 0.15, 0.6), lin(t, T.added, 0.2), kR); }
+      placeAdd(o.add, x, y, codeF[1], kR, win(t, T.added + 0.15, 0.6), lin(t, T.added, 0.2), kR); }
     // the landing: a copy of the new line crosses into Now and becomes the state
     { const kf = cubic(lin(t, T.fly, T.flyDur)), [x0, y0] = rowAt(1, changeRow), [x1, y1] = rowAt(0, changeRow);
       const arc = Math.sin(Math.PI * kf) * (portrait ? 0.9 : 0), x = mix(x0, x1, kf) + (portrait ? arc : 0), y = mix(y0, y1, kf) + (portrait ? 0 : arc);
-      const op = t >= T.fly ? F.now * clamp(lin(t, T.fly, 0.08) + 0) : 0, done = win(t, T.settle, 0.4);
+      const op = t >= T.fly ? codeF[0] * clamp(lin(t, T.fly, 0.08) + 0) : 0, done = win(t, T.settle, 0.4);
       placeAdd(o.fly, x, y, op, 1, 1, 1 - done, 1 - 0.4 * done); }
     // Approve: the cursor arrives, presses; the button rests once the change has landed
     const [bx, by] = L.button, press = lin(t, T.press, 0.08) * (1 - lin(t, T.release, 0.15)) , held = lin(t, T.press, 0.08) * (1 - win(t, T.settle, 0.4));
-    show(o.btn, bx, by, F.btn * (1 - 0.6 * settle) * win(t, T.rows, 0.4), 1 - 0.04 * press); show(o.btnLit, bx, by, F.btn * held, 1 - 0.04 * press);
+    const btnGone = L.btnGoes ? 1 - win(t, T.result - 0.4, 0.4) : 1;
+    show(o.btn, bx, by, F.btn * btnGone * (1 - 0.6 * settle) * win(t, T.rows, 0.4), 1 - 0.04 * press); show(o.btnLit, bx, by, F.btn * held, 1 - 0.04 * press);
     const kc = cubic(lin(t, T.cursorIn, T.cursorAt - T.cursorIn)), [c0, c1] = L.cursor, cOp = lin(t, T.cursorIn, 0.2) * (1 - lin(t, T.readCam[0] + 0.2, 0.4));
     show(o.cursor, mix(c0[0], c1[0], kc) + 0.31, mix(c0[1], c1[1], kc) - 0.43, cOp * F.btn, 1 - 0.1 * press);
     const kr = lin(t, T.press, 0.55); show(o.ripple, c1[0], c1[1], kr > 0 && kr < 1 ? 0.6 * (1 - kr) * F.btn : 0, 0.3 + 0.9 * kr);
