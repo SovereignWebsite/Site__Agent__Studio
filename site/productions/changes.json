@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "878470e",
+   "date_utc": "2026-11-29 19:32",
+   "what": "productions: Sovereign Web Studio's Production Office, its seats and start prompts",
+   "detail": "From Dinis Cruz's words in c.productions's session, 29 Nov: the Production Office\ncell (AgileCell__Studio__Production-Office), seats as Site__Agent__<Seat>\nrepositories (creative director, head of production, studio manager, art\ndirector, story editor, distribution, finance, audience panel), Sonnet for\nthe studio manager and audience panel."
+  },
+  {
    "commit": "a37e8bf",
    "date_utc": "2026-11-29 19:22",
    "what": "pipeline: Session Refresh case study in its cell repository",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 12:47",
    "what": "Higgsfield showreel v0.4: 42 review frames from the player",
    "detail": ""
-  },
-  {
-   "commit": "fed2cb0",
-   "date_utc": "2026-11-29 12:46",
-   "what": "Higgsfield showreel v0.4: voiced, built (2 min 16 s, vertical)",
-   "detail": "Voice made by AI (Mistral voxtral-mini-tts-3, voice_3150, speed 1.3);\neach block at least its scene's length so the results play in action\nrather than at speed; 136.3 s. Cover block first (the payoff at t = 0)."
   }
  ]
 }

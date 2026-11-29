@@ -30,6 +30,7 @@ Written at the hand-over of 28 Nov 2026, for the successor. These are the things
 - The browser side is `assets/lane.js`; grants and replies are sealed with ECDH P-256, HKDF info `ws-ecies-1`, AES-GCM; a grant is signed with the agent's ECDSA key over `epk.iv.ct`.
 
 ## What Dinis has asked for, more than once
+- When pointing him to another agent, paste its full link (https://claude.ai/code/session_...), not only its name or id, so he can open it (29 Nov 2026).
 - A picture, not a list: do the data analysis first, then draw it.
 - Storyboard before scenes. Each scene must say something with its words removed.
 - QR codes, not text to copy. Voice input. One page where he can see everything and comment per scene.
