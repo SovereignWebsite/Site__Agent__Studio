@@ -59,11 +59,11 @@ const LAY = {
 // labels (landscape); bracket: x of the 560 bracket in the block's left margin; q: the "?" battery (centre, body size,
 // words' top-left, type size, line gap); drawn: the "Drawn by code" lines' type size and gap.
   port: { block: [49, 246], hero: [0, 53], start: [230, 600], top: [49, 128], head: 68, labs: [[76, 'largest model measured: about 2,600', 28, 700]], tag: 'below',
-    small: [470, 696], smallLines: 4, keep: [0, 0, 720, 242], rule: 240, bracket: 38, half: 60, tagEnd: [42, -30.5], drawn: [30, 34],
-    q: { c: [54, 792], b: [40, 28], txt: [96, 776], size: 24, gap: 26 } },
+    small: [470, 696], smallLines: 4, keep: [0, 0, 720, 242], rule: 240, bracket: 38, half: 60, tagEnd: [42, -30.5], drawn: [28, 34],
+    q: { c: [54, 792], b: [44, 30], txt: [96, 776], size: 24, gap: 26 } },
   land: { block: [64, 40], hero: [54, 36], start: [880, 380], top: [760, 40], head: 72, labs: [[92, 'largest model measured:', 32, 400], [130, 'about 2,600 charges', 32, 700]], tag: 'right',
-    small: [760, 190], smallLines: 2, keep: [748, 0, 1280, 290], leader: [692, 149, 748], bracket: 52, half: 80, tagEnd: [0, -50.5], drawn: [32, 40],
-    q: { c: [717, 450], b: [40, 28], txt: [761, 430], size: 30, gap: 36 } },
+    small: [760, 222], smallLines: 2, keep: [748, 0, 1280, 290], leader: [692, 149, 748], bracket: 52, half: 80, tagEnd: [0, -50.5], drawn: [32, 40],
+    q: { c: [717, 452], b: [44, 30], txt: [761, 430], size: 30, gap: 36 } },
 };
 
 const T_DRAW = [-0.45, 0.9], T_NUB = 1.0, T_FILL = [1.05, 1.45], T_HALF = 1.45;   // the outline is a third drawn at t = 0
@@ -258,7 +258,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.strokeStyle = C.slate; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); let left = per * f, px = x0 + 1, py = y0 + 1; g.moveTo(px, py);
       for (const [dx, dy] of [[b[0] - 2, 0], [0, b[1] - 2], [2 - b[0], 0], [0, 2 - b[1]]]) { const len = Math.abs(dx + dy), u = Math.min(1, left / len); px += dx * u; py += dy * u; g.lineTo(px, py); left -= len; if (left <= 0) break; }
       g.stroke(); g.setLineDash([]);
-      if (f >= 1) { g.fillStyle = C.slate; g.fillRect(x0 + b[0], y0 + Math.round(b[1] * 0.3), 4, Math.round(b[1] * 0.4)); text('?', c[0] - 2, y0 + Math.round(b[1] / 2), { size: 22, weight: 700, color: C.slate, align: 'center', base: 'middle' }); }
+      if (f >= 1) { g.fillStyle = C.slate; g.fillRect(x0 + b[0], y0 + Math.round(b[1] * 0.3), 4, Math.round(b[1] * 0.4)); text('?', c[0] - 2, y0 + Math.round(b[1] / 2), { size: 24, weight: 700, color: C.slate, align: 'center', base: 'middle' }); }
       if (qs >= 6) {
         const lines = [['+ the AI that wrote the code:', 400], ['not measured yet', 700]], k = Math.min(2, Math.floor((qs - 6) / 3) + 1);
         for (let i = 0; i < k; i++) text(lines[i][0], txt[0], txt[1] + i * gap, { size, weight: lines[i][1] });

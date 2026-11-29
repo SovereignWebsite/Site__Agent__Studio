@@ -39,6 +39,8 @@ export const VERSIONS = [
   { production: 'social-posting', short: 'Publish', version: 'v0.3', seconds: 90.61 },
   { production: 'social-posting', short: 'Publish', version: 'v0.4', seconds: 90.68, kept: true },
 ];
+// "production" and "short" are kept for the record; the scene draws only "version". The energy below is no longer drawn in
+// beat 4 (v0.3: it moved to beat 5, notai-batteries, which computes its own); kept here for the record.
 // Energy per second of generated video: Hugging Face measured about 109 Wh for one 5.4-second clip with the largest open
 // model it tested (https://huggingface.co/blog/jdelavande/text-to-video-energy-cost). An estimate, not a measurement of ours.
 export const WH_PER_CLIP = 109, CLIP_SECONDS = 5.4;
