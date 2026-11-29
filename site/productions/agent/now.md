@@ -75,6 +75,15 @@ A helper session, c.productions-agile, was started at Dinis's word to finish the
 - From Dinis via conductor.c: successors and helpers start on Opus.
 - accountant.c's +24 h reading of this session is due about 02:40 UTC 29 Nov: the successor pings it.
 
+## Added at 01:00 UTC, 29 Nov (last before hand-over)
+- The refresh film: Dinis gave his reactions to v0.6 in this session (notes on v0.6 and v0.7, then "version 8 is perfect" apart from the voice timing, fixed). v0.8 is published in both cuts. Nothing owed.
+- "We use AI to write the film" (build-not-run, helper c.productions-build, session_01Kw9UwDu83x8ZdhS4rPSBrh): v0.3 recorded by Dinis and posted 29 Nov 00:37 UTC on four channels; v0.4 fixes his iPad findings and waits for his recording. When it comes: fetch, check, vault, replace the files in build-not-run/media/ (remux with ffmpeg -c copy -movflags +faststart so browsers read the length) and give instagram.c the v0.4 hashes.
+- Embed player: productions/embed/?film=<id>&cut=horizontal|vertical, one inline page with a plain <video>, for iframes sandboxed with allow-scripts only (origin null). Films are listed inside the page; add new ones there.
+- Guide: guides/how-to-brief-a-film.md (what a brief holds, the treatment with screenplay and text storyboard, the rounds, the film cell).
+- New film cell c.productions-social (session_01Kw9UwE5jHWPQDPK2xpyU7R): a film on how we post to social media. Plan: plans/2026-11-29-social-posting-film-cell.md. Journalist: journalist@newsroom (session_01Kw9UwEhox7aFQtXsNDZr1t); c.maestro reviews; instagram.c is media desk and domain expert.
+- Agile Cells: Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (landscape), on Dinis's yes in instagram.c's session; add the live links to agile-cells/production.json.
+- Player: on the last frame of a safe_area film the label pill touches the top of the words band; lift it a little next time.
+
 ## Next, in the order I would do it
 1. Agile Cells v0.6 sign-off, then its MP4 via Record and send; a vertical cut with safe_area when Dinis asks.
 2. Add to `session-refresh/document.json`: conductor.c's own refresh of 28 Nov (601,347 tokens at hand-over, about 5.4 days, its restart note of about 1,100 words; Dinis's standing rule that conductors and maestros refresh without asking, and his title rule "[being refreshed]" then "[archived]"), and this session's measured numbers from accountant.c a day after the hand-over.
