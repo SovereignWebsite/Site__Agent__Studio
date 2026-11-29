@@ -229,8 +229,8 @@ export async function create({ canvas, THREE, reduced }) {
     const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }))); sp.renderOrder = 20; scene.add(sp);
     return { sp, w: w / S, h: cv.height / S }; };
   // readable at phone size: each value once, large, in a band near the top; then a short tag over its lamp
-  const labs = STORY.values.map((v) => ({ over: label([v.over], 34, 700), under: label(['over ' + v.under], 28, 450), tag: label([v.tag], 24, 600) }));
-  const cap = label([STORY.caption], 26, 500), names = STORY.cell.map((n) => label([n], 26, 550));
+  const labs = STORY.values.map((v) => ({ over: label([v.over], 34, 700), under: label(['over ' + v.under], 28, 450), tag: label([v.tag], 30, 650) }));
+  const cap = label([STORY.caption], 32, 550), names = STORY.cell.map((n) => label([n], 26, 550));
   const WORDS = ['brief', 'facts', 'notes', 'sign-off'], wordPool = {}; for (const wd of WORDS) wordPool[wd] = [0, 1, 2].map(() => label([wd], 28, 650));
   const dLabs = STORY.dinis.map((x) => label([x], 28, 700)), framesLab = label([STORY.review.label], 28, 700);
   const vLabs = [label([STORY.change.from], 30, 750), label([STORY.change.to], 30, 750)], clkLabs = STORY.change.clock.map((x) => label([x], 28, 650));
@@ -299,7 +299,8 @@ export async function create({ canvas, THREE, reduced }) {
     lampPos.forEach((p, i) => { const lp = lamps[i], I = lit[i], fo = focus[i];
       lp.shade.position.copy(p).add(V(0, 0.16, 0)); lp.bulb.m.position.copy(p);
       lp.bulb.U.uI.value = 0.22 + 1.1 * I + 0.6 * flash[i]; lp.bulb.h.position.copy(p); lp.bulb.h.scale.setScalar(0.5 + 1.3 * I * (0.7 + 0.3 * fo) + 1.0 * flash[i]); lp.bulb.h.material.opacity = 0.15 + 0.85 * I;
-      line(p.clone().add(V(0, 0.28, 0)), p.clone().add(V(0, 14, 0)), INK, 0.22);
+      { const ly0 = p.clone().sub(target).dot(Up) / ppx, stop = H * (1 - L.f) / ppx - 196, len = Math.max(0.3, (stop - ly0) * ppx / Math.cos(EL)), a0 = p.clone().add(V(0, 0.28, 0));
+        for (let j = 0; j < 6; j++) { const u0 = j / 6, u1 = (j + 1) / 6; line(a0.clone().add(V(0, len * u0, 0)), a0.clone().add(V(0, len * u1, 0)), INK, 0.22 * (1 - sstep((u0 - 0.45) / 0.55))); } }
       const pool = V(p.x * 0.62, TT, p.z * 0.62).addScaledVector(Dn, 0.3), dv = p.clone().sub(pool), len = dv.length();
       lp.beam.position.copy(p); lp.beam.quaternion.setFromUnitVectors(V(0, 1, 0), dv.normalize()); const rad = 0.62 + 0.15 * fo; lp.beam.scale.set(rad, len, rad);
       lp.BU.uI.value = I * (0.35 + 0.65 * fo + 0.6 * flash[i]) * (1 - 0.25 * calm) + 0.12 * calm;
@@ -307,12 +308,12 @@ export async function create({ canvas, THREE, reduced }) {
       // the band: the value in full as its lamp lights, held through its beat, then shrinking into a tag over the lamp
       const lb = labs[i], bin = env(t, OLDB[i][0], OLDB[i][0] + 0.35), bout = i < 3 ? env(t, OLDB[i][1], OLDB[i][1] + 0.5) : 0, topPx = H * (1 - L.f) / ppx;
       const tagDy = 26 + lb.tag.h / 2, lampPx = p.clone().sub(target), lx = lampPx.dot(R) / ppx, ly = lampPx.dot(Up) / ppx + tagDy;
-      const by1 = topPx - 104, by2 = topPx - 146, k = sstep(bout);
+      const by1 = topPx - 108, by2 = topPx - 150, k = sstep(bout);
       place(lb.over, target, bin * (1 - k), mixc(INK, [1.0, 0.88, 0.64], 0.5), lerp(0, lx, k), lerp(by1, ly, k), lerp(1, 0.7, k));
       place(lb.under, target, bin * (1 - k) * 0.9, [0.74, 0.8, 0.88], lerp(0, lx, k), lerp(by2, ly, k), lerp(1, 0.6, k));
       place(lb.tag, p, env(t, OLDB[i][1] + 0.25, OLDB[i][1] + 0.55) * (i < 3 ? 1 : 0), [1.0, 0.88, 0.64], 0, tagDy);
     });
-    place(cap, target, 0.9 * env(t, 0.3, 1.5), [0.82, 0.86, 0.9], 0, H * (1 - L.f) / ppx - 44);
+    place(cap, target, 0.9 * env(t, 0.3, 1.5), [0.82, 0.86, 0.9], 0, H * (1 - L.f) / ppx - 46);
 
     // 1. individuals and interactions: the real messages of this cell cross the table; the files serve from beneath
     const spread = env(t, 3.2, 4.3), cardBright = new Array(6).fill(0), used = {};
