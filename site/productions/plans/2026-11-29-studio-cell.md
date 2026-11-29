@@ -8,7 +8,7 @@ On 29 Nov the studio ran six film cells at once (social-posting, dev-debriefs, h
 ## What the cell owns
 1. **The shared files**: lab/scenes.json, productions.json, pipeline.json, changes.json and the generated pages. It merges the leads' entries, rebuilds on a clean checkout and pushes, so leads stop racing for them.
 2. **The pipeline page** (/productions/pipeline/): every film's stage, what waits on Dinis, published links (from instagram.c), kept current.
-3. **The gates before every push**: build.py on a clean checkout, tools/check.sh, the 500 KB size rule, the cover rule (guides/how-to-brief-a-film.md) checked on frame 0, the label and sources checks.
+3. **The gates before every push**: build.py on a clean checkout, tools/check.sh, the 500 KB size rule, no merge-conflict markers anywhere under site/ (two such pushes on 29 Nov), the cover rule (guides/how-to-brief-a-film.md) checked on frame 0, the label and sources checks.
 4. **The players**: assets/player2.js for new films with design.c's caption and label notes (agent/decisions.md, 29 Nov), the embed player, and the move of third-party libraries to the infrastructure team's host when it exists.
 5. **Hand-overs**: each film lead's now.md current; a weekly note for Dinis of what shipped, what is waiting and what each film cost (with accountant.c).
 
