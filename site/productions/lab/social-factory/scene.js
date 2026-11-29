@@ -23,9 +23,9 @@ const STORY = {
   lead: { label: 'Dinis', role: 'the one person, thinking across the cells' },
   members: ['producer agent', 'maestro', 'conductor', 'journalist', 'posting agent'], // the publishing cell's agents (not drawn as text)
   files: ['the film', 'the checks', 'the posts'], // the publishing cell's three stacks
-  growth: { forming: [0.4, 1.6, 3.0, 4.2], folding: [0.8, 2.4, 3.6], formingLate: [11.4, 12.3, 13.2] }, // cells that form and fold while we watch (start times)
+  growth: { first: { open: 0.3, fold: 0.5 }, forming: [1.8, 3.2, 4.4], folding: [2.6, 4.0], formingLate: [11.4, 12.3, 13.2] }, // cells that form and fold while we watch (start times)
   words: { voice: 'Voice made by AI', title: 'How we publish', end: 'How we publish \u00b7 Agile Cells', disclaimer: ['Not affiliated with or endorsed by', 'Instagram, LinkedIn or YouTube'] },
-  timing: { voice: [0, 4], title: [6.4, 10.9], end: [14.5, 17] },
+  timing: { voice: [0, 3.5], title: [6.4, 10.9], end: [14.5, 17] },
   sprint: { label: 'one sprint', film: [6.2, 7.0], ring: [6.6, 9.4], marks: ['instagram', 'linkedin', 'youtube'], out: [8.7, 9.0, 9.3] },
   close: { pullBack: [11.0, 14.4], calmFrom: 14.0 },
   end: { t: 17, still: 16.4 },
@@ -80,6 +80,10 @@ export async function create({ canvas, THREE, reduced }) {
     s.hk = 0.65 + 1.3 * (0.5 + 0.5 * Math.sin(s.x * 0.33 + 1.3) * Math.cos(s.z * 0.29 - 0.4)); }
   const pick = (pool, n) => { const out = []; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return out; };
   const pool = slots.map((s, i) => i).filter((i) => i !== hero && Math.abs(slots[i].q) + Math.abs(slots[i].r) > 1 && near(slots[i]) < 7.5);
+  // the first three seconds: one cell left of centre folds onto its files, one right of centre opens
+  const cand = slots.map((s, i) => i).filter((i) => i !== hero), nearest = (x, z) => cand.reduce((b, i) => (Math.hypot(slots[i].x - x, slots[i].z - z) < Math.hypot(slots[b].x - x, slots[b].z - z) ? i : b), cand[0]);
+  { const fi = nearest(-1.1, -0.6); if (pool.includes(fi)) pool.splice(pool.indexOf(fi), 1); Object.assign(slots[fi], { on: true, fold: STORY.growth.first.fold, sz: 1, hk: 1.2 });
+    const oi = nearest(2.0, -2.2); if (pool.includes(oi)) pool.splice(pool.indexOf(oi), 1); Object.assign(slots[oi], { on: true, form: STORY.growth.first.open, sz: 1, hk: 1.2 }); }
   STORY.growth.forming.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].form = ft; slots[i].sz = 1; });
   STORY.growth.folding.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].fold = ft; slots[i].sz = 1; });
   STORY.growth.formingLate.forEach((ft, j) => { const i = pick(pool, 1)[0]; slots[i].on = true; slots[i].form = ft; });
@@ -129,7 +133,7 @@ export async function create({ canvas, THREE, reduced }) {
         float f = fogK(vD); vec3 col = mix(farC, nearC, f);
         vec2 g = abs(fract(vW.xz / 1.0 + 0.5) - 0.5); float line = smoothstep(0.012, 0.0, min(g.x, g.y)) * 0.022 * f;
         col += vec3(0.6, 0.8, 0.9) * line;
-        float dd = length(vW.xz - uD.xz); col += vec3(1.0, 0.78, 0.34) * exp(-dd * dd / 2.2) * 0.07;
+        float dd = length(vW.xz - uD.xz); 
         float hd = length(vW.xz - uHero.xy); col += vec3(0.37, 0.82, 0.77) * exp(-hd * hd / 5.0) * 0.06 * uHero.w;
         col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0 / 255.0;
         gl_FragColor = vec4(col, 1.0); }` })));
@@ -189,9 +193,6 @@ export async function create({ canvas, THREE, reduced }) {
   const markAspect = { instagram: 1, linkedin: 1, youtube: 360 / 256 };
   const marks = STORY.sprint.marks.map((k) => { const m = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: markTex[k], transparent: true, depthTest: false, depthWrite: false, fog: false, opacity: 0 })));
     m.renderOrder = 9; scene.add(m); return { m, k }; });
-  const labelTex = tex(512, 128, (g, w, h) => { g.fillStyle = 'rgba(11, 20, 32, 0.72)'; rr(g, 96, 22, 320, 84, 42); g.fill(); g.strokeStyle = 'rgba(244, 241, 232, 0.35)'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#f4f1e8'; g.font = `500 46px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(STORY.sprint.label, w / 2, h / 2 + 2); });
-  const label = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false, depthWrite: false, fog: false, opacity: 0 })));
-  label.renderOrder = 9; scene.add(label);
 
   // the few words on screen: drawn in pixels over the frame by a second, flat camera
   const hud = new THREE.Scene(), hudCam = new THREE.OrthographicCamera(0, 720, 0, -1280, -1, 1);
@@ -201,8 +202,26 @@ export async function create({ canvas, THREE, reduced }) {
       g.fillStyle = `rgba(244, 241, 232, ${alpha})`; g.fillText(text, w / 2, hh / 2 + px * 0.08); });
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, opacity: 0 })));
     m.scale.set(cw / 2, ch / 2, 1); m.frustumCulled = false; hud.add(m); return m; };
-  const W = STORY.words, voiceP = plate(W.voice, 30, 500, 0.75), titleP = plate(W.title, 44, 600, 1), endP = plate(W.end, 48, 600, 1), discP = W.disclaimer.map((l) => plate(l, 34, 400, 0.9));
+  // every label is a pill: navy at 85%, a 1 px outline in the speaker's colour, Semibold ink text
+  const hudMesh = (tx, cw, ch) => { const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, opacity: 0 })));
+    m.scale.set(cw / 2, ch / 2, 1); m.frustumCulled = false; hud.add(m); return m; };
+  const pill = (text, px, outline, alpha = 1) => { const f = `600 ${px * 2}px ${FONT}`, c0 = document.createElement('canvas').getContext('2d'); c0.font = f;
+    const cw = Math.ceil(c0.measureText(text).width + px * 1.7) + 4, ch = Math.ceil(px * 2 * 1.7) + 4;
+    const tx = tex(cw, ch, (g, w, hh) => { g.fillStyle = 'rgba(11, 20, 32, 0.85)'; rr(g, 2, 2, w - 4, hh - 4, (hh - 4) / 2); g.fill(); g.strokeStyle = outline; g.lineWidth = 2; g.stroke();
+      g.font = f; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = `rgba(244, 241, 232, ${alpha})`; g.fillText(text, w / 2, hh / 2 + px * 0.08); });
+    const m = hudMesh(tx, cw, ch); m.userData.w = cw / 2; return m; };
+  const OUT_TEAL = 'rgba(95, 208, 197, 0.95)', OUT_INK = 'rgba(244, 241, 232, 0.45)';
+  const W = STORY.words, voiceP = pill(W.voice, 32, OUT_INK), titleP = pill(W.title, 44, OUT_INK), sprintP = pill(STORY.sprint.label, 30, OUT_TEAL);
+  const endP = plate(W.end, 48, 600, 1), discP = W.disclaimer.map((l) => plate(l, 34, 500, 0.75));
+  const band = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ color: 0x0b1420, transparent: true, opacity: 0, depthTest: false, depthWrite: false })));
+  band.frustumCulled = false; band.renderOrder = -1; hud.add(band);
+  // the platform marks, unaltered, each on its own small dark disc, named once under it
+  const discTex = tex(256, 256, (g) => { g.fillStyle = 'rgba(11, 20, 32, 0.9)'; g.beginPath(); g.arc(128, 128, 124, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(244, 241, 232, 0.25)'; g.lineWidth = 3; g.stroke(); });
+  const NAMES = { instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube' }, MARK_PX = 46;
+  const tiles = STORY.sprint.marks.map((k) => ({ disc: hudMesh(discTex, MARK_PX * 1.8 * 2, MARK_PX * 1.8 * 2), glyph: hudMesh(markTex[k], MARK_PX * markAspect[k] * 2, MARK_PX * 2), name: pill(NAMES[k], 26, OUT_INK) }));
   const place = (m, w, h, yk, op) => { m.position.set(Math.round(w / 2), -Math.round(h * yk), 0); m.material.opacity = op; m.visible = op > 0.004; };
+  const placeAt = (m, x, y, op) => { m.position.set(Math.round(x), -Math.round(y), 0); m.material.opacity = op; m.visible = op > 0.004; };
+  const toScreen = (x, y, z, w, h) => { V.set(x, y, z).project(camera); return [(V.x + 1) / 2 * w, (1 - V.y) / 2 * h]; };
 
   // a final soft overlay: vignette, and in the vertical cut a darker band under the captions
   const ovU = { uPortrait: { value: 1 }, uTop: { value: 0 }, uDim: { value: 0 }, uCardY: { value: 0.7 } };
@@ -286,8 +305,8 @@ export async function create({ canvas, THREE, reduced }) {
       o.u.uDash.value = 0; o.u.uHead.value = 0;
       if (t < s.form) { o.u.uProg.value = 1; o.u.uDash.value = 1; o.u.uI.value = 0.14; o.u.uCol.value.copy(cInk); o.m.position.y = 0.004; o.m.scale.set(s.sz, 1, s.sz); }
       else if (t < s.fold) { const prog = clamp((t - s.form) / 1.5); o.u.uProg.value = prog; o.u.uHead.value = prog < 0.999 ? 1 : 0; o.m.position.y = top + 0.006; o.m.scale.set(sxz, 1, sxz);
-        o.u.uCol.value.copy(cTeal).lerp(cInk, 0.45).lerp(cAmber, touch * 0.55); o.u.uI.value = (isHero ? 0.95 + 0.5 * zoom : 0.75) + touch * 0.9 + (prog < 0.999 ? 0.5 : 0);
-        if (prog < 0.999) { const hp = headAt(prog); addHalo(s.x + hp[0] * sxz, top + 0.03, s.z - hp[1] * sxz, 1.0, cInk, 1.6); } }
+        o.u.uCol.value.copy(cTeal).lerp(cInk, 0.45 + touch * 0.4); o.u.uI.value = (isHero ? 0.95 + 0.5 * zoom : 0.75) + touch * 0.9 + (prog < 0.999 ? 0.5 : 0);
+        if (prog < 0.999) { const hp = headAt(prog); addHalo(s.x + hp[0] * sxz, top + 0.03, s.z - hp[1] * sxz, 0.9, cInk, 1.3); } }
       else { const oc = s5((t - s.fold) / 2.0), sc = s.sz * lerp(1, 0.3, oc); o.u.uProg.value = 1; o.m.position.y = top + 0.008; o.m.scale.set(sc, 1, sc);
         o.u.uCol.value.copy(cInk).lerp(cTeal, 0.3); o.u.uI.value = lerp(1.7, 0.45, sstep((t - s.fold - 1.6) / 1.0)); }
       const working = fk * (1 - dk);
@@ -331,9 +350,6 @@ export async function create({ canvas, THREE, reduced }) {
     const [r0, r1] = STORY.sprint.ring, rp = clamp((t - r0) / (r1 - r0)), ringA = sstep((t - r0) / 0.3) * (1 - sstep((t - 11.3) / 1.6));
     ring.m.position.set(HERO.x, 0.01, HERO.z); ring.u.uProg.value = rp; ring.u.uI.value = 0.55 * ringA + (rp >= 1 ? 0.5 * Math.exp(-(t - r1) * 3) : 0); ring.u.uHead.value = rp < 1 ? 1 : 0; ring.u.uCol.value.copy(cInk);
     ring.m.visible = ringA > 0.01;
-    // label: on the far side of the ring, on a small dark pill so it reads over anything
-    const lab = new THREE.Vector3(HERO.x - 1.0, 0.4, HERO.z - 1.12); label.position.copy(lab); const lh = (84 * camera.position.distanceTo(lab)) / hU.uScale.value; label.scale.set(lh * 4, lh, 1); // about 30 px text
-    label.material.opacity = sstep((t - 7.4) / 0.6) * (1 - sstep((t - 11.4) / 1.2));
 
     // three pulses out to the marks, then the marks light up at the cell's edge, on the side facing us
     const front = (41 * Math.PI) / 180 - Math.PI / 2; // toward the close-up camera, in the floor's angle space (x, -z)
@@ -346,14 +362,14 @@ export async function create({ canvas, THREE, reduced }) {
       const on = sstep((t - tOut) / 0.35), mark = marks[j], depth = camera.position.distanceTo(V.set(foot[0], foot[1] + 0.3, foot[2]));
       const hgt = Math.min(0.3, ((port ? 31 : 26) * (h / (port ? 1280 : 720)) * depth) / hU.uScale.value) * lerp(0.6, 1, backOut((t - tOut) / 0.5)) * on;
       mark.m.position.set(foot[0], H + 0.12 + hgt * 0.5, foot[2]); mark.m.scale.set(Math.max(hgt, 1e-4) * markAspect[k], Math.max(hgt, 1e-4), 1);
-      mark.m.material.opacity = on * lerp(1, 0.75, sstep((t - 12) / 2));
+      mark.m.material.opacity = on * sstep((t - 11.2) / 0.6) * 0.8;
       if (on > 0) { addPool(foot[0], H + 0.012, foot[2], 0.8, cInk, 0.35 * on); addHalo(foot[0], H + 0.04, foot[2], 0.3, cInk, 0.7 * on + Math.exp(-Math.max(0, t - tOut) * 4) * 1.2); }
     });
 
     // the one person: a larger amber sphere, a soft trail, a pool of light on the floor
     for (let j = 28; j >= 1; j--) { const p = dinisAt(t - j * 0.05), k = (1 - j / 29); addHalo(p.x, p.y, p.z, 0.6 * k, cAmber, 0.3 * k); }
     addSphere(D.x, D.y + 0.04 * Math.sin(t * 1.7), D.z, 0.19, new THREE.Color(AMBER).lerp(new THREE.Color(0xffffff), 0.25));
-    addHalo(D.x, D.y, D.z, 2.4, cAmber, 1.1); addPool(D.x, 0.005, D.z, 2.2, cAmber, 0.5);
+    addHalo(D.x, D.y, D.z, 1.5, cAmber, 0.9);
 
     cards.count = nc; spheres.count = ns; pools.count = np;
     cards.instanceMatrix.needsUpdate = true; cards.instanceColor.needsUpdate = true; spheres.instanceMatrix.needsUpdate = true; spheres.instanceColor.needsUpdate = true;
@@ -362,9 +378,19 @@ export async function create({ canvas, THREE, reduced }) {
     // words: the AI voice note at the start, the title over the close shot, the end card over a dimmed floor
     const TM = STORY.timing, endK = sstep((t - TM.end[0]) / 0.6), titleK = sstep((t - TM.title[0]) / 0.5) * (1 - sstep((t - TM.title[1] + 0.5) / 0.5));
     const voiceK = 1 - sstep((t - TM.voice[1] + 0.5) / 0.5);
-    place(voiceP, w, h, port ? 0.05 : 0.07, voiceK); place(titleP, w, h, port ? 0.115 : 0.085, titleK);
+    placeAt(voiceP, 40 + voiceP.userData.w / 2, h * (port ? 0.07 : 0.09), voiceK); place(titleP, w, h, port ? 0.115 : 0.09, titleK);
+    // "one sprint": a teal-outlined pill on the far right of the ring, clear of the amber sphere waiting on the left
+    const sp = toScreen(HERO.x + 0.75, 0.5, HERO.z - 1.45, w, h), spK = sstep((t - 7.4) / 0.6) * (1 - sstep((t - 10.6) / 0.6));
+    placeAt(sprintP, clamp(sp[0], sprintP.userData.w / 2 + 24, w - sprintP.userData.w / 2 - 24), Math.max(sp[1], h * (port ? 0.2 : 0.2)), spK);
+    // the named marks: a row just under the cell's front edge, each mark lighting as its pulse arrives
+    const fr = toScreen(HERO.x + Math.sin(0.72) * 1.45, 0, HERO.z + Math.cos(0.72) * 1.45, w, h), gap = 210, cx = clamp(fr[0], gap + 105, w - gap - 105), ry = fr[1] + 62;
+    tiles.forEach((tl, j) => { const on = sstep((t - STORY.sprint.out[j]) / 0.35) * (1 - sstep((t - 11.0) / 0.5)), pop = lerp(0.7, 1, backOut((t - STORY.sprint.out[j]) / 0.5)), x = cx + (j - 1) * gap;
+      placeAt(tl.disc, x, ry, on); placeAt(tl.glyph, x, ry, on); placeAt(tl.name, x, ry + MARK_PX * 0.9 + 30, on);
+      tl.disc.scale.set(MARK_PX * 1.8 * pop, MARK_PX * 1.8 * pop, 1); tl.glyph.scale.set(MARK_PX * markAspect[STORY.sprint.marks[j]] * pop, MARK_PX * pop, 1); });
+    // the end card on a navy band
     place(endP, w, h, 0.28, endK); discP.forEach((m, j) => place(m, w, h, 0.28 + (64 + j * 46) / h, endK));
-    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.28 - 55 / h;
+    band.position.set(w / 2, -(h * 0.28 + 60), 0); band.scale.set(w, 200, 1); band.material.opacity = 0.85 * endK; band.visible = endK > 0.004;
+    ovU.uTop.value = 0; ovU.uDim.value = endK * 0.6; ovU.uCardY.value = 1 - 0.28 - 55 / h;
     hudCam.right = w; hudCam.bottom = -h; hudCam.updateProjectionMatrix();
     renderer.autoClear = true; renderer.render(scene, camera); renderer.autoClear = false; renderer.render(hud, hudCam); renderer.autoClear = true;
   }

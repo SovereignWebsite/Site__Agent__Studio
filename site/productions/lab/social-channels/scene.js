@@ -104,11 +104,12 @@ void main(){ vec2 p = (vUv - 0.5) * uSize; float o = rr(p, uSize * 0.5, 0.15), a
   scr = mix(scr, scr * 0.82, hatch * 0.6);
   vec3 col = mix(vec3(0.045, 0.07, 0.10), scr, inS) + vec3(0.85, 0.88, 0.9) * rim * (0.5 + 0.4 * uOut);
   gl_FragColor = vec4(col, body * uA); }`;
-const CARD_FRAG = `precision highp float; uniform sampler2D uFront, uBack; uniform float uA, uCoral, uScan, uGlow, uFill; varying vec2 vUv;
+const CARD_FRAG = `precision highp float; uniform sampler2D uFront, uBack; uniform float uA, uCoral, uScan, uGlow, uFill, uLitC; varying vec2 vUv;
 void main(){ vec4 tx = gl_FrontFacing ? texture2D(uFront, vUv) : texture2D(uBack, vec2(1.0 - vUv.x, vUv.y));
   float fe = uFill * 1.12 - 0.06, filled = smoothstep(fe + 0.01, fe - 0.01, vUv.y);
   vec3 col = mix(vec3(0.80, 0.82, 0.81), tx.rgb, filled) + vec3(${TEAL}) * exp(-pow((vUv.y - fe) / 0.03, 2.0)) * step(0.001, uFill) * step(uFill, 0.999) * 0.8; col = mix(col, col * vec3(1.0, 0.55, 0.5) + vec3(0.25, 0.04, 0.02), uCoral);
   float band = exp(-pow((vUv.y - (1.08 - uScan * 1.16)) / 0.05, 2.0)) * step(0.001, uScan) * step(uScan, 0.999);
+  col = mix(vec3(dot(col, vec3(0.3, 0.59, 0.11))) * 0.35 + vec3(0.2, 0.22, 0.24), col * 1.2 + vec3(0.02, 0.03, 0.04), uLitC);
   col += vec3(${TEAL}) * band * 0.9 + vec3(${TEAL}) * uGlow * 0.25;
   gl_FragColor = vec4(col, tx.a * uA); }`;
 const CLOCK_FRAG = `precision highp float; uniform float uHand, uMark, uA, uHit; varying vec2 vUv;
@@ -172,18 +173,17 @@ export async function create({ canvas, THREE, reduced }) {
   const tex = (c) => { const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const rrect = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
   // lines: [{ text, size (relative), weight, color }]; size 1 = the reference height
-  function label(lines, align = 'center', chip = null) { const S = 64, pad = 10, c = document.createElement('canvas'), x = c.getContext('2d');
-    const fonts = lines.map((l) => `${l.weight || 500} ${Math.round(S * (l.size || 1))}px ${FONT}`); let W = 0, H = pad;
-    lines.forEach((l, i) => { x.font = fonts[i]; W = Math.max(W, x.measureText(l.text).width); H += S * (l.size || 1) * 1.22; });
-    let chipW = 0; if (chip) { x.font = `600 ${Math.round(S * 0.72)}px ${FONT}`; chipW = x.measureText(chip).width + S * 0.6; W = Math.max(W, chipW); H += S * 0.95; }
-    c.width = Math.ceil(W + pad * 2 + 8); c.height = Math.ceil(H + pad); x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(5,10,18,0.9)'; x.shadowBlur = 10;
-    let y = pad; lines.forEach((l, i) => { const h = S * (l.size || 1) * 1.22; y += h; x.font = fonts[i]; x.fillStyle = l.color || '#f4f1e8'; x.textAlign = align;
-      x.fillText(l.text, align === 'center' ? c.width / 2 : align === 'left' ? pad : c.width - pad, y - h * 0.24); });
-    if (chip) { x.shadowBlur = 0; const cx = align === 'center' ? (c.width - chipW) / 2 : align === 'left' ? pad : c.width - pad - chipW, cy = y + S * 0.12;
-      rrect(x, cx, cy, chipW, S * 0.8, S * 0.4); x.strokeStyle = '#5fd0c5'; x.lineWidth = 4; x.stroke(); x.fillStyle = 'rgba(95,208,197,0.16)'; x.fill();
-      x.font = `600 ${Math.round(S * 0.72)}px ${FONT}`; x.fillStyle = '#5fd0c5'; x.textAlign = 'center'; x.fillText(chip, cx + chipW / 2, cy + S * 0.61); }
-    const mat = keep(new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }));
-    const m = add(new THREE.Mesh(unitPlane, mat), 60); return { m, ar: c.width / c.height, refH: c.height / S }; }
+  // every label is a pill: navy at 85%, a thin outline in the speaker's colour, Semibold text
+  const PILL_FILL = 'rgba(11,20,32,0.85)', OUT_TEAL = '#5fd0c5', OUT_CORAL = '#ff6b5e';
+  function pill(x, X, Y, W, H, col) { rrect(x, X, Y, W, H, Math.min(H / 2, 40)); x.fillStyle = PILL_FILL; x.fill(); x.strokeStyle = col; x.lineWidth = 2.4; x.stroke(); }
+  const pillMesh = (c) => { const m = add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 60); return { m, ar: c.width / c.height, refH: c.height / 64 }; };
+  function label(lines, outline = OUT_TEAL) { const S = 64, padX = S * 0.42, padY = S * 0.2, c = document.createElement('canvas'), x = c.getContext('2d');
+    const fonts = lines.map((l) => `600 ${Math.round(S * (l.size || 1))}px ${FONT}`); let W = 0, H = padY * 2;
+    lines.forEach((l, i) => { x.font = fonts[i]; W = Math.max(W, x.measureText(l.text).width); H += S * (l.size || 1) * 1.2; });
+    c.width = Math.ceil(W + padX * 2 + 4); c.height = Math.ceil(H + 4); pill(x, 2, 2, c.width - 4, c.height - 4, outline);
+    let y = 2 + padY; x.textAlign = 'center'; x.textBaseline = 'middle';
+    lines.forEach((l, i) => { const h = S * (l.size || 1) * 1.2; x.font = fonts[i]; x.fillStyle = l.color || '#f4f1e8'; x.fillText(l.text, c.width / 2, y + h * 0.53); y += h; });
+    return pillMesh(c); }
   function markCanvas(kind) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
     if (kind === 'instagram') { rrect(x, 14, 14, 100, 100, 30); x.strokeStyle = '#ffffff'; x.lineWidth = 9; x.stroke(); x.beginPath(); x.arc(64, 64, 22, 0, TAU); x.stroke(); x.beginPath(); x.arc(89, 39, 6.5, 0, TAU); x.fillStyle = '#fff'; x.fill(); }
     else if (kind === 'linkedin') { rrect(x, 12, 12, 104, 104, 16); x.fillStyle = '#0A66C2'; x.fill(); x.fillStyle = '#fff'; x.font = `700 70px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText('in', 66, 92); }
@@ -192,7 +192,15 @@ export async function create({ canvas, THREE, reduced }) {
   const hashPattern = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d'); const r = prng(77);
     rrect(x, 2, 2, 508, 60, 14); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); let px = 18; x.fillStyle = '#fff';
     while (px < 494) { const w = 4 + Math.floor(r() * 14), h = 14 + Math.floor(r() * 30); x.fillRect(px, 32 - h / 2, Math.min(w, 494 - px), h); px += w + 4 + Math.floor(r() * 9); } return c; })();
-  function cardCanvas(kind) { const c = document.createElement('canvas'); c.width = 200; c.height = 260; const x = c.getContext('2d');
+  // a still of this film as posted: hexagonal cells in house colours, a teal light, an amber light, a short caption bar at 76%
+  function drawStill(x, X, Y, W, H) { x.save(); rrect(x, X, Y, W, H, W * 0.06); x.clip(); const g = x.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, '#12263a'); g.addColorStop(1, '#0b1420'); x.fillStyle = g; x.fillRect(X, Y, W, H);
+    const hex = (cx, cy, r, lw, col) => { x.beginPath(); for (let k = 0; k < 6; k++) { const a = (k * 60 + 30) * D2R; x[k ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.62); } x.closePath(); x.strokeStyle = col; x.lineWidth = lw; x.stroke(); x.fillStyle = 'rgba(95,208,197,0.08)'; x.fill(); };
+    const u = W / 100; hex(X + 50 * u, Y + H * 0.42, 30 * u, 1.6 * u, '#5fd0c5'); hex(X + 18 * u, Y + H * 0.26, 16 * u, 1.2 * u, 'rgba(95,208,197,0.7)'); hex(X + 84 * u, Y + H * 0.24, 15 * u, 1.2 * u, 'rgba(95,208,197,0.7)'); hex(X + 80 * u, Y + H * 0.58, 13 * u, 1.1 * u, 'rgba(95,208,197,0.55)');
+    const dot = (cx, cy, r, col) => { const gg = x.createRadialGradient(cx, cy, 0, cx, cy, r * 2.4); gg.addColorStop(0, col); gg.addColorStop(0.4, col); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, cy, r * 2.4, 0, TAU); x.fill(); };
+    dot(X + 50 * u, Y + H * 0.42, 5 * u, '#ffc857'); [[38, 0.38], [62, 0.4], [45, 0.5], [18, 0.26], [84, 0.24], [80, 0.58]].forEach(([a, b]) => dot(X + a * u, Y + H * b, 2.4 * u, '#5fd0c5'));
+    rrect(x, X + 16 * u, Y + H * 0.76 - 3.5 * u, 68 * u, 7 * u, 3.5 * u); x.fillStyle = 'rgba(244,241,232,0.9)'; x.fill(); x.restore(); }
+  function cardCanvas(kind) { const c = document.createElement('canvas'); c.width = 400; c.height = 520; const x = c.getContext('2d'); x.scale(2, 2);
+    if (kind === 'still') { c.width = 360; c.height = 640; const y = c.getContext('2d'); drawStill(y, 0, 0, 360, 640); return c; }
     rrect(x, 4, 4, 192, 252, 16); x.fillStyle = kind === 'back' ? '#cfd3d2' : '#ebe7dc'; x.fill(); x.strokeStyle = 'rgba(40,60,80,0.35)'; x.lineWidth = 3; x.stroke();
     const bar = (y, w, col, h = 11) => { rrect(x, 22, y, w, h, h / 2); x.fillStyle = col; x.fill(); };
     if (kind === 'back') { x.save(); rrect(x, 4, 4, 192, 252, 16); x.clip(); x.strokeStyle = 'rgba(60,85,105,0.18)'; x.lineWidth = 3; for (let k = -260; k < 260; k += 16) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k + 260, 260); x.stroke(); } x.restore(); return c; }
@@ -200,13 +208,17 @@ export async function create({ canvas, THREE, reduced }) {
       if (kind === 'ok') bar(148, 156, '#ffc857', 16); else { x.setLineDash([10, 8]); rrect(x, 22, 148, 156, 16, 8); x.strokeStyle = '#a0937a'; x.lineWidth = 3; x.stroke(); x.setLineDash([]); }
       bar(184, 156, '#5fd0c5', 16); bar(222, 70, '#8f9aa5'); return c; }
     x.strokeStyle = x.fillStyle = '#28405a'; x.lineWidth = 9;
-    if (kind === 'film') { rrect(x, 40, 62, 120, 136, 10); x.stroke(); for (let k = 0; k < 5; k++) { x.fillRect(50, 72 + k * 25, 12, 12); x.fillRect(138, 72 + k * 25, 12, 12); } x.beginPath(); x.moveTo(88, 108); x.lineTo(118, 130); x.lineTo(88, 152); x.closePath(); x.fill(); }
-    if (kind === 'file') { x.beginPath(); x.moveTo(52, 50); x.lineTo(122, 50); x.lineTo(150, 78); x.lineTo(150, 210); x.lineTo(52, 210); x.closePath(); x.stroke(); for (let k = 0; k < 4; k++) x.fillRect(70, 100 + k * 26, k === 3 ? 40 : 62, 8); }
-    if (kind === 'hash') { x.drawImage(hashPattern, 0, 0, 512, 64, 18, 92, 164, 22); x.drawImage(hashPattern, 0, 0, 512, 64, 18, 122, 164, 22); x.strokeStyle = '#2c9c92'; x.lineWidth = 11; x.beginPath(); x.moveTo(70, 186); x.lineTo(92, 206); x.lineTo(132, 164); x.stroke(); }
-    if (kind === 'post') { rrect(x, 64, 40, 72, 130, 14); x.stroke(); x.fillRect(80, 132, 40, 6); x.strokeStyle = '#2c9c92'; x.lineWidth = 9; rrect(x, 46, 192, 56, 30, 15); x.stroke(); rrect(x, 98, 192, 56, 30, 15); x.stroke(); }
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (kind === 'film') { drawStill(x, 34, 22, 132, 216); }
+    if (kind === 'file') { x.lineWidth = 6; x.beginPath(); x.moveTo(62, 34); x.lineTo(118, 34); x.lineTo(140, 56); x.lineTo(140, 150); x.lineTo(62, 150); x.closePath(); x.stroke();
+      x.beginPath(); x.moveTo(88, 74); x.lineTo(116, 92); x.lineTo(88, 110); x.closePath(); x.fill(); x.font = `600 23px ${FONT}`; x.fillText('recording.mp4', 100, 196); }
+    if (kind === 'hash') { x.font = `600 30px ${FONT}`; x.fillText('sha256', 100, 70); x.drawImage(hashPattern, 0, 0, 512, 64, 16, 112, 168, 30); x.drawImage(hashPattern, 0, 0, 512, 64, 16, 150, 168, 30);
+      x.strokeStyle = '#2c9c92'; x.lineWidth = 9; x.beginPath(); x.moveTo(78, 212); x.lineTo(96, 228); x.lineTo(126, 196); x.stroke(); }
+    if (kind === 'post') { rrect(x, 46, 22, 108, 160, 10); x.lineWidth = 5; x.stroke(); drawStill(x, 52, 28, 96, 148);
+      ['instagram', 'linkedin', 'youtube'].forEach((k, j) => { if (k === 'instagram') { x.save(); rrect(x, 36 + j * 46, 196, 36, 36, 9); x.fillStyle = '#1b2633'; x.fill(); x.restore(); } x.drawImage(markCanvas(k), 36 + j * 46, 196, 36, 36); }); }
     return c; }
-  const cardTex = Object.fromEntries(['ok', 'missing', 'back', 'film', 'file', 'hash', 'post'].map((k) => [k, tex(cardCanvas(k))]));
-  const card = (front, w = 0.5) => { const u = { uFront: { value: cardTex[front] }, uBack: { value: cardTex.back }, uA: { value: 0 }, uCoral: { value: 0 }, uScan: { value: 0 }, uGlow: { value: 0 }, uFill: { value: 1 } };
+  const cardTex = Object.fromEntries(['ok', 'missing', 'back', 'still', 'film', 'file', 'hash', 'post'].map((k) => [k, tex(cardCanvas(k))]));
+  const card = (front, w = 0.5) => { const u = { uFront: { value: cardTex[front] }, uBack: { value: cardTex.back }, uA: { value: 0 }, uCoral: { value: 0 }, uScan: { value: 0 }, uGlow: { value: 0 }, uFill: { value: 1 }, uLitC: { value: 1 } };
     const m = add(new THREE.Mesh(unitPlane, shader({ vertexShader: UV_VERT, fragmentShader: CARD_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: u })), 30);
     m.scale.set(w, w * 1.3, 1); m.rotation.order = 'YXZ'; return { m, u, w }; };
 
@@ -241,11 +253,11 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the three checks, each a small row: a tick (or a coral cross) and a word
   function checkRow(text, okay) { const S = 64, c = document.createElement('canvas'), x = c.getContext('2d'); x.font = `600 ${S}px ${FONT}`;
-    const tw = x.measureText(text).width; c.width = Math.ceil(S * 1.25 + tw + 16); c.height = Math.ceil(S * 1.3); const col = okay ? '#5fd0c5' : '#ff6b5e', cy = c.height / 2, r = S * 0.42;
-    x.shadowColor = 'rgba(5,10,18,0.9)'; x.shadowBlur = 8; x.lineWidth = 6; x.strokeStyle = col; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.arc(r + 6, cy, r, 0, TAU); x.stroke(); x.lineWidth = 8; x.beginPath();
-    if (okay) { x.moveTo(r * 0.55 + 6, cy + 2); x.lineTo(r * 0.92 + 6, cy + r * 0.38); x.lineTo(r * 1.5 + 6, cy - r * 0.4); } else { const q = r * 0.42; x.moveTo(r + 6 - q, cy - q); x.lineTo(r + 6 + q, cy + q); x.moveTo(r + 6 + q, cy - q); x.lineTo(r + 6 - q, cy + q); }
-    x.stroke(); x.font = `600 ${S}px ${FONT}`; x.fillStyle = okay ? '#f4f1e8' : '#ff6b5e'; x.textBaseline = 'middle'; x.fillText(text, S * 1.15, cy + 2);
-    const m = add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 60); return { m, ar: c.width / c.height, refH: c.height / S }; }
+    const tw = x.measureText(text).width, col = okay ? OUT_TEAL : OUT_CORAL, r = S * 0.36; c.width = Math.ceil(S * 0.3 + r * 2 + S * 0.25 + tw + S * 0.42); c.height = Math.ceil(S * 1.42); const cy = c.height / 2, cx = S * 0.3 + r;
+    pill(x, 2, 2, c.width - 4, c.height - 4, col); x.lineWidth = 6; x.strokeStyle = col; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.stroke(); x.lineWidth = 7; x.beginPath();
+    if (okay) { x.moveTo(cx - r * 0.45, cy + 1); x.lineTo(cx - r * 0.08, cy + r * 0.38); x.lineTo(cx + r * 0.5, cy - r * 0.4); } else { const q = r * 0.42; x.moveTo(cx - q, cy - q); x.lineTo(cx + q, cy + q); x.moveTo(cx + q, cy - q); x.lineTo(cx - q, cy + q); }
+    x.stroke(); x.font = `600 ${S}px ${FONT}`; x.fillStyle = okay ? '#f4f1e8' : '#ff6b5e'; x.textBaseline = 'middle'; x.fillText(text, cx + r + S * 0.25, cy + 2);
+    return pillMesh(c); }
   const checks = { hash: checkRow('hash', true), apNo: checkRow('approval', false), apOk: checkRow('approval', true), ai: checkRow('AI disclosure', true) };
   // hash strips and the tick
   const hashTex = tex(hashPattern);
@@ -254,25 +266,24 @@ export async function create({ canvas, THREE, reduced }) {
   const tick = add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(tickC), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 46);
 
   // the cards: two at the gate, four sent out, four records
-  const bad = card('missing'), ok = card('ok'), sent = [0, 1, 2, 3].map(() => card('ok', 0.6)), recs = ['film', 'file', 'hash', 'post'].map((k) => card(k, 0.72));
+  const bad = card('missing'), ok = card('ok'), sent = [0, 1, 2, 3].map(() => card('still', 0.6)), recs = ['film', 'file', 'hash', 'post'].map((k) => card(k, 0.72));
 
   // labels
   const L = {
-    agent: label([{ text: 'posting agent', weight: 600 }]), hash: label([{ text: 'hash matches', weight: 600, color: '#5fd0c5' }]),
-    refuse: label([{ text: 'no approval', weight: 700, color: '#ff6b5e' }]),
-    buffer: label([{ text: 'Buffer', weight: 700, size: 1.25 }, { text: 'paid plan', size: 1.12, color: '#c3ccd4' }]),
-    when: label([{ text: 'now, or at a set time', weight: 700 }]),
-    ch: STORY.channels.map((c) => label([{ text: c.name, weight: 700 }, ...(c.ai ? [{ text: c.setting + ',', size: 0.84, color: '#d7dde2' }, { text: 'AI label on', size: 0.84, weight: 600, color: '#5fd0c5' }] : [{ text: c.setting, size: 0.84, color: '#d7dde2' }])])),
-    rec: ['film', 'file', 'hash', 'post'].map((s) => label([{ text: s, weight: 700 }])),
+    agent: label([{ text: 'posting agent' }]), hash: label([{ text: 'hash' }]),
+    refuse: label([{ text: 'no approval', color: '#ff6b5e' }], OUT_CORAL),
+    buffer: label([{ text: 'Buffer' }, { text: 'paid plan', color: '#c3ccd4' }]),
+    when: label([{ text: 'now, or at a set time' }]),
+    ch: STORY.channels.map((c) => label([{ text: c.name }])),
+    rec: ['film', 'file', 'hash', 'post'].map((s) => label([{ text: s }])),
   };
-  const chList = (() => { const S = 64, rowH = S * 1.45, c = document.createElement('canvas'), x = c.getContext('2d'), nameF = `700 ${S}px ${FONT}`, setF = `500 ${Math.round(S * 0.94)}px ${FONT}`;
-    x.font = nameF; const nw = Math.max(...STORY.channels.map((ch) => x.measureText(ch.name).width)); x.font = setF; const sw2 = Math.max(...STORY.channels.map((ch) => x.measureText(ch.setting).width));
-    const mk = S * 1.05, gap = S * 0.4; c.width = Math.ceil(mk + gap + nw + gap * 1.4 + sw2 + 24); c.height = Math.ceil(rowH * 4 + 12);
-    x.shadowColor = 'rgba(5,10,18,0.9)'; x.shadowBlur = 10; x.textBaseline = 'middle';
-    STORY.channels.forEach((ch, i) => { const cy = 6 + rowH * (i + 0.5); x.drawImage(markCanvas(ch.mark), 8, cy - mk / 2, mk, mk);
-      x.font = nameF; x.fillStyle = '#f4f1e8'; x.fillText(ch.name, 8 + mk + gap, cy + 2);
-      x.font = setF; x.fillStyle = ch.ai ? '#5fd0c5' : '#d7dde2'; x.fillText(ch.setting, 8 + mk + gap + nw + gap * 1.4, cy + 2); });
-    const m = add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 60); return { m, ar: c.width / c.height, refH: c.height / S }; })();
+  const chList = (() => { const S = 64, rowH = S * 1.38, c = document.createElement('canvas'), x = c.getContext('2d'), F = `600 ${S}px ${FONT}`; x.font = F;
+    const nw = Math.max(...STORY.channels.map((ch) => x.measureText(ch.name).width)), sw2 = Math.max(...STORY.channels.map((ch) => x.measureText(ch.setting).width));
+    const mk = S * 1.0, gap = S * 0.35, padX = S * 0.42, padY = S * 0.22; c.width = Math.ceil(padX * 2 + mk + gap + nw + gap * 1.3 + sw2); c.height = Math.ceil(rowH * 4 + padY * 2);
+    pill(x, 2, 2, c.width - 4, c.height - 4, OUT_TEAL); x.textBaseline = 'middle';
+    STORY.channels.forEach((ch, i) => { const cy = padY + rowH * (i + 0.5), x0 = padX; x.drawImage(markCanvas(ch.mark), x0, cy - mk / 2, mk, mk);
+      x.font = F; x.fillStyle = '#f4f1e8'; x.fillText(ch.name, x0 + mk + gap, cy + 2); x.fillStyle = ch.ai ? '#5fd0c5' : '#d7dde2'; x.fillText(ch.setting, x0 + mk + gap + nw + gap * 1.3, cy + 2); });
+    return pillMesh(c); })();
   const marks = STORY.channels.map((c) => add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(markCanvas(c.mark)), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 55));
 
   // layout-dependent objects are (re)built when the frame turns
@@ -296,7 +307,7 @@ export async function create({ canvas, THREE, reduced }) {
       const body = new THREE.Mesh(bodyGeo, bodyMat); body.position.set(0, ph.h / 2, -0.1); g.add(body);
       const scr = new THREE.Mesh(unitPlane, phoneMat(ph.w, ph.h)); scr.scale.set(ph.w, ph.h, 1); scr.position.set(0, ph.h / 2, 0.0); scr.renderOrder = 25; g.add(scr);
       const n = new V3(Math.sin(yaw), 0, Math.cos(yaw));
-      return { g, scr, x, n, foot: new V3(x, 0.01, ph.z).addScaledVector(n, 0.3), top: new V3(x, 0.12 + ph.h, ph.z), cardAt: new V3(x, 0.12 + ph.h * 0.6, ph.z).addScaledVector(n, 0.06) }; });
+      return { g, scr, x, n, foot: new V3(x, 0.01, ph.z).addScaledVector(n, 0.3), top: new V3(x, 0.12 + ph.h, ph.z), cardAt: new V3(x, 0.12 + ph.h * 0.5, ph.z).addScaledVector(n, 0.06) }; });
     phoneGlows = phones.map(() => glow([0.95, 0.93, 0.86], 2.2, 0.8, 2));
     const hub = new V3(...lay.hub);
     fan = phones.map((p) => { const L2 = camLine(36, INK, 9); const ft = new V3(p.x, 0.14, lay.phones.z).addScaledVector(p.n, 0.12); L2.pts = bez(hub, new V3((hub.x + p.x) / 2, hub.y + 0.7, (hub.z + ft.z) / 2), ft, 36); L2.set = false; return L2; });
@@ -332,18 +343,18 @@ export async function create({ canvas, THREE, reduced }) {
     cellTop.material.uniforms.uA.value = 1; cellRim.u.uA.value = 0.9 * intro; cellRim2.u.uA.value = 0.3 * intro;
     const done = seg(t, T.done, T.done + 0.5), agentPulse = 0.5 + 0.5 * Math.exp(-Math.pow((t - T.tick) * 4, 2)) + T.rowAt.reduce((acc, a) => acc + 0.5 * Math.exp(-Math.pow((t - a) * 5, 2)), 0) + 0.6 * Math.exp(-Math.pow((t - T.done - 0.3) * 3, 2));
     const bob = Math.sin(t * 1.6) * 0.03, mv = seg(t, 12.0, 12.8), rcx = (lay.row.xs[1] + lay.row.xs[2]) / 2; agent.position.set(lerp(A.x, rcx, mv), lerp(A.y, 1.75, mv) + bob, lerp(A.z, lay.row.z - 0.7, mv)); agent.scale.setScalar(0.17); agent.material.uniforms.uA.value = intro;
-    setGlow(agentGlow, agent.position, 1.5, intro * (0.55 + 0.5 * agentPulse));
+    setGlow(agentGlow, agent.position, 0.85, intro * Math.min(0.85, 0.5 + 0.35 * agentPulse));
     lights[0].set(A.x, 0.9, A.z); lc[0].set(...TEAL).multiplyScalar(0.10 * intro); sh[0].set(agent.position.x, agent.position.z, 0.25, 0.4 * intro * (1 - 0.6 * mv));
-    place(L.agent, agent.position.clone().addScaledVector(up, -0.24), 28, intro * (1 - seg(t, 3.3, 4.0)), 0, 0.5);
+    place(L.agent, agent.position.clone().addScaledVector(up, -0.3), 30, intro * (1 - seg(t, 3.3, 4.0)), 0, 0.5);
 
     // two hash strips slide together and lock: a teal tick
     const hk = seg(t, T.hashIn[0], T.hashIn[1]), hOut = 1 - seg(t, 3.0, 3.6), H0 = new V3(...lay.hash), sw = lay.sw || 1.45, shh = sw / 8;
     const lock = seg(t, T.hashIn[1] - 0.05, T.hashIn[1] + 0.12), gap = lerp(0.2, 0.085, lock);
     strips.forEach((m, i) => { const sgn = i ? 1 : -1; pv.copy(H0).addScaledVector(right, sgn * (1 - hk) * 1.6).addScaledVector(up, -sgn * gap);
-      placeQuad(m, pv, 1, hk * hOut); m.scale.set(sw, shh, 1); });
+      placeQuad(m, pv, 1, 0); m.scale.set(sw, shh, 1); m.visible = false; });
     const tk = backOut((t - T.tick) / 0.35) * hOut; pv.copy(H0).addScaledVector(right, sw / 2 + 0.28);
     tick.visible = false; L.hash.m.visible = false;
-    { const b0 = H0.clone().addScaledVector(right, sw / 2 + 0.14).addScaledVector(up, shh * 1.2), rowH = wpp(b0) * 42, ap = seg(t, T.checks[1], T.checks[1] + 0.2);
+    { const b0 = H0.clone().addScaledVector(right, -sw / 2 + 0.1).addScaledVector(up, shh * 1.2), rowH = wpp(b0) * 50, ap = seg(t, T.checks[1], T.checks[1] + 0.2);
       const at = (k) => b0.clone().addScaledVector(up, -k * rowH);
       place(checks.hash, at(0), 30, seg(t, T.checks[0], T.checks[0] + 0.25) * hOut, -0.5, 0);
       place(checks.apNo, at(1), 30, seg(t, T.refuse, T.refuse + 0.15) * (1 - ap) * hOut, -0.5, 0);
@@ -356,7 +367,7 @@ export async function create({ canvas, THREE, reduced }) {
       m.rotation.y = Math.atan2(perp.x, perp.z) - Math.PI / 2; m.material.uniforms.uA.value = gateA; });
     const refuse = seg(t, T.refuse, T.refuse + 0.12) * (1 - seg(t, 3.3, 4.2));
     bar.position.copy(G).setY(0.55); bar.scale.set(0.82, 0.035, 0.035); bar.rotation.y = gatePosts[2].rotation.y; barMat.opacity = refuse;
-    setGlow(coralGlow, G.clone().setY(0.55), 1.4, refuse * 0.55); lights[2].set(G.x, 0.8, G.z); lc[2].set(...CORAL).multiplyScalar(0.12 * refuse);
+    setGlow(coralGlow, G.clone().setY(0.55), 0.9, refuse * 0.4); lights[2].set(G.x, 0.8, G.z); lc[2].set(...CORAL).multiplyScalar(0.12 * refuse);
     const pass = Math.exp(-Math.pow((t - T.okGo[1]) * 5, 2)); setGlow(gateFlash, G.clone().setY(0.6), 1.1, pass * 0.2);
 
     // the card with no approval line: stopped, coral, pushed aside
@@ -378,9 +389,9 @@ export async function create({ canvas, THREE, reduced }) {
     const hubA = seg(t, 3.35, 3.75), recv = Math.exp(-Math.pow((t - T.hubIn[1]) * 4, 2)), fanP = Math.exp(-Math.pow((t - T.fly - 0.2) * 3, 2));
     hubRings.forEach((m, i) => { m.position.copy(hub); m.rotation.set(-Math.PI / 2, 0, t * (i ? -0.25 : 0.15)); m.scale.setScalar(1 + recv * 0.12 * (i + 1)); m.material.uniforms.uA.value = hubA * (0.75 + 0.6 * recv + 0.3 * fanP); });
     hubDisc.position.copy(hub).add(new V3(0, -0.01, 0)); hubDisc.rotation.x = -Math.PI / 2; hubDisc.material.uniforms.uA.value = hubA; hubDisc.material.uniforms.uP.value = recv + fanP * 0.6;
-    setGlow(hubGlow, hub, 1.2, hubA * (0.18 + 0.6 * recv + 0.35 * fanP));
+    setGlow(hubGlow, hub, 0.8, hubA * Math.min(0.5, 0.15 + 0.4 * recv + 0.25 * fanP));
     lights[1].set(hub.x, 1.6, hub.z); lc[1].set(...INK).multiplyScalar(hubA * (0.05 + 0.08 * recv)); sh[1].set(hub.x, hub.z, 0.6, 0.35 * hubA);
-    place(L.buffer, hub.clone().addScaledVector(up, -0.42), 27, (t < 3.6 ? 0 : seg(t, 3.6, 3.85)) * (1 - seg(t, 12, 12.6)), 0, 0.5);
+    place(L.buffer, hub.clone().addScaledVector(up, -0.5), 30, (t < 3.6 ? 0 : seg(t, 3.6, 3.85)) * (1 - seg(t, 12, 12.6)), 0, 0.5);
     const ck = backOut((t - T.clock[0]) / 0.5), hand = lerp(0, 120 * D2R, seg(t, T.sweep[0], T.sweep[1])), hit = seg(t, T.sched - 0.15, T.sched + 0.1);
     clockU.uHand.value = hand; clockU.uHit.value = hit * (0.6 + 0.4 * Math.exp(-Math.pow((t - T.sched) * 3, 2)));
     clockU.uA.value = clamp((t - T.clock[0]) * 3) * (1 - 0.75 * seg(t, 12, 12.8)); placeQuad(clock, new V3(...lay.clock), 0.95 * Math.max(0.001, ck), 1); clock.visible = t > T.clock[0];
@@ -391,7 +402,7 @@ export async function create({ canvas, THREE, reduced }) {
       p.g.scale.set(1, Math.max(0.001, up0), 1); p.g.visible = up0 > 0.001; p.g.children[0].material.uniforms.uA.value = up0;
       const lit = Math.max(seg(t, T.now, T.now + 0.3) * (1 - 0.85 * seg(t, T.now + 0.45, T.now + 1.0)), seg(t, T.sched + i * 0.04, T.sched + 0.35 + i * 0.04)), flash = Math.exp(-Math.pow((t - T.now - 0.15) * 4, 2)) + Math.exp(-Math.pow((t - T.sched - 0.15) * 4, 2));
       const su = p.scr.material.uniforms; su.uA.value = up0; su.uLit.value = lit * (0.92 + 0.08 * Math.sin(t * 2 + i)); su.uOut.value = lit + flash;
-      setGlow(phoneGlows[i], p.cardAt.clone().addScaledVector(p.n, -0.25), 3.4, lit * 0.09 + flash * 0.2);
+      setGlow(phoneGlows[i], p.cardAt.clone().addScaledVector(p.n, -0.25), 2.3, Math.min(0.14, lit * 0.07 + flash * 0.12));
       lights[4 + i].set(p.x + p.n.x * 0.9, 1.25, lay.phones.z + p.n.z * 0.9); lc[4 + i].set(0.95, 0.93, 0.86).multiplyScalar(lit * 0.2 + flash * 0.1 + up0 * 0.012);
       sh[2 + i].set(p.x, lay.phones.z + 0.05, 0.55, 0.45 * up0);
       // the fan line
@@ -402,7 +413,7 @@ export async function create({ canvas, THREE, reduced }) {
       const sc = sent[i]; if (k > 0) { const e = Math.min(F.pts.length - 1, k * (F.pts.length - 1)), j = Math.floor(e), f = e - j; pv.copy(F.pts[j]).lerp(F.pts[Math.min(F.pts.length - 1, j + 1)], f);
         pv.lerp(p.cardAt, seg(k, 0.7, 1)); }
       sc.m.position.copy(pv); const yaw = lay.phones.yaw * D2R; sc.m.rotation.set(Math.sin(k * Math.PI) * -0.5, yaw + Math.PI * (1 - fk) + Math.sin(fk * Math.PI) * 0.0, 0);
-      const s = lerp(0.35, 1, seg(k, 0.4, 1)); sc.m.scale.set(0.6 * s, 0.78 * s, 1); sc.m.position.addScaledVector(p.n, Math.sin(fk * Math.PI) * 0.25);
+      const s = lerp(0.35, 1, seg(k, 0.4, 1)); sc.m.scale.set(0.8 * s, 1.42 * s, 1); sc.u.uLitC.value = lit; sc.m.position.addScaledVector(p.n, Math.sin(fk * Math.PI) * 0.25);
       sc.u.uA.value = clamp(k * 6) * up0; sc.u.uScan.value = rk; sc.u.uGlow.value = Math.exp(-Math.pow((t - T.read - i * 0.12 - 1.0) * 5, 2)) * 0.8;
       // the mark and the label
       const ta = seg(t, T.phonesUp + 0.5 + i * 0.12, T.phonesUp + 1.0 + i * 0.12);
@@ -425,14 +436,14 @@ export async function create({ canvas, THREE, reduced }) {
     // every step a file: the links run back to the table and four records link up in one row
     phones.forEach((p, i) => { const k = seg(t, T.back[0] + i * 0.1, T.back[1] - 0.3 + i * 0.1), B = back[i];
       B.u.uProg.value = k; B.u.uA.value = 0.55 * k * (1 - 0.4 * done); B.u.uHead.value = k; B.u.uHeadA.value = clamp(k * (1 - k) * 4) * 1.1 + done * 0.0; B.u.uHeadK.value = 10; });
-    recs.forEach((r, i) => { const at = T.rowAt[i], k = backOut((t - T.rowIn - i * 0.08) / 0.45), a = clamp((t - T.rowIn - i * 0.08) * 4), q = recPos(i), fill = seg(t, at - 0.1, at + 0.35);
+    recs.forEach((r, i) => { const at = T.rowAt[i], k = backOut((t - at + 0.3) / 0.4), a = clamp((t - at + 0.3) * 6), q = recPos(i), fill = seg(t, at - 0.25, at + 0.1);
       const hop = Math.sin(clamp((t - at + 0.1) / 0.5) * Math.PI) * 0.12;
       r.m.position.set(q.x, 0.15 + 0.5 * Math.max(0, k) + hop, q.z); r.m.rotation.set(-0.22, Math.atan2(camera.position.x - q.x, camera.position.z - q.z) * 0.6 + lay.phones.yaw * D2R * 0.4, 0);
       r.m.scale.set(0.72 * Math.max(0.001, k), 0.936 * Math.max(0.001, k), 1); r.u.uA.value = a; r.u.uFill.value = fill;
       r.u.uGlow.value = 0.9 * Math.exp(-Math.pow((t - at - 0.3) * 4, 2)) + done * 0.35;
-      place(L.rec[i], new V3(q.x, 1.25, q.z), 30, seg(t, at + 0.05, at + 0.35) + 0.0 * a, 0, -0.5); });
+      place(L.rec[i], new V3(q.x, 1.25, q.z), 30, seg(t, at - 0.05, at + 0.2), 0, -0.5); });
     links.forEach((Lk, i) => { const k = seg(t, T.rowAt[i + 1] - 0.35, T.rowAt[i + 1]); Lk.u.uProg.value = k; Lk.u.uA.value = 0.9 * k; Lk.u.uHead.value = lerp(-1, 2, seg(t, T.done, T.done + 0.6)); Lk.u.uHeadA.value = done; });
-    const rc = recPos(1).lerp(recPos(2), 0.5); setGlow(recGlow, rc.clone().setY(0.4), 3.2, done * 0.22 + seg(t, 12.5, 14) * 0.06);
+    const rc = recPos(1).lerp(recPos(2), 0.5); setGlow(recGlow, rc.clone().setY(0.3), 1.6, Math.min(0.12, done * 0.1 + seg(t, 12.5, 14) * 0.03));
     lights[3].set(rc.x, 1.4, rc.z); lc[3].set(...TEAL).multiplyScalar(0.05 * seg(t, 12.5, 14) + 0.08 * done);
     cellRim.u.uA.value = intro * (0.9 + 0.5 * done); cellRim.u.uHead.value = lerp(-0.2, 1.2, seg(t, T.done, T.done + 1.2)); cellRim.u.uHeadA.value = done * (1 - seg(t, T.done + 1.0, T.done + 1.3)); cellRim.u.uHeadK.value = 6;
 
