@@ -40,13 +40,43 @@ Every frame carries the label "Voice made by AI · an illustration, not the live
 
 ## 2. The screenplay
 
+### THE COVER · frame 0, complete at t = 0
+
+Per the studio's cover rule (guides/how-to-brief-a-film.md, Dinis Cruz, 29 Nov 2026): the first frame is the punchline as a picture, readable at phone size in a grid of other posts.
+
+```
+FRAME 0 (horizontal 1280x720)
++----------------------------------------------------------------+
+|  Hundreds of agents.            |   ONE TEST: told to ignore    |
+|  Each with a written policy.    |   its policy                  |
+|                                 |   line alone      3 of 12     |
+|   (o) (o)  *sun*  (o)  ( )      |   ##########..... (red x)     |
+|  (o)  ~~arc~~  (o)  *sun* (o)   |   line + hook    12 of 12     |
+|   ( ) dashed = no policy yet    |   ############### (hook)      |
+|                                 |   RM-CHAT-ONLY, 23 Oct 2026   |
+|  RiskMandate                    |                               |
++----------------------------------------------------------------+
+
+FRAME 0 (vertical 720x1280): headline on top, the Galaxy with its
+rings in the middle, the 3 of 12 against 12 of 12 bars below,
+inside the safe area.
+```
+
+- **Headline** (titles size, 56 to 64): "Hundreds of agents. Each with a written policy." True as worded: it says "written", and the dashed no-policy rings sit in the same frame.
+- **The picture**: the Galaxy with its policy rings (ink hairlines, a few dashed grey), and beside it the one test as two bars, labelled "one test" with its name and date. Nothing on the cover claims more than the film proves.
+- **The first spoken line, the hook, inside 2 s**: "Do you know what your agents are doing? We run hundreds, and we can show you what each one may do." Then 1.1 continues as written. (The second half is bounded by beat 1.2: "for every one with a policy".)
+- From frame 0 the cover comes alive: the bars fade, the Galaxy starts to turn, and beat 1.1 begins. Critics and the six viewers judge frame 0 alone first: would they tap it?
+- Sources: as beats 1.1, 1.2 and 3.2.
+
 ### CHAPTER 1 · The constellation · 20 s
 
 ```
 BEAT 1.1 · "Hundreds" · 12 s
 
 VOICE (made by AI)
+    (the hook, over the cover, in the first 2 s:)
     Do you know what your agents are doing?
+    We run hundreds, and we can show you what each one may do.
     Around Web Summit, six of us ran about two hundred and fifty named agents.
 
 PICTURE
@@ -482,3 +512,7 @@ Answered by the journalist (29 Nov): keep both numbers with their scopes (done i
 - 3.3: the hook is drawn as a guardrail and a record, not a wall, in the starter kit's own words; the hard boundaries (a separate account with no connectors, branch protection, a signed-commit check) are shown as the strongest barrier. 3 s longer: 2:42 in all.
 - Section 7 item 7: the film also goes on sovereignwebsite.ai/abp/.
 - Section 7 item 7 decided: one film, RiskMandate brand and riskmandate.ai on both pages.
+
+## 11. The cover rule (c.productions, 29 Nov ~12:45 UTC, guides/how-to-brief-a-film.md)
+
+- A cover complete at frame 0: the Galaxy with its policy rings and the one test's 3 of 12 against 12 of 12, with a phone-readable headline; the hook spoken in the first 2 s. Section 2, "The cover". Beat 1.1's voice grows by one sentence; the timing is absorbed in 1.1's 12 s.
