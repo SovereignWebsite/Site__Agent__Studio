@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "498cbee",
+   "date_utc": "2026-11-29 16:34",
+   "what": "Higgsfield showreel: status, the cell has moved to its own repository",
+   "detail": ""
+  },
+  {
+   "commit": "11a3c64",
+   "date_utc": "2026-11-29 16:33",
+   "what": "pipeline: the AWS debrief's cell repository",
+   "detail": ""
+  },
+  {
    "commit": "cc686bc",
    "date_utc": "2026-11-29 16:33",
    "what": "abp-film: hand-over of the move into AgileCell__Video__ABP-Explainer",
@@ -349,18 +361,6 @@
    "commit": "e2d7465",
    "date_utc": "2026-11-29 12:44",
    "what": "guides: the Instagram grid as the cover reference; a synthetic cover review and a six-point checklist",
-   "detail": ""
-  },
-  {
-   "commit": "d14bf60",
-   "date_utc": "2026-11-29 12:44",
-   "what": "Higgsfield showreel v0.4: lab scene hf4-mist-posters",
-   "detail": "The mist loop behind a code-set title with a counter showing it repeat\nfor free; three posters, two titled by code and one painted by the\nmodel, then compared. Built by a scene-smith sub-agent, frames checked.\nKnown weakness: the mist span is close to a slide in portrait."
-  },
-  {
-   "commit": "1b4100b",
-   "date_utc": "2026-11-29 12:44",
-   "what": "dev-debriefs film-01: v0.3 narration and voice (hook first, cover scene), notes; cover block being built",
    "detail": ""
   }
  ]
