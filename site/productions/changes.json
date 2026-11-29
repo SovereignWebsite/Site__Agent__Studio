@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "385e107",
+   "date_utc": "2026-11-29 01:23",
+   "what": "Rebuild: changes.json",
+   "detail": ""
+  },
+  {
    "commit": "4bd2b47",
    "date_utc": "2026-11-29 01:22",
    "what": "social-posting: treatment v5.1 text (the edit the last commit described)",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:10",
    "what": "Agile Cells: lab/cells-intro, four rounds by a scene-smith; cells-close in progress",
    "detail": "cells-intro: one team strains as it crowds, bursts, and splits into six cells\nunder \"Agile Cells\", then two live cards: how a cell works, a cell working for real.\nLooked at by the lead. cells-close is still a scene-smith's draft."
-  },
-  {
-   "commit": "3066ff3",
-   "date_utc": "2026-11-28 17:09",
-   "what": "Agile Cells v0.5: stale audio removed; lab/cells-intro and cells-close in progress",
-   "detail": "The two new scenes are scene-smiths' drafts, saved so nothing lives only in the\nsession; not yet looked at by the lead and not registered."
   }
  ]
 }

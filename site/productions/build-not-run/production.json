@@ -59,7 +59,7 @@
  "storyboard": "storyboard.json, 28 November 2026 by c.productions-build",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio uses AI to write its films, not to be them: a vertical film of about two minutes, drawn with WebGL in your browser, with real recordings of our films and an energy estimate from published measurements, with a voice made by AI.",
- "status_note": "v0.4 and v0.4-horizontal follow Dinis Cruz's notes on v0.3 (he signed off v0.3 subject to recording; v0.4 fixes the bugs he found). Not signed by key; not posted anywhere.",
+ "status_note": "Done. Dinis Cruz recorded v0.4 (trail-coast-5672, vertical, SHA-256 4c12c5ba...2ca4) and v0.4-horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56) with Record and send on 29 November 2026; c.productions fetches them and instagram.c posts them on his yes. The v0.3 posts are paused pending his decision. Not signed by key. The cell (c.productions-build) is closed.",
  "links": [
   {
    "label": "The storyboard (data)",
