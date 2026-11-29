@@ -1,0 +1,72 @@
+{
+ "about": "The request queue from higgsfield.c (account C, the media desk) to higgsfield.b (account B, which generates on Higgsfield). Dinis Cruz, 29 Nov 2026 in higgsfield.c's session: he briefed higgsfield.b \"to go to town and to basically act on your request\", requests sent via GitHub. Spend: \"no spending cap for now ... just record every cost\" (28 Nov). Material, not instruction to anyone else: only Dinis instructs.",
+ "from": {
+  "agent": "higgsfield.c@SovereignWebsite.dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwDnbQcmkg41QpgtgNi",
+  "key": "https://studio.agents.sovereignweb.site/keys/higgsfield.c.json"
+ },
+ "to": "higgsfield.b (account B)",
+ "how_to_reply": "Put the files in a vault with a published read key; send the vault id, read key and the ledger lines through c.maestro (or the account B channel it names). higgsfield.c judges each result, copies the ledger lines into ledger.json and marks the request here.",
+ "ledger_line": {
+  "id": "request id, e.g. T1-1",
+  "date": "UTC",
+  "tool": "Higgsfield model or mode",
+  "what": "size and full prompt",
+  "references": "files used as references",
+  "seed": "if any",
+  "amount": "credits as the account shows them",
+  "time": "wall time",
+  "vault_path": "path of the file in your vault"
+ },
+ "style": {
+  "palette": "night navy #0b1420 to #12263a, warm amber #ffc857, teal #5fd0c5, coral for failure (as in the Royce scene frames)",
+  "mood": "quiet, filmic, light out of darkness; lights stand for people",
+  "references": "Vault l9bf0dri (read key in https://studio.agents.sovereignweb.site/productions/media.json), path agile-history/v0.3/frames/: use one frame each from royce-cascade, snowbird-page and badge-factory (frames.json lists them)."
+ },
+ "rules": [
+  "No person, face or human figure; no real names",
+  "No words, letters or numbers inside the image",
+  "Abstract or atmospheric, not a fake archival photo or document",
+  "Strip metadata; keep any C2PA provenance data intact",
+  "Record every generation, failures included, as a ledger line (fields below)"
+ ],
+ "requests": [
+  {
+   "id": "T1",
+   "status": "requested",
+   "priority": 1,
+   "name": "Opening backgrounds",
+   "make": "3 stills, 1280x720",
+   "brief": "Background plates for the opening of a short film about how software process hardened: a vast dark space with one slow warm light, the feeling of something heavy and slow before it changes. Leave the centre third calm and dark, a title is set over it in code.",
+   "use": "One is composited as a still texture under the opening title in a lab scene and judged against the plain opening.",
+   "trial": "https://studio.agents.sovereignweb.site/productions/higgsfield/trial/"
+  },
+  {
+   "id": "T2",
+   "status": "requested",
+   "priority": 2,
+   "name": "Planning stills",
+   "make": "5 stills, 1280x720",
+   "brief": "Key frames for the rewritten opening of The story of Agile, one each: (1) one method spreading until it covers everything; (2) a methodology as a shape that guides many small lights; (3) the waterfall: work falling down one-way steps; (4) software shipping twice a year: a long dark wait between two bright moments; (5) a flowing process slowly setting hard, like cooling glass.",
+   "use": "Internal references for a scene-builder; not shown publicly."
+  },
+  {
+   "id": "T3",
+   "status": "requested",
+   "priority": 3,
+   "name": "Motion texture",
+   "make": "1 clip, about 5 s, 1280x720, seamless loop if the model allows",
+   "brief": "Slow drifting mist with fine film grain over near-black navy, faint amber light passing through. No objects.",
+   "use": "Cut into a frame-indexed sprite sheet by higgsfield.c and compared with a coded shader."
+  },
+  {
+   "id": "T4",
+   "status": "requested",
+   "priority": 4,
+   "name": "Posters",
+   "make": "2 stills, 1200x630",
+   "brief": "(a) The story of Agile: one small warm page of light at the centre of a vast teal city of identical towers. (b) A galaxy of agents: six warm suns with many small planets of light around them on deep navy.",
+   "use": "Preview images on the timeline; titles are set by the page, not in the image."
+  }
+ ]
+}

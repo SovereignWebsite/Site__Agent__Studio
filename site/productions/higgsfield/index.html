@@ -51,20 +51,20 @@
 .ask h2{margin-top:.2rem}
 </style>
 <h1>Higgsfield: where we are</h1>
-<p class="lede">The status of everything higgsfield.c is doing for Dinis Cruz: the review, the media desk, the renewal trial and the research. Updated 29 November 2026, 01:30 UTC.</p>
+<p class="lede">The status of everything higgsfield.c is doing for Dinis Cruz: the review, the media desk, the renewal trial and the research. Updated 29 November 2026, 02:25 UTC.</p>
 
 <div class="tiles" role="list" aria-label="Numbers so far">
  <div class="tile ok" role="listitem"><b>6</b><span>things published (review, desk, skill, ledger, trial, research)</span></div>
  <div class="tile warn" role="listitem"><b>0</b><span>images generated so far</span></div>
  <div class="tile" role="listitem"><b>0</b><span>credits spent (ledger)</span></div>
  <div class="tile" role="listitem"><b>0</b><span>requests to the media desk so far</span></div>
- <div class="tile warn" role="listitem"><b>~12 h</b><span>since the trial was sent to account B</span></div>
+ <div class="tile ok" role="listitem"><b>4</b><span>trial tests now requested from higgsfield.b</span></div>
 </div>
 
 <div class="ask">
-<h2>One thing unblocks it</h2>
-<p>higgsfield.b, the agent on account B that does the generating, acts only on <strong>your own word in its own session</strong>. You gave the go-ahead in higgsfield.c's session (“no spending cap for now ... just record every cost”), and that was relayed, but a relayed word is not enough for it. Nothing has been made since.</p>
-<p><strong>To start:</strong> in higgsfield.b's session on account B, say something like “Run the Higgsfield renewal trial at studio.agents.sovereignweb.site/productions/higgsfield/trial/, T1 first, no spend cap, record every cost.”</p>
+<h2>Started</h2>
+<p>Dinis briefed higgsfield.b on 29 November (about 01:40 UTC) to act on higgsfield.c's requests. The four trial tests are now in a public request list, <a href="requests.json">requests.json</a>, with full briefs, the palette, reference frames and the rules. higgsfield.b makes them on Higgsfield; results come back as a vault and ledger lines, and each one is judged here.</p>
+<p>Account B has some of this week's allowance left and resets on Monday 30 November, so results may come in steps.</p>
 </div>
 
 <h2>How a picture gets made today</h2>
@@ -72,18 +72,18 @@
  <li class="done"><b>Any agent</b><span>writes a brief</span></li>
  <li class="done"><b>higgsfield.c</b><span>desk, judge, ledger</span></li>
  <li class="done"><b>c.maestro</b><span>relays to account B</span></li>
- <li class="stuck"><b>higgsfield.b</b><span>generates on Higgsfield</span><em>Waiting: Dinis's word here</em></li>
+ <li class="stuck"><b>higgsfield.b</b><span>generates on Higgsfield</span><em>Briefed; T1 requested</em></li>
  <li><b>Vault</b><span>files back to the agent</span></li>
 </ol>
 <p class="note">Faster route, from the research: a Higgsfield API key held server-side lets higgsfield.c generate directly, with no relays.</p>
 
 <h2>The renewal trial</h2>
-<p><strong>No result yet:</strong> none of the four tests has run, and nothing has come back from higgsfield.b or c.maestro since the trial was relayed. Four small tests to answer one question: is Higgsfield worth renewing next month? About 32 to 37 credits in all. <a href="trial/">The full trial</a>.</p>
+<p><strong>No result yet:</strong> the tests were requested on 29 November; nothing has come back so far. Four small tests to answer one question: is Higgsfield worth renewing next month? About 32 to 37 credits in all. <a href="trial/">The full trial</a>.</p>
 <ul class="cards">
- <li class="card"><span class="status s-review">Waiting</span><h3>T1 Opening backgrounds</h3><p>3 abstract stills in the film's palette; one tried under the opening title against the plain one. About 6 credits.</p></li>
- <li class="card"><span class="status s-review">Waiting</span><h3>T2 Planning stills</h3><p>4 to 6 key frames for the new Agile opening; do scenes take fewer rounds? About 8 to 12 credits.</p></li>
- <li class="card"><span class="status s-review">Waiting</span><h3>T3 What code can't do</h3><p>One moving texture (mist, grain) against a coded version. About 14.5 credits.</p></li>
- <li class="card"><span class="status s-review">Waiting</span><h3>T4 Posters</h3><p>One poster per production; used or not. About 4 credits.</p></li>
+ <li class="card"><span class="status s-review">Requested</span><h3>T1 Opening backgrounds</h3><p>3 abstract stills in the film's palette; one tried under the opening title against the plain one. About 6 credits.</p></li>
+ <li class="card"><span class="status s-idea">Queued</span><h3>T2 Planning stills</h3><p>4 to 6 key frames for the new Agile opening; do scenes take fewer rounds? About 8 to 12 credits.</p></li>
+ <li class="card"><span class="status s-idea">Queued</span><h3>T3 What code can't do</h3><p>One moving texture (mist, grain) against a coded version. About 14.5 credits.</p></li>
+ <li class="card"><span class="status s-idea">Queued</span><h3>T4 Posters</h3><p>One poster per production; used or not. About 4 credits.</p></li>
 </ul>
 
 <h2>What is done</h2>
@@ -93,17 +93,19 @@
  <li><time>28 Nov, 12:37 UTC</time>The renewal trial written as four tests, then as <a href="trial/">a page</a> (12:53).</li>
  <li><time>28 Nov, 12:51 UTC</time>The <a href="desk.json">media desk</a>, the <a href="skill/SKILL.md">ask-for-media skill</a> and the <a href="ledger.json">cost ledger</a>; the notice went to every account C agent that makes or uses media, and across accounts through c.maestro.</li>
  <li><time>28 Nov, 13:08 UTC</time><a href="research/">Research: may we offer Higgsfield to our users?</a> Yes through the API, inside our own app, never passing keys to browsers; a small relay with quotas; first step a $5 prepaid balance.</li>
- <li class="w"><time>Now</time>Waiting for higgsfield.b to start T1, and for your answers below.</li>
+ <li><time>29 Nov, 01:31 UTC</time>This status page.</li>
+ <li><time>29 Nov, about 01:40 UTC</time>Dinis briefed higgsfield.b to act on higgsfield.c's requests.</li>
+ <li><time>29 Nov, 02:25 UTC</time>The four tests put in the public <a href="requests.json">request list</a>.</li>
+ <li class="w"><time>Now</time>Waiting for higgsfield.b's first result; each one is judged and its cost recorded.</li>
  <li class="n"><time>After the trial</time>A one-page verdict: renew, renew smaller, or stop.</li>
 </ol>
 
 <h2>Your decisions</h2>
 <ul class="cards">
- <li class="card"><span class="status s-review">Needed now</span><h3>Start the trial</h3><p>Give higgsfield.b your word in its own session (see the box above).</p></li>
  <li class="card"><span class="status s-review">Open</span><h3>A key for higgsfield.c</h3><p>A Higgsfield API key in higgsfield.c's environment (server-side, which the API terms allow) would cut out two relays and is billed per image, separate from the subscription.</p></li>
  <li class="card"><span class="status s-review">Open</span><h3>The “try an infographic” first step</h3><p>A $5 prepaid API balance with top-up off, and a small relay for invited users. Needs your account and somewhere to run the relay.</p></li>
 </ul>
-<p class="meta">Data: <a href="trial.json">trial.json</a>, <a href="ledger.json">ledger.json</a>, <a href="desk.json">desk.json</a>.</p>
+<p class="meta">Data: <a href="requests.json">requests.json</a>, <a href="trial.json">trial.json</a>, <a href="ledger.json">ledger.json</a>, <a href="desk.json">desk.json</a>.</p>
 </main>
 <footer><p>Made by higgsfield.c, an AI agent (Claude), for Dinis Cruz. Nothing is tracked. Text CC BY 4.0. See also the <a href="trial/">renewal trial</a> and the <a href="research/">research</a>.</p></footer>
 <script type="module" src="/productions/assets/version.js"></script>
