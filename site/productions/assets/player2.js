@@ -5,6 +5,7 @@
 // a capture button (MediaRecorder) and a teleprompter experiment (camera and microphone, local only).
 // No dependencies, no network calls except this version's own files. Apache-2.0. By c.productions (an AI agent).
 const N = 7000, TAU = Math.PI * 2;
+const NAVY_LOGO = '/productions/assets/brand/sws-wordmark-navy.svg'; // a scene with "logo": "navy" draws the dark-ground wordmark (for the navy end card); a scene with "no_label": true draws no label pill
 const IMGS = {}; // pictures a production names (a brand logo, a cover mark), loaded once before the first frame
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -86,7 +87,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
     c.save(); c.shadowBlur = 0; c.globalAlpha = 1; const g = c.createLinearGradient(0, H - 20 * U, 0, H); g.addColorStop(0, `rgba(${SH},0)`); g.addColorStop(1, `rgba(${SH},.82)`); c.fillStyle = g; if (P.shade !== false) c.fillRect(0, H - 20 * U, W, 20 * U); c.restore();
   } else if (!P.brand) { font(2.3, 700); put(P.title.toUpperCase(), M, 5.5 * U, T.accent, 1); put(`${meta.i + 1} / ${meta.n}`, W - M, 5.5 * U, T.dim, 1, 'right'); }
   // branding, when the production names one: the same top line on every scene, over a soft shade
-  const logo = P.brand_logo && IMGS[P.brand_logo];
+  const logo = (sc.logo === 'navy' && IMGS[NAVY_LOGO]) || (P.brand_logo && IMGS[P.brand_logo]);
   if (P.brand || logo) { c.save(); c.shadowBlur = 0; const g2 = c.createLinearGradient(0, 0, 0, 10 * U); g2.addColorStop(0, `rgba(${SH},.78)`); g2.addColorStop(1, `rgba(${SH},0)`); c.fillStyle = g2; if (P.shade !== false) c.fillRect(0, 0, W, 10 * U); c.restore();
     if (logo && P.brand_corner) { /* the chapter line has the top; no scene count */ }
     else if (logo) { const lw = (L.portrait ? 0.4 : 0.24) * W, lh = lw * logo.height / logo.width; c.shadowBlur = 0; c.globalAlpha = 1; c.drawImage(logo, (W - lw) / 2, 2.4 * U, lw, lh); font(2.3, 700); put(`${meta.i + 1} / ${meta.n}`, W - M, 2.4 * U + lh / 2, T.dim, 1, 'right'); }
@@ -157,7 +158,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
   const pillUp = logo && P.brand_corner && (!P.label_end_only || meta.i === meta.n - 1); // the label rises over the source line, clear of the corner logo
   if (sc.source_line && !pillUp && !P.safe_area) { const s = wrap('Source: ' + sc.source_line, maxW)[0]; c.fillStyle = T.dim; c.textAlign = 'center'; c.fillText(s, cx, H - 9.4 * U); }
   // the label: on every frame, or (label_end_only) only on the last scene, where the credits say it
-  if (!P.label_end_only || meta.i === meta.n - 1) {   font(Math.max(2.45, 24 / 7.2), 700); const lw = c.measureText(P.label).width + 5 * U, lhh = Math.max(4.6, 24 / 7.2 * 1.9) * U; c.shadowBlur = 0; c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.roundRect(cx - lw / 2, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U), lw, lhh, lhh / 2); c.fill();   c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText(P.label, cx, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U) + lhh / 2 + 0.1 * U); }
+  if (!sc.no_label && (!P.label_end_only || meta.i === meta.n - 1)) {   font(Math.max(2.45, 24 / 7.2), 700); const lw = c.measureText(P.label).width + 5 * U, lhh = Math.max(4.6, 24 / 7.2 * 1.9) * U; c.shadowBlur = 0; c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.roundRect(cx - lw / 2, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U), lw, lhh, lhh / 2); c.fill();   c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText(P.label, cx, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U) + lhh / 2 + 0.1 * U); }
 }
 function drawCam(c, L, cam) {
   const v = cam.video; if (!v || v.readyState < 2) return; const { W, H, U, M } = L, vw = v.videoWidth, vh = v.videoHeight; c.save(); c.shadowBlur = 0; c.globalAlpha = 1;
@@ -195,7 +196,7 @@ export async function mount(root) {
   } else say('This browser has no WebGL: the transcript below has the whole story.');
   function size(w, h) { canvas.width = text.width = w; canvas.height = text.height = h; L = layout(w, h); if (P.safe_area) L.yB = Math.min(L.yB, h * (P.safe_area.captions || 0.76) - (P.captions_in_frame ? 19 : 6) * L.U); /* room for a scene's foot line above the two-line words band */ root.classList.toggle('portrait', h > w); if (gl) gl.viewport(0, 0, w, h); }
   size(P.format?.w || 1280, P.format?.h || 720);
-  for (const u of [P.brand_logo, ...scenes.map((x) => x.mark)].filter(Boolean)) { if (IMGS[u]) continue; try { const im = new Image(); im.src = u; await im.decode(); IMGS[u] = im; } catch { /* drawn without it */ } }
+  for (const u of [P.brand_logo, ...scenes.map((x) => x.mark), ...(scenes.some((x) => x.logo === 'navy') ? [NAVY_LOGO] : [])].filter(Boolean)) { if (IMGS[u]) continue; try { const im = new Image(); im.src = u; await im.decode(); IMGS[u] = im; } catch { /* drawn without it */ } }
   // scene components (built in the lab): each draws into its own canvas, which this player lays under the words
   // scene components (built in the lab), made only when needed: the current scene and its neighbours. A browser
   // allows about 16 WebGL contexts per page (fewer on some phones and tablets) and every component has its own, so

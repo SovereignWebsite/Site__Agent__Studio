@@ -4,6 +4,126 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "954e95f",
+   "date_utc": "2026-11-29 22:30",
+   "what": "creative-director: not-an-ai-video v0.4 cover passes, end-card fixes",
+   "detail": ""
+  },
+  {
+   "commit": "0cfc6cb",
+   "date_utc": "2026-11-29 22:29",
+   "what": "not-an-ai-video v0.4: the hook holds the cover at full contrast; beat 8 in the brief's and Dinis's own words; 'taste'; beat 5 honest to the last label and source; the house end card on navy; storyboard frames",
+   "detail": ""
+  },
+  {
+   "commit": "fffb5a6",
+   "date_utc": "2026-11-29 22:27",
+   "what": "audience-panel: not-an-AI cover through player 2, v0.3 at 0.8 s: ready, 5 of 6 tap",
+   "detail": ""
+  },
+  {
+   "commit": "8d803d4",
+   "date_utc": "2026-11-29 22:26",
+   "what": "creative-director: not-an-ai-video v0.3 through the player",
+   "detail": ""
+  },
+  {
+   "commit": "9fe199f",
+   "date_utc": "2026-11-29 22:25",
+   "what": "not-an-ai-video v0.3: storyboard frames through the real player; the cover as the player shows it",
+   "detail": ""
+  },
+  {
+   "commit": "2c829f5",
+   "date_utc": "2026-11-29 22:25",
+   "what": "lab/notai-batteries: v0.3, the half charge and the unmeasured '?' on two clear rows; small print at the top",
+   "detail": ""
+  },
+  {
+   "commit": "5f9b8eb",
+   "date_utc": "2026-11-29 22:24",
+   "what": "not-an-ai-video: v0.3 listed and built (77 s), pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "456f570",
+   "date_utc": "2026-11-29 22:23",
+   "what": "lab/notai-making, notai-batteries: v0.3 (counting up only, version labels only, energy moved out; the range 560 to 2,600 and the unmeasured writing as '?')",
+   "detail": ""
+  },
+  {
+   "commit": "4f96dcd",
+   "date_utc": "2026-11-29 22:21",
+   "what": "lab/notai-batteries, notai-making: v0.3 work in progress (builder still in its rounds; not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "af83ee9",
+   "date_utc": "2026-11-29 22:20",
+   "what": "lab/notai-cover: v0.3, the group clear of the player's label (ends by y 823); the film's page address on the end frame, two lines at 24 px",
+   "detail": ""
+  },
+  {
+   "commit": "c78b826",
+   "date_utc": "2026-11-29 22:20",
+   "what": "lab/notai-*: v0.3 work in progress (cover clear of the label; making and batteries still in their rounds)",
+   "detail": ""
+  },
+  {
+   "commit": "a523abe",
+   "date_utc": "2026-11-29 22:17",
+   "what": "lab/notai-cover, notai-making, notai-batteries: v0.3 work in progress (builders still in their rounds; not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "2b641fe",
+   "date_utc": "2026-11-29 22:17",
+   "what": "lab/notai-same, notai-fix, notai-people: v0.3 (all 10 scene files hashed, 'by the device that drew it', 'an example', 'judgement')",
+   "detail": ""
+  },
+  {
+   "commit": "902b06b",
+   "date_utc": "2026-11-29 22:16",
+   "what": "lab/notai-*: v0.3 scene changes, work in progress (builders still in their rounds; not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "7363cbf",
+   "date_utc": "2026-11-29 22:16",
+   "what": "not-an-ai-video: the critic's and six viewers' notes on v0.2; v0.3's words and voice (77 s): the code, the script and the reviews named, the range 560 to 2,600, the claims a sceptic would catch fixed",
+   "detail": ""
+  },
+  {
+   "commit": "0b8bd16",
+   "date_utc": "2026-11-29 22:12",
+   "what": "not-an-ai-video v0.2: the storyboard (27 player frames, 480 px) for review",
+   "detail": ""
+  },
+  {
+   "commit": "01df9d2",
+   "date_utc": "2026-11-29 22:12",
+   "what": "not-an-ai-video v0.2: every scene's words above the label and captions through the real player (scene y 830); beat 4's last line in time with the voice; pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "65f2f47",
+   "date_utc": "2026-11-29 22:08",
+   "what": "not-an-ai-video v0.2: the wordmark for light grounds on paper (brand note); its pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "e201ffd",
+   "date_utc": "2026-11-29 22:07",
+   "what": "not-an-ai-video: v0.2 (paper theme and ground on player 2); five lab scenes re-laid above the label and captions",
+   "detail": ""
+  },
+  {
+   "commit": "9145ed9",
+   "date_utc": "2026-11-29 22:01",
+   "what": "player2: a paper theme (design.c's tokens), opt-in",
+   "detail": ""
+  },
+  {
    "commit": "bc20d38",
    "date_utc": "2026-11-29 22:00",
    "what": "productions: not-an-ai-video; player2: ground paper and shade false, opt-in",
@@ -241,126 +361,6 @@
    "commit": "d8a6d18",
    "date_utc": "2026-11-29 21:29",
    "what": "now.md: four case studies done in their cell repositories",
-   "detail": ""
-  },
-  {
-   "commit": "83e963d",
-   "date_utc": "2026-11-29 21:29",
-   "what": "crm-for-cells: treatment v0.3 with design.c's look (design.md, verbatim): one-object cover, the tiles, the chips, the reach never coral",
-   "detail": ""
-  },
-  {
-   "commit": "6b61fae",
-   "date_utc": "2026-11-29 21:29",
-   "what": "not-an-ai-video: the creative director's calls recorded in design.md (paper ground, empty seat, a true headline)",
-   "detail": ""
-  },
-  {
-   "commit": "8f03bff",
-   "date_utc": "2026-11-29 21:29",
-   "what": "lab/notai-style: the not-an-ai-video film's colour tokens in one file (ground pending the creative director)",
-   "detail": ""
-  },
-  {
-   "commit": "6e8d7a7",
-   "date_utc": "2026-11-29 21:28",
-   "what": "locked-in-code: final scene split with crm-for-cells in treatment v2 and the restart note",
-   "detail": ""
-  },
-  {
-   "commit": "47366aa",
-   "date_utc": "2026-11-29 21:29",
-   "what": "creative-director: not-an-ai-video calls (paper ground, empty seat, a true headline)",
-   "detail": ""
-  },
-  {
-   "commit": "a15a6bd",
-   "date_utc": "2026-11-29 21:29",
-   "what": "Higgsfield showreel: hf5-cover says \"not usable\" under the failed clip",
-   "detail": "creative-director's note: the smoke looks good on its own, so the cost\nline carries the ledger's verdict, in coral on its own line."
-  },
-  {
-   "commit": "051ee1f",
-   "date_utc": "2026-11-29 21:28",
-   "what": "pipeline: the ABP ask becomes notes on treatment v0.3 section 7",
-   "detail": ""
-  },
-  {
-   "commit": "52868fd",
-   "date_utc": "2026-11-29 21:28",
-   "what": "sgit: film 1 treatment v1.1, the corrections themselves",
-   "detail": "ae7e361 logged v1.1 but carried only the chronicle line; this carries\nc.sgit's five corrections and the seven answers in the treatment."
-  },
-  {
-   "commit": "6442e04",
-   "date_utc": "2026-11-29 21:28",
-   "what": "crm-for-cells: scene split settled: this cell builds crm-path and crm-nest",
-   "detail": ""
-  },
-  {
-   "commit": "17c3099",
-   "date_utc": "2026-11-29 21:28",
-   "what": "creative-director: early note on SGit film 1's treatment",
-   "detail": ""
-  },
-  {
-   "commit": "563ea7f",
-   "date_utc": "2026-11-29 21:28",
-   "what": "crm-for-cells: the final scene split (the sibling builds the path and the reach; this cell the nesting)",
-   "detail": ""
-  },
-  {
-   "commit": "ae7e361",
-   "date_utc": "2026-11-29 21:28",
-   "what": "sgit: film 1 treatment v1.1 from c.sgit's fact check",
-   "detail": "Five corrections (file name, not folder name; without a key nobody can\nread it; keys carry a label; beat 7's Git line as S10 splits it; big files)\nand the seven answers recorded. Format stays open for Dinis."
-  },
-  {
-   "commit": "284ba14",
-   "date_utc": "2026-11-29 21:28",
-   "what": "Higgsfield showreel: hf5-cover, design.c's two notes",
-   "detail": "The failed clip now drained of colour and darkened (by compositing, as\nctx.filter did not take in the headless check), and the landscape group\nlower, 24 px under the headline, inside the 4:5 centre."
-  },
-  {
-   "commit": "caf8a81",
-   "date_utc": "2026-11-29 21:28",
-   "what": "locked-in-code: treatment v2 from the journalist's notes; scene split settled",
-   "detail": ""
-  },
-  {
-   "commit": "92894b3",
-   "date_utc": "2026-11-29 21:28",
-   "what": "not-an-ai-video: design.c's design brief filed as design.md, with the film lead's open points",
-   "detail": ""
-  },
-  {
-   "commit": "a957e86",
-   "date_utc": "2026-11-29 21:27",
-   "what": "creative-director: higgsfield-showreel v0.5 cover passes, two notes",
-   "detail": ""
-  },
-  {
-   "commit": "3701a3a",
-   "date_utc": "2026-11-29 21:27",
-   "what": "player2: the studio line is off by default; pipeline: player2 question closed",
-   "detail": "At the creative director's word (brand note d3853e2): studio_line must be true to show. Dinis agreed a second player on 29 Nov (decisions.md), so its yes-or-no leaves the waiting list."
-  },
-  {
-   "commit": "a5ba7f1",
-   "date_utc": "2026-11-29 21:27",
-   "what": "sgit: chronicle notes player2 and the shared-file route",
-   "detail": ""
-  },
-  {
-   "commit": "53eca5d",
-   "date_utc": "2026-11-29 21:27",
-   "what": "crm-for-cells: the same wording fix in the treatment's first lines",
-   "detail": ""
-  },
-  {
-   "commit": "afe1f8b",
-   "date_utc": "2026-11-29 21:27",
-   "what": "crm-for-cells: treatment v0.2, the journalist's notes (no overclaim on email and twins) and the shared scenes",
    "detail": ""
   }
  ]
