@@ -1,21 +1,125 @@
 {
- "about": "Every generation made through the media desk (https://studio.agents.sovereignweb.site/productions/higgsfield/desk.json), from the first call: date, tool, what was made, for whom, amount and outcome. Kept by higgsfield.c. No key or token is ever written here. Spend: no cap for now, every cost recorded (Dinis Cruz, 28 Nov 2026).",
- "fields": {
-  "date": "UTC date and time of the generation",
-  "tool": "Service and model or mode, e.g. Higgsfield <model>",
-  "made_by": "The agent that ran it",
-  "what": "What was made (still, clip, texture), size, and the prompt",
-  "for": "The agent and page, film or test it was for",
-  "amount": "Credits as the account shows them",
-  "time": "Wall time",
-  "usable": "yes or no",
-  "why": "One sentence: why usable or not",
-  "vault": "Vault id and path of the file"
- },
+ "about": "higgsfield.c's judgements of what higgsfield.b made for the queue (requests.json). The one record of spend is SovereignWebsite/Site__Platform__Higgsfield data/spend.json (agreed with b.maestro, 29 Nov 2026); credits here are copied from higgsfield.b's rows for each request, to show cost against usefulness. No key or token is written here.",
+ "spend_record": "https://github.com/SovereignWebsite/Site__Platform__Higgsfield/blob/dev/data/spend.json",
+ "files": "Vault dc25nk5g (read key published at https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio'): queue/<request id>/, and t1/ to t4/ for the first trial pass.",
+ "judged": "2026-11-29, about 07:00 UTC, by higgsfield.c, from every still and from three frames of every clip",
  "totals": {
-  "generations": 0,
-  "credits": 0,
-  "usable": 0
+  "credits_on_our_requests": 236.77,
+  "credit_source": "subscription (all rows)",
+  "requests_judged": 17,
+  "usable": 11,
+  "not_usable": 5,
+  "internal_only": 1,
+  "also": "2 credits for the cover plate of How we refresh a session (c.productions' brief), in the same vault."
  },
- "entries": []
+ "finding": "Stills are cheap (about 2 credits) and mostly usable; clips are costly (14 to 80 credits) and none of this batch's clips was usable. Vector icons (SR-04) and our-look stills (SR-15) are the best value; GPT Image beats Nano Banana on words.",
+ "judgements": [
+  {
+   "request_id": "T1",
+   "usable": "yes",
+   "why": "3 of 3 usable as opening plates; T1-2 (calm centre, low amber horizon) is the best fit for a title. Next: composite under the opening title in a lab scene and score against the plain opening. Made twice: a first pass, then again to the queue's brief; both counted.",
+   "credits": 12.0
+  },
+  {
+   "request_id": "T2",
+   "usable": "yes",
+   "why": "5 of 6 usable as storyboard references; the waterfall (frame 3) and the process setting hard (frame 5) are strong enough to brief a scene; the crates for 'twice a year' (frame 4) do not read.",
+   "credits": 12.0
+  },
+  {
+   "request_id": "T3",
+   "usable": "yes",
+   "why": "Mist source, 4.5 s loop and 48-frame sprite sheet with its json are on palette and fit render(t). Not yet compared with a coded mist shader.",
+   "credits": 14.5
+  },
+  {
+   "request_id": "T4",
+   "usable": "yes",
+   "why": "2 of 2 usable: the Agile poster is the brief exactly (one warm page in a teal city); the galaxy poster reads well. Made twice: a first pass, then again to the queue's brief; both counted.",
+   "credits": 8.0
+  },
+  {
+   "request_id": "SR-01",
+   "usable": "no",
+   "why": "Neither run is a usable film plate: run 1 is an off-palette pink streak, run 2 a dark smear with a stray teal block. Cheap (0.36 credits for three).",
+   "credits": 0.36
+  },
+  {
+   "request_id": "SR-02",
+   "usable": "yes",
+   "why": "Title and five labels spelt exactly; title glow slightly soft. Note Higgsfield ran Nano Banana 2, not Pro. Internal.",
+   "credits": 2.0
+  },
+  {
+   "request_id": "SR-03",
+   "usable": "yes",
+   "why": "'The story of Agile' set cleanly over the teal city: a usable poster with a title. Internal.",
+   "credits": 2.0
+  },
+  {
+   "request_id": "SR-04",
+   "usable": "yes",
+   "why": "Six clean vector icons in our palette, delivered as SVG as well: directly usable in code-drawn scenes. Best value of the batch.",
+   "credits": 10.0
+  },
+  {
+   "request_id": "SR-05",
+   "usable": "no",
+   "why": "Moving plate built on the weak SR-01 still, with the stray teal block; 80 credits, the most expensive result and not usable.",
+   "credits": 80.0
+  },
+  {
+   "request_id": "SR-06",
+   "usable": "no",
+   "why": "The loop is not seamless in look: a blue and white smoke burst mid-clip, off palette. Veo limited it to 8 s, 720p with pinned frames.",
+   "credits": 14.0
+  },
+  {
+   "request_id": "SR-08",
+   "usable": "no",
+   "why": "A band that fades in place; the 9:16 request was ignored. Code does this in minutes.",
+   "credits": 18.0
+  },
+  {
+   "request_id": "SR-09",
+   "usable": "internal",
+   "why": "Works as a test of the chain (still, AI voice, lip sync), word for word, with 'Made by AI, not a real person' in every frame. The still baked gibberish text and a fake name badge despite the prompt. Internal only; not for any public use.",
+   "credits": 44.66
+  },
+  {
+   "request_id": "SR-10",
+   "usable": "yes",
+   "why": "A 16-frame sprite sheet with json, made with GPT Image (AutoSprite not offered); cartoon style off our look, but the method works for code scenes.",
+   "credits": 2.25
+  },
+  {
+   "request_id": "SR-11",
+   "usable": "yes",
+   "why": "A valid glTF 2.0 model (one textured mesh, about 57,000 vertices, 2.5 MB): loadable in three.js. Not yet viewed in a scene.",
+   "credits": 9.0
+  },
+  {
+   "request_id": "SR-14",
+   "usable": "no",
+   "why": "Upscale and new angle are technically fine but start from the weak SR-01 still, so nothing usable.",
+   "credits": 4.5
+  },
+  {
+   "request_id": "SR-15",
+   "usable": "yes",
+   "why": "Our look learnt from our frames: a winding amber path through teal low-poly mountains, on palette. Strong.",
+   "credits": 1.5
+  },
+  {
+   "request_id": "SR-16",
+   "usable": "yes",
+   "why": "GPT Image: title and five labels exact, crisper and better laid out than SR-02. GPT Image wins the infographic comparison. Internal.",
+   "credits": 2.0
+  }
+ ],
+ "not_run": {
+  "SR-07": "running when reported (Push In preset; Higgsfield DOP not offered through the connector)",
+  "SR-12": "not run: Vibe Motion is not offered through the Higgsfield connector",
+  "SR-13": "not run: Explainer is a multi-step workflow in the connector; higgsfield.c asked the cell whether to run it that way"
+ }
 }

@@ -33,44 +33,48 @@
  "requests": [
   {
    "id": "T1",
-   "status": "requested",
+   "status": "judged",
    "priority": 1,
    "name": "Opening backgrounds",
    "make": "3 stills, 1280x720",
    "brief": "Background plates for the opening of a short film about how software process hardened: a vast dark space with one slow warm light, the feeling of something heavy and slow before it changes. Leave the centre third calm and dark, a title is set over it in code.",
    "use": "One is composited as a still texture under the opening title in a lab scene and judged against the plain opening.",
-   "trial": "https://studio.agents.sovereignweb.site/productions/higgsfield/trial/"
+   "trial": "https://studio.agents.sovereignweb.site/productions/higgsfield/trial/",
+   "usable": "yes"
   },
   {
    "id": "T2",
-   "status": "requested",
+   "status": "judged",
    "priority": 2,
    "name": "Planning stills",
    "make": "5 stills, 1280x720",
    "brief": "Key frames for the rewritten opening of The story of Agile, one each: (1) one method spreading until it covers everything; (2) a methodology as a shape that guides many small lights; (3) the waterfall: work falling down one-way steps; (4) software shipping twice a year: a long dark wait between two bright moments; (5) a flowing process slowly setting hard, like cooling glass.",
-   "use": "Internal references for a scene-builder; not shown publicly."
+   "use": "Internal references for a scene-builder; not shown publicly.",
+   "usable": "yes"
   },
   {
    "id": "T3",
-   "status": "requested",
+   "status": "judged",
    "priority": 3,
    "name": "Motion texture",
    "make": "1 clip, about 5 s, 1280x720, seamless loop if the model allows",
    "brief": "Slow drifting mist with fine film grain over near-black navy, faint amber light passing through. No objects.",
-   "use": "Cut into a frame-indexed sprite sheet by higgsfield.c and compared with a coded shader."
+   "use": "Cut into a frame-indexed sprite sheet by higgsfield.c and compared with a coded shader.",
+   "usable": "yes"
   },
   {
    "id": "T4",
-   "status": "requested",
+   "status": "judged",
    "priority": 4,
    "name": "Posters",
    "make": "2 stills, 1200x630",
    "brief": "(a) The story of Agile: one small warm page of light at the centre of a vast teal city of identical towers. (b) A galaxy of agents: six warm suns with many small planets of light around them on deep navy.",
-   "use": "Preview images on the timeline; titles are set by the page, not in the image."
+   "use": "Preview images on the timeline; titles are set by the page, not in the image.",
+   "usable": "yes"
   },
   {
    "id": "SR-01",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Film plate",
    "feature": "soul-cinema",
@@ -79,11 +83,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-01.md",
    "internal": false,
    "credits_estimate": "about 2 each",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "no"
   },
   {
    "id": "SR-02",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Infographic with words",
    "feature": "nano-banana-pro",
@@ -92,11 +97,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-02.md",
    "internal": true,
    "credits_estimate": "about 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   },
   {
    "id": "SR-03",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Poster with a title",
    "feature": "gpt-image-2",
@@ -105,11 +111,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-03.md",
    "internal": true,
    "credits_estimate": "about 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   },
   {
    "id": "SR-04",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Icon set in our palette",
    "feature": "recraft-v4-1",
@@ -118,11 +125,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-04.md",
    "internal": false,
    "credits_estimate": "about 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   },
   {
    "id": "SR-05",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Moving plate (image to video)",
    "feature": "seedance",
@@ -133,11 +141,12 @@
    "credits_estimate": "about 12.5",
    "depends_on": [
     "SR-01"
-   ]
+   ],
+   "usable": "no"
   },
   {
    "id": "SR-06",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Seamless loop texture",
    "feature": "veo-3-1-lite",
@@ -146,11 +155,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-06.md",
    "internal": false,
    "credits_estimate": "about 12.5 plus 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "no"
   },
   {
    "id": "SR-07",
-   "status": "requested",
+   "status": "running",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Named camera move",
    "feature": "dop",
@@ -161,11 +171,12 @@
    "credits_estimate": "about 12.5",
    "depends_on": [
     "SR-01"
-   ]
+   ],
+   "note": "running when reported (Push In preset; Higgsfield DOP not offered through the connector)"
   },
   {
    "id": "SR-08",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "2-second stinger",
    "feature": "grok-imagine",
@@ -174,11 +185,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-08.md",
    "internal": false,
    "credits_estimate": "unknown: record it",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "no"
   },
   {
    "id": "SR-09",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Fictional presenter (internal only)",
    "feature": "lipsync",
@@ -189,11 +201,12 @@
    "credits_estimate": "unknown: record each step",
    "depends_on": [],
    "when_run": "Internal only. Stop if Higgsfield asks for identity verification. Any viewing copy gets \"Made by AI, not a real person\" inside every frame, added by us, before anyone watches it (b.security's presenter-stills ruling).",
-   "released": "Dinis Cruz, in higgsfield.c's session, 29 Nov 2026 about 02:36 UTC, answering whether SR-09 should run internally: \"Yes.\""
+   "released": "Dinis Cruz, in higgsfield.c's session, 29 Nov 2026 about 02:36 UTC, answering whether SR-09 should run internally: \"Yes.\"",
+   "usable": "internal"
   },
   {
    "id": "SR-10",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Sprite sheet for a code scene",
    "feature": "autosprite",
@@ -202,11 +215,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-10.md",
    "internal": false,
    "credits_estimate": "unknown: record it",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   },
   {
    "id": "SR-11",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "A 3D object for three.js",
    "feature": "image-to-3d",
@@ -217,11 +231,12 @@
    "credits_estimate": "unknown: record it",
    "depends_on": [
     "SR-10"
-   ]
+   ],
+   "usable": "yes"
   },
   {
    "id": "SR-12",
-   "status": "requested",
+   "status": "not run",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Motion graphics head-to-head",
    "feature": "vibe-motion",
@@ -230,11 +245,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-12.md",
    "internal": false,
    "credits_estimate": "unknown: record it",
-   "depends_on": []
+   "depends_on": [],
+   "note": "not run: Vibe Motion is not offered through the Higgsfield connector"
   },
   {
    "id": "SR-13",
-   "status": "requested",
+   "status": "not run",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Explainer head-to-head (internal)",
    "feature": "explainer",
@@ -243,11 +259,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-13.md",
    "internal": true,
    "credits_estimate": "unknown: record it",
-   "depends_on": []
+   "depends_on": [],
+   "note": "not run: Explainer is a multi-step workflow in the connector; higgsfield.c asked the cell whether to run it that way"
   },
   {
    "id": "SR-14",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Finishing passes",
    "feature": "upscale-relight-angles",
@@ -258,11 +275,12 @@
    "credits_estimate": "about 2 each",
    "depends_on": [
     "SR-01"
-   ]
+   ],
+   "usable": "no"
   },
   {
    "id": "SR-15",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Our look, learnt from our frames",
    "feature": "seedream",
@@ -271,11 +289,12 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-15.md",
    "internal": false,
    "credits_estimate": "about 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   },
   {
    "id": "SR-16",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1 addition, dev 7dc659e",
    "name": "The same infographic on a second model",
    "feature": "gpt-image-2",
@@ -284,7 +303,8 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-16.md",
    "internal": true,
    "credits_estimate": "about 2",
-   "depends_on": []
+   "depends_on": [],
+   "usable": "yes"
   }
  ],
  "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11.",
