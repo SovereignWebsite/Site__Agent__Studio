@@ -50,7 +50,10 @@ export async function create({ canvas, THREE }) {
     else square(c, clip, x, y, s, 0.35, 0.75);
     pill(c, kind === 'still' ? 'Image made by AI' : 'Video made by AI', x + 14 * u, y + s - 14 * u, 30 * u);
     c.font = FONT(40 * u, 600); c.fillStyle = 'rgba(255,255,255,0.8)'; c.textAlign = 'center'; c.textBaseline = 'top';
-    c.fillText(kind === 'still' ? 'Still: 1.5 credits' : 'Clip: 14 credits', x + s / 2, y + s + 22 * u); c.textAlign = 'left';
+    c.fillText(kind === 'still' ? 'Still: 1.5 credits' : 'Clip: 14 credits', x + s / 2, y + s + 22 * u);
+    // the ledger's own verdict, so the good-looking smoke still reads as a failure (creative-director's note)
+    if (kind === 'clip') { c.fillStyle = '#ff6b5e'; c.fillText('not usable', x + s / 2, y + s + 70 * u); }
+    c.textAlign = 'left';
   };
 
   const draw = (w, h) => {
