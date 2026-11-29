@@ -31,7 +31,7 @@ const TOTAL = SLOTS.reduce((a, s) => a + LEAD + s.sec + TAIL, 0), LONGEST = Math
 const PEAK = WAVES.map((w) => Math.max(...w.env)), LEVEL = 0.76;
 
 const PAPER = '#f3ead8', SECOND = '#c3c9d6', AMBER_CSS = '#f2b45a';
-const AMBER = [0.949, 0.706, 0.353], SILVER = [0.788, 0.827, 0.851], GREEN = [0.725, 0.851, 0.659];
+const AMBER = [0.949, 0.706, 0.353], SILVER = [0.788, 0.827, 0.851];
 const FONT = '"SSC Inter", Inter, system-ui, sans-serif';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const s5 = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -48,11 +48,11 @@ const T = { pill: 0.15, text: 0.2, sweep: [0.9, 2.6], stack: 3.0, pace: 3.7, spe
 const LAY = {
   port: { W: 720, H: 1280, pill: [360, 140, 'c'], spec: { x: 360, y: [212, 254], al: 'c' }, sent: { x: 360, y: 470, maxW: 600, px: 36, lh: 50 },
     A: { x0: 60, x1: 660, y: 470, amp: 100 }, lanes: { x0: 60, w: 600, y0: 312, dy: 60, amp: 21 }, sup: { y: 530, amp: 92 },
-    track: { x0: 60, w: 600, vy: 470, vamp: 38, my: 612, vLab: 404, mLab: 566 },
+    track: { x0: 60, w: 600, vy: 476, vamp: 46, my: 620, vLab: 398, mLab: 574 },
     tags: [[60, 795], [null, 795], [60, 845], [null, 845]], none: { x: 360, y: 712, px: 58, al: 'c' }, sub: { x: 360, y: [776], al: 'c' }, stars: [0.08, 0.64] },
   land: { W: 1280, H: 720, pill: [70, 92, 'l'], spec: { x: 1210, y: [80, 120], al: 'r' }, sent: { x: 840, y: 350, maxW: 720, px: 38, lh: 54 },
     A: { x0: 470, x1: 1210, y: 350, amp: 105 }, lanes: { x0: 470, w: 740, y0: 196, dy: 48, amp: 16 }, sup: { y: 360, amp: 100 },
-    track: { x0: 470, w: 740, vy: 300, vamp: 44, my: 450, vLab: 236, mLab: 405 },
+    track: { x0: 470, w: 740, vy: 318, vamp: 52, my: 470, vLab: 238, mLab: 425 },
     tags: [[70, 250], [70, 304], [70, 358], [70, 412]], none: { x: 70, y: 300, px: 58, al: 'l' }, sub: { x: 70, y: [364, 406], al: 'l' }, stars: [0.06, 0.8] },
 };
 
@@ -102,7 +102,7 @@ export async function create({ canvas, THREE, reduced }) {
   const ribbons = WAVES.map((w, i) => {
     const u = { uX: { value: new THREE.Vector2() }, uY: { value: 0 }, uAmp: { value: 1 }, uGain: { value: 1 }, uGlow: { value: 10 }, uK: { value: 1 }, uRev: { value: 1 },
       uOp: { value: 0 }, uLit: { value: -1e4 }, uLitW: { value: 50 }, uFill: { value: 1 }, uBand: BAND };
-    const m = new THREE.Mesh(ribbonGeo(w.env), keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    const m = new THREE.Mesh(ribbonGeo(w.env), keep(new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: `attribute vec3 a; uniform vec2 uX; uniform float uY, uAmp, uGain, uGlow, uK; varying float vS, vU, vX, vE;
         void main(){ float s = a.z, side = sign(s), outer = step(1.5, abs(s)); float hh = max(a.y * uAmp * uGain, 0.8 * uK);
           float x = mix(uX.x, uX.y, a.x), y = uY - side * (hh + outer * uGlow);
@@ -120,7 +120,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   // ---- lines: solid or dashed, a soft profile across their thickness
   const line = (rgb, order = 2) => { const u = { uCol: { value: new THREE.Vector3(...rgb) }, uOp: { value: 0 }, uDash: { value: 0 }, uSharp: { value: 3 }, uBand: BAND };
-    const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: 'varying vec2 vUv; varying float vX; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vX = w.x; gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: `precision highp float; varying vec2 vUv; varying float vX; uniform vec3 uCol; uniform float uOp, uDash, uSharp; ${bandGL}
         void main(){ float d = abs(vUv.y - 0.5) * 2.0; float a = exp(-d * d * uSharp * uSharp) ;
@@ -188,6 +188,7 @@ export async function create({ canvas, THREE, reduced }) {
   // small silver marks before the tags
   const dotTex = tex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(201,211,217,1)'); gr.addColorStop(0.55, 'rgba(201,211,217,0.3)'); gr.addColorStop(1, 'rgba(201,211,217,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
   const dots = WORDS.tags.map((_, i) => { const m = new THREE.Mesh(unit, textMat(dotTex, true)); m.frustumCulled = false; m.renderOrder = 7; if (i === 3) m.visible = false; scene.add(m); return m; });
+  const glint = new THREE.Mesh(unit, textMat(dotTex, true)); glint.frustumCulled = false; glint.renderOrder = 7; scene.add(glint);
   const nubs = [0, 1].map(() => { const m = new THREE.Mesh(unit, textMat(dotTex, true)); m.frustumCulled = false; m.renderOrder = 7; scene.add(m); return m; });
 
   // ---- where each ribbon is, by time: the first line big, then a stack by length, then one level, then the timeline
@@ -200,12 +201,12 @@ export async function create({ canvas, THREE, reduced }) {
     const mix = (a, b, k) => ({ x0: lerp(a.x0, b.x0, k), x1: lerp(a.x1, b.x1, k), y: lerp(a.y, b.y, k), amp: lerp(a.amp, b.amp, k), gain: lerp(a.gain, b.gain, k) });
     let s = i === 0 ? mix(big, lane, fin(t, T.stack, 0.85)) : lane;
     s = mix(s, sup, fin(t, T.level + i * 0.035, 0.75));
-    s = mix(s, onT, fin(t, T.time + i * 0.05, 0.9));
+    s = mix(s, onT, fin(t, T.time + i * 0.04, 0.75));
     const app = T.stack + 0.15 + (i - 1) * 0.1;
     s.op = i === 0 ? 1 : fin(t, app, 0.35);
     s.rev = i === 0 ? clamp((t - T.sweep[0]) / (T.sweep[1] - T.sweep[0])) : s5((t - app) / 0.6);
     // superimposed, the eight add up: dim each so the sum stays silver, not white
-    const ks = fin(t, T.level + i * 0.035, 0.75) * (1 - fin(t, T.time + i * 0.05, 0.9)); s.op *= lerp(1, 0.5, ks); s.fill = lerp(1, 0.45, ks);
+    const ks = fin(t, T.level + i * 0.035, 0.75) * (1 - fin(t, T.time + i * 0.04, 0.75)); s.op *= lerp(1, 0.36, ks); s.fill = lerp(1, 0.3, ks);
     return s;
   };
 
@@ -215,7 +216,7 @@ export async function create({ canvas, THREE, reduced }) {
     renderer.clear();
     BAND.value.set(h, port ? 1 : 0, 0);
     skyU.uRes.value.set(w, h); skyU.uT.value = t; skyU.uRange.value.set(L.stars[0], L.stars[1]);
-    skyU.uStar.value = 0.35 + 0.65 * fin(t, T.stars, 2.0);
+    skyU.uStar.value = 0.4 + 1.2 * fin(t, T.stars, 2.5);
 
     // the first line: words in, then swept into their waveform, left to right
     const sweepX = lerp(L.A.x0 - 40, L.A.x1 + 40, s5((t - T.sweep[0]) / (T.sweep[1] - T.sweep[0])));
@@ -243,14 +244,17 @@ export async function create({ canvas, THREE, reduced }) {
     const ton = fin(t, T.time + 0.5, 0.6);
     hline(voiceAxis, tr.x0, tr.x0 + tr.w, tr.vy, 2, ton * 0.18, k);
     SLOTS.forEach((sl, i) => { const a = fin(t, T.time + 0.55 + i * 0.05, 0.4), xs = tr.x0 + (tr.w * sl.start) / TOTAL, xv = tr.x0 + (tr.w * sl.voice) / TOTAL;
-      vline(slotTicks[i], xs, tr.vy - tr.vamp - 14, tr.vy + tr.vamp + 14, 3, a * 0.55, k);
+      vline(slotTicks[i], xs, tr.vy - tr.vamp - 8, tr.vy + tr.vamp + 8, 3, a * 0.5, k);
       vline(leadTicks[i], xv, tr.vy - 10, tr.vy + 10, 3, a * 0.9, k); });
     place(TXT.voice, tr.x0, tr.vLab, fin(t, T.timed, 0.5), 'l', k);
 
     // the music track: a dark resting string, a nut and a bridge at its ends, a slow sheen and nothing more
     const mon = fin(t, T.music, 0.9);
     hline(musicGlow, tr.x0, tr.x0 + tr.w, tr.my, 14, mon * 0.07, k);
-    hline(musicCore, tr.x0, tr.x0 + tr.w, tr.my, 2.2, mon * 0.32, k);
+    hline(musicCore, tr.x0, tr.x0 + tr.w, tr.my, 2.2, mon * 0.38, k);
+    // a slow glint travels the still string once, like moonlight on a wire
+    const gu = clamp((t - T.music - 0.4) / 5.4), ga = mon * Math.sin(gu * Math.PI) * 0.5;
+    glint.visible = ga > 0.001; glint.material.uniforms.uOp.value = ga; glint.scale.set(220 * k, 14 * k, 1); glint.position.set((tr.x0 + 30 + (tr.w - 60) * gu) * k, -tr.my * k, 0);
     nubs.forEach((m, j) => { const r = 16 * k; m.visible = mon > 0.001; m.material.uniforms.uOp.value = mon * 0.45; m.scale.set(r, r, 1); m.position.set((tr.x0 + j * tr.w) * k, -tr.my * k, 0); });
     place(TXT.music, tr.x0, tr.mLab, mon, 'l', k);
     vline(playhead, px, tr.vy - tr.vamp - 22, tr.my + 18, 2, pOn * 0.55, k);
