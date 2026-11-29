@@ -50,14 +50,14 @@ const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, inv
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
-    thread: [[34, 905], [360, 700], [690, 878]], threadB: [[700, 930], [560, 800], [360, 640]],
+    thread: [[34, 905], [360, 700], [690, 878]], threadB: [[700, 930], [560, 810], [360, 670]],
     title: [[360, 150, 54], [360, 208, 38]], date: [360, 270, 34], strW: 382, gw: [360, 670], place: [360, 728, 34], spons: [360, 316, 34],
     arc: { x0: 92, x1: 628, y: 530, lift: 92 },
     line: { y: 532, x0: 70, x1: 650 }, addr: [[360, 612], [360, 670], 46, 640], roles: [[360, 770], [360, 812], 30, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
-    thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 470], [640, 392]],
+    thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 480], [640, 420]],
     title: [[640, 88, 46], null], date: [640, 144, 32], strW: 236, gw: [640, 420], place: [640, 470, 32], spons: [640, 186, 32],
     arc: { x0: 250, x1: 1030, y: 340, lift: 70 },
     line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 28, 1120],
@@ -82,7 +82,7 @@ export async function create({ canvas, THREE, reduced }) {
   const disposables = [], keep = (x) => { disposables.push(x); return x; };
   const unit = keep(new THREE.PlaneGeometry(1, 1));
 
-  // ---- the backdrop: night sky, a rose glow on the horizon, the river plain in perspective ----
+  // ---- the backdrop: night sky, a low amber glow on the horizon, the river plain in perspective ----
   const bgU = { uRes: { value: new THREE.Vector2(720, 1280) }, uT: { value: 0 }, uHor: { value: 742 }, uF: { value: 600 }, uCx: { value: 360 },
     uPlain: { value: 1 }, uGlow: { value: 1 } };
   const bg = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false,
@@ -223,7 +223,7 @@ export async function create({ canvas, THREE, reduced }) {
     o.date = block([[[W.date, C.ink, 600]]], L.date[2], 600);
     o.place = block([[[W.place, C.ink]]], L.place[2], 600);
     o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600);
-    if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 700, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 600, 1.1), block([[[W.addr[1], C.ink]]], px, 600, 1.1)]; }
+    if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 600, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 600, 1.1), block([[[W.addr[1], C.ink]]], px, 600, 1.1)]; }
     else { const s = W.addr.join(''), px = fit(s, L.addr[2], 600, L.addr[3]); o.addr = [block([[[s, C.ink, 600]]], px, 600, 1.1)]; }
     const rolesRuns = (list) => [[list.join(' · '), C.dim, 400]];
     const rpx = L.roles[1] ? L.roles[2] : fit(W.roles.join(' · '), L.roles[2], 400, L.roles[3]);
@@ -304,7 +304,7 @@ export async function create({ canvas, THREE, reduced }) {
     // Guwahati
     const gOn = sstep((t - 7.0) / 0.8) * (1 - sstep((t - 16.0) / 0.8));
     const flare = sstep((t - 12.4) / 1.0), gpulse = 1 + 0.06 * Math.sin(t * 2.2);
-    setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), lerp(0, 1, flare) > 0 ? L2(V.amber, V.ink, 0.3 + 0.2 * flare) .concat([lerp(V.amber[2], V.ink[2], 0.3 + 0.2 * flare)]) : V.amber, gOn * lerp(0.9, 1.3, flare));
+    setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), V.amber.map((v, j) => lerp(v, V.ink[j], 0.25 + 0.25 * flare)), gOn * lerp(0.9, 1.3, flare));
     // the ends of the threads glow where they touch the fields
     const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0]];
     for (const [p, I] of ends) setP(pi++, p[0], p[1], 34, 3.2, V.green, clamp(I) * 0.9);
