@@ -39,8 +39,8 @@ if (!Number.isInteger(ROWS)) throw new Error(`charges ${CHARGES} do not make a $
 const MID_ROWS = Math.floor(MID / COLS), MID_REST = MID % COLS;   // 560 = 10 full rows of 52 and 40 more, from the top-left
 const HALF = 0.5;                                        // the amber fill shown: "about half" (0.53 computed)
 
-// ---- One battery, in world units (at the end, 1 unit = 1 px): body 9 x 7, nub 1 x 3, pitch 12 x 9 ----
-const BW = 10, BH = 7, PX = 12, PY = 9;
+// ---- One battery, in world units (at the end, 1 unit = 1 px): body 9 x 7, nub 1 x 3, pitch 12 x 9 (12 x 8 in portrait) ----
+const BW = 10, BH = 7, PX = 12; let PY = 9;   // PY: the row pitch, set per layout (8 in portrait, for room below the block)
 const S0 = 30;                           // the close-up: 30 px a unit, so the battery is 300 px wide
 const fmt = (n) => n.toLocaleString('en-GB');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -58,10 +58,10 @@ const LAY = {
 // head: the headline's type size; labs: [dy from top, words, size, weight]; leader: a line from the block's edge to the
 // labels (landscape); bracket: x of the 560 bracket in the block's left margin; q: the "?" battery (centre, body size,
 // words' top-left, type size, line gap); drawn: the "Drawn by code" lines' type size and gap.
-  port: { block: [49, 246], hero: [0, 53], start: [230, 600], top: [49, 128], head: 68, labs: [[76, 'largest model measured: about 2,600', 28, 700]], tag: 'below',
-    small: [470, 696], smallLines: 4, keep: [0, 0, 720, 242], rule: 240, bracket: 38, half: 60, tagEnd: [42, -30.5], drawn: [28, 34],
-    q: { c: [54, 792], b: [44, 30], txt: [96, 776], size: 24, gap: 26 } },
-  land: { block: [64, 40], hero: [54, 36], start: [880, 380], top: [760, 40], head: 72, labs: [[92, 'largest model measured:', 32, 400], [130, 'about 2,600 charges', 32, 700]], tag: 'right',
+  port: { py: 8, block: [49, 278], hero: [0, 53], start: [230, 600], top: [49, 128], head: 68, labs: [[76, 'largest model measured: about 2,600', 28, 700]], tag: 'below',
+    small: [49, 240], smallLines: 1, smallMax: 650, keep: [0, 0, 720, 274], rule: 272, bracket: 38, half: 60, tagEnd: [42, -30.5], drawn: [28, 32],
+    q: { c: [54, 778], b: [44, 30], txt: [96, 750], size: 26, gap: 32 } },
+  land: { py: 9, block: [64, 40], hero: [54, 36], start: [880, 380], top: [760, 40], head: 72, labs: [[92, 'largest model measured:', 32, 400], [130, 'about 2,600 charges', 32, 700]], tag: 'right',
     small: [760, 222], smallLines: 2, keep: [748, 0, 1280, 290], leader: [692, 149, 748], bracket: 52, half: 80, tagEnd: [0, -50.5], drawn: [32, 40],
     q: { c: [717, 452], b: [44, 30], txt: [761, 430], size: 30, gap: 36 } },
 };
@@ -134,7 +134,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   let W = 0, H = 0, L = null, orient = '';
   function layout(w, h) {
-    const P = h >= w, key = P ? 'port' : 'land'; L = LAY[key];
+    const P = h >= w, key = P ? 'port' : 'land'; L = LAY[key]; PY = L.py;
     if (orient === key) return; orient = key;
     // Fill order: row by row outward from the row nearest the half battery, starting at its side.
     const near = Math.min(L.hero[1], ROWS - 1), rows = [...Array(ROWS).keys()].sort((a, b) => Math.abs(a - near) - Math.abs(b - near) || b - a);
@@ -267,7 +267,8 @@ export async function create({ canvas, THREE, reduced }) {
     if (tq >= T_SMALL) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };
       if (L.smallLines === 4) { ['iPad Air battery,', `${IPAD_WH} Wh ·`, 'estimates ·', 'sources on the page'].forEach((s, i) => text(s, sx, sy + i * 26, o)); } // portrait: beside the half battery
       else if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh ·`, sx, sy, o); text('estimates · sources on the page', sx, sy + 30, o); }
-      else text(`iPad Air battery, ${IPAD_WH} Wh · estimates · sources on the page`, sx, sy, o);
+      else { const str = `iPad Air battery, ${IPAD_WH} Wh · estimates · sources on the page`; g.font = `400 24px ${FONT}`; // one line, fitted to the block's width
+        o.size = Math.min(24, Math.floor(24 * L.smallMax / g.measureText(str).width)); text(str, sx, sy, o); }
     }
     tex.needsUpdate = true;
     renderer.render(scene, camera);
