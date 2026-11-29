@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "db80bfe",
+   "date_utc": "2026-11-29 04:08",
+   "what": "lab: dd-door, dd-token-gate, dd-world work in progress (not listed, not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "c715e21",
+   "date_utc": "2026-11-29 04:07",
+   "what": "lab: social-values credit and tags larger; wires clear of the text",
+   "detail": ""
+  },
+  {
+   "commit": "4a0845c",
+   "date_utc": "2026-11-29 04:06",
+   "what": "lab: social-factory end card larger (48 px title, 34 px disclaimer)",
+   "detail": ""
+  },
+  {
+   "commit": "2a6d13d",
+   "date_utc": "2026-11-29 04:06",
+   "what": "social-posting v0.2: c.maestro signs off on content; three small items",
+   "detail": ""
+  },
+  {
+   "commit": "f224f1d",
+   "date_utc": "2026-11-29 03:06",
+   "what": "social-posting v0.2: readability pass on all five scenes; frames reshot",
+   "detail": ""
+  },
+  {
    "commit": "237feef",
    "date_utc": "2026-11-29 03:03",
    "what": "lab: social-values readability (each value shown once, in full and large)",
@@ -332,36 +362,6 @@
    "date_utc": "2026-11-29 01:32",
    "what": "build-not-run: v0.4 live links, both cuts",
    "detail": "instagram.c posted both v0.4 recordings on Dinis Cruz's yes at 01:35 UTC\n29 Nov; the status note lists the seven posts."
-  },
-  {
-   "commit": "d099279",
-   "date_utc": "2026-11-29 01:30",
-   "what": "social-posting: c.maestro signs off; treatment v5.2 and the cell's rules",
-   "detail": ""
-  },
-  {
-   "commit": "019b90a",
-   "date_utc": "2026-11-29 01:28",
-   "what": "social-posting: v5.1 tidy (length, block 3 row, questions); session ids",
-   "detail": ""
-  },
-  {
-   "commit": "4f58d8f",
-   "date_utc": "2026-11-29 01:26",
-   "what": "c.productions: re-sign self-check reviews with the new key; now.md for the third session",
-   "detail": "The four self-check reviews keep their comments, decisions and digests,\nnow signed with this session's key. now.md opens with the corrected\nstate: who holds each vault key, Dinis Cruz's PK1 code, the logo check,\nAgile Cells signed off, the new conductor.c id, and the token held back."
-  },
-  {
-   "commit": "dd25697",
-   "date_utc": "2026-11-29 01:25",
-   "what": "Productions: Higgsfield, where we are (a visual status page)",
-   "detail": "Dinis Cruz, 29 Nov 2026, in higgsfield.c's session: \"can you give me an update of where we are ...\nthis should be quite visual\". Numbers so far, the one thing that unblocks the trial, the route a\npicture takes today with where it is stuck, the four tests, what is done, and his open decisions.\nThe trial has no result yet, said plainly. Path claimed by conductor.c."
-  },
-  {
-   "commit": "5410ba4",
-   "date_utc": "2026-11-29 01:24",
-   "what": "build-not-run: v0.4 horizontal recording in the embed player",
-   "detail": "Dinis Cruz's re-recording from the v0.4-horizontal page (transfer\nhazel-ivory-1133), fetched from vault 5q2erx8p with its read key,\nSHA-256 79b3b7ea...6e56 checked, 1280x720, 112.5 s. Remuxed with\n-c copy -movflags +faststart -map_metadata -1 (23.0 MB); poster at 2.5 s.\nThe embed's horizontal cut points at it; the v0.3 horizontal files go."
   }
  ]
 }
