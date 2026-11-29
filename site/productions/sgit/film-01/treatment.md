@@ -1,6 +1,6 @@
-# Treatment v2: What SGit is
+# Treatment v2.1: What SGit is
 
-Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2 cuts beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
+Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.1 takes the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
 
 ## 1. The line and the shape
 
@@ -63,8 +63,8 @@ BEAT 0 · "Cover" · 0.6 s
 BEAT 1 · "Cold open" · 6.4 s
 
 VOICE (made by AI)
-    This is Git, except the server holding your files
-    cannot read a single one of them.
+    A place to keep every version of your files,
+    on a server that cannot read a single one of them.
 
 PICTURE
     The cover comes alive. On the left, a light (the developer) edits
@@ -84,8 +84,8 @@ SOURCES
 BEAT 2 · "The promise" · 18 s
 
 VOICE
-    SGit is git for encrypted vaults. You clone, commit, branch, diff
-    and merge, the way you already do. But every file, every file name,
+    SGit is git for encrypted vaults. You save versions, branch and merge,
+    the way developers already do. But every file, every file name,
     every commit message and every branch name is encrypted on your own
     machine, before it leaves. The server sees the vault's id, the size
     of each sealed object, and when you sent or fetched. Nothing else.
@@ -143,11 +143,11 @@ NOT ON SCREEN
 BEAT 4 · "Two keys" · 20 s
 
 VOICE
-    From the vault key, a one-way function makes a read key. It opens
+    From the vault key, a one-way step makes a read key. It opens
     every file and every past version, and cannot change a byte. So it
     can be published on purpose: sgit.ai publishes read keys for
     fifty-four of its vaults. And keys carry a label saying what they
-    are for. A label, not cryptography: a sign for people, scanners and agents.
+    are for. A label, not a lock: a sign for people, scanners and agents.
 
 PICTURE
     The vault key bar; a one-way arrow (no arrow back, a small barrier
@@ -176,11 +176,9 @@ BEAT 5 · "Side by side with Git" · 24 s
 
 VOICE
     Git wins where code lives: twenty years of optimisation, and the
-    whole ecosystem: review, CI, tools; bisect, blame and rebase. And a
-    lost password can be reset. SGit is for when the question is who can
-    read the store. A breached host leaks only ciphertext, sizes and timing.
-    Someone with no write
-    access can propose a change as a diff, holding no credential at all.
+    whole ecosystem of review and tools. And a lost password can be reset.
+    SGit is for when the question is who can read the store. A breached
+    host leaks only scrambled data, sizes and timing.
     sgit.ai's advice: use both, in one folder, each owning its own files.
 
 PICTURE
@@ -315,3 +313,14 @@ Corrections applied in v1.1: "file name", not "folder name" (S2, S3); "Without a
 - **The close is the house end card** (creative director, design.c's template): the one line, the address as its second line, sources, "Voice made by AI".
 - **Cover:** "cannot" in lower case on an amber marker; three large files and three large blocks, stacked in the vertical cut; no small print on frame 0; design.c's sizes (design.md).
 - **Beat 5's table** is drawn on the edge itself (design.c).
+
+## 8. The journalist's notes (29 Nov 2026, on v1.1), applied in v2.1
+
+Signed off with notes, all for the founder who knows neither git nor crypto.
+- Beat 1: the point first, the name second ("A place to keep every version of your files, on a server that cannot read a single one of them."); the cover keeps "Git" for Git users.
+- Beat 2: "You save versions, branch and merge, the way developers already do." The rest kept word for word ("the strongest line in the film").
+- Beat 3: kept word for word.
+- Beat 4: "a one-way step"; "A label, not a lock".
+- Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice; the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
+- Notes 5 and 6 (branches; sealing and lanes) fall with v2's cut; kept for films 2, 3 and 4.
+- Every replaced line goes to c.sgit before voicing.
