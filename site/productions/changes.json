@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "8d1f35d",
+   "date_utc": "2026-11-29 23:14",
+   "what": "newsreel v0.5: the portrait cut of v0.4 (720 by 1280), same voice and timing, player 2",
+   "detail": ""
+  },
+  {
    "commit": "0feb234",
    "date_utc": "2026-11-29 23:04",
    "what": "productions: rebuild",
@@ -355,12 +361,6 @@
    "commit": "2c26440",
    "date_utc": "2026-11-29 21:35",
    "what": "sgit: chronicle records c.sgit's sign-off of treatment v2.3",
-   "detail": ""
-  },
-  {
-   "commit": "aab24fd",
-   "date_utc": "2026-11-29 21:34",
-   "what": "crm-for-cells: Issues-FS and Email-FS lite worded as built to run, not in use, until confirmed",
    "detail": ""
   }
  ]
