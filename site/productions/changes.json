@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f2d9a3d",
+   "date_utc": "2026-11-29 19:33",
+   "what": "learnings: give Dinis full session links",
+   "detail": ""
+  },
+  {
    "commit": "878470e",
    "date_utc": "2026-11-29 19:32",
    "what": "productions: Sovereign Web Studio's Production Office, its seats and start prompts",
@@ -355,12 +361,6 @@
    "commit": "8ac6a02",
    "date_utc": "2026-11-29 12:48",
    "what": "productions: rebuild (menus on dev-debriefs pages, change list)",
-   "detail": ""
-  },
-  {
-   "commit": "10c92fe",
-   "date_utc": "2026-11-29 12:47",
-   "what": "Higgsfield showreel v0.4: 42 review frames from the player",
    "detail": ""
   }
  ]
