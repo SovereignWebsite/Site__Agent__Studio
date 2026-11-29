@@ -145,7 +145,6 @@ export async function create({ canvas, THREE, reduced }) {
         vec2 bc = floor(vec2(iu.x * 6.0, (1.0 - iu.y) * 10.0)); float hb = h21(bc + 3.7), ph = uImg * 1.7 - 0.55 * hb - 0.05 * bc.y;
         ap = smoothstep(0.0, 0.14, ph) * inside;
         vec3 img = mix(texture2D(uA, iu).rgb, texture2D(uB, iu).rgb, uWhich);
-        col = mix(col, img, ap / max(a + ap * (1.0 - a), 1e-4) * (1.0 - a) + ap * a);
         col = mix(uFill, img, ap); a = max(a, ap);
         add += uEdge * exp(-pow((ph - 0.07) / 0.05, 2.0)) * 0.5 * inside * step(0.001, uImg) * (1.0 - step(0.999, uImg));
       }
@@ -270,7 +269,7 @@ export async function create({ canvas, THREE, reduced }) {
       // cards 1 and 2: arrive, then drop through the gate trailing their sources
       for (let k = 0; k < 2; k++) {
         const arr = s5((t - 0.5 - 0.3 * k) / 0.7), [d0, d1] = T.drop[k], dk = s5((t - d0) / (d1 - d0));
-        const start = [L.up[k][0], L.up[k][1] - 120], p = dk > 0 ? L2(L.up[k], L.down[k], dk) : L2(start, L.up[k], arr), op = arr * o1;
+        const start = [L.up[k][0], L.up[k][1] - 50], p = dk > 0 ? L2(L.up[k], L.down[k], dk) : L2(start, L.up[k], arr), op = arr * o1;
         const r = cards[k]; placeRect(r, p[0], p[1], CW, CH); r.u.uOp.value = op; r.u.uLines.value = 1; r.u.uEdge.value.set(...V.amber); r.u.uDim.value = 1;
         const top = p[1] - CH / 2, scan = (G.y - top) / CH; r.u.uScan.value = scan > 0 && scan < 1 ? 1 - scan : -1;
         r.u.uFlash.value = Math.exp(-(((t - crossT(k)) / 0.35) ** 2)); r.u.uEdgeI.value = 0.8 + 0.6 * r.u.uFlash.value;
@@ -279,15 +278,15 @@ export async function create({ canvas, THREE, reduced }) {
         const dt = t - crossT(k); if (dt > -0.05 && dt < 1.2) sparks.slice(k * 12, k * 12 + 12).forEach((s) => pt(p[0] + s.dir * (CW * 0.3 + s.v * dt), G.y + s.dy * dt * 3, s.s * 3, s.s * 0.4, V.amber, Math.exp(-dt * 3) * o1));
         // the sources: each leaves the gate after the card and settles under it, joined to it by a thin line
         W.srcs[k].forEach((s, j) => {
-          const t0 = d1 - 0.35 + 0.3 * j, sk = s5((t - t0) / 0.8), sp = L2([p[0], G.y], L.tags[k][j], sk), a = ss(t0, t0 + 0.25, t) * o1;
+          const t0 = d1 - 0.2 + 0.55 * j, sk = s5((t - t0) / 0.5), sp = L2([L.tags[k][j][0], L.tags[k][j][1] - 26], L.tags[k][j], sk), a = ss(t0, t0 + 0.25, t) * o1;
           if (a <= 0) return;
           bar(p[0], p[1] + CH / 2 + 4, sp[0], sp[1] - 26, 9, 0.9, V.silver, 0.45 * a);
-          pill(s, sp[0], sp[1], LBL * 0.86 < 30 ? 30 : 31, C.paper, C.silver, a);
+          pill(s, sp[0], sp[1], LBL, C.paper, C.silver, a);
         });
       }
       // card 3: arrives, meets the gate, is turned back and dims; it is never drawn with content
       {
-        const k = 2, arr = s5((t - 0.5 - 0.3 * k) / 0.7), start = [L.up[k][0], L.up[k][1] - 120], near = G.y - CH / 2 - 20;
+        const k = 2, arr = s5((t - 0.5 - 0.3 * k) / 0.7), start = [L.up[k][0], L.up[k][1] - 50], near = G.y - CH / 2 - 20;
         let p = L2(start, L.up[k], arr);
         if (t > T.c3.go) { const a = ss(T.c3.go, T.c3.hit, t), back = s5((t - T.c3.hit) / 0.5); p = [L.up[k][0], lerp(lerp(L.up[k][1], near, a * a), L.up[k][1], back)]; }
         const rk = s5((t - T.c3.rest[0]) / (T.c3.rest[1] - T.c3.rest[0])); if (rk > 0) p = L2(L.up[k], L.rest3, rk);
@@ -363,7 +362,7 @@ export async function create({ canvas, THREE, reduced }) {
         let A, B, sx = 1;
         if (f1 < 1) { A = 'v0.1'; B = 'v0.2'; sx = Math.abs(Math.cos(Math.PI * f1)); } else { A = 'v0.2'; B = 'v0.3'; sx = Math.abs(Math.cos(Math.PI * f2)); }
         const which = f1 < 1 ? (f1 > 0.5 ? 1 : 0) : (f2 > 0.5 ? 1 : 0), r = wall[i];
-        placeRect(r, x, y, WL.w, WL.h, Math.max(0.02, sx) * lerp(0.6, 1, app)); r.u.uPad.value = 10; r.u.uRad.value = 4; r.u.uGlowW.value = 3;
+        r.u.uPad.value = 10; placeRect(r, x, y, WL.w, WL.h, Math.max(0.02, sx) * lerp(0.6, 1, app)); r.u.uPad.value = 10; r.u.uRad.value = 4; r.u.uGlowW.value = 3;
         r.u.uHasTex.value = 1; r.u.uA.value = tx(A, name); r.u.uB.value = tx(B, name); r.u.uWhich.value = which; r.u.uImg.value = 1; r.u.uCode.value = 0;
         r.u.uLines.value = 0; r.u.uScan.value = -1; r.u.uFillA.value = 0; r.u.uDim.value = 1; r.u.uOp.value = app * o3;
         const flash = Math.exp(-(((t - flipT(0, i) - 0.2) / 0.25) ** 2)) + Math.exp(-(((t - flipT(1, i) - 0.2) / 0.25) ** 2));
@@ -376,6 +375,8 @@ export async function create({ canvas, THREE, reduced }) {
         if (port) text(s, x, L.rev.lab, LBL, 600, C.second, a); else text(s, L.rev.lab, y, LBL, 600, C.second, a, 'left');
         if (signK > 0) { const [wx, wy] = port ? [x, WL.y0 - 8] : [WL.x0 + 10 * (WL.w + WL.gap) - WL.gap + 8, y]; bar(x, y, wx, wy, 12, 1.2, V.green, 0.7 * signK * (1 - 0.5 * ss(T.sign + 1, T.sign + 2, t))); }
       });
+      if (signK > 0) { const x0 = WL.x0 - 9, y0 = WL.y0 - 9, x1 = WL.x0 + 10 * (WL.w + WL.gap) - WL.gap + 9, y1 = WL.y0 + 3 * (WL.h + WL.gap) - WL.gap + 9, I = 0.75 * signK;
+        bar(x0, y0, x1, y0, 16, 1.4, V.green, I); bar(x0, y1, x1, y1, 16, 1.4, V.green, I); bar(x0, y0, x0, y1, 16, 1.4, V.green, I); bar(x1, y0, x1, y1, 16, 1.4, V.green, I); }
       // the notes: fly from a reviewer to a frame, land as amber ticks, turn green and fade when that frame is redone
       notes.forEach((n) => {
         const [x0, y0] = revXY(n.who), [tx0, ty0] = tileXY(n.tile), tgt = [tx0 + WL.w / 2 - 9 - n.slot * 13, ty0 - WL.h / 2 + 10];
@@ -384,7 +385,7 @@ export async function create({ canvas, THREE, reduced }) {
           const px = v * v * x0 + 2 * v * e * mid[0] + e * e * tgt[0], py = v * v * y0 + 2 * v * e * mid[1] + e * e * tgt[1];
           pt(px, py, 22, 2, RC[n.who], 1.1 * o3); return; }
         const tf = flipT(n.round, n.tile), ans = ss(tf, tf + 0.25, t), gone = ss(tf + 0.35, tf + 0.9, t);
-        tick(tgt[0], tgt[1], 13, ans > 0.5 ? C.green : C.amber, ss(0, 0.15, u - 1) * (1 - gone) * o3);
+        tick(tgt[0], tgt[1], 15, ans > 0.5 ? C.green : C.amber, ss(0, 0.15, u - 1) * (1 - gone) * o3);
         const land = Math.exp(-(((u - 1) / 0.25) ** 2)); if (land > 0.02) pt(tgt[0], tgt[1], 30, 2, V.amber, 0.8 * land * o3);
       });
       // the version counter and each version's running time (from the cell's record)

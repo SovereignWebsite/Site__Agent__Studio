@@ -57,17 +57,17 @@ const LAY = {
     W: 720, H: 1280, title: [360, 136, 'c'], sub: [360, 194, 'c'], CX: 360, rest: 570, spine: [330, 810],
     rows: { 'c.maestro': [330, 'c'], 'design.c': [450, 'l'], 'conductor.c': [450, 'r'], 'factory.c': [570, 'l'], 'c.productions': [570, 'r'], 'journalist@newsroom': [690, 'l'], 'c.productions-ssc': [810, 'r'] },
     lane: { l: [40, 360], r: [360, 680], c: [214, 506] }, work: { l: [64, 250], r: [470, 656], c: [236, 484] }, lab: { l: 40, r: 680 },
-    blocks: { factory: [20, 120, 364], studio: [376, 120, 700], cell: [20, 552, 700, 846] },
+    blocks: { factory: [14, 120, 362], studio: [370, 120, 706], cell: [14, 552, 706, 846] },
     names: { factory: ['SovereignWebsite', '__IaC'], studio: ['Site__Agent__', 'Studio'], cell: ['AgileCell__Video__', 'SSC-Folk-Heritage'] },
     cluster: [586, 628, 50], flowDir: 'v',
   },
   land: {
-    W: 1280, H: 720, title: [70, 98, 'l'], sub: [70, 152, 'l'], CX: 700, rest: 405, spine: [205, 505],
+    W: 1280, H: 720, title: [70, 94, 'l'], sub: [70, 148, 'l'], CX: 760, rest: 405, spine: [205, 505],
     rows: { 'c.maestro': [205, 'c'], 'design.c': [305, 'l'], 'conductor.c': [305, 'r'], 'factory.c': [405, 'l'], 'c.productions': [405, 'r'], 'journalist@newsroom': [505, 'r'], 'c.productions-ssc': [505, 'l'] },
-    lane: { l: [230, 700], r: [700, 1170], c: [560, 840] }, work: { l: [250, 520], r: [880, 1150], c: [580, 820] }, lab: { l: 230, r: 1170 },
-    blocks: { factory: [60, 92, 580], studio: [60, 316, 680], cell: [860, 108, 1230, 548] },
+    lane: { l: [290, 760], r: [760, 1230], c: [620, 900] }, work: { l: [310, 580], r: [940, 1210], c: [640, 880] }, lab: { l: 290, r: 1230 },
+    blocks: { factory: [60, 96, 520], studio: [60, 330, 520], cell: [780, 92, 1240, 556] },
     names: { factory: ['SovereignWebsite__IaC'], studio: ['Site__Agent__Studio'], cell: ['AgileCell__Video__', 'SSC-Folk-Heritage'] },
-    cluster: [1045, 345, 46], flowDir: 'h',
+    cluster: [1010, 505, 44], flowDir: 'h',
   },
 };
 
@@ -169,7 +169,7 @@ export async function create({ canvas, THREE, reduced }) {
   };
   // the three repositories: per layout, a block of lines (name lines, role, detail wrapped to the block's width)
   const wrap = (s, wt, px, maxW) => { const out = []; let line = ''; for (const wd of s.split(' ')) { const tryL = line ? `${line} ${wd}` : wd; if (line && measure(tryL, wt, px) > maxW) { out.push(line); line = wd; } else line = tryL; } if (line) out.push(line); return out; };
-  const PADX = 22;
+  const PADX = 16;
   const repoText = {};
   for (const key of ['port', 'land']) {
     const L = LAY[key]; repoText[key] = {};
@@ -203,7 +203,7 @@ export async function create({ canvas, THREE, reduced }) {
     return lerp(y, L.rest, s5((t - 9.35) / 0.5)); };
   const along = (pts, u) => { let total = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); total += l; }
     let d = clamp(u) * total; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const k = seg[i] > 0 ? clamp(d / seg[i]) : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; } d -= seg[i]; } return pts[pts.length - 1]; };
-  const blockY1 = (L, key, r) => { const B = L.blocks[r]; if (B[3]) return B[3]; const lines = repoText[key][r]; let h = 30; for (const ln of lines) h += ln.dy; return B[1] + h + 22; };
+  const blockY1 = (L, key, r) => { const B = L.blocks[r]; if (B[3]) return B[3]; const lines = repoText[key][r]; let h = 26; for (const ln of lines) h += ln.dy; return B[1] + h + 16; };
 
   function render(time, w, h) {
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false); renderer.setViewport(0, 0, w, h);
@@ -257,7 +257,7 @@ export async function create({ canvas, THREE, reduced }) {
       const a = clusterPh[i] + tt * 0.25, cx = qx + Math.cos(a) * qr, cy = qy + Math.sin(a) * qr * 0.8;
       return [lerp(lx, cx, gather), lerp(ly, cy, gather)]; };
     // messages: comets along the spine and lanes (in the cell), then short threads inside the cluster
-    const comet = (pathPts, u, colr, bright, len = 14, spread = 0.12) => { for (let j = 0; j < len; j++) { const uu = u - (j / len) * spread; if (uu < 0 || uu > 1) continue; const p = along(pathPts, uu), f = 1 - j / len; put(p[0], p[1], colr, (3 + 6 * f * f), 0.8, bright * Math.pow(f, 1.3)); } };
+    const comet = (pathPts, u, colr, bright, len = 14, spread = 0.12) => { for (let j = 0; j < len; j++) { const uu = u - (j / len) * spread; if (uu < 0 || uu > 1) continue; const p = along(pathPts, uu), f = 1 - j / len; put(p[0], p[1], colr, (5 + 9 * f * f), 0.9, bright * Math.pow(f, 1.2)); } };
     if (cellA > 0.01) for (const m of MSG) { const u = (t - m.t0) / m.dur; if (u < 0 || u > 1.15) continue;
       const A = AGENTS[m.a], pa = agentAt(A), la = laneOf(L, A), own = [CX, oy];
       let pts, colr;
@@ -265,7 +265,7 @@ export async function create({ canvas, THREE, reduced }) {
       else if (m.kind === 'out' || m.big) { pts = [own, [CX, la.y], pa]; colr = AMBER; }
       else { pts = [pa, [CX, la.y], own]; colr = SILVER; }
       const fade = 1 - clamp((u - 1) / 0.15);
-      comet(pts, s5(u) * 1.12, colr, (m.big ? 1.1 : 0.55) * fade * cellA, m.big ? 18 : 12, m.big ? 0.22 : 0.14); }
+      comet(pts, s5(u) * 1.12, colr, (m.big ? 1.3 : 0.8) * fade * cellA, m.big ? 18 : 12, m.big ? 0.22 : 0.14); }
     // threads inside the cluster once gathered
     if (gather > 0.5) for (const m of cMsg) { const u = (t - m.t0) / 0.7; if (u < 0 || u > 1.1) continue; const pa = agentAt(AGENTS[m.a]);
       const pts = m.out ? [ownerAt, pa] : [pa, ownerAt]; comet(pts, s5(u) * 1.1, m.out ? AMBER : SILVER, 0.5 * (1 - clamp((u - 1) / 0.1)), 8, 0.35); }
@@ -273,11 +273,12 @@ export async function create({ canvas, THREE, reduced }) {
     for (const id of AGENTS) { const i = AGENTS.indexOf(id), p = agentAt(id), appear = sstep((t - T.born - 0.1 - i * 0.18) / 0.6), tn = NAMED[id];
       const flash = tn ? Math.exp(-Math.pow((t - tn - 0.55) / 0.35, 2)) : 0, lit = tn ? sstep((t - tn) / 0.4) : 0;
       const small = lerp(1, 0.62, gather);
-      put(p[0], p[1], SILVER.map((v, j) => lerp(v, WARM[j], lit * cellA)), (26 + 10 * flash) * small, 1.0, (0.75 + 0.25 * lit * cellA + 0.6 * flash) * appear); }
+      const ac = SILVER.map((v, j) => lerp(v, WARM[j], lit * cellA)), ab = (0.8 + 0.3 * lit * cellA + 0.7 * flash) * appear;
+      put(p[0], p[1], ac, (34 + 14 * flash) * small, 1.1, ab); put(p[0], p[1], ac, (96 + 40 * flash) * small, 0.7, ab * 0.16); }
     // the owner: the brightest, warmest light, breathing slowly
     const ownB = sstep(t / 1.0) * (1.0 + 0.08 * Math.sin(t * 1.9));
-    put(ownerAt[0], ownerAt[1], AMBER, lerp(46, 34, gather), 1.4, ownB * 1.15);
-    put(ownerAt[0], ownerAt[1], AMBER, lerp(120, 90, gather), 0.7, ownB * 0.22);
+    put(ownerAt[0], ownerAt[1], AMBER, lerp(64, 44, gather), 1.4, ownB * 1.2);
+    put(ownerAt[0], ownerAt[1], AMBER, lerp(240, 150, gather), 0.8, ownB * 0.26);
     aPos.needsUpdate = aCol.needsUpdate = aSiz.needsUpdate = aHal.needsUpdate = true;
     pGeo.setDrawRange(0, n);
 
@@ -299,16 +300,15 @@ export async function create({ canvas, THREE, reduced }) {
     for (const kk of ['port', 'land']) for (const r of ['factory', 'studio', 'cell']) {
       const lines = repoText[kk][r], B = bx[r], show = kk === key;
       const tr = r === 'cell' ? T.cell : T[r], a = show ? sstep((t - tr - 0.2) / 0.6) : 0;
-      let y = B[1] + 30; for (const ln of lines) { y += ln.dy; if (!show) { ln.m.visible = false; continue; } place(ln.m, B[0] + PADX, y - 18 + rise(tr + 0.2), a, 'l'); } }
+      let y = B[1] + 26; for (const ln of lines) { y += ln.dy; if (!show) { ln.m.visible = false; continue; } place(ln.m, B[0] + PADX, y - 18 + rise(tr + 0.2), a, 'l'); } }
     // file chips moving along the flows, again and again while the scene runs
     for (const r of ['factory', 'studio']) { const P = flowPath(r), list = CHIPS[r], t0 = T[r] + 1.0, per = 1.7, travel = 1.5;
       list.forEach((m, i) => { const first = t0 + i * (per * 0.62); let a = 0, x = 0, y = 0;
         if (t >= first) { const loopT = (t - first) % (per * list.length * 0.62 + 0.4), u = loopT / travel; if (u <= 1) { const pnt = along(P, s5(u) * 0.86 + 0.07); x = pnt[0]; y = pnt[1]; a = win(u, 0, 1, 0.18); } }
         if (r === 'factory' && t > T.studio + 2.2) a *= 1 - sstep((t - T.studio - 2.2) / 0.5);
-        if (a > 0) put(x, y, r === 'factory' ? GREEN : SILVER, 0, 0, 0);
         place(m, x, y, a, 'c'); }); }
     // what the cell keeps: chips that settle into its block, two rows, wrapped to its width
-    { const C = bx.cell, lines = repoText[key].cell; let y = C[1] + 30; for (const ln of lines) y += ln.dy; y += 46;
+    { const C = bx.cell, lines = repoText[key].cell; let y = C[1] + 26; for (const ln of lines) y += ln.dy; y += 50;
       let x = C[0] + PADX, row = 0;
       KEEP.forEach((m, i) => { const wd = m.userData.w; if (x + wd > C[2] - PADX) { x = C[0] + PADX; y += 58; row++; }
         const a = sstep((t - T.cell - 0.6 - i * 0.22) / 0.45); place(m, x, y + 8 * (1 - a), a, 'l'); x += wd + 10; }); }
