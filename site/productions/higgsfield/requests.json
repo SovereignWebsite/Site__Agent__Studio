@@ -67,6 +67,213 @@
    "make": "2 stills, 1200x630",
    "brief": "(a) The story of Agile: one small warm page of light at the centre of a vast teal city of identical towers. (b) A galaxy of agents: six warm suns with many small planets of light around them on deep navy.",
    "use": "Preview images on the timeline; titles are set by the page, not in the image."
+  },
+  {
+   "id": "SR-01",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Film plate",
+   "feature": "soul-cinema",
+   "tool": "Soul Cinema",
+   "make": "1 still, 1920x1080 (16:9), plus the same prompt once at 21:9 if offered",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-01.md",
+   "internal": false,
+   "credits_estimate": "about 2 each",
+   "depends_on": []
+  },
+  {
+   "id": "SR-02",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Infographic with words",
+   "feature": "nano-banana-pro",
+   "tool": "Nano Banana Pro",
+   "make": "1 still, 1080x1350 (4:5), 2K",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-02.md",
+   "internal": true,
+   "credits_estimate": "about 2",
+   "depends_on": []
+  },
+  {
+   "id": "SR-03",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Poster with a title",
+   "feature": "gpt-image-2",
+   "tool": "GPT Image 2.6 (or 2 if 2.6 is not offered)",
+   "make": "1 still, 1200x630, high quality",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-03.md",
+   "internal": true,
+   "credits_estimate": "about 2",
+   "depends_on": []
+  },
+  {
+   "id": "SR-04",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Icon set in our palette",
+   "feature": "recraft-v4-1",
+   "tool": "Recraft V4.1, vector variant",
+   "make": "1 image holding 6 icons in a row, 1536x256, palette locked to #0b1420 (background), #ffc857, #5fd0c5, #f4f1e8",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-04.md",
+   "internal": false,
+   "credits_estimate": "about 2",
+   "depends_on": []
+  },
+  {
+   "id": "SR-05",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Moving plate (image to video)",
+   "feature": "seedance",
+   "tool": "Seedance 2.0 (or 2.5), image to video, audio OFF by toggle",
+   "make": "1 clip, 5 s, 1080p, 16:9",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-05.md",
+   "internal": false,
+   "credits_estimate": "about 12.5",
+   "depends_on": [
+    "SR-01"
+   ]
+  },
+  {
+   "id": "SR-06",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Seamless loop texture",
+   "feature": "veo-3-1-lite",
+   "tool": "Veo 3.1 Lite, same image pinned as start AND end frame, audio off (its default)",
+   "make": "1 clip, 4 s, 1080p, 16:9; plus its source still",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-06.md",
+   "internal": false,
+   "credits_estimate": "about 12.5 plus 2",
+   "depends_on": []
+  },
+  {
+   "id": "SR-07",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Named camera move",
+   "feature": "dop",
+   "tool": "Higgsfield DOP Standard, a slow push-in (dolly in) preset",
+   "make": "1 clip, 5 s, 720p, 16:9",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-07.md",
+   "internal": false,
+   "credits_estimate": "about 12.5",
+   "depends_on": [
+    "SR-01"
+   ]
+  },
+  {
+   "id": "SR-08",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "2-second stinger",
+   "feature": "grok-imagine",
+   "tool": "Grok Imagine 1.5",
+   "make": "1 clip, 2 s, 720p, 16:9 and 9:16 if offered",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-08.md",
+   "internal": false,
+   "credits_estimate": "unknown: record it",
+   "depends_on": []
+  },
+  {
+   "id": "SR-09",
+   "status": "held",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Fictional presenter (internal only)",
+   "feature": "lipsync",
+   "tool": "Soul 2.0 still, then Voiceover (MiniMax Speech 2.8 HD, a preset voice), then Lipsync Studio",
+   "make": "1 still 1080x1920 (9:16), 1 speech file, 1 talking clip of about 8 s",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-09.md",
+   "internal": true,
+   "credits_estimate": "unknown: record each step",
+   "depends_on": [],
+   "held_why": "A talking synthetic presenter (likeness, voice and lip sync, a Higgsfield Protected Feature) is the highest-risk test in the batch. higgsfield.c holds it until Dinis Cruz says yes in his own word; do not run it until this says requested.",
+   "when_run": "Internal only. Stop if Higgsfield asks for identity verification. Any viewing copy gets \"Made by AI, not a real person\" inside every frame, added by us, before anyone watches it (b.security's presenter-stills ruling)."
+  },
+  {
+   "id": "SR-10",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Sprite sheet for a code scene",
+   "feature": "autosprite",
+   "tool": "AutoSprite Animation, preset idle, tier turbo",
+   "make": "1 sprite sheet, 16 frames at 256 px, background removed; plus the source still",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-10.md",
+   "internal": false,
+   "credits_estimate": "unknown: record it",
+   "depends_on": []
+  },
+  {
+   "id": "SR-11",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "A 3D object for three.js",
+   "feature": "image-to-3d",
+   "tool": "Tripo H3.1 Image to 3D, texturing ON, about 20,000 faces",
+   "make": "1 GLB file; plus a turntable preview if offered",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-11.md",
+   "internal": false,
+   "credits_estimate": "unknown: record it",
+   "depends_on": [
+    "SR-10"
+   ]
+  },
+  {
+   "id": "SR-12",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Motion graphics head-to-head",
+   "feature": "vibe-motion",
+   "tool": "Vibe Motion",
+   "make": "1 clip, 5 s, 16:9",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-12.md",
+   "internal": false,
+   "credits_estimate": "unknown: record it",
+   "depends_on": []
+  },
+  {
+   "id": "SR-13",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Explainer head-to-head (internal)",
+   "feature": "explainer",
+   "tool": "Higgsfield Explainer",
+   "make": "1 explainer at the shortest length offered",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-13.md",
+   "internal": true,
+   "credits_estimate": "unknown: record it",
+   "depends_on": []
+  },
+  {
+   "id": "SR-14",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Finishing passes",
+   "feature": "upscale-relight-angles",
+   "tool": "Image Upscale on the chosen SR-01 still; then Angles 2.0 on the original for one new view",
+   "make": "1 upscaled still (4K) and 1 new-angle still",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-14.md",
+   "internal": false,
+   "credits_estimate": "about 2 each",
+   "depends_on": [
+    "SR-01"
+   ]
+  },
+  {
+   "id": "SR-15",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
+   "name": "Our look, learnt from our frames",
+   "feature": "seedream",
+   "tool": "Seedream 5.5 (or 5.0 Pro), 3 references",
+   "make": "1 still, 1920x1080, 2K",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-15.md",
+   "internal": false,
+   "credits_estimate": "about 2",
+   "depends_on": []
   }
- ]
+ ],
+ "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11. Do not run anything marked held.",
+ "spend_record": "Record every generation, with credit_source subscription or api, in SovereignWebsite/Site__Platform__Higgsfield data/spend.json (one record for both Higgsfield agents, as b.maestro proposed); a claim row before generating."
 }
