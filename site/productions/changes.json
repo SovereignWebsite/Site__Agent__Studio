@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "12a9515",
+   "date_utc": "2026-11-28 23:59",
+   "what": "build-not-run v0.3 and v0.3-horizontal: without the honest-limit scene",
+   "detail": "At Dinis Cruz's word: the scene \"The writing still costs. We will measure\nit.\" is removed from both cuts, since the energy scene already says the\nagents' writing is not yet measured. 112 s. He signed off both and will\nrecord them on his iPad with Record and send; his words are in\nproduction.json. No approver key has signed here."
+  },
+  {
    "commit": "42fd7e1",
    "date_utc": "2026-11-28 23:34",
    "what": "build-not-run v0.2-horizontal: the 1280 by 720 cut of v0.2",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 15:53",
    "what": "Scene lab: the refresh film's opening, work in progress (no page loads it yet); changes list rebuilt",
    "detail": ""
-  },
-  {
-   "commit": "2afa1b6",
-   "date_utc": "2026-11-28 15:53",
-   "what": "Words on screen as they are spoken: How we refresh a session v0.7, first part",
-   "detail": "From Dinis Cruz's review of v0.6, 28 Nov 2026 (the film must work without sound):\n- The player can draw the narration in the frame as it is spoken (captions_in_frame): the sentence being said,\n  the word being said in amber, the rest dimmed; the chapter line moves to the top under the logo.\n- v0.7 turns it on, with a new opening line that says what is coming and a closing line that calls the team an\n  agile cell that will be archived when the film is done. The opening and closing pictures are being built.\n- player.js changed: self-check reviews re-signed. Other productions do not use the new option."
   }
  ]
 }
