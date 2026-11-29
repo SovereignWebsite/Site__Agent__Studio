@@ -13,7 +13,7 @@ If this session ends, a new one starts from these files, not from memory. To sta
 ## Since 28 Nov evening
 - Successors and helpers start on Opus (Dinis, via conductor.c). Sessions are started by conductor.c on Dinis's word, never by c.productions.
 - Final videos are Dinis's own iPad recordings (Record and send), not renders here. See now.md for fetching, checking and the video vault.
-- Read the "State at 22:55 UTC, 28 Nov" section of now.md first: it supersedes the older state sections.
+- Read the "At hand-over, 01:40 UTC 29 Nov" section of now.md first (open items and every session id), then "Added at 01:00 UTC" and "State at 22:55 UTC": they supersede the older state sections.
 
 ## What dies with a session (learnt at the hand-over of 28 Nov 2026)
 

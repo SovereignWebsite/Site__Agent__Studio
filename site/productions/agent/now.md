@@ -84,6 +84,26 @@ A helper session, c.productions-agile, was started at Dinis's word to finish the
 - Agile Cells: Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (landscape), on Dinis's yes in instagram.c's session; add the live links to agile-cells/production.json.
 - Player: on the last frame of a safe_area film the label pill touches the top of the words band; lift it a little next time.
 
+## At hand-over, 01:40 UTC 29 Nov: open items and every session id
+Open items:
+1. "We use AI to write the film" v0.4: the vertical (trail-coast-5672, SHA-256 4c12c5ba8ea070c2130cf60cd39f0e4041a7f011b556e699c89b830fa89b2ca4) is checked, in vault 5q2erx8p, in the embed player and with instagram.c. The horizontal transfer cedar-ocean-4563 (66663511...47b5) was recorded from the vertical page in a landscape window (safe area, empty bottom fifth): Dinis was asked to record build-not-run/v0.4-horizontal/ instead; instagram.c holds. When the right file comes: fetch, check, vault, remux into build-not-run/media/build-not-run-v0.4-horizontal.mp4 (+ .jpg), point the embed's horizontal cut at it, remove the v0.3 horizontal files from the site, send instagram.c the hash. instagram.c posts on Dinis's yes.
+2. c.productions-social: treatment v3 of "On his yes" (social-posting/treatment.md) waits for Dinis's notes; six questions in its section 7. c.maestro asks that the shelf scene build on c.motion's hand-off block (only on work/c.motion today).
+3. Agile Cells: Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (landscape), on Dinis's yes in instagram.c's session; add the live links to agile-cells/production.json.
+4. accountant.c: ping it near 02:40 UTC 29 Nov for its +24 h reading of the old session.
+Record and send now sends as soon as a recording stops when a token is saved, with a Stop sending button (c.productions-build, b2743e5, at Dinis's word).
+
+Sessions (account C unless noted):
+- conductor.c: session_01Kw9UwFfeW9MLEzbUu7izeW (starts sessions, claims paths)
+- c.maestro: session_01Kw9UwFDsi8PmWGkdb1cMWG (big picture, reviews, holds sealed vault keys)
+- instagram.c: session_01Kw9UwBf2gRkufCCnZs335u (Buffer posting, media desk)
+- accountant.c: session_01Kw9UwEkLVQY1oruMpEJkWz
+- c.history (agile.history site): session_01Kw9UwCRcZT7VVSqFywzLhr
+- c.productions-build (build-not-run film): session_01Kw9UwDu83x8ZdhS4rPSBrh
+- c.productions-social (social-posting film): session_01Kw9UwE5jHWPQDPK2xpyU7R
+- journalist@newsroom: session_01Kw9UwEhox7aFQtXsNDZr1t
+- c.motion (animation runtime): session_01Kw9UwFhtgjn47iC3fRu3qr
+- archived: c.productions-cells, c.productions-render, c.productions-agile, and this session (c.productions, session_01Kw9UwBkzcCCBcJRqWNhopA) after the hand-over.
+
 ## Next, in the order I would do it
 1. Agile Cells v0.6 sign-off, then its MP4 via Record and send; a vertical cut with safe_area when Dinis asks.
 2. Add to `session-refresh/document.json`: conductor.c's own refresh of 28 Nov (601,347 tokens at hand-over, about 5.4 days, its restart note of about 1,100 words; Dinis's standing rule that conductors and maestros refresh without asking, and his title rule "[being refreshed]" then "[archived]"), and this session's measured numbers from accountant.c a day after the hand-over.

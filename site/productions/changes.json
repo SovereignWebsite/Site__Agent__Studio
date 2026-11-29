@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "8bdb6c8",
+   "date_utc": "2026-11-29 01:09",
+   "what": "social-posting: treatment v4 from Dinis Cruz's answers",
+   "detail": "Title \"How we publish\", third person as a service, beat 8 now the\ncentral frame (Buffer fanning out to the four channels), paid Buffer\nplan named."
+  },
+  {
    "commit": "29632a4",
    "date_utc": "2026-11-29 01:06",
    "what": "Embed player: the vertical cut is now build-not-run v0.4",
@@ -350,6 +356,12 @@
    "date_utc": "2026-11-28 17:04",
    "what": "Agile Cells: Dinis's feedback recorded; v0.5 script and voice (not yet listed)",
    "detail": "production.json carries Dinis Cruz's words of 28 Nov on v0.3 and v0.4 (shown on the\nproduction page; the public source for the new opening's proposition). v0.5:\nan opening that states the proposition, the proof as the punchline (\"here is Agile\nworking\"), a closing that consolidates; 62.7 s. Its two new lab scenes are still\nbeing built, so v0.5 is not in production.json yet."
+  },
+  {
+   "commit": "3fde327",
+   "date_utc": "2026-11-28 16:59",
+   "what": "Words on screen: never more than two lines at a time",
+   "detail": "Dinis Cruz, 28 Nov 2026, on his iPad: the caption of a long sentence ran over the picture. The player now shows\na long sentence two lines at a time, the pair that holds the word being said. player.js changed: self-check\nreviews re-signed."
   }
  ]
 }
