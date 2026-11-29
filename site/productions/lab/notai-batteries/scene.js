@@ -44,12 +44,12 @@ const gapW = (s) => (s < 1.5 ? 0 : Math.max(1, Math.round(s * 0.5)));   // at tr
 
 // Layouts at true scale (s = 1). block: top-left on screen; hero: the half battery's cell (col, row) beside the block.
 const LAY = {
-  port: { block: [49, 316], hero: [0, 53], start: [360, 690], close: 'below', top: [49, 128], tag: 'below', small: [49, 944], smallLines: 2 },
-  land: { block: [64, 136], hero: [54, 49], start: [500, 330], close: 'right', top: [760, 136], tag: 'right', small: [64, 650], smallLines: 1 },
+  port: { block: [49, 316], hero: [0, 53], start: [230, 690], close: 'below', top: [49, 128], tag: 'below', small: [49, 944], smallLines: 2 },
+  land: { block: [64, 136], hero: [54, 49], start: [880, 450], close: 'right', top: [760, 136], tag: 'right', small: [64, 650], smallLines: 1 },
 };
 
 const T_DRAW = [0.1, 1.15], T_NUB = 1.25, T_FILL = [1.35, 1.75], T_HALF = 1.75;
-const T_PULL = [2, 8], T_FILLIN = [2.1, 7.4], T_RING = [7.4, 7.9], T_HOLD = 8;
+const T_PULL = [2, 8], T_FILLIN = [2.4, 7.4], T_RING = [7.4, 7.9], T_HOLD = 8;
 
 export async function create({ canvas, THREE, reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
@@ -130,7 +130,6 @@ export async function create({ canvas, THREE, reduced }) {
     g.fillStyle = color; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y);
     return g.measureText(s).width;
   }
-  function paper(x, y, w, h) { g.fillStyle = C.ground; g.fillRect(x, y, w, h); }
   // "½" in ink on an amber marker, 96 px; returns the marker's width.
   function halfTag(x, y, a = 1) {
     if (a <= 0) return 0; g.font = `700 96px ${FONT}`; const tw = g.measureText('½').width, bw = Math.round(tw + 28), bh = 104;
