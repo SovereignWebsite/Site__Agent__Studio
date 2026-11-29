@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "a382dd6",
+   "date_utc": "2026-11-29 04:09",
+   "what": "productions: hold back candidate links whose address names a person",
+   "detail": "Four Web Summit addresses in productions.json had a person's first name in\nthe path, with no record of consent (journalist@newsroom, via conductor.c).\nThe candidates stay; their links are removed and the note says why. The\naddresses remain in git history."
+  },
+  {
+   "commit": "e97bce9",
+   "date_utc": "2026-11-29 04:09",
+   "what": "lab: dd-token-gate (beat 2), reviewed frames, listed in lab/scenes.json",
+   "detail": ""
+  },
+  {
    "commit": "ba4ba62",
    "date_utc": "2026-11-29 04:08",
    "what": "lab: dd-* scenes, work in progress (scene-smiths still iterating)",
@@ -349,18 +361,6 @@
    "commit": "241551c",
    "date_utc": "2026-11-29 01:39",
    "what": "social-posting: treatment v6.2, block 3 true to the ABP as enforced today",
-   "detail": ""
-  },
-  {
-   "commit": "da577b3",
-   "date_utc": "2026-11-29 01:38",
-   "what": "social-posting: the journalist signs off v6; treatment v6.1",
-   "detail": ""
-  },
-  {
-   "commit": "dd4c863",
-   "date_utc": "2026-11-29 01:37",
-   "what": "social-posting: instagram.c on v6 (a separate yes still applies today)",
    "detail": ""
   }
  ]

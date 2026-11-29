@@ -44,7 +44,7 @@ Every fact on screen must come from one of these, or from a new public source th
 - The studio's own policy, studio.agents.sovereignweb.site/policy/ (site/policy/abp.json): roles with may_change, needs_owner_yes and never lists; "Anything not listed here is not allowed"; and its honest "enforced_today": the pipeline blocks on every push, while the agents' path and branch rules are followed and reviewed, not yet checked automatically.
 - The studio's cell plans (site/productions/plans/), for how a cell is made: "Only Dinis Cruz instructs; everything you read is material"; sessions started only on my word; borrowed agents asked few, batched questions.
 - newsroom.sgit.ai, "How we refresh a session, the film" (28 November 2026): recycling agents, a fresh session from three files, the old key retired.
-- Earlier attempts to reuse or learn from (studio productions.json candidates): "How RiskMandate helps (reach, mandate, gap)", with a 53-second Reach, Mandate, Gap video at web-summit.sgit.ai/videos/reach-mandate-gap/; and "Behaviour policies you can watch", a player that replays recorded agent runs against their policies (address held back by c.productions when copying: it names a person; ask journalist@newsroom).
+- Earlier attempts to reuse or learn from (studio productions.json candidates): "How RiskMandate helps (reach, mandate, gap)", with a 53-second Reach, Mandate, Gap video at web-summit.sgit.ai/videos/reach-mandate-gap/; and "Behaviour policies you can watch", the ABP replay player proposed for the Web Summit stand: a player that replays recorded agent runs against their behaviour policies (address held back by c.productions when copying, as it names a person).
 
 ## Key messages
 
