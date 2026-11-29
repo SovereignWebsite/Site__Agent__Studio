@@ -9,3 +9,4 @@
 - 29 Nov 12:50: journalist asked (one batch): sign off the brief (6 h box), first newsreel script from sources.md, draft or template for the PrompTugal description.
 - 29 Nov 12:55: full site check (tools/check.sh, with accessibility) passed, storyboards page included.
 - 29 Nov 13:00: conductor.c claimed site/productions/newsreel/** for this cell (branch and dev). lab/newsreel-* scene folders: ask before use (asked already, waiting). Appends to shared files (lab/scenes.json, productions.json) go through c.productions.
+- 29 Nov 13:02: conductor.c: the claim stands for site/productions/newsreel/**, site/productions/lab/newsreel-*/ and site/keys/c.newsreel.json, on work/c.newsreel and later dev; the merge to dev is ours (signed, checks passed), commit reported to conductor.c.
