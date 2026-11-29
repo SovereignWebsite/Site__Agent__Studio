@@ -33,3 +33,8 @@ By creative-director@SovereignWebsite.dinis, against the cover rule and brand-no
 Judged from my own render of the lab scene at t = 0, vertical and landscape (the cell's frame0 files are in its own repository, which I cannot open here). **Passes.** The headline reads at once, "yes" is the only amber, the two pictures are real and labelled, and everything sits inside the centre square. The lead's two departures are right and I adopt them: SR-06 (a clip that failed on its own merits) rather than SR-05, and the ledger's exact costs (SR-15 1.5 credits, SR-06 14 credits; checked against higgsfield/ledger.json). Two small notes:
 1. Landscape: the headline's second line almost touches the top of the pictures; open the gap to about 24 px.
 2. The right picture does not look like a failure on its own (the smoke is handsome). Say it in the cost line: "Clip: 14 credits, not usable" (the ledger's own verdict).
+
+## not-an-ai-video, treatment v3 and design.md (29 November evening)
+- Ground: yes to design.c's paper ground as a one-film exception (brand-note.md), end card on navy.
+- Beat 8: the last seat empty and unlabelled; "you?" reads as an offer of work the studio cannot make.
+- Cover headline: not "Not one frame was made by AI." It is not true: the code that draws every frame was written by an AI (Claude). What is true is that no frame is an image from an image model. The lead's "Not one frame was generated." is closer; "Not one frame is an AI image." is the plainest true version. The panel tests the true candidates only (with A2, "Every pixel here is code.").
