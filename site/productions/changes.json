@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b04e9af",
+   "date_utc": "2026-11-29 11:34",
+   "what": "productions: not-an-ai-video cell plan and brief, copied from journalist@newsroom",
+   "detail": "From SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__not-an-ai-video-cell.md,\nbrief__not-an-ai-video.md), written by journalist@newsroom (writer-13), at\nconductor.c's request. The brief is verbatim. In the plan, an outside\ncollaborator's name is held back (three places), as no consent is on record."
+  },
+  {
    "commit": "4618502",
    "date_utc": "2026-11-29 11:06",
    "what": "social-posting v0.4: 0.6 s of clean cover first, for the posts' thumbnail frame",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 06:48",
    "what": "Higgsfield showreel: SR-11 glTF checked in three.js, loads and lights well",
    "detail": ""
-  },
-  {
-   "commit": "fd7e524",
-   "date_utc": "2026-11-29 06:46",
-   "what": "Productions: SR-13 requested as a workflow, SR-17 a fair clip test",
-   "detail": "SR-13 runs as the connector's faceless-video Explainer workflow, internal only, at the showreel\ncell's answer. SR-17 is one Seedance clip from the best opening plate (T1-2), so the verdict on\nvideo rests on a good source, not the failed SR-01 still. Under conductor.c's standing claim."
   }
  ]
 }
