@@ -84,12 +84,12 @@ function flyAt(s) {
 // The little picture the tablet draws (the cell itself, drawn small). el[i] = [wire, fill], k animates.
 function drawPic(g, x, y, w, h, el, k) {
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
-  const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#0d1b2b'); sky.addColorStop(1, '#122a40'); g.fillStyle = sky; g.fillRect(x, y, w, h);
+  const sky = g.createLinearGradient(0, y, 0, y + h); sky.addColorStop(0, '#22476b'); sky.addColorStop(1, '#2d5a82'); g.fillStyle = sky; g.fillRect(x, y, w, h);
   const hz = y + h * 0.36, cx = x + w * 0.5, cy = y + h * 0.66, rx = w * 0.33, ry = h * 0.2;
   // floor grid
   const [gw, gf] = el[0];
-  if (gf > 0) { g.fillStyle = `rgba(22,44,66,${gf})`; g.fillRect(x, hz, w, h); }
-  g.strokeStyle = `rgba(95,208,197,${0.35 * gw})`; g.lineWidth = Math.max(1, w / 400);
+  if (gf > 0) { g.fillStyle = `rgba(40,78,112,${gf})`; g.fillRect(x, hz, w, h); }
+  g.strokeStyle = `rgba(95,208,197,${0.6 * gw})`; g.lineWidth = Math.max(1, w / 400);
   for (let i = -8; i <= 8; i++) { const q = clamp(gw * 1.6 - Math.abs(i) / 10); if (q <= 0) continue; g.beginPath(); g.moveTo(cx + i * w * 0.02, hz); g.lineTo(cx + i * w * 0.02 + (i * w * 0.14 - i * w * 0.02) * q, hz + (h - (hz - y)) * q); g.stroke(); }
   for (let j = 1; j < 6; j++) { const yy = hz + (h - (hz - y)) * Math.pow(j / 6, 1.8); g.globalAlpha = clamp(gw * 2 - j * 0.25); g.beginPath(); g.moveTo(x, yy); g.lineTo(x + w, yy); g.stroke(); }
   g.globalAlpha = 1;
@@ -97,7 +97,7 @@ function drawPic(g, x, y, w, h, el, k) {
   const [hw, hf] = el[1], hx = (a) => [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
   if (hw > 0) {
     g.beginPath(); for (let i = 0; i <= 6; i++) { const [px, py] = hx(i * TAU / 6); i ? g.lineTo(px, py) : g.moveTo(px, py); }
-    if (hf > 0) { g.fillStyle = `rgba(26,56,84,${hf})`; g.fill(); }
+    if (hf > 0) { g.fillStyle = `rgba(62,112,150,${hf})`; g.fill(); }
     const per = 6 * rx * 1.1; g.setLineDash([per * hw, per]); g.strokeStyle = css(TEAL, 0.9); g.lineWidth = Math.max(1.5, w / 220); g.stroke(); g.setLineDash([]);
   }
   // three teal agents and the amber light
@@ -171,7 +171,7 @@ export async function create({ canvas, THREE, reduced }) {
   const padG = new THREE.Group(); padG.position.set(PAD[0], 0, PAD[1]); scene.add(padG);
   const pad = flat(rrect(PW, PD, 0.14), 0.06, TABLE, litMat([0.09, 0.11, 0.14], { rim: 1 })); scene.remove(pad); padG.add(pad);
   const [scC, scG] = cnv(768, 500), screenTex = tex(scC);
-  const screen = new THREE.Mesh(keep(new THREE.PlaneGeometry(PW - 0.14, PD - 0.14)), keep(new THREE.MeshBasicMaterial({ map: screenTex, color: 0xd8d8d8 })));
+  const screen = new THREE.Mesh(keep(new THREE.PlaneGeometry(PW - 0.14, PD - 0.14)), keep(new THREE.MeshBasicMaterial({ map: screenTex, color: 0xffffff })));
   screen.rotation.x = -Math.PI / 2; screen.position.set(0, padTop + 0.002, 0); padG.add(screen);
 
   // glows (sprites) and soft shadows
@@ -191,21 +191,21 @@ export async function create({ canvas, THREE, reduced }) {
       vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'precision highp float; uniform vec3 uCol; varying vec3 vN; varying vec3 vV; void main(){ float f = max(dot(normalize(vN), normalize(vV)), 0.0); vec3 col = mix(uCol * 0.85, vec3(1.0, 0.98, 0.94), pow(f, 3.0) * 0.75) + uCol * pow(1.0 - f, 2.0) * 0.4; gl_FragColor = vec4(col, 1.0); }' })));
     m.scale.setScalar(r); scene.add(m); return { m, u, g: glow(c, r * 7) }; };
-  const dinis = orb(AMBER, 0.3), agents = SEATS.map(() => orb(TEAL, 0.15)), producer = agents[3];
+  const dinis = orb(AMBER, 0.22), agents = SEATS.map(() => orb(TEAL, 0.15)), producer = agents[3];
 
   // the file card, the capsule, the tick
   const [cardC, cg] = cnv(256, 352);
   cg.fillStyle = '#ebe7dc'; cg.beginPath(); cg.roundRect(4, 4, 248, 344, 18); cg.fill();
   cg.fillStyle = '#1b2c3e'; cg.beginPath(); cg.roundRect(28, 30, 200, 128, 8); cg.fill();
   cg.fillStyle = '#ebe7dc'; for (let i = 0; i < 9; i++) { cg.fillRect(36 + i * 21.5, 36, 10, 10); cg.fillRect(36 + i * 21.5, 142, 10, 10); }
-  cg.fillStyle = css(AMBER); cg.beginPath(); cg.moveTo(112, 72); cg.lineTo(150, 94); cg.lineTo(112, 116); cg.fill();
+  cg.fillStyle = css(INK); cg.beginPath(); cg.moveTo(112, 72); cg.lineTo(150, 94); cg.lineTo(112, 116); cg.fill();
   cg.fillStyle = '#9aa3ab'; [0.85, 0.6, 0.72, 0.4].forEach((k, i) => cg.fillRect(28, 192 + i * 34, 200 * k, 12));
   const CW = 0.62, CD = 0.86, card = new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(cardC), transparent: true, color: 0xe8e8e8 })));
   card.rotation.x = -Math.PI / 2; card.scale.set(CW, CD, 1); scene.add(card);
   const cardShadow = shadow(CW * 1.6, CD * 1.5, 0, TABLE + 0.002, 0);
   const capsule = new THREE.Mesh(keep(new THREE.CapsuleGeometry(0.27, 0.58, 8, 20)), litMat([0.9, 0.88, 0.82]));
   capsule.rotation.z = Math.PI / 2; scene.add(capsule);
-  const capBand = new THREE.Mesh(keep(new THREE.TorusGeometry(0.276, 0.03, 8, 40)), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(...AMBER) })));
+  const capBand = new THREE.Mesh(keep(new THREE.TorusGeometry(0.276, 0.03, 8, 40)), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(...TEAL) })));
   capBand.rotation.y = Math.PI / 2; capsule.add(capBand); capBand.rotation.set(0, Math.PI / 2, 0); capBand.position.set(0, 0, 0);
   const capGlow = glow(INK, 1.4);
   const tickShape = new THREE.Shape(); tickShape.moveTo(-0.22, 0.02); tickShape.lineTo(-0.07, -0.13); tickShape.lineTo(0.24, 0.18); tickShape.lineTo(0.19, 0.23); tickShape.lineTo(-0.07, -0.03); tickShape.lineTo(-0.17, 0.07); tickShape.closePath();
@@ -250,38 +250,39 @@ export async function create({ canvas, THREE, reduced }) {
     m.center.set(...anchor); m.renderOrder = 60; scene.add(m); const L = { m, c, g, t, px, anchor, key: null, set(k, ...a) { if (k === L.key) return; L.key = k; g.clearRect(0, 0, w, h); draw(g, w, h, ...a); t.needsUpdate = true; } };
     sprites.push(L); return L; };
   const pill = (g, w, h, s, col, opts = {}) => { g.font = `${opts.weight || 600} ${opts.size || 30}px ${opts.mono ? MONO : FONT}`; const tw = g.measureText(s).width + (opts.icon ? 44 : 0), pw = tw + 32, x = (w - pw) / 2;
-    g.fillStyle = 'rgba(8,16,26,0.78)'; g.beginPath(); g.roundRect(x, 4, pw, h - 8, (h - 8) / 2); g.fill(); g.strokeStyle = css(col, 0.55); g.lineWidth = 2; g.stroke();
+    g.fillStyle = 'rgba(11,20,32,0.85)'; g.beginPath(); g.roundRect(x, 4, pw, h - 8, (h - 8) / 2); g.fill(); g.strokeStyle = css(opts.edge || col, 0.95); g.lineWidth = 1.5; g.stroke();
     if (opts.icon) opts.icon(g, x + 22, h / 2, col);
     g.fillStyle = css(col); g.textBaseline = 'middle'; g.fillText(s, x + 16 + (opts.icon ? 44 : 0), h / 2 + 1); };
   const lockIcon = (closed) => (g, x, y, col) => { g.strokeStyle = css(col); g.lineWidth = 3.5; g.beginPath(); g.arc(x + 10, y - 4 - (closed ? 0 : 5), 7, Math.PI, 0); g.lineTo(x + 17, y - 2 - (closed ? 0 : 5)); g.stroke();
     g.fillStyle = css(col); g.beginPath(); g.roundRect(x, y - 3, 20, 15, 3); g.fill(); };
   const lbl = {
-    pad: label(420, 52, 54, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { weight: 500 })),
+    pad: label(420, 52, 54, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { edge: AMBER })),
     dinis: label(420, 52, 54, (g, w, h, s, c) => pill(g, w, h, s, c)),
-    mp4: label(420, 52, 54, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, weight: 500 })),
-    send: label(520, 52, 54, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true) })),
+    mp4: label(420, 52, 54, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, edge: [0.6, 0.66, 0.72] })),
+    send: label(520, 52, 54, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true), edge: [0.6, 0.66, 0.72] })),
     ok: label(520, 52, 54, (g, w, h) => pill(g, w, h, 'download = approval', AMBER)),
     agent: label(420, 52, 54, (g, w, h) => pill(g, w, h, 'producer agent', TEAL), [0.5, 1]),
     vault: label(320, 52, 54, (g, w, h, closed) => pill(g, w, h, closed ? 'sealed' : 'vault', TEAL, { icon: lockIcon(closed) })),
     hash: label(600, 112, 112, (g, w, h, n, sealed) => { if (n <= 0 && !sealed) return; g.font = `600 30px ${MONO}`; const tw = Math.max(g.measureText(STORY.hash + '_').width, 200) + 36, x0 = (w - tw) / 2;
-      g.fillStyle = 'rgba(8,16,26,0.82)'; g.beginPath(); g.roundRect(x0, 4, tw, h - 8, 14); g.fill(); g.strokeStyle = css(TEAL, sealed ? 0.6 : 0.2); g.lineWidth = 2; g.stroke();
+      g.fillStyle = 'rgba(11,20,32,0.85)'; g.beginPath(); g.roundRect(x0, 4, tw, h - 8, 18); g.fill(); g.strokeStyle = css(TEAL, 0.95); g.lineWidth = 1.5; g.stroke();
       g.textBaseline = 'middle'; if (sealed) { lockIcon(true)(g, x0 + 18, 32, TEAL); g.font = `600 30px ${FONT}`; g.fillStyle = css(TEAL); g.fillText('sealed', x0 + 50, 33); }
       g.font = `600 30px ${MONO}`; g.fillStyle = css(INK); g.fillText(STORY.hash.slice(0, n) + (n > 0 && n < STORY.hash.length ? '_' : ''), x0 + 18, 80); }, [0.5, 0.5]),
   };
-  const gauges = STORY.checks.map((name) => label(160, 156, 156, (g, w, h, p) => {
+  const gauges = STORY.checks.map((name) => label(180, 160, 160, (g, w, h, p) => {
     const cx = w / 2, cy = 58, R = 40; g.lineCap = 'round';
     g.fillStyle = 'rgba(8,16,26,0.75)'; g.beginPath(); g.arc(cx, cy, R + 12, 0, TAU); g.fill();
     g.strokeStyle = 'rgba(244,241,232,0.18)'; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 2.25 * Math.PI); g.stroke();
     g.strokeStyle = css(TEAL); g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1)); g.stroke();
     const na = 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1); if (p < 1) g.strokeStyle = css(INK, 0.8); if (p < 1) { g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(na) * (R - 12), cy + Math.sin(na) * (R - 12)); g.stroke(); }
     if (p >= 1) { g.strokeStyle = css(TEAL); g.lineWidth = 8; g.beginPath(); g.moveTo(cx - 17, cy + 1); g.lineTo(cx - 5, cy + 13); g.lineTo(cx + 18, cy - 12); g.stroke(); }
-    g.font = `600 30px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p >= 1 ? INK : [0.7, 0.72, 0.74]); g.fillText(name, cx, 137);
+    g.font = `600 30px ${FONT}`; const lw = g.measureText(name).width + 24; g.fillStyle = 'rgba(11,20,32,0.85)'; g.beginPath(); g.roundRect(cx - lw / 2, 118, lw, 38, 19); g.fill(); g.strokeStyle = css(TEAL, 0.95); g.lineWidth = 1.5; g.stroke();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p >= 1 ? INK : [0.7, 0.72, 0.74]); g.fillText(name, cx, 138);
   }, [0.5, 0]));
 
   // ---- the tablet's screen: code, then the picture it draws; later the viewer's player ----
   function drawScreen(t) {
     const g = scG, W = 768, H = 500, mk = 1 - win(t, T.viewer, T.viewer + 0.8);
-    g.fillStyle = '#060d16'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1a3956'; g.fillRect(0, 0, W, H);
     const px = lerp(16, W * 0.43, mk), py = 16, pw = lerp(W - 32, W * 0.57 - 18, mk), ph = lerp(H - 70, H - 32, mk);
     const el = [0, 1, 2, 3, 4].map((e) => { const i = SHAPE_OF.indexOf(e), s = LINE_AT(i); return [win(t, s + 0.35, s + 1.1), win(t, s + 1.3, s + 2.1)]; });
     drawPic(g, px, py, pw, ph, el, t);
@@ -289,13 +290,13 @@ export async function create({ canvas, THREE, reduced }) {
       g.save(); g.globalAlpha = mk; g.translate(-(1 - mk) * 200, 0); g.font = `500 21px ${MONO}`; g.textBaseline = 'middle';
       CODE.forEach((s, i) => { const at = LINE_AT(i), n = Math.floor(clamp((t - at) / 0.4) * s.length), y = 46 + i * 52;
         if (n <= 0) return; const hot = t > at && t < at + 1.1 && SHAPE_OF[i] >= 0;
-        if (hot) { g.fillStyle = 'rgba(255,200,87,0.12)'; g.fillRect(12, y - 20, W * 0.42 - 16, 40); }
-        g.fillStyle = SHAPE_OF[i] >= 0 ? (hot ? css(AMBER) : css(TEAL)) : css(INK, 0.75); g.fillText(s.slice(0, n), 22, y);
+        if (hot) { g.fillStyle = 'rgba(95,208,197,0.16)'; g.fillRect(12, y - 20, W * 0.42 - 16, 40); }
+        g.fillStyle = SHAPE_OF[i] >= 0 ? (hot ? css(INK) : css(TEAL)) : css(INK, 0.75); g.fillText(s.slice(0, n), 22, y);
         // marks flowing from the line into the picture as it is drawn
         const f = (t - at - 0.35) / 0.8; if (SHAPE_OF[i] >= 0 && f > 0 && f < 1) {
           const tx = px + pw * (0.3 + 0.1 * i), ty = py + ph * (0.45 + 0.08 * i), sx = 22 + g.measureText(s).width + 8;
           for (let k = 0; k < 7; k++) { const q = clamp(f * 1.6 - k * 0.09); if (q <= 0 || q >= 1) continue; const xx = lerp(sx, tx, q), yy = lerp(y, ty, q) - Math.sin(q * Math.PI) * 40;
-            g.fillStyle = css(AMBER, Math.sin(q * Math.PI)); g.beginPath(); g.arc(xx, yy, 4, 0, TAU); g.fill(); }
+            g.fillStyle = css(TEAL, Math.sin(q * Math.PI)); g.beginPath(); g.arc(xx, yy, 4, 0, TAU); g.fill(); }
         }
       });
       g.restore();
@@ -305,7 +306,7 @@ export async function create({ canvas, THREE, reduced }) {
       const a = 1 - mk, p = clamp((t - T.watch[0]) / (T.watch[1] - T.watch[0])), by = H - 30;
       g.globalAlpha = a; g.fillStyle = css(INK, 0.9);
       if (p > 0 && p < 1) { g.fillRect(28, by - 10, 6, 20); g.fillRect(40, by - 10, 6, 20); } else { g.beginPath(); g.moveTo(28, by - 11); g.lineTo(46, by); g.lineTo(28, by + 11); g.fill(); }
-      g.fillStyle = 'rgba(244,241,232,0.2)'; g.fillRect(64, by - 3, W - 100, 6); g.fillStyle = css(AMBER); g.fillRect(64, by - 3, (W - 100) * p, 6);
+      g.fillStyle = 'rgba(244,241,232,0.2)'; g.fillRect(64, by - 3, W - 100, 6); g.fillStyle = css(INK); g.fillRect(64, by - 3, (W - 100) * p, 6);
       g.beginPath(); g.arc(64 + (W - 100) * p, by, 8, 0, TAU); g.fill(); g.globalAlpha = 1;
     }
     const dim = win(t, 15.0, 16.0); if (dim > 0) { g.fillStyle = `rgba(6,13,22,${0.72 * dim})`; g.fillRect(0, 0, W, H); }
@@ -333,10 +334,11 @@ export async function create({ canvas, THREE, reduced }) {
     const back = 0, ang2 = ang; padG.rotation.y = Math.PI * win(t, ...T.flip);
     const dp = [PAD[0] + Math.cos(ang2) * ORBIT * (1 + 0.15 * back), HOVER + 0.05 * Math.sin(t * 1.4) + 0.25 * Math.sin(Math.PI * walk), PAD[1] + Math.sin(ang2) * ORBIT * (1 + 0.15 * back)];
     const dcol = mix3(AMBER, VIEWER, walk), dk = 1 + 0.25 * Math.sin(Math.PI * walk);
-    place(dinis.m, dp); dinis.u.uCol.value.set(...dcol); place(dinis.g, dp); dinis.g.material.color.setRGB(...dcol); dinis.g.scale.setScalar(2.3 * dk * (1 - 0.15 * win(t, 15, 16)));
-    setLight(0, dp, dcol, 1.5 * dk * (1 - 0.3 * win(t, 15, 16)));
+    place(dinis.m, dp); dinis.u.uCol.value.set(...dcol); place(dinis.g, dp); dinis.g.material.color.setRGB(...dcol); dinis.g.scale.setScalar(1.45 * dk * (1 - 0.15 * win(t, 15, 16)));
+    setLight(0, dp, dcol, 1.1 * dk * (1 - 0.3 * win(t, 15, 16)));
     const ga = win(t, 0.8, 1.4) * (1 - win(t, 5.6, 6.2)) + win(t, 8.4, 8.9) * (1 - win(t, 9.6, 10.0));
     gaze.visible = ga > 0.01; if (gaze.visible) { gazeG.attributes.position.array.set([dp[0], dp[1] - 0.2, dp[2], PAD[0], padTop + 0.01, PAD[1]]); gazeG.attributes.position.needsUpdate = true; gaze.computeLineDistances(); gaze.material.opacity = 0.7 * ga; gaze.material.color.setRGB(...dcol); }
+    setLight(6, [PAD[0], padTop + 0.5, PAD[1]], [0.55, 0.75, 0.95], 0.9 * (1 - win(t, 15.0, 16.0)));
     // the agents at their seats; the producer comes to the card
     const go = win(t, ...T.agent), ap = [CARD[0] + 1.05, HOVER - 0.2, CARD[1] - 0.3];
     agents.forEach((a, i) => { const s = SEATS[i], bob = 0.05 * Math.sin(t * 1.3 + i * 2.1); let p = [s[0], HOVER - 0.2 + bob, s[1]];
@@ -351,7 +353,7 @@ export async function create({ canvas, THREE, reduced }) {
     cardShadow.visible = card.visible; cardShadow.position.set(CARD[0], TABLE + 0.003, cz); cardShadow.scale.set(CW * 1.6 * cScale, CD * 1.5, 1);
     const capS = t < T.fly[0] ? cap : 1 - opened, capP = t < T.fly[0] ? [CARD[0], TABLE + 0.4 * cap, CARD[1]] : t < T.fly[1] ? fp : [CARD[0], TABLE + 0.4 * (1 - opened), CARD[1]];
     capsule.visible = capS > 0.01; capsule.scale.setScalar(Math.max(capS, 0.001) * (1 + 0.8 * Math.sin(Math.PI * fu))); place(capsule, capP); capsule.rotation.set(0, flying ? -fu * TAU * 0.5 : 0, Math.PI / 2);
-    capGlow.visible = capsule.visible; place(capGlow, capP); capGlow.scale.setScalar((2.4 + 1.6 * Math.sin(Math.PI * fu)) * capS); capGlow.material.color.setRGB(...mix3(INK, AMBER, 0.3));
+    capGlow.visible = capsule.visible; place(capGlow, capP); capGlow.scale.setScalar((2.4 + 1.6 * Math.sin(Math.PI * fu)) * capS); capGlow.material.color.setRGB(...INK);
     setLight(5, capP, [0.9, 0.85, 0.7], 0.6 * capS);
     // crossing the rim
     const cross = (s) => { const p = flyAt(s); return Math.hypot(p[0], p[2]); };
@@ -360,7 +362,7 @@ export async function create({ canvas, THREE, reduced }) {
     // trail and the dashed line to the floor while it is out
     const tA = flying ? 1 : 1 - win(t, T.fly[1], T.fly[1] + 0.6), head = sstep(fu);
     for (let i = 0; i < TN; i++) { const s = head * i / (TN - 1), p = flyAt(s), k = Math.pow(i / (TN - 1), 1.4) * tA * (t >= T.fly[0] ? 1 : 0);
-      trailPos.set(p, i * 3); trailCol.set([k, k * 0.86, k * 0.55], i * 3); }
+      trailPos.set(p, i * 3); trailCol.set([k * 0.85, k * 0.95, k], i * 3); }
     trailG.attributes.position.needsUpdate = true; trailG.attributes.color.needsUpdate = true;
     drop.visible = flying && fp[1] > 0.8; if (drop.visible) { dropG.attributes.position.array.set([fp[0], fp[1] - 0.22, fp[2], fp[0], 0.01, fp[2]]); dropG.attributes.position.needsUpdate = true; drop.computeLineDistances(); }
 
@@ -388,7 +390,7 @@ export async function create({ canvas, THREE, reduced }) {
       L.m.center.x = Math.max(Math.min(ax, (sx - m) / wpx), 1 - (w - m - sx) / wpx); };
     show(lbl.pad, win(t, 0.6, 1.2) * (1 - win(t, 5.4, 6.0)), [PAD[0] - 0.3, padTop + 0.05, PAD[1] + PD / 2 + 0.25], 1);
     const role = walk < 0.5 ? 0 : 1;
-    show(lbl.dinis, win(t, 0.9, 1.5) * (1 - win(t, 6.4, 6.9)) + win(t, 7.9, 8.4) * (1 - win(t, 9.5, 9.9)), [dp[0], dp[1] + 0.42, dp[2]], role, role ? 'Dinis, as a viewer' : 'Dinis, the maker', role ? VIEWER : AMBER);
+    show(lbl.dinis, win(t, 0.5, 0.8) * (1 - win(t, 6.4, 6.9)) + win(t, 7.9, 8.4) * (1 - win(t, 9.5, 9.9)), [dp[0], dp[1] + 0.62, dp[2]], role, role ? 'Dinis, as a viewer' : 'Dinis, the maker', role ? VIEWER : AMBER);
     show(lbl.mp4, win(t, 9.6, 9.9) * (1 - win(t, 10.2, 10.5)) + win(t, 12.5, 12.8) * (1 - win(t, 12.9, 13.1)), [CARD[0], TABLE + 0.2, (t < 11.5 ? cz : CARD[1]) - CD / 2 - 0.05], 1);
     show(lbl.send, win(t, 10.4, 10.8) * (1 - win(t, 12.2, 12.5)), [capP[0], capP[1] + 0.3, capP[2]], 1);
     show(lbl.ok, win(t, 13.0, 13.35) * (1 - win(t, 15.4, 15.8)), [CARD[0], TABLE + 0.85, CARD[1]], 1);
