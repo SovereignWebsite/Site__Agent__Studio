@@ -86,3 +86,13 @@ details summary{cursor:pointer;font-weight:600;margin:.6rem 0}
 .signin{border:2px solid var(--accent);border-radius:10px;padding:.6rem .8rem;background:var(--card);max-width:46rem}.signin textarea{max-width:none}
 textarea:disabled{opacity:.55;cursor:not-allowed}
 .sendbox{border:2px solid var(--accent);border-radius:10px;padding:.6rem .9rem;margin:1rem 0;background:var(--card);max-width:46rem}.sendbox input,.sendbox select{font:inherit;padding:.4rem;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:16rem}.sendbox code.big{font-size:1.3rem;font-weight:700;user-select:all}
+
+.track{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;padding:0;margin:.5rem 0}
+.track li{font-size:.8rem;padding:.1rem .5rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.track li.done{color:var(--ok);border-color:var(--ok)}
+.track li.now{color:var(--warn);border-color:var(--warn);font-weight:700}
+.pipeboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;overflow-x:auto}
+.pipeboard .col{border:1px solid var(--line);border-radius:.5rem;padding:.5rem;background:var(--card)}
+.pipeboard h3{font-size:.9rem;margin:0 0 .4rem}
+.pipeboard ul{list-style:none;padding:0;margin:0;font-size:.85rem}
+.waiting li{margin:.4rem 0}

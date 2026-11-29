@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "fce50f9",
+   "date_utc": "2026-11-29 12:00",
+   "what": "productions: locked-in-code brief; article-first films adopted as a guide",
+   "detail": "From SGit-AI__Website__Newsroom commit 8770127b167, admin/notes/2026-11-28__writer-13/,\nwritten by journalist@newsroom: brief__workflows-locked-in-code.md (verbatim) and\npattern__article-first-films.md (verbatim, with one line recording its adoption).\nNo private person named."
+  },
+  {
    "commit": "f52e475",
    "date_utc": "2026-11-29 11:56",
    "what": "crm-for-cells: brief addendum 1, copied verbatim from journalist@newsroom",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 06:50",
    "what": "Higgsfield showreel: clips 1 of 4 usable (T3), SR-17 source path fixed",
    "detail": "As corrected by higgsfield.c (ledger e90ef09, queue fd7e524)."
-  },
-  {
-   "commit": "e51b8a3",
-   "date_utc": "2026-11-29 06:49",
-   "what": "Higgsfield showreel: status after batch 1 and the treatment",
-   "detail": ""
   }
  ]
 }
