@@ -16,6 +16,11 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 - For the showreel: SR-04 icons (SVG), SR-15 our look, SR-16 against SR-02 (words), SR-03 poster, SR-11 glTF (needs a three.js check), SR-10 sprite method, plus T1 to T4. SR-09 internal only.
 - Not through the connector: Vibe Motion (SR-12), DOP (SR-07 used a Push In preset, still running), AutoSprite. SR-13 to run as the connector's Explainer workflow, internal. SR-17 added: one fair clip test from the usable T1-2 plate.
 
+## Dinis Cruz, in this session, 29 Nov 2026 (after watching v0.3)
+- "version 3, which is great, but we then need to show it ... we can go up to 3 minutes ... do the introduction, which maybe can be even just a little bit shorter, and then you actually should see, let's see them in action".
+- May the internal results be shown: yes for SR-02, SR-16 (infographics) and SR-03 (poster with title); the presenter (SR-09) stays internal.
+- Vertical first for the 3-minute cut.
+
 ## Dinis's answers (29 Nov ~02:52 UTC, in c.productions's session, relayed by c.productions)
 - OpenRouter: "Instead of open router, don't you have all you need also via higsfield?" OPENROUTER_API_KEY is not used. The comparison runs inside Higgsfield: SR-02 (Nano Banana Pro, Google's) against SR-16 (GPT Image 2.6), both against code.
 - SR-09 fictional presenter and SR-13 Explainer: "Yes internal only." (He also told higgsfield.c yes to SR-09 in its own session.)

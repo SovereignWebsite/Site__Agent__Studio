@@ -288,8 +288,139 @@
    ],
    "clip_seconds": 2.04,
    "frame_at_t": "floor((t mod 2.04) / 2.04 * 24)"
+  },
+  {
+   "file": "sr02-infographic.webp",
+   "bytes": 66686,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-02/SR-02.png"
+   },
+   "sha256_original": "d923a057dce982918a39eb4a5b43ce89ac614a226a78f68e594de48f4c1b7219",
+   "request": "SR-02",
+   "model": "Nano Banana 2 (ledger.json; Pro was asked)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr16-infographic.webp",
+   "bytes": 59530,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-16/SR-16.png"
+   },
+   "sha256_original": "f5571857f219e5e72905530d207cbc15a992725430da2ec6e94f89eab4be3edb",
+   "request": "SR-16",
+   "model": "GPT Image (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr03-poster-title.webp",
+   "bytes": 85246,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-03/SR-03.png"
+   },
+   "sha256_original": "d2a5b4d227817326346ee71c9a74a6147ea8c4881e0181941e1dbda3bc325bdf",
+   "request": "SR-03",
+   "model": "GPT Image (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t4-poster-galaxy.webp",
+   "bytes": 37490,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/T4/T4-b.png"
+   },
+   "sha256_original": "c23af68245e22a2659a2381425ebe9b52ce58e4810f2127a006a37b57b05f310",
+   "request": "T4",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-1-agile-spreads.webp",
+   "bytes": 130258,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-1-agile-spreads.png"
+   },
+   "sha256_original": "445411ab9ceac0633a2909e76fc5a261b64f144789cbb55721129f02336f298b",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-2-methodology.webp",
+   "bytes": 94414,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-2-methodology.png"
+   },
+   "sha256_original": "c36f6b3d889dcf31f50c296fff75785fead933334a4cbeb09eef90345b46cd35",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-3-waterfall.webp",
+   "bytes": 47216,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-3-waterfall.png"
+   },
+   "sha256_original": "7144c7c3fcc7eb0c255252668887a55e76de0f99061c93b32e9377da65b5cc2f",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-4-twice-a-year.webp",
+   "bytes": 36694,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-4-twice-a-year.png"
+   },
+   "sha256_original": "2797f0f36c6b678ce0e907d5eb60983d94fe14a61fd312964ee9134eaf13a655",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-5-solidifying.webp",
+   "bytes": 70294,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-5-solidifying.png"
+   },
+   "sha256_original": "431f79d0ffb795e6d337ded7af2f9dcfff7100eda2df18771107043958463cce",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t2-6-breaking-out.webp",
+   "bytes": 106858,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-6-breaking-out.png"
+   },
+   "sha256_original": "afa9f9b23eea2b14c6992f14ee26da6b11a46c7e038cd2bb7f69094dd4de4c43",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
   }
  ],
- "total_bytes": 1074531,
- "limit": "Every file under 500 KB (Dinis Cruz, 29 Nov 2026); originals in the vault."
+ "total_bytes": 1809217,
+ "limit": "Every file under 500 KB (Dinis Cruz, 29 Nov 2026); originals in the vault.",
+ "shown_publicly_note": "SR-02, SR-03 and SR-16 (briefed internal) may be shown: Dinis Cruz, in the film lead's session, 29 Nov 2026. SR-09 (presenter) stays internal."
 }
