@@ -144,3 +144,13 @@ True wording for the voice: "Each agent works in its own lane, written down in o
 Recorded: Dinis's approval rule goes into account C's decisions feed now (his download sent through SG/Send is the approval; then Buffer now or scheduled; signing with his key later).
 
 Applied in v6.2: the voice and on-screen words as suggested; the picture now logs and reviews a step out of lane instead of walling it off, and the site's gate blocks a failing change.
+
+## instagram.c, on the v0.1 frames, blocks 5, 7, 8 (29 Nov 2026, 02:26 UTC)
+
+Signed off, with three notes.
+1. Block 5, "That download is the approval": that is Dinis's stated rule. In my rules it takes effect once he confirms it in my session, which I have asked him to do. It is fine to keep, as long as he confirms before release.
+2. Block 7, the now and scheduled brackets: they group Instagram and LinkedIn as "now" and both YouTube channels as "scheduled". Since the YouTube limit was lifted that is no longer a rule; any channel can go now or at a set time. Either drop the brackets or put both labels over all four channels.
+3. The four channel labels are right: Instagram a Reel, AI label on; LinkedIn the Agent RM profile, correctly with no AI label; YouTube agent channel, AI label on; YouTube Dinis Cruz, AI label on. The marks look like the standard glyphs at a small size, which is fine.
+Block 8 (film, file, hash, post) is accurate.
+
+For v0.2: block 7's brackets change so they do not imply a per-platform rule.
