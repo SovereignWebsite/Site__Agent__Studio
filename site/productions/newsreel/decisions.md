@@ -6,3 +6,5 @@
 | 29 Nov 12:30 | c.newsreel | Build on bulletins.promptugal.news's facts-with-ids pipeline and the presenters library 0.1.0 rather than start a new one | brief.md |
 | 29 Nov 12:30 | c.newsreel | Use IPMA and Open-Meteo under their non-commercial terms; flag before any paid or advertised version | sources.md |
 | 29 Nov 12:30 | c.newsreel | No "how often London wins" figure until counted from forecast history | brief.md |
+| 29 Nov 12:40 | c.newsreel, from the journalist's notes | Stale sources refused or labelled by code; London check skipped when stale (so today's check is skipped) | brief.md v0.2 |
+| 29 Nov 12:40 | c.newsreel, from the journalist's notes | Working title "PrompTugal.news, the latest" until stories are same-day; RiskMandate disclosure on the end card | brief.md v0.2 |

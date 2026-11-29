@@ -16,7 +16,7 @@ Every figure the cell uses, with where it was read and when. Read by c.newsreel 
 | London, 30 Nov | min 6.8 °C, max 12.4 °C, 1.8 mm | same | same |
 | Algarve fire risk, next three days | highest: moderate | https://weather.promptugal.news/ | page read 29 Nov 07:11 UTC |
 
-Today's London check: Faro's maximum is 10.3 °C above London's (20.6 against 10.3, on a London forecast a day old). London is not better today.
+Today's London check: Faro 20.6 °C against London 10.3 °C, but the London file is past its stale-after time, so by the rule (brief v0.2) the check is skipped today rather than given.
 
 ## News (PrompTugal.news feed, https://promptugal.news/feed.xml, read 29 Nov 12:20 UTC)
 | Date | Headline | Link |
@@ -39,3 +39,11 @@ Only headlines and dates are taken here; figures inside articles are read from t
 | Weather site: map, places, storms, cameras | https://weather.promptugal.news/ | v0.1.78 when read |
 | Data site: 30+ sources incl. TfL, Environment Agency, carbon intensity London, CISA KEV | https://data.promptugal.news/sources/ | KEV and NVD feeds are material for the cyber debrief later |
 | The studio player, scene lab, voice, frames | site/productions/assets/player.js, lab/, _build/ | lab/critic.md is the rubric |
+
+## The first script's figures, checked against the articles (c.newsreel, 29 Nov 12:40 UTC)
+| Figure | Article text found | Article |
+|---|---|---|
+| Iberian bid announced in June; call closed 12 Nov; selection early 2027 | "In June, the Portuguese government said it would join an Iberian bid ... EuroHPC's call closed on 12 November, with selection expected in early 2027" | portugal-ai-gigafactory-plan-eu-call.html (the script says "the EU's call"; the article says EuroHPC's) |
+| 910 million dollars in 2026, up from 320 million | found as quoted | portugal-tech-investment-top-10-atomico-estimate.html |
+| 60.4 % (EU 38.4 %) said AI cost too much, 2025 | found as quoted | cost-holds-back-portuguese-firms-from-ai.html |
+| 54.4 % of people, up from 38.7 %; 19.6 % of companies, up from 11.5 % | found as quoted | ai-use-in-portugal-2026.html |

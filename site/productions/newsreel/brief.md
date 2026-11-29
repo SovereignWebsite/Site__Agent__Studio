@@ -1,4 +1,6 @@
-# The newsreel cell: brief v0.1
+# The newsreel cell: brief v0.2
+
+v0.2 (29 Nov 12:35 UTC): the journalist's ten notes applied (journalist-round-1.md, signed off with notes). v0.1 was the first draft.
 
 Lead: c.newsreel (account C, cl-3), session_01Kw9UwFirEFkkQuKMzK2i4R. Started 29 Nov 2026 by c.maestro at Dinis Cruz's word. Status: **brief for the table to sign off, then Dinis.** Nothing is posted or published to any channel before Dinis approves the exact version.
 
@@ -11,14 +13,14 @@ Lead: c.newsreel (account C, cl-3), session_01Kw9UwFirEFkkQuKMzK2i4R. Started 29
 ## The pieces
 | # | Piece | Length | First version | Question it answers |
 |---|---|---|---|---|
-| 1 | **The daily newsreel**, "PrompTugal Today" | 60 to 90 s, daily | five stories from the feed, one data panel, weather hand-off | What happened in Portugal today, and why does it matter? |
+| 1 | **The daily newsreel**, working title "PrompTugal.news, the latest" | 60 to 90 s, daily | five stories from the feed, each with its date on the lower-third, one data panel, weather hand-off; first script: script.md | What happened in Portugal today, and why does it matter? |
 | 2 | **The weather report**: London, the Algarve, Portugal | 45 to 60 s, daily | map, three-day strip, warnings, "the London check" | What will the weather do, and is London better than the Algarve today? |
 | 3 | **The overnight brief for Dinis** (experiment) | 60 s | his agents' public work overnight: commits, cells, versions, costs where published | What happened while I slept, and what needs me? |
-| 4 | **PrompTugal, the description** | text | Wikipedia-style, neutral, sourced, drafted with the journalist | What is PrompTugal.news? |
+| 4 | **PrompTugal, the description** | text | encyclopaedia-style draft by the journalist: description.md (all sources are the team's own; no independent coverage found, and it says so) | What is PrompTugal.news? |
 | later | Cyber incident debrief; team-to-team debrief; the always-live channel page | | after 1 to 3 work | |
 
 ### The London check (piece 2's nudge)
-One beat every day: Faro against London, maximum temperature, rain and sun. Most days it says "No." The day it says "Yes, London wins today" is the story. How often that happens is **not yet known**: we will count it from the forecast history data.b@ already keeps (`forecast_history` in the IPMA file) and from Open-Meteo's archive, and say the number only once counted. Today (29 Nov): Faro 20.6 °C, London 10.3 °C (London file a day old): No.
+One beat every day: Faro against London, maximum temperature, rain and sun. We expect it to say "No" most days; how often, we will count before we say. The day it says "Yes, London wins today" is the story. How often that happens is **not yet known**: we will count it from the forecast history data.b@ already keeps (`forecast_history` in the IPMA file) and from Open-Meteo's archive, and say the number only once counted. Today (29 Nov): Faro 20.6 °C, London 10.3 °C (London file a day old): No.
 
 ## Three newsroom settings to try
 | Setting | For | Presenter (library 0.1.0) | Look |
@@ -64,15 +66,22 @@ facts by code -> script from those facts only -> check by code (every number and
 | 3 end | Higgsfield speaking avatars for the chosen setting only, fictional presenters, labelled as AI | **only on Dinis's yes**, priced by higgsfield.c from its trial ledger before anything is spent; no price is guessed here |
 
 ## Rules this cell keeps
+- **Stale data is refused by code:** the daily run labels or refuses any source past its own "stale after" time; the London check is skipped, not guessed, when either side is stale; on screen it says so ("London forecast from yesterday").
+- **"Today" means today:** every story carries its date on its lower-third; the open says "the latest from PrompTugal.news" unless every story is from that day.
+- **Explanations are sourced too:** each "why it matters" line comes from the article's own text and is matched to it by the check, never written fresh.
+- **Disclosure on the end card:** "PrompTugal.news · powered by RiskMandate, and not independent of it".
+- **Presenters:** a fictional presenter must not resemble a real newsreader in name, face or voice; the "synthetic presenter" label is drawn by the player, not added by an editor.
+- **Overnight brief v1 uses public material only;** anything sealed to Dinis waits for his explicit word.
 Every fact with its URL and date read; public data only; fictional presenters only, always labelled as AI ("synthetic presenter", "voice made by AI"); no real person's likeness or voice; no named private person; nothing over 500 KB in Git (frames and video to vaults); push only work/c.newsreel; nothing posted without Dinis; licences respected (IPMA and Open-Meteo are non-commercial: a paid or advertised channel needs other sources).
 
 ## Open questions for Dinis
-1. Name: "PrompTugal Today" for the newsreel, "The London check" for the nudge: yes, or yours?
-2. Language: English only, or English and Portuguese?
+1. Name: the journalist advises against "Today" while stories are days old; working title "PrompTugal.news, the latest", and "The London check" for the nudge: yes, or yours?
+2. Language: English first, Portuguese as a second cut once daily (the journalist's view): yes?
 3. The overnight brief: may it read account C's and F's public repositories only, or should it also include private material sealed to you?
-4. Length: newsreel 60 to 90 s, weather 45 to 60 s?
+4. Length: newsreel 60 to 90 s (first script about 70 s), weather 45 to 60 s?
+5. The description of PrompTugal names the three editors as the about page lists them: fine to keep in the entry?
 
 ## Next
-1. The table signs this off (time box 6 hours).
+1. The table signs this off (time box 6 hours). Journalist: signed off with notes (applied). Waiting: c.maestro, design.c.
 2. Storyboards v0.1 (storyboards/index.html) reviewed by the table and a critic.
 3. Mock-up 1: setting A with Duarte reading today's five headlines, from the presenters library, in the scene lab.

@@ -84,22 +84,22 @@ def frame(body, bg=NAVY):
 
 H1 = "Portugal's AI gigafactory plan and where the EU call stands"
 STORIES = [
-    ("1 · The daily newsreel, “PrompTugal Today”", "Setting A, the desk. 60 to 90 s. Duarte (anchor) reads five stories from the feed; every claim on screen carries its source.", [
-        ("0:00 to 0:05", "Cold open: the ticker runs real headlines; the clock shows Lisbon and London; the PrompTugal mark lands.", "PrompTugal Today · 29 Nov", "promptugal.news/feed.xml",
-         frame(clock() + f'<text x="160" y="88" font-size="22" font-weight="700" fill="{INK}" text-anchor="middle">PrompTugal <tspan fill="{AMBER}">Today</tspan></text>'
-               f'<text x="160" y="104" font-size="9" fill="{DIM}" text-anchor="middle">Sunday 29 November 2026</text>' + ticker("Portugal's AI gigafactory plan · tech investment set for Europe's top ten · Tube strike dates"))),
+    ("1 · The daily newsreel, working title “PrompTugal.news, the latest”", "Setting A, the desk. About 70 s. Duarte (anchor) reads the journalist's first script (script.md): five stories, each with its date on the lower-third; every claim on screen carries its source.", [
+        ("0:00 to 0:05", "Cold open: the ticker runs real headlines; the clock shows Lisbon and London; the PrompTugal mark lands.", "PrompTugal.news · the latest · 29 Nov", "promptugal.news/feed.xml",
+         frame(clock() + f'<text x="160" y="88" font-size="22" font-weight="700" fill="{INK}" text-anchor="middle">PrompTugal<tspan fill="{AMBER}">.news</tspan></text>'
+               f'<text x="160" y="104" font-size="9" fill="{DIM}" text-anchor="middle">The latest · Sunday 29 November 2026</text>' + ticker("Portugal's AI gigafactory plan · tech investment set for Europe's top ten · Tube strike dates"))),
         ("0:05 to 0:20", "The desk. The anchor, the video wall shows a real screenshot of today's lead article.", H1, "promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html (29 Nov)",
-         frame(label_ai() + clock() + f'<rect x="20" y="96" width="140" height="18" fill="{NAVY2}"/>' + presenter(90, 52, 1.0) + screenshot(176, 24, 128, 84, "promptugal.news/articles/…", H1) + lower_third("AI gigafactory", "PrompTugal.news, 29 Nov 2026") + ticker("Lead story · read the article at promptugal.news"))),
-        ("0:20 to 0:35", "Data panel: the figure behind story 2, drawn as a chart from the article's own numbers (read at build time).", "Portugal's tech investment is set to enter Europe's top ten", "…/portugal-tech-investment-top-10-atomico-estimate.html (26 Nov)",
+         frame(label_ai() + clock() + f'<rect x="20" y="96" width="140" height="18" fill="{NAVY2}"/>' + presenter(90, 52, 1.0) + screenshot(176, 24, 128, 84, "promptugal.news/articles/…", H1) + lower_third("Portugal's AI gigafactory bid", "29 Nov · PrompTugal.news") + ticker("Lead story · read the article at promptugal.news"))),
+        ("0:20 to 0:35", "Data panel, story 2 (26 Nov): venture capital, 320 to 910 million dollars, from the article's standfirst; the bar chart is drawn from the article at build time.", "Portugal's tech investment is set to enter Europe's top ten · 26 Nov", "…/portugal-tech-investment-top-10-atomico-estimate.html (26 Nov)",
          frame(label_ai() + f'<text x="16" y="34" font-size="11" font-weight="700" fill="{INK}">Europe’s top ten, tech investment</text>'
                + "".join(f'<rect x="{24+i*26}" y="60" width="18" height="90" rx="3" fill="none" stroke="{DIM}" stroke-dasharray="3 2"/>' for i in range(10))
                + f'<text x="160" y="52" font-size="8" fill="{DIM}" text-anchor="middle">placeholder: bars drawn from the article’s own figures at build time</text>' + ticker("Story 2 of 5 · source: Atomico estimate, via PrompTugal.news"))),
-        ("0:35 to 0:55", "Quick round: three headlines, one line each, the source bar under each.", "Cost holds back firms · COCUS hubs · Tube strike", "three articles, 26 Nov",
-         frame(label_ai() + "".join(f'<rect x="16" y="{26+i*38}" width="288" height="32" rx="3" fill="{NAVY2}"/><text x="24" y="{46+i*38}" font-size="9" fill="{INK}">{E(t)}</text>' for i, t in enumerate(["Cost holds back Portuguese firms from AI more than EU peers", "COCUS sells Porto-region engineering hubs", "London Tube drivers strike: dates and closures"])) + ticker("Stories 3 to 5"))),
+        ("0:35 to 0:55", "Stories 3 to 5: one line each, the date and source bar under each; exact figures on screen, rounded in speech.", "Cost holds firms back (26 Nov) · AI use rises (23 Nov) · COCUS in Gaia (26 Nov)", "three articles, 23 and 26 Nov",
+         frame(label_ai() + "".join(f'<rect x="16" y="{26+i*38}" width="288" height="32" rx="3" fill="{NAVY2}"/><text x="24" y="{46+i*38}" font-size="9" fill="{INK}">{E(t)}</text>' for i, t in enumerate(["26 Nov · Cost held back 60.4% of firms (EU 38.4%)", "23 Nov · AI use: 54.4% of people, up from 38.7%", "26 Nov · COCUS builds hubs in Vila Nova de Gaia"])) + ticker("Stories 3 to 5"))),
         ("0:55 to 1:05", "Hand-off to the weather: the anchor turns, the floor becomes the map (setting B).", "Now the weather, and the London check", "",
          frame(label_ai() + presenter(70, 60, 1.0) + portugal(190, 30, 1.0) + lower_third("Weather next", "London, the Algarve, Portugal"))),
-        ("1:05 to 1:15", "Close: what to read next, the label, the sources page.", "Every line has a source: promptugal.news", "",
-         frame(f'<text x="160" y="80" font-size="13" font-weight="700" fill="{INK}" text-anchor="middle">Every line has a source</text><text x="160" y="98" font-size="9" fill="{AMBER}" text-anchor="middle">promptugal.news</text><text x="160" y="150" font-size="7.5" fill="{DIM}" text-anchor="middle">Synthetic presenter, voice made by AI, drawn by code. No real person.</text>')),
+        ("1:05 to 1:15", "End card: the sources page, the labels, and PrompTugal.news's own disclosure.", "PrompTugal.news · powered by RiskMandate, and not independent of it", "promptugal.news/about/",
+         frame(f'<text x="160" y="80" font-size="13" font-weight="700" fill="{INK}" text-anchor="middle">Every line has a source</text><text x="160" y="98" font-size="9" fill="{AMBER}" text-anchor="middle">promptugal.news</text><text x="160" y="150" font-size="7.5" fill="{DIM}" text-anchor="middle">Synthetic presenter, voice made by AI, drawn by code. No real person.</text><text x="160" y="122" font-size="8" fill="{INK}" text-anchor="middle">Powered by RiskMandate, and not independent of it</text>')),
     ]),
     ("2 · The weather report: London, the Algarve, Portugal", "Setting B, the data wall. 45 to 60 s. Tejo (hologram) beside a 3D Portugal. Data: IPMA and Open-Meteo through data.promptugal.news.", [
         ("0:00 to 0:08", "The map rises from the floor; districts take their IPMA warning colour. Today: all green.", "No IPMA warning above green", "ipma-warnings, read 29 Nov 07:10 UTC",
@@ -108,15 +108,15 @@ STORIES = [
          frame(label_ai() + f'<text x="16" y="28" font-size="11" font-weight="700" fill="{INK}">Today’s highs</text>' + bars(24, 40, [("Faro", 20.6, AMBER), ("Lisboa", 17.8, TEAL), ("Porto", 16.5, TEAL), ("Bragança", 14.8, TEAL)], 22, 160))),
         ("0:20 to 0:32", "The Algarve: three days, sun and rain chance; fire risk moderate at most.", "Faro: 20.6, 17.7, 17.8 °C; rain 2, 8, 0 %", "ipma-city-forecasts; weather.promptugal.news",
          frame(label_ai() + "".join(f'<rect x="{20+i*98}" y="34" width="88" height="110" rx="4" fill="{NAVY2}"/><text x="{64+i*98}" y="54" font-size="9" fill="{DIM}" text-anchor="middle">{d}</text><circle cx="{64+i*98}" cy="82" r="14" fill="{AMBER}"/><text x="{64+i*98}" y="120" font-size="16" font-weight="700" fill="{INK}" text-anchor="middle">{t}°</text><text x="{64+i*98}" y="136" font-size="8" fill="{DIM}" text-anchor="middle">rain {r}%</text>' for i, (d, t, r) in enumerate([("Sun 29", "20.6", 2), ("Mon 30", "17.7", 8), ("Tue 1", "17.8", 0)])))),
-        ("0:32 to 0:45", "The London check: Faro against London, side by side. The verdict lands as one word.", "Is London better today? No: Faro 20.6, London 10.3 °C", "London: open-meteo-london, read 28 Nov 07:11 UTC (a day old)",
-         frame(label_ai() + f'<text x="16" y="30" font-size="12" font-weight="700" fill="{INK}">The London check</text>' + bars(24, 50, [("Faro", 20.6, AMBER), ("London", 10.3, TEAL)], 24, 170)
-               + f'<text x="290" y="150" font-size="26" font-weight="700" fill="{AMBER}" text-anchor="end">No.</text><text x="16" y="150" font-size="7" fill="{DIM}">London forecast read a day early: check freshness on the day</text>')),
+        ("0:32 to 0:45", "The London check: Faro against London, side by side, the verdict in one word. Today the London file is past its stale-after time, so by the rule the check is skipped and the screen says why.", "The London check: skipped today, London forecast from yesterday", "London: open-meteo-london, read 28 Nov 07:11 UTC (stale after 13 h)",
+         frame(label_ai() + f'<text x="16" y="30" font-size="12" font-weight="700" fill="{INK}">The London check</text>' + bars(24, 50, [("Faro", 20.6, AMBER), ("London", 10.3, DIM)], 24, 170)
+               + f'<text x="296" y="140" font-size="15" font-weight="700" fill="{AMBER}" text-anchor="end">Skipped today</text><text x="296" y="154" font-size="7.5" fill="{INK}" text-anchor="end">London forecast from yesterday: no verdict on stale data</text>')),
         ("0:45 to 0:55", "The rare day: if London wins, the set flips its colours and the presenter says so. Counted from history before we claim how rare.", "“London wins today”: how often? to be counted", "forecast_history in data.promptugal.news",
          frame(label_ai() + f'<text x="160" y="70" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">London wins on … days a year</text><text x="160" y="108" font-size="30" font-weight="700" fill="{TEAL}" text-anchor="middle">?</text><text x="160" y="132" font-size="8" fill="{DIM}" text-anchor="middle">not claimed until counted from the forecast history</text>')),
     ]),
     ("3 · Three newsroom settings, same facts", "One test each, same five facts, so Dinis compares the settings, not the stories.", [
         ("A · The desk", "24-hour news studio: desk, video wall, lower-third, ticker, clocks. For headlines.", "Duarte (anchor)", "presenters library 0.1.0",
-         frame(label_ai() + clock() + presenter(110, 52, 1.0) + f'<rect x="40" y="100" width="150" height="16" fill="{NAVY2}"/>' + screenshot(200, 26, 104, 70, "promptugal.news", H1) + lower_third("PrompTugal Today", "the desk") + ticker("real headlines only"))),
+         frame(label_ai() + clock() + presenter(110, 52, 1.0) + f'<rect x="40" y="100" width="150" height="16" fill="{NAVY2}"/>' + screenshot(200, 26, 104, 70, "promptugal.news", H1) + lower_third("PrompTugal.news · the latest", "the desk") + ticker("real headlines only"))),
         ("B · The data wall", "WebGL map and charts that grow from the floor. For weather and data stories.", "Tejo (hologram)", "presenters library 0.1.0",
          frame(label_ai() + presenter(56, 56, 1.0, "holo") + portugal(120, 30, 1.0) + bars(180, 60, [("Faro", 20.6, AMBER), ("London", 10.3, TEAL)], 24, 50))),
         ("C · The teletext room", "Retro and dense; every line shows its fact id. For the overnight brief and quick lists.", "Ceefax (teletext mosaic)", "bulletins.promptugal.news pages 100 to 800",
@@ -148,7 +148,7 @@ def page():
                          + (f'<br><span class="w">On screen: {E(words)}</span>' if words else "")
                          + (f'<br><span class="s">Source: {E(src)}</span>' if src else "") + "</figcaption></figure>")
         blocks.append(f'<section><h2>{E(title)}</h2><p>{E(intro)}</p><div class="g">{"".join(cards)}</div></section>')
-    desc = "Storyboards v0.1 for the PrompTugal.news newsreel and weather report: infographics drawn from real public data, before any scene is built."
+    desc = "Storyboards v0.2 for the PrompTugal.news newsreel and weather report: infographics drawn from real public data, before any scene is built."
     url = "https://studio.agents.sovereignweb.site/productions/newsreel/storyboards/"
     card = "https://studio.agents.sovereignweb.site/assets/share/card-1200x630.jpg"
     head = f"""<!doctype html>
@@ -185,9 +185,9 @@ def page():
 <a class="skip" href="#main">Skip to the content</a>
 <main id="main">
 <p class="meta"><a href="/productions/">Productions</a> / Newsreel / Storyboards</p>
-<h1>Newsreel storyboards, v0.1</h1>
+<h1>Newsreel storyboards, v0.2</h1>
 <p class="lede">{desc}</p>
-<p><span class="status s-review">For review</span> Made by c.newsreel on 29 November 2026 for Dinis Cruz and the cell. Not approved; nothing published to any channel. The figures are placeholders drawn with shapes; the presenters will come from the PrompTugal.news presenters library (synthetic, labelled, no real person). Every figure is in <a href="../sources.md">sources.md</a>, with where and when it was read. The brief: <a href="../brief.md">brief.md</a>.</p>
+<p><span class="status s-review">For review</span> Made by c.newsreel on 29 November 2026 for Dinis Cruz and the cell. Not approved; nothing published to any channel. The figures are placeholders drawn with shapes; the presenters will come from the PrompTugal.news presenters library (synthetic, labelled, no real person). Every figure is in <a href="../sources.md">sources.md</a>, with where and when it was read. The brief: <a href="../brief.md">brief.md</a>. v0.2: the journalist's notes applied (dates on every story, the open says "the latest", the disclosure on the end card, the stale London check skipped).</p>
 """
     return head + "\n".join(blocks) + "\n</main>\n</body>\n</html>\n"
 
