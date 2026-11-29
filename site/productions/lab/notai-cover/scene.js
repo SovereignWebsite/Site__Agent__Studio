@@ -52,8 +52,8 @@ function capturing(THREE, got) {
 // pic: the picture (Snowbird's frame with its top 173 px of sky cropped); the code is a band along its bottom edge on the
 // cover, then a panel under it (portrait) or beside it (landscape)
 const LAYOUT = {
-  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 452, w: 600, h: 410 }, build: 1.12, end: 1.0, side: false },
-  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, build: 0.98, end: 0.93, side: true },
+  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 452, w: 600, h: 410 }, build: 1.12, end: 1.0, endUp: 160, side: false },
+  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, build: 0.98, end: 0.86, endUp: 60, side: true },
 };
 const FS = 28, BAND = [136, 40], PANEL = [196, 54], TAB = 30;
 const T = { go: 0.6, peel: [0.6, 2.6], slide: [1.0, 2.0], lights: [2.6, 4.2], trails: [4.2, 6.4], gloss: [6.6, 8.4], tablet: [8.4, 9.6] };
@@ -127,7 +127,7 @@ export async function create({ canvas, THREE, reduced }) {
     const bx0 = Math.min(pic.x, panel[0]), bx1 = pic.x + pic.w, by0 = pic.y, by1 = Math.max(pic.y + pic.h, panel[1] + PANEL[0]); // picture and code together
     // camera: from the cover onto picture and code, then out as the tablet closes
     const a = ease(win(t, T.go, 2.6)), c = ease(win(t, 8.0, 9.4));
-    const z = lerp(lerp(1, Lo.build, a), Lo.end, c) * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a), cy = lerp(Lo.H / 2, (by0 + by1) / 2, a);
+    const z = lerp(lerp(1, Lo.build, a), Lo.end, c) * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a), cy = lerp(Lo.H / 2, (by0 + by1) / 2, a) + c * Lo.endUp / Lo.end; // the end state rides up (endUp, design px) so the tablet clears the captions; the cover (c = 0) is untouched
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = C.ground; x.fillRect(0, 0, w, h);
     x.setTransform(z, 0, 0, z, w / 2 - cx * z, h / 2 - cy * z);
     // the faint 8 px grid, over all that is visible

@@ -42,12 +42,12 @@ const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.0], r
 
 // layouts in design px (720 x 1280 portrait, 1280 x 720 landscape); everything is scaled to the canvas
 const LAYOUT = {
-// Everything that matters sits above y 900 in portrait and y 520 in landscape: the player's captions sit below.
+// Everything that matters sits above y 830 in portrait and y 520 in landscape: the player's captions sit below.
 // nameY, hashY, busY: where a row's file name, its hash and its lead sit, below the row's top.
-  P: { W: 720, H: 1280, kick: [360, 160, 'center'], A: [40, 192, 304, 380], B: [376, 192, 304, 380], lab: 616, M: [180, 184, 360, 450],
-    num: [360, 780], numSize: 150, word: [360, 840], wordSize: 46, note: [360, 884],
-    list: { x: 48, y: 184, rowH: 66, two: true, hashX: 72, size: 26, top: 172, bottom: 664, bus: 640, nameY: 26, hashY: 54, busY: 46 }, head: [48, 168],
-    print: [48, 716], printSize: 30, tag: [[48, 800], [48, 856]], tagSize: 46 },
+  P: { W: 720, H: 1280, kick: [360, 160, 'center'], A: [40, 180, 304, 380], B: [376, 180, 304, 380], lab: 600, M: [200, 180, 320, 400],
+    num: [360, 722], numSize: 150, word: [360, 780], wordSize: 46, note: [360, 820],
+    list: { x: 48, y: 184, rowH: 62, two: true, hashX: 72, size: 26, top: 172, bottom: 620, bus: 640, nameY: 24, hashY: 50, busY: 42 }, head: [48, 168],
+    print: [48, 680], printSize: 30, tag: [[48, 752], [48, 806]], tagSize: 46 },
   L: { W: 1280, H: 720, kick: [72, 60, 'left'], A: [72, 80, 304, 380], B: [416, 80, 304, 380], lab: 504, M: [168, 76, 344, 430],
     num: [1010, 352], numSize: 150, word: [1010, 424], wordSize: 46, note: [1010, 474],
     list: { x: 72, y: 68, rowH: 46, two: false, hashX: 600, size: 26, top: 60, bottom: 392, bus: 900, nameY: 28, hashY: 28, busY: 20 }, head: [72, 56],

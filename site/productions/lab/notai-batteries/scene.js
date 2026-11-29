@@ -46,9 +46,9 @@ const gapW = (s) => (s < 1.5 ? 0 : Math.max(1, Math.round(s * 0.5)));   // at tr
 const LAY = {
 // keep: the labels' zone (x0, y0, x1, y1); the block is never drawn inside it, so the words and the pile never overlap.
 // rule: in portrait an ink rule under the labels, the edge of the block's zone.
-// Everything that matters sits above y 900 in portrait and y 520 in landscape: the player's captions sit below.
+// Everything that matters sits above y 830 in portrait and y 520 in landscape: the player's captions sit below.
 // half: the "½" marker's type size; tagEnd: the marker's top relative to the half battery's centre at rest.
-  port: { block: [49, 356], hero: [0, 53], start: [230, 640], top: [49, 121], lab: [102, 138], tag: 'below', small: [49, 292], smallLines: 2, keep: [0, 0, 720, 352], rule: 350, half: 76, tagEnd: [42, -24.5] },
+  port: { block: [49, 300], hero: [0, 53], start: [230, 600], top: [49, 122], lab: [100, 132], tag: 'below', small: [416, 128], smallLines: 4, keep: [0, 0, 720, 296], rule: 294, half: 68, tagEnd: [42, -28.5] },
   land: { block: [64, 40], hero: [54, 49], start: [880, 380], top: [760, 40], lab: [108, 146], tag: 'right', small: [760, 252], smallLines: 2, keep: [748, 0, 1280, 330], half: 96, tagEnd: [0, -84] },
 };
 
@@ -135,7 +135,7 @@ export async function create({ canvas, THREE, reduced }) {
     g.fillStyle = color; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y);
     return g.measureText(s).width;
   }
-  // "½" in ink on an amber marker (96 px landscape, 76 px portrait); returns the marker's width.
+  // "½" in ink on an amber marker (96 px landscape, 68 px portrait); returns the marker's width.
   function halfTag(x, y, a = 1, px = 96) {
     if (a <= 0) return 0; g.font = `700 ${px}px ${FONT}`; const k = px / 96, tw = g.measureText('½').width, bw = Math.round(tw + 28 * k), bh = 104 * k;
     g.fillStyle = C.amber; g.fillRect(x, y, bw, Math.round(bh * a)); if (a >= 1) text('½', x + Math.round(14 * k), y + Math.round(6 * k), { size: px, weight: 700 });
@@ -205,7 +205,7 @@ export async function create({ canvas, THREE, reduced }) {
     if (tagIn && t >= T_HOLD) { // the drawn line beside the "½"
       const dl = Math.min(2, Math.floor((tq - T_HOLD) * 6) + 1), x = tagX + tagW + 20;
       const lines = ['Drawn by code:', 'about half a charge'];
-      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + Math.round(12 * kt) - (kt < 1 ? 6 : 0) + i * (kt < 1 ? 38 : 42), { size: 32, weight: i ? 700 : 400 });
+      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + (kt < 1 ? 0 : 12) + i * (kt < 1 ? 36 : 42), { size: 32, weight: i ? 700 : 400 });
     }
 
     // The generated pile's count, top: it counts while the block fills, then rests on "~2,600".
@@ -218,7 +218,8 @@ export async function create({ canvas, THREE, reduced }) {
     }
     if (L.rule && n > 0) { g.fillStyle = C.ink; g.fillRect(L.top[0], L.rule, w - 2 * L.top[0], 2); }
     if (t >= T_HOLD) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };
-      if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh`, sx, sy, o); text('an estimate · sources on the page', sx, sy + 30, o); }
+      if (L.smallLines === 4) { ['iPad Air battery,', `${IPAD_WH} Wh`, 'an estimate ·', 'sources on the page'].forEach((s, i) => text(s, sx, sy + i * 26, o)); } // portrait: beside the count
+      else if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh`, sx, sy, o); text('an estimate · sources on the page', sx, sy + 30, o); }
       else text(`iPad Air battery, ${IPAD_WH} Wh · an estimate · sources on the page`, sx, sy, o);
     }
     tex.needsUpdate = true;

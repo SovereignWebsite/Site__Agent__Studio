@@ -34,15 +34,15 @@ const START = VERSIONS.map((_, i) => 0.15 + 9.75 * Math.pow(i / (N - 1), 0.6)); 
 const DROPPED = VERSIONS.map((v, i) => (v.kept ? null : i)).filter((i) => i !== null);
 const EMPTY = new Array(N).fill(Infinity); DROPPED.forEach((i, j) => { EMPTY[i] = 11.2 + j * (2.1 / (DROPPED.length - 1)); });
 const KEPT_AT = 13.55, LINE_AT = 13.9, METER_AT = 15.0, SEG_AT = 15.5, SEG = (k) => SEG_AT + k / FPS, SEG_END = SEG(N - 1) + 1 / FPS;
-const VEIL_AT = 19.0, BOX_AT = 19.1;
+const VEIL_AT = 18.3, BOX_AT = 18.4;
 const CUM = []; VERSIONS.reduce((a, v, i) => (CUM[i] = a + v.seconds), 0);
 
 function layout(w, h) {
   const P = h >= w;
   if (P) {
-    const s = w / 720, gx = 24 * s, gw = 672 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 140 * s, rg = 10 * s, gy = 244 * s; // everything above y 900: the player's captions sit below
-    return { P, s, gx, gy, cw, ch, gap, rg, lift: 96 * s, clock: { x: w / 2, y: 224 * s, align: 'center' }, line: { x: w / 2, y: 722 * s },
-      meter: { x: 24 * s, y: 744 * s, w: 672 * s, h: 44 * s }, label: { x: 24 * s, y: 818 * s, lines: ['If a video model made these:'], gap: 0, est: 46 * s },
+    const s = w / 720, gx = 24 * s, gw = 672 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 124 * s, rg = 10 * s, gy = 236 * s; // everything above y 830: the player's captions sit below
+    return { P, s, gx, gy, cw, ch, gap, rg, lift: 96 * s, clock: { x: w / 2, y: 224 * s, align: 'center' }, line: { x: w / 2, y: 664 * s },
+      meter: { x: 24 * s, y: 684 * s, w: 672 * s, h: 44 * s }, label: { x: 24 * s, y: 756 * s, lines: ['If a video model made these:'], gap: 0, est: 46 * s },
       box: { x: gx - 8 * s, y: gy - 8 * s, w: gw + 16 * s, h: 3 * ch + 2 * rg + 16 * s, size: 76 * s, lines: ['Not counted yet:', 'the AI that', 'wrote the code.'] } };
   }
   const s = h / 720, gx = 504 * s, gw = w - gx - 40 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 128 * s, rg = 10 * s, gy = 64 * s; // everything above y 520
@@ -170,7 +170,7 @@ export async function create({ canvas, THREE, reduced }) {
       x.fillStyle = C.ground; x.fillRect(B.x, B.y, B.w, B.h);
       x.strokeStyle = C.ink; x.lineWidth = lw; x.setLineDash([14 * s, 10 * s]); const [px, py] = rectPath(x, B.x, B.y, B.w, B.h, f); x.stroke(); x.setLineDash([]);
       if (f < 1) cursor(x, px, py, s);
-      const words = B.lines.join(' ').split(' '), shown = bs >= 6 ? Math.min(words.length, Math.floor((bs - 6) / 2) + 1) : 0;
+      const words = B.lines.join(' ').split(' '), shown = bs >= 6 ? Math.min(words.length, (bs - 6) + 1) : 0;
       fitFont(x, B.lines.reduce((a, b) => (b.length > a.length ? b : a)), B.size, B.w - 88 * s, 800); x.fillStyle = C.ink; x.textAlign = 'left';
       const fs = parseFloat(/(\d+)px/.exec(x.font)[1]), lh = fs * 1.18, top = B.y + (B.h - lh * B.lines.length) / 2 + fs * 0.86; let used = 0;
       B.lines.forEach((ln, j) => {

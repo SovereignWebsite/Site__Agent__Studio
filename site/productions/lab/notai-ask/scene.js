@@ -37,9 +37,9 @@ function layout(w, h) {
     const s = w / 720;
     return { P: true, s,
       tab0: { x: 60, y: 300, w: 600, h: 424, r: 46 }, tab1: { x: 40, y: 144, w: 136, h: 96, r: 16 },
-      wall: { x: 40, y: 272, w: 496, h: 280, gap: 16, head: 24, foot: 0 }, meter: { x: 592, y: 272, w: 72, h: 280 },
-      floor: { x0: 24, x1: 696, y: 552 }, cards: { x: 40, y: 576, w: 640, gap: 8, rg: 8, ch: 32 },
-      l1: { x: 40, y: 792, size: 48, max: 640 }, l2: { x: 40, y: 868, size: 66, max: 640 } }; // all above y 900: the player's captions sit below
+      wall: { x: 40, y: 256, w: 496, h: 256, gap: 16, head: 24, foot: 0 }, meter: { x: 592, y: 256, w: 72, h: 256 },
+      floor: { x0: 24, x1: 696, y: 512 }, cards: { x: 40, y: 532, w: 640, gap: 8, rg: 8, ch: 30 },
+      l1: { x: 40, y: 740, size: 48, max: 640 }, l2: { x: 40, y: 810, size: 66, max: 640 } }; // all above y 830: the player's captions sit below
   }
   const s = h / 720;
   return { P: false, s,

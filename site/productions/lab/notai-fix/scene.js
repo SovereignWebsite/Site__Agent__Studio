@@ -37,19 +37,20 @@ function word(t) { // the word as typed so far, at step resolution
 }
 const typing = (t) => t >= DEL_AT && t < DONE_AT + 2 / FPS;
 
+// Everything that matters sits between y 128 and 830 in portrait and above y 520 in landscape: the player's captions sit below.
 function layout(w, h) {
   if (h >= w) {
     const s = w / 720, X = 48 * s, W = 624 * s;
     return { P: true, s,
-      title: { x: w / 2, y: 188 * s, size: 44 * s, max: W, align: 'center' },
-      made: { lx: X, ly: 250 * s, screen: { x: X, y: 268 * s, w: W, h: 184 * s }, code: { x: X, y: 472 * s, w: W, lh: 46 * s, size: 27 * s }, words: 64 * s, bw: 112 * s },
-      gen: { lx: X, ly: 708 * s, wall: { x: X, y: 726 * s, w: W, h: 160 * s, n: 4 }, strip: { x: X, y: 906 * s, w: W, rows: 2, gap: 8 * s, fh: 30 * s }, meter: { x: X, y: 990 * s, w: W, h: 28 * s } } };
+      title: { x: w / 2, y: 176 * s, size: 44 * s, max: W, align: 'center' },
+      made: { lx: X, ly: 216 * s, screen: { x: X, y: 230 * s, w: W, h: 168 * s }, code: { x: X, y: 412 * s, w: W, lh: 40 * s, size: 27 * s }, words: 64 * s, bw: 112 * s },
+      gen: { lx: X, ly: 594 * s, wall: { x: X, y: 606 * s, w: W, h: 120 * s, n: 4 }, strip: { x: X, y: 740 * s, w: W, rows: 2, gap: 6 * s, fh: 24 * s }, meter: { x: X, y: 804 * s, w: W, h: 22 * s } } };
   }
   const s = h / 720, LX = 48 * s, LW = 560 * s, RX = 672 * s, RW = w - RX - 48 * s;
   return { P: false, s,
-    title: { x: w / 2, y: 100 * s, size: 48 * s, max: w - 96 * s, align: 'center' },
-    made: { lx: LX, ly: 170 * s, screen: { x: LX, y: 188 * s, w: LW, h: 216 * s }, code: { x: LX, y: 428 * s, w: LW, lh: 50 * s, size: 26 * s }, words: 60 * s, bw: 88 * s },
-    gen: { lx: RX, ly: 170 * s, wall: { x: RX, y: 188 * s, w: RW, h: 216 * s, n: 4 }, strip: { x: RX, y: 428 * s, w: RW, rows: 2, gap: 8 * s, fh: 44 * s }, meter: { x: RX, y: 546 * s, w: RW, h: 32 * s } } };
+    title: { x: w / 2, y: 84 * s, size: 48 * s, max: w - 96 * s, align: 'center' },
+    made: { lx: LX, ly: 140 * s, screen: { x: LX, y: 156 * s, w: LW, h: 200 * s }, code: { x: LX, y: 376 * s, w: LW, lh: 40 * s, size: 26 * s }, words: 60 * s, bw: 88 * s },
+    gen: { lx: RX, ly: 140 * s, wall: { x: RX, y: 156 * s, w: RW, h: 200 * s, n: 4 }, strip: { x: RX, y: 376 * s, w: RW, rows: 2, gap: 8 * s, fh: 40 * s }, meter: { x: RX, y: 480 * s, w: RW, h: 32 * s } } };
 }
 
 const font = (px, weight = 700, mono = false) => `${weight} ${Math.round(px)}px ${mono ? MONO : FONT}`;

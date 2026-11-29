@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "not-an-ai-video",
  "version": "v0.2",
- "digest": "771dce1c0f7648de7fc97a1a03c79dd06438b37b2631411b1b6c66ef2ee29d30",
+ "digest": "27403345791a37e6066ab75db3d6048f12f658fc8dc5771918d61583dc3eac09",
  "files": [
   {
    "path": "assets/player2.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "not-an-ai-video/v0.2/scenes.json",
-   "sha256": "7a096f28f5705b38b20c55cf71e1f9818b4b5fd1f8809e62d6a9238515db25f7"
+   "sha256": "28f43dc3900aaa5ce0d694b764b23e72a68f1c2599fe7be8a0826a1e2e86dabf"
   },
   {
    "path": "not-an-ai-video/v0.2/audio/01-hook.mp3",
@@ -49,36 +49,36 @@
    "sha256": "2945d33e05d3f00eb13e56ea284b35b44365b1400e1145fe795fe48faa6e507e"
   },
   {
-   "path": "assets/brand/sws-wordmark-navy.svg",
-   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+   "path": "assets/brand/sws-wordmark.svg",
+   "sha256": "ede7cfad399d721917d8c7f9b854b0d71b81e9b0d96c45dcbb117cefebce2188"
   },
   {
    "path": "lab/notai-ask/scene.js",
-   "sha256": "a40061f4c5024dfa83cd6e1ad3ba3b1555126092fbfb897bb76c801b71b6fa69"
+   "sha256": "580dfdfa7c15b4301d643ac8449c3c493d3b738e893f6245d48e1dc205b383a2"
   },
   {
    "path": "lab/notai-batteries/scene.js",
-   "sha256": "9df9d21c4eac740ded956580c1e82433baf4ae62d172feb1e097a385786a46e4"
+   "sha256": "ed80684e94917a6e904ab9ee14c91e33c9e9c76f9805f27f26c2b054d3bd8a4f"
   },
   {
    "path": "lab/notai-cover/scene.js",
-   "sha256": "3974796185a166ea930b175965dd2b4882c29ec05451451c735bdb5aecd9f3d5"
+   "sha256": "85fd5d464ab5881ebec60703db7294115feb34971a81c323ff57be5293cc2317"
   },
   {
    "path": "lab/notai-fix/scene.js",
-   "sha256": "7b524b38ccbb4f70a010535a43c099d9c3bf08614454c4e735be33d74d92e384"
+   "sha256": "c8ed3fa25f50beb1fe7e15fd8fc30f06324e1db4d239343a24e500d772e91fd5"
   },
   {
    "path": "lab/notai-making/scene.js",
-   "sha256": "c9d0945e58b6f37a36b1f74089128ea68602c013fbf279c496db25ec1462a2d2"
+   "sha256": "a16c0192b1468ee3c8cbcbfa1bf46c5a1d24f398fa0a224508d8879a8978b36f"
   },
   {
    "path": "lab/notai-people/scene.js",
-   "sha256": "947554b794eb95e877816ff86288cbc3b7babde092f6db93a7df010a40027bcb"
+   "sha256": "b048318fe2b08adf5355081bfa314860b5b7cbb0515ff0ea24ac5e3d29a933ea"
   },
   {
    "path": "lab/notai-same/scene.js",
-   "sha256": "a865c1eb9eb48f3beeb3b319c09cce00fe1cdc87cd07337c3c912370c3db8383"
+   "sha256": "b027504d0044d479542f47af48ab7590ac803080c68c740d473327615862bf44"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",
