@@ -50,3 +50,10 @@ Much stronger: a frame anyone could take for AI, the peel, the cursor, real code
 
 ### Wireframe frame 0 (5be71cd)
 **Passes.** True construction under the peel (Snowbird's own scene re-rendered as wireframe), no hand-drawn layer, no flap, the group inside the 4:5 band. The turn sheet reads cleanly: mesh, lights with their line, gloss back, tablet. One optional note: widen the peeled band to about 40% of the picture so the mesh still reads at grid size; at present it is a narrow strip. Ready to go to Dinis with the panel's verdict.
+
+### v0.3 through the player (9fe199f)
+Right to judge it through the player; the pill now clears the code. Notes:
+1. **The headline is grey, not ink, through the player.** In the lab still its darkest pixels are near black; in v0.3-through-player-0.8s.jpg and board frame 01-hook-1 they are about (65, 65, 63), and the code and picture look washed too. Find out whether the scene is mid-fade or the player lays a veil over it. Frame 0 must be at full contrast, since it is what the grid shows.
+2. The caption "You think this was made by AI." on frame 0: it works with the headline (claim and answer), so keep it, but only if it clears the bottom fifth through the player, and Instagram's cover offset stays on the still.
+3. **The end.** 09-line ends on the paper tablet with sources and the label, which is honest, but the house end card (navy, brand-note.md and end-card-template.md) is missing. Add it for the last 3 s after the tablet, so every film ends the same way.
+4. The honesty fixes in v0.3 ("the code, the script and the reviews"; the charges as a range, with "?" for the unmeasured writing) are right.
