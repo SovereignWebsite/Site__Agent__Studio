@@ -4,7 +4,7 @@
 // and is stamped "signed by Google". 5 to 8 s: a gate draws itself, "STS · AssumeRoleWithWebIdentity", and the card
 // flies to it. 8 to 11 s: inside the gate a lock checks two fields in turn (aud = this site, sub = you), each tumbler turns
 // and the lock opens. 11 to 14 s: a second card comes back, "credentials", values never shown, with a ring timer at 60:00
-// that starts to burn down. 14 to 15 s: the camera pulls out; a thin solid amber path now joins window and AWS.
+// ticking down in real time. 14 to 15 s: the camera pulls out; a thin solid amber path now joins window and AWS.
 // A lab scene (see ../harness.js for the contract). Every frame is a pure function of t; nothing random. Apache-2.0.
 export const meta = {
   id: 'dd-token-gate',
@@ -31,12 +31,14 @@ export const params = {
   tumblers: [{ field: 'aud', label: 'aud = this site' }, { field: 'sub', label: 'sub = you' }],
   credTitle: 'credentials',
   credFields: [{ label: 'AccessKeyId', bar: 1.5 }, { label: 'SecretAccessKey', bar: 2.0 }, { label: 'SessionToken', bar: 2.0 }],
+  credNote: 'lasts 1 hour',
   timerSeconds: 3600, // what the ring starts at (60:00)
-  timerBurn: 540, // seconds of the hour the ring is shown burning through by the end of the scene (a time-lapse)
+  timerBurn: 0, // 0 = real time (the ring ticks down a few seconds); above 0, seconds burned by the scene's end as a time-lapse
+  textFloor: 24, // px at 1280x720: any text smaller than this on screen is dropped (faded out), never shrunk
   awsLabel: 'AWS',
   protocol: 'OpenID Connect, on OAuth 2.0',
   times: { zoomIn: 0.3, click: 1.15, drop: 1.5, rows: 2.4, signed: 3.9, gate: 5.6, fly: 5.6, land: 7.4, check: [8.5, 9.5], open: 10.4,
-    consume: 10.8, emerge: 11.1, timer: 11.8, home: 12.8, homed: 13.8, out: 14.0, still: 12.4 },
+    consume: 10.8, emerge: 11.1, timer: 11.8, home: 13.0, homed: 13.9, out: 14.0, still: 12.6 },
 };
 
 const INK = 0xf4f1e8, AMBER = 0xffc857, NAVY = 0x0b1420;
@@ -58,10 +60,10 @@ const circle = (cx, cy, r, n = 48, a0 = 0, dir = 1, open = false) => { const p =
 const LAYOUT = {
   L: { win: [-11, 0], gate: [3.5, 0], ring: [12.5, 0], dock: [-3.4, 0.3], cred: [-4.75, 0.3], credHome: [-11, -0.4], credScale: 0.74, bump: [0, 1.1],
     pathA: [[-0.4, 0], [-7.5, 0]], pathB: [[7.4, 0], [9.25, 0]], door: Math.PI,
-    shots: { wide: [0.4, 0.2, 30.6, 7.2], win: [-11, 0, 7.6, 5.6], travel: [-3.5, 0.25, 22.4, 6.2], gate: [0.8, 0.25, 13.8, 6.2], cred: [-2.8, 0.15, 12.8, 4.8] } },
+    shots: { wide: [0.4, 0.2, 30.6, 7.2], win: [-11, 0, 7.6, 5.6], travel: [-3.5, 0.25, 22.4, 6.2], gate: [0.8, -0.05, 13.8, 6.8], cred: [-2.8, 0.15, 12.8, 4.8] } },
   P: { win: [0, 8.6], gate: [0, -1.2], ring: [0, -9.6], dock: [0, 4.1], cred: [0, 4.5], credHome: [0, 8.2], credScale: 0.74, bump: [1.0, 0],
     pathA: [[0, 2.05], [0, 6.1]], pathB: [[0, -3.7], [0, -6.35]], door: Math.PI / 2,
-    shots: { wide: [0, -0.75, 8.6, 24.4], win: [0, 8.6, 7.6, 5.6], travel: [0, 3.7, 8.4, 15.4], gate: [0, 1.0, 8.4, 9.9], cred: [0, 2.05, 8.4, 10.6] } },
+    shots: { wide: [0, -0.75, 8.6, 24.4], win: [0, 8.6, 7.6, 5.6], travel: [0, 3.7, 8.4, 15.4], gate: [0, 0.7, 8.4, 10.5], cred: [0, 3.9, 6.6, 6.4] } },
 };
 const FOCUS = { wide: { win: 1, token: 1, gate: 1, ring: 1, cred: 1, path: 1 }, win: { win: 1, token: 1 }, travel: { win: 1, token: 1, gate: 1, cred: 1, path: 1 },
   gate: { gate: 1, token: 1 }, cred: { cred: 1 } };
@@ -117,7 +119,7 @@ export async function create({ canvas, THREE, reduced }) {
     const ox = align === 'left' ? w / 2 - 0.15 * em : align === 'right' ? -w / 2 + 0.15 * em : 0;
     const mat = keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
     const mesh = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h).translate(ox, 0, 0)), mat); mesh.position.set(x, y, 0); parent.add(mesh);
-    const it = reg(mesh, tag, a, layer, (op) => { mat.opacity = op; }, orient); it.width = tw * s; it.redraw = (s2) => { draw(s2); tx.needsUpdate = true; }; return it; };
+    const it = reg(mesh, tag, a, layer, (op) => { mat.opacity = op; }, orient); it.em = em; it.width = tw * s; it.redraw = (s2) => { draw(s2); tx.needsUpdate = true; }; return it; };
   const group = (parent = world) => { const g = new THREE.Group(); parent.add(g); return g; };
   const setG = (list, g) => { for (const it of [list].flat(3)) if (it) it.g = g; };
 
@@ -169,7 +171,7 @@ export async function create({ canvas, THREE, reduced }) {
   const gTok = group(); const tokO = { tag: 'token', layer: 3 }, TW = 4.8, TH = 3.2, ROWY = [0.05, -0.55, -1.15];
   fill(gTok, rrect(0, 0, TW, TH, 0.16), { ...tokO, color: NAVY }); const tokFrame = stroke(gTok, rrect(0, 0, TW, TH, 0.16), tokO);
   text(gTok, P.tokenTitle, 0.42, -2.1, 1.1, { ...tokO, weight: 600 });
-  const tokNote = text(gTok, P.tokenNote, 0.3, -2.1, 0.62, { ...tokO, a: 0.75 });
+  const tokNote = text(gTok, P.tokenNote, 0.34, -2.1, 0.6, { ...tokO, a: 0.75 });
   const gSeal = group(gTok); gSeal.position.set(1.8, 1.0, 0);
   const seal = [fill(gSeal, circle(0, 0, 0.3, 36), { ...tokO, color: AMBER, a: 0.12 }), stroke(gSeal, circle(0, 0, 0.3, 36), tokO), stroke(gSeal, [[-0.13, 0.0], [-0.03, -0.11], [0.15, 0.12]], { ...tokO, closed: false, k: 1.4 })];
   const tokRows = P.tokenFields.map((f, i) => { const g = group(gTok); return { g, f, y: ROWY[i], items: [text(g, f.label, 0.36, -2.1, ROWY[i], { ...tokO, mono: true }), bar(g, -1.1, ROWY[i], f.bar, 0.2, tokO)] }; });
@@ -177,8 +179,9 @@ export async function create({ canvas, THREE, reduced }) {
   // The credentials card: rows and a ring timer, side by side in landscape, stacked in portrait.
   const makeCred = (o) => { const g = group(), co = { tag: 'cred', layer: 4, orient: o }, land = o === 'L', W = land ? 8.5 : 5.8, H = land ? 3.2 : 5.4;
     const x0 = -W / 2 + 0.35, top = H / 2 - 0.5, list = [fill(g, rrect(0, 0, W, H, 0.16), { ...co, color: NAVY }), stroke(g, rrect(0, 0, W, H, 0.16), co), text(g, P.credTitle, 0.42, x0, top, { ...co, weight: 600 })];
-    const colW = Math.max(...P.credFields.map((f) => textWidth(f.label, 0.3, { mono: true })));
-    P.credFields.forEach((f, i) => { const y = top - 0.8 - i * 0.66; list.push(text(g, f.label, 0.3, x0, y, { ...co, mono: true }), bar(g, x0 + colW + 0.3, y, f.bar, 0.18, co)); });
+    list.push(text(g, P.credNote, 0.34, x0 + textWidth(P.credTitle, 0.42, { weight: 600 }) + 0.35, top - 0.01, { ...co, a: 0.75 }));
+    const colW = Math.max(...P.credFields.map((f) => textWidth(f.label, 0.32, { mono: true })));
+    P.credFields.forEach((f, i) => { const y = top - 0.8 - i * 0.66; list.push(text(g, f.label, 0.32, x0, y, { ...co, mono: true }), bar(g, x0 + colW + 0.3, y, f.bar, 0.18, co)); });
     const tc = land ? [W / 2 - 0.35 - 1.15, -0.1] : [0, -H / 2 + 0.2 + 1.15];
     list.push(stroke(g, circle(tc[0], tc[1], 1.15, 96), { ...co, a: 0.22, k: 2.4 }));
     const arc = stroke(g, circle(tc[0], tc[1], 1.15, 120, Math.PI / 2, -1, true), { ...co, closed: false, color: AMBER, k: 2.4 });
@@ -199,14 +202,14 @@ export async function create({ canvas, THREE, reduced }) {
   // The frame: badge top left, the protocol line during the gate. Built in pixels at 720p, scaled to the frame.
   const gUi = group(ui); const uiO = { tag: 'ui', layer: 9 };
   const bw = textWidth(P.badge, 26, { weight: 600 }) + 34; fill(gUi, rrect(bw / 2, -21, bw, 42, 21), { ...uiO, color: AMBER }); text(gUi, P.badge, 26, bw / 2, -21, { ...uiO, align: 'center', weight: 600, color: '#0b1420' });
-  const gProto = group(ui); const proto = text(gProto, P.protocol, 28, 0, 0, { ...uiO, align: 'center', a: 0 });
+  const proto = text(gGate, P.protocol, 0.36, 0, -2.95, { tag: 'gate', align: 'center', a: 0 }); // under the gate, above the caption band
 
   // Groups whose alpha moves as a whole.
   const GA = { tok: { a: 0 }, gate: { a: 0 }, credL: { a: 0 }, credP: { a: 0 } };
   for (const it of items) { if (it.tag === 'token') it.g = GA.tok; if (it.tag === 'gate' && !it.orient) it.g = GA.gate; }
   setG(cred.L.all, GA.credL); setG(cred.P.all, GA.credP);
 
-  const fitPPU = (b, w, h) => Math.min((w * 0.9) / b[2], (h * 0.8) / b[3]);
+  const fitPPU = (b, w, h) => Math.min((w * 0.9) / b[2], (h * 0.7) / b[3]); // content sits between 8% and 78% of the height: the bottom 20% is for captions
   const MOVES = [[T.zoomIn, T.zoomIn + 0.8, 'wide', 'win'], [5.2, 6.0, 'win', 'travel'], [7.5, 8.3, 'travel', 'gate'], [11.0, 11.8, 'gate', 'cred'], [T.home, T.home + 0.9, 'cred', 'travel'], [T.out, T.out + 0.8, 'travel', 'wide']];
   let W = 0, H = 0;
 
@@ -216,11 +219,12 @@ export async function create({ canvas, THREE, reduced }) {
     // Camera: which move we are in, eased; focus weights ride the same ease.
     let from = 'wide', to = 'wide', k = 0; for (const [a, b, f, g] of MOVES) { if (t >= a) { from = f; to = g; k = ease(span(t, a, b)); } }
     const A = Lo.shots[from], B = Lo.shots[to], pa = fitPPU(A, w, h), pb = fitPPU(B, w, h), ppu = Math.exp(mix(Math.log(pa), Math.log(pb), k));
-    const cx = mix(A[0], B[0], k), cy = mix(A[1], B[1], k) - (0.05 * h) / ppu;
+    const cx = mix(A[0], B[0], k), cy = mix(A[1], B[1], k) - (0.07 * h) / ppu;
     cam.left = -w / 2 / ppu; cam.right = w / 2 / ppu; cam.top = h / 2 / ppu; cam.bottom = -h / 2 / ppu; cam.position.set(cx, cy, 10); cam.updateProjectionMatrix();
     UW.value = (Math.max(1.1, 1.25 * Math.min(w, h) / 720)) / ppu;
     const pWide = fitPPU(Lo.shots.wide, w, h); bgU.uRes.value.set(w, h); bgU.uPPU.value = 1.1 * pWide * Math.pow(ppu / pWide, 0.6); bgU.uC.value.set(cx * 0.6 / 1.1, cy * 0.6 / 1.1);
     const tagA = { ui: 1 }; for (const tg of TAGS) { const wv = mix(FOCUS[from][tg] || 0, FOCUS[to][tg] || 0, k); tagA[tg] = 0.25 + 0.75 * wv; }
+    if (o === 'P') tagA.ring = mix(FOCUS[from].ring || 0, FOCUS[to].ring || 0, k); // portrait: the ring would sit in the caption band, so it only shows in the wide shot
 
     // Placement.
     gWin.position.set(...Lo.win, 0); gGate.position.set(...Lo.gate, 0); gRing.position.set(...Lo.ring, 0);
@@ -251,7 +255,7 @@ export async function create({ canvas, THREE, reduced }) {
     for (const oo of ['L', 'P']) { const C = cred[oo], ke = ease(span(t, T.emerge, T.emerge + 0.6)), kh = ease(span(t, T.home, T.homed)), on = oo === o;
       const x = mix(mix(lockW[0], Lo.cred[0], ke), Lo.credHome[0], kh), y = mix(mix(lockW[1], Lo.cred[1], ke), Lo.credHome[1], kh);
       C.g.position.set(x, y, 0); C.g.scale.setScalar(mix(mix(0.15, 1, ke), Lo.credScale, kh)); GA['cred' + oo].a = on ? clamp(ke * 2) : 0;
-      const burn = P.timerBurn * Math.pow(span(t, T.timer, meta.seconds), 1.15), rem = Math.max(0, P.timerSeconds - burn);
+      const burn = P.timerBurn > 0 ? P.timerBurn * Math.pow(span(t, T.timer, meta.seconds), 1.15) : Math.max(0, t - T.timer), rem = Math.max(0, P.timerSeconds - burn);
       C.arc.mesh.material.uniforms.uDraw.value = rem / P.timerSeconds;
       const s = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(Math.floor(rem % 60)).padStart(2, '0')}`; if (on && s !== C.last) { C.last = s; C.digits.redraw(s); } }
 
@@ -264,9 +268,12 @@ export async function create({ canvas, THREE, reduced }) {
     // The frame.
     const s = Math.min(w, h) / 720; uiCam.right = w; uiCam.bottom = -h; uiCam.updateProjectionMatrix();
     gUi.position.set(Math.round(0.05 * w), -Math.round(0.05 * h), 0); gUi.scale.setScalar(s);
-    gProto.position.set(w / 2, -0.8 * h, 0); gProto.scale.setScalar(s); proto.a = reduced ? 0.85 : 0.85 * span(t, T.land + 0.9, T.land + 1.4) * (1 - span(t, 10.9, 11.4));
+    proto.a = reduced ? 0.85 : 0.85 * span(t, T.land + 0.9, T.land + 1.4) * (1 - span(t, 10.9, 11.4));
 
-    for (const it of items) { const op = it.orient && it.orient !== o ? 0 : it.a * (it.g ? it.g.a : 1) * (tagA[it.tag] ?? 1); it.mesh.visible = op > 0.003; it.set(op); }
+    world.updateMatrixWorld(); const px720 = (ppu * 720) / Math.min(w, h), ws = new THREE.Vector3();
+    for (const it of items) { let op = it.orient && it.orient !== o ? 0 : it.a * (it.g ? it.g.a : 1) * (tagA[it.tag] ?? 1);
+      if (it.em && it.tag !== 'ui' && op > 0.003) { it.mesh.getWorldScale(ws); op *= span(it.em * ws.y * px720, P.textFloor - 1.5, P.textFloor + 1); } // drop words, never shrink them
+      it.mesh.visible = op > 0.003; it.set(op); }
     renderer.clear(); renderer.render(bgScene, bgCam); renderer.render(world, cam); renderer.render(ui, uiCam);
   }
   return { render, dispose() { for (const x of trash) x.dispose(); renderer.dispose(); } };
