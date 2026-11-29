@@ -13,10 +13,13 @@
  "label_end_only": false,
  "voice": {
   "made_by_ai": true,
-  "provider": "Mistral",
-  "model": "voxtral-mini-tts-3",
-  "voice": "voice_3150 (James, a stock preset)",
-  "speed": 1.25
+  "provider": "OpenRouter",
+  "model": "openai/gpt-audio",
+  "voice": "ash (a stock preset)",
+  "speed": 1.2,
+  "names": "the requester's checked pronunciations (film/pronunciation.md) given to the voice as a pronunciation guide; the say fields are kept for voices that read respellings",
+  "script": "tools/voice_openrouter.py",
+  "previous": "audio-mistral/: Mistral voxtral-mini-tts-3, voice_3150 (James), speed 1.25, from the say fields (the film lead's v0.5 voice)"
  },
  "from": {
   "what": "Treatment v1 of the SSC folk heritage cell",
@@ -59,7 +62,7 @@
     0,
     6
    ],
-   "seconds": 7.06,
+   "seconds": 9.47,
    "title": "One string, many fields",
    "narration": "One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam.",
    "sources": [
@@ -85,7 +88,7 @@
     0,
     9
    ],
-   "seconds": 13.25,
+   "seconds": 11.37,
    "title": "The night drama",
    "narration": "In western Assam, the Ramayana is not only read. In Kushan Gaan, a folk drama of the Koch-Rajbongshi people, it is sung, danced and acted.",
    "sources": [
@@ -117,7 +120,7 @@
     9,
     17
    ],
-   "seconds": 11.35,
+   "seconds": 10.33,
    "title": "One string",
    "narration": "At its centre, the lead singer, the Mul, plays the bena: a small bowed instrument with a single string. With it, the Mul leads the story.",
    "sources": [
@@ -149,7 +152,7 @@
     17,
     25
    ],
-   "seconds": 8.21,
+   "seconds": 7.95,
    "title": "The troupe",
    "narration": "A comic assistant, the Dowari, answers back. The Pails sing the chorus, and drummers keep time on the khol.",
    "sources": [
@@ -181,7 +184,7 @@
     0,
     10
    ],
-   "seconds": 10.54,
+   "seconds": 10.72,
    "title": "The river people",
    "narration": "Far to the east, along the Brahmaputra, the Mising people sing love songs, laments and lullabies. Best known are the love songs, Oi Nitom.",
    "sources": [
@@ -213,7 +216,7 @@
     10,
     20
    ],
-   "seconds": 9.83,
+   "seconds": 9.94,
    "title": "Songs at the sowing",
    "narration": "Young people sing them as they work in the fields, and dance to them at Ali-Aye-Ligang, the festival that opens the sowing of Ahu paddy each February.",
    "sources": [
@@ -251,7 +254,7 @@
     6,
     16
    ],
-   "seconds": 18.14,
+   "seconds": 21.82,
    "title": "The 2027 workshop",
    "narration": "The Seven Sisters Conservatoire wants its 2027 week to give a place to living folk traditions like these, presented with the communities that keep them. Its second International Music Workshop is planned for the thirty-first of May to the fifth of June 2027, in Guwahati or the Bodoland Territorial Region, subject to suitable sponsorship.",
    "sources": [
@@ -283,7 +286,7 @@
     16,
     24
    ],
-   "seconds": 6.7,
+   "seconds": 8.79,
    "title": "Get involved",
    "narration": "Its page asks for ideas and offers of help. To get involved, visit seven sisters conservatoire dot org.",
    "sources": [

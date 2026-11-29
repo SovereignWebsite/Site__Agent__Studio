@@ -52,7 +52,7 @@
    "version": "v0.5",
    "date": "2026-11-29",
    "status": "review",
-   "notes": "v0.4 re-voiced with the requester's checked pronunciations (film/pronunciation.md, PR #3) in the voice-only say fields; captions unchanged. 89.7 s."
+   "notes": "v0.4 with the requester's checked names, voiced by OpenRouter (openai gpt-audio, preset voice) at Dinis Cruz's word, retimed to 95.0 s by cl-1.productions.ssc in the cell; the Mistral take is kept in the cell's film/v0.5/audio-mistral/."
   },
   {
    "version": "v0.5-horizontal",
