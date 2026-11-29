@@ -30,3 +30,9 @@
 8. Text floor about 36 px at 1080p: added to design.md.
 Result: treatment v0.4, about 87 s, 210 words.
 - Dinis, in c.productions's session about 03:03 UTC, on the close "One page. One door. Two worlds. The Sovereign Website AWS platform." with aws.platform.sovereignweb.site on the end card: "Yes, that's good." Applied in v0.4.
+
+## Round 4: critic and synthetic viewer on v0.1 frames (fresh context, 29 Nov 2026)
+Critic: so what 1, one story 2, best line first 1, picture of the idea 2, one visual language 2, motion 1, sound n/a (silent), true and labelled 2. No value for any secret, id, IP or subject on screen. Over-claims: the door scene's "real AWS" box shows six sample doors without STS and S3 (scene 6 says they are live); the opening frame shows IAM without a LIVE badge (no badges by design in beat 1). Text below the floor (24 px on 1280x720) in most wide and mid shots: dd-world door labels, token card fields and STS header, the SigV4 stamp labels and caption, the door scene's code, chips and pills, "synthetic data". Single change: raise everything to the floor by cutting labels, not shrinking them. Also: beat 1 drifts, beat 6 repeats beat 1's shot.
+Viewer (sceptical backend developer): says the film back correctly; would stop around the SigV4 stamps (about 25 s); remembers the coral 501 bar with "twin → AWS: 0 calls"; would share with a security-minded colleague once voiced and the live/twin split is consistent.
+
+**Planned for v0.2, in one round with c.maestro's and Dinis's notes (to stay lean):** the text floor in every block (fewer, larger labels; code cut to three lines in close-up only); the door scene's box titled as a sample or including STS and S3; the SigV4 beat shorter and bigger (stamps only, no wide row); beat 1's payoff held, beat 6 from a new angle; the voice when Dinis answers.
