@@ -37,7 +37,7 @@ const W = {
   credits: [
     [['Kushan Gaan:', C.ink, 600], [' Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam)', C.ink, 400]],
     [['Oi Nitom:', C.ink, 600], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 400]],
-    [['Sources:', C.ink, 600], [' Wikipedia · A. Barua (2015) · The Sentinel (2024) · sevensistersconservatoire.org', C.ink, 400]],
+    [['Sources:', C.ink, 600], [' Wikipedia · A.\u00a0Barua\u00a0(2015) · The\u00a0Sentinel\u00a0(2024) · sevensistersconservatoire.org', C.ink, 400]],
     [['A draft for review; not yet approved by the Seven Sisters Conservatoire', C.dim, 400]],
     [['Drawn in code · Voice made by AI', C.dim, 400]],
   ],
@@ -137,8 +137,8 @@ export async function create({ canvas, THREE, reduced }) {
     for (let i = 0; i < n; i++) { uv[i * 4] = i / (n - 1); uv[i * 4 + 1] = 0; uv[i * 4 + 2] = i / (n - 1); uv[i * 4 + 3] = 1; if (i < n - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
     const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
     const u = { uW: { value: 30 }, uCore: { value: 1.6 }, uCol: { value: new THREE.Vector3(...col) }, uI: { value: 1 }, uGlowI: { value: 0.5 }, uA: { value: 0 }, uB: { value: 1 }, uPulse: { value: -1 }, uL: { value: 100 }, uBlur: { value: 0 } };
-    const m = new THREE.Mesh(geo, keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: 'attribute float aBlur; varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    const m = new THREE.Mesh(geo, keep(new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `precision highp float; varying vec2 vUv; uniform float uW, uCore, uI, uGlowI, uA, uB, uPulse, uL, uBlur; uniform vec3 uCol;
         void main(){ float s = vUv.x, across = abs(vUv.y - 0.5) * 2.0 * uW;
           float env = sin(3.14159 * s); float core = uCore + uBlur * env;
@@ -160,7 +160,7 @@ export async function create({ canvas, THREE, reduced }) {
   const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.green, 2), thrB = ribbon(NT, V.green, 2);
 
   // ---- points: stars, the seven lights, Guwahati, the ends of the threads ----
-  const NSTAR = 150, NP = NSTAR + 7 + 1 + 4;
+  const NSTAR = 90, NP = NSTAR + 7 + 1 + 4;
   const pPos = new Float32Array(NP * 3), pSize = new Float32Array(NP), pCol = new Float32Array(NP * 3), pI = new Float32Array(NP), pCore = new Float32Array(NP);
   const pGeo = keep(new THREE.BufferGeometry());
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1)); pGeo.setAttribute('aCol', new THREE.BufferAttribute(pCol, 3));
@@ -176,7 +176,7 @@ export async function create({ canvas, THREE, reduced }) {
         gl_FragColor = vec4(col * vI * edge, 1.0); }` })));
   pts.frustumCulled = false; pts.renderOrder = 4; scene.add(pts);
   const setP = (i, x, y, size, core, col, I) => { pPos[i * 3] = x; pPos[i * 3 + 1] = -y; pSize[i] = size; pCore[i] = core; pCol[i * 3] = col[0]; pCol[i * 3 + 1] = col[1]; pCol[i * 3 + 2] = col[2]; pI[i] = I; };
-  const stars = []; for (let i = 0; i < NSTAR; i++) stars.push({ u: rnd(), v: Math.pow(rnd(), 1.3), s: 0.6 + rnd() * 1.1, ph: rnd() * 6.28, sp: 0.4 + rnd() * 0.9, b: 0.25 + rnd() * 0.5 });
+  const stars = []; for (let i = 0; i < NSTAR; i++) stars.push({ u: rnd(), v: Math.pow(rnd(), 1.3), s: 0.6 + rnd() * 1.1, ph: rnd() * 6.28, sp: 0.4 + rnd() * 0.9, b: 0.12 + rnd() * 0.4 });
   const SEVEN_T = [V.ink, V.amber, V.silver, V.ink, V.green, V.silver, V.amber].map((c) => c.map((v, i) => lerp(v, V.ink[i], 0.45)));
   const seven = []; for (let i = 0; i < 7; i++) seven.push({ jx: (rnd() - 0.5) * 34, jy: (rnd() - 0.5) * 40, ph: rnd() * 6.28, delay: rnd() * 0.5 });
 
