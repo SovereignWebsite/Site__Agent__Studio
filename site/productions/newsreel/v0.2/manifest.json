@@ -1,0 +1,48 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "newsreel",
+ "version": "v0.2",
+ "digest": "364aaab18b4343262e0fe4c7fd2c1a4ed50d7376aa5ba84faf0844739862822c",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "newsreel/v0.2/scenes.json",
+   "sha256": "1d8d49fbf0ee79a5f9b4c34156125d132d555193610299192fee837e4fb53477"
+  },
+  {
+   "path": "newsreel/v0.2/audio/01-desk.mp3",
+   "sha256": "422c2860b3380526322b1452cc76ae9eb616ad69adab407e4be559f3b63f4e96"
+  },
+  {
+   "path": "newsreel/v0.2/audio/02-weather.mp3",
+   "sha256": "1a4ec9516035585459434b952b3200cda475f5e86d4c7edc6bb8106ff54a0edf"
+  },
+  {
+   "path": "newsreel/v0.2/audio/03-overnight.mp3",
+   "sha256": "36ecf716de702e3f05fe796e5cfa87be3dca60ac9a7867045add977158ecb141"
+  },
+  {
+   "path": "newsreel/v0.2/audio/04-end.mp3",
+   "sha256": "020b84f00db16b19d8315c5b8e069181039356231a6bdde7cfc9b3c3e90c3957"
+  },
+  {
+   "path": "lab/newsreel-desk/scene.js",
+   "sha256": "0634473669297a0cf62c9dae7293d3201c02976984d74c7aa262e54e263e7525"
+  },
+  {
+   "path": "lab/newsreel-overnight/scene.js",
+   "sha256": "55c856681717dc277a7e988d8a0dee8983226947c4c53f0d6223e9a56c0448d6"
+  },
+  {
+   "path": "lab/newsreel-weather/scene.js",
+   "sha256": "5116f1e97c2cba92fef0d7f59e06ab20101f6b3fe02431ca815960b36e5d49c2"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

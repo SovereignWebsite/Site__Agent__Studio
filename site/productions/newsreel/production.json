@@ -17,13 +17,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "The first daily cut: the three mock-ups joined (the desk with story 1, the weather on the data wall, the overnight brief in the teletext room) and an end card with PrompTugal.news's disclosure; one voice made by AI. Every figure from public data with its read time. Not approved; nothing posted."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.1 with the overnight brief reworked from the journalist's and design.c's round: the asks stamped 'asked' and titled 'Waiting on you (since yesterday)', teletext subpages, a highlight that follows the row being read, a true index page (8, 140, 2), readable sizes, and the journalist's voice line ('Good morning. Overnight, your agents made a hundred and forty commits...'). Not approved; nothing posted."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version.",
  "storyboard": "storyboards/ (v0.3) and the three lab scenes",
  "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.1: the three mock-ups as one cut, for Dinis Cruz to watch. Five questions for him are in brief.md. Not approved; nothing published.",
+ "status_note": "v0.2: v0.1 with the overnight brief reworked from its review round. Five questions for Dinis Cruz are in brief.md. Not approved; nothing published.",
  "links": [
   {
    "label": "The brief",
