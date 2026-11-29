@@ -39,7 +39,7 @@
     19.6,
     21
    ],
-   "seconds": 3,
+   "seconds": 6.78,
    "title": "Cover: the payoff",
    "narration": "Stills, yes. Clips, not yet. This is what one AI service made for us, and what it cost.",
    "sources": [
@@ -51,7 +51,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Stills: yes. Clips: not yet."
+   "on_screen": "Stills: yes. Clips: not yet.",
+   "audio": "audio/01-cover.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "open",
@@ -73,7 +76,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "A still: 2 credits. A clip: 14 to 80."
+   "on_screen": "A still: 2 credits. A clip: 14 to 80.",
+   "audio": "audio/02-open.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "wall",
@@ -95,7 +101,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Twenty asked, eighteen back."
+   "on_screen": "Twenty asked, eighteen back.",
+   "audio": "audio/03-wall.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "plate",
@@ -117,7 +126,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "A plate, and words set by code."
+   "on_screen": "A plate, and words set by code.",
+   "audio": "audio/04-plate.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "storyboard",
@@ -139,7 +151,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Storyboard frames: five of six worked."
+   "on_screen": "Storyboard frames: five of six worked.",
+   "audio": "audio/05-storyboard.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "mist",
@@ -161,7 +176,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Made once, loops for free."
+   "on_screen": "Made once, loops for free.",
+   "audio": "audio/06-mist.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "posters",
@@ -183,7 +201,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Posters: title by the page, or by the model."
+   "on_screen": "Posters: title by the page, or by the model.",
+   "audio": "audio/07-posters.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "words",
@@ -205,7 +226,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Both spelled it right; one was crisper."
+   "on_screen": "Both spelled it right; one was crisper.",
+   "audio": "audio/08-words.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "icons",
@@ -227,7 +251,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Vector icons, moved by our code."
+   "on_screen": "Vector icons, moved by our code.",
+   "audio": "audio/09-icons.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "look",
@@ -249,7 +276,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Our look, learnt from our frames."
+   "on_screen": "Our look, learnt from our frames.",
+   "audio": "audio/10-look.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "lantern",
@@ -271,7 +301,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Generated lantern, code-drawn path and light."
+   "on_screen": "Generated lantern, code-drawn path and light.",
+   "audio": "audio/11-lantern.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "clips",
@@ -293,7 +326,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Clips: one of four worth keeping."
+   "on_screen": "Clips: one of four worth keeping.",
+   "audio": "audio/12-clips.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "retest",
@@ -303,7 +339,7 @@
     0,
     12
    ],
-   "seconds": 12,
+   "seconds": 15.76,
    "title": "A fair retest",
    "narration": "A fair retest, from the good plate. The clip is faithful: the glow breathes, the haze drifts. But it cost eighty credits, forty stills, for motion our code can add.",
    "sources": [
@@ -315,7 +351,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Faithful, but forty stills."
+   "on_screen": "Faithful, but forty stills.",
+   "audio": "audio/13-retest.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "close",
@@ -325,7 +364,7 @@
     13,
     21
    ],
-   "seconds": 8,
+   "seconds": 8.81,
    "title": "The verdict",
    "narration": "Eleven of eighteen were usable. A talking presenter was tested and not shown. Stills, yes. Clips, not yet.",
    "sources": [
@@ -337,7 +376,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Stills: yes. Clips: not yet."
+   "on_screen": "Stills: yes. Clips: not yet.",
+   "audio": "audio/14-close.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   }
  ],
  "cover_rule": "Frame 0 is the wall's final state (hf4-wall at t 19.6, still from 19.5): every result, the verdict and the cost line, complete at t = 0. Dinis Cruz's cover rule, 29 Nov 2026 (guides/how-to-brief-a-film.md)."

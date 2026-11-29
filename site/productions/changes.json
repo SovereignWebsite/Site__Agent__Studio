@@ -4,6 +4,198 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f3cbb2c",
+   "date_utc": "2026-11-29 12:45",
+   "what": "Higgsfield showreel v0.4: lab scene hf4-storyboard",
+   "detail": "The six generated storyboard frames large in turn, frame 4 judged not\nusable, then a numbered grid, and frame 3 briefing a live code sketch of\nthe same idea. Built by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "bb048f4",
+   "date_utc": "2026-11-29 12:45",
+   "what": "Higgsfield showreel v0.4: lab scene hf4-retest",
+   "detail": "SR-17, the fair retest clip (80 credits), beside the T1-2 still it was\nmade from (2 credits) given gentle motion by a shader; the two look\nalike, the cost bars do not. Built by a scene-smith sub-agent, frames\nchecked."
+  },
+  {
+   "commit": "6478180",
+   "date_utc": "2026-11-29 12:44",
+   "what": "Higgsfield showreel v0.4: lab scene hf4-words",
+   "detail": "The two generated infographics shown large (SR-02 Nano Banana 2, SR-16\nGPT Image; public at Dinis Cruz's word), checked word by word to 5/5,\nthen a loupe on the same word in both from the pictures' own pixels.\nBuilt by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "e2d7465",
+   "date_utc": "2026-11-29 12:44",
+   "what": "guides: the Instagram grid as the cover reference; a synthetic cover review and a six-point checklist",
+   "detail": ""
+  },
+  {
+   "commit": "d14bf60",
+   "date_utc": "2026-11-29 12:44",
+   "what": "Higgsfield showreel v0.4: lab scene hf4-mist-posters",
+   "detail": "The mist loop behind a code-set title with a counter showing it repeat\nfor free; three posters, two titled by code and one painted by the\nmodel, then compared. Built by a scene-smith sub-agent, frames checked.\nKnown weakness: the mist span is close to a slide in portrait."
+  },
+  {
+   "commit": "1b4100b",
+   "date_utc": "2026-11-29 12:44",
+   "what": "dev-debriefs film-01: v0.3 narration and voice (hook first, cover scene), notes; cover block being built",
+   "detail": ""
+  },
+  {
+   "commit": "a1511f3",
+   "date_utc": "2026-11-29 12:39",
+   "what": "newsreel: chronicle, mock-up 1",
+   "detail": ""
+  },
+  {
+   "commit": "69dfdaf",
+   "date_utc": "2026-11-29 12:39",
+   "what": "lab/newsreel-desk: mock-up 1, setting A (the desk), open and story 1, ~20 s",
+   "detail": "Scene-smith's four rounds: persistent layer (bug, AI label, clock, dated ticker),\ntwo-tier lower third, house wipe, push-in, fact panel with timeline; Duarte from\nthe presenters library 0.1.0 driven on the lab canvas. No Math.random, Date or fetch."
+  },
+  {
+   "commit": "bcf7f43",
+   "date_utc": "2026-11-29 12:38",
+   "what": "lab/newsreel-desk: scene.js work in progress (scene-smith still building; not registered in scenes.json)",
+   "detail": ""
+  },
+  {
+   "commit": "772e292",
+   "date_utc": "2026-11-29 12:37",
+   "what": "newsreel: London-wins count started, Faro data rate-limited",
+   "detail": ""
+  },
+  {
+   "commit": "922004e",
+   "date_utc": "2026-11-29 12:37",
+   "what": "newsreel: c.maestro signs off the brief",
+   "detail": ""
+  },
+  {
+   "commit": "6409379",
+   "date_utc": "2026-11-29 12:30",
+   "what": "lab/newsreel-desk: drop the presenters library's demo page (fails the link-preview check)",
+   "detail": ""
+  },
+  {
+   "commit": "d306eb9",
+   "date_utc": "2026-11-29 12:30",
+   "what": "newsreel: design.c's pass 1; brief v0.3; storyboards v0.3 (real outline of Portugal, persistent layer)",
+   "detail": ""
+  },
+  {
+   "commit": "f39aab8",
+   "date_utc": "2026-11-29 12:28",
+   "what": "newsreel: presenters library 0.1.0 copied into the lab (three.js shimmed to the studio's), state updated",
+   "detail": ""
+  },
+  {
+   "commit": "24d3826",
+   "date_utc": "2026-11-29 12:27",
+   "what": "newsreel: script v0.1.1 note",
+   "detail": ""
+  },
+  {
+   "commit": "427f139",
+   "date_utc": "2026-11-29 12:27",
+   "what": "newsreel: script v0.1.1, EuroHPC wording agreed with the journalist",
+   "detail": ""
+  },
+  {
+   "commit": "f0d6354",
+   "date_utc": "2026-11-29 12:26",
+   "what": "newsreel: brief v0.2 and storyboards v0.2 from the journalist's round 1; first script; PrompTugal description draft",
+   "detail": ""
+  },
+  {
+   "commit": "48c20cf",
+   "date_utc": "2026-11-29 12:24",
+   "what": "newsreel: claims granted",
+   "detail": ""
+  },
+  {
+   "commit": "f5b93fb",
+   "date_utc": "2026-11-29 12:23",
+   "what": "newsreel: claim recorded",
+   "detail": ""
+  },
+  {
+   "commit": "0c7fee9",
+   "date_utc": "2026-11-29 12:23",
+   "what": "newsreel: chronicle, full site check passed",
+   "detail": ""
+  },
+  {
+   "commit": "4b0a98a",
+   "date_utc": "2026-11-29 12:23",
+   "what": "newsreel: chronicle and now.md after the first messages",
+   "detail": ""
+  },
+  {
+   "commit": "4e7aee9",
+   "date_utc": "2026-11-29 12:22",
+   "what": "newsreel: cell brief v0.1, sources, state, storyboards v0.1 as infographics",
+   "detail": ""
+  },
+  {
+   "commit": "77f0aa6",
+   "date_utc": "2026-11-29 12:43",
+   "what": "abp-film: the cover at frame 0 and the hook in the first two seconds",
+   "detail": ""
+  },
+  {
+   "commit": "ce94001",
+   "date_utc": "2026-11-29 12:43",
+   "what": "Higgsfield showreel v0.4: the cover rule, frame 0 is the payoff",
+   "detail": "Dinis Cruz's cover rule (relayed by c.productions, guides/how-to-brief-\na-film.md): a cover block first, the wall's final state held still (every\nresult, \"Stills: yes. Clips: not yet.\", the cost line), complete at t = 0;\nthe voice's first sentence is the hook."
+  },
+  {
+   "commit": "c6e4f18",
+   "date_utc": "2026-11-29 12:42",
+   "what": "guides: the cover rule, the point in the first frame and the first two seconds",
+   "detail": "Dinis Cruz, 29 Nov: every film's still and first two seconds must show why\nsomeone would want to watch it."
+  },
+  {
+   "commit": "9fee438",
+   "date_utc": "2026-11-29 12:42",
+   "what": "Higgsfield showreel v0.4: source notes name the trial and batch 1 apart",
+   "detail": "As higgsfield.c set out: trial 46.5, batch 1 279.97, retest 80."
+  },
+  {
+   "commit": "f556b7d",
+   "date_utc": "2026-11-29 12:41",
+   "what": "Productions: SR-02, SR-03 and SR-16 may be shown publicly",
+   "detail": "Dinis Cruz, in c.productions-higgsfield's session on 29 Nov 2026 (relayed), allowed the two\ninfographics and the titled poster to be shown publicly in the showreel, labelled as made by AI;\nSR-09 stays internal. Under conductor.c's standing claim."
+  },
+  {
+   "commit": "fcbb7c2",
+   "date_utc": "2026-11-29 12:41",
+   "what": "Higgsfield showreel v0.4: SR-07 and SR-17 results in the wall, script, map",
+   "detail": "From higgsfield.c's ledger (fa26cb9): SR-07 ran and is not usable (89.70\ncredits), so the wall's Camera move tile now shows it; batch 1 reads 18\nback, 11 usable, 326 credits. SR-17, the fair retest from the good plate,\nis usable at 80 credits: a new block beside the still moved by code.\nClip sheets for both (under 500 KB). Lab list entries for the v0.4 scenes."
+  },
+  {
+   "commit": "0e80f94",
+   "date_utc": "2026-11-29 12:39",
+   "what": "Higgsfield showreel v0.4: scenes.json draft (vertical, results in action)",
+   "detail": "Twelve blocks: a shorter introduction, then each result in action, then\nthe verdict. Vertical with the safe area. Not yet voiced; three new\nscenes being built."
+  },
+  {
+   "commit": "fa26cb9",
+   "date_utc": "2026-11-29 12:39",
+   "what": "Productions: SR-07 and SR-17 judged",
+   "detail": "SR-17, the fair clip test from the good T1-2 plate, is usable but poor value (80 credits for motion\ncode could add over a 2-credit still); SR-07 ignored its format and is not usable (89.70 credits).\nClips: 2 of 6 usable. 406.47 credits on our requests, matching higgsfield.b's rows and the balance.\nLedger under higgsfield.c's claim; queue under conductor.c's standing claim."
+  },
+  {
+   "commit": "f6cbb19",
+   "date_utc": "2026-11-29 12:38",
+   "what": "Higgsfield showreel v0.4 start: hf4-wall with all usable pictures; assets",
+   "detail": "Dinis Cruz in this session, 29 Nov 2026, after watching v0.3: up to 3\nminutes, a shorter introduction, then the results \"in action\"; SR-02,\nSR-03 and SR-16 may be shown (the presenter stays internal); vertical\nfirst. hf4-wall fills the three formerly internal tiles. New web copies:\nthe two infographics, the titled poster, the galaxy poster, the six\nstoryboard frames (all under 500 KB). Recorded in status.md."
+  },
+  {
+   "commit": "7705885",
+   "date_utc": "2026-11-29 12:24",
+   "what": "productions: plan and start prompt for a one-click publishing cell",
+   "detail": "From Dinis Cruz's words in c.productions's session, 29 Nov: a clean 1-2-3-4 flow\n(authenticate by QR with name and role, record both cuts, review, sign and\npublish), a signed manifest on the append lane, and automatic publishing after\nthe agent's check; later, several signers."
+  },
+  {
    "commit": "b8ac540",
    "date_utc": "2026-11-29 12:20",
    "what": "social-posting: the 500 KB rule recorded; no file of this film is over it",
@@ -170,198 +362,6 @@
    "date_utc": "2026-11-29 10:53",
    "what": "dev-debriefs v0.2: dd-world and dd-signed-request fixed (text floor, new beat 6, slower SigV4); subtitles below the picture; other blocks in progress",
    "detail": ""
-  },
-  {
-   "commit": "d903154",
-   "date_utc": "2026-11-29 10:52",
-   "what": "Higgsfield showreel v0.3: v0.2's truth fixes, re-voiced; v0.2 round filed",
-   "detail": "The wall line, the clips line and the close now match the ledger exactly\n(three never run; three usable results kept internal; the eighty-credit\nfailure named). New lab scene hf3-wall differs from hf2-wall only in its\ncount line. v0.2/viewers.md holds the critic and two viewers."
-  },
-  {
-   "commit": "f00d16e",
-   "date_utc": "2026-11-29 10:52",
-   "what": "dev-debriefs: rebuild film-01 manifests after the lab snapshot",
-   "detail": ""
-  },
-  {
-   "commit": "6bcc442",
-   "date_utc": "2026-11-29 10:52",
-   "what": "lab: dd-* v0.2 fixes in progress (scene-smiths iterating)",
-   "detail": ""
-  },
-  {
-   "commit": "f6fb5b2",
-   "date_utc": "2026-11-29 10:51",
-   "what": "social-posting: the article, with eight frames from v0.3; Dinis Cruz's notes on v0.3",
-   "detail": ""
-  },
-  {
-   "commit": "8101eb2",
-   "date_utc": "2026-11-29 10:51",
-   "what": "dev-debriefs film-01 v0.2: voiced (86.9 s), treatment v0.5, notes; blocks being fixed",
-   "detail": "Voice by the film lead with _build/voice.py on Dinis Cruz's word (relayed by\nc.productions) that the film cells may use the Mistral key for narration; the key was\nnever printed or logged. Same voice as How we publish. Exception recorded in cell.md."
-  },
-  {
-   "commit": "ad7acdd",
-   "date_utc": "2026-11-29 10:50",
-   "what": "Higgsfield showreel v0.2: voice (Mistral, voice made by AI), captions on",
-   "detail": "Spoken with _build/voice.py (voxtral-mini-tts-3, voice_3150, speed 1.3),\nat Dinis Cruz's word relayed by c.productions; the key read from the\nenvironment and never printed or stored. Scenes timed to the voice,\n49.2 s. Captions in frame, as in How we publish. status.md records the\nexception for this session."
-  },
-  {
-   "commit": "1f6b316",
-   "date_utc": "2026-11-29 10:49",
-   "what": "Higgsfield showreel v0.2: review frames from the player; honest end label",
-   "detail": "21 frames from the player with captions. The end label said \"voice made\nby AI\" while the film has no voice yet; v0.1 and v0.2 now say so."
-  },
-  {
-   "commit": "ca8cd61",
-   "date_utc": "2026-11-29 10:48",
-   "what": "abp-film: voice granted for narration, recorded in the treatment",
-   "detail": ""
-  },
-  {
-   "commit": "34e9fee",
-   "date_utc": "2026-11-29 10:48",
-   "what": "c.productions: now.md, Dinis Cruz's word on the Mistral key for narration",
-   "detail": ""
-  },
-  {
-   "commit": "e65374d",
-   "date_utc": "2026-11-29 10:48",
-   "what": "Higgsfield showreel v0.2: hf2 scenes in the lab list; build.py run",
-   "detail": "Append-only under conductor.c's standing claim (lab/hf*, own entries).\nbuild.py regenerated the film's pages, the v0.2 player and manifest,\nchanges.json and the productions index."
-  },
-  {
-   "commit": "074c5d9",
-   "date_utc": "2026-11-29 10:47",
-   "what": "Higgsfield showreel: v0.2 in production.json; status",
-   "detail": ""
-  },
-  {
-   "commit": "6e71803",
-   "date_utc": "2026-11-29 10:47",
-   "what": "Higgsfield showreel v0.2: lab scene hf2-plate-look",
-   "detail": "The title set and measured by code on the T1-2 plate, with a loupe that\nshows the letters crisp against the softer generated picture; then each\nof our three frames large in turn, SR-15 large, and all four side by\nside. Built by a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "9a011f7",
-   "date_utc": "2026-11-29 10:47",
-   "what": "social-posting v0.3: v0.2 with design.c's design pass; review frames",
-   "detail": ""
-  },
-  {
-   "commit": "fa1cd5a",
-   "date_utc": "2026-11-29 10:47",
-   "what": "Higgsfield showreel v0.2: lab scene hf2-wall (open, wall, close)",
-   "detail": "Opens on the point (a 2-credit still against an 80-credit clip), fills\nthe wall with every result's own picture per design.md, and closes on\nthe verdict over the wall with all eleven usable tiles countable. Built\nby a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "c44db80",
-   "date_utc": "2026-11-29 10:46",
-   "what": "Higgsfield showreel v0.2: lab scene hf2-lantern",
-   "detail": "The generated lantern walks a code-drawn path across the generated T1-2\nplate, its light worked into the ground; then the 3D model in the same\nspot, relit by a key light that swings with t, with a real shadow. The\nteal fill was cut to 0.1: the model's texture has no green, the v0.1\npatches came from the light. Built by a scene-smith sub-agent, frames\nchecked."
-  },
-  {
-   "commit": "1fd21f6",
-   "date_utc": "2026-11-29 10:46",
-   "what": "Higgsfield showreel v0.2: lab scene hf2-clips",
-   "detail": "The mist loop played large, the three failed clips played then demoted\n(design.md states), and the cost on one scale. Built by a scene-smith\nsub-agent, frames checked."
-  },
-  {
-   "commit": "36931a3",
-   "date_utc": "2026-11-29 10:43",
-   "what": "lab: social-factory and social-channels v0.3 design pass",
-   "detail": "Factory: AI pill, platform marks at 46 px on their own discs, labels as\npills, amber only for Dinis, a fold and an opening in the first 3 s.\nChannels: a still of the film on each phone, real record cards, the\nstrips cut, labels as pills, bloom capped."
-  },
-  {
-   "commit": "d9b6f3d",
-   "date_utc": "2026-11-29 10:42",
-   "what": "abp-film: treatment v0.3 from c.maestro's review",
-   "detail": "2:39 with a shorter middle; four overclaims bounded; the ring means a written\npolicy only, a hook glyph marks observe-mode hooks (checked against\nPrompTugal's board/abp/README.md); no arcs across accounts; one new\nlab/abp-cell instead of restyling four scenes."
-  },
-  {
-   "commit": "135a4e3",
-   "date_utc": "2026-11-29 10:42",
-   "what": "lab: social-release v0.3 design pass (lit iPad screen, pills, less bloom, amber only for Dinis)",
-   "detail": ""
-  },
-  {
-   "commit": "9aee0be",
-   "date_utc": "2026-11-29 10:42",
-   "what": "lab: social-lanes v0.3 design pass (labels as pills, off the halos, amber only for Dinis)",
-   "detail": ""
-  },
-  {
-   "commit": "32c6682",
-   "date_utc": "2026-11-29 10:41",
-   "what": "social-posting: design.c's design pass on v0.2, filed with what goes where",
-   "detail": ""
-  },
-  {
-   "commit": "5da5d4a",
-   "date_utc": "2026-11-29 10:41",
-   "what": "abp-film: treatment v0.2 and design.md",
-   "detail": "v0.2 fixes the journalist's two blocking notes (no overclaim in 1.2; no wall\nunder a \"followed and reviewed\" badge in 5.2) and folds in design.c's\nRiskMandate look, filed as design.md (derived colours labelled as such)."
-  },
-  {
-   "commit": "774fb60",
-   "date_utc": "2026-11-29 10:40",
-   "what": "Higgsfield showreel v0.2: more web assets (wall pictures, clip sheets), scenes.json",
-   "detail": "Wall tiles get their own pictures (T2, T4, SR-01, SR-14) and clips play as\n480 px frame-indexed sheets; manifest updated, about 1.35 MB in all.\nv0.2/scenes.json: seven blocks, 55 s, point first and last, per the v0.1\nround and design.c's design.md. Scenes are being built."
-  },
-  {
-   "commit": "926dfc5",
-   "date_utc": "2026-11-29 10:39",
-   "what": "abp-film: treatment notes captions until a voice is granted; design.md to come",
-   "detail": ""
-  },
-  {
-   "commit": "a9d1d6c",
-   "date_utc": "2026-11-29 10:38",
-   "what": "abp-film: treatment v0.1, screenplay and text storyboard by chapter",
-   "detail": "Six chapters, 3 min horizontal: the constellation, the grant, the barrier,\nthe policy itself, a cell, the ecosystem. Every number checked against its\npublic source today. Nothing built. Waiting on design.c and c.abp."
-  },
-  {
-   "commit": "a823f4a",
-   "date_utc": "2026-11-29 10:38",
-   "what": "Higgsfield showreel: design.md, design.c's visual language for v0.2",
-   "detail": ""
-  },
-  {
-   "commit": "60f1d56",
-   "date_utc": "2026-11-29 10:37",
-   "what": "social-posting: design.c asked for a design pass on v0.2 (Dinis's standing word)",
-   "detail": ""
-  },
-  {
-   "commit": "ff4e1fa",
-   "date_utc": "2026-11-29 10:37",
-   "what": "productions: design.c in every film cell; now.md for the morning of 29 Nov",
-   "detail": ""
-  },
-  {
-   "commit": "c3eb70e",
-   "date_utc": "2026-11-29 07:08",
-   "what": "Higgsfield showreel v0.1: critic and two synthetic viewers, and the v0.2 plan",
-   "detail": ""
-  },
-  {
-   "commit": "0493425",
-   "date_utc": "2026-11-29 07:07",
-   "what": "Higgsfield showreel: registered in the lab and productions; build.py run",
-   "detail": "Append-only, as claimed with conductor.c and agreed by c.productions:\nfour hf-* entries in lab/scenes.json and higgsfield-showreel in\nproductions.json (status review). production.json and the pages\nbuild.py generates for the film; changes.json and the productions\nindex regenerated by build.py."
-  },
-  {
-   "commit": "0ef051e",
-   "date_utc": "2026-11-29 07:06",
-   "what": "Higgsfield showreel v0.1: 36 review frames, four per scene, in film order",
-   "detail": "Shot from the lab scenes with _build/shoot.js (software GL), 960 px JPEGs,\nfor the critic and the synthetic viewers."
-  },
-  {
-   "commit": "0b812e3",
-   "date_utc": "2026-11-29 07:05",
-   "what": "Higgsfield showreel: lab scene hf-icons-lantern (beats 4 and 5); v0.1 built",
-   "detail": "SR-04's vector icons traced and stepped into the process line by code;\nthe lantern as a picture, a sprite sheet and a 3D model, all played by\nrender(t). Built by a scene-smith sub-agent, frames checked. All four\nscenes of v0.1 are now in the lab; voice and registration to follow."
   }
  ]
 }

@@ -1,0 +1,116 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "higgsfield-showreel",
+ "version": "v0.4",
+ "digest": "b88c0864f57ab16a71bd40e5cf17c5f91a3ae18561ce4044f4deeb3e02f09a95",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/scenes.json",
+   "sha256": "06d73a9557e6e197a4dfed4deb41123e49f8d8454954d632c7d08ae5fe1042a6"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/01-cover.mp3",
+   "sha256": "648455e164cfa5a87ea675c29a84c0a5bc1ad5489c85570f2dcfa9f6ba105dbd"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/02-open.mp3",
+   "sha256": "119be663603867603113655d0bb18417c8538efcde8dc0b85a498de11ff9a4d4"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/03-wall.mp3",
+   "sha256": "76a15102cf915c5d7c2ab03163fd8f161d0fbe51e9e227353813ef10580b68db"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/04-plate.mp3",
+   "sha256": "1fb90f5210d1c6bf65fdab80b9bb5a3148600f071b6db67d34fda2a4950e88d7"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/05-storyboard.mp3",
+   "sha256": "d586d5eae4caabd54c85b30c254eb3294612ce492e4d819564787ee9732ef311"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/06-mist.mp3",
+   "sha256": "513858844269da0ecd5d0a665846547767473a49296bf7c06355a141b0f188e7"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/07-posters.mp3",
+   "sha256": "e27842779299d2357c71bacd800babd23fca5fd6cc7f6598df9e32646327467e"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/08-words.mp3",
+   "sha256": "a6dcf3d2998cd7fbea489b1eddb902b5c83f5f050f5c3fd3b575f25069614d5d"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/09-icons.mp3",
+   "sha256": "d282134423f553a9e2eaefcbb06f4560a077d6e076e4430f099e1c673a32d286"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/10-look.mp3",
+   "sha256": "3ced26186d0716f61319616e843ddc4f401d71037d30562ad38a482ab71fe33b"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/11-lantern.mp3",
+   "sha256": "4490c3a4737f1bee2b04555846d07065964e7a2a842018ddf665e7c6f19a846d"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/12-clips.mp3",
+   "sha256": "da02b5baf0944155dd780c76432e67c4efdfac1ba79a3e8015924018a4b9648c"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/13-retest.mp3",
+   "sha256": "0fcf6d5063bef0bff4f14f4060a5c71553881ec6f4af9435108f07031e94ef21"
+  },
+  {
+   "path": "higgsfield-showreel/v0.4/audio/14-close.mp3",
+   "sha256": "0404c03df4b5bd267997df1ea94921fd993af677a631af11765525916e1dedf5"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/hf-icons-lantern/scene.js",
+   "sha256": "d0feeb990f3f8a7ee978bd1a5286f988185cba3f61836cdc1f32732e81a47895"
+  },
+  {
+   "path": "lab/hf2-clips/scene.js",
+   "sha256": "4b8805f833de9b273286276e5169d45ec7eaa3e904ef8407e66694e5252ed626"
+  },
+  {
+   "path": "lab/hf2-lantern/scene.js",
+   "sha256": "a81f67b04cc2a803885483d7b4d1fd9fbe2f043761c517c7fefa1dd4fd412203"
+  },
+  {
+   "path": "lab/hf2-plate-look/scene.js",
+   "sha256": "b42df70ce3bd79388002d9bd09adef0fb40bc39dfd82eafad08c5d8b8f38643c"
+  },
+  {
+   "path": "lab/hf4-mist-posters/scene.js",
+   "sha256": "0c13159feb17d60d1d5c2df4dec44a85866414f3780209e9b3afa7d4a1dc16e8"
+  },
+  {
+   "path": "lab/hf4-retest/scene.js",
+   "sha256": "55d4b157f396965b69938e8f55149484608a05a626718d097caa62c622d546e6"
+  },
+  {
+   "path": "lab/hf4-storyboard/scene.js",
+   "sha256": "fab3f9bb65c1c7320f19bcfc216a2a2c024cd3d141781fabd9f4eaae52286a57"
+  },
+  {
+   "path": "lab/hf4-wall/scene.js",
+   "sha256": "bd09e6f8dc0ff6d25609bed1ac34f382c7cc50e90233f5873d832f0964013913"
+  },
+  {
+   "path": "lab/hf4-words/scene.js",
+   "sha256": "6d81380af89a7adcf647a9d6b701eb9a605a17a674dafbb436f5fba53c34668a"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}
