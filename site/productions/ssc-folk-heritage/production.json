@@ -20,5 +20,32 @@
   }
  ],
  "rules": "Cards 1 and 2 only; card 3 is sacred and out. 'Subject to suitable sponsorship' with every workshop mention. No photos, no logos, no people drawn, no AI music. Every Rajbongshi and Mising name checked before anything is shown outside. Nothing is posted.",
- "summary": "A short film from two story cards: the bena, one string that leads the Ramayana in Kushan Gaan, and Oi Nitom, the Mising songs sung across the fields; ending on the Seven Sisters Conservatoire's 2027 workshop, subject to suitable sponsorship. A draft: names still to be checked."
+ "summary": "A short film from two story cards: the bena, one string that leads the Ramayana in Kushan Gaan, and Oi Nitom, the Mising songs sung across the fields; ending on the Seven Sisters Conservatoire's 2027 workshop, subject to suitable sponsorship. A draft: names still to be checked.",
+ "format": "Vertical, 720 by 1280, with the safe area; a landscape cut follows.",
+ "links": [
+  {
+   "label": "The brief",
+   "url": "brief.md"
+  },
+  {
+   "label": "The treatment",
+   "url": "treatment.md"
+  },
+  {
+   "label": "How this film is made",
+   "url": "chronicle.md"
+  },
+  {
+   "label": "Names to check",
+   "url": "pronunciation.md"
+  },
+  {
+   "label": "The backlog",
+   "url": "backlog.json"
+  }
+ ],
+ "owner_feedback": [],
+ "pages": [],
+ "storyboard": "treatment.md, the script and the storyboard",
+ "status_note": "v0.1: first build, voiced, for the cell's frames round. A draft: names not yet checked. Not approved; nothing published."
 }

@@ -1,0 +1,64 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "ssc-folk-heritage",
+ "version": "v0.1",
+ "digest": "469ed7661c5828aadfb6ba17e27d7ec1389cded7ecf0fb817814f7a7b81d6eef",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/scenes.json",
+   "sha256": "5706fab6d6d882b844a598c2be767ca63ce866de4eeb0db15bc2736b93be14f1"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/01-cover.mp3",
+   "sha256": "d3816631ef5589ef9b0b999e176f6ad97b911d259799364a2bd724418752dc24"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/02-night.mp3",
+   "sha256": "8afe023179e8164aee82e2f12460fb9236f8ebfa86011a2eb64a20a7fac20682"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/03-string.mp3",
+   "sha256": "1dc60bfc29f008df153a722f509398692676caa20ab0d6668739675c291674d3"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/04-troupe.mp3",
+   "sha256": "1c5c5a3ba156db702b6724eb3c7e21390b028a2d6d7aa8bc5dcbb865a5f986c5"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/05-river.mp3",
+   "sha256": "b49a9ab4aa9afe30d0f97549f7d6084b2b038671e42713e1aade9ce11212044d"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/06-sowing.mp3",
+   "sha256": "90df5c6ee30de40478c338c1c2af34112042f11c8699098074b3854579d93912"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/07-workshop.mp3",
+   "sha256": "df1e844fd8aa51a91b944254f104abb059fe17561b77f303f298c546827d60aa"
+  },
+  {
+   "path": "ssc-folk-heritage/v0.1/audio/08-involved.mp3",
+   "sha256": "490159e471d665f587e706b5d56e0288c45722b3505364ed9e04af766a19be30"
+  },
+  {
+   "path": "lab/ssc-bena/scene.js",
+   "sha256": "fa80bc4faa5adbe90f52823911eb17e7d9e511a2f0305c91e7cf1c3a4d57473d"
+  },
+  {
+   "path": "lab/ssc-fields/scene.js",
+   "sha256": "0b4fcee130e19721f45311a7b8c337d793eb0eb4cffcc8a38e2f646580dfb709"
+  },
+  {
+   "path": "lab/ssc-open/scene.js",
+   "sha256": "f3f3481bf7a98978894056347b8dfd8cb0775d4efb40fb93a2500f76e673ba43"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

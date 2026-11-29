@@ -4,6 +4,84 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0c3999b",
+   "date_utc": "2026-11-29 16:40",
+   "what": "lab/ssc-fields: Oi Nitom across the fields (scene-smith, six rounds; frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "fc8a490",
+   "date_utc": "2026-11-29 16:38",
+   "what": "lab/ssc-open: cover, workshop, get involved and credits (scene-smith, three rounds; frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "7b18aae",
+   "date_utc": "2026-11-29 16:35",
+   "what": "lab/ssc-*: work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "dd4639d",
+   "date_utc": "2026-11-29 16:35",
+   "what": "lab/ssc-*: work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "008f442",
+   "date_utc": "2026-11-29 16:35",
+   "what": "lab/ssc-*: work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "5c18b68",
+   "date_utc": "2026-11-29 16:35",
+   "what": "ssc-folk-heritage: now.md records the cell repository blocker",
+   "detail": ""
+  },
+  {
+   "commit": "e31bb74",
+   "date_utc": "2026-11-29 16:34",
+   "what": "lab/ssc-*: work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "b9673b3",
+   "date_utc": "2026-11-29 16:34",
+   "what": "ssc-folk-heritage: journalist's notes applied, board columns per the operating model",
+   "detail": ""
+  },
+  {
+   "commit": "bb25ef7",
+   "date_utc": "2026-11-29 16:33",
+   "what": "ssc-folk-heritage: treatment v1.1 from the cell's notes; v0.1 re-voiced at 81 s",
+   "detail": ""
+  },
+  {
+   "commit": "c72d1fa",
+   "date_utc": "2026-11-29 16:31",
+   "what": "ssc-folk-heritage: FORKING.md draft, board and state updated",
+   "detail": ""
+  },
+  {
+   "commit": "8722066",
+   "date_utc": "2026-11-29 16:31",
+   "what": "ssc-folk-heritage: treatment v1, v0.1 scene list and voice (87 s), lab entries",
+   "detail": ""
+  },
+  {
+   "commit": "9373372",
+   "date_utc": "2026-11-29 16:26",
+   "what": "ssc-folk-heritage: brief, backlog, board and state for sprint S1",
+   "detail": ""
+  },
+  {
+   "commit": "5ce51cc",
+   "date_utc": "2026-11-29 16:21",
+   "what": "pipeline: Agile Cells posted (vertical), the refused uploads noted",
+   "detail": ""
+  },
+  {
    "commit": "963f083",
    "date_utc": "2026-11-29 14:29",
    "what": "Higgsfield showreel: status, 500 KB holds until Dinis confirms 2 MB",
@@ -283,84 +361,6 @@
    "commit": "e2d7465",
    "date_utc": "2026-11-29 12:44",
    "what": "guides: the Instagram grid as the cover reference; a synthetic cover review and a six-point checklist",
-   "detail": ""
-  },
-  {
-   "commit": "d14bf60",
-   "date_utc": "2026-11-29 12:44",
-   "what": "Higgsfield showreel v0.4: lab scene hf4-mist-posters",
-   "detail": "The mist loop behind a code-set title with a counter showing it repeat\nfor free; three posters, two titled by code and one painted by the\nmodel, then compared. Built by a scene-smith sub-agent, frames checked.\nKnown weakness: the mist span is close to a slide in portrait."
-  },
-  {
-   "commit": "1b4100b",
-   "date_utc": "2026-11-29 12:44",
-   "what": "dev-debriefs film-01: v0.3 narration and voice (hook first, cover scene), notes; cover block being built",
-   "detail": ""
-  },
-  {
-   "commit": "a1511f3",
-   "date_utc": "2026-11-29 12:39",
-   "what": "newsreel: chronicle, mock-up 1",
-   "detail": ""
-  },
-  {
-   "commit": "69dfdaf",
-   "date_utc": "2026-11-29 12:39",
-   "what": "lab/newsreel-desk: mock-up 1, setting A (the desk), open and story 1, ~20 s",
-   "detail": "Scene-smith's four rounds: persistent layer (bug, AI label, clock, dated ticker),\ntwo-tier lower third, house wipe, push-in, fact panel with timeline; Duarte from\nthe presenters library 0.1.0 driven on the lab canvas. No Math.random, Date or fetch."
-  },
-  {
-   "commit": "bcf7f43",
-   "date_utc": "2026-11-29 12:38",
-   "what": "lab/newsreel-desk: scene.js work in progress (scene-smith still building; not registered in scenes.json)",
-   "detail": ""
-  },
-  {
-   "commit": "772e292",
-   "date_utc": "2026-11-29 12:37",
-   "what": "newsreel: London-wins count started, Faro data rate-limited",
-   "detail": ""
-  },
-  {
-   "commit": "922004e",
-   "date_utc": "2026-11-29 12:37",
-   "what": "newsreel: c.maestro signs off the brief",
-   "detail": ""
-  },
-  {
-   "commit": "6409379",
-   "date_utc": "2026-11-29 12:30",
-   "what": "lab/newsreel-desk: drop the presenters library's demo page (fails the link-preview check)",
-   "detail": ""
-  },
-  {
-   "commit": "d306eb9",
-   "date_utc": "2026-11-29 12:30",
-   "what": "newsreel: design.c's pass 1; brief v0.3; storyboards v0.3 (real outline of Portugal, persistent layer)",
-   "detail": ""
-  },
-  {
-   "commit": "f39aab8",
-   "date_utc": "2026-11-29 12:28",
-   "what": "newsreel: presenters library 0.1.0 copied into the lab (three.js shimmed to the studio's), state updated",
-   "detail": ""
-  },
-  {
-   "commit": "24d3826",
-   "date_utc": "2026-11-29 12:27",
-   "what": "newsreel: script v0.1.1 note",
-   "detail": ""
-  },
-  {
-   "commit": "427f139",
-   "date_utc": "2026-11-29 12:27",
-   "what": "newsreel: script v0.1.1, EuroHPC wording agreed with the journalist",
-   "detail": ""
-  },
-  {
-   "commit": "f0d6354",
-   "date_utc": "2026-11-29 12:26",
-   "what": "newsreel: brief v0.2 and storyboards v0.2 from the journalist's round 1; first script; PrompTugal description draft",
    "detail": ""
   }
  ]
