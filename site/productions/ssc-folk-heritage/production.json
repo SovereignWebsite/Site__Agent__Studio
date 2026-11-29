@@ -17,6 +17,12 @@
    "date": "2026-11-29",
    "status": "building",
    "notes": "First build from treatment v1: three lab scenes (ssc-open, ssc-bena, ssc-fields), vertical, the studio voice labelled, no music. Names not yet checked: a draft for the cell and Dinis only."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "From the v0.1 round (design.c, a critic, two synthetic viewers): full-bleed scenes so every label reaches its designed size; a bridge line to the workshop ('Traditions like these are the music of the North East') and the conservatoire page's own words on the get-involved card; per-scene fixes by the scene-smiths. 83.6 s."
   }
  ],
  "rules": "Cards 1 and 2 only; card 3 is sacred and out. 'Subject to suitable sponsorship' with every workshop mention. No photos, no logos, no people drawn, no AI music. Every Rajbongshi and Mising name checked before anything is shown outside. Nothing is posted.",
@@ -47,5 +53,5 @@
  "owner_feedback": [],
  "pages": [],
  "storyboard": "treatment.md, the script and the storyboard",
- "status_note": "v0.1: first build, voiced, for the cell's frames round. A draft: names not yet checked. Not approved; nothing published."
+ "status_note": "v0.2 being built from the v0.1 round. A draft: names not yet checked. Not approved; nothing published."
 }
