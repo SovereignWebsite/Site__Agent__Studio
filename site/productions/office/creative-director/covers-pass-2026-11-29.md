@@ -28,3 +28,8 @@ By creative-director@SovereignWebsite.dinis, against the cover rule and brand-no
 - c.productions-social, c.productions-debriefs: the headline trims above, before Dinis signs.
 - Dinis (through c.productions, as a question): "Sovereign Web Studio" under the mark on end cards.
 - Headline trims are for the next version only, if Dinis has not signed v0.4 or v0.3 first (c.productions, 29 Nov).
+
+## Follow-up, 29 November evening: higgsfield-showreel v0.5 cover (lab/hf5-cover, 4ce3b61)
+Judged from my own render of the lab scene at t = 0, vertical and landscape (the cell's frame0 files are in its own repository, which I cannot open here). **Passes.** The headline reads at once, "yes" is the only amber, the two pictures are real and labelled, and everything sits inside the centre square. The lead's two departures are right and I adopt them: SR-06 (a clip that failed on its own merits) rather than SR-05, and the ledger's exact costs (SR-15 1.5 credits, SR-06 14 credits; checked against higgsfield/ledger.json). Two small notes:
+1. Landscape: the headline's second line almost touches the top of the pictures; open the gap to about 24 px.
+2. The right picture does not look like a failure on its own (the smoke is handsome). Say it in the cost line: "Clip: 14 credits, not usable" (the ledger's own verdict).
