@@ -23,6 +23,8 @@ export const params = {
   method: 'GET',
   stamps: ['date', 'region', 'service', 'aws4_request'],
   seal: 'Authorization',
+  sealGlyph: true, // the seal's name is drawn as a seal mark on its die, so the stamp names can be big
+  labelEm: 0.5,
   caption: 'Signature Version 4 · WebCrypto · no SDK',
   credLine: 'came from these credentials · not changed',
   services: [
@@ -58,14 +60,14 @@ const doorSlotsP = (n) => { const r = Math.ceil(n / 2), y = (k) => (r - 1) - 2 *
   for (let k = 0; k < r; k++) s.push([1.9, y(k)]); for (let k = r - 1; k >= 1; k--) s.push([-1.9, y(k)]); return s.slice(0, n); };
 const LAYOUT = {
   L: { win: [-11, 0], from: [-9.0, -0.2], exit: [-6.9, 0], st: (i) => [-5.6 + 3.2 * i + (i >= params.stamps.length ? 0.55 : 0), 0], head: [0, 2.27], press: [0, -0.4], rot: 0,
-    label: [0, 3.4], align: 'center', keyOff: [-0.3, 1.12], ring: [21, 0], slots: doorSlotsL, outline: () => ellipse(0, 0, 4.8, 2.3), nameEm: 0.42,
+    label: [0, 3.5], align: 'center', keyOff: [-0.3, 1.12], ring: [21, 0], slots: doorSlotsL, outline: () => ellipse(0, 0, 4.8, 2.3), nameEm: 0.42,
     door: [3.6, 1.6], hover: [12.95, 0], edge: [14.4, 0], wedge: { o: [14.4, 0], d: [-1, 0], len: 1.3, w0: 0.62, w1: 0.98 }, bump: [0, 0.55], aws: true,
-    track: (x) => [x + 0.3, 1.35, 9.4, 5.0], shots: { wide: [5.6, 0.4, 41, 8], leave: [-7.6, 0.4, 9.6, 5.4], row: [1.2, 1.35, 17.1, 5.0], ring: [19.3, 0, 15.2, 6.4] } },
+    track: (x) => [x + 0.3, 1.4, 9.4, 5.2], shots: { wide: [5.6, 0.4, 41, 8], leave: [-7.6, 0.4, 9.6, 5.4], row: [1.0, 1.4, 15.0, 5.2], ring: [19.3, 0, 15.2, 6.4] } },
   P: { win: [0, 13], from: [0, 11.6], exit: [0, 9.6], st: (i) => [0, 6.9 - 2.3 * i], head: [2.66, 0], press: [-0.32, 0], rot: -Math.PI / 2,
     label: [3.7, 0], align: 'left', keyOff: [1.6, 0.3], ring: [0, -13], slots: doorSlotsP, outline: () => rrect(0, 0, 3.8, 4.0, 0.9), nameEm: 0.4,
     door: [3.4, 1.6], hover: [-1.9, -9.3], edge: [-1.9, -10.2], wedge: { o: [-1.9, -10.2], d: [0, 1], len: 1.3, w0: 1.05, w1: 1.45 }, bump: [-0.45, 0], aws: false,
-    track: () => [2.65, 2.35, 8.4, 11.6], // portrait is width-bound: the whole column is already as big as it gets
-    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 11.0, 8.4, 7.4], row: [2.65, 2.35, 8.4, 11.6], ring: [0, -12.2, 7.8, 7.6] } },
+    track: () => [2.95, 2.35, 8.8, 11.6], // portrait is width-bound: the whole column is already as big as it gets
+    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 11.0, 8.4, 7.4], row: [2.95, 2.35, 8.8, 11.6], ring: [0, -12.2, 7.8, 7.6] } },
 };
 const FOCUS = { wide: { win: 1, env: 1, row: 1, ring: 1, path: 1 }, leave: { win: 1, env: 1 }, row: { env: 1, row: 1 }, ring: { ring: 1, env: 1, path: 1 } };
 const TAGS = ['win', 'env', 'row', 'ring', 'path'];
@@ -164,9 +166,10 @@ export async function create({ canvas, THREE, reduced }) {
     const stations = P.stamps.map((name, i) => { const s = Lo.st(i), hp = add(s, Lo.head), g = group(); g.position.set(hp[0], hp[1], 0); g.rotation.z = Lo.rot;
       const parts = [fill(g, rrect(0, 0, 1.4, 0.42, 0.08), { ...ro, color: NAVY, layer: 2 }), stroke(g, rrect(0, 0, 1.4, 0.42, 0.08), { ...ro, layer: 2 }),
         stroke(g, rrect(0, 0.36, 0.26, 0.3, 0.04), { ...ro, layer: 2 }), fill(g, rrect(0, 0.68, 0.75, 0.34, 0.15), { ...ro, color: NAVY, layer: 2 }), stroke(g, rrect(0, 0.68, 0.75, 0.34, 0.15), { ...ro, layer: 2 })];
-      const lp = add(s, Lo.label); return { g, hp, parts, label: text(world, name, 0.4, lp[0], lp[1], { ...ro, align: Lo.align, mono: true }) }; });
+      const lp = add(s, Lo.label); return { g, hp, parts, label: text(world, name, P.labelEm, lp[0], lp[1], { ...ro, align: Lo.align, mono: true }) }; });
     const ss = Lo.st(NS), sh = add(ss, Lo.head), slp = add(ss, Lo.label);
-    const die = stroke(world, circle(sh[0], sh[1], 0.44, 48), { ...ro, a: 0.5 }), sealLabel = text(world, P.seal, 0.4, slp[0], slp[1], { ...ro, align: Lo.align, mono: true });
+    const die = stroke(world, circle(sh[0], sh[1], 0.44, 48), { ...ro, a: 0.5 }), sealLabel = P.sealGlyph ? stroke(world, [[sh[0] - 0.2, sh[1]], [sh[0] - 0.05, sh[1] - 0.16], [sh[0] + 0.22, sh[1] + 0.17]], { ...ro, closed: false, k: 1.5 })
+      : text(world, P.seal, P.labelEm, slp[0], slp[1], { ...ro, align: Lo.align, mono: true });
     const arrows = []; for (let i = 0; i < NS; i++) { const a = add(Lo.st(i), Lo.head), b = add(Lo.st(i + 1), Lo.head), horiz = o === 'L';
       const gap0 = 0.82, gap1 = i === NS - 1 ? 0.48 : 0.82, d = horiz ? [1, 0] : [0, -1], p0 = [a[0] + d[0] * gap0, a[1] + d[1] * gap0], p1 = [b[0] - d[0] * gap1, b[1] - d[1] * gap1];
       const n = [-d[1], d[0]], hb = [p1[0] - d[0] * 0.16, p1[1] - d[1] * 0.16];
