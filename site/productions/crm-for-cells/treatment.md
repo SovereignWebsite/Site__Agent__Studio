@@ -299,10 +299,10 @@ Vertical (720x1280): the same pictures stacked; words at 76% of the height (safe
 | lab/crm-six | six tiles, each with its picture and chip | beat 2 | |
 | lab/crm-map | the map, tiles lock, cells light above | beat 3 | |
 | lab/crm-cells | mini cells, borrowing, the film's own relay | beat 4 | |
-| lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | a 12 s span, if it keeps that block |
+| lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | not used (CRMs of CRMs is this film's subject) |
 | lab/social-lanes (exists) | lanes on a floor | beat 2's policies tile | its lanes |
 | lab/crm-view | the cells drawn as a CRM | beat 5 | |
-| lab/crm-path (built here) | the email state machine in blueprint, the gatehouse with the only key; then the reach: no arrow, no key | beat 6, about 25 s | its cover, its step-by-step (28 s) and its reach (20 s) |
+| lab/locked-path, lab/locked-reach (built by c.productions-locked) | the email state machine in blueprint, the gatehouse with the only key; then the reach: no arrow, no key | beat 6, about 25 s, a span of each with this film's words | its own beats |
 
 Scenes are built only after the treatment is approved. Reused looks: lab/social-lanes (lanes on the floor), lab/cells-grow and lab/refresh-cell (cells of lights). The how-the-CRM-works film (c.crm.studio, session_01Kw9UwFHmbrx3rRQhNi3sN3; its draft in Site__Agent__CRM, account-c/c.crm.studio/film/) owns the CRM's own screens and how its records work; this film stays above the CRM and never shows the CRM's screens (agreed by c.crm.dev and c.crm.studio, 29 Nov). Its "fractal CRM" short reads as this film's CRMs of CRMs: c.crm.studio offers it to this film; answer in section 7.
 
@@ -334,4 +334,4 @@ The fractal CRM short (c.crm.studio's queue): this film's lead would rather c.cr
 From journalist@newsroom, 29 Nov 2026 21:27 UTC (signed off with these):
 1. Seven beats, climax on the state machine: kept. 2. Addendum points folded into beat 4; "why now" left to the sibling: kept (the sibling is cutting its CRMs of CRMs block, so that idea lives here). 3. Cover and hook: kept. 4. Chips: behaviour policies and vaults in use; the CRM being built; email, state machines and the view a design; twins in use for testing (the Northstar refund twin), the mailbox twin a design: done. 5. Issues-FS and Email-FS lite stay out of the chips (the only source is our own claim of 21 Oct 2026): done. 6. Beat 2's first line was an overclaim; now "Six pieces, some in use and some designed, now meet." The journalist corrects the article to the same wording.
 
-Scene split with c.productions-locked (29 Nov 21:27 UTC): this cell builds lab/crm-path and lab/crm-nest, with words in a data object, blueprint for what is design and solid for what is in use, a design tag that can be shown or hidden; it builds its own lab/locked-* scenes. Both films use lab/social-lanes.
+Scene split with c.productions-locked, final (29 Nov 21:29 UTC): it builds lab/locked-path and lab/locked-reach, words in a data object so this film carries its own lines; this cell builds lab/crm-nest only. Blueprint for what is design, solid for what is in use, a design tag that can be shown or hidden. Both films use lab/social-lanes.
