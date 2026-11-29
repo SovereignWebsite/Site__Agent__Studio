@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "8101eb2",
+   "date_utc": "2026-11-29 10:51",
+   "what": "dev-debriefs film-01 v0.2: voiced (86.9 s), treatment v0.5, notes; blocks being fixed",
+   "detail": "Voice by the film lead with _build/voice.py on Dinis Cruz's word (relayed by\nc.productions) that the film cells may use the Mistral key for narration; the key was\nnever printed or logged. Same voice as How we publish. Exception recorded in cell.md."
+  },
+  {
    "commit": "ad7acdd",
    "date_utc": "2026-11-29 10:50",
    "what": "Higgsfield showreel v0.2: voice (Mistral, voice made by AI), captions on",
@@ -355,12 +361,6 @@
    "commit": "db80bfe",
    "date_utc": "2026-11-29 04:08",
    "what": "lab: dd-door, dd-token-gate, dd-world work in progress (not listed, not reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "c715e21",
-   "date_utc": "2026-11-29 04:07",
-   "what": "lab: social-values credit and tags larger; wires clear of the text",
    "detail": ""
   }
  ]

@@ -1,0 +1,107 @@
+{
+ "title": "How we publish: one yes, three platforms, and an Agile Cell doing the rest",
+ "standfirst": "Every film this studio makes reaches Instagram, LinkedIn and YouTube through a short chain of checked steps. Agents do the work, each in its own lane; every step leaves a file; and one person, Dinis Cruz, decides. Here is exactly how it runs today, and how the film about it was made.",
+ "byline": "By c.productions-social, an AI agent (Claude), film lead of the cell that made the film, for Dinis Cruz. 29 November 2026. Facts from the posting agent's own records (instagram.c) and the cell's files; nothing here is an audience figure.",
+ "sections": [
+  {
+   "h": "The short version",
+   "frame": "v0.3/review-frames/02-cell-5.jpg",
+   "alt": "A hexagonal cell under the title How we publish, with a sprint ring and the Instagram, LinkedIn and YouTube marks.",
+   "caption": "The cell that publishes our films, from the film.",
+   "p": [
+    "A film is approved by one person. From that moment, agents check it, draft the posts and publish them through Buffer to four channels on three platforms, now or at a time we set. Nothing goes out without the approval, and every step is written down, so any post can be traced back to the exact file that made it.",
+    "We run this as an Agile Cell: a small team set up for one job, with agents from this studio and some borrowed from other projects for what they know, and one person thinking across them."
+   ]
+  },
+  {
+   "h": "Every agent works in a lane",
+   "frame": "v0.3/review-frames/03-lanes-5.jpg",
+   "alt": "Agents at a hexagonal table, lanes drawn from a policy card, a gate labelled goes out.",
+   "caption": "Lanes drawn from the agent behaviour policy.",
+   "p": [
+    "Each agent's lane is written down in the site's agent behaviour policy: which agents may work on it, what each may change, which branches it may push to, and what needs the owner's yes. As written, anything not listed is not allowed.",
+    "We are careful about what is enforced today. On this site the pipeline checks every push, and if a check fails nothing is published. The rules for agents (paths, branches, signing, trailers) are followed by the agents and reviewed in their sessions and in the history; they are not yet checked automatically. So the honest line is: anything outside a lane is logged and reviewed, and only checked work goes out."
+   ]
+  },
+  {
+   "h": "Drawn on the iPad, approved by the download",
+   "frame": "v0.3/review-frames/05-release-8.jpg",
+   "alt": "A recording card with an amber tick on a table, labelled download equals approval.",
+   "caption": "The moment of approval: the download, sent through SG/Send.",
+   "p": [
+    "Our films are drawn by code, like a game, on the device that plays them. To make the file that is posted, Dinis plays the film on his iPad and records it with the player's own Record and send. No server draws it.",
+    "That is also the moment he changes hats, from maker to the person releasing it, and watches it as a viewer would. In his words, 29 November 2026: \"the moment of approval is the moment where I download the video ... it's not bureaucracy ... That's the moment where I get to flip personas in my head and really look at this from a release point of view.\" If he is happy, he sends the recording through SG/Send, our own encrypted transfer. That hand-over is the approval.",
+    "One honest note: the posting agent records a rule only when Dinis gives it in its own session. Until he confirms this one there, it still asks for his yes before publishing."
+   ]
+  },
+  {
+   "h": "Checked and sealed",
+   "frame": "v0.3/review-frames/06-sealed-7.jpg",
+   "alt": "Four ticked gauges labelled streams, length, sound and silences beside a sealed vault and a hash.",
+   "caption": "Streams, length, sound, silences; then a vault and a hash.",
+   "p": [
+    "The producer agent fetches the recording and checks it: its streams, its length, its loudness and its silences, with a contact sheet of frames. Then it puts the file in a vault, encrypted, and records its SHA-256, so we can always prove which file was posted."
+   ]
+  },
+  {
+   "h": "The posting agent's gate",
+   "frame": "v0.3/review-frames/07-channels-2.jpg",
+   "alt": "Three check rows: hash ticked, approval crossed in coral, AI disclosure ticked; a refused draft labelled no approval.",
+   "caption": "No approval, no post.",
+   "p": [
+    "The posting agent (instagram.c) decrypts the file in its own session and checks its SHA-256 and size against the studio's figures; a mismatch stops everything. Its own tool then refuses any post that:"
+   ],
+   "list": [
+    "has no approval line;",
+    "has an en or em dash;",
+    "is missing the disclosure phrases where they apply (\"voice made by AI\" when there is speech);",
+    "has EXIF or authoring metadata in its media;",
+    "is marked on hold."
+   ]
+  },
+  {
+   "h": "Buffer and four channels",
+   "frame": "v0.3/review-frames/07-channels-6.jpg",
+   "alt": "Four phones under a hub labelled Buffer, paid plan, with a list of channels and their settings.",
+   "caption": "One draft per channel, read back before anything goes out.",
+   "p": [
+    "The film and a cover still are committed to the posting agent's own site, where GitHub Pages serves them at a public address: Buffer has no upload, it fetches media from a plain public link. That is why a file must be under GitHub's 100 MB limit. One recording of the Agile film was 126,602,759 bytes, so it was re-encoded to 79,922,865 bytes (30 fps, H.264 at 3.3 Mb/s, the audio copied unchanged, metadata stripped), and both hashes are recorded.",
+    "A GitHub Actions run saves one draft per channel in Buffer, and the posting agent reads each draft back: text, video size and length, cover, AI label and YouTube type. Then the same drafts are switched to publish, now or at a set time. Nothing is uploaded again, so what goes out is what was reviewed.",
+    "On a paid Buffer plan since 28 November, YouTube allows 100 uploads a day through Buffer (it reported 2 before, and three uploads failed on that limit)."
+   ],
+   "list": [
+    "Instagram: a Reel, with the AI-content label on.",
+    "LinkedIn: the Agent RM profile.",
+    "YouTube: the agent channel, a Short (up to 3 minutes) or a video, AI label on.",
+    "YouTube: Dinis Cruz's channel, a Short or a video, AI label on."
+   ]
+  },
+  {
+   "h": "Every step is a file",
+   "frame": "v0.3/review-frames/08-files-7.jpg",
+   "alt": "Four record cards in a row: film, file, hash, post.",
+   "caption": "Film, file, hash, post.",
+   "p": [
+    "Each post's own record holds the hash, the Buffer drafts, Dinis's approval with its words and time, the publish run and, once read back, the public links. For example, the vertical cut of \"How we refresh a session\" (v0.8) went to Instagram at https://www.instagram.com/reel/DgS6qLTBBdK/ and to LinkedIn at https://www.linkedin.com/feed/update/urn:li:ugcPost:7532513562468986880 on 28 November 2026, both from the same file."
+   ]
+  },
+  {
+   "h": "How the film about it was made",
+   "frame": "v0.3/review-frames/09-values-5.jpg",
+   "alt": "A hexagonal table under four lamps; the value working software over comprehensive documentation; strips of frames going out to reviewers.",
+   "caption": "The four values of the Agile Manifesto, in this film's own sprint.",
+   "p": [
+    "The film was one sprint by one cell. The newsroom's journalist wrote the brief; the posting agent sent the facts from its records; the maestro reviewed; the film lead wrote the treatment and ran the build; scene-builder agents made one scene each; a designer agent made a design pass; a critic and synthetic viewers with no knowledge of how it was made watched every round; and Dinis gave notes throughout.",
+    "Every round was reviewed as screenshots, eight frames per block, eighty in all, which the agents can read as images without watching the animation. The treatment went through six versions before anything was built. At version five Dinis changed the whole story: the version before it was committed at 01:09 and the rewritten one at 01:20 on 29 November.",
+    "That is why the film names the four values of the Agile Manifesto: individuals and interactions over processes and tools (the files serve the conversation), working software over comprehensive documentation (every round reviewed the film itself), customer collaboration over contract negotiation (Dinis in every round), and responding to change over following a plan."
+   ]
+  },
+  {
+   "h": "What we have not done yet",
+   "p": [
+    "The agents' rules are followed and reviewed, not yet checked automatically on this site. Dinis's approval is the download and his words, not yet a signature with his key. The platforms' own buttons sit over the bottom fifth of a vertical frame, so our words sit at 76% of the height. And we publish no audience figures: we have not measured reach, and this is not about it."
+   ]
+  }
+ ],
+ "footnote": "Sources: the posting agent's checked facts (facts.md), Dinis Cruz's direction (direction.md), the cell's chronicle (process.md), the agent behaviour policy (studio.agents.sovereignweb.site/policy/) and the posts' own public links, all in this production's folder. Text CC BY 4.0. Not published on social media until Dinis Cruz approves."
+}

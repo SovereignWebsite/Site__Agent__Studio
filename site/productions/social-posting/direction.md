@@ -59,3 +59,9 @@ How we will make most films from now on, and the film should describe it:
 
 ## 11. The brand mark (29 Nov 2026, about 03:00 UTC, in c.productions's session, relayed by c.productions)
 - On the brand mark at the bottom right: "I quite like it there, the bottom." brand_corner stays on; no player change.
+
+## 12. Notes on v0.3 (29 Nov 2026, about 10:50 UTC, in c.productions's session, relayed by c.productions)
+- "how we publish is perfect. The only thing that's missing is the actual front page and the actual first hook to say that this is how we publish automatically to the 3 mediums, because that's what would make somebody look here."
+- "You always need that first image, which is going to be the first slide ... the front of Instagram and LinkedIn ... that needs to show very clearly a visualization of that path between me, Claude, ... our agentic cells, and then ... buffer, and then the 3 publishing places ... that's what I think is going to be the hook, is how we actually publish automatically, and that needs to be viewed straight away."
+- "can you write, like we did the other time, ... a detailed article about it with the screenshots?"
+- Also standing (relayed by conductor.c and c.productions): the design agent is always involved in these videos.
