@@ -1,0 +1,333 @@
+// The frame of "One string, many fields": the cover at the start, then the workshop, the call to get involved and the
+// credits at the end. One amber string runs through all of it. On the cover it trembles across the night sky above a
+// river plain (a silver bend, rows of green fields, a thread of light sung across them). For the workshop seven points
+// of light lift off the string in a loose arc and drift into one bright point, Guwahati, while the string is drawn down
+// to it and the thread rises into it from the fields. To get involved the string straightens into a line, the seven
+// points ride it as beads, and it leads to the address. The credits sit calmly between the string and the fields.
+// Everything is laid out in pixels under an orthographic camera, one layout per orientation.
+// A lab scene component (see ../harness.js for the contract). render(t) is a pure function of t. Apache-2.0. By c.productions.
+export const meta = {
+  id: 'ssc-open',
+  title: 'One string, many fields: the frame',
+  beat: 'The cover, then the frame closes: seven lights lift off the one string and gather at Guwahati, the string becomes the line to the address, and the credits rest between string and fields.',
+  seconds: 30,
+  sources: [
+    { claim: 'The second Seven Sisters International Music Workshop, Guwahati, Monday 31 May to Saturday 5 June 2027; both 2027 events subject to suitable sponsorship; ways to help',
+      url: 'https://sevensistersconservatoire.org/get-involved/', title: '2027 Events & Collaboration', publisher: 'Seven Sisters Conservatoire' },
+  ],
+};
+
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const C = { ink: '#f6efe0', amber: '#ffc857', green: '#8fcf7a', silver: '#cfd8e3', rose: '#f2a07b' };
+const V = { amber: [1.0, 0.784, 0.341], rose: [0.949, 0.627, 0.482], silver: [0.812, 0.847, 0.89], green: [0.561, 0.812, 0.478], ink: [0.965, 0.937, 0.878] };
+
+// The words, exactly, in one place. A run is [text, colour, weight]; a paragraph is a list of runs.
+const W = {
+  head: [[['One ', C.ink], ['string,', C.amber]], [['many ', C.ink], ['fields', C.green]]],
+  sub: 'Two folk traditions of Assam',
+  title: ['Seven Sisters', 'International Music Workshop'],
+  date: 'Guwahati · 31 May to 5 June 2027',
+  place: 'Guwahati',
+  spons: 'Subject to suitable sponsorship',
+  addr: ['sevensistersconservatoire.org', '/get-involved'],
+  roles: ['Sponsors', 'Venues', 'Artists', 'Broadcasters', 'Educators', 'Volunteers'],
+  credits: [
+    [['Kushan Gaan:', C.amber, 700], [' Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam)', C.ink, 500]],
+    [['Oi Nitom:', C.green, 700], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 500]],
+    [['Sources:', C.silver, 700], [' Wikipedia · A. Barua (2015) · The Sentinel (2024) · sevensistersconservatoire.org', C.ink, 500]],
+    [['Drawn in code · Voice made by AI · Not an official conservatoire film', 'rgba(246, 239, 224, 0.82)', 500]],
+  ],
+};
+
+// When things happen (seconds from the scene's start).
+const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, involve: 16, credits: 24, end: 30 };
+
+// Layouts in pixels. port keeps the bottom 26% clear of words and action until the credits; land keeps the bottom 20%.
+const LAY = {
+  port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
+    str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
+    thread: [[34, 905], [360, 700], [690, 878]], threadB: [[700, 930], [560, 800], [360, 640]],
+    title: [[360, 150, 56], [360, 210, 38]], date: [360, 268, 34], strW: 352, gw: [360, 640], place: [360, 698, 34], spons: [360, 828, 36],
+    arc: { x0: 92, x1: 628, y: 492, lift: 92 },
+    line: { y: 532, x0: 70, x1: 650 }, addr: [[360, 612], [360, 670], 46, 640], roles: [[360, 770], [360, 812], 30, 640],
+    cred: { top: 300, w: 616, px: 30, gap: 34 }, credStr: 150 },
+  land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
+    str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
+    thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 470], [640, 392]],
+    title: [[640, 64, 46], null], date: [640, 118, 32], strW: 186, gw: [640, 392], place: [640, 442, 34], spons: [640, 516, 36],
+    arc: { x0: 250, x1: 1030, y: 300, lift: 70 },
+    line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 30, 1120],
+    cred: { top: 132, w: 1080, px: 29, gap: 26 }, credStr: 70 },
+};
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const s5 = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const L2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const win = (t, a, b, fi = 0.6, fo = 0.5) => Math.min(sstep((t - a) / fi), 1 - sstep((t - (b - fo)) / fo)); // fade in at a, out by b
+function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const bez = (a, c, b, u) => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; };
+
+export async function create({ canvas, THREE, reduced }) {
+  const rnd = prng(31052027);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1); renderer.setClearColor(0x0e1030, 1);
+  const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 720, 0, -1280, -10, 10);
+  const disposables = [], keep = (x) => { disposables.push(x); return x; };
+  const unit = keep(new THREE.PlaneGeometry(1, 1));
+
+  // ---- the backdrop: night sky, a rose glow on the horizon, the river plain in perspective ----
+  const bgU = { uRes: { value: new THREE.Vector2(720, 1280) }, uT: { value: 0 }, uHor: { value: 742 }, uF: { value: 600 }, uCx: { value: 360 },
+    uPlain: { value: 1 }, uGlow: { value: 1 } };
+  const bg = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false,
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `precision highp float; uniform vec2 uRes; uniform float uT, uHor, uF, uCx, uPlain, uGlow;
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float riverX(float z){ return 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05; }
+      void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+        vec3 ind0 = vec3(0.055, 0.063, 0.188), ind1 = vec3(0.102, 0.122, 0.29), rose = vec3(0.949, 0.627, 0.482);
+        float k = clamp(p.y / uHor, 0.0, 1.0);
+        vec3 col = mix(ind0, ind1, pow(k, 1.6));
+        float gl = exp(-pow((uHor - p.y) / (uRes.y * 0.075), 2.0));
+        col += rose * gl * 0.20 * uGlow + vec3(0.30, 0.25, 0.42) * pow(k, 6.0) * 0.12;
+        float dy = p.y - uHor;
+        if (dy > 0.0) {
+          float z = uF / dy, wx = (p.x - uCx) * z / uF;
+          // fields: plots in rows, each its own green, crop rows across or along, dark bunds between
+          vec2 g = vec2(wx / 0.95, z / 0.62); g.x += floor(g.y) * 0.37;
+          vec2 id = floor(g), f = fract(g); float hsh = h21(id);
+          vec3 green = vec3(0.561, 0.812, 0.478) * (0.42 + 0.42 * hsh) + vec3(0.06, 0.05, 0.0) * step(0.8, h21(id + 7.0));
+          float rowsA = sin(z * 26.0) * 0.5 + 0.5, rowsB = sin(wx * 34.0) * 0.5 + 0.5;
+          float rows = mix(rowsA, rowsB, step(0.55, h21(id + 3.0)));
+          float fw = fwidth(z * 26.0) + fwidth(wx * 34.0);
+          rows = mix(rows, 0.5, clamp(fw * 0.6, 0.0, 1.0));
+          green *= 0.82 + 0.28 * rows;
+          vec2 e = min(f, 1.0 - f); float bw = fwidth(g.x) + fwidth(g.y);
+          float bund = smoothstep(bw * 1.4 + 0.012, 0.012, min(e.x, e.y));
+          green = mix(green, vec3(0.05, 0.08, 0.10), bund * 0.75 * (1.0 - clamp(bw * 2.0, 0.0, 1.0)));
+          // the river: a silver bend coming toward us, ripples drifting slowly
+          float rx = riverX(z), dr = abs(wx - rx) - 0.21, aw = fwidth(dr) * 1.2 + 1e-4;
+          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.05, 0.0, abs(dr)) * (1.0 - water);
+          float rip = pow(0.5 + 0.5 * sin(z * 15.0 + (wx - rx) * 5.0 - uT * 0.9), 6.0) * (1.0 - clamp(fwidth(z * 15.0), 0.0, 1.0));
+          vec3 silver = vec3(0.812, 0.847, 0.89) * (0.62 + 0.25 * rip) + rose * 0.10 * exp(-z * 0.08);
+          vec3 ground = mix(green, silver, water);
+          ground = mix(ground, vec3(0.04, 0.06, 0.09), bank * 0.6);
+          // haze toward the horizon, a little darkness close by
+          float haze = 1.0 - exp(-z * 0.075);
+          vec3 hz = mix(ind1, rose * 0.55 + ind1 * 0.5, 0.45 * uGlow);
+          ground = mix(ground, hz, haze);
+          ground *= mix(0.78, 1.0, smoothstep(1.0, 3.0, z));
+          col = mix(col, mix(ind1 * 0.9, ground, uPlain), smoothstep(0.0, 1.5, dy));
+        }
+        vec2 c = (p / uRes - 0.5) * vec2(uRes.x / max(uRes.x, uRes.y), uRes.y / max(uRes.x, uRes.y)) * 1.7;
+        col *= 1.0 - 0.38 * smoothstep(0.35, 0.95, length(c));
+        col += (h21(p + 0.37) - 0.5) * 2.5 / 255.0;
+        gl_FragColor = vec4(col, 1.0); }` })));
+  bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
+
+  // ---- ribbons: the string and the threads, as soft lines drawn along a polyline ----
+  const ribbon = (n, col, order) => {
+    const pos = new Float32Array(n * 2 * 3), uv = new Float32Array(n * 2 * 2), idx = [];
+    for (let i = 0; i < n; i++) { uv[i * 4] = i / (n - 1); uv[i * 4 + 1] = 0; uv[i * 4 + 2] = i / (n - 1); uv[i * 4 + 3] = 1; if (i < n - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+    const geo = keep(new THREE.BufferGeometry()); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const u = { uW: { value: 30 }, uCore: { value: 1.6 }, uCol: { value: new THREE.Vector3(...col) }, uI: { value: 1 }, uGlowI: { value: 0.5 }, uA: { value: 0 }, uB: { value: 1 }, uPulse: { value: -1 }, uL: { value: 100 }, uBlur: { value: 0 } };
+    const m = new THREE.Mesh(geo, keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'attribute float aBlur; varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `precision highp float; varying vec2 vUv; uniform float uW, uCore, uI, uGlowI, uA, uB, uPulse, uL, uBlur; uniform vec3 uCol;
+        void main(){ float s = vUv.x, across = abs(vUv.y - 0.5) * 2.0 * uW;
+          float env = sin(3.14159 * s); float core = uCore + uBlur * env;
+          float cr = smoothstep(core + 1.0, core - 0.6, across) * (uCore + 0.6) / (core + 0.6);
+          float glow = exp(-across / (5.0 + uBlur * env * 0.6)) * uGlowI + exp(-across / 16.0) * uGlowI * 0.35;
+          float vis = smoothstep(uA - 0.004, uA + 0.004, s) * smoothstep(uB + 0.004, uB - 0.004, s);
+          float head = uPulse < 0.0 ? 0.0 : exp(-abs(s - uPulse) * uL / 26.0);
+          vec3 c = uCol * (cr + glow) * uI + vec3(1.0) * cr * 0.25 * uI + (uCol + 0.6) * head * (cr * 1.4 + glow * 1.6) * uI;
+          gl_FragColor = vec4(c * vis, 1.0); }` })));
+    m.frustumCulled = false; m.renderOrder = order; scene.add(m);
+    return { m, u, set(P, wd) { // P: [[x, y], ...] in pixels, n of them
+      u.uW.value = wd; let len = 0;
+      for (let i = 0; i < n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+        const nx = -dy * wd, ny = dx * wd, o = i * 6; pos[o] = P[i][0] + nx; pos[o + 1] = -(P[i][1] + ny); pos[o + 3] = P[i][0] - nx; pos[o + 4] = -(P[i][1] - ny);
+        if (i) len += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); }
+      u.uL.value = len; geo.attributes.position.needsUpdate = true; } };
+  };
+  const NS = 140, NT = 72;
+  const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.rose, 2), thrB = ribbon(NT, V.rose, 2);
+
+  // ---- points: stars, the seven lights, Guwahati, the ends of the threads ----
+  const NSTAR = 150, NP = NSTAR + 7 + 1 + 4;
+  const pPos = new Float32Array(NP * 3), pSize = new Float32Array(NP), pCol = new Float32Array(NP * 3), pI = new Float32Array(NP), pCore = new Float32Array(NP);
+  const pGeo = keep(new THREE.BufferGeometry());
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1)); pGeo.setAttribute('aCol', new THREE.BufferAttribute(pCol, 3));
+  pGeo.setAttribute('aI', new THREE.BufferAttribute(pI, 1)); pGeo.setAttribute('aCore', new THREE.BufferAttribute(pCore, 1));
+  const pts = new THREE.Points(pGeo, keep(new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aSize, aI, aCore; attribute vec3 aCol; varying vec3 vCol; varying float vI, vSize, vCore;
+      void main(){ vCol = aCol; vI = aI; vSize = aSize; vCore = aCore; gl_PointSize = aSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `precision highp float; varying vec3 vCol; varying float vI, vSize, vCore;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float r = length(c) * vSize, d = r - vCore;
+        float core = smoothstep(0.9, -0.9, d), halo = exp(-max(d, 0.0) / (vCore * 0.9 + 2.5)) * 0.55 + exp(-max(d, 0.0) / (vSize * 0.16)) * 0.18;
+        float edge = 1.0 - smoothstep(0.38, 0.5, length(c));
+        vec3 col = vCol * (core + halo) + vec3(1.0) * core * 0.45;
+        gl_FragColor = vec4(col * vI * edge, 1.0); }` })));
+  pts.frustumCulled = false; pts.renderOrder = 4; scene.add(pts);
+  const setP = (i, x, y, size, core, col, I) => { pPos[i * 3] = x; pPos[i * 3 + 1] = -y; pSize[i] = size; pCore[i] = core; pCol[i * 3] = col[0]; pCol[i * 3 + 1] = col[1]; pCol[i * 3 + 2] = col[2]; pI[i] = I; };
+  const stars = []; for (let i = 0; i < NSTAR; i++) stars.push({ u: rnd(), v: Math.pow(rnd(), 1.3), s: 0.6 + rnd() * 1.1, ph: rnd() * 6.28, sp: 0.4 + rnd() * 0.9, b: 0.25 + rnd() * 0.5 });
+  const SEVEN_T = [V.ink, V.amber, V.silver, V.rose, V.ink, V.green, V.amber].map((c) => c.map((v, i) => lerp(v, V.ink[i], 0.45)));
+  const seven = []; for (let i = 0; i < 7; i++) seven.push({ jx: (rnd() - 0.5) * 34, jy: (rnd() - 0.5) * 40, ph: rnd() * 6.28, delay: rnd() * 0.5 });
+
+  // ---- words: canvas textures on planes, drawn at twice the size ----
+  const meas = document.createElement('canvas').getContext('2d');
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
+    const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
+  const flat = (tx, order) => { const m = new THREE.Mesh(unit, keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false })));
+    m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };
+  const font = (px, wt) => `${wt} ${px * 2}px ${FONT}`;
+  // lines: [[ [text, colour, weight?], ... ], ...]; drawn centred, with a soft dark shadow for contrast
+  const block = (lines, px, wt = 600, lh = 1.28, align = 'center', pill = null) => {
+    const widths = lines.map((runs) => runs.reduce((s, r) => { meas.font = font(px, r[2] || wt); return s + meas.measureText(r[0]).width; }, 0));
+    const padX = pill ? px * 0.9 : px * 0.6, padY = pill ? px * 0.42 : px * 0.5;
+    const cw = Math.ceil(Math.max(...widths) + padX * 4), ch = Math.ceil(lines.length * px * 2 * lh + padY * 4);
+    const m = flat(tex(cw, ch, (g, w, h) => {
+      if (pill) { g.fillStyle = 'rgba(14, 16, 48, 0.86)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, (h - 6) / 2); g.fill(); g.strokeStyle = pill; g.lineWidth = 3; g.stroke(); }
+      g.textBaseline = 'middle';
+      lines.forEach((runs, li) => { let x = align === 'center' ? (w - widths[li]) / 2 : padX * 2; const y = padY * 2 + (li + 0.5) * px * 2 * lh + px * 0.1;
+        for (const r of runs) { g.font = font(px, r[2] || wt); g.shadowColor = 'rgba(6, 8, 26, 0.85)'; g.shadowBlur = pill ? 0 : px * 0.5; g.fillStyle = r[1]; g.fillText(r[0], x, y); x += g.measureText(r[0]).width; } });
+    }), 9);
+    m.scale.set(cw / 2, ch / 2, 1); m.userData = { w: cw / 2, h: ch / 2 }; return m;
+  };
+  // wrap a paragraph of runs into lines no wider than maxW (pixels at 1x)
+  const wrap = (runs, px, maxW, wt = 500) => {
+    const words = []; for (const r of runs) r[0].split(/(?<= )/).forEach((s) => s && words.push([s, r[1], r[2] || wt]));
+    const lines = []; let cur = [], cw = 0;
+    for (const wd of words) { meas.font = font(px, wd[2]); const ww = meas.measureText(wd[0]).width / 2, wtrim = meas.measureText(wd[0].trimEnd()).width / 2;
+      if (cur.length && cw + wtrim > maxW) { lines.push(cur); cur = []; cw = 0; if (wd[0].trim() === '') continue; }
+      if (!cur.length) wd[0] = wd[0].trimStart();
+      cur.push(wd); meas.font = font(px, wd[2]); cw += meas.measureText(wd[0]).width / 2; }
+    if (cur.length) lines.push(cur);
+    return lines.map((ln) => { const last = ln[ln.length - 1]; last[0] = last[0].trimEnd(); return ln; });
+  };
+  const fit = (text, px, wt, maxW) => { meas.font = font(px, wt); const w = meas.measureText(text).width / 2; return w > maxW ? Math.floor(px * maxW / w) : px; };
+
+  const words = {};
+  for (const k of ['port', 'land']) {
+    const L = LAY[k], o = {};
+    o.head = W.head.map((runs) => block([runs.map((r) => [r[0], r[1], 700])], L.head[2], 700, 1.15));
+    o.sub = block([[[W.sub, 'rgba(246, 239, 224, 0.9)']]], L.sub[2], 500);
+    o.title = L.title[1] ? [block([[[W.title[0], C.ink]]], L.title[0][2], 700, 1.15), block([[[W.title[1], C.ink]]], L.title[1][2], 600, 1.15)]
+      : [block([[[W.title.join(' '), C.ink]]], L.title[0][2], 700, 1.15)];
+    o.date = block([[[W.date.split(' · ')[0], C.amber, 700], [' · ' + W.date.split(' · ')[1], C.ink, 600]]], L.date[2], 600);
+    o.place = block([[[W.place, C.amber]]], L.place[2], 700);
+    o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600, 1.2, 'center', 'rgba(242, 160, 123, 0.9)');
+    if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 700, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 700, 1.1), block([[[W.addr[1], C.amber]]], px, 700, 1.1)]; }
+    else { const s = W.addr.join(''), px = fit(s, L.addr[2], 700, L.addr[3]); o.addr = [block([[[W.addr[0], C.ink, 700], [W.addr[1], C.amber, 700]]], px, 700, 1.1)]; }
+    const sep = ['  ·  ', 'rgba(242, 160, 123, 0.95)', 500];
+    const rolesRuns = (list) => list.flatMap((r, i) => (i ? [sep, [r, C.ink, 500]] : [[r, C.ink, 500]]));
+    o.roles = L.roles[1] ? [block([rolesRuns(W.roles.slice(0, 3))], L.roles[2], 500), block([rolesRuns(W.roles.slice(3))], L.roles[2], 500)]
+      : [block([rolesRuns(W.roles)], L.roles[2], 500)];
+    o.cred = W.credits.map((runs) => { const lines = wrap(runs, L.cred.px, L.cred.w); const m = block(lines, L.cred.px, 500, 1.3); m.userData.lines = lines.length; return m; });
+    words[k] = o;
+  }
+  const allWords = (o) => [...o.head, o.sub, ...o.title, o.date, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
+  const show = (m, x, y, a, dy = 0) => { m.visible = a > 0.003; m.position.set(x, -(y + dy * (1 - a)), 0); m.material.opacity = a; };
+
+  // ---- the frame at time t ----
+  function render(time, w, h) {
+    if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false); renderer.setViewport(0, 0, w, h);
+    const t = reduced ? 0 : clamp(time, 0, meta.seconds), port = h >= w, key = port ? 'port' : 'land', L = LAY[key], O = words[key];
+    camera.left = 0; camera.right = w; camera.top = 0; camera.bottom = -h; camera.updateProjectionMatrix();
+    const sx = w / L.W, sy = h / L.H, X = (p) => [p[0] * sx, p[1] * sy];
+    for (const k of ['port', 'land']) if (k !== key) allWords(words[k]).forEach((m) => (m.visible = false));
+
+    // phases
+    const coverOut = sstep((t - 6.0) / 0.7);                 // cover words leave
+    const pull = s5((t - 7.0) / 3.2) * (1 - s5((t - 16.0) / 1.4));  // the string drawn down to Guwahati
+    const toLine = s5((t - 16.0) / 1.6);                      // the string becomes the line to the address
+    const toCred = s5((t - 24.0) / 1.4);                      // the credits settle
+    const plain = lerp(1, 0.42, sstep((t - 6.2) / 2.0)) * (1 - toLine * 0.25) + toCred * 0.12; // the plain steps back behind the words
+    bgU.uRes.value.set(w, h); bgU.uT.value = t; bgU.uHor.value = L.hor * sy; bgU.uF.value = L.f * sy; bgU.uCx.value = L.cx * sx; bgU.uPlain.value = plain; bgU.uGlow.value = 1 - 0.3 * toLine + 0.2 * toCred;
+
+    // the string
+    const gw = X(L.gw), lnY = L.line.y * sy, crY = L.credStr * sy;
+    let sY = lerp(L.str.y, L.strW, sstep((t - 6.4) / 2.5)) * sy, x0 = L.str.x0 * sx, x1 = L.str.x1 * sx;
+    sY = lerp(sY, lnY, toLine); x0 = lerp(x0, L.line.x0 * sx, toLine); x1 = lerp(x1, L.line.x1 * sx, toLine);
+    sY = lerp(sY, crY, toCred); x0 = lerp(x0, L.str.x0 * sx, toCred); x1 = lerp(x1, L.str.x1 * sx, toCred);
+    const amp = (port ? 7 : 6) * (1 - 0.65 * pull) * (1 - 0.5 * toLine) * (1 - 0.4 * toCred);
+    const SP = [];
+    for (let i = 0; i < NS; i++) { const u = i / (NS - 1), x = lerp(x0, x1, u);
+      const k = x < gw[0] ? clamp((x - x0) / (gw[0] - x0)) : clamp((x1 - x) / (x1 - gw[0])), yv = sY + (gw[1] - sY) * (1 - (1 - k) * (1 - k));
+      const env = Math.sin(Math.PI * u);
+      const tr = amp * (env * Math.sin(t * 5.1) * 0.8 + Math.sin(Math.PI * 3 * u) * Math.sin(t * 7.3 + 1.1) * 0.35 + Math.sin(Math.PI * 2 * u) * Math.sin(t * 3.2 + 0.4) * 0.25);
+      SP.push([x, lerp(sY, yv, pull) + tr]); }
+    str.set(SP, 34); str.u.uI.value = 1.0 - 0.15 * toCred; str.u.uBlur.value = amp * 0.55; str.u.uCore.value = port ? 1.8 : 1.6; str.u.uGlowI.value = 0.55;
+    // a pluck runs along the string on the cover, and along the line to the address
+    const pluck = t < 6.5 ? ((t * 0.16 + 0.12) % 1) : (t > 16.6 && t < 24 ? clamp((t - 16.6) / 1.2) * 0.98 : -1);
+    str.u.uPulse.value = t < 6.5 ? pluck * (1 - coverOut) - coverOut : pluck;
+
+    // the threads of light: on the cover one crosses the fields; for the workshop it and a second rise into Guwahati
+    const ta = L.thread.map(X), tb = L.threadB.map(X), rise = s5((t - 7.2) / 3.0) * (1 - s5((t - 16.0) / 1.0));
+    const aEnd = L2(ta[2], gw, rise), aC = L2(ta[1], [lerp(ta[0][0], gw[0], 0.55), lerp(ta[0][1], gw[1], 0.35) - 30 * sy], rise);
+    const PA = []; for (let i = 0; i < NT; i++) PA.push(bez(ta[0], aC, aEnd, i / (NT - 1)));
+    thrA.set(PA, 26); const thrI = (1 - s5((t - 16.0) / 1.0)) * (1 - 0.35 * pull) + toCred * 0.5;
+    thrA.u.uI.value = thrI; thrA.u.uCore.value = 1.4; thrA.u.uGlowI.value = 0.6;
+    thrA.u.uPulse.value = t < 6.6 ? ((t * 0.21 + 0.55) % 1) * (1 - coverOut) - coverOut : (t < 16 && t > 7.5 ? 0.15 + 0.85 * (((t - 7.5) * 0.3) % 1) : -1);
+    const PB = []; for (let i = 0; i < NT; i++) PB.push(bez(tb[0], tb[1], tb[2], i / (NT - 1)));
+    thrB.set(PB, 26); thrB.u.uI.value = rise; thrB.u.uB.value = s5((t - 7.6) / 3.0); thrB.u.uCore.value = 1.3; thrB.u.uGlowI.value = 0.55;
+    thrB.u.uPulse.value = t > 9 && t < 16 ? (((t - 9) * 0.3) % 1) : -1;
+    // credits: the thread returns, low across the fields, as on the cover
+    if (toCred > 0) { const PC = []; for (let i = 0; i < NT; i++) PC.push(bez(ta[0], ta[1], ta[2], i / (NT - 1))); thrA.set(PC, 26); thrA.u.uI.value = toCred * 0.75; thrA.u.uPulse.value = -1; }
+
+    // points
+    let pi = 0; const horY = L.hor * sy;
+    for (const s of stars) { const y = s.v * (horY - 40 * sy); const tw = 0.75 + 0.25 * Math.sin(t * s.sp + s.ph);
+      setP(pi++, s.u * w, y, 9, s.s, V.silver, s.b * tw * (1 - 0.6 * smoothstepRange(y, sY - 30, sY + 30)) * (1 - 0.4 * toLine)); }
+    // the seven: born on the string, lifted into a loose arc, drawn together into Guwahati; then beads on the line
+    const A = L.arc;
+    for (let i = 0; i < 7; i++) { const s = seven[i], u = i / 6;
+      const born = s5((t - T.rise[0] - s.delay) / (T.rise[1] - T.rise[0]));
+      const onStr = SP[Math.round(lerp(0.12, 0.88, u) * (NS - 1))];
+      const arc = [lerp(A.x0, A.x1, u) * sx + s.jx * sx, (A.y - A.lift * Math.sin(Math.PI * u)) * sy + s.jy * sy];
+      const drift = [Math.sin(t * 0.7 + s.ph) * 6 * sx, Math.cos(t * 0.6 + s.ph) * 5 * sy];
+      let p = L2(onStr, [arc[0] + drift[0], arc[1] + drift[1]], born);
+      const meet = s5((t - T.meet[0] - s.delay * 0.4) / (T.meet[1] - T.meet[0]));
+      p = L2(p, gw, meet);
+      const bead = [lerp(L.line.x0, L.line.x1, 0.08 + 0.84 * u) * sx + Math.sin(t * 0.5 + i) * 3 * sx, lnY];
+      p = L2(p, bead, s5((t - 16.2 - u * 0.5) / 1.4));
+      p = L2(p, [lerp(0.1, 0.9, u) * w, crY], toCred);
+      const I = born * (1 - 0.85 * meet * (1 - toLine)) * (t < 16 ? 1 : 1) * (1 - 0.35 * toCred);
+      const size = lerp(46, 52, sstep((t - 16.2) / 1)) * Math.min(sx, sy) * (port ? 1 : 1.05);
+      setP(pi++, p[0], p[1], size * (1 + 0.08 * Math.sin(t * 1.3 + s.ph)), 4.6, SEVEN_T[i], I * (t >= 16 ? lerp(1, 0.95, toLine) : 1)); }
+    // Guwahati
+    const gOn = sstep((t - 7.0) / 0.8) * (1 - sstep((t - 16.0) / 0.8));
+    const flare = sstep((t - 12.4) / 1.0), gpulse = 1 + 0.06 * Math.sin(t * 2.2);
+    setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), lerp(0, 1, flare) > 0 ? L2(V.amber, V.ink, 0.3 + 0.2 * flare) .concat([lerp(V.amber[2], V.ink[2], 0.3 + 0.2 * flare)]) : V.amber, gOn * lerp(0.9, 1.3, flare));
+    // the ends of the threads glow where they touch the fields
+    const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0]];
+    for (const [p, I] of ends) setP(pi++, p[0], p[1], 34, 3.2, V.rose, clamp(I) * 0.9);
+    for (const a of ['position', 'aSize', 'aCol', 'aI', 'aCore']) pGeo.attributes[a].needsUpdate = true;
+
+    // words
+    const P = (p) => [p[0] * sx, p[1] * sy];
+    const coverA = reduced ? 1 : 1 - coverOut;
+    O.head.forEach((m, i) => show(m, ...P(L.head[i]), coverA));
+    show(O.sub, ...P(L.sub), coverA);
+    const wOut = 1 - sstep((t - 15.7) / 0.5);
+    O.title.forEach((m, i) => show(m, ...P(L.title[i]), sstep((t - 6.6 - i * 0.25) / 0.6) * wOut, 14));
+    show(O.date, ...P(L.date), sstep((t - 7.2) / 0.6) * wOut, 10);
+    show(O.place, ...P(L.place), sstep((t - 7.6) / 0.6) * wOut, 8);
+    show(O.spons, ...P(L.spons), sstep((t - 7.9) / 0.5) * wOut, 8);
+    const iOut = 1 - sstep((t - 23.6) / 0.5);
+    O.addr.forEach((m, i) => show(m, ...P(L.addr[i]), sstep((t - 17.0 - i * 0.2) / 0.7) * iOut, 10));
+    O.roles.forEach((m, i) => show(m, ...P(L.roles[i]), sstep((t - 18.0 - i * 0.25) / 0.7) * iOut, 8));
+    // credits: stacked, each block arriving in turn, then holding
+    let y = L.cred.top * sy;
+    const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
+    const total = heights.reduce((s, v) => s + v, 0) + L.cred.gap * (O.cred.length - 1);
+    if (port) y = (L.H * 0.5 - total / 2 + 30) * sy;
+    O.cred.forEach((m, i) => { show(m, w / 2, y + heights[i] / 2, sstep((t - 24.5 - i * 0.7) / 0.9), 12); y += (heights[i] + L.cred.gap) * sy; });
+
+    renderer.render(scene, camera);
+  }
+  function smoothstepRange(x, a, b) { return 1 - Math.abs(clamp((x - a) / (b - a)) * 2 - 1); }
+  function dispose() { for (const d of disposables) d.dispose(); renderer.dispose(); }
+  return { render, dispose };
+}
