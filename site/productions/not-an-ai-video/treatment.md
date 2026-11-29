@@ -346,3 +346,13 @@ Question 6 (for the journalist and Dinis): beat 8. The viewer offered: "We know 
 5 and 6. Beat 8 is now: "AI is taking work from some people, and that worry is fair. This film took no one's: without AI, it wouldn't exist. Next, we want people in these teams." It keeps the claim to this film only and drops "nobody lost a job", which no one can prove.
 - The hook stays: it is Dinis's own idea. The proof in the cover still answers the "AI slop" viewer in the same second.
 - Kept as they are: the beat 4 honesty line, beat 7, beat 9.
+
+## 10. The cover as built (lab/notai-cover, dev 783150c), superseding beat 1's picture and section 4
+
+- Headline: **"Not one frame is an AI image."** ("Not" on the amber marker). Chosen by the creative director and the audience panel (5 of 6 tap, two rounds); "Not one frame was generated." and "Every pixel here is code." remain as ?h=3 and ?h=2. "Not one frame was made by AI." was dropped as untrue: an AI wrote the code.
+- Picture: Snowbird's real frame (lab/snowbird-page at 6.6 s, rendered live by its own code), glossy enough to be taken for AI art, with a band of about 40% peeled back to **its own wireframe**: the same scene and camera, captured through the THREE the cover hands Snowbird's create(), rendered again as ink lines. Nothing under the peel is drawn by hand (the creative director's honesty call); snowbird-page is unchanged, so no signed digest moves.
+- Code: three real lines of Snowbird's source at 28 px, read from its own function, the LIGHTS loop on amber. Everything ends above y 875 (the 4:5 crop's bottom fifth).
+- The turn: the peel spreads to the whole mesh; Snowbird's 17 real light positions and trails step in as their code lines light; the gloss wipes back; a tablet closes round picture and code.
+- Status: passed by the creative director (a1be353); the panel's third run pending.
+
+Beats 4 and 5 are built as lab/notai-making (computed from data.js) and lab/notai-batteries (arithmetic in the file). Next: the paper versions of the reused scenes (beats 3, 6, 7, 8), the narration, then v0.1 with player 2.
