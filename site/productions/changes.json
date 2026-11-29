@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b8ac540",
+   "date_utc": "2026-11-29 12:20",
+   "what": "social-posting: the 500 KB rule recorded; no file of this film is over it",
+   "detail": ""
+  },
+  {
+   "commit": "8ab359d",
+   "date_utc": "2026-11-29 12:20",
+   "what": "pipeline: the ABP film at treatment, waiting on Dinis's notes",
+   "detail": ""
+  },
+  {
    "commit": "c8b631f",
    "date_utc": "2026-11-29 12:20",
    "what": "dev-debriefs: cell.md records the 500 KB rule and build-last rule",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 07:05",
    "what": "Higgsfield showreel: lab scene hf-icons-lantern (beats 4 and 5); v0.1 built",
    "detail": "SR-04's vector icons traced and stepped into the process line by code;\nthe lantern as a picture, a sprite sheet and a 3D model, all played by\nrender(t). Built by a scene-smith sub-agent, frames checked. All four\nscenes of v0.1 are now in the lab; voice and registration to follow."
-  },
-  {
-   "commit": "039d25f",
-   "date_utc": "2026-11-29 07:04",
-   "what": "Higgsfield showreel: lab scene hf-wall (beats 1, 8 and 9)",
-   "detail": "The wall of twenty requests lighting one by one; the presenter tile kept\ndark behind a closed door; the verdicts and the count, exactly as in\nhiggsfield.c's ledger (11 usable, 5 not, 1 internal, 3 not run). Built by\na scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "dc15670",
-   "date_utc": "2026-11-29 07:04",
-   "what": "Higgsfield showreel: lab scene hf-plate-look (beats 2 and 3)",
-   "detail": "The T1-2 plate under a title set and measured by code; three of our code\nframes passing their look into SR-15. Built by a scene-smith sub-agent,\nframes checked. Known weakness: beat 3 leaves empty navy in landscape."
   }
  ]
 }
