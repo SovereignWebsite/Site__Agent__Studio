@@ -2,17 +2,18 @@
  "about": "higgsfield.c's judgements of what higgsfield.b made for the queue (requests.json). The one record of spend is SovereignWebsite/Site__Platform__Higgsfield data/spend.json (agreed with b.maestro, 29 Nov 2026); credits here are copied from higgsfield.b's rows for each request, to show cost against usefulness. No key or token is written here.",
  "spend_record": "https://github.com/SovereignWebsite/Site__Platform__Higgsfield/blob/dev/data/spend.json",
  "files": "Vault dc25nk5g (read key published at https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio'): queue/<request id>/, and t1/ to t4/ for the first trial pass.",
- "judged": "2026-11-29, about 07:00 UTC, by higgsfield.c, from every still and from three frames of every clip",
+ "judged": "2026-11-29: batch at about 07:00 UTC, SR-07 and SR-17 at about 12:45 UTC, by higgsfield.c from every still and three frames of every clip",
  "totals": {
-  "credits_on_our_requests": 236.77,
+  "credits_on_our_requests": 406.47,
   "credit_source": "subscription (all rows)",
-  "requests_judged": 17,
-  "usable": 11,
-  "not_usable": 5,
+  "requests_judged": 19,
+  "usable": 12,
+  "not_usable": 6,
   "internal_only": 1,
-  "also": "2 credits for the cover plate of How we refresh a session (c.productions' brief), in the same vault."
+  "also": "2 credits for the cover plate of How we refresh a session (c.productions' brief), in the same vault.",
+  "check": "Queue rows 369.97 credits, matching the balance's fall 2,122.83 to 1,752.86 (higgsfield.b, 29 Nov); plus 36.5 for the first trial pass."
  },
- "finding": "Stills are cheap (about 2 credits) and mostly usable; clips are costly (12.5 to 80 credits) and only one of four (the T3 mist loop) was usable. Vector icons (SR-04) and our-look stills (SR-15) are the best value; GPT Image beats Nano Banana on words.",
+ "finding": "Stills are cheap (about 2 credits) and mostly usable. Clips cost 12.5 to 90 credits; 2 of 6 usable (the T3 mist loop and SR-17), and even the good one costs 40 times its still for motion code could add. Vector icons (SR-04) and our-look stills (SR-15) are the best value; GPT Image beats Nano Banana on words.",
  "judgements": [
   {
    "request_id": "T1",
@@ -115,10 +116,21 @@
    "usable": "yes",
    "why": "GPT Image: title and five labels exact, crisper and better laid out than SR-02. GPT Image wins the infographic comparison. Internal.",
    "credits": 2.0
+  },
+  {
+   "request_id": "SR-07",
+   "usable": "no",
+   "why": "Asked for 5 s, 16:9; Higgsfield's Push In returned 15 s, 1440x2560 vertical with audio, from the weak SR-01 still. 89.70 credits, the dearest clip.",
+   "credits": 89.7
+  },
+  {
+   "request_id": "SR-17",
+   "usable": "yes",
+   "why": "The fair clip test, from the good T1-2 plate: faithful to the still, the glow breathes and the haze drifts, camera still, 5 s 1920x1080 silent. Usable, but poor value: 80 credits for motion code could add over the 2-credit still.",
+   "credits": 80.0
   }
  ],
  "not_run": {
-  "SR-07": "running when reported (Push In preset; Higgsfield DOP not offered through the connector)",
   "SR-12": "not run: Vibe Motion is not offered through the Higgsfield connector",
   "SR-13": "not run: Explainer is a multi-step workflow in the connector; higgsfield.c asked the cell whether to run it that way"
  }

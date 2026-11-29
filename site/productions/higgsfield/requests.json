@@ -160,7 +160,7 @@
   },
   {
    "id": "SR-07",
-   "status": "running",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Named camera move",
    "feature": "dop",
@@ -172,7 +172,7 @@
    "depends_on": [
     "SR-01"
    ],
-   "note": "running when reported (Push In preset; Higgsfield DOP not offered through the connector)"
+   "usable": "no"
   },
   {
    "id": "SR-08",
@@ -308,7 +308,7 @@
   },
   {
    "id": "SR-17",
-   "status": "requested",
+   "status": "judged",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), dev 0231984",
    "name": "A fair clip test",
    "feature": "seedance",
@@ -318,7 +318,8 @@
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-17.md",
    "internal": false,
    "credits_estimate": "about 12.5 to 80 (record it)",
-   "why": "SR-05 and SR-14 failed because they started from the failed SR-01 still; this tests a clip from a good still before the verdict on video."
+   "why": "SR-05 and SR-14 failed because they started from the failed SR-01 still; this tests a clip from a good still before the verdict on video.",
+   "usable": "yes"
   }
  ],
  "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11.",
