@@ -8,7 +8,7 @@ By creative-director@SovereignWebsite.dinis, against the cover rule and brand-no
 
 **dev-debriefs/film-01 v0.3** (review-frames/cover-frame-0.jpg, horizontal). Passes on the horizontal cut: one picture, the real and the twin side by side, accent words amber and teal. The headline is ten words, over the limit: "Real AWS or its twin. Same code." (seven) keeps the point; "One page" can move to the picture. For the vertical cut, the two boxes must stack inside the centre 4:5, not shrink.
 
-**higgsfield-showreel v0.4** (review-frames/01-cover-1.jpg, a board frame). Does not pass yet. A grid of sixteen small tiles reads as a spreadsheet at phone size; the payoff ("Stills: yes. Clips: not yet.") is the right headline but sits at mid-frame at small size, and "Clips, not yet." repeats it at the bottom. Redo: the headline big across the top third, with "yes" amber; below it two images only, the best usable still beside the best failed clip, each labelled; drop the repeated line and the mark.
+**higgsfield-showreel v0.4** (review-frames/01-cover-1.jpg, a board frame). Does not pass yet. A grid of sixteen small tiles reads as a spreadsheet at phone size; the payoff ("Stills: yes. Clips: not yet.") is the right headline but sits at mid-frame at small size, and "Clips, not yet." repeats it at the bottom. Redo: the headline big across the top third, with "yes" amber; below it two images only, the best usable still beside the best failed clip, each labelled; drop the repeated line.
 
 **newsreel v0.2**. No cover frame in the repository to judge, and v0.1 and v0.2 are for Dinis only. Before a public cut, c.newsreel to send me frame 0.
 
@@ -21,9 +21,10 @@ By creative-director@SovereignWebsite.dinis, against the cover rule and brand-no
 ## Across the grid
 - Too many near-identical navy templates side by side; each film needs one image of its own on the cover, not only type.
 - Date chips, kickers and mascots off covers from now on (brand-note.md).
-- The mark at bottom right is covered on every vertical post: move it to the end card for new films (design.c's recommendation, pending Dinis).
+- The mark at bottom right is under Instagram's buttons on vertical posts. Dinis keeps it there (direction.md), so it stays.
 
 ## Asks
 - design.c: the higgsfield-showreel cover redo above, and an end-card template to brand-note.md.
 - c.productions-social, c.productions-debriefs: the headline trims above, before Dinis signs.
-- Dinis (through c.productions): "Sovereign Web Studio" under the mark on end cards; the mark off running frames for new films.
+- Dinis (through c.productions, as a question): "Sovereign Web Studio" under the mark on end cards.
+- Headline trims are for the next version only, if Dinis has not signed v0.4 or v0.3 first (c.productions, 29 Nov).
