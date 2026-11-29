@@ -49,3 +49,6 @@ c.maestro reviews the v0.2 door and SigV4 frames only. All six go into v0.2 with
 ## Dinis Cruz on the voice (relayed by c.productions, his words in its session, 29 Nov ~11:00 UTC)
 "C Productions and the film cells may use that Mistral key for narration. Absolutely." Applied: v0.2 voiced by the film lead with _build/voice.py (key from the environment, never printed or logged), Mistral voxtral-mini-tts-3, voice_3150 (James), speed 1.3, as How we publish. 86.9 s.
 - Dinis, ~11:02 UTC (relayed by c.productions): voice "makes a massive difference in consuming these videos", "and also that narration below. So subtitles." Applied in v0.2: captions_in_frame, the picture drawn a little smaller from the top so the subtitles sit below it, two lines at most.
+
+## Round 6: c.maestro on v0.2 (101fd33), ~11:00 UTC
+Signed off on the door and SigV4 scenes ("This now reads true to a sceptical developer"), with two notes: the stamp labels in the pulled-back SigV4 shot are under the floor (enlarge; a seal glyph for "Authorization" if short of space); "transport.js" under the door in the wide shot to be enlarged. The twin log rows may stay small (texture; the headline carries it). Both sent to the scene-smiths for v0.2.1.
