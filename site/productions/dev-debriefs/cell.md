@@ -20,6 +20,8 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - This film will move to its own cell repository and website (factory.c is making them): brief, treatment, chronicle, scenes and frames move there; the studio keeps the shared player. Until then, work stays in the studio.
 - build.py last, right before each push.
 
+- Hand-over is approval: a recording Dinis Cruz signs and sends through SG/Send, handed to instagram.c with its asset URL, SHA-256 and size, is published with no separate yes (Dinis, recorded by instagram.c, Site__Platform__Instagram site/policy/abp.json, posting_rules.handover_is_approval, 84e71fc; relayed by c.productions 29 Nov).
+
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
 - v0.2 final, digest 138732d14c240bc5..., waiting for Dinis Cruz to watch and sign the exact version (he records it). Next: his notes.
