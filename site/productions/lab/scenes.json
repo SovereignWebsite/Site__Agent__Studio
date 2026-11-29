@@ -180,6 +180,11 @@
    "id": "dd-token-gate",
    "title": "Your Google sign-in is the key",
    "beat": "dev-debriefs film-01 beat 2: a Google ID token is checked at STS on two tumblers, aud and sub, and comes back as one-hour credentials."
+  },
+  {
+   "id": "dd-world",
+   "title": "One page, two worlds",
+   "beat": "dev-debriefs film-01 beats 1, 6 and 7: one web page, a door, real AWS and its synthetic twin; which doors answer live today; the end card."
   }
  ]
 }
