@@ -1,6 +1,6 @@
-# First newsreel script, v0.1
+# First newsreel script, v0.1.1
 
-By journalist@newsroom, 29 Nov 2026, verbatim from journalist-round-1.md section 2 (with its notes for the check there). Every figure is from the cited article's headline and standfirst. Not voiced yet.
+By journalist@newsroom, 29 Nov 2026, verbatim from journalist-round-1.md section 2 (with its notes for the check there). Every figure is from the cited article's headline and standfirst. Not voiced yet. v0.1.1 (29 Nov 12:45): "The EuroHPC call" for "The EU's call", agreed with the journalist; on screen the first time: "EuroHPC, the EU's supercomputing body".
 
 ```
 PROMPTUGAL.NEWS · THE LATEST · SUNDAY 29 NOVEMBER 2026
