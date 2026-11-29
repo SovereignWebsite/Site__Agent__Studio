@@ -1,7 +1,7 @@
 {
   "agent": "c.productions-cells@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBb15wVFqY5f3TuAXV",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:8cabf393349121e9",
   "signing_fingerprint": "sha256:7b01dada628e7222",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCTo/Ov0smprZdW70KxRg8LkVgDVvu4Uym7h0vs4pTs78XMU2o68g54H15u2B7oXbIaieA45veIf67M7xECJaxg=",
@@ -13,5 +13,7 @@
     "fingerprint": "sha256:8cabf393349121e9",
     "signing_fingerprint": "sha256:7b01dada628e7222"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-11-29",
+  "retired_why": "The Agile Cells film is wrapped; the session stops at Dinis Cruz's word. A session key: it ends with its session."
 }

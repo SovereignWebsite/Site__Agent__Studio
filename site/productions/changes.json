@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1e989dd",
+   "date_utc": "2026-11-29 00:14",
+   "what": "Record and send: remember the SG/Send access token in this browser",
+   "detail": "At Dinis Cruz's word (29 Nov 2026: \"It's okay to just save it on local storage. I'm\nthe only one using this iPad\"); claimed by conductor.c for c.productions-cells,\nagreed by c.productions. After a successful send the token is saved in\nlocalStorage under one key (sws.sgsend.access), filled in next time, and removed at\nonce by \"Forget the saved token\". Every storage call is wrapped, so a private window\nor blocked storage works as before. The help text says it stays on this device and\ngoes only to SG/Send. Tested in headless Chromium with a dummy value: filled in,\nforgotten, not in the page, console or URL; blocked storage gives no error."
+  },
+  {
+   "commit": "9760733",
+   "date_utc": "2026-11-29 00:11",
+   "what": "Agile Cells v0.6: signed off by Dinis Cruz; both recordings checked, to instagram.c",
+   "detail": "Dinis Cruz, 29 Nov 2026, in this session: \"Amazing, I'm signing this off\", with his\nvertical and landscape recordings of v0.6 through SG/Send. Both checked against the\nversion (every scene, words on screen, AI label at the end; 82.54 s; -16.3 LUFS);\ntheir SHA-256 and checks are in production.json, not their links. Handed to\ninstagram.c to post at a good time on 29 Nov; it publishes only on his yes to the\nexact drafts. No signed review record by his key exists yet."
+  },
+  {
    "commit": "12a9515",
    "date_utc": "2026-11-28 23:59",
    "what": "build-not-run v0.3 and v0.3-horizontal: without the honest-limit scene",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-28 15:54",
    "what": "How we refresh a session v0.7: the opening previews what is coming",
    "detail": "lab/refresh-trailer, built portrait first by a scene-smith sub-agent in four rounds: the film opens on the scroll\nand its racing counter under the title, then folds into an agenda of seven live thumbnails of the film's own\nscenes, numbered and labelled, as the voice says what is coming. Listed in the lab; the cover of v0.7 plays it."
-  },
-  {
-   "commit": "7716479",
-   "date_utc": "2026-11-28 15:54",
-   "what": "Productions plan: a start prompt for the Agile Cells film",
-   "detail": ""
-  },
-  {
-   "commit": "d539f4c",
-   "date_utc": "2026-11-28 15:53",
-   "what": "Scene lab: the refresh film's opening, work in progress (no page loads it yet); changes list rebuilt",
-   "detail": ""
   }
  ]
 }
