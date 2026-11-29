@@ -1,0 +1,299 @@
+{
+ "id": "higgsfield-showreel",
+ "version": "v0.4",
+ "title": "The art of the possible: Higgsfield",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI · pictures made by AI, labelled in frame · sources on the page",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.3
+ },
+ "from": {
+  "what": "v0.3 and Dinis Cruz's notes on it (29 Nov 2026): up to 3 minutes, a shorter introduction, then the results in action; the infographics and titled poster may be shown; vertical first",
+  "page": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/status.md",
+  "data": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/design.md"
+ },
+ "brand": "Sovereign Website",
+ "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
+ "brand_corner": true,
+ "captions_in_frame": true,
+ "safe_area": {
+  "scale": 0.82,
+  "top": 0.04,
+  "captions": 0.76
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "kind": "component",
+   "component": "hf4-wall",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 7,
+   "title": "The point",
+   "narration": "One AI service, twenty requests. A still costs two credits; a clip, fourteen to eighty. Here is what it made, in action.",
+   "sources": [
+    {
+     "claim": "Stills about 2 credits; clips 14 to 80.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A still: 2 credits. A clip: 14 to 80."
+  },
+  {
+   "id": "wall",
+   "kind": "component",
+   "component": "hf4-wall",
+   "span": [
+    7,
+    13
+   ],
+   "seconds": 6,
+   "title": "The wall",
+   "narration": "Seventeen came back; three were never run.",
+   "sources": [
+    {
+     "claim": "T1 to T4 and SR-01 to SR-16, 29 Nov 2026.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Twenty asked, seventeen back."
+  },
+  {
+   "id": "plate",
+   "kind": "component",
+   "component": "hf2-plate-look",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 7,
+   "title": "A plate under a title",
+   "narration": "A plate, two credits. Our code sets the title on top, so the words are always exact.",
+   "sources": [
+    {
+     "claim": "T1, usable.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "A plate, and words set by code."
+  },
+  {
+   "id": "storyboard",
+   "kind": "component",
+   "component": "hf4-storyboard",
+   "span": [
+    0,
+    15
+   ],
+   "seconds": 15,
+   "title": "Storyboard frames",
+   "narration": "Storyboard frames, about two credits each, for a scene of The story of Agile. The builder sees the idea before any code is written. Five of six worked.",
+   "sources": [
+    {
+     "claim": "T2: 5 of 6 usable.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Storyboard frames: five of six worked."
+  },
+  {
+   "id": "mist",
+   "kind": "component",
+   "component": "hf4-mist-posters",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 10,
+   "title": "A mist loop",
+   "narration": "A mist loop, made once for fourteen credits, played frame by frame behind our own words. It loops for free.",
+   "sources": [
+    {
+     "claim": "T3: usable, 14.5 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Made once, loops for free."
+  },
+  {
+   "id": "posters",
+   "kind": "component",
+   "component": "hf4-mist-posters",
+   "span": [
+    10,
+    22
+   ],
+   "seconds": 12,
+   "title": "Posters",
+   "narration": "Posters for our films. The page can set the title over the picture, or the model can paint it in, when asked.",
+   "sources": [
+    {
+     "claim": "T4 and SR-03: usable.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Posters: title by the page, or by the model."
+  },
+  {
+   "id": "words",
+   "kind": "component",
+   "component": "hf4-words",
+   "span": [
+    0,
+    14
+   ],
+   "seconds": 14,
+   "title": "Words",
+   "narration": "Two image models were asked to draw the same five steps, words and all. Both spelled every word right. GPT Image was crisper.",
+   "sources": [
+    {
+     "claim": "SR-02 (Nano Banana 2) and SR-16 (GPT Image): words exact in both.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Both spelled it right; one was crisper."
+  },
+  {
+   "id": "icons",
+   "kind": "component",
+   "component": "hf-icons-lantern",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 7,
+   "title": "Icons",
+   "narration": "Icons as vectors, in our exact colours, so our code can draw and move them.",
+   "sources": [
+    {
+     "claim": "SR-04: usable, 10 credits, SVG.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Vector icons, moved by our code."
+  },
+  {
+   "id": "look",
+   "kind": "component",
+   "component": "hf2-plate-look",
+   "span": [
+    7,
+    15
+   ],
+   "seconds": 8,
+   "title": "Our own look",
+   "narration": "Shown three frames our code drew, it made a new one in the same look.",
+   "sources": [
+    {
+     "claim": "SR-15: usable, 1.5 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Our look, learnt from our frames."
+  },
+  {
+   "id": "lantern",
+   "kind": "component",
+   "component": "hf2-lantern",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 10,
+   "title": "A lantern on a plate",
+   "narration": "A lantern as a sprite sheet and a 3D model. Our code decides where it walks and how the light falls.",
+   "sources": [
+    {
+     "claim": "SR-10 and SR-11: usable.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Generated lantern, code-drawn path and light."
+  },
+  {
+   "id": "clips",
+   "kind": "component",
+   "component": "hf2-clips",
+   "span": [
+    0,
+    9
+   ],
+   "seconds": 9,
+   "title": "Clips",
+   "narration": "Clips cost far more. Of four, one was worth keeping: a slow mist loop. The eighty-credit one failed from a weak start.",
+   "sources": [
+    {
+     "claim": "Clips 1 of 4 usable; SR-05 80 from the weak SR-01 still.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Clips: one of four worth keeping."
+  },
+  {
+   "id": "close",
+   "kind": "component",
+   "component": "hf4-wall",
+   "span": [
+    13,
+    21
+   ],
+   "seconds": 8,
+   "title": "The verdict",
+   "narration": "Eleven of seventeen were usable. A talking presenter was tested and not shown. Stills, yes. Clips, not yet.",
+   "sources": [
+    {
+     "claim": "Totals 236.77 credits, 17 judged, 11 usable; SR-09 internal.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Stills: yes. Clips: not yet."
+  }
+ ]
+}
