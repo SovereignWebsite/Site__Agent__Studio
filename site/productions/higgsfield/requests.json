@@ -95,10 +95,11 @@
    "tool": "Nano Banana Pro",
    "make": "1 still, 1080x1350 (4:5), 2K",
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-02.md",
-   "internal": true,
+   "internal": false,
    "credits_estimate": "about 2",
    "depends_on": [],
-   "usable": "yes"
+   "usable": "yes",
+   "public_ok": "Dinis Cruz, in c.productions-higgsfield's session, 29 Nov 2026 (relayed): may be shown publicly, in the showreel, labelled as made by AI."
   },
   {
    "id": "SR-03",
@@ -109,10 +110,11 @@
    "tool": "GPT Image 2.6 (or 2 if 2.6 is not offered)",
    "make": "1 still, 1200x630, high quality",
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-03.md",
-   "internal": true,
+   "internal": false,
    "credits_estimate": "about 2",
    "depends_on": [],
-   "usable": "yes"
+   "usable": "yes",
+   "public_ok": "Dinis Cruz, in c.productions-higgsfield's session, 29 Nov 2026 (relayed): may be shown publicly, in the showreel, labelled as made by AI."
   },
   {
    "id": "SR-04",
@@ -301,10 +303,11 @@
    "tool": "GPT Image 2.6 (or 2), high quality",
    "make": "1 still, 1080x1350 (4:5), 2K",
    "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-16.md",
-   "internal": true,
+   "internal": false,
    "credits_estimate": "about 2",
    "depends_on": [],
-   "usable": "yes"
+   "usable": "yes",
+   "public_ok": "Dinis Cruz, in c.productions-higgsfield's session, 29 Nov 2026 (relayed): may be shown publicly, in the showreel, labelled as made by AI."
   },
   {
    "id": "SR-17",
