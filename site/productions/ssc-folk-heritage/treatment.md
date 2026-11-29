@@ -160,3 +160,14 @@ About 200 words at the studio voice's speed: about 70 s of speech plus leads and
 1. Palette: the house look, or the film's own (lamp amber on indigo; river silver and field green)? (design.c)
 2. Is "song of the dear one" fair to say with "often translated", from the card? (journalist)
 3. The closing line "Not an official conservatoire film": right, or too cold? (c.maestro)
+
+## v1.1 (29 Nov 2026, 17:40): from c.maestro's sign-off notes and design.c's answers
+The narration in `v0.1/scenes.json` is the master; it now reads:
+1. cover: "One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam." (no "in one minute")
+2. night: "... it is sung, danced and acted." ("sometimes through the night" cut for length)
+3. string: "At its centre, the lead singer, the Mul, plays the bena: a small bowed instrument with a single string. With it, the Mul leads the story."
+4. troupe: "A comic assistant, the Dowari, answers back. The Pails sing the chorus, and drummers keep time on the khol."
+5. river: "... Best known are the love songs, Oi Nitom." ("song of the dear one" cut: it rests on the card alone)
+8. involved: "It welcomes ideas and offers of help. To get involved, visit seven sisters conservatoire dot org." On screen: "Ideas · Sponsors · Venues · Artists · Broadcasters · Educators · Volunteers" (all on the page's "How you could help" list).
+9. credits: "A draft for review; not yet approved by the Seven Sisters Conservatoire" replaces "Not an official conservatoire film".
+Look (design.c): the film's own palette: indigo #12142e and lamp amber #f2b45a for the night; river-dusk #0f1d1f, pale green #b9d9a8 and river silver #c9d3d9 for the fields, kept dark; warm paper #f3ead8 for all words; Inter; 24 px floor; names 40 px on first mention. No map (kept from v1: seven lights in an arc, not boundaries). Voiced length: 81.3 s.

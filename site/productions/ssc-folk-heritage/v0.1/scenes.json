@@ -57,9 +57,9 @@
     0,
     6
    ],
-   "seconds": 7.95,
+   "seconds": 7.87,
    "title": "One string, many fields",
-   "narration": "One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam, in one minute.",
+   "narration": "One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam.",
    "sources": [
     {
      "claim": "The research: SSC folk heritage story cards (draft, 29 Nov 2026), the requester's working draft, cards 1 and 2 (not public in this repository).",
@@ -82,9 +82,9 @@
     0,
     9
    ],
-   "seconds": 12.31,
+   "seconds": 10.54,
    "title": "The night drama",
-   "narration": "In western Assam, the Ramayana is not only read. In Kushan Gaan, a folk drama of the Koch-Rajbongshi people, it is sung, danced and acted, sometimes through the night.",
+   "narration": "In western Assam, the Ramayana is not only read. In Kushan Gaan, a folk drama of the Koch-Rajbongshi people, it is sung, danced and acted.",
    "sources": [
     {
      "claim": "Kushan Gaan: Rajbongshi folk drama based on the Krittivasi Ramayan; the mool or geedal narrates; the doari is the jester.",
@@ -113,9 +113,9 @@
     9,
     17
    ],
-   "seconds": 11.74,
+   "seconds": 11.61,
    "title": "One string",
-   "narration": "At its centre is the lead singer, the Mul, with the bena: a small bowed instrument with a single string. With it, the Mul leads the story.",
+   "narration": "At its centre, the lead singer, the Mul, plays the bena: a small bowed instrument with a single string. With it, the Mul leads the story.",
    "sources": [
     {
      "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
@@ -144,9 +144,9 @@
     17,
     25
    ],
-   "seconds": 8.94,
+   "seconds": 7.35,
    "title": "The troupe",
-   "narration": "A comic assistant, the Dowari, answers back. Chorus singers, the Pails, repeat the refrain, and drummers keep time on the khol.",
+   "narration": "A comic assistant, the Dowari, answers back. The Pails sing the chorus, and drummers keep time on the khol.",
    "sources": [
     {
      "claim": "The Mul carries a small one-stringed bowing instrument called Bena; the Dowari; the Pails repeat the refrain; instrumentalists mainly on khol; sometimes through the night.",
@@ -175,9 +175,9 @@
     0,
     10
    ],
-   "seconds": 12.68,
+   "seconds": 11.95,
    "title": "The river people",
-   "narration": "Far to the east, along the Brahmaputra, the Mising people sing love songs, laments and lullabies. The best known are the love songs, Oi Nitom, often translated as song of the dear one.",
+   "narration": "Far to the east, along the Brahmaputra, the Mising people sing love songs, laments and lullabies. Best known are the love songs, Oi Nitom.",
    "sources": [
     {
      "claim": "Largest Mising populations in Dhemaji, Lakhimpur and Majuli; Oi Nitom, the most popular form of Mising folk song, sung by youths working or moving about the fields.",
@@ -190,12 +190,6 @@
      "url": "https://en.wikipedia.org/wiki/Oi_Nitom",
      "title": "Oi Nitom",
      "publisher": "Wikipedia"
-    },
-    {
-     "claim": "The research: SSC folk heritage story cards (draft, 29 Nov 2026), the requester's working draft, cards 1 and 2 (not public in this repository).",
-     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/work/c.productions-ssc/site/productions/ssc-folk-heritage/brief.md",
-     "title": "The brief of this film",
-     "publisher": "the SSC folk heritage cell"
     }
    ],
    "source_line": "Wikipedia",
@@ -274,9 +268,9 @@
     16,
     24
    ],
-   "seconds": 8.06,
+   "seconds": 6.7,
    "title": "Get involved",
-   "narration": "It welcomes ideas, sponsors, artists and volunteers. To get involved, visit seven sisters conservatoire dot org.",
+   "narration": "It welcomes ideas and offers of help. To get involved, visit seven sisters conservatoire dot org.",
    "sources": [
     {
      "claim": "Second Seven Sisters International Music Workshop, Guwahati, 31 May to 5 June 2027; subject to suitable sponsorship; ways to help.",
@@ -286,7 +280,7 @@
     }
    ],
    "source_line": "sevensistersconservatoire.org",
-   "on_screen": "sevensistersconservatoire.org/get-involved. Sponsors, venues, artists, broadcasters, educators, volunteers.",
+   "on_screen": "sevensistersconservatoire.org/get-involved. Ideas, sponsors, venues, artists, broadcasters, educators, volunteers.",
    "audio": "audio/08-involved.mp3",
    "lead": 0.25,
    "tail": 0.7
@@ -297,7 +291,7 @@
    "component": "ssc-open",
    "span": [
     24,
-    30
+    29
    ],
    "seconds": 5,
    "title": "Credits",
@@ -347,7 +341,7 @@
     }
    ],
    "source_line": "Sources on the page",
-   "on_screen": "Kushan Gaan: Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam). Oi Nitom: Mising community, Dhemaji, Lakhimpur, Majuli (Assam). Sources. Drawn in code, voice made by AI, not an official conservatoire film."
+   "on_screen": "Kushan Gaan: Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam). Oi Nitom: Mising community, Dhemaji, Lakhimpur, Majuli (Assam). Sources. A draft for review; not yet approved by the Seven Sisters Conservatoire. Drawn in code, voice made by AI."
   }
  ]
 }
