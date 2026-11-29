@@ -41,13 +41,25 @@
    "date": "2026-11-28",
    "status": "review",
    "notes": "v0.2-horizontal without the honest-limit scene, at Dinis Cruz's word; the energy scene keeps 'not yet measured'. Approved by Dinis Cruz's word in c.productions-build's session on 28 November 2026, to be recorded with Record and send. No approver key has signed it here: his recording is his choice of the exact version."
+  },
+  {
+   "version": "v0.4",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "From Dinis Cruz's look at v0.3 on his iPad and a frame-by-frame pass of both cuts (a frame every second): the stray '=' of a preview card gone; the opening lines alone on a dark frame, then the live scene and meters; the inline cost climbing exponentially, as the plays do; the job labels inside the frame; 'Made once' gone before the plays count; the plays stream clear of the chart; the chart's note in its title; the fix labels inside the frame in landscape; the phones clear of the words in landscape; no connector lines through the row names; the end card on a clean frame. Same words and voice, 112 s."
+  },
+  {
+   "version": "v0.4-horizontal",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "From Dinis Cruz's look at v0.3 on his iPad and a frame-by-frame pass of both cuts (a frame every second): the stray '=' of a preview card gone; the opening lines alone on a dark frame, then the live scene and meters; the inline cost climbing exponentially, as the plays do; the job labels inside the frame; 'Made once' gone before the plays count; the plays stream clear of the chart; the chart's note in its title; the fix labels inside the frame in landscape; the phones clear of the words in landscape; no connector lines through the row names; the end card on a clean frame. Same words and voice, 112 s."
   }
  ],
  "rules": "Storyboard before any scene. The lab's house look; agents are lights, never figures. Every number on screen carries its source, every estimate says it is one; no claim that the whole production is greener. No model names in the narration. One AI voice, labelled on the last scene. 90 to 120 seconds, vertical first, then horizontal. Nothing is published before Dinis Cruz signs the exact version.",
  "storyboard": "storyboard.json, 28 November 2026 by c.productions-build",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio uses AI to write its films, not to be them: a vertical film of about two minutes, drawn with WebGL in your browser, with real recordings of our films and an energy estimate from published measurements, with a voice made by AI.",
- "status_note": "v0.3 (vertical) and v0.3-horizontal approved by Dinis Cruz's word on 28 November 2026, to be recorded on his iPad with Record and send. No key signature yet; not posted anywhere.",
+ "status_note": "v0.4 and v0.4-horizontal follow Dinis Cruz's notes on v0.3 (he signed off v0.3 subject to recording; v0.4 fixes the bugs he found). Not signed by key; not posted anywhere.",
  "links": [
   {
    "label": "The storyboard (data)",
@@ -74,6 +86,11 @@
    "text": "Yes, I sign it off. ... By the way, you're not shooting this thing here. I will record the video for you. And that's me signing it off also.",
    "from": "Dinis Cruz, in c.productions-build's session, 2026-11-28 (about 23:58 UTC), on v0.3 and v0.3-horizontal",
    "done": "Recorded here. No frames shot for v0.3: his Record and send recording on his iPad is the master copy and his signature of the exact version."
+  },
+  {
+   "text": "there's a funny little bug on the first frame ... a little equal sign that you left behind ... that area below maybe just needs something there before you replace with the text, or maybe it fades away when you start ... that red line of the LLM cost should grow exponentially ... Can you do a quality pass here?",
+   "from": "Dinis Cruz, in c.productions-build's session, 2026-11-29 (about 00:40 UTC), on v0.3 and v0.3-horizontal as played on his iPad",
+   "done": "Done in v0.4 and v0.4-horizontal, with a pass over a frame every second of both cuts (see their notes)."
   }
  ]
 }

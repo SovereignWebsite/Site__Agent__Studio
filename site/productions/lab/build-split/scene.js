@@ -26,7 +26,7 @@ export async function create({ canvas, reduced }) {
     const x = get(w, h), t = reduced ? 20 : clamp(time, 0, meta.seconds), P = h > w, U = Math.min(w, h) / (P ? 80 : 100), v = t - PLAY;
     backdrop(x, w, h, P ? w * 0.5 : w * 0.3, h * 0.35);
     // the block of code
-    const bw = P ? w * 0.46 : w * 0.22, bx = P ? w * 0.17 : w * 0.2, by = P ? h * 0.1 : h * 0.16, lh = P ? U * 1.85 : U * 1.75;
+    const bw = P ? w * 0.46 : w * 0.22, bx = P ? w * 0.27 : w * 0.2, by = P ? h * 0.1 : h * 0.16, lh = P ? U * 1.85 : U * 1.75;
     const n = t >= PLAY ? LINES : Math.floor(LINES * win(t, 1.2, 10.6)), bh = U * 4 + Math.max(4, n) * lh, play = win(v, 0, 0.8);
     x.save(); x.fillStyle = 'rgba(8,16,25,0.88)'; rrect(x, bx, by, bw, bh, U); x.fill(); x.lineWidth = 2;
     x.strokeStyle = play > 0 ? `rgba(${TEA},${0.4 + 0.5 * play})` : `rgba(${AMB},0.55)`; x.stroke(); x.restore();
@@ -37,7 +37,7 @@ export async function create({ canvas, reduced }) {
     });
     text(x, 'scene.js', bx + U * 1.2, by - U * 1.2, { size: U * 2.1, mono: true, color: DIM, weight: 500 });
     // the jobs, round the block
-    const cx = bx + bw / 2, cy = by + bh / 2, rx = P ? w * 0.25 : w * 0.18, ry = P ? U * 24 : U * 24;
+    const cx = bx + bw / 2, cy = by + bh / 2, rx = bw / 2 * 1.42 + w * 0.02, ry = Math.max(U * 15, bh / 2 * 1.42 + U * 3);
     JOBS.forEach((j, i) => {
       const ang = -Math.PI / 2 + (i / JOBS.length) * Math.PI * 2 + t * 0.12, out = win(t, OUT[0] + i * 0.25, OUT[1] + i * 0.2), a = win(t, 0.2 + i * 0.2, 0.9 + i * 0.2) * (1 - out);
       const k = 1 + out * 1.4, px = cx + Math.cos(ang) * rx * k, py = cy + Math.sin(ang) * ry * k;
@@ -47,26 +47,25 @@ export async function create({ canvas, reduced }) {
       glow(x, px, py, AMB, 0.9 * a, U * (1.1 + 0.25 * Math.sin(t * 3 + i)));
       text(x, j, px, py + U * 4.6, { size: U * 2.3, align: 'center', a, weight: 600 });
     });
-    text(x, 'Made once', cx, by + bh + U * 6, { size: U * 3.4, align: 'center', color: AMBER, weight: 800, a: win(t, 12.2, 13) * (1 - play) });
+    text(x, 'Made once', cx, by + bh + U * 6, { size: U * 3.4, align: 'center', color: AMBER, weight: 800, a: win(t, 12.2, 13) * (1 - win(t, 13.0, 13.4)) });
     // part two: plays leave the block
     if (v > 0) {
       const plays = Math.round(Math.pow(10, 3 * win(v, 0.6, 7.6))), rate = 1.2 + 6 * win(v, 0.6, 7.6);
       for (let k = 0; k < 18; k++) {
         const s = v * rate - k * 0.55; if (s < 0) continue; const q = (s % 4) / 4; if (Math.floor(s / 4) > 0 && v < 1) continue;
-        const px = bx + bw + U + q * (P ? w * 0.3 : w * 0.4), py = cy + Math.sin(k * 1.7) * U * (P ? 5 : 8) * q - q * U * 4, fw = U * 6.5, fh = fw * 9 / 16, a = play * Math.sin(Math.PI * q) * 0.9;
+        const px = bx + bw + U + q * (P ? w * 0.3 : w * 0.4), py = by + U * 5 + Math.sin(k * 1.7) * U * 3 * q - q * U * 3, fw = U * 6.5, fh = fw * 9 / 16, a = play * Math.sin(Math.PI * q) * 0.9;
         x.save(); x.globalAlpha = a; x.fillStyle = '#12263a'; rrect(x, px, py - fh / 2, fw, fh, U * 0.4); x.fill(); x.strokeStyle = `rgba(${TEA},0.9)`; x.lineWidth = 1.2; x.stroke();
         x.fillStyle = 'rgba(255,236,190,0.95)'; x.fillRect(px + fw * 0.4, py - fh * 0.32, fw * 0.22, fh * 0.5); x.restore();
       }
-      text(x, 'Plays', cx, by + bh + U * 4.4, { size: U * 2.4, align: 'center', color: DIM, a: play, weight: 500 });
-      text(x, fmt(plays), cx, by + bh + U * 11, { size: U * 6, align: 'center', color: TEAL, a: play, weight: 800 });
+      text(x, 'Plays', P ? w * 0.14 : cx, by + bh + U * 4.4, { size: U * 2.4, align: 'center', color: DIM, a: play, weight: 500 });
+      text(x, fmt(plays), P ? w * 0.14 : cx, by + bh + U * 11, { size: U * 6, align: 'center', color: TEAL, a: play, weight: 800 });
     }
     // the cost graph: rises while making, flat while playing
     const gx = P ? w * 0.1 : w * 0.56, gw = P ? w * 0.8 : w * 0.38, gy = P ? h * 0.66 : h * 0.72, gh = P ? h * 0.13 : h * 0.17, ga = win(t, 0.8, 1.6);
     const mid = gx + gw * 0.45, gt = (tt) => tt <= OUT[1] ? 0.45 * tt / OUT[1] : 0.45 + 0.55 * (tt - OUT[1]) / (meta.seconds - OUT[1]);
     x.save(); x.globalAlpha = ga; x.fillStyle = `rgba(${AMB},0.07)`; x.fillRect(gx, gy - gh, mid - gx, gh); x.fillStyle = `rgba(${TEA},0.07)`; x.fillRect(mid, gy - gh, gx + gw - mid, gh);
     x.strokeStyle = 'rgba(244,241,232,0.4)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(gx, gy - gh); x.lineTo(gx, gy); x.lineTo(gx + gw, gy); x.stroke(); x.restore();
-    text(x, 'AI cost', gx, gy - gh - U * 1.4, { size: U * 2.2, color: DIM, a: ga, weight: 600 });
-    text(x, 'an illustration, not data', gx + gw, gy - gh - U * 1.4, { size: U * 1.8, align: 'right', color: DIM, a: ga, weight: 500 });
+    text(x, 'AI cost (an illustration, not data)', gx, gy - gh - U * 1.4, { size: U * 2.2, color: DIM, a: ga, weight: 600 });
     text(x, 'making', (gx + mid) / 2, gy + U * 3.4, { size: U * 2.1, align: 'center', color: AMBER, a: ga, weight: 600 });
     text(x, 'every play after', (mid + gx + gw) / 2, gy + U * 3.4, { size: U * 2.1, align: 'center', color: TEAL, a: ga * win(t, PLAY - 0.5, PLAY + 0.5), weight: 600 });
     x.save(); x.globalAlpha = ga; x.strokeStyle = AMBER; x.lineWidth = U * 0.45; x.lineJoin = 'round'; x.beginPath();

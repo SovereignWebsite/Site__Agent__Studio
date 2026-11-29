@@ -35,7 +35,7 @@ export async function create({ canvas, reduced }) {
     x.restore();
     text(x, 'Server drawing the film: none', w / 2, sy + sh + U * 4, { size: U * 2.4, align: 'center', color: DIM, a: sa, weight: 600 });
     // the phones
-    const n = P ? 3 : 5, rows = P ? 2 : 1, ph = P ? h * 0.235 : h * 0.42, pw = ph * 9 / 16, gap = P ? (w - 3 * pw) / 4 : (w - n * pw) / (n + 1), top = P ? h * 0.285 : h * 0.37;
+    const n = P ? 3 : 5, rows = P ? 2 : 1, ph = P ? h * 0.235 : h * 0.37, pw = ph * 9 / 16, gap = P ? (w - 3 * pw) / 4 : (w - n * pw) / (n + 1), top = P ? h * 0.285 : h * 0.35;
     let k = 0;
     for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++, k++) {
       const px = gap + i * (pw + gap), py = top + r * (ph + U * 9), a = win(t, 0.6 + k * 0.18, 1.2 + k * 0.18), c = k % CLIPS.length;

@@ -49,7 +49,7 @@ export async function create({ canvas, reduced }) {
       const yl = P ? ly + U * (30 + i * 5) : ly - U * (8 + i * 4.6);
       glow(x, px, ly, fresh > 0.3 ? '255,107,94' : TEA, 0.9, U * (0.8 + fresh));
       if (!P) { x.save(); x.strokeStyle = `rgba(244,241,232,0.25)`; x.lineWidth = 1; x.beginPath(); x.moveTo(px, ly); x.lineTo(px, yl + U); x.stroke(); x.restore(); }
-      text(x, `${s}  ${l}`, P ? w * 0.12 : px + U, yl, { size: U * (P ? 2.6 : 1.9), color: fresh > 0.3 ? CORAL : INK, weight: 600 });
+      text(x, `${s}  ${l}`, P ? w * 0.12 : px - U, yl, { size: U * (P ? 2.6 : 1.9), align: P ? 'left' : 'right', color: fresh > 0.3 ? CORAL : INK, weight: 600 });
     });
     text(x, 'Each fix made by the agents: commit times, UTC', w / 2, P ? ly + U * 61 : h * 0.66 + U * 2, { size: U * 2.3, align: 'center', color: TEAL, weight: 700, a: win(t, RUN[1] - 0.2, RUN[1] + 0.6) });
   }

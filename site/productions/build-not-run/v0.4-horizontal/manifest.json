@@ -1,0 +1,104 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "build-not-run",
+ "version": "v0.4-horizontal",
+ "digest": "7372c1afa00d537eb8816ec1c21ff5a0beadc745491fbb0944ad3d7c79579136",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/scenes.json",
+   "sha256": "16d731a4fdce4ae978616dcdcf93b8d8ac753bf589e03a5ee27b4f12b99b9d3f"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/01-open.mp3",
+   "sha256": "7769296812c960d3f18c33162beb08a239ff31b4ca0ac11b009b69069111573e"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/02-two.mp3",
+   "sha256": "f026c880fa488f4ceda8569461db7c2b87a9168b04549daa717e66e26cca8f16"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/03-game.mp3",
+   "sha256": "3bfd858cf1ed3d76498d480cd88fea3d8e5bfc4d17abe7f29f33a4bb933dccdd"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/04-making.mp3",
+   "sha256": "4d1147ace2dd8ae6638d1c8123ba241bc5a6f2d24d384a12bab18cc146281713"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/05-day.mp3",
+   "sha256": "aa9c054b9fc15ed7a4d216c01d6062ee64d50b984bee25042d1bc482bd2ea828"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/06-inline.mp3",
+   "sha256": "0d672e266f6fd12b5d8d1a8f265b39ad63760a991a8e9827c42fbc859beb206a"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/07-energy.mp3",
+   "sha256": "5b520194ed318d6d4bb7986654be52aec74947ff9ce3c34aedbcf6632e9a0c33"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/08-change.mp3",
+   "sha256": "37e1c6d55042ce5a44e7d48fdb3a74a24394dd67a07cb39a03b12c6d3137a0a5"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/09-viewers.mp3",
+   "sha256": "fcf1f445e98f559bc99f0c85ec89eb0cefc793108002768a0770c785f50cf566"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/10-tools.mp3",
+   "sha256": "4a45510759e75eab716764ea27ad6a1656707de47715278ab4076f7b27aa0dd1"
+  },
+  {
+   "path": "build-not-run/v0.4-horizontal/audio/11-close.mp3",
+   "sha256": "e93cd443c042d4e4c36f64b072458ac69b0e407e0811abb1fd7cfd8313e72159"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/build-code/scene.js",
+   "sha256": "0ce7aa607ec8fe844cbcd3253b43ae2466acd1c8e91f1416833d6450956628b2"
+  },
+  {
+   "path": "lab/build-day/scene.js",
+   "sha256": "75fe314d9ee10aeca3a7338e1ff1e353e915d5ff21698ed6a045d90b19da430e"
+  },
+  {
+   "path": "lab/build-energy/scene.js",
+   "sha256": "0cf00639c30da354c1a73337a83ea344c662959b6d825e8122a524a37e5c28c2"
+  },
+  {
+   "path": "lab/build-fix/scene.js",
+   "sha256": "94f026625c5d420dea480c6c489167fafd25af2f1a97900f081b7e7233b89f35"
+  },
+  {
+   "path": "lab/build-live/scene.js",
+   "sha256": "bda3daebec2cf4f25ac82de4d806ca1152308672dc2c6e556ca6c95a6370c554"
+  },
+  {
+   "path": "lab/build-reuse/scene.js",
+   "sha256": "b28e2a0560eb39c6532e6deb1f285934f7acd5810f6e963a08ab3b4fb0ec5da9"
+  },
+  {
+   "path": "lab/build-split/scene.js",
+   "sha256": "dbfa991f26c4d63f33989c37a5c4d8c435660919f9d261bc881cfd18a556fb7c"
+  },
+  {
+   "path": "lab/build-two-ways/scene.js",
+   "sha256": "41572ef0aded9b01d32fd13e2c54a64f240de7140e70f9a2ddc236069bdc8654"
+  },
+  {
+   "path": "lab/build-viewers/scene.js",
+   "sha256": "f4b2f078c5ca90c6ccdd6bbecc60043a217d58a8055fad60e44e23d0a9c87c4f"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

@@ -57,7 +57,6 @@ export async function create({ canvas, reduced }) {
     // the player, under every shelf
     const by = rowY(3) + th + U * (P ? 7 : 7.5), bw = lerp(0, tx(8) - x0 + (P ? 0 : x0 - w * 0.04), win(t, T_BAR[0], T_BAR[1])), bx = P ? x0 : w * 0.04;
     if (bw > 1) {
-      for (let r = 0; r < 4; r++) { const lx = bx + bw * (0.12 + r * 0.25); x.strokeStyle = `rgba(${TEA},${0.35 * win(t, T_BAR[1] - 0.4, T_BAR[1] + 0.4)})`; x.lineWidth = 1.5; x.beginPath(); x.moveTo(lx, by); x.lineTo(lx, rowY(r) + th + U * 0.8); x.stroke(); }
       x.fillStyle = `rgba(${TEA},0.85)`; rrect(x, bx, by, bw, U * 2.6, U * 1.3); x.fill(); glow(x, bx + bw, by + U * 1.3, TEA, 0.6, U * 1.2);
       text(x, 'One player, under every production', bx, by + U * 7, { size: U * 2.6, weight: 700, color: TEAL, a: win(t, T_BAR[1] - 0.3, T_BAR[1] + 0.4) });
     }
