@@ -295,6 +295,21 @@
    "id": "newsreel-overnight",
    "title": "Newsreel: overnight (mock-up 3)",
    "beat": "Setting C, the teletext room: a personal overnight brief from public files only, 140 commits in the night and 8 decisions that wait on the owner, every page with its source."
+  },
+  {
+   "id": "ssc-open",
+   "title": "SSC folk heritage: cover, workshop, get involved, credits",
+   "beat": "The frame of the film: one string and a river of fields on the cover; seven lights gather at Guwahati for the 2027 workshop (subject to suitable sponsorship); the get-involved address; the communities credited."
+  },
+  {
+   "id": "ssc-bena",
+   "title": "SSC folk heritage: the bena of Kushan Gaan",
+   "beat": "Night: a lamp-ringed circle; one amber light, the Mul, bows a single string; the Dowari answers, the Pails echo, the khol pulses. Performers as lights."
+  },
+  {
+   "id": "ssc-fields",
+   "title": "SSC folk heritage: Oi Nitom across the fields",
+   "beat": "Dawn on the Brahmaputra plain: song threads drift from lights in the fields; in February seeds fall and sprout as Ali-Aye-Ligang opens the sowing of Ahu paddy."
   }
  ]
 }

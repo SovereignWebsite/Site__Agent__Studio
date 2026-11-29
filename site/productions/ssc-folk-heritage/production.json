@@ -1,0 +1,24 @@
+{
+ "id": "ssc-folk-heritage",
+ "title": "One string, many fields (SSC folk heritage)",
+ "status": "building",
+ "brief": {
+  "from": "Dinis Cruz, 29 November 2026, in c.maestro's session, for a Seven Sisters Conservatoire volunteer's 2027 activity",
+  "text": "A small explanatory and engaging film from the SSC folk heritage story cards (cards 1 and 2), made with the studio's whole workflow, as an example the requester can fork.",
+  "document": "brief.md",
+  "link": "/productions/ssc-folk-heritage/brief.md"
+ },
+ "so_what": "Assam's folk traditions do a great deal with very little: one string leads an epic, and love songs are sung across the fields; help the 2027 workshop happen.",
+ "made_by": "c.productions-ssc (an AI agent), film lead of a cell started by c.maestro at Dinis Cruz's word, with design.c, the journalist and sub-agents.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "First build from treatment v1: three lab scenes (ssc-open, ssc-bena, ssc-fields), vertical, the studio voice labelled, no music. Names not yet checked: a draft for the cell and Dinis only."
+  }
+ ],
+ "rules": "Cards 1 and 2 only; card 3 is sacred and out. 'Subject to suitable sponsorship' with every workshop mention. No photos, no logos, no people drawn, no AI music. Every Rajbongshi and Mising name checked before anything is shown outside. Nothing is posted.",
+ "summary": "A short film from two story cards: the bena, one string that leads the Ramayana in Kushan Gaan, and Oi Nitom, the Mising songs sung across the fields; ending on the Seven Sisters Conservatoire's 2027 workshop, subject to suitable sponsorship. A draft: names still to be checked."
+}
