@@ -114,9 +114,9 @@
     0,
     6
    ],
-   "seconds": 5.55,
+   "seconds": 5.42,
    "title": "Drawn on the iPad",
-   "narration": "It is drawn on Dinis's iPad, the way your phone draws it. No server draws it.",
+   "narration": "It is drawn on Dinis's iPad, as your phone would draw it. No server.",
    "sources": [
     {
      "claim": "Dinis records the film on his iPad with Record and send.",
@@ -164,9 +164,9 @@
     15,
     21
    ],
-   "seconds": 6.64,
+   "seconds": 7.69,
    "title": "Checked and sealed",
-   "narration": "The producer agent checks its length, sound and silences, and seals it in a vault with its hash.",
+   "narration": "The producer agent checks its streams, length, sound and silences, and seals it in a vault with its hash.",
    "sources": [
     {
      "claim": "The studio checks the file and gives its SHA-256; the hash of the Agile v0.6 vertical recording.",

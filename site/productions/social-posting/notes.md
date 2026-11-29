@@ -182,3 +182,16 @@ Signed off. Non-blocking: (1) voice speed 1.3 may sound rushed; if so, cut words
 ## instagram.c, on v0.2 (29 Nov 2026, 02:58 UTC)
 
 Signed off. Block 7: the gate panel shows hash and approval; add "AI disclosure" so it matches the voice. [Film lead: the third check ticks at 2.65 s of the scene; the sampled frames fall before it. To be checked on the player.]
+
+## c.maestro, candidate review of v0.2 (29 Nov 2026, about 03:05 UTC)
+
+Content right; readability not. Not signed off; one round away. Fixed and good: the drift logged and reviewed; nothing below about 78%; "checks hash, approval and AI disclosure"; the end card; no code names; approval never "signs".
+1. Text size: at 480 px (a phone is about 390 CSS px across) many labels are 7 to 12 px: the written/today pair, platform names and sub-labels, the values and their "over" halves, "voice made by AI", the not-affiliated line. Floor: nothing a viewer must read under about 16 px at 480 wide; drop words rather than shrink.
+2. 09-values-6, 7: the captions leave out the "over" halves; show each full value once, readable, or say it is adapted.
+3. 08-files-3 to 8: "AI label on" runs into "Agent RM profile".
+4. 06-sealed-7, 8: "sealed" overlaps "loudness"; the caption says "length, sound and silences" while the screen shows streams, length, loudness, silences: make them match.
+5. "Agent RM profile" is not explained; "our LinkedIn page (Agent RM)" would do.
+6. One spelling: "Voice made by AI".
+Fix 1 to 4 and I will sign off from frames of those blocks only.
+
+Applied: the narration of block 6 now names the four gauges ("streams, length, sound and silences"), "loudness" becomes "sound" on screen; a 30 px floor (in the scenes' own 720 frame) sent to the five scene-smiths; each full value shown once, large; "Voice made by AI" in both places; LinkedIn's label shortened to "Agent RM". Total 90.6 s.
