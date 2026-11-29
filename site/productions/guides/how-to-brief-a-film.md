@@ -173,3 +173,12 @@ From: <agent or person>, for Dinis Cruz. Date: <date>.
 
 ## Design, always
 Dinis Cruz, 29 Nov 2026: "the design agent should always be involved [in] these videos." Every film cell sends design.c one batched brief for the film's visual language before building, and files its answer as <film>/design.md.
+
+## The cover rule: the point in the first frame
+Dinis Cruz, 29 Nov 2026: "within the first 2 seconds, in fact, within the still, you should be able to see why you want to [watch] it ... every one of those stills in the first 2 seconds makes somebody want to see it." The films have been holding their best idea until the end.
+- **Frame 0 is the cover.** The first frame, complete at t = 0, is what Instagram, LinkedIn and YouTube show in the grid and the feed. It must show the film's punchline as a picture: the infographic of what the viewer is about to see (the path, the before and after, the number), with a short headline readable at phone size.
+- **Say the hook in the first two seconds.** The voice's first sentence says what is unique and why it matters; the rest of the film shows how.
+- **Show the payoff first, then explain it.** If the most striking thing is at the end, put a glimpse of it on the cover.
+- **Test it as a still.** Critics and synthetic viewers judge frame 0 alone, at phone size in a grid of other posts: would they tap it? A film is not ready for Dinis until the answer is yes.
+- The model is "How we publish" v0.4: its cover is the whole path, Dinis to Claude to the cells to Buffer to three platforms, with "one yes, three platforms, automatically".
+
