@@ -38,3 +38,9 @@ Judged from my own render of the lab scene at t = 0, vertical and landscape (the
 - Ground: yes to design.c's paper ground as a one-film exception (brand-note.md), end card on navy.
 - Beat 8: the last seat empty and unlabelled; "you?" reads as an offer of work the studio cannot make.
 - Cover headline: not "Not one frame was made by AI." It is not true: the code that draws every frame was written by an AI (Claude). What is true is that no frame is an image from an image model. The lead's "Not one frame was generated." is closer; "Not one frame is an AI image." is the plainest true version. The panel tests the true candidates only (with A2, "Every pixel here is code.").
+
+## not-an-ai-video frame 0 candidates (covers/h1 to h3, 0125e8e)
+Passes the checklist (seven words or fewer, inside the centre crop, bottom fifth clear, one picture, and the paper stands out in a navy grid) but, as the builder says, it is tidy rather than striking. The main note: **the picture does not look like something anyone would take for AI**, so the headline has nothing to push against. A clean line icon of a lamp needs no denial. The treatment's first idea was right: one of our most AI-looking frames (Snowbird's lights) as the picture.
+1. One still that holds the turn: the glossy frame large, about 80% of the width, with a band of it peeled back to the paper underneath, showing the same picture as navy construction lines with the cursor mid-stroke. Gloss and drawing in one image, and that is the proof.
+2. The code: a narrow strip down one edge, three or four lines, the highlighted line large enough to read at phone size. It is texture to most viewers, so it should not take half the box.
+3. Headline: h1 ("Not one frame is an AI image.") is my pick, because it names the thing the viewer suspects. h2 is punchier but loses the word "AI". Let the panel decide between them.
