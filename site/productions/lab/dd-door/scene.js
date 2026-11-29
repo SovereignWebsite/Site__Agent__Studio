@@ -212,7 +212,7 @@ export async function create({ canvas, THREE, reduced }) {
         else { p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(244,241,232,0.07)', stroke: 'rgba(244,241,232,0.35)', lw: 0.035 }); for (let j = 0; j < 3; j++) p.line([[x - 0.15 + j * 0.12, y + 0.22], [x + 0.03 + j * 0.12, y - 0.22]], { stroke: 'rgba(244,241,232,0.22)', lw: 0.02 }); }
         p.text(s.name, x + 0.45, y, { size: 0.46, color: !twin && !s.live ? 'rgba(244,241,232,0.55)' : C.ink });
       });
-    });
+   }, root);
     o.real = world(false); o.twin = world(true);
     const boxPt = (at, i, twin) => { const [dx, dy] = slotOf(i, twin); return [at[0] - BOX_W / 2 + dx, at[1] + BOX_H / 2 - dy - (twin ? 0.3 : 0.2)]; };
     o.realDoor = boxPt(L.real, P.target, false); o.twinDoor = boxPt(L.twin, P.target, true);

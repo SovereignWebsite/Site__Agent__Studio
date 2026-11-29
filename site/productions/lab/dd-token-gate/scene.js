@@ -64,7 +64,7 @@ const LAYOUT = {
     shots: { wide: [0, -0.75, 8.6, 24.4], win: [0, 8.6, 7.6, 5.6], travel: [0, 3.7, 8.4, 15.4], gate: [0, 1.0, 8.4, 9.9], cred: [0, 2.05, 8.4, 10.6] } },
 };
 const FOCUS = { wide: { win: 1, token: 1, gate: 1, ring: 1, cred: 1, path: 1 }, win: { win: 1, token: 1 }, travel: { win: 1, token: 1, gate: 1, cred: 1, path: 1 },
-  gate: { gate: 1, token: 1 }, cred: { gate: 1, cred: 1 } };
+  gate: { gate: 1, token: 1 }, cred: { cred: 1 } };
 const TAGS = ['win', 'token', 'gate', 'ring', 'cred', 'path'];
 
 export async function create({ canvas, THREE, reduced }) {
@@ -154,11 +154,11 @@ export async function create({ canvas, THREE, reduced }) {
     wedge[o] = fill(gRing, [[x0 + px * 0.3, y0 + py * 0.3], [x1 + px * 0.75, y1 + py * 0.75], [x1 - px * 0.75, y1 - py * 0.75], [x0 - px * 0.3, y0 - py * 0.3]], { ...ringO, color: AMBER, a: 0, layer: 0, orient: o }); }
 
   // The gate, with its lock and two tumblers. The first tumbler checked sits at the bottom, so neither check crosses the other.
-  const gGate = group(); const gateO = { tag: 'gate' }, LOCK = [-1.9, -0.2], TY = [-0.55, 0.55];
+  const gGate = group(); const gateO = { tag: 'gate' }, LOCK = [-1.9, -0.45], TY = [-0.55, 0.55];
   const gate = { frame: stroke(gGate, rrect(0, 0, 7.8, 5, 0.16), gateO), label: text(gGate, P.gateLabel, 0.34, 0, 2.85, { ...gateO, align: 'center', mono: true }) };
   const gLock = group(gGate); gLock.position.set(LOCK[0], LOCK[1], 0);
-  const lock = { lit: fill(gLock, rrect(0, 0, 2.2, 2.8, 0.2), { ...gateO, color: AMBER, a: 0 }), body: stroke(gLock, rrect(0, 0, 2.2, 2.8, 0.2), gateO) };
-  const gShackle = group(gLock); const shPts = [[-0.62, 1.4]]; for (let i = 0; i <= 16; i++) { const a = Math.PI - (i / 16) * Math.PI; shPts.push([0.62 * Math.cos(a), 2.05 + 0.62 * Math.sin(a)]); } shPts.push([0.62, 1.4]);
+  const lock = { lit: fill(gLock, rrect(0, 0, 2.2, 2.6, 0.2), { ...gateO, color: AMBER, a: 0 }), body: stroke(gLock, rrect(0, 0, 2.2, 2.6, 0.2), gateO) };
+  const gShackle = group(gLock); const shPts = [[-0.58, 1.3]]; for (let i = 0; i <= 16; i++) { const a = Math.PI - (i / 16) * Math.PI; shPts.push([0.58 * Math.cos(a), 1.75 + 0.58 * Math.sin(a)]); } shPts.push([0.58, 1.3]);
   lock.shackle = stroke(gShackle, shPts, { ...gateO, closed: false, layer: 0 });
   const tum = P.tumblers.map((tb, i) => { const g = group(gLock); g.position.set(0, TY[i], 0); const r = group(g);
     const o = { lit: fill(g, circle(0, 0, 0.42, 40), { ...gateO, color: AMBER, a: 0 }), ring: stroke(g, circle(0, 0, 0.42, 40), gateO), slot: stroke(r, [[0, -0.27], [0, 0.27]], { ...gateO, closed: false, k: 1.6 }),
@@ -242,7 +242,7 @@ export async function create({ canvas, THREE, reduced }) {
     // The gate draws itself, then checks.
     GA.gate.a = clamp(span(t, T.gate, T.gate + 0.3) * 1.5); const kg = ease(span(t, T.gate, T.gate + 0.7));
     gate.frame.mesh.material.uniforms.uDraw.value = kg; lock.body.mesh.material.uniforms.uDraw.value = kg; gate.label.a = span(t, T.gate + 0.3, T.gate + 0.7);
-    const kOpen = span(t, T.open, T.open + 0.35); gShackle.position.y = 0.5 * outBack(kOpen); lock.lit.a = 0.12 * kOpen;
+    const kOpen = span(t, T.open, T.open + 0.35); gShackle.position.y = 0.42 * outBack(kOpen); lock.lit.a = 0.12 * kOpen;
     tum.forEach((tb, i) => { const c0 = T.check[i], kt = ease(span(t, c0 + 0.35, c0 + 0.85)); tb.rot.rotation.z = -Math.PI / 2 * kt; tb.lit.a = 0.14 * kt;
       tb.tick.a = span(t, c0 + 0.8, c0 + 0.95); tb.tick.mesh.material.uniforms.uDraw.value = span(t, c0 + 0.8, c0 + 1.0); tb.label.a = 0.55 + 0.45 * span(t, c0, c0 + 0.3);
       for (const oo of ['L', 'P']) { const cn = conn[oo][i]; cn.mesh.material.uniforms.uDraw.value = ease(span(t, c0, c0 + 0.35)); cn.a = oo === o ? 0.75 * span(t, c0, c0 + 0.05) * (1 - span(t, c0 + 1.0, c0 + 1.3)) : 0; } });

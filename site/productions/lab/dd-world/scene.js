@@ -47,12 +47,12 @@ const pop = (x) => { x = clamp(x); return x <= 0 ? 0 : 1 + 0.28 * Math.sin(Math.
 const LAND = (() => {
   const doors = params.services.map((_, i, a) => { const th = (128 + (104 * i) / (a.length - 1)) * Math.PI / 180; return [1170 + 310 * Math.cos(th) - 640, 360 - (345 - 310 * Math.sin(th))]; });
   return { portrait: false, win: [-340, 46], wdoor: [-160, 46], wdoorOut: [-146, 46], page: [-340, -94], keys: [[-415, -150], [-265, -150]], keyLabelBelow: true,
-    server: [-10, 46], serverLabel: [-10, -22, 0.5, 0], doors, pillSide: 'left', real: [0, 236], twin: [0, -236], ringS: 0.74, wideZ: 0.64, wideC: [-70, -40], push: 1.32 };
+    server: [-10, 46], serverLabel: [-10, -22, 0.5, 0], doors, pillSide: 'left', real: [0, 210], twin: [0, -210], ringS: 0.78, wideZ: 0.7, wideC: [-90, -25], push: 1.32 };
 })();
 const PORT = (() => {
   const n = params.services.length, doors = params.services.map((_, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2); return [262 - 18 * (1 - u * u) - 360, 640 - (492 + i * 52)]; });
-  return { portrait: true, win: [0, 425], wdoor: [-160, 310], wdoorOut: [-160, 292], page: [40, 268], keys: [[70, 246], [200, 246]], keyLabelBelow: false,
-    server: [150, 235], serverLabel: [52, 235, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.74, wideZ: 0.8, wideC: [-10, -30], push: 1.3 };
+  return { portrait: true, win: [0, 425], wdoor: [-160, 310], wdoorOut: [-160, 292], page: [0, 268], keys: [[70, 246], [200, 246]], keyLabelBelow: false,
+    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-150, -60], push: 1.3 };
 })();
 
 export async function create({ canvas, THREE, reduced }) {
@@ -139,7 +139,7 @@ export async function create({ canvas, THREE, reduced }) {
   const veil = new THREE.Mesh(quad, keep(new THREE.MeshBasicMaterial({ color: NAVY, transparent: true, depthTest: false, depthWrite: false }))); veil.renderOrder = 20; hud.add(veil);
   const endFor = (maxW, big) => ({ title: card(hud, text(params.endCard.title, { size: big, weight: 600, align: 'center', maxW }), 21),
     lines: params.endCard.lines.map((l) => card(hud, text(l, { size: 26, align: 'center', color: 'rgba(244,241,232,0.82)', maxW }), 21)) });
-  const endL = endFor(1100, 54), endP = endFor(640, 38);
+  const endL = endFor(1100, 54), endP = endFor(470, 38);
 
   let W = 0, H = 0;
   function render(tIn, w, h) {
@@ -178,7 +178,7 @@ export async function create({ canvas, THREE, reduced }) {
       place(d.ink, x, y, rs, 1 - st); place(d.open, x, y, rs, live ? st : 0); place(d.frost, x, y, rs, live ? 0 : st);
       place(d.wedge, x - DW / 2 * rs, y, rs * (0.6 + 0.4 * st), live ? st : 0, 1, 0.5);
       place(d.name, x + (DW / 2 + 8) * rs, y, rs, nameOp, 0, 0.5);
-      const ps = 0.82 * pop(pillK); if (L.pillSide === 'left') place(d.pill, x - DW / 2 - 12, y, ps, pillK > 0 ? 1 : 0, 1, 0.5); else place(d.pill, L.pillX, y, ps, pillK > 0 ? 1 : 0, 0, 0.5);
+      const ps = pop(pillK); if (L.pillSide === 'left') place(d.pill, x - DW / 2 - 12, y, ps, pillK > 0 ? 1 : 0, 1, 0.5); else place(d.pill, L.pillX, y, ps, pillK > 0 ? 1 : 0, 0, 0.5);
       // the line from the page's door to this door, and the calls that run along it
       const ex = x - DW / 2 - 1; let pts;
       if (L.portrait) { pts = [[L.trunkX, y], [ex, y]]; } else pts = [[wo[0], wo[1]], [ex, y]];
@@ -188,7 +188,7 @@ export async function create({ canvas, THREE, reduced }) {
       let r = ph * tot, j = 0; while (j < segL.length - 1 && r > segL[j]) { r -= segL[j]; j++; } const u = segL[j] ? r / segL[j] : 0;
       place(d.dot, mix(full[j][0], full[j + 1][0], u), mix(full[j][1], full[j + 1][1], u), 0.7, pu * soft(ph / 0.08) * (1 - soft((ph - 0.9) / 0.1)));
       const [gx, gy] = twinAt(L.doors[i]); place(d.glass, gx, gy, rs, twinOp, 0.5, 0.5, L.portrait ? rs : twinFold[1]); });
-    lay(trunk, wo[0], wo[1], wo[0], L.doors[n - 1][1], 2, slice === 6 ? cubic((t6 - b6.keys) / 0.45) : 0, 0.45);
+    lay(trunk, wo[0], wo[1], wo[0], L.doors[n - 1][1], 2, slice === 6 && L.portrait ? cubic((t6 - b6.keys) / 0.45) : 0, 0.45);
 
     // the payoff: the page's one door joins both worlds
     const mid = Math.floor((n - 1) / 2), entry = (at) => { if (L.portrait) { const p = at(L.doors[0]); return [p[0], p[1] + DH / 2 * rs + 2]; } const a = at(L.doors[mid]), b = at(L.doors[mid + 1]); return [Math.min(a[0], b[0]) - DW / 2 * rs - 4, (a[1] + b[1]) / 2]; };
