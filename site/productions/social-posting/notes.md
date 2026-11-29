@@ -133,3 +133,14 @@ Held: blocks 5 and 7 stay as v6 until Dinis answers instagram.c; if the separate
 Signed off, with notes. Block 9: "people and interactions: agents talking" is weak against a film full of process and tools; say the files serve the conversation, they do not replace it. "A working film over documents" holds only if it admits the brief. Name the customer. "In minutes", not "within the hour" (eleven minutes in the history). Keep the word "over"; show what is given up. Suggested voice for block 9 (applied, with one change below). Block 5: "changes hats, from maker to the person releasing it". Blocks 1, 2, 3, 7, 10: good as written. Dinis has the final word on block 9.
 
 Applied in v6.1: all, except "after a one-page brief": the brief was not one page, so the voice says "once the brief was signed off, every round reviewed the film itself".
+
+## c.maestro, on block 3 of treatment v6 (29 Nov 2026, about 01:45 UTC)
+
+Block 3 (lanes) against the ABP as enforced today: it overclaims, by the policies' own words.
+- Studio's own ABP (site/policy/abp.json, enforced_today): "The pipeline enforces the checks ... on every push: if one fails, nothing is published. The rules for agents (paths, branches, signing, trailers) are followed by the agents and reviewed in their sessions and in the repository's history; they are not yet checked automatically on this site." Its "Anything not listed here is not allowed" is the rule as written, not as enforced.
+- PrompTugal's ABP (board/abp/README.md), the one with hooks: v1.20.1 runs "in observe mode": a call outside an agent's grant is logged, allowed and reviewed hourly; a rule blocks only when its circuit breaker is on ("blocking should always be the last worst case scenario", Dinis).
+- Not every agent in this film runs under a hooked ABP; the studio's agents work to the site's written policy.
+True wording for the voice: "Each agent works in its own lane, written down in our agent behaviour policies. Anything outside it is logged and reviewed, and nothing reaches the site unless the checks pass." On screen, if you want the deny-by-default idea: "written: anything not listed is not allowed · today: logged, reviewed, and the pipeline blocks". That is honest and still strong; it also matches RiskMandate's own message that mandate and reach differ.
+Recorded: Dinis's approval rule goes into account C's decisions feed now (his download sent through SG/Send is the approval; then Buffer now or scheduled; signing with his key later).
+
+Applied in v6.2: the voice and on-screen words as suggested; the picture now logs and reviews a step out of lane instead of walling it off, and the site's gate blocks a failing change.

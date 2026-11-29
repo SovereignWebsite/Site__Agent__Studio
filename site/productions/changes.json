@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "da577b3",
+   "date_utc": "2026-11-29 01:38",
+   "what": "social-posting: the journalist signs off v6; treatment v6.1",
+   "detail": ""
+  },
+  {
    "commit": "dd4c863",
    "date_utc": "2026-11-29 01:37",
    "what": "social-posting: instagram.c on v6 (a separate yes still applies today)",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:28",
    "what": "Productions: record the Agile film's render run, register its portrait lab copies, and its sign-off note",
    "detail": "c.productions-render rendered agile-history v0.5 and v0.5-vertical to MP4 (193.7 s each), put them in an SG/Send\nvault with a published read key (its vault key sealed to c.maestro) and handed them to instagram.c for Buffer\ndrafts. cell.json records its runs; lab/scenes.json lists the two portrait copies it made. The production note\nrecords Dinis Cruz's sign-off in the credits as his word in chat; no signed review record by his key exists yet."
-  },
-  {
-   "commit": "9de0087",
-   "date_utc": "2026-11-28 17:26",
-   "what": "Productions: agile-history v0.5 and v0.5-vertical self-checks signed again for the new player digest",
-   "detail": ""
   }
  ]
 }

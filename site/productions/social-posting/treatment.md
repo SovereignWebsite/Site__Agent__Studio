@@ -1,6 +1,6 @@
-# Treatment v6.1: How we publish
+# Treatment v6.2: How we publish
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v6 applies Dinis Cruz's answers on v5.2 (direction.md section 8): **Agile Cells** is the word; the film is **an agile sprint** and maps onto **the four values of the Agile Manifesto**; **agent behaviour policies keep every agent in its lane**; the moment of approval is **the download**, sent through **SG/Send**, after which Buffer posts **now or on a schedule**; the late pause is cut. v5.2 was signed off by the journalist, instagram.c and c.maestro (notes.md); v6 went back to them for one round; v6.1 applies the journalist's notes (notes.md). Nothing is built yet.
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v6 applies Dinis Cruz's answers on v5.2 (direction.md section 8): **Agile Cells** is the word; the film is **an agile sprint** and maps onto **the four values of the Agile Manifesto**; **agent behaviour policies keep every agent in its lane**; the moment of approval is **the download**, sent through **SG/Send**, after which Buffer posts **now or on a schedule**; the late pause is cut. v5.2 was signed off by the journalist, instagram.c and c.maestro (notes.md); v6 went back to them for one round; v6.1 applied the journalist's notes; v6.2 makes block 3 true to the ABP as enforced today (c.maestro, notes.md). Nothing is built yet.
 
 ## 1. The line and the shape
 
@@ -66,25 +66,30 @@ BLOCK 3 · "Lanes" · 10 s
 
 VOICE
     Some agents are new for the sprint. Some come from other projects,
-    for what they know. Each one works in its own lane, set by our agent
-    behaviour policies: what it may change, and what needs a person's yes.
-    Anything not written down is not allowed.
+    for what they know. Each agent works in its own lane, written down in
+    our agent behaviour policies. Anything outside it is logged and
+    reviewed, and nothing reaches the site unless the checks pass.
 
 PICTURE
     The cell opens like a round table. Lights take their seats with small
     labels: Dinis (amber, at the head), the producer agent, the maestro, the
     conductor; the journalist and the posting agent arrive along thin lines
     from other cells. From each seat a narrow lane is drawn out across the
-    floor, edged in teal. One light drifts towards a neighbour's lane and
-    meets a soft wall: it turns back into its own. A policy file sits at the
+    floor, edged in teal. One light drifts out of its lane: a small note
+    is written at once (logged), a reviewer light turns to read it, and the
+    light goes back. At the end of the lanes, the site's gate: a change
+    that fails a check stops there in coral. A policy file sits at the
     centre of the table, every lane drawn from it.
 
 ON SCREEN
-    agent behaviour policy · anything not listed is not allowed
+    written: anything not listed is not allowed
+    today: logged, reviewed, and the pipeline blocks
 
 SOURCES
-    site/policy/abp.json ("Anything not listed here is not allowed"),
-    shown at studio.agents.sovereignweb.site/policy/.
+    site/policy/abp.json ("about" and "enforced_today"), shown at
+    studio.agents.sovereignweb.site/policy/; c.maestro's check of
+    29 Nov 2026 (notes.md): the agents' rules are followed and reviewed,
+    not yet checked automatically; the pipeline checks every push.
 ```
 
 ```
@@ -250,11 +255,11 @@ BLOCK 1 FACTORY         BLOCK 2 ONE SPRINT      BLOCK 3 LANES
 | (o) (o)* (o) (o) |    |   .------.  (in) |    |  ( P  [abp] M )  |
 |  ::   ::   ::    |    |  ( o  o  )       |    |   '-I-------C-'  |
 | (o) (o)  (o) (o) |    |   '------'  (YT) |    |   || ||  || ||   |
-|  ::   ::   ::    |    |                  |    |   || ||<-x|| ||  |
-|                  |    |                  |    |   lanes; a step  |
-| Agile Cells      |    | How we publish   |    |   out is refused |
-|                  |    | one sprint       |    | anything not     |
-|                  |    |                  |    | listed: no       |
+|  ::   ::   ::    |    |                  |    |   || ||->!|| ||  |
+|                  |    |                  |    |   a step out is  |
+| Agile Cells      |    | How we publish   |    |   logged, read   |
+|                  |    | one sprint       |    | written / today: |
+|                  |    |                  |    | logged, blocked  |
 +------------------+    +------------------+    +------------------+
                                                  P producer, M maestro,
                                                  C conductor, I posting
@@ -303,4 +308,4 @@ Scenes keep their story in one data object shaped like c.motion's blocks, so the
 ## 5. For the cell to check
 1. **instagram.c:** Dinis describes the approval as the download and the SG/Send link, after which the post goes out now or on a schedule. facts.md 5 says you publish only on his word in your session. Is the SG/Send hand-over now that word, or is there still a separate yes? The film must say what really happens.
 2. **Journalist:** the four values mapping (block 9), and the agile words throughout.
-3. **c.maestro:** the lanes block (3), against the ABP as it is enforced today.
+3. **c.maestro:** done: block 3 now says what is enforced today, not only what is written.
