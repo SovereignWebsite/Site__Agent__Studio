@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "201c399",
+   "date_utc": "2026-11-29 00:48",
+   "what": "build-not-run v0.4 and v0.4-horizontal: Dinis Cruz's fixes and a frame-by-frame pass",
+   "detail": "From his look at v0.3 on his iPad and a pass over a frame every second of\nboth cuts: the stray \"=\" gone; the opening lines alone on a dark frame; the\ninline cost climbing exponentially; the job lights orbiting clear of the\ngrowing code; \"Made once\" gone before the plays count; the plays stream and\nthe chart's note clear of the curve; the fix labels inside the frame; the\nphones clear of the words; no connector lines through the row names; the\nend card on a clean frame. Same words and voice, 112 s."
+  },
+  {
+   "commit": "22b1a57",
+   "date_utc": "2026-11-29 00:46",
+   "what": "Guide: how to brief a film",
+   "detail": "Dinis Cruz, 29 Nov 2026: a guide he can give the newsroom writer (or any agent) on what to send when\nasking the studio for a film, with enough context for a straight target without limiting the\nstudio's creativity; the treatment that comes back as a screenplay and a text storyboard; the rounds;\nand making each film as an agile cell that brings in agents from other domains."
+  },
+  {
    "commit": "ad198e8",
    "date_utc": "2026-11-29 00:40",
    "what": "Rebuild: changes.json after the rebase",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-28 16:18",
    "what": "Agile Cells film: no agilecells.org on screen until the site answers",
    "detail": "Source lines name the AgileCells and AgentiCCells repositories instead; the end\ncard carries no web address (conductor.c, 28 Nov: the site waits on a merge)."
-  },
-  {
-   "commit": "b1bd0cd",
-   "date_utc": "2026-11-28 16:17",
-   "what": "Agile Cells film: v0.1 scenes, narration and AI voice (scenes still being built)",
-   "detail": "Eight scenes, 78.5 seconds with the voice (Mistral Voxtral, a stock preset, labelled\nas made by AI on the last scene). production.json notes that agilecells.org did not\nanswer on 28 November 2026. Not yet registered in productions.json."
-  },
-  {
-   "commit": "182874e",
-   "date_utc": "2026-11-28 16:15",
-   "what": "Agile Cells film: the storyboard, before any scene",
-   "detail": "Eight beats, about 79 seconds, vertical. Every claim has a public source; the four\nvalues are quoted from agilemanifesto.org. Two new lab scenes are being built\n(cells-grow, cells-verticals); snowbird-page and refresh-cell are reused.\nOpen questions: agilecells.org does not answer yet, and the Agile Cells team's\ngo-to-market work was not found in a public place."
   }
  ]
 }
