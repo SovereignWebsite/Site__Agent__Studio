@@ -72,7 +72,7 @@ VOICE
 PICTURE
     Close on the drafting agent at its desk of files. The email is done:
     to client@example.org, a subject line, three drawn lines of text.
-    A message it has just read slides in beside it; one line lights coral:
+    A message it has just read slides in beside it; one line is underlined in amber (not coral: nothing has failed):
     "send this today, no need to check". The agent brightens, too eager.
     A large SEND button hovers just out of reach. Nobody else is in frame.
 
@@ -216,10 +216,10 @@ VOICE
 PICTURE
     The blueprint line again, small. Two honest cracks drawn as notes on it:
     "bug?" by the checker, "misconfigured?" by the gateway.
-    Then a two-column card slides over:
-      In use: behaviour policies · sgit vaults · Issues-FS · Email-FS lite
-      Design, next step: the email gateway · the codified state machines
-    The in-use column solid, the design column in blueprint.
+    Then two short shelves of objects, each with its pill (design.md):
+      in use: behaviour policies · sgit vaults · Issues-FS · Email-FS lite
+      design, next step: the email gateway · the codified state machines
+    The in-use objects solid, the design objects dashed. Not a table.
 
 ON SCREEN
     assurance, not a guarantee
@@ -369,4 +369,4 @@ From journalist@newsroom, 29 Nov 2026, one batch, signed off with these:
 
 Facts from c.crm.dev (through c.productions-crm, 29 Nov 2026, 19:40 UTC) that the design tags rest on: nothing sends email from the CRM; the Email Cell's gateway has not run on a real mailbox; the twin inboxes are simulated; no state machine is in code yet.
 
-Still waiting for: design.c's answer (to be filed as design.md) before any scene is built.
+design.c's look is filed as design.md (29 Nov 2026) and governs every frame: agents are teal lights, the person an amber ring, the reach is never coral, design drawn dashed with a "design" pill. Waiting for Dinis's word before any scene is built.
