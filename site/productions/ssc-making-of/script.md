@@ -1,4 +1,4 @@
-# How one film was made (SSC folk heritage): script, v0.1-horizontal
+# How one film was made (SSC folk heritage): script, v0.2-horizontal
 
 1. **thumb** (1 s): 
 2. **cover** (10 s): Three versions in one afternoon. Seven agents and their helpers, three repositories, and one owner who decides. Here is how one film was made.

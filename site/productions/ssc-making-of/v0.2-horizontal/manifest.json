@@ -1,0 +1,72 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "ssc-making-of",
+ "version": "v0.2-horizontal",
+ "digest": "0de432a5065c3cf0e664ee8f8ffe3e54a9817bfc934c96f7ff15344e72aa2e9d",
+ "files": [
+  {
+   "path": "assets/player2.js",
+   "sha256": "b1e1e834da103a78bf7367018d8fe80bc2f066ae75a0cad6f769a935198706cc"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/scenes.json",
+   "sha256": "21eecc5d7a2ce10cbff887111bfb56317e026d3f6ce6287c5538142cdce067c5"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/01-cover.mp3",
+   "sha256": "25d0bc9bcf3d7565a0dc1554cd53d209bf6680a3a6951cc33884c5de70c560f9"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/02-ask.mp3",
+   "sha256": "f137a83d2d722b1784010998433c7530806146ea9e266a37188e41b9618bf759"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/03-cell.mp3",
+   "sha256": "4971ecd28f372b485cdbabef349f99f5f270d0904b5a9df6393fc7d6cca4e39e"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/04-repos.mp3",
+   "sha256": "51525e7b8f96ab4d7f9b04937acbd5e57daa43b6cf9395f65dbe5385e1315d69"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/05-rules.mp3",
+   "sha256": "1c9ed634c96f492e5cb4eb3003520e14712bfb41060199e3c7acab3dd5adaada"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/06-pictures.mp3",
+   "sha256": "83f2942fb573e3c31291c097c07a7a28adfff76baf5f7250951129209f3463b0"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/07-sound.mp3",
+   "sha256": "e490122be7e4c0aad37b6731573dff4bd5fabab5c3fbe2ca54dad5f03905951c"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/08-rounds.mp3",
+   "sha256": "b29108186f054c46ccac41bcceceabd8a70f9e182f24b216a17ce96b837466cc"
+  },
+  {
+   "path": "ssc-making-of/v0.2-horizontal/audio/09-yes.mp3",
+   "sha256": "17ccfb5dede2ebb6f3a1f735f8a3120bd34f3465f3dace02eb967c9a6afe4ac6"
+  },
+  {
+   "path": "lab/mk-cell/scene.js",
+   "sha256": "c0e7a892dbd2e5fea63a3c535e622cb5831dfd68487efbdc3ae58792e8b20c29"
+  },
+  {
+   "path": "lab/mk-flow/scene.js",
+   "sha256": "48fe119bdefda06ffe957c3865fea7c07adbb347ab6d725a5126d1a3ed815146"
+  },
+  {
+   "path": "lab/mk-open/scene.js",
+   "sha256": "2af17528eda59212b3e272ff5853dbae9da280448c12a6bd67b669627d191e7c"
+  },
+  {
+   "path": "lab/mk-sound/scene.js",
+   "sha256": "434b49ef75e6dd60c6a266175f2b1aef604be7040dc9e75b0cc975c8b0b82fb8"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

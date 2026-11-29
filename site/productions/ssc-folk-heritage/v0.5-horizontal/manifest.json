@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-folk-heritage",
  "version": "v0.5-horizontal",
- "digest": "19e626368dc8e04c2e84d730fb7a307271446770f5d81d139461c0001dc74f85",
+ "digest": "d95f853b8862af2f68fd637a276c492f32418780cfba4a764a543029199cad53",
  "files": [
   {
    "path": "assets/player2.js",
@@ -10,39 +10,39 @@
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/scenes.json",
-   "sha256": "a37d5476b9bbe2234c73007b7670abb05dc3cb78e493961c245145b2f420aea6"
+   "sha256": "f9630cb3e6e47c96dfc3ef320dc445fa30aa6efb1f1bf85437b17e1c6ab68b8f"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/01-cover.mp3",
-   "sha256": "e62089fec79fb24b80413e6856e4c55541bcb35bd62b4e614656e58962a270e5"
+   "sha256": "8d779b9a81e810fa23a01ab4276e20d2a465d2c8cfee8a1080eef0ac905737cb"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/02-night.mp3",
-   "sha256": "20be3dbb1c1f6340b1cd3197223dd25f1ba642f1086e2f82f38d6f37595e3a84"
+   "sha256": "9fa1f4f712e839dcc1aec0de2debc77123fd6b83e3e052008f6c5d116bcbd3e2"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/03-string.mp3",
-   "sha256": "a20e6773d7c4bb3963b856463a8cecee1319bfae409dc93c58909e1ad8e5c4cb"
+   "sha256": "36ea426ce11489509391096e2327f8aaea459acb4874c979dad56c7d29fabe84"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/04-troupe.mp3",
-   "sha256": "7ff0737c90b7af1430d7846df5ed910f5de12848c2b985735769534476054c5b"
+   "sha256": "38651dafd5b9fc9a229fdfaa2384afe0aacd5e5030b58f2fcef7dd43b9d20433"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/05-river.mp3",
-   "sha256": "62a5ed112f14ba94b6dced418fe25324e03c5aa41da6e2d164208fe08a337325"
+   "sha256": "bb592a669c2803136ad7592cf39db9307d67ff663f736b5b1062413fd56f36ac"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/06-sowing.mp3",
-   "sha256": "1a49f37ec08e88a549a31d84b08cc05b59030b6062e464a6c0b8ed5423ce428e"
+   "sha256": "ec3dcba7d399c6cd3630482bcae8be0159ee486ffe654a95197c110172313e70"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/07-workshop.mp3",
-   "sha256": "3926698510eab4b5e20e83112b9353b8e8318bd7bffd51b3e5192c7af8e97652"
+   "sha256": "84ca199c0ccfb25d246f7bcd46f278eb0e062dcb30149a6691eaeb35a601d133"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/08-involved.mp3",
-   "sha256": "f13ebf9dd1df23a6baab77ef808f7cd635f0357d04c7f0dccaec9b299aa1f5a0"
+   "sha256": "d885d0ec391a13f60df41aa180c9126aa39ce11f3a9eb38f52aab00e9f55eb62"
   },
   {
    "path": "lab/ssc-bena/scene.js",

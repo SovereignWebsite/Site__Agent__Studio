@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-making-of",
  "version": "v0.1",
- "digest": "98e13f7139177ea210cf8c5de03273bc1c6f9b2773cb9fc1be35d13e38d8a010",
+ "digest": "ece6c069505fd8aa1268bd20488891d4258d45826e04effba7f4e32041ac8841",
  "files": [
   {
    "path": "assets/player.js",
@@ -50,19 +50,19 @@
   },
   {
    "path": "lab/mk-cell/scene.js",
-   "sha256": "b031e5572e3e38fe4e717054fa6dc9a91eac0dbbbc9bf96caf9e0f3ed3013895"
+   "sha256": "c0e7a892dbd2e5fea63a3c535e622cb5831dfd68487efbdc3ae58792e8b20c29"
   },
   {
    "path": "lab/mk-flow/scene.js",
-   "sha256": "e3bc039ebe60770f49db32a71aa5a043bd5a2e9deffdd5530cac8199db5b0f90"
+   "sha256": "48fe119bdefda06ffe957c3865fea7c07adbb347ab6d725a5126d1a3ed815146"
   },
   {
    "path": "lab/mk-open/scene.js",
-   "sha256": "c8e6ee4caafba76eda55506341ff58721a233beee66c24fd7641a6b32767a6dd"
+   "sha256": "2af17528eda59212b3e272ff5853dbae9da280448c12a6bd67b669627d191e7c"
   },
   {
    "path": "lab/mk-sound/scene.js",
-   "sha256": "5bab529250edee46aaf2e0b2433b05f6dc215b0f6c00216b75d2e4bc16175fd7"
+   "sha256": "434b49ef75e6dd60c6a266175f2b1aef604be7040dc9e75b0cc975c8b0b82fb8"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

@@ -4,6 +4,60 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "dfa7ccc",
+   "date_utc": "2026-11-29 23:04",
+   "what": "ssc-folk-heritage v0.5: the cell's v0.5 (OpenRouter voice at Dinis's word, 95.0 s) in place of the Mistral take",
+   "detail": ""
+  },
+  {
+   "commit": "bf596d1",
+   "date_utc": "2026-11-29 22:35",
+   "what": "ssc-folk-heritage v0.5 (and landscape): the requester's checked pronunciations in the voice-only say fields; 89.7 s",
+   "detail": ""
+  },
+  {
+   "commit": "70a5cbb",
+   "date_utc": "2026-11-29 21:33",
+   "what": "ssc-making-of v0.2 and v0.2-horizontal on player2",
+   "detail": ""
+  },
+  {
+   "commit": "2c11ce1",
+   "date_utc": "2026-11-29 21:33",
+   "what": "lab/mk-cell: design.c's round (agents as lights, a helper on 'single jobs', stacked repositories, ground)",
+   "detail": ""
+  },
+  {
+   "commit": "13d9543",
+   "date_utc": "2026-11-29 21:30",
+   "what": "lab/mk-cell: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "41bce7b",
+   "date_utc": "2026-11-29 21:29",
+   "what": "lab/mk-flow: design.c's round applied (one ink for the code labels, ground in portrait)",
+   "detail": ""
+  },
+  {
+   "commit": "e44f6a8",
+   "date_utc": "2026-11-29 21:28",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "0e563df",
+   "date_utc": "2026-11-29 21:27",
+   "what": "lab/mk-*: v0.2 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "7853a6a",
+   "date_utc": "2026-11-29 21:27",
+   "what": "ssc-folk-heritage v0.4: shorter AI label for player2's 24 px pill",
+   "detail": ""
+  },
+  {
    "commit": "a0cedf5",
    "date_utc": "2026-11-29 21:27",
    "what": "ssc-folk-heritage v0.4: opt in to player2 (studio line off)",
@@ -307,60 +361,6 @@
    "commit": "99466c8",
    "date_utc": "2026-11-29 17:14",
    "what": "lab/ssc-fields: v0.2 fixes (lower camera, near song threads, readable districts, month after heading); frames checked by the film lead",
-   "detail": ""
-  },
-  {
-   "commit": "174f2ca",
-   "date_utc": "2026-11-29 17:11",
-   "what": "lab/ssc-*: v0.2 work in progress from the scene-smiths (not yet reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "4814bcc",
-   "date_utc": "2026-11-29 17:11",
-   "what": "lab/ssc-bena: v0.2 fixes (sizes, word timing, troupe framing, amber khol); frames checked by the film lead",
-   "detail": ""
-  },
-  {
-   "commit": "66aee93",
-   "date_utc": "2026-11-29 17:10",
-   "what": "lab/ssc-*: v0.2 work in progress from the scene-smiths (not yet reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "08055c5",
-   "date_utc": "2026-11-29 17:10",
-   "what": "ssc-folk-heritage v0.2: scene list, full bleed, workshop bridge and page words, re-voiced (83.6 s)",
-   "detail": ""
-  },
-  {
-   "commit": "97cd1a2",
-   "date_utc": "2026-11-29 17:09",
-   "what": "pipeline: SSC folk heritage, v0.1 on its branch",
-   "detail": ""
-  },
-  {
-   "commit": "26abeb7",
-   "date_utc": "2026-11-29 17:04",
-   "what": "ssc-folk-heritage: now.md points to the cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "77d1b97",
-   "date_utc": "2026-11-29 16:42",
-   "what": "ssc-folk-heritage: JOIN.md, a debrief for the requester to wire up his agents",
-   "detail": ""
-  },
-  {
-   "commit": "e2b2271",
-   "date_utc": "2026-11-29 16:42",
-   "what": "ssc-folk-heritage v0.1: assembled, built, 30 review frames (480 px)",
-   "detail": ""
-  },
-  {
-   "commit": "0c3999b",
-   "date_utc": "2026-11-29 16:40",
-   "what": "lab/ssc-fields: Oi Nitom across the fields (scene-smith, six rounds; frames checked by the film lead)",
    "detail": ""
   }
  ]
