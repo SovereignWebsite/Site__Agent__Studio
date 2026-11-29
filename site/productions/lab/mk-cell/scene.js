@@ -60,7 +60,7 @@ const LAY = {
     W: 720, H: 1280, hor: 0.70, title: [360, 136, 'c'], sub: [360, 194, 'c'], owner: [360, 572],
     agents: { 'c.maestro': [360, 340, 'c'], 'design.c': [40, 460, 'l'], 'conductor.c': [680, 460, 'r'], 'factory.c': [40, 580, 'l'], 'c.productions': [680, 580, 'r'], 'journalist@newsroom': [40, 700, 'l'], 'c.productions-ssc': [680, 810, 'r'] },
     helper: [490, 812, 470, 'r'],
-    repo: { stack: true, x: [46, 706], y0: 270, gap: 18, detail: { studio: true }, rail: 26 },
+    repo: { stack: true, x: [46, 706], y0: 250, gap: 12, detail: { studio: true }, rail: 26 },
   },
   land: {
     W: 1280, H: 720, hor: 0.82, title: [70, 94, 'l'], sub: [70, 148, 'l'], owner: [760, 405],
@@ -123,7 +123,7 @@ export async function create({ canvas, THREE, reduced }) {
           float rx = 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05, rw = 0.22 + 0.08 * sin(0.47 * z + 2.0);
           float dr = abs(wx - rx) - rw, aw = fwidth(dr) * 1.2 + 1e-4, water = smoothstep(aw, -aw, dr);
           float streak = pow(vn(vec2(wx * 2.6, z * 16.0 - uT * 1.1)), 3.0) * 0.6;
-          vec3 river = vec3(0.788, 0.827, 0.851) * (0.55 + streak) * smoothstep(1.0, 10.0, z0);
+          vec3 river = vec3(0.788, 0.827, 0.851) * (0.7 + streak) * (0.45 + 0.55 * smoothstep(1.0, 10.0, z0));
           vec3 ground = mix(green, river, water);
           ground = mix(ground, ind * 1.3, 1.0 - exp(-z * 0.09));
           // faint: the ground is a floor for the scene, not a subject
@@ -171,7 +171,7 @@ export async function create({ canvas, THREE, reduced }) {
   const words = (runs, px, { back = false, pill = null } = {}) => {
     const S = 2, fs = runs.map(([, w]) => `${w} ${px * S}px ${FONT}`);
     const ws = runs.map(([s], i) => { c0.font = fs[i]; return c0.measureText(s).width; });
-    const padX = (pill ? px * 0.5 : px * 0.6) * S, cw = Math.ceil(ws.reduce((a, b) => a + b, 0) + padX * 2), ch = Math.ceil(px * S * (pill ? 1.55 : 1.9));
+    const padX = (pill ? px * 0.5 : px * 0.6) * S, cw = Math.ceil(ws.reduce((a, b) => a + b, 0) + padX * 2), ch = Math.ceil(px * S * (pill ? 1.32 : 1.9));
     const m = new THREE.Mesh(unit, keep(new THREE.MeshBasicMaterial({ map: tex(cw, ch, (g, w, h) => {
       if (back) { g.save(); g.filter = `blur(${px * 0.35 * S}px)`; g.fillStyle = 'rgba(10, 11, 30, 0.6)'; g.beginPath(); g.roundRect(px * 0.4 * S, px * 0.4 * S, w - px * 0.8 * S, h - px * 0.8 * S, px * 0.6 * S); g.fill(); g.restore(); }
       if (pill) { g.fillStyle = 'rgba(14, 16, 44, 0.9)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, (h - 6) / 2); g.fill(); g.strokeStyle = pill; g.lineWidth = 2.5 * S; g.stroke(); }
@@ -190,15 +190,15 @@ export async function create({ canvas, THREE, reduced }) {
 
   // ---- the repositories, laid out once per orientation: a block of lines (name on one line, broken only at underscores
   // when it does not fit; role; detail) with its chips packed to the right of the lines, extra chip lines below if needed
-  const PADX = 16, LH = 40, CHIP_LH = 52, CHIP_GAP = 10;
+  const PADX = 16, LH = 40, CHIP_LH = 50, CHIP_GAP = 10;
   const breakName = (id, inner) => { const one = words([[id, 600, PAPER]], LINE_PX); if (one.userData.tw <= inner) return [one]; scene.remove(one);
     const parts = id.split('__'), out = []; let cur = '';
     for (let i = 0; i < parts.length; i++) { const piece = parts[i] + (i < parts.length - 1 ? '__' : ''); const tryS = cur + piece; c0.font = `600 ${LINE_PX}px ${FONT}`;
       if (cur && c0.measureText(tryS).width > inner) { out.push(cur); cur = piece; } else cur = tryS; }
     if (cur) out.push(cur); return out.map((s) => words([[s, 600, PAPER]], LINE_PX)); };
-  const chipMeshes = {}; for (const r of ['factory', 'studio', 'cell']) chipMeshes[r] = CHIPS[r].map((s, i) => words([[s, 600, PAPER]], LINE_PX, { pill: r === 'factory' ? GREEN_T : r === 'studio' ? SILVER_T : (i >= 3 ? GREEN_T : AMBER_T) }));
   const REP = {};
   for (const key of ['port', 'land']) {
+    const chipMeshes = {}; for (const r of ['factory', 'studio', 'cell']) chipMeshes[r] = CHIPS[r].map((s, i) => words([[s, 600, PAPER]], LINE_PX, { pill: r === 'factory' ? GREEN_T : r === 'studio' ? SILVER_T : (i >= 3 ? GREEN_T : AMBER_T) }));
     const R = LAY[key].repo, out = {}; let yCursor = R.y0;
     for (const r of ['factory', 'studio', 'cell']) {
       const x0 = R.stack ? R.x[0] : r === 'cell' ? R.cell[0] : R.left[0], x1 = R.stack ? R.x[1] : r === 'cell' ? R.cell[1] : R.left[1];
@@ -211,13 +211,14 @@ export async function create({ canvas, THREE, reduced }) {
       const ch = chipMeshes[r].slice();
       for (const ln of lines) { let used = ln.m.userData.tw + 20; while (ch.length && used + ch[0].userData.w <= inner) { used += ch[0].userData.w + CHIP_GAP; ln.chips.push(ch.shift()); } }
       while (ch.length) { const ln = { m: null, dy: CHIP_LH, chips: [] }; let used = 0; while (ch.length && used + ch[0].userData.w <= inner) { used += ch[0].userData.w + CHIP_GAP; ln.chips.push(ch.shift()); } lines.push(ln); }
+      for (const ln of lines) if (ln.m && ln.chips.length) ln.dy += 8;
       // the cell keeps its lights: the cluster sits at the left of its last line (a line of its own if that one is full)
       let cluster = null;
       if (r === 'cell') { let last = lines[lines.length - 1], free = inner - (last.m ? last.m.userData.tw : 0) - last.chips.reduce((a, c) => a + c.userData.w + CHIP_GAP, 0);
-        if (last.m || free < 150) { last = { m: null, dy: 64, chips: [] }; lines.push(last); } else last.dy = 64; }
-      let y = y0 + 26; for (const ln of lines) { y += ln.dy; ln.y = y - 18; }
-      const y1 = y + 16;
-      if (r === 'cell') { const last = lines[lines.length - 1]; cluster = [x0 + PADX + 62, last.y - 4, 42]; }
+        if (last.m || free < 150) { last = { m: null, dy: 56, chips: [] }; lines.push(last); } else last.dy = 56; }
+      let y = y0 + 22; for (const ln of lines) { y += ln.dy; ln.y = y - 18; }
+      const y1 = y + 14;
+      if (r === 'cell') { const last = lines[lines.length - 1]; cluster = [x0 + PADX + 56, last.y - 2, 38]; }
       out[r] = { x0, x1, y0, y1, lines, cluster };
       yCursor = y1 + (R.gap || 0);
     }
@@ -249,7 +250,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // ---- where the lights are
     let lean = [0, 0];
-    for (const id of Object.keys(NAMED)) { const hm = home(L, id), e = Math.exp(-Math.pow((t - NAMED[id] - 0.25) / 0.45, 2)) * 0.3; lean = [lean[0] + (hm[0] - L.owner[0]) * e, lean[1] + (hm[1] - L.owner[1]) * e]; }
+    for (const id of Object.keys(NAMED)) { const hm = home(L, id), e = Math.exp(-Math.pow((t - NAMED[id] - 0.25) / 0.45, 2)) * 0.2; lean = [lean[0] + (hm[0] - L.owner[0]) * e, lean[1] + (hm[1] - L.owner[1]) * e]; }
     const own = [L.owner[0] + lean[0], L.owner[1] + lean[1]];
     const ownerAt = [lerp(own[0], qx, gather), lerp(own[1], qy, gather)];
     const tourPts = [home(L, LEAD), home(L, 'journalist@newsroom'), home(L, 'factory.c'), home(L, 'c.productions'), home(L, LEAD)];
