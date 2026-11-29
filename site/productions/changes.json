@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c6f1bb4",
+   "date_utc": "2026-11-29 02:27",
+   "what": "social-posting v0.1: the critic's report and the journalist's frame notes",
+   "detail": ""
+  },
+  {
+   "commit": "30e4116",
+   "date_utc": "2026-11-29 02:27",
+   "what": "Productions: the media desk and skill, updated for the direct route and presenters",
+   "detail": "Dinis Cruz briefed higgsfield.b on 29 Nov 2026 to act on higgsfield.c's requests, so the desk now\nnames the public queue it reads. Synthetic, fictional presenters are listed to explore, internal\nonly until Dinis says otherwise, never a real likeness. Sound goes to producer.b's Audio Cell. One\nspend record for both Higgsfield agents, as b.maestro proposed. Under higgsfield.c's claim of\n28 Nov (desk, ledger, skill)."
+  },
+  {
+   "commit": "baf077a",
+   "date_utc": "2026-11-29 02:27",
+   "what": "social-posting v0.1: two synthetic viewers' reports",
+   "detail": ""
+  },
+  {
+   "commit": "db30452",
+   "date_utc": "2026-11-29 02:27",
+   "what": "social-posting: instagram.c signs off the v0.1 frames, with notes",
+   "detail": ""
+  },
+  {
+   "commit": "da502ca",
+   "date_utc": "2026-11-29 02:26",
+   "what": "social-posting v0.1: 80 review frames (8 per block) for the cell",
+   "detail": ""
+  },
+  {
    "commit": "16f1ac9",
    "date_utc": "2026-11-29 02:25",
    "what": "productions: Higgsfield briefing and showreel plan, corrected by higgsfield.c",
@@ -332,36 +362,6 @@
    "date_utc": "2026-11-28 23:30",
    "what": "build-not-run v0.2: true in a recording, estimates labelled, 117.5 s",
    "detail": "From a critic and five synthetic viewers of v0.1 (v0.1/notes/critics.json):\nno \"on your device, right now\" or \"this device\"; no \"in minutes\" or\n\"tested\"; the inline chart labelled as an illustration; the tablet bar as\nan upper bound with its two-hour assumption on screen; the agents' writing\nshown on the energy chart as not yet measured, and said; \"every\nproduction\" instead of \"all four\"; larger portrait type; the label says\nthe sources are on the page. Not signed; nothing published."
-  },
-  {
-   "commit": "e9bf719",
-   "date_utc": "2026-11-28 23:24",
-   "what": "build-not-run: larger type in the portrait layout of the build-* scenes",
-   "detail": "Type and spacing scale up by a quarter in portrait; the opening and closing\nlines, the diff, the code panel and the viewers caption fit the frame.\nTowards v0.2; the critic and synthetic viewers of v0.1 are running."
-  },
-  {
-   "commit": "c09ece2",
-   "date_utc": "2026-11-28 23:18",
-   "what": "build-not-run v0.1: the clips are labelled as Dinis Cruz's iPad recordings",
-   "detail": "c.productions confirmed, and the hashes and file metadata agree, that the\ntwo recordings used are Record and send recordings from his iPad; the vault\nREADME is out of date for them."
-  },
-  {
-   "commit": "7d02644",
-   "date_utc": "2026-11-28 23:17",
-   "what": "build-not-run v0.1: the film from Dinis Cruz's brief, vertical, twelve beats",
-   "detail": "Nine new lab scenes (build-*): the opening contradiction over a live scene,\ntwo ways to make a video, a scene's code beside its frame and the same second\ndrawn twice and compared on the viewer's device, making then playing, a day\nfrom brief to v0.8 with the fixes' commit times, the energy as a sourced\nestimate on a log scale, a one-line fix, phones playing real recordings of\ntwo published films, and the shelf of reused scenes. About 121 s, AI voice\nlabelled on the last scene. Not signed; nothing published."
-  },
-  {
-   "commit": "469e6cb",
-   "date_utc": "2026-11-28 22:54",
-   "what": "Hand-over notes: state at 22:55 UTC, 28 Nov",
-   "detail": "The refresh film and the Agile film are published in both cuts from Dinis Cruz's iPad recordings; the\nvideo vault holds all four MP4s. Agile Cells v0.6 waits for sign-off; the new agile cell c.productions-build\nhas its brief and the draft article. restart.md: successors start on Opus, final videos are recordings."
-  },
-  {
-   "commit": "1a2927b",
-   "date_utc": "2026-11-28 22:55",
-   "what": "build-not-run: storyboard and source for the film on using AI to build, not to run",
-   "detail": "Nine beats, about 101 seconds; numbers re-measured from git at 70b2516.\nThe source article is kept as an unpublished draft, labelled so."
   }
  ]
 }
