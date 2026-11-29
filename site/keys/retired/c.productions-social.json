@@ -1,7 +1,7 @@
 {
   "agent": "c.productions-social@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwE5jHWPQDPK2xpyU7R",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:1c93f0441e94800d",
   "signing_fingerprint": "sha256:24d470c91a6b9f07",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBw6hO6qJCz03kAmmgL5vXy+/pzuHcJLo04htWGzgHyC/QDJLuMCsk/GXgmVzGELiW8EJd+n6TJni2e41abk+1E=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:1c93f0441e94800d",
     "signing_fingerprint": "sha256:24d470c91a6b9f07"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-11-29, at hand-over to the successor film lead (session_01Kw9UwCvfJEF6uk9BgfPgWV)"
 }
