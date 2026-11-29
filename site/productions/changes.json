@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "16f1ac9",
+   "date_utc": "2026-11-29 02:25",
+   "what": "productions: Higgsfield briefing and showreel plan, corrected by higgsfield.c",
+   "detail": "higgsfield.b now has Dinis Cruz's word and reads one queue,\nhiggsfield/requests.json; spend is one record in Site__Platform__Higgsfield\ndata/spend.json; audio goes to producer.b's Audio Cell; 'Prompt to Gal' is\nvery likely PrompTugal, to be confirmed. The start prompt follows."
+  },
+  {
    "commit": "aaf6ec9",
    "date_utc": "2026-11-29 02:24",
    "what": "Rebuild: changes.json after the rebase",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 22:55",
    "what": "build-not-run: storyboard and source for the film on using AI to build, not to run",
    "detail": "Nine beats, about 101 seconds; numbers re-measured from git at 70b2516.\nThe source article is kept as an unpublished draft, labelled so."
-  },
-  {
-   "commit": "70b2516",
-   "date_utc": "2026-11-28 22:44",
-   "what": "Rebuild: changes.json after the last build",
-   "detail": ""
   }
  ]
 }
