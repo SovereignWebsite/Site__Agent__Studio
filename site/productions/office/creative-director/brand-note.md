@@ -17,7 +17,7 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 - Ground: brand navy `#0f1e3d` (the films' night sky may deepen it, never turn it purple or black).
 - Brand accent: mint `#86c9a6`, deep green `#2b6448` on light grounds. White `#ffffff` for type, ink `#1d1d1b` on light.
 - The one film accent: amber (the player's `#ffc857` family) for the single word that matters in a headline and the current word in captions. Teal `#5fd0c5` only for a second, opposite idea (the "twin" to the "real").
-- Exceptions, one film at a time, recorded here: not-an-ai-video may use design.c's warm paper ground `#f4f1e8` with navy ink (29 Nov), because the film's point is "made, not generated"; mark, type and the accent stay; on paper the accent is a deeper amber that passes 3:1 at headline size; the end card stays on brand navy.
+- Exceptions, one film at a time, recorded here: not-an-ai-video may use design.c's warm paper ground `#f4f1e8` with navy ink (29 Nov), because the film's point is "made, not generated"; mark, type and the accent stay; on paper the accent is `#8f5c00` (design.c; 5.0:1 on the paper, checked); the end card stays on brand navy.
 - One accent word per headline. Never more than three colours on a cover besides the ground.
 
 ## Type
