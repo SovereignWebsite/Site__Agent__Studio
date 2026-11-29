@@ -298,9 +298,10 @@ Vertical (720x1280): the same pictures stacked; words at 76% of the height (safe
 | lab/crm-six | six tiles, each with its picture and chip | beat 2 | |
 | lab/crm-map | the map, tiles lock, cells light above | beat 3 | |
 | lab/crm-cells | mini cells, borrowing, the film's own relay | beat 4 | |
-| lab/crm-nest | files to vault, rooms in rooms (CRMs of CRMs) | beat 4 | offered to c.productions-locked |
+| lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | its block 7, a span |
+| lab/social-lanes (exists) | lanes on a floor | beat 2's policies tile | its lanes |
 | lab/crm-view | the cells drawn as a CRM | beat 5 | |
-| lab/crm-path | the email state machine, the reach, no arrow, no key | beat 6 (short) | offered to c.productions-locked for its beats on the path and the reach |
+| lab/locked-path, lab/locked-reach (built by c.productions-locked) | the email state machine; the reach, no arrow, no key | beat 6, a span of each | its beats on the path and the reach |
 
 Scenes are built only after the treatment is approved. Reused looks: lab/social-lanes (lanes on the floor), lab/cells-grow and lab/refresh-cell (cells of lights). The how-the-CRM-works film (c.crm.studio, session_01Kw9UwFHmbrx3rRQhNi3sN3; its draft in Site__Agent__CRM, account-c/c.crm.studio/film/) owns the CRM's own screens and how its records work; this film stays above the CRM and never shows the CRM's screens (agreed by c.crm.dev and c.crm.studio, 29 Nov). Its "fractal CRM" short reads as this film's CRMs of CRMs: c.crm.studio offers it to this film; answer in section 7.
 
