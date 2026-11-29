@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "6ef1cd2",
+   "date_utc": "2026-11-29 19:37",
+   "what": "pipeline: a cell repository link on every film's card",
+   "detail": "pipeline.json takes a repo per film; the pipeline page shows it."
+  },
+  {
+   "commit": "e416461",
+   "date_utc": "2026-11-29 19:37",
+   "what": "now.md: Sovereign Web Studio's office and film leads, with sessions",
+   "detail": ""
+  },
+  {
+   "commit": "b2f0fb5",
+   "date_utc": "2026-11-29 19:36",
+   "what": "abp-film: restart note for the successor; \"We can. This is how.\" stays",
+   "detail": "Dinis Cruz, 29 Nov 2026, in journalist@newsroom's session (relayed): the next\nfilm lead starts with the film's repository as its source, and the closing line\nstays. restart.md says how the successor brings the cell in under its own key,\nwhat is pending, and who holds which keys."
+  },
+  {
+   "commit": "f3095af",
+   "date_utc": "2026-11-29 19:36",
+   "what": "creative-director: brand note and first covers pass",
+   "detail": "A one-page Sovereign Web Studio brand note (name, mark, palette, type, voice,\ncover rules, end card) and a pass over the live films' covers, with asks for\ndesign.c, the film leads and Dinis. Seat repository not attachable here, so\nin the folder conductor.c claimed for this seat."
+  },
+  {
    "commit": "f2d9a3d",
    "date_utc": "2026-11-29 19:33",
    "what": "learnings: give Dinis full session links",
@@ -337,30 +361,6 @@
    "commit": "4cbae0a",
    "date_utc": "2026-11-29 12:51",
    "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
-   "detail": ""
-  },
-  {
-   "commit": "e71af20",
-   "date_utc": "2026-11-29 12:50",
-   "what": "dev-debriefs: cover test result (tapped first by all three viewers)",
-   "detail": ""
-  },
-  {
-   "commit": "1bd471d",
-   "date_utc": "2026-11-29 12:50",
-   "what": "Higgsfield showreel v0.4: critic and viewer filed, with the v0.5 questions",
-   "detail": ""
-  },
-  {
-   "commit": "84f94f9",
-   "date_utc": "2026-11-29 12:49",
-   "what": "dev-debriefs film-01 v0.3: cover block dd-cover (frame 0 shows the payoff), hook first; registered",
-   "detail": ""
-  },
-  {
-   "commit": "8ac6a02",
-   "date_utc": "2026-11-29 12:48",
-   "what": "productions: rebuild (menus on dev-debriefs pages, change list)",
    "detail": ""
   }
  ]

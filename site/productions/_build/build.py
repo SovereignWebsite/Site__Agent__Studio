@@ -75,7 +75,7 @@ def valid(rec):
 
 def manifest(pid, ver, P):
     comps = sorted({s["component"] for s in P["scenes"] if s.get("component")})
-    files = ["assets/player.js", f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
+    files = [("assets/player2.js" if P.get("player") == 2 else "assets/player.js"), f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
     files += [u.removeprefix("/productions/") for u in [P.get("brand_logo")] + [x.get("mark") for x in P["scenes"]] if u]
     files += [f"lab/{c}/scene.js" for c in comps] + (["assets/vendor/three-0.187.0/three.module.min.js"] if comps else [])
     rows = [{"path": f, "sha256": sha(open(os.path.join(ROOT, f), "rb").read())} for f in files]
@@ -193,7 +193,7 @@ def version_page(prod, ver, P, m, recs, approved):
 </form>
 </div>
 """
-    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, ["/productions/assets/player.js", "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"])
+    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, [("/productions/assets/player2.js" if P.get("player") == 2 else "/productions/assets/player.js"), "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"])
 
 def production_page(prod, versions):
     pid = prod["id"]; ver, P, m, recs, approved = versions[-1]
@@ -388,7 +388,7 @@ def board_page(prod, ver, P, vhtml):
 </div>
 </div>
 """
-    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, ["/productions/assets/player.js", "/productions/assets/board.js"])); return True
+    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, [("/productions/assets/player2.js" if P.get("player") == 2 else "/productions/assets/player.js"), "/productions/assets/board.js"])); return True
 
 def refresh_chart(M):
     # tokens re-read against work done, for one session and for the same work cut into fresh sessions (a model)
