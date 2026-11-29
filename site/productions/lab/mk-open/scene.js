@@ -294,7 +294,7 @@ export async function create({ canvas, THREE, reduced }) {
     return { ai, x: ag.x + Math.cos(a) * r, y: ag.y + Math.sin(a) * r, ph: rnd() * 6.28 }; });
   const repos = Array.from({ length: NR }, (_, i) => { const a = Math.PI / 3 + i * 2 * Math.PI / NR; return { x: Math.cos(a) * 0.5, y: Math.sin(a) * 0.5 }; });
   // the film frame waits before the middle light, on its right, just outside the ring
-  const FR = { x: 1.4, y: 0 };
+  const FR = { x: 1.3, y: 0 };
 
   // ---- the frame at time t ----
   function render(time, w, h) {
@@ -305,7 +305,7 @@ export async function create({ canvas, THREE, reduced }) {
     for (const k of ['port', 'land']) if (k !== key) allWords(words[k]).forEach((m) => (m.visible = false));
     li = 0; pi = 0;
     bgU.uRes.value.set(w, h); bgU.uC.value.set(L.c[0] * sx, L.c[1] * sy); bgU.uGlowY.value = h * (port ? 0.985 : 0.99); bgU.uGlow.value = port ? 0 : 1; bgU.uT.value = t;
-    bgU.uPlain.value = port ? 0.5 : 0; bgU.uHor.value = (L.hor || L.H) * sy; bgU.uF.value = 600 * sy; bgU.uCx.value = w / 2;
+    bgU.uPlain.value = port ? 0.38 : 0; bgU.uHor.value = (L.hor || L.H) * sy; bgU.uF.value = 600 * sy; bgU.uCx.value = w / 2;
 
     // phases
     const coverOut = sstep((t - 6.0) / 0.7);
@@ -408,7 +408,7 @@ export async function create({ canvas, THREE, reduced }) {
     const fp = bez(lq, [cA0[0] - 0.1 * R0, cA0[1] - 1.45 * R0], fq, frIn), fI = sstep((t - 14.1) / 0.4) * (1 - frOut);
     const fw = 62 * sc, fh = 110 * sc, wait = frIn > 0.99 && yes < 0.5 ? 0.75 + 0.25 * Math.sin((t - 16) * 6.0) : 1;
     setPanel(frame, fp[0], fp[1], fw, fh, fI * wait, { col: mix3(V.ink, V.amber, lerp(0.1, 0.65, yes)), rad: 4 * sc, pad: 20 * sc, fill: lerp(0.1, 0.42, yes), edge: 1.0 });
-    show(O.ver, fp[0], fp[1] + fh / 2 + 46 * sc, fI * sstep((t - 15.4) / 0.5));
+    show(O.ver, fp[0], fp[1] + fh / 2 + 78 * sc, fI * sstep((t - 15.4) / 0.5));
     // the beam from the middle light to the frame, and the seal
     if (t > 16.1 && t < 17.4) seg(cA0, [fp[0] - fw / 2, fp[1]], V.amber, 0.6 * (1 - sstep((t - 16.9) / 0.5)), clamp((t - 16.1) / 0.35));
     const pop = sstep((t - 16.45) / 0.25), sealS = (52 + 18 * Math.exp(-Math.max(0, t - 16.45) * 5) * pop) * sc;

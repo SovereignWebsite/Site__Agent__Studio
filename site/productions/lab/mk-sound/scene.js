@@ -88,7 +88,7 @@ export async function create({ canvas, THREE, reduced }) {
         float tw = 0.65 + 0.35 * sin(uT * (0.6 + 1.4 * h(g + 9.1)) + 6.283 * h(g + 2.2));
         float m = smoothstep(uRange.x, uRange.x + 0.05, yd) * smoothstep(uRange.y - 0.005, uRange.y - 0.03, yd);
         vec3 sc = mix(vec3(0.79, 0.83, 0.85), vec3(0.95, 0.71, 0.35), step(0.9, h(g + 4.4)));
-        c += sc * s * tw * m * uStar * (0.25 + 0.75 * h(g + 3.1)) * (0.3 + 0.7 * band());
+        c += sc * s * tw * m * uStar * (0.25 + 0.75 * h(g + 3.1)) * (0.15 + 0.85 * band());
         // the ground: a low dark ridge at the horizon, faint land, and a river coming toward us, as in the first film
         float x = uv.x * uRes.x / uRes.y, hz = uRange.y;
         float ridge = 0.010 * n1(x * 3.0 + 1.3) + 0.005 * n1(x * 11.0 + 4.1) - 0.006;
