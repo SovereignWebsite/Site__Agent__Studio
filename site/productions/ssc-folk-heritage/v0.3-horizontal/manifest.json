@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-folk-heritage",
  "version": "v0.3-horizontal",
- "digest": "411d7ebeda582478fe761e201a5d1b824be04279e564385fd5d95cd538a0f5b4",
+ "digest": "a129bdf040d35db1a6b50b4220085c4c3745480c66e9081859dd133c6bc47b83",
  "files": [
   {
    "path": "assets/player.js",
@@ -54,7 +54,7 @@
   },
   {
    "path": "lab/ssc-open/scene.js",
-   "sha256": "ebc9b5b24290842b3bf183ad81c8c2452d7de1259c6e751a31453de62fed622d"
+   "sha256": "c70cffd9ff00b20be0240a6ba6942b73480afc64958b0cbe044aa439ff261d7f"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

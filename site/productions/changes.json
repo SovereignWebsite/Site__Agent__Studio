@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9c143ed",
+   "date_utc": "2026-11-29 21:23",
+   "what": "ssc-folk-heritage v0.4 (and landscape): venue 'Guwahati or the Bodoland Territorial Region', the living traditions line; re-voiced (86.5 s)",
+   "detail": ""
+  },
+  {
+   "commit": "d3852f7",
+   "date_utc": "2026-11-29 19:38",
+   "what": "productions: rebuilt pages for the SSC films",
+   "detail": ""
+  },
+  {
+   "commit": "a62f3a8",
+   "date_utc": "2026-11-29 19:37",
+   "what": "ssc-making-of v0.1: review frames",
+   "detail": ""
+  },
+  {
    "commit": "0449551",
    "date_utc": "2026-11-29 19:36",
    "what": "ssc-making-of v0.1 and v0.1-horizontal assembled; mk-cell scene; lab entries",
@@ -343,24 +361,6 @@
    "commit": "a340ee9",
    "date_utc": "2026-11-29 13:26",
    "what": "lab/newsreel-overnight: mock-up 3, the overnight brief in the teletext room (public files only); registered in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "f455f8a",
-   "date_utc": "2026-11-29 13:19",
-   "what": "lab/newsreel-weather: round 2 from design.c's look (NO VERDICT in the frame, legible source lines, complete three days, closer open, cover plate)",
-   "detail": ""
-  },
-  {
-   "commit": "942a695",
-   "date_utc": "2026-11-29 13:15",
-   "what": "newsreel: design.c's look at the weather mock-up",
-   "detail": ""
-  },
-  {
-   "commit": "5b3bc71",
-   "date_utc": "2026-11-29 13:14",
-   "what": "lab/newsreel-overnight: the overnight brief's figures (public files only)",
    "detail": ""
   }
  ]
