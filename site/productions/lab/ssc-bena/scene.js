@@ -22,7 +22,7 @@ const WORDS = {
   title: 'Kushan Gaan',
   folk: 'a folk drama of the Koch-Rajbongshi people',
   ramayana: ['the Ramayana:', ' sung, danced, acted'],
-  mul: ['the Mul (or Gidal):', ' lead singer'],
+  mul: ['the Mul:', ' lead singer'],
   bena: ['bena:', ' one string, bowed'],
   dowari: ['Dowari:', ' comic assistant'],
   pails: ['Pails:', ' chorus'],
@@ -59,7 +59,7 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
   port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 200, 244, 300] }, lab: { y: [140, 200, 260] },
-    str: { A: [168, 770], B: [580, 340], amp: 62 }, troupeK: 1.0 },
+    str: { A: [168, 700], B: [580, 290], amp: 62 }, troupeK: 1.0 },
   land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 154, 198, 252] }, lab: { y: [96, 156, 216] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
@@ -95,11 +95,14 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the field: grass under moonless indigo, a circle of trodden earth, lamp light pooling on the ring, the performers'
   // light on the floor, and the khol's pulses spreading over the ground
-  const gU = { uLamp: { value: 1 }, uMul: { value: new THREE.Vector4() }, uDow: { value: new THREE.Vector4() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uLit: { value: 1 } };
+  // in portrait, every light fades out above the band the player keeps for its pill and captions (68% down and below)
+  const FADE = { value: new THREE.Vector2(1280, 1) };
+  const fadeGL = 'float fadeY(){ float y = 1.0 - gl_FragCoord.y / uFade.x; return mix(1.0, 0.04, smoothstep(0.58, 0.67, y) * uFade.y); }';
+  const gU = { uLamp: { value: 1 }, uMul: { value: new THREE.Vector4() }, uDow: { value: new THREE.Vector4() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uLit: { value: 1 }, uFade: FADE };
   const groundGeo = keep(new THREE.PlaneGeometry(320, 320)); groundGeo.rotateX(-Math.PI / 2);
   const ground = new THREE.Mesh(groundGeo, keep(new THREE.ShaderMaterial({ uniforms: gU,
     vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `precision highp float; varying vec3 vW; uniform float uLamp, uLit; uniform vec4 uMul, uDow; uniform vec4 uRings[8];
+    fragmentShader: `precision highp float; varying vec3 vW; uniform float uLamp, uLit; uniform vec4 uMul, uDow; uniform vec4 uRings[8]; uniform vec2 uFade; ${fadeGL}
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
       void main(){ vec2 p = vW.xz; float r = length(p), th = atan(p.y, p.x), vD = distance(vW, cameraPosition);
@@ -119,7 +122,7 @@ export async function create({ canvas, THREE, reduced }) {
         col += vec3(0.722, 0.510, 0.227) * ring * 0.75;
         float fog = 1.0 - exp(-max(vD - 18.0, 0.0) * 0.03);
         col = mix(col, vec3(0.075, 0.082, 0.19), fog);
-        col *= uLit;
+        col *= uLit * fadeY();
         col += (h(gl_FragCoord.xy) - 0.5) * 2.0 / 255.0;
         gl_FragColor = vec4(col, 1.0); }` })));
   ground.frustumCulled = false; world.add(ground);
@@ -131,15 +134,15 @@ export async function create({ canvas, THREE, reduced }) {
   const aPos = new THREE.BufferAttribute(pos, 3), aCol = new THREE.BufferAttribute(col, 3), aSiz = new THREE.BufferAttribute(siz, 1), aHal = new THREE.BufferAttribute(hal, 1);
   [aPos, aCol, aSiz, aHal].forEach((a) => a.setUsage(THREE.DynamicDrawUsage));
   pGeo.setAttribute('position', aPos); pGeo.setAttribute('color', aCol); pGeo.setAttribute('size', aSiz); pGeo.setAttribute('halo', aHal);
-  const pU = { uPx: { value: 600 } };
+  const pU = { uPx: { value: 600 }, uFade: FADE };
   const points = new THREE.Points(pGeo, keep(new THREE.ShaderMaterial({ uniforms: pU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `attribute vec3 color; attribute float size, halo; uniform float uPx; varying vec3 vC; varying float vH, vCore;
       void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); float px = size * uPx / -mv.z; gl_PointSize = clamp(px, 0.0, 512.0);
         vC = color * clamp(px / 2.5, 0.0, 1.0); vH = halo; vCore = clamp(2.2 / max(px, 1.0), 0.06, 0.5); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `precision highp float; varying vec3 vC; varying float vH, vCore;
+    fragmentShader: `precision highp float; varying vec3 vC; varying float vH, vCore; uniform vec2 uFade; ${fadeGL}
       void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
         float core = smoothstep(vCore * 1.6 + 0.08, vCore * 0.6, d), halo = exp(-d * d * 7.0) * vH * (1.0 - d);
-        vec3 c = vC * (core * 1.5 + halo) + vec3(1.0) * core * 0.35 * length(vC);
+        vec3 c = (vC * (core * 1.5 + halo) + vec3(1.0) * core * 0.35 * length(vC)) * fadeY();
         gl_FragColor = vec4(c, 1.0); }` })));
   points.frustumCulled = false; points.renderOrder = 2; world.add(points);
 
@@ -277,7 +280,7 @@ export async function create({ canvas, THREE, reduced }) {
     const sk = s5((t - 14.4) / 1.6), shx = lerp(L.shift[0], L.shift3[0], sk), shy = lerp(L.shift[1], L.shift3[1], sk);
     cam.projectionMatrix.elements[8] = -shx; cam.projectionMatrix.elements[9] = -shy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.updateMatrixWorld();
-    pU.uPx.value = h / (2 * Math.tan((L.fov * Math.PI) / 360));
+    pU.uPx.value = h / (2 * Math.tan((L.fov * Math.PI) / 360)); FADE.value.set(h, port ? 1 : 0);
     skyU.uRes.value.set(w, h);
 
     // ---- the lights
@@ -347,7 +350,7 @@ export async function create({ canvas, THREE, reduced }) {
       // the bow: enters sliding along itself, crosses the string, then long strokes down and up; lifts at the end
       const bowLen = port ? 400 : 520, sb = 0.2, stroke = 2.0;
       const enter = s5((t - T.bowIn) / 0.9), ph = Math.max(0, t - T.bowIn - 0.9);
-      const off = lerp(-(bowLen * 0.5 + 260), 0, enter) + (port ? 110 : 150) * Math.sin((ph / stroke) * Math.PI * 2 * 0.5 + 0) * enter;
+      const off = lerp(-(bowLen * 0.5 + 260), 0, enter) + (port ? 80 : 150) * Math.sin((ph / stroke) * Math.PI * 2 * 0.5 + 0) * enter;
       const lift = sstep((t - T.bowOff) / 0.5), bowA = sstep((t - T.bowIn + 0.2) / 0.4) * (1 - lift);
       // the string: rises once the bow bites, holds with the stroke, sags a touch at each turn, rings down after the bow lifts
       const bite = clamp((t - T.bowIn - 0.55) / 0.01), grow = 1 - Math.exp(-Math.max(0, t - T.bowIn - 0.55) / 0.45);
