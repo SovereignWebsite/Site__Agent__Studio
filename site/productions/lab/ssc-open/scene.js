@@ -29,16 +29,18 @@ const W = {
   head: [[['One string,', C.ink]], [['many fields', C.ink]]],
   sub: 'Two folk traditions from Assam',
   title: ['Seven Sisters', 'International Music Workshop'],
+  young: 'for young musicians from across the North East',
   date: 'Guwahati · 31 May to 5 June 2027',
   place: 'Guwahati',
   spons: 'Subject to suitable sponsorship',
+  kick: 'From its page: share an idea or offer',
   addr: ['sevensistersconservatoire.org', '/get-involved'],
   roles: ['Ideas', 'Sponsors', 'Venues', 'Artists', 'Broadcasters', 'Educators', 'Volunteers'],
   credits: [
     [['Kushan Gaan:', C.ink, 600], [' Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam)', C.ink, 400]],
     [['Oi Nitom:', C.ink, 600], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 400]],
     [['Sources:', C.ink, 600], [' Wikipedia · A.\u00a0Barua\u00a0(2015) · The\u00a0Sentinel\u00a0(2024) · sevensistersconservatoire.org', C.ink, 400]],
-    [['A draft for review; not yet approved by the Seven Sisters Conservatoire', C.dim, 400]],
+    [['A draft for review; not yet approved by the Seven Sisters Conservatoire', C.ink, 400]],
     [['Drawn in code · Voice made by AI', C.dim, 400]],
   ],
 };
@@ -50,17 +52,17 @@ const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, inv
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
-    thread: [[34, 912], [360, 760], [690, 884]], threadB: [[700, 930], [560, 810], [360, 670]],
-    title: [[360, 150, 54], [360, 208, 38]], date: [360, 270, 34], strW: 382, gw: [360, 670], place: [360, 612, 34], spons: [360, 316, 34],
-    arc: { x0: 92, x1: 628, y: 530, lift: 92 },
-    line: { y: 532, x0: 70, x1: 650 }, addr: [[360, 612], [360, 670], 46, 640], roles: [[360, 770], [360, 812], 30, 640],
+    thread: [[34, 912], [360, 760], [690, 884]], answer: [[650, 990], [330, 860], [70, 960]], threadB: [[700, 930], [540, 690], [360, 672]],
+    title: [[360, 150, 54], [360, 206, 38]], young: [360, 250, 26], date: [360, 300, 34], spons: [360, 344, 34], strW: 404, gw: [360, 672], place: [360, 732, 34],
+    arc: { x0: 92, x1: 628, y: 548, lift: 92 },
+    kick: [360, 560, 26], addr: [[360, 616], [360, 672], 46, 640], roles: [[360, 796], null, 26, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
-    thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 480], [640, 420]],
-    title: [[640, 88, 46], null], date: [640, 144, 32], strW: 236, gw: [640, 420], place: [640, 372, 32], spons: [640, 186, 32],
-    arc: { x0: 250, x1: 1030, y: 340, lift: 70 },
-    line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 28, 1120],
+    thread: [[70, 548], [640, 408], [1210, 536]], answer: [[1100, 600], [700, 500], [230, 580]], threadB: [[1220, 560], [960, 446], [640, 430]],
+    title: [[640, 84, 46], null], young: [640, 124, 26], date: [640, 168, 32], spons: [640, 208, 32], strW: 252, gw: [640, 430], place: [640, 480, 32],
+    arc: { x0: 250, x1: 1030, y: 352, lift: 66 },
+    kick: [640, 290, 26], addr: [[640, 346], null, 50, 1120], roles: [[640, 446], null, 26, 1120],
     cred: { top: 112, w: 1080, px: 28, gap: 22 }, credStr: 70 },
 };
 
@@ -160,10 +162,10 @@ export async function create({ canvas, THREE, reduced }) {
       u.uL.value = len; geo.attributes.position.needsUpdate = true; } };
   };
   const NS = 140, NT = 72;
-  const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.green, 2), thrB = ribbon(NT, V.green, 2);
+  const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.green, 2), thrB = ribbon(NT, V.green, 2), thrC = ribbon(NT, V.green, 2);
 
   // ---- points: stars, the seven lights, Guwahati, the ends of the threads ----
-  const NSTAR = 90, NP = NSTAR + 7 + 1 + 4;
+  const NSTAR = 90, NP = NSTAR + 7 + 1 + 6;
   const pPos = new Float32Array(NP * 3), pSize = new Float32Array(NP), pCol = new Float32Array(NP * 3), pI = new Float32Array(NP), pCore = new Float32Array(NP);
   const pGeo = keep(new THREE.BufferGeometry());
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1)); pGeo.setAttribute('aCol', new THREE.BufferAttribute(pCol, 3));
@@ -191,17 +193,18 @@ export async function create({ canvas, THREE, reduced }) {
     m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };
   const font = (px, wt) => `${wt} ${px * 2}px ${FONT}`;
   // lines: [[ [text, colour, weight?], ... ], ...]; drawn centred, with a soft dark shadow for contrast
-  const block = (lines, px, wt = 400, lh = 1.28, align = 'center', pill = null) => {
+  const block = (lines, px, wt = 400, lh = 1.28, align = 'center', pill = null, back = false) => {
     const widths = lines.map((runs) => runs.reduce((s, r) => { meas.font = font(px, r[2] || wt); return s + meas.measureText(r[0]).width; }, 0));
     const padX = pill ? px * 0.9 : px * 0.6, padY = pill ? px * 0.42 : px * 0.5;
     const cw = Math.ceil(Math.max(...widths) + padX * 4), ch = Math.ceil(lines.length * px * 2 * lh + padY * 4);
     const m = flat(tex(cw, ch, (g, w, h) => {
+      if (back) { g.fillStyle = 'rgba(14, 16, 46, 0.78)'; g.beginPath(); g.roundRect(0, 0, w, h, px * 0.9); g.fill(); }
       if (pill) { g.fillStyle = 'rgba(14, 16, 48, 0.86)'; g.beginPath(); g.roundRect(3, 3, w - 6, h - 6, (h - 6) / 2); g.fill(); g.strokeStyle = pill; g.lineWidth = 3; g.stroke(); }
       g.textBaseline = 'middle';
       lines.forEach((runs, li) => { let x = align === 'center' ? (w - widths[li]) / 2 : padX * 2; const y = padY * 2 + (li + 0.5) * px * 2 * lh + px * 0.1;
-        for (const r of runs) { g.font = font(px, r[2] || wt); g.shadowColor = 'rgba(6, 8, 26, 0.85)'; g.shadowBlur = pill ? 0 : px * 0.5; g.fillStyle = r[1]; g.fillText(r[0], x, y); x += g.measureText(r[0]).width; } });
+        for (const r of runs) { g.font = font(px, r[2] || wt); g.shadowColor = 'rgba(6, 8, 26, 0.85)'; g.shadowBlur = pill || back ? 0 : px * 0.5; g.fillStyle = r[1]; g.fillText(r[0], x, y); x += g.measureText(r[0]).width; } });
     }), 9);
-    m.scale.set(cw / 2, ch / 2, 1); m.userData = { w: cw / 2, h: ch / 2 }; return m;
+    m.scale.set(cw / 2, ch / 2, 1); m.userData = { w: cw / 2, h: ch / 2, tw: Math.max(...widths) / 2 }; return m;
   };
   // wrap a paragraph of runs into lines no wider than maxW (pixels at 1x)
   const wrap = (runs, px, maxW, wt = 400) => {
@@ -223,19 +226,21 @@ export async function create({ canvas, THREE, reduced }) {
     o.sub = block([[[W.sub, C.ink]]], L.sub[2], 400);
     o.title = L.title[1] ? [block([[[W.title[0], C.ink]]], L.title[0][2], 600, 1.15), block([[[W.title[1], C.ink]]], L.title[1][2], 400, 1.15)]
       : [block([[[W.title.join(' '), C.ink]]], L.title[0][2], 600, 1.15)];
+    o.young = block([[[W.young, C.dim]]], L.young[2], 400);
+    o.kick = block([[[W.kick, C.ink]]], L.kick[2], 400);
     o.date = block([[[W.date, C.ink, 600]]], L.date[2], 600);
     o.place = block([[[W.place, C.ink]]], L.place[2], 600);
     o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600);
     if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 600, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 600, 1.1), block([[[W.addr[1], C.ink]]], px, 600, 1.1)]; }
     else { const s = W.addr.join(''), px = fit(s, L.addr[2], 600, L.addr[3]); o.addr = [block([[[s, C.ink, 600]]], px, 600, 1.1)]; }
     const rolesRuns = (list) => [[list.join(' · '), C.dim, 400]];
-    const rpx = L.roles[1] ? L.roles[2] : fit(W.roles.join(' · '), L.roles[2], 400, L.roles[3]);
-    o.roles = L.roles[1] ? [block([rolesRuns(W.roles.slice(0, 4))], rpx, 400), block([rolesRuns(W.roles.slice(4))], rpx, 400)]
-      : [block([rolesRuns(W.roles)], rpx, 400)];
+    const rpx = k === 'port' ? L.roles[2] : fit(W.roles.join(' · '), L.roles[2], 400, L.roles[3]);
+    o.roles = [k === 'port' ? block([rolesRuns(W.roles.slice(0, 4)), rolesRuns(W.roles.slice(4))], rpx, 400, 1.4, 'center', null, true)
+      : block([rolesRuns(W.roles)], rpx, 400, 1.3, 'center', null, true)];
     o.cred = W.credits.map((runs) => { const lines = wrap(runs, L.cred.px, L.cred.w, 400); const m = block(lines, L.cred.px, 400, 1.3); m.userData.lines = lines.length; return m; });
     words[k] = o;
   }
-  const allWords = (o) => [...o.head, o.sub, ...o.title, o.date, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
+  const allWords = (o) => [...o.head, o.sub, ...o.title, o.young, o.kick, o.date, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
   const show = (m, x, y, a, dy = 0) => { m.visible = a > 0.003; m.position.set(x, -(y + dy * (1 - a)), 0); m.material.opacity = a; };
 
   // ---- the frame at time t ----
@@ -254,26 +259,56 @@ export async function create({ canvas, THREE, reduced }) {
     const plain = lerp(1, 0.42, sstep((t - 6.2) / 2.0)) * (1 - toLine * 0.25) + toCred * 0.12; // the plain steps back behind the words
     bgU.uRes.value.set(w, h); bgU.uT.value = t; bgU.uHor.value = L.hor * sy; bgU.uF.value = L.f * sy; bgU.uCx.value = L.cx * sx; bgU.uPlain.value = plain; bgU.uGlow.value = 1 - 0.3 * toLine + 0.2 * toCred;
 
+    // words first, so the stars can keep out of their way
+    const P = (p) => [p[0] * sx, p[1] * sy];
+    const coverA = reduced ? 1 : 1 - coverOut;
+    O.head.forEach((m, i) => show(m, ...P(L.head[i]), coverA));
+    show(O.sub, ...P(L.sub), coverA);
+    const wOut = 1 - sstep((t - 15.7) / 0.5);
+    O.title.forEach((m, i) => show(m, ...P(L.title[i]), sstep((t - 6.6 - i * 0.25) / 0.6) * wOut, 14));
+    show(O.young, ...P(L.young), sstep((t - 7.0) / 0.6) * wOut, 10);
+    show(O.date, ...P(L.date), sstep((t - 7.3) / 0.6) * wOut, 10);
+    show(O.spons, ...P(L.spons), sstep((t - 7.8) / 0.5) * wOut, 8);
+    show(O.place, ...P(L.place), sstep((t - 7.6) / 0.6) * wOut, 8);
+    const iOut = 1 - sstep((t - 23.6) / 0.5);
+    show(O.kick, ...P(L.kick), sstep((t - 16.8) / 0.6) * iOut, 8);
+    O.addr.forEach((m, i) => show(m, ...P(L.addr[i]), sstep((t - 17.0 - i * 0.2) / 0.7) * iOut, 10));
+    O.roles.forEach((m) => show(m, ...P(L.roles[0]), sstep((t - 18.6) / 0.7) * iOut, 8));
+    let cy = L.cred.top * sy;
+    const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
+    const total = heights.reduce((q, v) => q + v, 0) + L.cred.gap * (O.cred.length - 1);
+    if (port) cy = (L.H * 0.5 - total / 2 - 130) * sy;
+    O.cred.forEach((m, i) => { show(m, w / 2, cy + heights[i] / 2, sstep((t - 24.4 - i * 0.45) / 0.8), 12); cy += (heights[i] + L.cred.gap) * sy; });
+    const boxes = allWords(O).filter((m) => m.visible).map((m) => [m.position.x, -m.position.y, m.userData.tw + 16, m.userData.h * 0.5 + 12, m.material.opacity]);
+    const clear = (x, y) => { let k = 1; for (const [bx, by, hw, hh, a] of boxes) if (Math.abs(x - bx) < hw && Math.abs(y - by) < hh) k *= 1 - a; return k; };
+
+    // the underline the string lands as: under the address's last line, as wide as the address
+    const am = O.addr[O.addr.length - 1];
+    const tw = Math.max(...O.addr.map((m) => m.userData.tw));
+    const ul = { y: (L.addr[O.addr.length - 1][1] * sy) + am.userData.h * 0.37, x0: L.addr[0][0] * sx - tw / 2, x1: L.addr[0][0] * sx + tw / 2 };
+
     // the string
-    const gw = X(L.gw), lnY = L.line.y * sy, crY = L.credStr * sy;
+    const gw = X(L.gw), lnY = ul.y, crY = L.credStr * sy;
     let sY = lerp(L.str.y, L.strW, sstep((t - 6.4) / 2.5)) * sy, x0 = L.str.x0 * sx, x1 = L.str.x1 * sx;
-    sY = lerp(sY, lnY, toLine); x0 = lerp(x0, L.line.x0 * sx, toLine); x1 = lerp(x1, L.line.x1 * sx, toLine);
+    sY = lerp(sY, lnY, toLine); x0 = lerp(x0, ul.x0, toLine); x1 = lerp(x1, ul.x1, toLine);
     sY = lerp(sY, crY, toCred); x0 = lerp(x0, L.str.x0 * sx, toCred); x1 = lerp(x1, L.str.x1 * sx, toCred);
-    const amp = (port ? 7 : 6) * (1 - 0.65 * pull) * (1 - 0.5 * toLine) * (1 - 0.4 * toCred);
+    const amp = (port ? 7 : 6) * (1 - 0.65 * pull) * (1 - 0.85 * toLine) * (1 - 0.4 * toCred);
     const SP = [];
     for (let i = 0; i < NS; i++) { const u = i / (NS - 1), x = lerp(x0, x1, u);
       const k = x < gw[0] ? clamp((x - x0) / (gw[0] - x0)) : clamp((x1 - x) / (x1 - gw[0])), yv = sY + (gw[1] - sY) * (1 - (1 - k) * (1 - k));
       const env = Math.sin(Math.PI * u);
       const tr = amp * (env * Math.sin(t * 5.1) * 0.8 + Math.sin(Math.PI * 3 * u) * Math.sin(t * 7.3 + 1.1) * 0.35 + Math.sin(Math.PI * 2 * u) * Math.sin(t * 3.2 + 0.4) * 0.25);
       SP.push([x, lerp(sY, yv, pull) + tr]); }
-    str.set(SP, 34); str.u.uI.value = 1.0 - 0.15 * toCred; str.u.uBlur.value = amp * 0.55; str.u.uCore.value = port ? 1.8 : 1.6; str.u.uGlowI.value = 0.55;
-    // a pluck runs along the string on the cover, and along the line to the address
-    const pluck = t < 6.5 ? ((t * 0.16 + 0.12) % 1) : (t > 16.6 && t < 24 ? clamp((t - 16.6) / 1.2) * 0.98 : -1);
+    // while it becomes the underline, it is drawn from the left as it lands
+    const land = sstep((t - 16.4) / 1.6);
+    str.set(SP, 34); str.u.uI.value = 1.0 - 0.15 * toCred; str.u.uBlur.value = amp * 0.55; str.u.uCore.value = port ? 1.8 : 1.6; str.u.uGlowI.value = lerp(0.55, 0.4, toLine * (1 - toCred));
+    str.u.uB.value = 1;
+    const pluck = t < 6.5 ? ((t * 0.16 + 0.12) % 1) : (t > 16.4 && t < 24 ? (t < 18.0 ? land : 0.03 + 0.97 * (((t - 18.0) * 0.22) % 1)) : -1);
     str.u.uPulse.value = t < 6.5 ? pluck * (1 - coverOut) - coverOut : pluck;
 
-    // the threads of light: on the cover one crosses the fields; for the workshop it and a second rise into Guwahati
-    const ta = L.thread.map(X), tb = L.threadB.map(X), rise = s5((t - 7.2) / 3.0) * (1 - s5((t - 16.0) / 1.0));
-    const aEnd = L2(ta[2], gw, rise), aC = L2(ta[1], [lerp(ta[0][0], gw[0], 0.55), lerp(ta[0][1], gw[1], 0.35) - 30 * sy], rise);
+    // the threads of light: on the cover one crosses the fields and a second answers it; for the workshop two rise into Guwahati, from the sides
+    const ta = L.thread.map(X), tb = L.threadB.map(X), tc = L.answer.map(X), rise = s5((t - 7.2) / 3.0) * (1 - s5((t - 16.0) / 1.0));
+    const aEnd = L2(ta[2], gw, rise), aC = L2(ta[1], [lerp(ta[0][0], gw[0], 0.55), gw[1] + 6 * sy], rise);
     const PA = []; for (let i = 0; i < NT; i++) PA.push(bez(ta[0], aC, aEnd, i / (NT - 1)));
     thrA.set(PA, 26); const thrI = (1 - s5((t - 16.0) / 1.0)) * (1 - 0.35 * pull) + toCred * 0.5;
     thrA.u.uI.value = thrI; thrA.u.uCore.value = 1.4; thrA.u.uGlowI.value = 0.6;
@@ -281,60 +316,48 @@ export async function create({ canvas, THREE, reduced }) {
     const PB = []; for (let i = 0; i < NT; i++) PB.push(bez(tb[0], tb[1], tb[2], i / (NT - 1)));
     thrB.set(PB, 26); thrB.u.uI.value = rise; thrB.u.uB.value = s5((t - 7.6) / 3.0); thrB.u.uCore.value = 1.3; thrB.u.uGlowI.value = 0.55;
     thrB.u.uPulse.value = t > 9 && t < 16 ? (((t - 9) * 0.3) % 1) : -1;
-    // credits: the thread returns, low across the fields, as on the cover
+    const ans = reduced ? 0 : s5((t - 1.6) / 2.4), ansI = 1 - sstep((t - 6.0) / 0.8);
+    const PCa = []; for (let i = 0; i < NT; i++) PCa.push(bez(tc[0], tc[1], tc[2], i / (NT - 1)));
+    thrC.set(PCa, 24); thrC.u.uI.value = ansI * 0.85; thrC.u.uB.value = ans; thrC.u.uCore.value = 1.2; thrC.u.uGlowI.value = 0.5;
+    thrC.u.uPulse.value = ans > 0.001 && ans < 0.999 ? ans : -1; thrC.m.visible = ans > 0.001 && ansI > 0.001;
     if (toCred > 0) { const PC = []; for (let i = 0; i < NT; i++) PC.push(bez(ta[0], ta[1], ta[2], i / (NT - 1))); thrA.set(PC, 26); thrA.u.uI.value = toCred * 0.75; thrA.u.uPulse.value = -1; }
 
     // points
     let pi = 0; const horY = L.hor * sy;
-    for (const s of stars) { const y = s.v * (horY - 40 * sy); const tw = 0.75 + 0.25 * Math.sin(t * s.sp + s.ph);
-      setP(pi++, s.u * w, y, 9, s.s, V.silver, s.b * tw * (1 - 0.6 * smoothstepRange(y, sY - 30, sY + 30)) * (1 - 0.4 * toLine)); }
-    // the seven: born on the string, lifted into a loose arc, drawn together into Guwahati; then beads on the line
+    for (const st of stars) { const x = st.u * w, y = st.v * (horY - 40 * sy); const tw2 = 0.75 + 0.25 * Math.sin(t * st.sp + st.ph);
+      const nearPt = gOnAt(t) * clamp(Math.hypot(x - gw[0], y - gw[1]) / (90 * sy));
+      setP(pi++, x, y, 9, st.s, V.silver, st.b * tw2 * (1 - 0.6 * smoothstepRange(y, sY - 30, sY + 30)) * (1 - 0.4 * toLine) * clear(x, y) * (gOnAt(t) > 0 ? nearPt : 1)); }
+    // the seven: born on the string, lifted into a loose arc, drawn together into Guwahati; then beads that ride into the underline
     const A = L.arc;
-    for (let i = 0; i < 7; i++) { const s = seven[i], u = i / 6;
-      const born = s5((t - T.rise[0] - s.delay) / (T.rise[1] - T.rise[0]));
+    for (let i = 0; i < 7; i++) { const sv = seven[i], u = i / 6;
+      const born = s5((t - T.rise[0] - sv.delay) / (T.rise[1] - T.rise[0]));
       const onStr = SP[Math.round(lerp(0.12, 0.88, u) * (NS - 1))];
-      const arc = [lerp(A.x0, A.x1, u) * sx + s.jx * sx, (A.y - A.lift * Math.sin(Math.PI * u)) * sy + s.jy * sy];
-      const drift = [Math.sin(t * 0.7 + s.ph) * 6 * sx, Math.cos(t * 0.6 + s.ph) * 5 * sy];
+      const arc = [lerp(A.x0, A.x1, u) * sx + sv.jx * sx, (A.y - A.lift * Math.sin(Math.PI * u)) * sy + sv.jy * sy];
+      const drift = [Math.sin(t * 0.7 + sv.ph) * 6 * sx, Math.cos(t * 0.6 + sv.ph) * 5 * sy];
       let p = L2(onStr, [arc[0] + drift[0], arc[1] + drift[1]], born);
-      const meet = s5((t - T.meet[0] - s.delay * 0.4) / (T.meet[1] - T.meet[0]));
+      const meet = s5((t - T.meet[0] - sv.delay * 0.4) / (T.meet[1] - T.meet[0]));
       p = L2(p, gw, meet);
-      const bead = [lerp(L.line.x0, L.line.x1, 0.08 + 0.84 * u) * sx + Math.sin(t * 0.5 + i) * 3 * sx, lnY];
-      p = L2(p, bead, s5((t - 16.2 - u * 0.5) / 1.4));
+      // on the line they ride from the left to the right end and go into it
+      const ride = s5((t - 16.3 - u * 0.25) / 1.9), bead = [lerp(ul.x0, lerp(ul.x0, ul.x1, 0.06 + 0.88 * u), ride), lnY];
+      const onLine = s5((t - 16.1) / 0.9);
+      p = L2(p, bead, onLine);
       p = L2(p, [lerp(0.1, 0.9, u) * w, crY], toCred);
-      const I = born * (1 - 0.85 * meet * (1 - toLine)) * (t < 16 ? 1 : 1) * (1 - 0.35 * toCred);
-      const size = lerp(46, 52, sstep((t - 16.2) / 1)) * Math.min(sx, sy) * (port ? 1 : 1.05);
-      setP(pi++, p[0], p[1], size * (1 + 0.08 * Math.sin(t * 1.3 + s.ph)), 4.6, SEVEN_T[i], I * (t >= 16 ? lerp(1, 0.95, toLine) : 1)); }
+      const gone = t > 16 && t < 24 ? sstep((t - 18.6 - u * 0.3) / 0.8) : 0;
+      const I = born * (1 - 0.85 * meet * (1 - onLine)) * (1 - gone) + toCred * 0.65 * (t > 24 ? 1 : 0);
+      const size = (t > 16 && t < 24.5 ? 36 : 46) * Math.min(sx, sy) * (port ? 1 : 1.05);
+      setP(pi++, p[0], p[1], size * (1 + 0.08 * Math.sin(t * 1.3 + sv.ph)), 4.6, SEVEN_T[i], I); }
     // Guwahati
-    const gOn = sstep((t - 7.0) / 0.8) * (1 - sstep((t - 16.0) / 0.8));
-    const flare = sstep((t - 12.4) / 1.0), gpulse = 1 + 0.06 * Math.sin(t * 2.2);
+    const gOn = gOnAt(t), flare = sstep((t - 12.4) / 1.0), gpulse = 1 + 0.06 * Math.sin(t * 2.2);
     setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), V.amber.map((v, j) => lerp(v, V.ink[j], 0.25 + 0.25 * flare)), gOn * lerp(0.9, 1.3, flare));
     // the ends of the threads glow where they touch the fields
-    const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0]];
-    for (const [p, I] of ends) setP(pi++, p[0], p[1], 34, 3.2, V.green, clamp(I) * 0.9);
+    const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0],
+      [tc[0], ans > 0 ? ansI : 0], [bez(tc[0], tc[1], tc[2], ans), ans > 0.98 ? ansI : 0]];
+    for (const [q, I] of ends) setP(pi++, q[0], q[1], 34, 3.2, V.green, clamp(I) * 0.9);
     for (const a of ['position', 'aSize', 'aCol', 'aI', 'aCore']) pGeo.attributes[a].needsUpdate = true;
-
-    // words
-    const P = (p) => [p[0] * sx, p[1] * sy];
-    const coverA = reduced ? 1 : 1 - coverOut;
-    O.head.forEach((m, i) => show(m, ...P(L.head[i]), coverA));
-    show(O.sub, ...P(L.sub), coverA);
-    const wOut = 1 - sstep((t - 15.7) / 0.5);
-    O.title.forEach((m, i) => show(m, ...P(L.title[i]), sstep((t - 6.6 - i * 0.25) / 0.6) * wOut, 14));
-    show(O.date, ...P(L.date), sstep((t - 7.2) / 0.6) * wOut, 10);
-    show(O.place, ...P(L.place), sstep((t - 7.6) / 0.6) * wOut, 8);
-    show(O.spons, ...P(L.spons), sstep((t - 7.9) / 0.5) * wOut, 8);
-    const iOut = 1 - sstep((t - 23.6) / 0.5);
-    O.addr.forEach((m, i) => show(m, ...P(L.addr[i]), sstep((t - 17.0 - i * 0.2) / 0.7) * iOut, 10));
-    O.roles.forEach((m, i) => show(m, ...P(L.roles[i]), sstep((t - 18.0 - i * 0.25) / 0.7) * iOut, 8));
-    // credits: stacked, each block arriving in turn, then holding
-    let y = L.cred.top * sy;
-    const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
-    const total = heights.reduce((s, v) => s + v, 0) + L.cred.gap * (O.cred.length - 1);
-    if (port) y = (L.H * 0.5 - total / 2 - 130) * sy;
-    O.cred.forEach((m, i) => { show(m, w / 2, y + heights[i] / 2, sstep((t - 24.4 - i * 0.45) / 0.8), 12); y += (heights[i] + L.cred.gap) * sy; });
 
     renderer.render(scene, camera);
   }
+  function gOnAt(t) { return sstep((t - 7.0) / 0.8) * (1 - sstep((t - 16.0) / 0.8)); }
   function smoothstepRange(x, a, b) { return 1 - Math.abs(clamp((x - a) / (b - a)) * 2 - 1); }
   function dispose() { for (const d of disposables) d.dispose(); renderer.dispose(); }
   return { render, dispose };

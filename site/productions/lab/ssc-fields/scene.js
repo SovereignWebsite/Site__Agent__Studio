@@ -54,8 +54,8 @@ const furrowZ = (j) => FIELD.z0 + (j + 0.5) * FIELD.sp;
 
 // ---- cameras: [time, x, y, z, tx, ty, tz] keys per orientation ----
 const CAM = {
-  port: { fov: 54, keys: [[0, -74, 9, 22, -34, -1.2, -70], [9.4, -70, 8.5, 12, -30, -1.7, -80], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
-  land: { fov: 38, keys: [[0, -76, 7, 24, -36, 0.2, -68], [9.4, -72, 6.8, 14, -32, 0, -78], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
+  port: { fov: 54, keys: [[0, -74, 9, 22, -20, -1.2, -66], [9.4, -70, 8.5, 12, -16, -1.7, -76], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
+  land: { fov: 38, keys: [[0, -76, 7, 24, -26, 0.2, -66], [9.4, -72, 6.8, 14, -22, 0, -76], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
 };
 const camAt = (o, t) => {
   const k = CAM[o].keys; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
@@ -193,9 +193,9 @@ export async function create({ canvas, THREE, reduced }) {
   // four lights close to the camera, whose threads cross the near rows large
   { const c = camAt('port', 5), fx = c[3] - c[0], fz = c[5] - c[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
     for (let tries = 0; people.length < 4 && tries < 20000; tries++) {
-      const D = lerp(30, 58, rnd()), lat = lerp(-24, 24, rnd()), x = c[0] + ux * D - uz * lat, z = c[2] + uz * D + ux * lat;
+      const D = lerp(30, 52, rnd()), lat = lerp(-26, 26, rnd()), x = c[0] + ux * D - uz * lat, z = c[2] + uz * D + ux * lat;
       if (!seeIn('port', x, z) || !seeIn('land', x, z) || !offField(x, z) || !offRiver(x, z)) continue;
-      if (people.some((p) => Math.hypot(p.x - x, p.z - z) < 9)) continue;
+      if (people.some((p) => Math.abs(p.lat - lat) < 11)) continue;
       people.push({ x, z, side: Math.sign(x - riverX(z)), ph: rnd() * 6.28, near: true, lat }); }
     people.sort((a, b) => a.lat - b.lat); }
   const NEAR = people.length;
@@ -294,8 +294,8 @@ export async function create({ canvas, THREE, reduced }) {
   const trailAt = (j, s, t) => { const [x, y, z] = lineLight(j, t); return [x - 0.5 - s * 6.5, y + 0.28 * Math.sin(s * 8.0 - t * 3.0 + j) * s, z + 0.18 * Math.sin(s * 5.0 - t * 2.0 + j) * s]; };
   // a point on a song thread (segment g, u along it)
   const threadAt = (g, u, t) => { const a = people[g.a], b = people[g.b], dx = b.x - a.x, dz = b.z - a.z, d = g.d || 1, nx = -dz / d, nz = dx / d, env = Math.sin(Math.PI * u);
-    const lat = g.bow * env + 0.035 * d * Math.sin(u * Math.PI * g.freq + g.ph - t * 1.3) * env;
-    return [a.x + dx * u + nx * lat, 0.6 + g.lift * env + 0.5 * Math.sin(u * Math.PI * 5 + g.ph - t * 1.6) * env, a.z + dz * u + nz * lat]; };
+    const wig = g.near ? 0.15 : 1, lat = g.bow * env + 0.035 * wig * d * Math.sin(u * Math.PI * (g.near ? 2 : g.freq) + g.ph - t * 1.3) * env;
+    return [a.x + dx * u + nx * lat, 0.6 + g.lift * env + (g.near ? 0.35 : 0.5) * Math.sin(u * Math.PI * (g.near ? 3 : 5) + g.ph - t * 1.6) * env, a.z + dz * u + nz * lat]; };
 
   function render(time, w, h) {
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false);
