@@ -24,7 +24,7 @@ const WORDS = {
   title1: { text: 'Mising community', at: 0.6, out: 9.7 },
   sub1: { text: 'along the Brahmaputra: Dhemaji · Lakhimpur · Majuli', port: ['along the Brahmaputra:', 'Dhemaji · Lakhimpur · Majuli'], at: 1.5, out: 9.7 },
   songs: { text: 'Oi Nitom: love songs', at: 6.0, out: 9.7 },
-  month: { text: 'each February', at: 10.8, out: 99 },
+  month: { text: 'each February', at: 14.4, out: 99 },
   title2: { text: 'Ali-Aye-Ligang', at: 13.0, out: 99 },
   sub2: { text: 'the first sowing of Ahu paddy', at: 13.8, out: 99 },
 };
@@ -33,7 +33,7 @@ const LAY = {
   port: { W: 720, H: 1280, align: 'c', x: 360, title: 158, sub: [206, 240], songs: 306, title2: 158, sub2: 206, month: 268 },
   land: { W: 1280, H: 720, align: 'l', x: 64, title: 100, sub: [146], songs: 204, title2: 100, sub2: 146, month: 202 },
 };
-const PAPER = '#f3ead8', SECOND = '#9aa3b8', FONT_NAME = 'SSC Inter';
+const PAPER = '#f3ead8', SECOND = '#c4cad8', FONT_NAME = 'SSC Inter';
 const STILL_T = 18.2, SEG2 = 10.0, MOVE0 = 13.0, END = 20;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -54,8 +54,8 @@ const furrowZ = (j) => FIELD.z0 + (j + 0.5) * FIELD.sp;
 
 // ---- cameras: [time, x, y, z, tx, ty, tz] keys per orientation ----
 const CAM = {
-  port: { fov: 54, keys: [[0, -92, 34, 30, 0, 0, -120], [9.4, -82, 31, 8, 8, 0, -135], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
-  land: { fov: 38, keys: [[0, -92, 27, 24, -4, 0, -112], [9.4, -82, 25, 4, 4, 0, -124], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
+  port: { fov: 54, keys: [[0, -74, 9, 22, -34, -1.2, -70], [9.4, -70, 8.5, 12, -30, -1.7, -80], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
+  land: { fov: 38, keys: [[0, -76, 7, 24, -36, 0.2, -68], [9.4, -72, 6.8, 14, -32, 0, -78], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
 };
 const camAt = (o, t) => {
   const k = CAM[o].keys; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
@@ -184,21 +184,32 @@ export async function create({ canvas, THREE, reduced }) {
   // ---- people (lights only) and the song threads between them ----
   // The lights are placed where both cameras see them in the first half, inside the action box, off the river.
   const probe = new THREE.PerspectiveCamera(50, 1, 0.1, 3200), v3 = new THREE.Vector3();
-  const BOX = { port: [0.07, 0.93, 0.35, 0.70], land: [0.06, 0.94, 0.36, 0.70] };
+  let BOX = { port: [0.1, 0.9, 0.5, 0.70], land: [0.08, 0.92, 0.5, 0.71] };
   const seeIn = (o, x, z) => { const c = camAt(o, 5); probe.fov = CAM[o].fov; probe.aspect = o === 'port' ? 720 / 1280 : 1280 / 720; probe.updateProjectionMatrix();
     probe.position.set(c[0], c[1], c[2]); probe.lookAt(c[3], c[4], c[5]); probe.updateMatrixWorld(); v3.set(x, 0.6, z).project(probe);
     const sx = (v3.x + 1) / 2, sy = (1 - v3.y) / 2, b = BOX[o]; return v3.z < 1 && sx > b[0] && sx < b[1] && sy > b[2] && sy < b[3]; };
-  const people = [];
-  for (let tries = 0; people.length < 26 && tries < 20000; tries++) {
+  const people = [], offField = (x, z) => !(x > FIELD.x0 - 3 && x < FIELD.x1 + 3 && z > FIELD.z0 - 3 && z < FIELD.z1 + 3);
+  const offRiver = (x, z) => Math.abs(x - riverX(z)) > riverW(z) / 2 + 4;
+  // four lights close to the camera, whose threads cross the near rows large
+  { const c = camAt('port', 5), fx = c[3] - c[0], fz = c[5] - c[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
+    for (let tries = 0; people.length < 4 && tries < 20000; tries++) {
+      const D = lerp(30, 58, rnd()), lat = lerp(-24, 24, rnd()), x = c[0] + ux * D - uz * lat, z = c[2] + uz * D + ux * lat;
+      if (!seeIn('port', x, z) || !seeIn('land', x, z) || !offField(x, z) || !offRiver(x, z)) continue;
+      if (people.some((p) => Math.hypot(p.x - x, p.z - z) < 9)) continue;
+      people.push({ x, z, side: Math.sign(x - riverX(z)), ph: rnd() * 6.28, near: true, lat }); }
+    people.sort((a, b) => a.lat - b.lat); }
+  const NEAR = people.length;
+  BOX = { port: [0.04, 0.96, 0.405, 0.5], land: [0.04, 0.96, 0.405, 0.5] };
+  for (let tries = 0; people.length < NEAR + 22 && tries < 40000; tries++) {
     const z = lerp(-250, 20, rnd()), side = rnd() < 0.5 ? -1 : 1, off = lerp(6, 70, rnd() ** 1.3), x = riverX(z) + side * (riverW(z) / 2 + off);
     if (!seeIn('port', x, z) || !seeIn('land', x, z)) continue;
     if (people.some((p) => Math.hypot(p.x - x, p.z - z) < 11)) continue;
-    if (x > FIELD.x0 - 3 && x < FIELD.x1 + 3 && z > FIELD.z0 - 3 && z < FIELD.z1 + 3) continue;
+    if (!offField(x, z)) continue;
     people.push({ x, z, side, ph: rnd() * 6.28 });
   }
   // three melody lines, each passing from light to light (nearest unvisited neighbour, allowed to cross the river)
-  const used = new Set(), chains = [];
-  const starts = [...people.keys()].sort((a, b) => people[b].z - people[a].z);
+  const used = new Set([...Array(NEAR).keys()]), chains = NEAR >= 2 ? [[...Array(NEAR).keys()]] : [];
+  const starts = [...people.keys()].filter((i) => i >= NEAR).sort((a, b) => people[b].z - people[a].z);
   for (const s of starts) {
     if (chains.length >= 4) break; if (used.has(s)) continue;
     const ch = [s]; used.add(s);
@@ -207,11 +218,11 @@ export async function create({ canvas, THREE, reduced }) {
       if (best < 0) break; ch.push(best); used.add(best); }
     if (ch.length >= 3) chains.push(ch);
   }
-  const SEG_DUR = 1.35, SEG_PTS = 64, segs = [];
-  chains.forEach((ch, c) => { for (let k = 0; k < ch.length - 1; k++) { const a = people[ch[k]], b = people[ch[k + 1]], d = Math.hypot(b.x - a.x, b.z - a.z);
-    segs.push({ a: ch[k], b: ch[k + 1], t0: 0.7 + c * 0.75 + k * SEG_DUR, d, bow: (rnd() < 0.5 ? -1 : 1) * (0.12 + 0.1 * rnd()) * d, lift: 1.5 + d * 0.07, ph: rnd() * 6.28, freq: 3 + Math.floor(rnd() * 3) }); } });
+  const SEG_DUR = 1.35, segs = []; let segPts = 0;
+  chains.forEach((ch, c) => { const near = people[ch[0]].near, dur = near ? 2.2 : SEG_DUR; for (let k = 0; k < ch.length - 1; k++) { const a = people[ch[k]], b = people[ch[k + 1]], d = Math.hypot(b.x - a.x, b.z - a.z);
+    const np = near ? 300 : 64; segs.push({ a: ch[k], b: ch[k + 1], t0: near ? 0.5 + k * 2.0 : 1.0 + (c - 1) * 0.75 + k * SEG_DUR, dur, d, near, np, bow: (rnd() < 0.5 ? -1 : 1) * (0.12 + 0.1 * rnd()) * d, lift: near ? 1.0 + d * 0.06 : 1.5 + d * 0.07, ph: rnd() * 6.28, freq: 3 + Math.floor(rnd() * 3) }); segPts += np; } });
   // when the song first reaches each light
-  const reached = people.map(() => 99); segs.forEach((s) => { reached[s.a] = Math.min(reached[s.a], s.t0); reached[s.b] = Math.min(reached[s.b], s.t0 + SEG_DUR); });
+  const reached = people.map(() => 99); segs.forEach((s) => { reached[s.a] = Math.min(reached[s.a], s.t0); reached[s.b] = Math.min(reached[s.b], s.t0 + s.dur); });
   // the lights that gather into the line, nearest the field first, ordered by z so the paths do not cross much
   const NL = FIELD.N, gather = [...people.keys()].sort((a, b) => Math.hypot(people[a].x - FIELD.x0, people[a].z - FIELD.z0) - Math.hypot(people[b].x - FIELD.x0, people[b].z - FIELD.z0)).slice(0, NL);
   const sortedG = [...gather].sort((a, b) => people[a].z - people[b].z), slotOf = new Map(sortedG.map((p, j) => [p, j]));
@@ -223,7 +234,7 @@ export async function create({ canvas, THREE, reduced }) {
   }
 
   // one Points object for every light
-  const TRAIL = 26, nPts = people.length + segs.length * SEG_PTS + NL * TRAIL + seeds.length;
+  const TRAIL = 26, nPts = people.length + segPts + NL * TRAIL + seeds.length;
   const pPos = new Float32Array(nPts * 3), pCol = new Float32Array(nPts * 3), pSize = new Float32Array(nPts);
   const pGeo = keep(new THREE.BufferGeometry());
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('aCol', new THREE.BufferAttribute(pCol, 3)); pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1));
@@ -250,7 +261,7 @@ export async function create({ canvas, THREE, reduced }) {
     const lh = px * 1.32, pad = px * 0.9, tw = Math.max(...lines.map((l) => c0.measureText(l).width)) / S;
     const cw = Math.ceil(tw + pad * 2), ch = Math.ceil(lh * lines.length + pad * 1.4);
     const c = document.createElement('canvas'); c.width = cw * S; c.height = ch * S; const g = c.getContext('2d');
-    if (backing) { g.save(); g.filter = `blur(${pad * 0.5 * S}px)`; g.fillStyle = 'rgba(6, 13, 15, 0.62)'; g.beginPath(); g.roundRect(pad * 0.55 * S, pad * 0.5 * S, (cw - pad * 1.1) * S, (ch - pad) * S, pad * S); g.fill(); g.restore(); }
+    if (backing) { g.save(); g.filter = `blur(${pad * 0.5 * S}px)`; g.fillStyle = 'rgba(6, 12, 16, 0.74)'; g.beginPath(); g.roundRect(pad * 0.55 * S, pad * 0.5 * S, (cw - pad * 1.1) * S, (ch - pad) * S, pad * S); g.fill(); g.restore(); }
     g.font = f; g.fillStyle = color; g.textBaseline = 'middle';
     lines.forEach((l, i) => { const w = c0.measureText(l).width; g.fillText(l, (cw * S - w) / 2, (pad * 0.7 + lh * (i + 0.5) + px * 0.04) * S); });
     const tx = keep(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false;
@@ -307,22 +318,22 @@ export async function create({ canvas, THREE, reduced }) {
       const lit = 0.55 + 0.45 * ss(reached[i] - 0.2, reached[i] + 0.3, t) + 0.9 * Math.exp(-(((t - reached[i] - 0.1) / 0.35) ** 2)), slot = slotOf.get(i);
       let x = p.x, y = 0.6 + 0.08 * Math.sin(t * 1.3 + p.ph), z = p.z, k = 1;
       if (slot !== undefined) { const kk = gK(10.0 + slot * 0.06), [lx, ly, lz] = lineLight(slot, t); x = lerp(p.x, lx, kk); z = lerp(p.z, lz, kk); y = lerp(y, ly, kk) + 9 * Math.sin(Math.PI * kk) * (1 - 0.5 * kk);
-        setP(n++, x, y, z, AMBER, lerp(lit, 1.25, kk), lerp(2.6, 0.75, kk)); }
-      else { k = 1 - 0.6 * ss(10, 12.5, t); setP(n++, x, y, z, AMBER, lit * k, 2.6); }
+        setP(n++, x, y, z, AMBER, lerp(lit, 1.25, kk), lerp(p.near ? 1.0 : 2.6, 0.75, kk)); }
+      else { k = 1 - 0.6 * ss(10, 12.5, t); setP(n++, x, y, z, AMBER, lit * k, p.near ? 1.0 : 2.6); }
     });
     const song = 1 + 0.4 * ss(5.8, 6.8, t) * (1 - ss(9, 10.5, t)); // the threads brighten as their name appears
     // threads: drawn light to light; from 10 s each becomes the trail of one light of the line
     segs.forEach((g, si) => {
-      const head = clamp((t - g.t0) / SEG_DUR), j = slotOf.has(g.b) ? slotOf.get(g.b) : si % NL;
-      for (let q = 0; q < SEG_PTS; q++) {
-        const u = q / (SEG_PTS - 1), vis = clamp((head - u) * 8 + 1) * (head > 0 ? 1 : 0);
+      const head = clamp((t - g.t0) / g.dur), j = slotOf.has(g.b) ? slotOf.get(g.b) : si % NL;
+      for (let q = 0; q < g.np; q++) {
+        const u = q / (g.np - 1), vis = clamp((head - u) * 8 + 1) * (head > 0 ? 1 : 0);
         const pulse = 0.5 * Math.exp(-(((u - ((t * 0.32 + g.ph) % 1.4) + 0.2) / 0.08) ** 2));
         let [x, y, z] = threadAt(g, u, t);
         let k = song * (0.75 + pulse + 1.2 * Math.exp(-(((head - u) * 14) ** 2)) * (head < 1 ? 1 : 0)) * vis;
         const kk = s5((t - 10.1 - 0.9 * u - (si % 4) * 0.12) / 2.4);
         if (kk > 0) { const [tx, ty, tz] = trailAt(j, u, t); x = lerp(x, tx, kk); z = lerp(z, tz, kk); y = lerp(y, ty, kk) + 6 * Math.sin(Math.PI * kk) * (1 - u * 0.5);
           k = lerp(k, 0.62 * (1 - u) ** 1.3 * (si % NL === j || slotOf.has(g.b) ? 1 : 0.6), kk) * (head > 0 || kk > 0.02 ? 1 : 0); }
-        setP(n++, x, y, z, THREAD, k, lerp(0.9, 0.22, kk));
+        setP(n++, x, y, z, THREAD, k * (g.near ? 0.8 : 1), lerp(g.near ? 0.32 : 0.9, 0.22, kk));
       }
     });
     // after the gathering, a short bright trail directly behind every light of the line (so each has its own song)

@@ -29,11 +29,11 @@ const WORDS = {
   khol: ['khol:', ' drum'],
 };
 // When each line is on screen [in, out], in seconds.
-const SHOW = { title: [0.5, 8.6], folk: [2.3, 8.6], ramayana: [5.4, 8.6], mul: [9.7, 16.2], bena: [12.4, 16.2], dowari: [18.0, 26], pails: [20.5, 26], khol: [23.0, 26] };
+const SHOW = { title: [0.5, 9.1], folk: [2.3, 9.1], ramayana: [5.4, 9.1], mul: [9.7, 17.1], bena: [12.4, 17.1], dowari: [18.0, 26], pails: [20.5, 26], khol: [23.0, 26] };
 const T = { dolly: [9, 11.2], irisIn: [10.7, 11.7], bowIn: 11.9, bowOff: 15.6, irisOut: [16.1, 17.0], dowari: 17.4, pails: 20.1, drums: 22.4, still: 24.6 };
 
 const PAPER = '#f3ead8', SECOND = '#9aa3b8';
-const AMBER = [0.949, 0.706, 0.353], SILVER = [0.788, 0.827, 0.851], ROSE = [0.949, 0.627, 0.482], INKW = [0.953, 0.918, 0.847];
+const KHOL = [0.722, 0.510, 0.227], AMBER = [0.949, 0.706, 0.353], SILVER = [0.788, 0.827, 0.851], ROSE = [0.949, 0.627, 0.482], INKW = [0.953, 0.918, 0.847];
 const FONT = '"SSC Inter", Inter, system-ui, sans-serif';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -55,9 +55,9 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // Design layouts, in pixels. Portrait keeps words below the top 8% and everything key above the bottom 26%;
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
-  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.2], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
-    str: { A: [168, 770], B: [580, 340], amp: 62 }, troupeK: 1.18 },
-  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.28, 0.06], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
+  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
+    str: { A: [168, 770], B: [580, 340], amp: 62 }, troupeK: 1.0 },
+  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
 
@@ -113,7 +113,7 @@ export async function create({ canvas, THREE, reduced }) {
         float dd = distance(p, uDow.xy); light += vec3(0.788, 0.827, 0.851) * uDow.z * 0.45 * exp(-dd * dd / 0.3);
         vec3 col = alb * light;
         float ring = 0.0; for (int i = 0; i < 8; i++){ vec4 R = uRings[i]; float d = distance(p, R.xy) - R.z; ring += R.w * (exp(-d * d / 0.03) + 0.35 * exp(-d * d / 0.5)); }
-        col += vec3(0.949, 0.627, 0.482) * ring * 0.55;
+        col += vec3(0.722, 0.510, 0.227) * ring * 0.75;
         float fog = 1.0 - exp(-max(vD - 18.0, 0.0) * 0.03);
         col = mix(col, vec3(0.075, 0.082, 0.19), fog);
         col *= uLit;
@@ -143,7 +143,7 @@ export async function create({ canvas, THREE, reduced }) {
   // fixed seeds for everything that scatters
   const lampPh = Array.from({ length: N_LAMP }, () => [rnd() * 6.28, rnd() * 6.28, 0.8 + rnd() * 0.4]);
   const aud = Array.from({ length: N_AUD }, () => { const a = rnd() * Math.PI * 2, r = 7.4 + Math.pow(rnd(), 0.7) * 3.8; const c = rnd();
-    return { a, r, y: 0.25 + rnd() * 0.35, ph: rnd() * 6.28, sp: 0.5 + rnd() * 1.5, b: 0.35 + rnd() * 0.5, delay: 0.9 + rnd() * 2.6, from: 2.5 + rnd() * 3, c: c < 0.7 ? AMBER : c < 0.9 ? ROSE : INKW }; });
+    return { a, r, y: 0.25 + rnd() * 0.35, ph: rnd() * 6.28, sp: 0.5 + rnd() * 1.5, b: 0.35 + rnd() * 0.5, delay: 0.9 + rnd() * 2.6, from: 2.5 + rnd() * 3, c: c < 0.7 ? AMBER : c < 0.9 ? KHOL : INKW }; });
   const emb = Array.from({ length: N_EMBER }, () => ({ lamp: Math.floor(rnd() * N_LAMP), ph: rnd(), per: 2.6 + rnd() * 2.4, dx: (rnd() - 0.5) * 0.6, dz: (rnd() - 0.5) * 0.6, h: 1.6 + rnd() * 1.8 }));
   const dancePh = Array.from({ length: N_PAIL }, (_, i) => ({ a: (i / N_PAIL) * Math.PI * 2 + rnd() * 0.3, b: rnd() * 6.28 }));
 
@@ -214,16 +214,17 @@ export async function create({ canvas, THREE, reduced }) {
   // words: drawn on canvas at twice the size, paper names, secondary rests, a soft dark shadow for contrast
   const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
     const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-  const words = (runs, px) => { // runs: [[text, weight, colour], ...]
+  const words = (runs, px, back = false) => { // runs: [[text, weight, colour], ...]
     const S = 2, fs = runs.map(([s, w]) => `${w} ${px * S}px ${FONT}`), c0 = document.createElement('canvas').getContext('2d');
     const ws = runs.map(([s], i) => { c0.font = fs[i]; return c0.measureText(s).width; });
     const padX = px * 0.6 * S, cw = Math.ceil(ws.reduce((a, b) => a + b, 0) + padX * 2), ch = Math.ceil(px * S * 1.9);
     const m = new THREE.Mesh(unit, keep(new THREE.MeshBasicMaterial({ map: tex(cw, ch, (g, w, h) => {
+      if (back) { g.save(); g.filter = `blur(${px * 0.35 * S}px)`; g.fillStyle = 'rgba(10, 11, 30, 0.72)'; g.beginPath(); g.roundRect(px * 0.4 * S, px * 0.35 * S, w - px * 0.8 * S, h - px * 0.7 * S, px * 0.6 * S); g.fill(); g.restore(); }
       g.textBaseline = 'middle'; g.shadowColor = 'rgba(8, 9, 24, 0.9)'; g.shadowBlur = px * 0.5 * S; let x = padX;
       runs.forEach(([s, wt, colr], i) => { g.font = fs[i]; g.fillStyle = colr; g.fillText(s, x, h / 2 + px * 0.06 * S); g.fillText(s, x, h / 2 + px * 0.06 * S); x += ws[i]; });
     }), transparent: true, depthTest: false, depthWrite: false })));
     m.frustumCulled = false; m.renderOrder = 6; over.add(m); m.userData = { w: cw / S, h: ch / S, pad: padX / S }; return m; };
-  const label = ([a, b], px = 30) => words([[a, 600, PAPER], [b, 400, SECOND]], px);
+  const label = ([a, b], px = 26) => words([[a, 600, PAPER], [b, 400, SECOND]], px, true);
   const TXT = {
     title: words([[WORDS.title, 600, PAPER]], 44),
     folk: words([[WORDS.folk, 400, SECOND]], 26),
@@ -235,13 +236,13 @@ export async function create({ canvas, THREE, reduced }) {
     const c = `${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)}`; gr.addColorStop(0, `rgba(255,255,255,1)`); gr.addColorStop(0.22, `rgba(${c},1)`); gr.addColorStop(0.5, `rgba(${c},0.35)`); gr.addColorStop(1, `rgba(${c},0)`);
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending })));
     m.frustumCulled = false; m.renderOrder = 7; over.add(m); m.userData.r = r; return m; };
-  const DOTS = { mul: dot(AMBER, 15), bena: null, dowari: dot(SILVER, 11), pails: dot(AMBER.map((v) => v * 0.7), 11), khol: dot(ROSE, 13) };
+  const DOTS = { mul: dot(AMBER, 15), bena: null, dowari: dot(SILVER, 11), pails: dot(AMBER.map((v) => v * 0.7), 11), khol: dot(KHOL, 13) };
 
   const tmp = new THREE.Vector3();
 
   // the camera, by time: high and slow over the field; down into the circle to the Mul; back up for the troupe
   const poseField = (t) => { const k = sstep(t / 9); return { hr: lerp(17, 14.2, k), hy: lerp(17.5, 13.6, k), look: [0, 0, 0] }; };
-  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(10.6, 9.4, k) * L.troupeK, hy: lerp(7.4, 6.4, k) * L.troupeK, look: [0, 0.55, 0] }; };
+  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(5.9, 5.3, k) * L.troupeK, hy: lerp(2.9, 2.55, k) * L.troupeK, look: [0.2, 0.8, 0] }; };
   const poseMul = { hr: 4.0, hy: 2.3, look: [0, 1.0, 0] };
   const mixPose = (a, b, k) => ({ hr: lerp(a.hr, b.hr, k), hy: lerp(a.hy, b.hy, k), look: a.look.map((v, i) => lerp(v, b.look[i], k)) });
   const pose = (t, L) => {
@@ -309,8 +310,8 @@ export async function create({ canvas, THREE, reduced }) {
       const troupeB = sstep((t - T.pails) / 0.7) * (0.6 + 0.9 * echo);
       p[1] += 0.12 * echo; put(p, t < 14 ? INKW.map((v, j) => lerp(v, AMBER[j], 0.5)) : AMBER, 0.5, 1.0, t < 14 ? fieldB : troupeB); }
     // the drummers, at the edge of the circle, in soft rose
-    const drumA = [orbit(20) + Math.PI + 1.35, orbit(20) + Math.PI - 1.35], drum = drumA.map((q) => [Math.cos(q) * 4.7, 0.42, Math.sin(q) * 4.7]);
-    drum.forEach((p, j) => { let hit = 0; for (const b of BEATS) if (b.d === j) hit += Math.exp(-Math.pow((t - b.t) / 0.12, 2)); put(p, ROSE, 0.5, 0.9, sstep((t - T.drums) / 0.5) * (0.6 + hit * 0.8)); });
+    const drumA = [orbit(20) + Math.PI + 0.62, orbit(20) + Math.PI - 0.62], drum = drumA.map((q) => [Math.cos(q) * 4.3, 0.42, Math.sin(q) * 4.3]);
+    drum.forEach((p, j) => { let hit = 0; for (const b of BEATS) if (b.d === j) hit += Math.exp(-Math.pow((t - b.t) / 0.12, 2)); put(p, KHOL, 0.5, 0.9, sstep((t - T.drums) / 0.5) * (0.6 + hit * 0.8)); });
     // the arcs of call and response
     const live = CALLS.filter((c) => t >= c.t && t < c.t + ARC_DUR + 0.5).slice(-2);
     for (let s = 0; s < 2; s++) { const c = live[s];
