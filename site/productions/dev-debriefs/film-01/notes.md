@@ -45,3 +45,6 @@ Viewer (sceptical backend developer): says the film back correctly; would stop a
 5. Plan beat: the trust-policy example, said as such; stacks go through a change set.
 6. Captions while silent: at most two lines, above the 80% line.
 c.maestro reviews the v0.2 door and SigV4 frames only. All six go into v0.2 with Dinis's notes.
+
+## Dinis Cruz on the voice (relayed by c.productions, his words in its session, 29 Nov ~11:00 UTC)
+"C Productions and the film cells may use that Mistral key for narration. Absolutely." Applied: v0.2 voiced by the film lead with _build/voice.py (key from the environment, never printed or logged), Mistral voxtral-mini-tts-3, voice_3150 (James), speed 1.3, as How we publish. 86.9 s.

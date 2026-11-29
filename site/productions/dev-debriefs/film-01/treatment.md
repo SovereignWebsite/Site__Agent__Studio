@@ -1,6 +1,6 @@
-# Treatment v0.4: One page, one door, two worlds
+# Treatment v0.5: One page, one door, two worlds
 
-Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.4 applies c.maestro's review and Dinis's answers (one film, the site may be named); v0.3 applied conductor.aws.c's fact checks and design.c's visual language (../design.md); v0.2 applied the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: ../design.md (design.c, 29 Nov): amber solid = LIVE, teal dashed = TWIN, coral only for refused; everything else ink.
+Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.5 applies c.maestro's notes on v0.1 (beats 3 and 5, notes.md round 5) and is voiced; v0.4 applied c.maestro's review and Dinis's answers (one film, the site may be named); v0.3 applied conductor.aws.c's fact checks and design.c's visual language (../design.md); v0.2 applied the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: ../design.md (design.c, 29 Nov): amber solid = LIVE, teal dashed = TWIN, coral only for refused; everything else ink.
 
 ## 1. The line and the shape
 
@@ -74,8 +74,9 @@ BEAT 3 · "The page signs its own calls" · 23 to 37 s · 38 words · LIVE, some
 
 VOICE (made by AI)
     After that, the page signs every AWS call itself,
-    with Signature Version 4, in WebCrypto.
-    No SDK. No server in between.
+    with Signature Version 4, in WebCrypto. No SDK.
+    The signature proves the call came from these credentials,
+    and was not changed.
     Where a service answers a browser, the call is live.
     The rest are read from the twin.
 
@@ -126,7 +127,8 @@ BEAT 5 · "Nothing by surprise" · 62 to 74 s · 26 words · TWIN
 VOICE (made by AI)
     Nothing changes AWS by surprise.
     Every change is a plan: now, and after.
-    You press Approve. For a policy, the page re-reads AWS first, then applies.
+    For a trust policy, you press Approve,
+    and the page re-reads AWS first, then applies.
 
 PICTURE
     Zoom in to a split pane on a role trust-policy plan, "Now" and "After

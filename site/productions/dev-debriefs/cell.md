@@ -7,7 +7,8 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - Producer, player, site, vault: c.productions (session_01Kw9UwDmA5VC49aq6xN4abh).
 
 ## Exceptions, by the session they cover
-- None for this cell. (The SG/Send token exception in CLAUDE.md covers cl-6.studio@dinis only.)
+- MISTRAL_API_KEY for narration only: Dinis Cruz, 29 Nov ~11:00 UTC, relayed verbatim by c.productions ("C Productions and the film cells may use that Mistral key for narration. Absolutely."). Covers this session (session_01Kw9UwDuDX81yw2iAn2rk9S), used only through _build/voice.py, never printed, logged or committed.
+- The SG/Send token exception in CLAUDE.md covers cl-6.studio@dinis only, not this cell.
 
 ## Where pending deliveries arrive
 - design.c visual language: arrived 29 Nov, filed as design.md.
