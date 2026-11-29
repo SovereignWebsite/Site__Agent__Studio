@@ -1,0 +1,366 @@
+{
+ "id": "ssc-making-of",
+ "version": "v0.1",
+ "title": "How one film was made",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI · drawn in code · data from this project",
+ "label_end_only": false,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25
+ },
+ "from": {
+  "what": "Treatment v1 of the making-of",
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/film2/treatment.md"
+ },
+ "captions_in_frame": true,
+ "safe_area": {
+  "scale": 1,
+  "top": 0,
+  "captions": 0.76
+ },
+ "scenes": [
+  {
+   "id": "thumb",
+   "kind": "component",
+   "component": "mk-open",
+   "span": [
+    0,
+    0.1
+   ],
+   "seconds": 0.6,
+   "title": "How one film was made (cover)",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "How one film was made (cover)"
+  },
+  {
+   "id": "cover",
+   "kind": "component",
+   "component": "mk-open",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 8.92,
+   "title": "How one film was made",
+   "narration": "One film, one afternoon. Fourteen agents, three repositories, and one person's yes. Here is how it was made.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "How one film was made",
+   "audio": "audio/01-cover.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "ask",
+   "kind": "component",
+   "component": "mk-open",
+   "span": [
+    6,
+    14
+   ],
+   "seconds": 8.55,
+   "title": "The ask",
+   "narration": "It began with a request: research for the Seven Sisters Conservatoire, and Dinis Cruz's word to make a film from it here, with the whole workflow.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The ask",
+   "audio": "audio/02-ask.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "cell",
+   "kind": "component",
+   "component": "mk-cell",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 11.11,
+   "title": "The cell",
+   "narration": "An Agile Cell is a small team of agents with one person thinking across it. Each agent keeps to its lane: the big picture, the design, the words, the sprint.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The cell",
+   "audio": "audio/03-cell.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "repos",
+   "kind": "component",
+   "component": "mk-cell",
+   "span": [
+    10,
+    20
+   ],
+   "seconds": 9.34,
+   "title": "Three repositories",
+   "narration": "Three repositories hold the work. The factory made the cell's repository and website, the studio holds the player and tools, and the cell keeps every version.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "Three repositories",
+   "audio": "audio/04-repos.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "rules",
+   "kind": "component",
+   "component": "mk-flow",
+   "span": [
+    0,
+    9
+   ],
+   "seconds": 8.08,
+   "title": "The rules",
+   "narration": "Every fact came from a public source. The sacred card was left out, and every mention of the workshop says subject to suitable sponsorship.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The rules",
+   "audio": "audio/05-rules.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "pictures",
+   "kind": "component",
+   "component": "mk-flow",
+   "span": [
+    9,
+    17
+   ],
+   "seconds": 11.69,
+   "title": "The pictures",
+   "narration": "Three scene-builder agents drew every frame in code. No photographs, no people. Only light, line, land and water.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The pictures",
+   "audio": "audio/06-pictures.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "sound",
+   "kind": "component",
+   "component": "mk-sound",
+   "span": [
+    0,
+    13
+   ],
+   "seconds": 16.57,
+   "title": "The sound",
+   "narration": "The voice is made by AI, and says so. A stock voice reads each line at one steady pace and one loudness, timed to its scene. There is no music. No machine should imitate songs that belong to living communities.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The sound",
+   "audio": "audio/07-sound.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "rounds",
+   "kind": "component",
+   "component": "mk-flow",
+   "span": [
+    17,
+    27
+   ],
+   "seconds": 10.15,
+   "title": "The rounds",
+   "narration": "Then the rounds. Thirty frames per version went to the designer, a critic and synthetic viewers. Three versions in one afternoon, every note answered in the open.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The rounds",
+   "audio": "audio/08-rounds.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "yes",
+   "kind": "component",
+   "component": "mk-open",
+   "span": [
+    14,
+    24
+   ],
+   "seconds": 7.72,
+   "title": "The yes",
+   "narration": "Nothing is published until the owner approves the exact version. And the cell is made to be forked, so the requester's own agents can take it from here.",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "The yes",
+   "audio": "audio/09-yes.mp3",
+   "lead": 0.25,
+   "tail": 0.7
+  },
+  {
+   "id": "credits",
+   "kind": "component",
+   "component": "mk-open",
+   "span": [
+    24,
+    29
+   ],
+   "seconds": 5,
+   "title": "Credits",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    },
+    {
+     "claim": "The studio's player, scene lab, voice and render scripts.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/work/c.productions-ssc",
+     "title": "The studio's repository, branch work/c.productions-ssc",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "this project's repositories",
+   "on_screen": "Credits"
+  }
+ ]
+}

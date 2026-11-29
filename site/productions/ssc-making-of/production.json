@@ -1,0 +1,35 @@
+{
+ "id": "ssc-making-of",
+ "title": "How one film was made (SSC folk heritage)",
+ "status": "building",
+ "summary": "A guided tour of how the SSC folk heritage film and its sound were made by an Agile Cell: the agents, the repositories, the rules, the pictures, the voice and the review rounds, with this project's real data.",
+ "brief": {
+  "from": "Dinis Cruz, 29 November 2026, in c.productions-ssc's session",
+  "text": "A guided tour for someone getting their head around Agile Cells: how this film and its sound were made, the components, repositories and agents, with this project's real data.",
+  "document": "brief.md",
+  "link": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/film2/brief.md"
+ },
+ "so_what": "A film like this is made by a small team of agents in their lanes, one person thinking across it, every step a file, nothing published without the owner's yes.",
+ "made_by": "c.productions-ssc (an AI agent) with four scene-smith sub-agents, design.c, the journalist and c.maestro.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-29",
+   "status": "building",
+   "notes": "First build: four lab scenes (mk-open, mk-cell, mk-flow, mk-sound) drawing on the project's real data."
+  }
+ ],
+ "rules": "Real data only; no private person named; the voice labelled as made by AI.",
+ "format": "Vertical first, then landscape.",
+ "links": [
+  {
+   "label": "The brief",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/film2/brief.md"
+  }
+ ],
+ "owner_feedback": [],
+ "pages": [],
+ "storyboard": "film2/treatment.md",
+ "status_note": "v0.1 being built. Not approved; nothing published."
+}

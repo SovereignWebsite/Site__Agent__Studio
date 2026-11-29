@@ -1,4 +1,4 @@
-# One string, many fields (SSC folk heritage): script, v0.3
+# One string, many fields (SSC folk heritage): script, v0.3-horizontal
 
 1. **thumb** (1 s): 
 2. **cover** (8 s): One string that carries an epic. Love songs sung across the fields. Two folk traditions from Assam.
