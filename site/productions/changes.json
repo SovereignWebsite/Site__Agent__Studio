@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "2859e05",
+   "date_utc": "2026-11-29 16:30",
+   "what": "newsreel: v0.1 and v0.2 marked for Dinis only (the overnight block is personal), not for posting as they stand",
+   "detail": ""
+  },
+  {
+   "commit": "21c8cc3",
+   "date_utc": "2026-11-29 14:29",
+   "what": "newsreel: chronicle and now.md, cell repositories and the size rule",
+   "detail": ""
+  },
+  {
+   "commit": "93aeb30",
+   "date_utc": "2026-11-29 16:31",
+   "what": "pipeline: newsreel v0.1 and v0.2 are for Dinis only, not for posting",
+   "detail": ""
+  },
+  {
    "commit": "b05eca7",
    "date_utc": "2026-11-29 16:30",
    "what": "social-posting: the approval rule is now recorded by the posting agent; article caveat removed",
@@ -343,24 +361,6 @@
    "commit": "772e292",
    "date_utc": "2026-11-29 12:37",
    "what": "newsreel: London-wins count started, Faro data rate-limited",
-   "detail": ""
-  },
-  {
-   "commit": "922004e",
-   "date_utc": "2026-11-29 12:37",
-   "what": "newsreel: c.maestro signs off the brief",
-   "detail": ""
-  },
-  {
-   "commit": "6409379",
-   "date_utc": "2026-11-29 12:30",
-   "what": "lab/newsreel-desk: drop the presenters library's demo page (fails the link-preview check)",
-   "detail": ""
-  },
-  {
-   "commit": "d306eb9",
-   "date_utc": "2026-11-29 12:30",
-   "what": "newsreel: design.c's pass 1; brief v0.3; storyboards v0.3 (real outline of Portugal, persistent layer)",
    "detail": ""
   }
  ]
