@@ -53,14 +53,14 @@ const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
     thread: [[34, 912], [360, 760], [690, 884]], answer: [[650, 990], [330, 860], [70, 960]], threadB: [[700, 930], [540, 690], [360, 672]],
-    title: [[360, 150, 54], [360, 206, 38]], young: [360, 250, 26], date: [360, 300, 34], spons: [360, 344, 34], strW: 404, gw: [360, 672], place: [360, 732, 34],
+    title: [[360, 150, 54], [360, 206, 38]], young: [360, 250, 26], date: [360, 300, 34], spons: [360, 344, 34], strW: 404, gw: [360, 672], place: [360, 744, 34],
     arc: { x0: 92, x1: 628, y: 548, lift: 92 },
     kick: [360, 560, 26], addr: [[360, 616], [360, 672], 46, 640], roles: [[360, 796], null, 26, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
     thread: [[70, 548], [640, 408], [1210, 536]], answer: [[1100, 600], [700, 500], [230, 580]], threadB: [[1220, 560], [960, 446], [640, 430]],
-    title: [[640, 84, 46], null], young: [640, 124, 26], date: [640, 168, 32], spons: [640, 208, 32], strW: 252, gw: [640, 430], place: [640, 480, 32],
+    title: [[640, 84, 46], null], young: [640, 124, 26], date: [640, 168, 32], spons: [640, 208, 32], strW: 252, gw: [640, 430], place: [640, 484, 32],
     arc: { x0: 250, x1: 1030, y: 352, lift: 66 },
     kick: [640, 290, 26], addr: [[640, 346], null, 50, 1120], roles: [[640, 446], null, 26, 1120],
     cred: { top: 112, w: 1080, px: 28, gap: 22 }, credStr: 70 },
@@ -91,6 +91,9 @@ export async function create({ canvas, THREE, reduced }) {
     vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float; uniform vec2 uRes; uniform float uT, uHor, uF, uCx, uPlain, uGlow;
       float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+      float riverW(float z){ return 0.22 + 0.08 * sin(0.47 * z + 2.0) + 0.04 * sin(1.3 * z); }
       float riverX(float z){ return 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05; }
       void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
         vec3 ind0 = vec3(0.071, 0.078, 0.18) * 0.82, ind1 = vec3(0.071, 0.078, 0.18) * 1.45, rose = vec3(0.949, 0.706, 0.353);
@@ -100,7 +103,7 @@ export async function create({ canvas, THREE, reduced }) {
         col += rose * gl * 0.13 * uGlow;
         float dy = p.y - uHor;
         if (dy > 0.0) {
-          float z = uF / dy, wx = (p.x - uCx) * z / uF;
+          float z0 = uF / dy, wx = (p.x - uCx) * z0 / uF, z = z0 + uT * 0.09; // the plain glides towards us, very slowly
           // fields: plots in rows, each its own green, crop rows across or along, dark bunds between
           float row = floor(z / 0.46), rh = h21(vec2(row, 3.1)), pw = 0.55 + 0.8 * rh;
           vec2 g = vec2(wx / pw + rh * 7.0, z / 0.46);
@@ -114,12 +117,21 @@ export async function create({ canvas, THREE, reduced }) {
           vec2 e = min(f, 1.0 - f); vec2 bw = vec2(fwidth(g.x), fwidth(g.y));
           float bund = max(smoothstep(bw.x * 1.2 + 0.01, 0.01, e.x), smoothstep(bw.y * 1.2 + 0.015, 0.015, e.y));
           green = mix(green, vec3(0.06, 0.09, 0.09), bund * 0.7 * (1.0 - clamp((bw.x + bw.y) * 1.6, 0.0, 1.0)));
-          // the river: a silver bend coming toward us, carrying the horizon's light, ripples drifting slowly
-          float rx = riverX(z), dr = abs(wx - rx) - 0.25, aw = fwidth(dr) * 1.2 + 1e-4;
-          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.06, 0.0, abs(dr)) * (1.0 - water);
-          float rip = pow(0.5 + 0.5 * sin(z * 13.0 + (wx - rx) * 6.0 - uT * 0.9), 8.0) * (1.0 - clamp(fwidth(z * 13.0), 0.0, 1.0));
-          float sheen = 0.5 + 0.5 * smoothstep(0.25, 0.0, abs(wx - rx + 0.06));
-          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.66 + 0.22 * sheen + 0.35 * rip) + rose * 0.10 * exp(-z * 0.05);
+          // the river: water, not a road. Width that breathes along its length, ragged soft banks, the sky's glow held in it,
+          // a shimmer that drifts down its length and a few glints
+          float rx = riverX(z), across = wx - rx, rw = riverW(z) + (vn(vec2(z * 1.7, 3.0)) - 0.5) * 0.05;
+          float dr = abs(across) - rw, aw = fwidth(dr) * 1.2 + 1e-4;
+          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.07, 0.0, abs(dr)) * (1.0 - water);
+          // ripples as broken horizontal streaks (how water looks in perspective), drifting down the river
+          float fd = clamp(fwidth(z * 16.0) * 0.8, 0.0, 1.0);
+          float st1 = vn(vec2(wx * 2.6 + 1.7, z * 16.0 - uT * 1.1)), st2 = vn(vec2(wx * 6.0 - 3.1, z * 34.0 - uT * 1.7));
+          float streak = pow(st1, 3.0) * 0.7 + pow(st2, 4.0) * 0.6;
+          streak = mix(streak, 0.18, fd);
+          float slow = vn(vec2(wx * 1.2, z * 1.4 - uT * 0.35));
+          float refl = smoothstep(1.0, 12.0, z0);
+          float mid = 1.0 - smoothstep(0.0, 1.0, abs(across) / max(rw, 1e-3));
+          vec3 deep = mix(vec3(0.42, 0.46, 0.55), vec3(0.788, 0.827, 0.851) * 0.95, refl) + rose * 0.22 * refl * refl;
+          vec3 silver = deep * (0.75 + 0.35 * slow * (0.5 + 0.5 * mid)) + vec3(0.85, 0.88, 0.9) * streak * (0.75 + 0.5 * mid);
           vec3 ground = mix(green, silver, water);
           ground = mix(ground, vec3(0.05, 0.07, 0.08), bank * 0.6);
           // haze toward the horizon, a little darkness close by
@@ -308,7 +320,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the threads of light: on the cover one crosses the fields and a second answers it; for the workshop two rise into Guwahati, from the sides
     const ta = L.thread.map(X), tb = L.threadB.map(X), tc = L.answer.map(X), rise = s5((t - 7.2) / 3.0) * (1 - s5((t - 16.0) / 1.0));
-    const aEnd = L2(ta[2], gw, rise), aC = L2(ta[1], [lerp(ta[0][0], gw[0], 0.55), gw[1] + 6 * sy], rise);
+    const shape = s5((t - 7.2) / 3.0), aEnd = L2(ta[2], gw, shape), aC = L2(ta[1], [lerp(ta[0][0], gw[0], 0.55), gw[1] + 6 * sy], shape);
     const PA = []; for (let i = 0; i < NT; i++) PA.push(bez(ta[0], aC, aEnd, i / (NT - 1)));
     thrA.set(PA, 26); const thrI = (1 - s5((t - 16.0) / 1.0)) * (1 - 0.35 * pull) + toCred * 0.5;
     thrA.u.uI.value = thrI; thrA.u.uCore.value = 1.4; thrA.u.uGlowI.value = 0.6;
@@ -338,11 +350,11 @@ export async function create({ canvas, THREE, reduced }) {
       const meet = s5((t - T.meet[0] - sv.delay * 0.4) / (T.meet[1] - T.meet[0]));
       p = L2(p, gw, meet);
       // on the line they ride from the left to the right end and go into it
-      const ride = s5((t - 16.3 - u * 0.25) / 1.9), bead = [lerp(ul.x0, lerp(ul.x0, ul.x1, 0.06 + 0.88 * u), ride), lnY];
+      const ride = s5((t - 17.7 - (1 - u) * 0.25) / 1.3), fb = lerp(0.06 + 0.88 * u, 0.995, ride), bead = SP[Math.round(fb * (NS - 1))];
       const onLine = s5((t - 16.1) / 0.9);
       p = L2(p, bead, onLine);
       p = L2(p, [lerp(0.1, 0.9, u) * w, crY], toCred);
-      const gone = t > 16 && t < 24 ? sstep((t - 18.6 - u * 0.3) / 0.8) : 0;
+      const gone = t > 16 && t < 24 ? sstep((t - 18.5 - (1 - u) * 0.3) / 0.7) : 0;
       const I = born * (1 - 0.85 * meet * (1 - onLine)) * (1 - gone) + toCred * 0.65 * (t > 24 ? 1 : 0);
       const size = (t > 16 && t < 24.5 ? 36 : 46) * Math.min(sx, sy) * (port ? 1 : 1.05);
       setP(pi++, p[0], p[1], size * (1 + 0.08 * Math.sin(t * 1.3 + sv.ph)), 4.6, SEVEN_T[i], I); }
@@ -350,7 +362,7 @@ export async function create({ canvas, THREE, reduced }) {
     const gOn = gOnAt(t), flare = sstep((t - 12.4) / 1.0), gpulse = 1 + 0.06 * Math.sin(t * 2.2);
     setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), V.amber.map((v, j) => lerp(v, V.ink[j], 0.25 + 0.25 * flare)), gOn * lerp(0.9, 1.3, flare));
     // the ends of the threads glow where they touch the fields
-    const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0],
+    const endA = thrI * (t < 7.5 ? 1 : 1 - shape), ends = [[ta[0], thrI + toCred * 0.3], [toCred > 0 ? ta[2] : aEnd, toCred > 0 ? toCred * 0.6 : endA], [tb[0], rise], [ta[2], 0],
       [tc[0], ans > 0 ? ansI : 0], [bez(tc[0], tc[1], tc[2], ans), ans > 0.98 ? ansI : 0]];
     for (const [q, I] of ends) setP(pi++, q[0], q[1], 34, 3.2, V.green, clamp(I) * 0.9);
     for (const a of ['position', 'aSize', 'aCol', 'aI', 'aCore']) pGeo.attributes[a].needsUpdate = true;
