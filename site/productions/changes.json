@@ -4,10 +4,40 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
-   "commit": "f3cbb2c",
+   "commit": "10c92fe",
+   "date_utc": "2026-11-29 12:47",
+   "what": "Higgsfield showreel v0.4: 42 review frames from the player",
+   "detail": ""
+  },
+  {
+   "commit": "fed2cb0",
+   "date_utc": "2026-11-29 12:46",
+   "what": "Higgsfield showreel v0.4: voiced, built (2 min 16 s, vertical)",
+   "detail": "Voice made by AI (Mistral voxtral-mini-tts-3, voice_3150, speed 1.3);\neach block at least its scene's length so the results play in action\nrather than at speed; 136.3 s. Cover block first (the payoff at t = 0)."
+  },
+  {
+   "commit": "5590cb1",
    "date_utc": "2026-11-29 12:45",
    "what": "Higgsfield showreel v0.4: lab scene hf4-storyboard",
    "detail": "The six generated storyboard frames large in turn, frame 4 judged not\nusable, then a numbered grid, and frame 3 briefing a live code sketch of\nthe same idea. Built by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "cddeb02",
+   "date_utc": "2026-11-29 12:46",
+   "what": "lab: register newsreel-desk in scenes.json (append only)",
+   "detail": ""
+  },
+  {
+   "commit": "f6c1850",
+   "date_utc": "2026-11-29 12:45",
+   "what": "newsreel: critic round 1 on mock-up 1, and the lead's response",
+   "detail": ""
+  },
+  {
+   "commit": "b02a5c6",
+   "date_utc": "2026-11-29 12:45",
+   "what": "guides: the cover is a held frame of the film (Buffer takes no separate cover)",
+   "detail": ""
   },
   {
    "commit": "bb048f4",
@@ -331,36 +361,6 @@
    "commit": "101fd33",
    "date_utc": "2026-11-29 10:55",
    "what": "dev-debriefs film-01 v0.2: review frames from the player (subtitles below the picture)",
-   "detail": ""
-  },
-  {
-   "commit": "83e8a17",
-   "date_utc": "2026-11-29 10:54",
-   "what": "lab: dd-token-gate v0.2 (text floor, real-time timer, \"lasts 1 hour\")",
-   "detail": ""
-  },
-  {
-   "commit": "928cd73",
-   "date_utc": "2026-11-29 10:54",
-   "what": "lab: dd-plan-diff v0.2 (text floor, bottom 20% clear, subject swap kept)",
-   "detail": ""
-  },
-  {
-   "commit": "7674a6e",
-   "date_utc": "2026-11-29 10:53",
-   "what": "abp-film: the hook as a guardrail, the hard boundaries first; the kit page as a home",
-   "detail": "From sovereignwebsite.ai/abp/, at Dinis Cruz's word in this session: the film\nalso goes on that page once finished. Beat 3.3 now uses the kit's own honesty:\na hook is a guardrail and an audit log, not a security boundary."
-  },
-  {
-   "commit": "fa44975",
-   "date_utc": "2026-11-29 10:53",
-   "what": "lab: dd-door v0.2 (text floor, STS and S3 live in the sample box, 3-line code)",
-   "detail": ""
-  },
-  {
-   "commit": "69e5998",
-   "date_utc": "2026-11-29 10:53",
-   "what": "dev-debriefs v0.2: dd-world and dd-signed-request fixed (text floor, new beat 6, slower SigV4); subtitles below the picture; other blocks in progress",
    "detail": ""
   }
  ]
