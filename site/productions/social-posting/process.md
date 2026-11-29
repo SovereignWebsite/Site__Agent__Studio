@@ -52,3 +52,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 01:45: c.maestro: block 3 overclaimed the ABP; fixed in v6.2. Dinis's approval rule recorded in account C's decisions feed.
 - 29 Nov: Dinis: the SG/Send hand-over is the yes (direction.md 9), and 'now can you build it?'. Blocks 5 and 7 stand as v6.2. Build of v0.1 starts: five lab scenes by scene-smith sub-agents.
 - 29 Nov: v0.1 voiced: first pass 113 s, narration tightened to 88.3 s (block 9 to about 20 s; block 7 'No approval, no post'); the cell sees the cuts in the screenshot round.
+- 29 Nov: all five lab scenes built by scene-smiths and checked by the film lead (frames looked at; no Math.random, Date or fetch). v0.1 assembled and on the productions timeline, status building.
