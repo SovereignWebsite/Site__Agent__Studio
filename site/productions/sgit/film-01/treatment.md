@@ -1,6 +1,6 @@
-# Treatment v2.1: What SGit is
+# Treatment v2.2: What SGit is
 
-Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.1 takes the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
+Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.2 adds c.sgit's one line on private branches (its condition for the cut). v2.1 took the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
 
 ## 1. The line and the shape
 
@@ -178,7 +178,8 @@ VOICE
     Git wins where code lives: twenty years of optimisation, and the
     whole ecosystem of review and tools. And a lost password can be reset.
     SGit is for when the question is who can read the store. A breached
-    host leaks only scrambled data, sizes and timing.
+    host leaks only scrambled data, sizes and timing. And every clone
+    works on its own private branch; sharing is a deliberate push.
     sgit.ai's advice: use both, in one folder, each owning its own files.
 
 PICTURE
@@ -186,7 +187,8 @@ PICTURE
     label sits on the edge, Git's answer to the left, SGit's to the right,
     the winner lit, the other at 50%. No grid lines.
         Rows 1 to 3 (Git's side lit): tooling, archaeology, lost credential.
-        Rows 4 and 5 (SGit's side lit): if the host is breached,
+        Rows 4 to 6 (SGit's side lit): if the host is breached,
+            branches (a private branch per clone; publishing is explicit),
             proposing a change without write access.
     Then one folder: some files with a Git mark, some with a vault drawer.
 
@@ -196,7 +198,8 @@ ON SCREEN
 
 SOURCES
     S10 (the side-by-side, starting with where git wins; the split
-    recommended), S4, S2; map section 3.
+    recommended), S4, S2; map section 3. The private branch: S2, S4
+    (one of the three deliberate differences), S5 ("sgit's central idea").
 ```
 
 ```
@@ -259,7 +262,7 @@ BEAT 1                                        BEAT 2
 +--------------------------------------+      +--------------------------------------+
 | YOUR MACHINE    |      THE STORE      |      | clone commit branch diff merge       |
 |  * edits        |                     |      | [] file      --lock-->  [#]          |
-|  [] plan.md ----+--> [#] 9f3a..       |      | [] folder    --lock-->  [#]          |
+|  [] plan.md ----+--> [#] 9f3a..       |      | [] file name --lock-->  [#]          |
 |  [] notes.md ---+--> [#] 0c71..       |      | [] message   --lock-->  [#]          |
 |  [] findings ---+--> [#] e4b2..       |      | [] branch    --lock-->  [#]          |
 |   commit . push |                     |      |            | what the server sees:   |
@@ -284,7 +287,7 @@ BEAT 5                                        BEAT 6                 BEAT 7
 | archaeology  | ######## |  some      |      |  lit in turn, with  | | store [cannot]   |
 | lost key     | reset    |  none      |      |  its film's title   | |  read            |
 | host breach  | content  | ciphertext |      |                     | | sgit.platform... |
-|              |          |            |      |                     | | sources . AI vo. |
+| branches     | shared   | private    |      |                     | | sources . AI vo. |
 | no write key | fork+PR  | a diff     |      +---------------------+ +------------------+
 +--------------------------------------+
 ```
@@ -324,3 +327,7 @@ Signed off with notes, all for the founder who knows neither git nor crypto.
 - Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice; the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
 - Notes 5 and 6 (branches; sealing and lanes) fall with v2's cut; kept for films 2, 3 and 4.
 - Every replaced line goes to c.sgit before voicing.
+
+## 9. c.sgit on v2 (29 Nov 2026)
+
+No objection to the cut: films 3 and 4 carry sealing and lanes, and "one film, one idea" is right. One condition, applied in v2.2: film 1 names the private clone branch in one line (about 5 s), since it is one of SGit's three deliberate differences from Git (S2, S4) and sgit.ai calls the two-branch model "sgit's central idea" (S5). The full picture (two lights, a late push refused, the merge verdict) goes to film 2, "Agents that remember" (S11), agreed. The beat 2 storyboard now says "file name". The v2 beats are otherwise true as written; v2.1's replaced lines are with c.sgit.
