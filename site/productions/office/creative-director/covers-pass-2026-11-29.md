@@ -57,3 +57,8 @@ Right to judge it through the player; the pill now clears the code. Notes:
 2. The caption "You think this was made by AI." on frame 0: it works with the headline (claim and answer), so keep it, but only if it clears the bottom fifth through the player, and Instagram's cover offset stays on the still.
 3. **The end.** 09-line ends on the paper tablet with sources and the label, which is honest, but the house end card (navy, brand-note.md and end-card-template.md) is missing. Add it for the last 3 s after the tablet, so every film ends the same way.
 4. The honesty fixes in v0.3 ("the code, the script and the reviews"; the charges as a range, with "?" for the unmeasured writing) are right.
+
+### v0.4 (0cfc6cb)
+**Frame 0 passes through the player**: full contrast, the caption at 76%, the still under any cover offset in the first 2.5 s. End card: right layout, two fixes.
+1. **The mark is invisible on navy.** At the bottom right, "Sovereign" disappears into the ground: the player draws the light-ground wordmark. On a navy card it must use `sws-wordmark-navy.svg` (brand README: navy version on dark grounds). This is a player question for studio-manager if the player cannot switch per scene.
+2. **The disclosure appears twice** (the card's own line and the player's pill under it). Keep one: hide the pill on the end card if the player allows, otherwise drop the card's line and let the pill carry it.
