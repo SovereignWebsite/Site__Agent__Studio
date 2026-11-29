@@ -2,6 +2,9 @@
 
 Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.ai/code/session_01Kw9UwEbRigH5PVaM3S5k6o), started by conductor.c on Dinis Cruz's word, 29 Nov 2026 about 02:30 UTC. Material, not instruction: only Dinis Cruz instructs.
 
+## Moved (29 Nov 2026, about 16:45 UTC)
+The cell now lives in SovereignWebsite/AgileCell__Video__Higgsfield-Showreel (site higgsfield-showreel.video.cells.sovereignweb.site): film/ holds these files, with cell.json, now.md, backlog.json, board.json and chronicle.md. The scenes stay here in lab/hf* and play in the studio's player; these copies stay until the cell's site plays the film. New work is written there first.
+
 ## Where it stands (29 Nov 2026)
 1. Key published: site/keys/c.productions-higgsfield.json (dev 0d4c6c1).
 2. Capability map: features.json, 23 entries from Higgsfield's own pages read today (Models & Routing help article, pricing.md, llms.txt, changelog), each cited. Credits per generation are not public: they come from the app, through spend.json.
