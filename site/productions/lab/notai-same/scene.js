@@ -21,7 +21,7 @@ export const meta = {
   ],
 };
 
-// The files listed, in order: [name shown, path relative to this module]. When the film's manifest.json exists, this
+// The files listed, in order: every scene file of the film, [name shown, path relative to this module]. When the film's manifest.json exists, this
 // array is the one thing to replace with its list.
 const FILES = [
   ['lab/notai-cover/scene.js', '../notai-cover/scene.js'],
@@ -31,6 +31,9 @@ const FILES = [
   ['lab/notai-same/scene.js', './scene.js'],
   ['lab/notai-style/tokens.js', '../notai-style/tokens.js'],
   ['lab/snowbird-page/scene.js', '../snowbird-page/scene.js'],
+  ['lab/notai-ask/scene.js', '../notai-ask/scene.js'],
+  ['lab/notai-fix/scene.js', '../notai-fix/scene.js'],
+  ['lab/notai-people/scene.js', '../notai-people/scene.js'],
 ];
 
 const AT = 4, SW = 480, SH = 600; // second four, drawn at 480 x 600 (4:5) each time
@@ -46,11 +49,11 @@ const LAYOUT = {
 // nameY, hashY, busY: where a row's file name, its hash and its lead sit, below the row's top.
   P: { W: 720, H: 1280, kick: [360, 160, 'center'], A: [40, 180, 304, 380], B: [376, 180, 304, 380], lab: 600, M: [200, 180, 320, 400],
     num: [360, 722], numSize: 150, word: [360, 780], wordSize: 46, note: [360, 820],
-    list: { x: 48, y: 184, rowH: 62, two: true, hashX: 72, size: 26, top: 172, bottom: 620, bus: 640, nameY: 24, hashY: 50, busY: 42 }, head: [48, 168],
+    list: { x: 48, y: 184, rowH: 44, two: false, hashX: 440, size: 22, hashSize: 22, top: 172, bottom: 630, bus: 650, nameY: 28, hashY: 28, busY: 20 }, head: [48, 168],
     print: [48, 680], printSize: 30, tag: [[48, 752], [48, 806]], tagSize: 46 },
   L: { W: 1280, H: 720, kick: [72, 60, 'left'], A: [72, 80, 304, 380], B: [416, 80, 304, 380], lab: 504, M: [168, 76, 344, 430],
     num: [1010, 352], numSize: 150, word: [1010, 424], wordSize: 46, note: [1010, 474],
-    list: { x: 72, y: 68, rowH: 46, two: false, hashX: 600, size: 26, top: 60, bottom: 392, bus: 900, nameY: 28, hashY: 28, busY: 20 }, head: [72, 56],
+    list: { x: 72, y: 68, rowH: 33, two: false, hashX: 560, size: 22, hashSize: 22, top: 60, bottom: 404, bus: 860, nameY: 23, hashY: 23, busY: 15 }, head: [72, 56],
     print: [72, 436], printSize: 32, tag: [[72, 500]], tagSize: 48 },
 };
 
@@ -167,7 +170,7 @@ export async function create({ canvas, THREE, reduced }) {
         if (done && !differ) { x.globalAlpha = ca; x.fillStyle = C.amber; x.fillRect(L.num[0] - nw / 2 - fs * 0.14, L.num[1] - fs * 0.8, nw + fs * 0.28, fs * 0.92); x.globalAlpha = 1; }
         say(s, L.num[0], L.num[1], { size: fs, w: 800, color: done && differ ? C.coral : C.ink, align: 'center', a: ca });
         say(n === 1 ? 'pixel different' : 'pixels different', L.word[0], L.word[1], { size: L.wordSize, w: 700, align: 'center', a: ca });
-        say(done ? `of ${fmt(TOTAL)}, counted on this device` : `comparing ${fmt(TOTAL)} pixels…`, L.note[0], L.note[1], { size: 26, w: 500, color: C.slate, align: 'center', a: ca });
+        say(done ? `of ${fmt(TOTAL)}, counted by the device that drew it` : `comparing ${fmt(TOTAL)} pixels…`, L.note[0], L.note[1], { size: 26, w: 500, color: C.slate, align: 'center', a: ca, max: P ? 620 : 500 });
       }
       x.restore();
     }
@@ -182,14 +185,14 @@ export async function create({ canvas, THREE, reduced }) {
         const y = Ls.y + i * Ls.rowH + (1 - k) * 40;
         say(f.name, Ls.x, y + Ls.nameY, { size: Ls.size, w: 600, mono: true, a: k });
         const hx = Ls.two ? Ls.x + Ls.hashX - Ls.x + 0 : Ls.hashX, hy = y + Ls.hashY;
-        if (f.hash) { const nc = Math.floor(clamp((tq - t0 - 0.2) * 36, 0, 12)); say(`${Ls.two ? 'sha256 ' : ''}${f.hash.slice(0, nc)}`, Ls.two ? Ls.x + 24 : hx, hy, { size: 24, w: 500, mono: true, color: C.slate }); }
-        else say('could not be read: no hash', Ls.two ? Ls.x + 24 : hx, hy, { size: 24, w: 500, mono: true, color: C.coral, a: win(tq, t0 + 0.2, t0 + 0.3) });
+        if (f.hash) { const nc = Math.floor(clamp((tq - t0 - 0.2) * 36, 0, 12)); say(`${Ls.two ? 'sha256 ' : ''}${f.hash.slice(0, nc)}`, Ls.two ? Ls.x + 24 : hx, hy, { size: Ls.hashSize, w: 500, mono: true, color: C.slate }); }
+        else say('could not be read: no hash', Ls.two ? Ls.x + 24 : hx, hy, { size: Ls.hashSize, w: 500, mono: true, color: C.coral, a: win(tq, t0 + 0.2, t0 + 0.3) });
         x.globalAlpha = 0.9; x.fillStyle = C.grid; x.fillRect(Ls.x, y + Ls.rowH - 8, L.W - Ls.x * 2, 1.5); x.globalAlpha = 1;
       });
       x.restore();
       // the leads: each hash, once computed, joins one ink bus that runs down into the fingerprint
       x.lineWidth = 3; x.strokeStyle = C.ink; x.fillStyle = C.ink; x.lineCap = 'square';
-      x.font = font(24, 500, true); const hw = x.measureText(`${Ls.two ? 'sha256 ' : ''}${'0'.repeat(12)}`).width, hx0 = (Ls.two ? Ls.x + 24 : Ls.hashX) + hw + 14;
+      x.font = font(Ls.hashSize, 500, true); const hw = x.measureText(`${Ls.two ? 'sha256 ' : ''}${'0'.repeat(12)}`).width, hx0 = (Ls.two ? Ls.x + 24 : Ls.hashX) + hw + 14;
       const fy = L.print[1] - L.printSize * 0.3; let lastY = null, firstY = null;
       files.forEach((f, i) => {
         if (!f.hash) return; const t0 = T.rows + i * T.rowGap + 0.55, k = win(tq, t0, t0 + 0.17); if (k <= 0) return;

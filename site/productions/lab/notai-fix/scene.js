@@ -3,7 +3,9 @@
 // and only that word changes on the screen, letter by letter as it is typed; one quick sweep records it again and that
 // side is still for good. Generated: a small coral data-centre wall wakes up, every frame it had made empties, and it
 // makes them all again from zero while its meter climbs from nothing, still running when the beat ends. The code line is
-// the idea of a one-line edit, not a real file; the real precedent is commit d0dea64, a one-line fix to the player.
+// the idea of a one-line edit, not a real file (a small slate "an example" says so beside "Drawn by code"); the real
+// precedent is commit d0dea64, a one-line fix to the player. Voice (v0.3): "Want to change one word on screen? We change
+// one line, and record it again. A generated video is usually generated again."
 // render(t) is a pure function of t, drawn flat on the scene's 2D canvas. A lab scene component (see ../harness.js).
 // Apache-2.0. By c.productions-notai.
 import { C, FONT, MONO } from '../notai-style/tokens.js';
@@ -72,6 +74,7 @@ export async function create({ canvas, reduced }) {
   function made(M, t, s) {
     const lw = 3 * s, S = M.screen, K = M.code;
     x.fillStyle = C.ink; x.font = font(24 * s, 700); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText('Drawn by code', M.lx, M.ly);
+    { const lw0 = x.measureText('Drawn by code').width; x.fillStyle = C.slate; x.font = font(24 * s, 500); x.fillText('an example', M.lx + lw0 + 16 * s, M.ly); } // the edit shown is illustrative
     // The screen: a half battery (from the beat before) and the words, the changing word alone on its line.
     x.fillStyle = C.ground; x.fillRect(S.x, S.y, S.w, S.h);
     const bx = S.x + 32 * s, bw = M.bw, bh = M.bw * 0.57, by = S.y + (S.h - bh) / 2;

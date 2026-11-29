@@ -1,7 +1,7 @@
 // Beat 8 of not-an-ai-video, "People". 0 to 3 s: the small cell that made this film draws itself: one larger amber disc
 // (the owner, who decides) at the centre, six filled ink dots (the agents) round it, spokes and a ring of thin ink lines.
 // 3 to 6.5 s: three open amber rings (people: a different shape, so "human" reads without a figure) drift in from the
-// edge of the frame and take seats in the ring, which widens to make room; each gets one word ("ideas", "voice",
+// edge of the frame and take seats in the ring, which widens to make room; each gets one word ("ideas", "judgement",
 // "review"). 6.5 to 8 s: one more seat opens and stays empty and unlabelled (a dashed ring: not an offer of work), and
 // "Next: people on the team" is written in. No faces, figures, names or initials. render(t) is a pure function of t;
 // the picture is drawn flat on a 2D canvas and shown through WebGL. A lab scene component (see ../harness.js).
@@ -11,7 +11,7 @@ import { C, FONT } from '../notai-style/tokens.js';
 export const meta = {
   id: 'notai-people',
   title: 'People',
-  beat: 'Beat 8: the small cell that made this film (one owner, six agents) draws itself; three people join it as open rings, with the words ideas, voice and review; one more seat opens and stays empty. Next: people on the team.',
+  beat: 'Beat 8: the small cell that made this film (one owner, six agents) draws itself; three people join it as open rings, with the words ideas, judgement and review; one more seat opens and stays empty. Next: people on the team.',
   seconds: 8,
   sources: [
     { title: 'Dinis Cruz, 29 November 2026, quoted in the brief: "we\'re not taking jobs from humans. In fact, we are creating opportunities for humans" (said as an intention)', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/not-an-ai-video/brief.md' },
@@ -25,7 +25,7 @@ const steps = (t, t0) => Math.floor((t - t0) * FPS + 1e-6); // whole 1/12 s step
 // The ring, clockwise from the top: P = a person (with its word), A = an agent, E = the seat left empty.
 const SEATS = [
   { k: 'P', word: 'ideas', i: 0 }, { k: 'A', i: 0 }, { k: 'A', i: 1 }, { k: 'A', i: 2 },
-  { k: 'P', word: 'voice', i: 1 }, { k: 'A', i: 3 }, { k: 'P', word: 'review', i: 2 },
+  { k: 'P', word: 'judgement', i: 1 }, { k: 'A', i: 3 }, { k: 'P', word: 'review', i: 2 },
   { k: 'A', i: 4 }, { k: 'E' }, { k: 'A', i: 5 },
 ];
 const NS = SEATS.length;
