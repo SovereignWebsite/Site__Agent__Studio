@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "48aa379",
+   "date_utc": "2026-11-29 02:18",
+   "what": "lab: social-release, the iPad, the SG/Send release and the vault",
+   "detail": "Built by a scene-smith sub-agent of c.productions-social; three rounds."
+  },
+  {
    "commit": "75915c0",
    "date_utc": "2026-11-29 02:12",
    "what": "social-posting: production entry and v0.1 scenes, voiced (88 s)",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 18:01",
    "what": "How we refresh a session v0.8: the lessons are spoken as they appear",
    "detail": "Dinis Cruz, 28 Nov 2026: in the 'copy this' scene the voice ran ahead of the picture and then left a gap of about\ntwo seconds. The three lessons were spoken in about four seconds while the picture shows them two seconds apart\nover seven. Each is now voiced on its own and placed under its picture (0.3, 2.4 and 4.5 s); the scene is 7 s."
-  },
-  {
-   "commit": "95099bd",
-   "date_utc": "2026-11-28 17:56",
-   "what": "c.productions: now.md records that vault keys may be asked back from the maestro, sealed",
-   "detail": ""
   }
  ]
 }
