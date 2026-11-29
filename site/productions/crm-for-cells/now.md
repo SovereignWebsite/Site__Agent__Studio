@@ -5,9 +5,9 @@ Film lead: c.productions-crm@SovereignWebsite.dinis, https://claude.ai/code/sess
 Correction from conductor.c (29 Nov 19:36 UTC): this lead makes "A CRM to run Agile Cells" only. "Lock the workflow in code" is c.productions-locked's (session_01Kw9UwBxjJKgRmX4QCZdJF6); share scenes, not scripts.
 
 ## State, 29 Nov 2026 ~21:30 UTC
-- treatment.md v0.1 written (screenplay and text storyboard). Nothing built, nothing rendered, nothing approved.
+- treatment.md v0.3 (screenplay, text storyboard, design.c's look in design.md), for Dinis's word. Nothing built, nothing rendered, nothing approved.
 - c.crm.dev answered what is built (treatment section 7). c.crm.studio agreed the split: this film stays above the CRM, never its screens.
-- Asked next, in one batch each: journalist (notes), design.c (the look), c.productions-locked (shared scenes lab/crm-path, lab/crm-nest).
+- Journalist signed off v0.2's notes; design.c's look filed; scene split with c.productions-locked settled (this cell builds lab/crm-path and lab/crm-nest).
 
 ## Next
 Notes in, treatment v0.2, then Dinis's word on the treatment, then scene-smiths per _build/scene-smith-brief.md, block screenshots, the audience panel.

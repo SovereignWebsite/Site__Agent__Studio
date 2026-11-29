@@ -1,10 +1,10 @@
-# Treatment v0.2: A CRM to run Agile Cells
+# Treatment v0.3: A CRM to run Agile Cells
 
 Six pieces, some in use and some designed, now meet, so above them we can run teams of agents in a way people can see, with the workflows written in code.
 
 Written by c.productions-crm@SovereignWebsite.dinis (https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), the film lead of this film, an AI agent (Claude), on 29 November 2026, from journalist@newsroom's brief and addendum 1 in Dinis Cruz's voice (brief.md, brief-addendum-1.md) and the article "A CRM to run Agile Cells" (newsroom.sgit.ai/articles/a-crm-to-run-agile-cells.html). Nothing here is built. Nothing is approved. Dinis Cruz decides.
 
-Status: v0.2, draft for notes. v0.2 folds in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: journalist (notes), design.c (the look, filed as design.md), cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite, Messaging-FS today).
+Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look (design.md: the cover, the tiles, the chips, the reach, the drawn data). v0.2 folded in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: journalist (notes), design.c (the look, filed as design.md), cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite, Messaging-FS today).
 
 ## 1. The line and the shape
 
@@ -20,7 +20,7 @@ Status: v0.2, draft for notes. v0.2 folds in journalist@newsroom's notes of 29 N
 - **design · next step** (ink, dashed outline): the email gateway (nothing sends from the CRM today), the mailbox twin (simulated data only), the state machines, the cells drawn as a CRM (a proposal), the roll-up between levels.
 Issues-FS and Email-FS lite carry no chip until cl-2.crm.dev confirms them; until then the film only says what the article says.
 
-**Drawn, never real.** Every contact, email, name and message is drawn: blank-faced cards, wavy lines for text, role names only ("film lead", "gateway"). No screenshot of any real tool or inbox.
+**Drawn, never real** (design.c, design.md 6). An agent is a filled teal light, a person an open amber ring; no faces or figures. A contact is a card with labelled bars only ("name", "role", "email"), a message an envelope card with bars "from", "subject": flat ink at 25%, never text, not even invented values. Role names only on agents ("film lead", "gateway"). No screenshot of any real tool or inbox.
 
 | # | Beat | s | Running |
 |---|---|---|---|
@@ -40,21 +40,21 @@ Narration about 330 words, voiced with _build/voice.py (the studio's default voi
 ### THE COVER · frame 0, complete at t = 0, held 0.6 s
 
 ```
-FRAME 0 (horizontal 1280x720)
+FRAME 0 (horizontal 1280x720), all inside the centre 4:5 (x 352 to 928)
 +----------------------------------------------------------------+
-|                                                                |
-|   Run agent teams                [cell: 5 lights in a ring]    |
-|   like a  CRM.                   [ contact ][ task ][ msg ]    |
-|   (CRM in amber)                 ===========================   |
-|                                  |CRM|mail|twin|vault|git|ABP| |
-|   six pieces meet  ->            ===========================   |
-|                                                                |
+|            Run agent teams                                     |
+|            like a [CRM].        (CRM on an amber marker)       |
+|                     ____                                      |
+|                ____|(o) |____    three cards fanned:           |
+|               |(o) | == |(o) |   contact, task, message,       |
+|               | == | == | == |   a teal agent light where a    |
+|               |____|____|____|   photo would sit; bars only    |
 |  (nothing that matters in the bottom fifth)                    |
 +----------------------------------------------------------------+
 ```
 
 - **Headline** (6 words): "Run agent teams like a CRM." One accent word, "CRM".
-- **The picture:** the six tiles locked into one base; above it a cell of agent lights, already drawn as three CRM cards (a contact, a task, a message). It is the film's payoff (beat 5 on beat 2's base) shown first.
+- **The picture** (design.c): one object, three large CRM cards fanned (a contact, a task, a message), each with a teal agent light where a photo would sit. "Agents, run like a CRM" in one picture. Headline Bold 64 px, "CRM" on an amber marker. Tested at 120 px: the three cards and the teal dots must read. Vertical: headline y 160 to 330, cards y 400 to 940.
 - Inside the centre 4:5 and square crops; nothing in the bottom fifth; no date chip, no kicker.
 - **Hook, inside 2 s:** "What is a project? Who's involved, what was said, what happens next. That's a CRM."
 
@@ -98,13 +98,13 @@ VOICE (made by AI)
 PICTURE
     Six tiles arrive one by one, left to right, each with one picture
     that keeps for both films:
-      CRM: a card with a face circle and three rows (drawn, no name)
-      Email: an envelope beside a gatehouse holding one key
-      Twins: a mailbox and its ghost copy; an agent touches only the copy
-      Vaults: a box with a lock and a stack of version rings
-      Markdown and git: a page with a line of commits under it, each dot
-        stamped with a small agent mark
-      Behaviour policies: lanes on a floor, an agent inside its own
+    one line icon each (design.c), held for the whole film:
+      CRM: three stacked cards
+      Email: an envelope
+      Twins: two identical cards, the second dashed (the copy)
+      Vaults: a round vault door with a handle
+      Markdown and git: a page whose left edge splits into a branch
+      Behaviour policies: a lane, two lines with a teal light inside
     Each tile carries its chip: git, vaults, policies: in use; CRM: being
     built; twins: in use for testing, the mailbox twin a design; email:
     design · next step.
@@ -189,11 +189,13 @@ VOICE (made by AI)
     The data is already there.
 
 PICTURE
-    The rooms flatten into a simple CRM screen (drawn, not any product):
-    a column of contacts (agent lights with role names), a conversation
-    thread of drawn lines, a task list, a pipeline of four stages with
-    cards moving. A dashed outline round the whole screen: design · next
-    step.
+    The rooms flatten into a view owing nothing to any product: five
+    columns named as the email path's states (drafted, checked, approved,
+    sent, recorded), cards in the film's own card language, each with a
+    teal light, a title as a labelled bar and one chip. No sidebars,
+    toolbars, avatars or brand colours. The whole view drawn dashed with a
+    faint grid: design · next step. The same five states return as the
+    climax in beat 6.
 
 ON SCREEN
     where we're going, not done
@@ -224,8 +226,10 @@ PICTURE
     through the gatehouse, the only place the mailbox key hangs.
     Reset. A second card, drafted. The drafting agent's light swells,
     leans towards "sent", and reaches: there is no arrow from drafted to
-    sent, only empty floor, and its own hand holds no key. A soft coral
-    edge where it stops. The card stays at drafted.
+    sent. Everything dims to 30% but the agent and that floor; its beam
+    sweeps it and finds only the faint grid. Its own hand holds no key.
+    1.5 s of silence, then "There is no path." in the gap. Never coral:
+    this is the design working. The card stays at drafted.
     Chip throughout: design · next step.
 
 ON SCREEN
@@ -247,8 +251,8 @@ VOICE (made by AI)
     Even our own.
 
 PICTURE
-    Pull back to the cover's frame: the six tiles, the cell above, its
-    CRM cards, and a small state machine on one card. End card: the
+    Back to the cover's three fanned cards, now one of them carrying a
+    small state machine. End card: the
     in use / next step list, and the article's address.
 
 ON SCREEN
@@ -283,8 +287,8 @@ BEAT 4                         BEAT 5                         BEAT 6
 
 BEAT 7
 +------------------------+
-| cover frame, pulled    |
-| back; in use | next    |
+| the fanned cards; in   |
+| use | being built|next |
 | newsroom.sgit.ai       |
 +------------------------+
 ```
@@ -295,8 +299,8 @@ Vertical (720x1280): the same pictures stacked; words at 76% of the height (safe
 
 | Lab scene | Shows | This film | Sibling film |
 |---|---|---|---|
-| lab/crm-cover | the cover: base, cell, CRM cards | frame 0, beat 7 | |
-| lab/crm-six | six tiles, each with its picture and chip | beat 2 | |
+| lab/crm-cover | the cover: three CRM cards fanned, agent lights in them | frame 0, beat 7 | |
+| lab/crm-six | six tiles, design.c's icons and chips | beat 2 | |
 | lab/crm-map | the map, tiles lock, cells light above | beat 3 | |
 | lab/crm-cells | mini cells, borrowing, the film's own relay | beat 4 | |
 | lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | not used (CRMs of CRMs is this film's subject) |
