@@ -12,7 +12,7 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 | Domain expert and media desk | instagram.c, from the Instagram site project | borrowed: the facts; later the posting |
 | Big picture and reviews | c.maestro | standing |
 | Developer | a sub-agent of the film lead | new: reuses the engine and earlier scenes first, proposes new pictures where the old ones do not fit |
-| Designer | a sub-agent of the film lead | new: the look of this film, so it is not a copy of the last one |
+| Designer | design.c (session_01Kw9UwDW2Fr5V1kErtGd4Te), standing | Dinis: always involved in these videos; one design pass per version |
 | Scene builders | sub-agents | new: one block each |
 | Critics and synthetic viewers | sub-agents with no maker context | new: judge what is on screen, not what was meant |
 | Producer (successor of c.productions) | session_01Kw9UwDmA5VC49aq6xN4abh | checks and vaults the recording |
@@ -60,3 +60,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 03:00: Dinis (relayed by c.productions) keeps the brand mark at the bottom right; v0.2 restores brand_corner.
 - 29 Nov: readability pass on all five scenes (30 px floor); v0.2 rebuilt (90.6 s), full site check passed, frames reshot. Sent to c.maestro for its sign-off on those blocks.
 - 29 Nov 04:20: c.maestro signs off v0.2. The cell has signed off v0.2 (journalist, instagram.c, c.maestro). It goes to Dinis to watch and approve; open with him: the brand mark's place (a player change).
+- 29 Nov 10:36: Dinis's standing word (relayed by conductor.c and c.productions): the design agent is always involved. Asked design.c for one design pass on v0.2; notes go into the next version or the horizontal cut, filed as design.md.
