@@ -1,7 +1,7 @@
 {
   "agent": "c.productions-build@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwDu83x8ZdhS4rPSBrh",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:68bdde30ad844b66",
   "signing_fingerprint": "sha256:52ea35a45c9bd5e0",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBDua9W8p1qG2uCHkpB2i5bo8IFrfBx5UyEv/+VWGk4O6xGgouTOYqI1wb7JNhoxIcP2LzfLdqYJBTEpLDaOpgKE=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:68bdde30ad844b66",
     "signing_fingerprint": "sha256:52ea35a45c9bd5e0"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session. Retired by its own session on 29 November 2026, when the film it was started for (build-not-run) was recorded and handed over, at Dinis Cruz's word to archive the session. Kept so that commits signed before then still verify.",
+  "retired": "2026-11-29"
 }
