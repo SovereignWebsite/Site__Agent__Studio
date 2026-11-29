@@ -290,6 +290,11 @@
    "id": "newsreel-weather",
    "title": "Newsreel: the weather (mock-up 2)",
    "beat": "Setting B for PrompTugal.news: a hologram presenter, a real map of Portugal rising from the floor, IPMA figures with their read times, and the London check skipped because its data is stale."
+  },
+  {
+   "id": "newsreel-overnight",
+   "title": "Newsreel: overnight (mock-up 3)",
+   "beat": "Setting C, the teletext room: a personal overnight brief from public files only, 140 commits in the night and 8 decisions that wait on the owner, every page with its source."
   }
  ]
 }
