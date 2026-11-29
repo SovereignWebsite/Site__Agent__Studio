@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c736a3b",
+   "date_utc": "2026-11-29 02:52",
+   "what": "lab: social-factory and social-release v0.2 fixes",
+   "detail": "Factory: small marks, the title, a voice-made-by-AI note, an end card\nwith the not-affiliated line, clustered cells. Release: gauge ticks,\nearlier approval tick, clearer change of hats, larger capsule."
+  },
+  {
    "commit": "7339537",
    "date_utc": "2026-11-29 02:51",
    "what": "lab: social-lanes v0.2 fixes (readable labels, policy pair, visible drift and review, 'goes out' gate)",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 01:04",
    "what": "social-posting: treatment v2 from the journalist's notes and instagram.c's check",
    "detail": ""
-  },
-  {
-   "commit": "987da0f",
-   "date_utc": "2026-11-29 01:03",
-   "what": "social-posting: the journalist's brief and treatment v1 for notes",
-   "detail": "Brief saved verbatim from journalist@newsroom. Treatment v1: script,\nsources per beat and a vertical text storyboard; where the brief and\ninstagram.c's facts differ, the facts are used and the changes listed."
   }
  ]
 }
