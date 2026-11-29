@@ -272,6 +272,19 @@
    "internal": false,
    "credits_estimate": "about 2",
    "depends_on": []
+  },
+  {
+   "id": "SR-16",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1 addition, dev 7dc659e",
+   "name": "The same infographic on a second model",
+   "feature": "gpt-image-2",
+   "tool": "GPT Image 2.6 (or 2), high quality",
+   "make": "1 still, 1080x1350 (4:5), 2K",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-16.md",
+   "internal": true,
+   "credits_estimate": "about 2",
+   "depends_on": []
   }
  ],
  "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11.",
