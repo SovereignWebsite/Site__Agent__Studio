@@ -280,6 +280,11 @@
    "id": "newsreel-desk",
    "title": "Newsreel: the desk (mock-up 1)",
    "beat": "Setting A for PrompTugal.news: the open and story 1 in a 24-hour news studio, a synthetic presenter, every line sourced."
+  },
+  {
+   "id": "dd-cover",
+   "title": "The cover: one page, two worlds",
+   "beat": "dev-debriefs film-01 cover: frame 0 shows the payoff, one page with one door to real AWS or a synthetic twin, a call stopped before it leaks."
   }
  ]
 }

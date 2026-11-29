@@ -1,0 +1,76 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "dev-debriefs/film-01",
+ "version": "v0.3",
+ "digest": "91c9027830286c11137c9f4d4dd2c0d467aa069cce4307679487cf29eb25c7b1",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/scenes.json",
+   "sha256": "3a6cf92f5312d7416734c974db44bf2001c4aa00ccdd466994777c282a82635b"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/01-cover.mp3",
+   "sha256": "88551a62902f1a61ce6d7fbba2b43d851ddc758311b01ea6e47c86dfde925cee"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/02-one-page.mp3",
+   "sha256": "08cf1f9d97d8f955bc9b8aae594d6aa072d1e4d337e73be6d99f8b6fe39135d2"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/03-sign-in.mp3",
+   "sha256": "788d1b89d5b4ebf2e0812cc192dd982a0cfb5826e66077fc9f913e9f5752f49a"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/04-signing.mp3",
+   "sha256": "65bc2ec3a1465016688c79fafd247ea0c75059712022bc6d232781794077e197"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/05-two-worlds.mp3",
+   "sha256": "4fe6cd4e61c4571827f07a5c4fd8ab15131a1aa858fd9f62a16af4898722531e"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/06-plans.mp3",
+   "sha256": "2809a2dab80d92b0795a19823e74ad640aef1438b6ec0b7cddf33b9c712b0c1a"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/07-today.mp3",
+   "sha256": "7d44966046a7de1a6e5af41141d80767b7d04b62d27bc45e5ec6fe7900412cc3"
+  },
+  {
+   "path": "dev-debriefs/film-01/v0.3/audio/08-close.mp3",
+   "sha256": "cd9044f4e65c2b4c48a21ccbf922fb602fb58162059be479eefebf448ad4c058"
+  },
+  {
+   "path": "lab/dd-cover/scene.js",
+   "sha256": "129bd44434cb452044f0eac934211edf6ab297975ad75529c3a55c0854d477e2"
+  },
+  {
+   "path": "lab/dd-door/scene.js",
+   "sha256": "4c6d0de83be0513c3d3fd540be11038b368a6c4e5407d4f90ccd3f62baf8bfc1"
+  },
+  {
+   "path": "lab/dd-plan-diff/scene.js",
+   "sha256": "c93f945e9700e47027a0e4c3c04115ec8587a15eaec7ad1be33d508b290ac211"
+  },
+  {
+   "path": "lab/dd-signed-request/scene.js",
+   "sha256": "17a7ec0a1b911a841e78601a2d6fed4dd78f9eabdd39d96de176030d8a43b58a"
+  },
+  {
+   "path": "lab/dd-token-gate/scene.js",
+   "sha256": "d87eddb6fdd52de52b12d49c079f22aa224d17a9343115ea7dd6bf4efa8a42b9"
+  },
+  {
+   "path": "lab/dd-world/scene.js",
+   "sha256": "5013041a1b8687cd96aed74f462ac8c95a205ffde2437eda6c237dd9bd496414"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}
