@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "768b154",
+   "date_utc": "2026-11-29 00:55",
+   "what": "Plan: a film cell on how we post to social media",
+   "detail": "Dinis Cruz, 29 Nov 2026: wire up a cell for a film about our social media posting, bringing in existing\nsessions (the newsroom journalist, c.maestro) and asking which roles a cell always has and which it\nborrows. The plan sets out new, standing and borrowed roles, how to use costly long-running sessions\nsparingly, the rounds, and the start prompt for conductor.c."
+  },
+  {
    "commit": "0d1aa19",
    "date_utc": "2026-11-29 00:48",
    "what": "Rebuild: changes.json after the rebase",
@@ -290,78 +296,6 @@
    "date_utc": "2026-11-28 17:04",
    "what": "Agile Cells: Dinis's feedback recorded; v0.5 script and voice (not yet listed)",
    "detail": "production.json carries Dinis Cruz's words of 28 Nov on v0.3 and v0.4 (shown on the\nproduction page; the public source for the new opening's proposition). v0.5:\nan opening that states the proposition, the proof as the punchline (\"here is Agile\nworking\"), a closing that consolidates; 62.7 s. Its two new lab scenes are still\nbeing built, so v0.5 is not in production.json yet."
-  },
-  {
-   "commit": "3fde327",
-   "date_utc": "2026-11-28 16:59",
-   "what": "Words on screen: never more than two lines at a time",
-   "detail": "Dinis Cruz, 28 Nov 2026, on his iPad: the caption of a long sentence ran over the picture. The player now shows\na long sentence two lines at a time, the pair that holds the word being said. player.js changed: self-check\nreviews re-signed."
-  },
-  {
-   "commit": "393be0a",
-   "date_utc": "2026-11-28 16:58",
-   "what": "Agile Cells v0.4: Dinis's answers on v0.3 (53 s)",
-   "detail": "Dinis Cruz, 28 Nov (relayed by c.productions): keep the Manifesto scene, the\naudience knows Agile; the five vertical cells out for now; a web address on the end\ncard; the AI label at the end only. The end card says sovereignwebsite.org: he said\nsovereignweb.org, which served only an error page on 28 Nov 16:56 UTC; c.productions\nis telling him. One viewer round in v0.4/notes. All four checks pass. Not signed."
-  },
-  {
-   "commit": "3494112",
-   "date_utc": "2026-11-28 16:49",
-   "what": "Productions: pages rebuilt after rebasing on the Agile Cells helper's commits",
-   "detail": ""
-  },
-  {
-   "commit": "266d2e6",
-   "date_utc": "2026-11-28 16:47",
-   "what": "Critic's rubric: the AI label may sit on the closing scene only, as the owner chose",
-   "detail": ""
-  },
-  {
-   "commit": "d5f23a8",
-   "date_utc": "2026-11-28 16:46",
-   "what": "How we refresh a session v0.8: saving tokens is a side effect; this is how we scale",
-   "detail": "From Dinis Cruz's notes on v0.7, 28 Nov 2026. lab/refresh-cell, second round by its scene-smith (24 s): each\nagent's model is tagged (Fable, Opus, Gemini, GPT, Mistral) across two accounts; then everything fades, the\nfiles stream into a library labelled as the repository, the source of truth, beside a small vault for big\nencrypted files, and the film ends on 'This is how we scale.' The closing voice says that saving tokens is a\nside effect and scale is the gain. About 125 seconds. cell.json records the run; frames are in the media vault."
-  },
-  {
-   "commit": "d1c39bf",
-   "date_utc": "2026-11-28 16:44",
-   "what": "Agile Cells v0.3: the proof opens on the film the cell made (61 s)",
-   "detail": "From the synthetic viewers of v0.2, who all asked to see a cell make something\nreal: a new scene shows How we refresh a session as live cards of its own scenes\n(lab/refresh-trailer, reused), \"seven versions in one day\", then the cell. Third\nviewer round in v0.3/notes: the agile veteran now finishes; the Manifesto scene\nstill loses the three viewers outside Agile, which is for Dinis to decide.\nAll four checks pass. Not signed; nothing published."
-  },
-  {
-   "commit": "289b134",
-   "date_utc": "2026-11-28 16:40",
-   "what": "Agile Cells v0.2: 57 seconds, after a critic and five synthetic viewers of v0.1",
-   "detail": "- v0.1/notes: the critic (all points 1 of 2; overclaims named) and five synthetic\n  viewers through OpenRouter (all would stop, none would finish; most left in the\n  17-second Manifesto scene).\n- v0.2: 79 s cut to 57 s. The four values shown exactly, the first one spoken; the\n  question merged into the cell; no \"then we closed it\" or \"archived\" as past fact,\n  the proof says what the team page says; one line of words per scene; the\n  verticals softened to \"a cell for one job\"; the end on the five cells.\n- v0.2/notes: the same viewers stay longer (three to 17-28 s) and all ask for one\n  concrete deliverable being made. Storyboard thumbnails in v0.2/board.\nAll four checks pass. Not signed; nothing published."
-  },
-  {
-   "commit": "6c26148",
-   "date_utc": "2026-11-28 16:40",
-   "what": "How we refresh a session v0.8: the scene list and voice for the new ending, not yet listed",
-   "detail": "The closing narration says saving tokens is a side effect and scale is the gain, and ends on 'This is how we\nscale.' The extended agile cell scene it plays is still being built, so the version has no page yet."
-  },
-  {
-   "commit": "16fcbdb",
-   "date_utc": "2026-11-28 16:38",
-   "what": "How we refresh a session v0.7: the logo in the corner, the AI label only at the end",
-   "detail": "From Dinis Cruz's look at v0.7 on his iPad, 28 Nov 2026: the logo clashed with the top of the picture and the\nlabel sat on every frame. The player can put the brand in the bottom right corner (brand_corner); the chapter\nline then sits at the very top; on the last scene the label rises clear of the logo. v0.7 uses both, and\nlabel_end_only. player.js changed: self-check reviews re-signed."
-  },
-  {
-   "commit": "67cc9f2",
-   "date_utc": "2026-11-28 16:31",
-   "what": "Agile Cells v0.1: registered and built (eight scenes, 78.5 s, vertical)",
-   "detail": "- lab/cells-grow: four rounds by a scene-smith. Four lines of the Manifesto become\n  one cell; a person and agents join; roles, rules and work bud out as files; it\n  grows to 10, 20, 30, 50 roles as an org chart and folds onto a shelf.\n- Registered, append only, under conductor.c's claim (work/conductor.c 58beaa8),\n  delegated by c.productions: agile-cells in productions.json, the two scenes in\n  lab/scenes.json, runs 20 and 21 in cell.json. index.html and changes.json are\n  rebuilt by build.py. All four checks pass.\nNot yet seen by critics or test viewers; not for the owner yet."
-  },
-  {
-   "commit": "6c1b8a5",
-   "date_utc": "2026-11-28 16:22",
-   "what": "Agile Cells film: lab/cells-verticals, four rounds by a scene-smith",
-   "detail": "One cell buds into five teams (social media, website, CRM, design, agent behaviour\npolicy), each arranged differently, then all five breathe together. Portrait first,\nlandscape as a row. Looked at by the lead; the held ending is still close to a list."
-  },
-  {
-   "commit": "1246e1e",
-   "date_utc": "2026-11-28 16:18",
-   "what": "Agile Cells film: lab/cells-verticals, work in progress",
-   "detail": "A scene-smith's first draft, saved so nothing lives only in the session. Not yet\nlooked at by the lead and not registered in lab/scenes.json."
   }
  ]
 }
