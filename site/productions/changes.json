@@ -4,21 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
-<<<<<<< HEAD
-=======
-   "commit": "9f345e7",
+   "commit": "a4fb643",
+   "date_utc": "2026-11-29 13:41",
+   "what": "productions: rebuild after rebase",
+   "detail": ""
+  },
+  {
+   "commit": "b41f9af",
    "date_utc": "2026-11-29 13:33",
    "what": "newsreel: reviews of mock-up 3",
    "detail": ""
   },
   {
-   "commit": "f51560c",
+   "commit": "afadfc0",
    "date_utc": "2026-11-29 13:32",
    "what": "newsreel: now.md after v0.1",
    "detail": ""
   },
   {
->>>>>>> d999e9f (newsreel v0.2: the overnight brief reworked from its review round (journalist's lines and voice line, design.c's six notes))
+   "commit": "4d8b4de",
+   "date_utc": "2026-11-29 13:32",
+   "what": "pipeline: newsreel v0.1 at the top of waiting on Dinis",
+   "detail": ""
+  },
+  {
    "commit": "466e8c3",
    "date_utc": "2026-11-29 13:32",
    "what": "productions: rebuild after rebase (change list)",
@@ -353,33 +362,6 @@
    "date_utc": "2026-11-29 12:43",
    "what": "Higgsfield showreel v0.4: the cover rule, frame 0 is the payoff",
    "detail": "Dinis Cruz's cover rule (relayed by c.productions, guides/how-to-brief-\na-film.md): a cover block first, the wall's final state held still (every\nresult, \"Stills: yes. Clips: not yet.\", the cost line), complete at t = 0;\nthe voice's first sentence is the hook."
-  },
-  {
-   "commit": "c6e4f18",
-   "date_utc": "2026-11-29 12:42",
-   "what": "guides: the cover rule, the point in the first frame and the first two seconds",
-   "detail": "Dinis Cruz, 29 Nov: every film's still and first two seconds must show why\nsomeone would want to watch it."
-  },
-  {
-   "commit": "9fee438",
-   "date_utc": "2026-11-29 12:42",
-   "what": "Higgsfield showreel v0.4: source notes name the trial and batch 1 apart",
-   "detail": "As higgsfield.c set out: trial 46.5, batch 1 279.97, retest 80."
-<<<<<<< HEAD
-  },
-  {
-   "commit": "f556b7d",
-   "date_utc": "2026-11-29 12:41",
-   "what": "Productions: SR-02, SR-03 and SR-16 may be shown publicly",
-   "detail": "Dinis Cruz, in c.productions-higgsfield's session on 29 Nov 2026 (relayed), allowed the two\ninfographics and the titled poster to be shown publicly in the showreel, labelled as made by AI;\nSR-09 stays internal. Under conductor.c's standing claim."
-  },
-  {
-   "commit": "fcbb7c2",
-   "date_utc": "2026-11-29 12:41",
-   "what": "Higgsfield showreel v0.4: SR-07 and SR-17 results in the wall, script, map",
-   "detail": "From higgsfield.c's ledger (fa26cb9): SR-07 ran and is not usable (89.70\ncredits), so the wall's Camera move tile now shows it; batch 1 reads 18\nback, 11 usable, 326 credits. SR-17, the fair retest from the good plate,\nis usable at 80 credits: a new block beside the still moved by code.\nClip sheets for both (under 500 KB). Lab list entries for the v0.4 scenes."
-=======
->>>>>>> d999e9f (newsreel v0.2: the overnight brief reworked from its review round (journalist's lines and voice line, design.c's six notes))
   }
  ]
 }
