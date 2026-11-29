@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "28aaa48",
+   "date_utc": "2026-11-29 17:24",
+   "what": "ssc-folk-heritage v0.3: built, 30 review frames",
+   "detail": ""
+  },
+  {
    "commit": "9396014",
    "date_utc": "2026-11-29 17:21",
    "what": "lab/ssc-bena: v0.3 round (26 px capitals, 'the Mul: lead singer', pill band kept dark)",
@@ -355,12 +361,6 @@
    "commit": "786abad",
    "date_utc": "2026-11-29 12:51",
    "what": "lab/newsreel-desk: round 2 work in progress (branch only; dev keeps round 1)",
-   "detail": ""
-  },
-  {
-   "commit": "2ff6b2b",
-   "date_utc": "2026-11-29 12:46",
-   "what": "newsreel: chronicle",
    "detail": ""
   }
  ]
