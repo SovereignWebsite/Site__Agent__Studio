@@ -10,13 +10,13 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is 
 
 **Tone:** present tense, "this is how we roll right now". Plain, confident, no journey, no hype.
 
-**Length:** about 85 s, at most 90. Vertical first with safe_area on, then horizontal.
+**Length:** about 82 s, at most 90. Vertical first with safe_area on, then horizontal.
 
 | # | Block | s | What it shows |
 |---|---|---|---|
 | 1 | The factory | 0 to 7 | our studio at work: many small cells, lights and shelves of files |
 | 2 | One cell | 7 to 12 | the camera finds one cell; three small platform icons light at its edge |
-| 3 | The table | 12 to 21 | the cell gathers: Dinis, the producer agent, the posting agent, agents from other projects |
+| 3 | The table | 12 to 21 | the cell gathers: Dinis, the producer agent, the maestro, the conductor; the journalist and the posting agent arrive from other projects |
 | 4 | Approved and drawn | 21 to 29 | the exact version approved; drawn on the iPad, recorded |
 | 5 | Checked and sealed | 29 to 35 | the producer agent checks and vaults it with its hash |
 | 6 | The gate | 35 to 42 | the posting agent: hash matches; the tool refuses what is missing |
@@ -341,6 +341,6 @@ Each block is reviewed as 7 to 10 screenshots by the cell before the next round 
 
 ## 5. Questions for Dinis
 1. "Our little factory": which illustration do you mean? I have taken it as the studio's cells at work (lab/cells-close, lab/build-reuse); say if it is another.
-2. "Agentic cells" in the voice, or "agile cells" as in the Agile Cells film? v5 avoids the term in the voice ("small cells of agents") until you say.
-3. The platform icons: each platform's standard glyph, unaltered and small (instagram.c: allowed for pointing to an account, unverified), with a not-affiliated line in the credits; simple drawn marks of Instagram, LinkedIn and YouTube, small, at the cell's edge and on the phones. Earlier films avoided logos; v5 uses them at your word.
+2. "Agentic cells" in the voice, or "agile cells" as in the Agile Cells film? v5.1 says "agentic cells" once, in block 1, as your direction names the topic; elsewhere just "cell".
+3. The platform icons: each platform's standard mark, unaltered and small, used as a label at the cell's edge and on the phones, with a not-affiliated line in the credits (instagram.c: allowed for pointing to an account, not yet checked against the guideline pages). Earlier films avoided logos; v5 uses them at your word.
 4. Still open from v4: keep the late-pause line (block 8); "approves" not "signs".
