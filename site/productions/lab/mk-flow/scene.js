@@ -42,6 +42,11 @@ const W = {
   signed: ['v0.3: signed off', 'by the cell'],
 };
 const VERS = DATA.versions.map((v) => ({ v: v.v, dur: `${v.seconds} s` }));
+// The notes per round, counted from the cell's record. Round 1 (on v0.1): design.c 12 (DATA.versions, v0.2's "12 design
+// notes"); critic 10, one per scene in film/v0.1/reviews/critic.md; viewers 3, their three changes in film/v0.1/reviews/viewers.md.
+// Round 2 (on v0.2): design.c 5 (DATA.versions, v0.3's "5 design notes"); critic 4 (c.maestro's critic: the AI label, caption
+// breaks, the credits' Sources line, two fact points); viewers 0, as there was no viewers round on v0.2.
+const NOTES = [{ 'design.c': 12, critic: 10, viewers: 3 }, { 'design.c': 5, critic: 4, viewers: 0 }];
 const SCN = ['01-thumb', '02-cover', '03-night', '04-string', '05-troupe', '06-river', '07-sowing', '08-workshop', '09-involved', '10-credits'];
 const PICS = ['03-night-2', '04-string-3', '07-sowing-3'];
 
@@ -237,12 +242,11 @@ export async function create({ canvas, THREE, reduced }) {
   // ---- fixed choices, made once ----
   const sparks = Array.from({ length: 24 }, () => ({ dir: rnd() < 0.5 ? -1 : 1, v: 60 + 160 * rnd(), dy: (rnd() - 0.5) * 16, s: 5 + 6 * rnd() }));
   const crossT = (k) => { const [a, b] = T.drop[k]; return a + (b - a) * 0.52; };
-  // notes: [reviewer, how many] for the rounds on v0.1 and v0.2; design.c's counts are the cell's (12, then 5)
-  const ROUNDS = [[[0, 12], [1, 9], [2, 3]], [[0, 5], [1, 3], [2, 2]]];
+  const ROUNDS = NOTES.map((n) => W.reviewers.map((who, k) => [k, n[who]]));
   const notes = [];
   ROUNDS.forEach((rd, ri) => { const list = []; rd.forEach(([who, n]) => { for (let i = 0; i < n; i++) list.push(who); });
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-    const [a, b] = T.round[ri], st = (b - a - 0.6) / list.length;
+    const [a, b] = T.round[ri], st = (b - a - 0.6) / Math.max(1, list.length);
     list.forEach((who, i) => notes.push({ who, round: ri, tile: Math.floor(rnd() * 30), t0: a + i * st, arc: 40 + 60 * rnd() })); });
   const stack = {}; notes.forEach((n) => { const k = n.round * 100 + n.tile; n.slot = stack[k] = (stack[k] ?? -1) + 1; });
   const flipT = (ri, i) => { const c = i % 10, r = Math.floor(i / 10); return T.flip[ri] + c * 0.075 + r * 0.12; };
@@ -369,7 +373,8 @@ export async function create({ canvas, THREE, reduced }) {
         r.u.uEdge.value.set(...(signK > 0 ? V.silver.map((v, j) => lerp(v, V.green[j], signK)) : V.silver)); r.u.uEdgeI.value = 0.18 + 0.6 * flash + 0.35 * signK; r.u.uFlash.value = 0.25 * flash;
       }
       // the reviewers: three lights with their names
-      W.reviewers.forEach((s, k) => { const [x, y] = revXY(k), a = ss(17.4 + 0.15 * k, 17.9 + 0.15 * k, t) * o3;
+      W.reviewers.forEach((s, k) => { const idle = NOTES[1][s] ? 0 : ss(T.flip[0] + 0.4, T.flip[0] + 1.0, t) * (1 - ss(T.sign - 0.2, T.sign + 0.3, t)); // no notes in round 2: dim
+        const a = ss(17.4 + 0.15 * k, 17.9 + 0.15 * k, t) * o3 * (1 - 0.7 * idle), [x, y] = revXY(k);
         const sending = notes.reduce((m, n) => m + (n.who === k ? Math.exp(-(((t - n.t0) / 0.18) ** 2)) : 0), 0);
         pt(x, y, 54 + 10 * Math.min(1, sending), 4.5, RC[k], (0.85 + 0.5 * Math.min(1, sending)) * a);
         if (port) text(s, x, L.rev.lab, LBL, 600, C.second, a); else text(s, L.rev.lab, y, LBL, 600, C.second, a, 'left');
