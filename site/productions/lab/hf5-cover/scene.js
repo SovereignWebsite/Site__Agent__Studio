@@ -28,7 +28,11 @@ export async function create({ canvas, THREE }) {
   // a square crop from the centre of a picture, with an optional grade (saturation, brightness)
   const square = (c, img, x, y, s, sat = 1, bright = 1) => {
     const k = Math.min(img.width, img.height), sx = (img.width - k) / 2, sy = (img.height - k) / 2;
-    c.save(); c.filter = `saturate(${sat}) brightness(${bright})`; c.drawImage(img, sx, sy, k, k, x, y, s, s); c.restore();
+    c.drawImage(img, sx, sy, k, k, x, y, s, s);
+    if (sat < 1) { // drain colour by painting a grey over it in 'saturation' mode, then darken: works where ctx.filter does not
+      c.save(); c.globalCompositeOperation = 'saturation'; c.globalAlpha = 1 - sat; c.fillStyle = '#808080'; c.fillRect(x, y, s, s); c.restore();
+    }
+    if (bright < 1) { c.save(); c.globalAlpha = 1 - bright; c.fillStyle = '#000000'; c.fillRect(x, y, s, s); c.restore(); }
   };
   const pill = (c, text, x, y, px) => {
     c.font = FONT(px); const pad = px * 0.45, w = c.measureText(text).width + pad * 2, h = px * 1.5;
@@ -43,7 +47,7 @@ export async function create({ canvas, THREE }) {
   };
   const tile = (c, x, y, s, u, kind) => {
     if (kind === 'still') { square(c, still, x, y, s); c.strokeStyle = AMBER; c.lineWidth = 4 * u; c.strokeRect(x + 2 * u, y + 2 * u, s - 4 * u, s - 4 * u); }
-    else square(c, clip, x, y, s, 0.4, 0.8);
+    else square(c, clip, x, y, s, 0.35, 0.75);
     pill(c, kind === 'still' ? 'Image made by AI' : 'Video made by AI', x + 14 * u, y + s - 14 * u, 30 * u);
     c.font = FONT(40 * u, 600); c.fillStyle = 'rgba(255,255,255,0.8)'; c.textAlign = 'center'; c.textBaseline = 'top';
     c.fillText(kind === 'still' ? 'Still: 1.5 credits' : 'Clip: 14 credits', x + s / 2, y + s + 22 * u); c.textAlign = 'left';
@@ -57,9 +61,10 @@ export async function create({ canvas, THREE }) {
       headline(c, w / 2, 560 * u * (h / w) / (1920 / 1080), 128 * u);
       tile(c, x0, top, s, u, 'still'); tile(c, x0 + s + gap, top, s, u, 'clip');
     } else { // landscape: the same parts, headline above two squares
-      const u = h / 1080, s = 440 * u, gap = 40 * u, x0 = (w - 2 * s - gap) / 2;
-      headline(c, w / 2, 200 * u, 104 * u);
-      tile(c, x0, 330 * u, s, u, 'still'); tile(c, x0 + s + gap, 330 * u, s, u, 'clip');
+      // design.c's note: group lower, 24 px under the headline, images inside x 352 to 928 (the 4:5 centre) at 1280 wide
+      const u = h / 1080, s = 400 * u, gap = 32 * u, x0 = (w - 2 * s - gap) / 2;
+      headline(c, w / 2, 260 * u, 104 * u);
+      tile(c, x0, 425 * u, s, u, 'still'); tile(c, x0 + s + gap, 425 * u, s, u, 'clip');
     }
     tex.needsUpdate = true;
   };
