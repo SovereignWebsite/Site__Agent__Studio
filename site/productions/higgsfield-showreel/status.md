@@ -5,12 +5,12 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 ## Where it stands (29 Nov 2026)
 1. Key published: site/keys/c.productions-higgsfield.json (dev 0d4c6c1).
 2. Capability map: features.json, 23 entries from Higgsfield's own pages read today (Models & Routing help article, pricing.md, llms.txt, changelog), each cited. Credits per generation are not public: they come from the app, through spend.json.
-3. Batch 1: 15 briefs, briefs/SR-01.md to SR-15.md, listed in batch-1.json. Sent to higgsfield.c for the queue. Nothing generated yet.
+3. Batch 1: 15 briefs, briefs/SR-01.md to SR-15.md, listed in batch-1.json. Checked by higgsfield.c (02:32 UTC): SR-01 to SR-15 go into requests.json once conductor.c confirms its claim, except SR-09 (fictional presenter), held while higgsfield.c asks Dinis in its own session; when it runs, any viewing copy carries "Made by AI, not a real person" in every frame. SR-13 goes ahead, internal. Nothing generated yet.
 4. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
 
 ## Open with Dinis
 - Gemini comparison: OPENROUTER_API_KEY is present in this session's environment, but CLAUDE.md gives no agent here leave to use an environment token except cl-6.studio's SG/Send exception. Not used. May this cell use it for one infographic test against SR-02?
-- SR-09 (fictional presenter, internal only) and SR-13 (Explainer, internal only): both use features Higgsfield marks as Protected or that speak; confirm he wants them run.
+- SR-09 (fictional presenter, internal only): held by higgsfield.c, which is asking Dinis directly.
 - Already open (briefing section 7): API key for higgsfield.c; presenters in public films; whether the showreel may be published.
 
 ## Who holds which write keys
