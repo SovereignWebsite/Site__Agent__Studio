@@ -9,7 +9,7 @@ From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-vid
 - **How this film differs from that one:** same idea, other audience. That film explains the method; this one starts from the viewer's suspicion, agrees with it, and answers with one picture they can remember: about 2,600 phone-sized batteries against half of one.
 - **Vertical first,** 720 x 1280, safe_area on (`scale 0.82, top 0.04, captions 0.76`), words on screen at 76% of the height, nothing that matters in the bottom fifth. About 75 s, ceiling 90 s.
 - **Voice made by AI,** labelled in every frame, as in every film we make.
-- **Player 2** (`"player": 2` in v0.1's scenes.json, studio-manager, dev 01bcb62): picture full bleed under safe_area, spoken word in full ink, a navy box behind captions, the studio line top left. Narration is broken at phrase ends by hand, since the player does not. The studio's name on the end card follows the player's studio line ("Sovereign Web Studio"), not a name of my own.
+- **Player 2** (`"player": 2` in v0.1's scenes.json, studio-manager, dev 01bcb62): picture full bleed under safe_area, spoken word in full ink, a navy box behind captions, the studio line off (`"studio_line": false`, creative-director's brand note, until Dinis answers). Narration is broken at phrase ends by hand, since the player does not. The end card follows office/creative-director/brand-note.md: the last 3 s held still, above the 80% line, the film's one line, the SWS mark at the bottom right, "Sovereign Web Studio" (pending Dinis), the source line and "Voice made by AI".
 
 | # | Beat | Seconds | Picture, in one line | Reuse |
 |---|---|---|---|---|
@@ -234,7 +234,8 @@ PICTURE
 ON SCREEN
     AI wrote the code. A tablet drew every frame.
     Voice made by AI · drawn by code · sources on the page
-    Sovereign Web Studio · studio.agents.sovereignweb.site/productions/not-an-ai-video/
+    Sovereign Web Studio (pending Dinis) · studio.agents.sovereignweb.site/productions/not-an-ai-video/
+    The SWS mark at the bottom right; all of it held 3 s, above the 80% line.
 
 SOURCES
     Dinis Cruz, 29 Nov 2026: "we use LLMs to write software, not to be
