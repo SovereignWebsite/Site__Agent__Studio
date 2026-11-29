@@ -1,0 +1,109 @@
+{
+  "series": "dev-debriefs",
+  "owner": "Dinis Cruz",
+  "lead": "c.productions-debriefs",
+  "updated": "2026-11-29",
+  "how": "Each block is one lab scene, site/productions/lab/dd-<id>/scene.js, following lab/harness.js, with its parameters read from the scene's query or a small config so a film can reuse it. A film's scenes.json plays slices of blocks. Status: planned, built, reviewed.",
+  "camera": "One world, one continuous camera: wide, zoom in to one thing, back out to the same wide shot that has changed a little. Waiting for design.c's zoom grammar.",
+  "blocks": [
+    {
+      "id": "dd-browser",
+      "name": "browser",
+      "shows": "A browser window floating over the dark map: the page, with a badge slot and a corner label.",
+      "parameters": "label, badge (LIVE|TWIN|none), zoom (0 wide to 1 close), glow",
+      "lab": "lab/dd-browser/scene.js",
+      "used_in": "film-01 beats 1, 7",
+      "status": "planned"
+    },
+    {
+      "id": "dd-aws-ring",
+      "name": "aws-ring",
+      "shows": "AWS as a ring of service doors at the map's edge; each door open, shut (CORS bar) or badged.",
+      "parameters": "services [{name, state: open|shut|twin}], badges on/off, zoom",
+      "lab": "lab/dd-aws-ring/scene.js",
+      "used_in": "film-01 beats 1, 3, 6",
+      "status": "planned"
+    },
+    {
+      "id": "dd-token",
+      "name": "token",
+      "shows": "A card for a token or credential: a title, labelled fields drawn only as placeholder bars, an optional ring timer.",
+      "parameters": "title, fields [labels], timer_seconds, burn (0..1)",
+      "lab": "lab/dd-token/scene.js",
+      "used_in": "film-01 beat 2",
+      "status": "planned"
+    },
+    {
+      "id": "dd-sts-gate",
+      "name": "sts-gate",
+      "shows": "An exchange gate with a two-tumbler lock: a card goes in, another comes out.",
+      "parameters": "gate_label, tumblers [labels], turn (0..1)",
+      "lab": "lab/dd-sts-gate/scene.js",
+      "used_in": "film-01 beat 2",
+      "status": "planned"
+    },
+    {
+      "id": "dd-signed-request",
+      "name": "signed-request",
+      "shows": "A request envelope passing a row of stamps and leaving with a seal.",
+      "parameters": "method, stamps [labels], seal_label, progress",
+      "lab": "lab/dd-signed-request/scene.js",
+      "used_in": "film-01 beat 3",
+      "status": "planned"
+    },
+    {
+      "id": "dd-transport-switch",
+      "name": "transport-switch",
+      "shows": "One door with a railway switch behind it: two tracks, a guard that closes a track and stops unknown calls.",
+      "parameters": "state (aws|twin), show_code (lines lit), guard_hit",
+      "lab": "lab/dd-transport-switch/scene.js",
+      "used_in": "film-01 beat 4",
+      "status": "planned"
+    },
+    {
+      "id": "dd-twin-world",
+      "name": "twin-world",
+      "shows": "A glass copy of the AWS ring inside the browser, always labelled synthetic, with a log that fills by pack.",
+      "parameters": "pack (baseline|attack|surge), fill (0..1)",
+      "lab": "lab/dd-twin-world/scene.js",
+      "used_in": "film-01 beat 4; film-02 if asked",
+      "status": "planned"
+    },
+    {
+      "id": "dd-plan-diff",
+      "name": "plan-diff",
+      "shows": "A split pane Now / After you approve, with red and green lines, Approve, a re-read and a tick.",
+      "parameters": "lines_out, lines_in, phase (show|approve|reread|apply|checked)",
+      "lab": "lab/dd-plan-diff/scene.js",
+      "used_in": "film-01 beat 5",
+      "status": "planned"
+    },
+    {
+      "id": "dd-badge-strip",
+      "name": "badge-strip",
+      "shows": "LIVE / TWIN ONLY badges for a list of services, straight from the fact sheet's section 3.",
+      "parameters": "services [{name, live}], reveal (0..1)",
+      "lab": "lab/dd-badge-strip/scene.js",
+      "used_in": "film-01 beat 6",
+      "status": "planned"
+    },
+    {
+      "id": "dd-roles-keyring",
+      "name": "roles-keyring",
+      "shows": "Two keyrings, read and change.",
+      "parameters": "rings [labels], highlight",
+      "lab": "lab/dd-roles-keyring/scene.js",
+      "used_in": "film-01 beat 6",
+      "status": "planned"
+    },
+    {
+      "id": "dd-end-card",
+      "name": "end-card",
+      "shows": "Closing card: site name, the unofficial and AI-voice notices.",
+      "parameters": "lines",
+      "lab": "lab/dd-end-card/scene.js",
+      "used_in": "film-01 beat 7",
+      "status": "planned"
+    }
+  ]
+}
