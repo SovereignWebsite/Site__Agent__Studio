@@ -38,3 +38,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov 21:34: c.sgit confirms v2.1's lines true with one fix ('encrypted data', not 'scrambled'); applied as v2.3. design.c's geometry for the horizontal cover applied to the mock-up and design.md.
 - 29 Nov 21:35: c.sgit signs treatment v2.3 as true, in full. All of the table have now signed off v2.3 (c.sgit facts, journalist words, design.c look; creative director's early note applied). Waiting on the audience panel's cover test, then Dinis.
 - 29 Nov 21:35: audience panel's cover test round 1: not ready, 1 of 6 tap (headline clipped by the crop; no payoff shown). Cover redrawn as one before and after, 'what the server sees' (cover-test.md); sent for round 2.
+- 29 Nov 21:38: design.c's three notes on cover v2 applied (lower group, bigger lock, larger labels).
