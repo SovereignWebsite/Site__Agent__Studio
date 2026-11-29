@@ -180,6 +180,7 @@ Dinis Cruz, 29 Nov 2026: "within the first 2 seconds, in fact, within the still,
 - **Say the hook in the first two seconds.** The voice's first sentence says what is unique and why it matters; the rest of the film shows how.
 - **Show the payoff first, then explain it.** If the most striking thing is at the end, put a glimpse of it on the cover.
 - **Test it as a still.** Critics and synthetic viewers judge frame 0 alone, at phone size in a grid of other posts: would they tap it? A film is not ready for Dinis until the answer is yes.
+- **The cover must be a frame of the film.** Buffer takes no separate cover image, only a chosen frame of the video (Instagram only), and a live post's cover can be changed only by Dinis in the app. So hold the cover still for at least the first 0.5 s; instagram.c sets the cover offset to it.
 - The model is "How we publish" v0.4: its cover is the whole path, Dinis to Claude to the cells to Buffer to three platforms, with "one yes, three platforms, automatically".
 
 ### What the grid shows (Instagram, 29 Nov 2026)
