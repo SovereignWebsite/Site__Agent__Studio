@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "466e8c3",
+   "date_utc": "2026-11-29 13:32",
+   "what": "productions: rebuild after rebase (change list)",
+   "detail": ""
+  },
+  {
    "commit": "b407ed0",
    "date_utc": "2026-11-29 13:32",
    "what": "newsreel v0.1: the first daily cut (desk, weather, overnight, end card), voiced, for Dinis to watch; added to productions.json",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 12:41",
    "what": "Higgsfield showreel v0.4: SR-07 and SR-17 results in the wall, script, map",
    "detail": "From higgsfield.c's ledger (fa26cb9): SR-07 ran and is not usable (89.70\ncredits), so the wall's Camera move tile now shows it; batch 1 reads 18\nback, 11 usable, 326 credits. SR-17, the fair retest from the good plate,\nis usable at 80 credits: a new block beside the still moved by code.\nClip sheets for both (under 500 KB). Lab list entries for the v0.4 scenes."
-  },
-  {
-   "commit": "0e80f94",
-   "date_utc": "2026-11-29 12:39",
-   "what": "Higgsfield showreel v0.4: scenes.json draft (vertical, results in action)",
-   "detail": "Twelve blocks: a shorter introduction, then each result in action, then\nthe verdict. Vertical with the safe area. Not yet voiced; three new\nscenes being built."
   }
  ]
 }

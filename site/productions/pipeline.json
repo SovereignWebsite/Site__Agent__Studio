@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 12:55 UTC",
+ "updated": "2026-11-29 13:35 UTC",
  "stages": [
   {
    "id": "brief",
@@ -32,6 +32,11 @@
   }
  ],
  "waiting_on_dinis": [
+  {
+   "film": "newsreel",
+   "ask": "Watch v0.1 (68.7 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in newsreel/brief.md: the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it.",
+   "link": "newsreel/v0.1/"
+  },
   {
    "film": "social-posting",
    "ask": "Watch v0.4 (the new cover and hook) and its article; sign the exact version, then record it with Record and send.",
@@ -262,6 +267,21 @@
     "c.maestro",
     "c.motion",
     "design.c"
+   ],
+   "posts": []
+  },
+  "newsreel": {
+   "stage": "review",
+   "lead": "c.newsreel",
+   "cell": [
+    "scene-smiths",
+    "critic",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "journalist@newsroom",
+    "design.c",
+    "c.maestro"
    ],
    "posts": []
   }
