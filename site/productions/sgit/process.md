@@ -34,3 +34,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov: treatment v2: beats 5 and 6 of v1 cut (about 1 min 50 s), end card, design.c's sizes. Asked c.sgit (it departs from its nine beats); length is Dinis's call.
 - 29 Nov 21:30: journalist signs off v1.1 with notes; applied to the surviving beats as v2.1 (one kept back: it would rejoin two S10 rows c.sgit separated). Replaced lines sent to c.sgit before voicing.
 - 29 Nov 21:31: c.sgit: no objection to the cut, on condition of one line naming the private branch; applied as v2.2. Journalist signs off v2 with its notes (already in v2.1).
+- 29 Nov 21:33: cover mock-up stills (film-01/cover-mock/) at design.c's sizes, for the audience panel's cover test.
