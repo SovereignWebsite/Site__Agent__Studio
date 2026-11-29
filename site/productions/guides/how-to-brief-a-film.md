@@ -182,3 +182,14 @@ Dinis Cruz, 29 Nov 2026: "within the first 2 seconds, in fact, within the still,
 - **Test it as a still.** Critics and synthetic viewers judge frame 0 alone, at phone size in a grid of other posts: would they tap it? A film is not ready for Dinis until the answer is yes.
 - The model is "How we publish" v0.4: its cover is the whole path, Dinis to Claude to the cells to Buffer to three platforms, with "one yes, three platforms, automatically".
 
+### What the grid shows (Instagram, 29 Nov 2026)
+Dinis's screenshot of the account's grid: [instagram-grid-2026-11-29.jpg](instagram-grid-2026-11-29.jpg). Six synthetic viewers and a critic judged it the same day ([cover-review-2026-11-29.md](cover-review-2026-11-29.md)). Strongest covers: one huge word ("Signed."), a short headline with one accent word, a number in the headline, a numbered promise, a question. Weakest: small text floating in black (the newest film's cover), blurred stacked screenshots, the important part in the bottom strip, date chips eating the top, titles cut by the grid's crop.
+
+Every cover must pass:
+1. A headline of 7 words or fewer, readable at thumbnail size.
+2. Everything that matters inside the centre 4:5 and square crop.
+3. Nothing that matters in the bottom fifth (the platform's buttons and the view count sit there).
+4. One clear picture, not stacked screenshots or blur.
+5. A payoff the viewer wants (a fix, a number, an answer), not a slogan.
+6. It looks different from the tiles beside it; no repeated text.
+
