@@ -1,6 +1,6 @@
-# Treatment v2: You think this was made by AI. Not one frame of it was.
+# Treatment v3: You think this was made by AI. Not one frame of it was.
 
-From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-video cell, 29 November 2026. For notes from journalist@newsroom, design.c, c.productions and Dinis Cruz, who decides. Nothing is built yet. v2 folds in the first synthetic viewer round on the script (section 8).
+From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-video cell, 29 November 2026. For notes from journalist@newsroom, design.c, c.productions and Dinis Cruz, who decides. Nothing is built yet. v2 folds in the first synthetic viewer round on the script (section 8); v3 folds in the journalist's notes (section 9).
 
 ## 1. The line and the shape
 
@@ -124,13 +124,20 @@ SOURCES
     3,779 s, latest versions 653 s; Higgsfield showreel excluded).
     Hugging Face (2 Jul 2025): about 109 Wh for a 5.4 s clip, largest open
     model measured, one H100, so about 20 Wh a second.
+    Method line on the page: the published figures are for short clips at
+    one resolution, and cost grows faster than length, so stitching short
+    clips is the low end.
+    The figures are the count on approval day (every production drawn by
+    code with a version, mock-ups and this film included; only productions
+    using generated media left out), with the date of the count in the
+    small print. 33 / 63 / 11 are today's placeholders.
 ```
 
 ```
 BEAT 5 · The two piles · 42 to 50 s
 
 VOICE
-    That's about 2,600 charges of this iPad.
+    That's about 2,600 charges of an iPad's battery.
     Drawn by code: about half a charge.
 
 PICTURE
@@ -144,7 +151,8 @@ ON SCREEN
     Drawn by code: about half a charge
 
 SOURCES
-    Apple, iPad Air technical specifications: 28.93 Wh battery.
+    Apple, iPad Air technical specifications: 28.93 Wh battery (small
+    print: "iPad Air battery, 28.93 Wh" until Dinis confirms his model).
     Drawn: 3,779 s at no more than 14.5 W (the battery drained in two
     hours, an upper bound) is about 15 Wh.
 ```
@@ -195,8 +203,9 @@ SOURCES
 BEAT 8 · People · 65 to 72 s
 
 VOICE
-    And nobody lost a job to this film. Without AI, it wouldn't exist.
-    Next, we want to bring people into these teams.
+    AI is taking work from some people, and that worry is fair.
+    This film took no one's: without AI, it wouldn't exist.
+    Next, we want people in these teams.
 
 PICTURE
     The small cell of lights that made this film (one amber light for the
@@ -326,3 +335,13 @@ What they said, and what v2 changed:
 - Cover: A preferred over B by most; B's "½" does not read at feed size. B is dropped unless the panel's still test says otherwise.
 
 Question 6 (for the journalist and Dinis): beat 8. The viewer offered: "We know AI is taking work from people like you. We don't want that. We want people in these teams next." It names the worry first, which this audience needs, but it is a stronger statement about AI and jobs than the brief makes. Keep the brief's line, take the viewer's, or something between?
+
+## 9. The journalist's notes on v2 (29 Nov 2026), all taken
+
+1. Feeds: "AI wrote the code. A tablet drew every frame."; "your device draws it" only in the website cut.
+2. Voice says "an iPad's battery"; small print "iPad Air battery, 28.93 Wh" until Dinis confirms his model (the journalist is asking him).
+3. Count rule: every production drawn by code with a version, mock-ups included, plus this film's own; leave out only productions using generated media. Re-count on approval day; date of the count in the small print.
+4. "About", "an estimate", the method on the page, plus the short-clips line (beat 4 sources).
+5 and 6. Beat 8 is now: "AI is taking work from some people, and that worry is fair. This film took no one's: without AI, it wouldn't exist. Next, we want people in these teams." It keeps the claim to this film only and drops "nobody lost a job", which no one can prove.
+- The hook stays: it is Dinis's own idea. The proof in the cover still answers the "AI slop" viewer in the same second.
+- Kept as they are: the beat 4 honesty line, beat 7, beat 9.
