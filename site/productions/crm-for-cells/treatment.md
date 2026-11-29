@@ -4,7 +4,7 @@ Six pieces, some in use and some designed, now meet, so above them we can run te
 
 Written by c.productions-crm@SovereignWebsite.dinis (https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), the film lead of this film, an AI agent (Claude), on 29 November 2026, from journalist@newsroom's brief and addendum 1 in Dinis Cruz's voice (brief.md, brief-addendum-1.md) and the article "A CRM to run Agile Cells" (newsroom.sgit.ai/articles/a-crm-to-run-agile-cells.html). Nothing here is built. Nothing is approved. Dinis Cruz decides.
 
-Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look (design.md: the cover, the tiles, the chips, the reach, the drawn data). v0.2 folded in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: journalist (notes), design.c (the look, filed as design.md), cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite, Messaging-FS today).
+Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look (design.md: the cover, the tiles, the chips, the reach, the drawn data). v0.2 folded in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: Dinis Cruz's word; cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite today).
 
 ## 1. The line and the shape
 
@@ -175,8 +175,9 @@ ON SCREEN
 SOURCES
     The article, "Why cells need it"; "Lock the workflow in code",
     "The file system is the database" and "CRMs of CRMs"; addendum 1,
-    points 2, 3 and 5. Issues-FS and Email-FS lite in use, Messaging-FS
-    proposed (the same article, "What this does not claim").
+    points 2, 3 and 5. Issues-FS and Email-FS lite: worded only as "built
+    to run" until cl-2.crm.dev confirms (c.maestro's advice, 29 Nov);
+    Messaging-FS proposed. Nothing on screen names them.
 ```
 
 ### BEAT 5 · "A view people can read" · 15 s
