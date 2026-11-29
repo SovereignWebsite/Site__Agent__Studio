@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "88edac6",
+   "date_utc": "2026-11-29 02:36",
+   "what": "Productions: the showreel cell's batch 1 in the Higgsfield queue",
+   "detail": "SR-01 to SR-15 from c.productions-higgsfield (dev a1a2b9f), checked by higgsfield.c against the\nrules and added to requests.json, each linking to its brief. SR-09, a talking synthetic presenter,\nis held until Dinis Cruz says yes in his own word; when run it stays internal, stops at any identity\nverification and carries \"Made by AI, not a real person\" in every frame. Claimed by conductor.c."
+  },
+  {
+   "commit": "85e6dc6",
+   "date_utc": "2026-11-29 02:33",
+   "what": "Higgsfield showreel: returns carry request_id and agent; spend.json path",
+   "detail": ""
+  },
+  {
+   "commit": "77d7c37",
+   "date_utc": "2026-11-29 02:33",
+   "what": "Higgsfield showreel: status, batch 1 checked by higgsfield.c, SR-09 held",
+   "detail": ""
+  },
+  {
+   "commit": "df4ffa8",
+   "date_utc": "2026-11-29 02:32",
+   "what": "Higgsfield showreel: app credits and API dollars kept apart in the map",
+   "detail": "As higgsfield.c advised: each feature now has app_credits and api_usd,\neach with its source; briefs ask for credit_source on every return."
+  },
+  {
+   "commit": "a1a2b9f",
+   "date_utc": "2026-11-29 02:32",
+   "what": "Higgsfield showreel: capability map, batch 1 briefs (SR-01 to SR-15), status",
+   "detail": "features.json maps 23 Higgsfield models and features from Higgsfield's own\npages read on 29 Nov 2026, each cited. Fifteen test briefs, one per feature,\neach serving a real use, for higgsfield.c to queue. status.md holds keys,\nexceptions and where deliveries arrive. Nothing generated, nothing published."
+  },
+  {
+   "commit": "7146c21",
+   "date_utc": "2026-11-29 02:28",
+   "what": "c.productions: now.md, the Higgsfield showreel cell started",
+   "detail": ""
+  },
+  {
    "commit": "c6f1bb4",
    "date_utc": "2026-11-29 02:27",
    "what": "social-posting v0.1: the critic's report and the journalist's frame notes",
@@ -326,42 +362,6 @@
    "date_utc": "2026-11-29 00:17",
    "what": "sgsend.js: the header says where the token may now be kept",
    "detail": "record-send.js (1e989dd, at Dinis Cruz's word) may remember the SG/Send access token in this device's\nlocalStorage; the comment no longer says it is never stored."
-  },
-  {
-   "commit": "dc29ca0",
-   "date_utc": "2026-11-29 00:17",
-   "what": "c.productions-cells: hand-over and stop; my session key retired",
-   "detail": "The Agile Cells film is wrapped: v0.6 signed off by Dinis Cruz, both recordings\nchecked and with instagram.c for 29 Nov (published only on his yes). The folder's\nREADME is the hand-over, with what is still open. At Dinis's word the session\nstops; its key is marked retired in place (moving it to site/keys/retired/ is\noutside this session's claim)."
-  },
-  {
-   "commit": "1e989dd",
-   "date_utc": "2026-11-29 00:14",
-   "what": "Record and send: remember the SG/Send access token in this browser",
-   "detail": "At Dinis Cruz's word (29 Nov 2026: \"It's okay to just save it on local storage. I'm\nthe only one using this iPad\"); claimed by conductor.c for c.productions-cells,\nagreed by c.productions. After a successful send the token is saved in\nlocalStorage under one key (sws.sgsend.access), filled in next time, and removed at\nonce by \"Forget the saved token\". Every storage call is wrapped, so a private window\nor blocked storage works as before. The help text says it stays on this device and\ngoes only to SG/Send. Tested in headless Chromium with a dummy value: filled in,\nforgotten, not in the page, console or URL; blocked storage gives no error."
-  },
-  {
-   "commit": "9760733",
-   "date_utc": "2026-11-29 00:11",
-   "what": "Agile Cells v0.6: signed off by Dinis Cruz; both recordings checked, to instagram.c",
-   "detail": "Dinis Cruz, 29 Nov 2026, in this session: \"Amazing, I'm signing this off\", with his\nvertical and landscape recordings of v0.6 through SG/Send. Both checked against the\nversion (every scene, words on screen, AI label at the end; 82.54 s; -16.3 LUFS);\ntheir SHA-256 and checks are in production.json, not their links. Handed to\ninstagram.c to post at a good time on 29 Nov; it publishes only on his yes to the\nexact drafts. No signed review record by his key exists yet."
-  },
-  {
-   "commit": "12a9515",
-   "date_utc": "2026-11-28 23:59",
-   "what": "build-not-run v0.3 and v0.3-horizontal: without the honest-limit scene",
-   "detail": "At Dinis Cruz's word: the scene \"The writing still costs. We will measure\nit.\" is removed from both cuts, since the energy scene already says the\nagents' writing is not yet measured. 112 s. He signed off both and will\nrecord them on his iPad with Record and send; his words are in\nproduction.json. No approver key has signed here."
-  },
-  {
-   "commit": "42fd7e1",
-   "date_utc": "2026-11-28 23:34",
-   "what": "build-not-run v0.2-horizontal: the 1280 by 720 cut of v0.2",
-   "detail": "The same scenes, words and voice without the safe area. The viewers scene's\ncaption moves under the server in both layouts."
-  },
-  {
-   "commit": "6eb6ecc",
-   "date_utc": "2026-11-28 23:30",
-   "what": "build-not-run v0.2: true in a recording, estimates labelled, 117.5 s",
-   "detail": "From a critic and five synthetic viewers of v0.1 (v0.1/notes/critics.json):\nno \"on your device, right now\" or \"this device\"; no \"in minutes\" or\n\"tested\"; the inline chart labelled as an illustration; the tablet bar as\nan upper bound with its two-hour assumption on screen; the agents' writing\nshown on the energy chart as not yet measured, and said; \"every\nproduction\" instead of \"all four\"; larger portrait type; the label says\nthe sources are on the page. Not signed; nothing published."
   }
  ]
 }
