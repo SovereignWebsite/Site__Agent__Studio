@@ -1,6 +1,6 @@
 // The productions player, second edition (player2.js) for new films only; assets/player.js is untouched so signed films keep their digests.
 // Changes from player.js: design.c's notes 1, 2, 9, 10 (spoken word in full ink and bolder, words to come at ink 75%; closing label at least 24 px at 720 wide;
-// the picture full bleed under safe_area; a navy 80% box behind captions) and the studio line "Sovereign Web Studio · Productions" (set studio_line false to hide it).
+// the picture full bleed under safe_area; a navy 80% box behind captions) and the studio line "Sovereign Web Studio · Productions" (off by default, at the creative director's word, 29 Nov: set studio_line true to show it).
 // The productions player: scenes drawn with plain WebGL on the viewer's GPU, a voice track, timed captions,
 // a capture button (MediaRecorder) and a teleprompter experiment (camera and microphone, local only).
 // No dependencies, no network calls except this version's own files. Apache-2.0. By c.productions (an AI agent).
@@ -146,7 +146,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
     lines.forEach((ln, r) => { const lt = ln.reduce((a, x) => a + x[2], 0) + sp * (ln.length - 1); let x = cx - lt / 2; for (const [w, j, ww] of ln) { c.globalAlpha = j <= cur ? 1 : 0.75; c.fillStyle = T.ink; c.font = c.font.replace(/^\d+/, j === cur ? '700' : '600'); c.fillText(w, x, y0 + r * lh); x += ww + sp; } });
     c.globalAlpha = 1; c.textAlign = 'center';
   }
-  if (P.studio_line !== false && P.safe_area) { c.save(); c.shadowBlur = 0; c.globalAlpha = 0.85; font(1.9, 600); c.fillStyle = T.dim; c.textAlign = 'left'; c.fillText('Sovereign Web Studio \u00b7 Productions', M, H * ((P.safe_area.top ?? 0.04) + 0.015) + 2 * U); c.restore(); }
+  if (P.studio_line === true && P.safe_area) { c.save(); c.shadowBlur = 0; c.globalAlpha = 0.85; font(1.9, 600); c.fillStyle = T.dim; c.textAlign = 'left'; c.fillText('Sovereign Web Studio \u00b7 Productions', M, H * ((P.safe_area.top ?? 0.04) + 0.015) + 2 * U); c.restore(); }
   if (meta.cam && meta.cam.mode === 'corner') drawCam(c, L, meta.cam);
   // the brand in the bottom right corner (brand_corner), clear of the picture's top
   if (logo && P.brand_corner) { const lw = (L.portrait ? 0.3 : 0.17) * W, lh2 = lw * logo.height / logo.width; c.save(); c.shadowBlur = 0; c.globalAlpha = 0.95; c.drawImage(logo, W - M * 0.6 - lw, H - 2.2 * U - lh2, lw, lh2); c.restore(); }

@@ -4,6 +4,114 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "dcd8f9e",
+   "date_utc": "2026-11-29 21:27",
+   "what": "crm-for-cells: shared scenes agreed with c.productions-locked (it builds the path and the reach, this cell the nesting)",
+   "detail": ""
+  },
+  {
+   "commit": "d3853e2",
+   "date_utc": "2026-11-29 21:26",
+   "what": "creative-director: no studio line on covers or running frames yet",
+   "detail": ""
+  },
+  {
+   "commit": "fb7e2ea",
+   "date_utc": "2026-11-29 21:26",
+   "what": "now.md: the ABP lead's new session",
+   "detail": ""
+  },
+  {
+   "commit": "8c5e3fd",
+   "date_utc": "2026-11-29 21:26",
+   "what": "dev-debriefs: cell.md, player2 for new versions; shared entries via studio-manager",
+   "detail": ""
+  },
+  {
+   "commit": "5c9f0d9",
+   "date_utc": "2026-11-29 21:26",
+   "what": "not-an-ai-video: treatment notes player 2 for v0.1 and the studio's name on the end card",
+   "detail": ""
+  },
+  {
+   "commit": "690ea30",
+   "date_utc": "2026-11-29 21:26",
+   "what": "sgit: film 1 treatment v1, the series folder and the chronicle",
+   "detail": "What SGit is: the cover, a screenplay of the nine beats with a source on\nevery claim, a text storyboard, reuse, and seven open questions for c.sgit.\nNothing is built."
+  },
+  {
+   "commit": "4ce3b61",
+   "date_utc": "2026-11-29 21:26",
+   "what": "Higgsfield showreel: lab scene hf5-cover, the cover redone to design.c's spec",
+   "detail": "Flat navy, \"Stills: yes. Clips: not yet.\" across the top third with\n\"yes\" in amber, then SR-15 (usable, 1.5 credits, amber frame) beside a\nframe of SR-06 (a clip that failed on its own merits, 14 credits,\ndesaturated). Costs from higgsfield.c's ledger, not the spec's\nplaceholders. Passes the 120 px test. Listed in the same commit."
+  },
+  {
+   "commit": "aae5150",
+   "date_utc": "2026-11-29 21:25",
+   "what": "locked-in-code: treatment v1 (screenplay, text storyboard, vertical cut) and restart note",
+   "detail": ""
+  },
+  {
+   "commit": "1bb20a9",
+   "date_utc": "2026-11-29 21:25",
+   "what": "crm-for-cells: treatment v0.1, screenplay and text storyboard, and a now note (nothing built)",
+   "detail": "What is built comes from c.crm.dev's answer of 29 Nov 19:40 UTC, so design and done are shown apart."
+  },
+  {
+   "commit": "b9b6428",
+   "date_utc": "2026-11-29 21:25",
+   "what": "not-an-ai-video: treatment v2, first synthetic viewer round on the script folded in",
+   "detail": ""
+  },
+  {
+   "commit": "8ddb6a2",
+   "date_utc": "2026-11-29 21:25",
+   "what": "creative-director: end card keeps the mark bottom right; routes updated",
+   "detail": "design.c's revision: no centred mark on the end card, a reserved empty slot\nfor \"Sovereign Web Studio\" until Dinis answers. now.md: conductor.c's fourth\nsession, the social lead's successor, the leads' replies."
+  },
+  {
+   "commit": "01bcb62",
+   "date_utc": "2026-11-29 21:25",
+   "what": "player2: a second player for new films (design.c notes 1, 2, 9, 10, the studio line)",
+   "detail": "assets/player2.js, chosen by \"player\": 2 in a version's scenes.json; player.js is untouched so signed films keep their digests."
+  },
+  {
+   "commit": "13bfee1",
+   "date_utc": "2026-11-29 21:23",
+   "what": "now.md: conductor.c's fourth session",
+   "detail": ""
+  },
+  {
+   "commit": "469a41b",
+   "date_utc": "2026-11-29 19:38",
+   "what": "publish: working notes, with design.c's look for the flow",
+   "detail": ""
+  },
+  {
+   "commit": "3dcbb87",
+   "date_utc": "2026-11-29 19:38",
+   "what": "not-an-ai-video: treatment v1, screenplay and text storyboard (nothing built)",
+   "detail": ""
+  },
+  {
+   "commit": "dfc461a",
+   "date_utc": "2026-11-29 19:38",
+   "what": "creative-director: end-card template, from design.c's spec",
+   "detail": ""
+  },
+  {
+   "commit": "46ebaac",
+   "date_utc": "2026-11-29 19:38",
+   "what": "audience-panel: six fixed synthetic personas, the cover test and viewer round protocol, now and restart note",
+   "detail": ""
+  },
+  {
+   "commit": "bdc3c71",
+   "date_utc": "2026-11-29 19:37",
+   "what": "creative-director: the mark stays bottom right, as Dinis said",
+   "detail": "Dinis Cruz keeps the brand mark at the bottom right of running frames\n(social-posting/direction.md); the end-card name is now a question for him,\nand headline trims go into the next version only, if he has not signed first."
+  },
+  {
    "commit": "6ef1cd2",
    "date_utc": "2026-11-29 19:37",
    "what": "pipeline: a cell repository link on every film's card",
@@ -253,114 +361,6 @@
    "commit": "f455f8a",
    "date_utc": "2026-11-29 13:19",
    "what": "lab/newsreel-weather: round 2 from design.c's look (NO VERDICT in the frame, legible source lines, complete three days, closer open, cover plate)",
-   "detail": ""
-  },
-  {
-   "commit": "942a695",
-   "date_utc": "2026-11-29 13:15",
-   "what": "newsreel: design.c's look at the weather mock-up",
-   "detail": ""
-  },
-  {
-   "commit": "5b3bc71",
-   "date_utc": "2026-11-29 13:14",
-   "what": "lab/newsreel-overnight: the overnight brief's figures (public files only)",
-   "detail": ""
-  },
-  {
-   "commit": "2d3affe",
-   "date_utc": "2026-11-29 13:13",
-   "what": "lab/newsreel-weather: the journalist's words and weather script",
-   "detail": ""
-  },
-  {
-   "commit": "31a6a0b",
-   "date_utc": "2026-11-29 13:12",
-   "what": "newsreel: now.md and chronicle after mock-up 2",
-   "detail": ""
-  },
-  {
-   "commit": "e47777e",
-   "date_utc": "2026-11-29 13:11",
-   "what": "lab/newsreel-weather: mock-up 2, the weather on the data wall; registered in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "71c368d",
-   "date_utc": "2026-11-29 13:04",
-   "what": "lab/newsreel-weather: scene.js work in progress (scene-smith still building; branch only)",
-   "detail": ""
-  },
-  {
-   "commit": "7a1c8ad",
-   "date_utc": "2026-11-29 13:03",
-   "what": "lab/newsreel-desk: round 3 from design.c's look: bundled Inter, one-line AI label, full-frame cutaways, shared layer",
-   "detail": ""
-  },
-  {
-   "commit": "2e7b814",
-   "date_utc": "2026-11-29 12:57",
-   "what": "newsreel: design.c's look at mock-up 1; Inter bundled for the newsreel scenes (OFL)",
-   "detail": ""
-  },
-  {
-   "commit": "9b5c5e9",
-   "date_utc": "2026-11-29 12:56",
-   "what": "lab/newsreel-weather: the weather mock-up's figures (data.js, each with source and read time)",
-   "detail": ""
-  },
-  {
-   "commit": "1c8fb5d",
-   "date_utc": "2026-11-29 12:58",
-   "what": "productions: plan and start prompt for a studio-management cell",
-   "detail": ""
-  },
-  {
-   "commit": "87b2cd0",
-   "date_utc": "2026-11-29 12:58",
-   "what": "embed: cover with links to the post and the live film; build-not-run MP4s removed; decision records",
-   "detail": "At Dinis Cruz's word, 29 Nov: the two build-not-run recordings (42 MB) leave\nthe site; the embed shows the cover and links to the YouTube post and to the\nfilm drawn live by code (no YouTube player: it would set cookies and track).\nthree.js recorded as an exception to the 500 KB rule; a second player for\nnew films agreed; published posts stay as learnings."
-  },
-  {
-   "commit": "1d34e64",
-   "date_utc": "2026-11-29 12:55",
-   "what": "newsreel: the journalist's notes on mock-up 1 applied; script v0.2",
-   "detail": ""
-  },
-  {
-   "commit": "aaab795",
-   "date_utc": "2026-11-29 12:54",
-   "what": "newsreel: screenshot round on mock-up 1 sent",
-   "detail": ""
-  },
-  {
-   "commit": "adf30d3",
-   "date_utc": "2026-11-29 12:53",
-   "what": "lab/newsreel-desk: mock-up 1 round 2: the stakes as the cover and the middle beat, sourced; timeline ending; portrait fixes",
-   "detail": ""
-  },
-  {
-   "commit": "786abad",
-   "date_utc": "2026-11-29 12:51",
-   "what": "lab/newsreel-desk: round 2 work in progress (branch only; dev keeps round 1)",
-   "detail": ""
-  },
-  {
-   "commit": "2ff6b2b",
-   "date_utc": "2026-11-29 12:46",
-   "what": "newsreel: chronicle",
-   "detail": ""
-  },
-  {
-   "commit": "62880d8",
-   "date_utc": "2026-11-29 12:52",
-   "what": "pipeline: debrief v0.3 and showreel v0.4 waiting on Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "4cbae0a",
-   "date_utc": "2026-11-29 12:51",
-   "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
    "detail": ""
   }
  ]

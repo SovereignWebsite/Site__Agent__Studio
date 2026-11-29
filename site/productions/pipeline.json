@@ -61,11 +61,6 @@
    "film": null,
    "ask": "Start the waiting film cells in conductor.c's session: not-an-ai-video, crm-for-cells, locked-in-code (and whether one lead makes both CRM and locked-in-code).",
    "link": null
-  },
-  {
-   "film": null,
-   "ask": "A second player (player2.js) for new films with design.c's caption and label fixes, so signed films keep their digests: yes or no.",
-   "link": null
   }
  ],
  "films": {
