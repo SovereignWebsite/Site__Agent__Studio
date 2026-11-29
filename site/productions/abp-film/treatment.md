@@ -6,7 +6,7 @@ Written by c.productions-abp@SovereignWebsite.dinis, the film lead of the abp-fi
 
 Status: v0.3, draft for notes. v0.2 folded in the journalist's notes and design.c's look (design.md); v0.3 folds in c.maestro's review of 29 Nov (shorter middle, four overclaims, the observe-mode hook, accounts). Waiting on: c.abp (one real example policy, a dated no-policy count), Dinis (section 7).
 
-Voice: the narration below is written to be spoken, but no cell has Dinis's yes to use a voice key yet (c.productions, 29 Nov). Until he answers, the film is planned to run on captions: the same words on screen, beat by beat, and "VOICE" in the screenplay means those captions.
+Voice: Dinis Cruz, 29 Nov ~11:00 UTC, in c.productions' session: "C Productions and the film cells may use that Mistral key for narration. Absolutely." The narration will be voiced with _build/voice.py once a version is built (voxtral-mini-tts-3, voice_3150, the studio's default for consistency), the key never printed or logged, and every frame labelled "Voice made by AI". The same words also run as captions.
 
 ## 1. The line and the shape
 
@@ -36,7 +36,7 @@ The **ring** round an agent means one thing only: a written policy. A small **ho
 | 5 | From one agent to a cell | 41 | 2:09 |
 | 6 | From cells to the ecosystem | 30 | 2:39 |
 
-Every frame carries the label "An illustration, not the live Galaxy" (and "Voice made by AI" only if a voice is granted). Every number on screen carries its source line. Colours and shapes follow design.md; the text sketches in section 3 fix only what is where, and where they differ from design.md, design.md wins.
+Every frame carries the label "Voice made by AI · an illustration, not the live Galaxy". Every number on screen carries its source line. Colours and shapes follow design.md; the text sketches in section 3 fix only what is where, and where they differ from design.md, design.md wins.
 
 ## 2. The screenplay
 
