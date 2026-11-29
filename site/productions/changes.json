@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "32509a7",
+   "date_utc": "2026-11-29 02:57",
+   "what": "social-posting v0.2: assembled from the v0.1 round, 89.7 s, with 80 review frames",
+   "detail": ""
+  },
+  {
+   "commit": "f538b0d",
+   "date_utc": "2026-11-29 02:55",
+   "what": "dev-debriefs: brief, treatment v0.1, block list, series template, cell state",
+   "detail": ""
+  },
+  {
    "commit": "01146af",
    "date_utc": "2026-11-29 02:53",
    "what": "c.productions: now.md, the developer-debriefs cell started",
@@ -348,18 +360,6 @@
   {
    "commit": "14b8803",
    "date_utc": "2026-11-29 01:06",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "32a449c",
-   "date_utc": "2026-11-29 01:05",
-   "what": "social-posting: treatment v3 from c.maestro's review",
-   "detail": "\"Signs\" becomes \"approves\"; agents named by role; the tool's\nenforcement of the yes said plainly; questions for Dinis listed."
-  },
-  {
-   "commit": "ec4829a",
-   "date_utc": "2026-11-29 01:05",
    "what": "Rebuild: changes.json after the rebase",
    "detail": ""
   }
