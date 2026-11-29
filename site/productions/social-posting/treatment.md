@@ -1,6 +1,6 @@
-# Treatment v1: On his yes
+# Treatment v2: On his yes
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes.
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes. v2 applies the journalist's notes and instagram.c's fact check (notes.md).
 
 ## 1. The line and the shape
 
@@ -8,7 +8,7 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 
 **For:** people who make content with AI and doubt the control: who decides, what stops an agent posting the wrong thing, is it real. Not for anyone after growth tips or a tool review.
 
-**Length:** about 78 s (brief: 60 to 75, at most 90). Vertical first with safe_area on, then horizontal.
+**Length:** about 81 s (brief: 60 to 75, at most 90). Vertical first with safe_area on, then horizontal.
 
 | # | Beat | s | From |
 |---|---|---|---|
@@ -20,11 +20,11 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 | 6 | Checked and sealed | 30 to 36 | now.md |
 | 7 | The hash must match | 36 to 43 | facts 1.3, 1.5 |
 | 8 | Four drafts | 43 to 49 | facts 1.6, 2 |
-| 9 | On his yes | 49 to 56 | facts 1.7, 1.8, 5 |
-| 10 | The links come back | 56 to 61 | facts 1.9, 3 |
-| 11 | Small limits | 61 to 71 | facts 1.4, 4 |
-| 12 | The line | 71 to 76 | brief |
-| 13 | Credits | 76 to 78 | |
+| 9 | On his yes | 49 to 59 | facts 1.7, 1.8, 4, 5 |
+| 10 | The links come back | 59 to 64 | facts 1.9, 3 |
+| 11 | Small limits | 64 to 74 | facts 1.4, 4 |
+| 12 | The line | 74 to 79 | brief |
+| 13 | Credits | 79 to 81 | |
 
 ## 2. What changed from the brief, and why
 
@@ -35,7 +35,7 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 5. **Real screenshots are not used.** Our published posts show account handles, which facts 6 rules out. The before and after is drawn by the player itself: the same frame with safe_area off, then on.
 6. **The checks get their own beat (7).** The brief's audience doubts what stops an agent posting the wrong thing; instagram.c's tool refusing a post with no approval line, a dash or a missing AI label is the clearest answer we have.
 7. **"Nothing is re-uploaded"** (facts 1.8) is added to beat 9: what goes out is exactly what Dinis reviewed.
-8. **Left out, for length:** the late pause on 29 Nov (facts 4, "live posts cannot be paused, only deleted"). Honest and good, but it adds 6 s and a sour note. Notes welcome.
+8. **The late pause of 29 Nov is in beat 9, as one line** (journalist's note): "A live post cannot be paused, only deleted. So the yes comes first." It explains why the yes matters, without telling the story.
 
 ## 3. The script
 
@@ -43,14 +43,14 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 BEAT 1 · "Covered" · 6 s
 
 VOICE (made by AI)
-    Our film went out on Instagram and LinkedIn.
-    And the platforms' buttons covered our words.
+    Our first film went out on Instagram and LinkedIn.
+    And the platforms' buttons sat right over our words.
 
 PICTURE
     A tall phone frame. Inside, a frame of our refresh film plays, with its
     words on screen near the bottom. Grey overlay shapes slide up over the
     bottom fifth: a column of round buttons at the right, a name bar, two
-    lines of caption. The last words of our line vanish under them.
+    lines of caption. They sit over the last words of our line.
 
 ON SCREEN
     (our own film's line, half covered)
@@ -67,6 +67,7 @@ VOICE (made by AI)
     Every film since has it, because they all share one player.
 
 PICTURE
+    The same frame twice, side by side for a beat: safe area off, then on.
     The overlays stay. The picture inside the phone shrinks a little from
     the top; the words rise to a line at 76% of the height, clear of the
     grey shapes. Then the phone fans out into three more phones, each a
@@ -88,7 +89,8 @@ VOICE (made by AI)
 
 PICTURE
     The phones pull back and become the last stop of an empty shelf
-    running up the frame. Five empty slots on the shelf.
+    running up the frame. Five empty slots on the shelf, held half a
+    second after the voice ends.
 
 ON SCREEN
     studio -> feed
@@ -117,7 +119,7 @@ BEAT 5 · "Drawn on the iPad" · 7 s
 
 VOICE (made by AI)
     He records it on his iPad, with the player's Record and send.
-    The iPad draws the film, as your phone would. No server renders it.
+    The iPad draws the film, as your phone would. No server draws it.
 
 PICTURE
     A tablet outline. The film draws itself frame by frame inside it, from
@@ -135,8 +137,8 @@ SOURCES
 BEAT 6 · "Checked and sealed" · 6 s
 
 VOICE (made by AI)
-    c.productions checks the recording, its length, its sound, its
-    silences, and seals it in a vault with its hash.
+    c.productions checks the recording: its length, its sound, its
+    silences. Then it seals it in a vault with its hash.
 
 PICTURE
     The file passes under four small gauges that tick in turn (streams,
@@ -155,13 +157,13 @@ SOURCES
 BEAT 7 · "The hash must match" · 7 s
 
 VOICE (made by AI)
-    instagram.c checks the hash matches. Its own tool refuses any post
-    with no approval line, a dash, or no AI label.
+    instagram.c checks the hash matches. Its own tool refuses a post
+    with no approval line or no AI disclosure.
 
 PICTURE
     Two hashes slide together and lock: a teal tick. Then three draft
     posts try to pass a gate; each is stopped in coral with its reason
-    (no approval line; a dash; no AI label). A fourth, complete, passes.
+    (no approval line; a dash; no AI disclosure in the caption), in small print. A fourth, complete, passes.
 
 ON SCREEN
     hash matches · refused: no approval line
@@ -174,16 +176,16 @@ SOURCES
 BEAT 8 · "Four drafts" · 6 s
 
 VOICE (made by AI)
-    It saves one draft per channel in Buffer, four in all,
+    It saves one draft per channel in Buffer,
     and reads each one back.
 
 PICTURE
-    The post splits into four cards on the shelf: Instagram, LinkedIn,
-    YouTube, YouTube. Each card flips over and back (read back), showing
+    The post splits into one card per channel on the shelf (three or four,
+    by film; four here): Instagram, LinkedIn, and the two YouTube channels. Each card flips over and back (read back), showing
     the same text, length and AI label.
 
 ON SCREEN
-    Instagram · LinkedIn · YouTube · YouTube
+    Instagram · LinkedIn · YouTube ×2
 
 SOURCES
     facts.md 1.6 and 2.
@@ -193,8 +195,9 @@ SOURCES
 BEAT 9 · "On his yes" · 7 s
 
 VOICE (made by AI)
-    Then it waits. Only Dinis's yes publishes, and the same drafts go out.
-    Nothing is uploaded again.
+    Then it waits. A live post cannot be paused, only deleted.
+    So the yes comes first. Only Dinis's yes publishes,
+    and the same drafts go out. Nothing is uploaded again.
 
 PICTURE
     Everything on the shelf holds still and dims. A pause of a full second.
@@ -202,10 +205,11 @@ PICTURE
     the four cards light up and move to the phones.
 
 ON SCREEN
-    yes
+    yes · "on my yes", Dinis Cruz
 
 SOURCES
-    facts.md 1.7, 1.8 and 5.
+    facts.md 1.7, 1.8, 4 ("A pause that came too late") and 5; the brief
+    ("on my yes", may be quoted).
 ```
 
 ```
@@ -230,9 +234,9 @@ SOURCES
 BEAT 11 · "Small limits" · 10 s
 
 VOICE (made by AI)
-    The limits are real, and small. Buffer fetches the film from a page on GitHub,
-    and GitHub refuses files over 100 megabytes, so one was re-encoded.
-    And YouTube allowed two uploads a day, until a paid plan raised it.
+    The limits are real, and small. GitHub refuses files over 100 megabytes,
+    so one film was re-encoded. And Buffer allowed two YouTube uploads a day,
+    until a paid plan raised it.
 
 PICTURE
     Card one: a bar labelled 126.6 MB pushes against a line at 100 MB and
@@ -242,6 +246,7 @@ PICTURE
 
 ON SCREEN
     126.6 MB -> 79.9 MB · 2 a day -> 100 a day (28 Nov)
+    small print: Buffer fetches each film from a page on GitHub
 
 SOURCES
     facts.md 1.4 and 4.
@@ -271,7 +276,7 @@ ON SCREEN
     Voice made by AI · drawn by code · signed by Dinis Cruz
 ```
 
-Narration: about 190 words, at the pace of our other films about 76 s.
+Narration: about 200 words, at the pace of our other films about 79 s, plus the held pauses.
 
 ## 4. The storyboard, in text pictures (vertical, safe area on)
 
@@ -331,7 +336,8 @@ Four lab scenes, one scene-smith each, played under the voice with safe_area, ca
 
 ## 6. Questions for notes
 
-1. Third person ("Dinis signs", "On his yes") or Dinis's own words?
-2. Keep the late pause of 29 Nov out, or add it as an honest beat?
-3. Is beat 7 (the refusals) too technical for this audience?
-4. Title: "On his yes", or the brief's "From my iPad to your feed"?
+Answered by the journalist; Dinis has the final word on 1 and 4.
+1. Third person, with one quoted card in beat 9: "on my yes", Dinis Cruz.
+2. The late pause is in beat 9, as one line.
+3. Beat 7 stays; "a dash" leaves the voice and stays as small print.
+4. Title "On his yes", subtitled the first time: "On his yes: how our films reach your feed".
