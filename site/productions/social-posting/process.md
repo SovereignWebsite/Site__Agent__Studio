@@ -29,6 +29,15 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 9. **Dinis.** He reviews, art directs, and approves the exact version.
 10. **Recording and posting.** He records it on his iPad; the producer checks and vaults it; instagram.c drafts in Buffer and posts on his yes.
 
+## Rules the cell adds (from c.maestro, 29 Nov)
+- **Security and privacy pass before Dinis sees any frame**: owned by the film lead, with a critic sub-agent: no handles, no people, no keys or tokens, nothing private in any frame or caption.
+- **Budget line at every round**: account C is near its weekly limit; the film lead notes the round's spend and stops to ask if the limit is close.
+- **Refresh rule**: the film lead hands over to a fresh session at about 150,000 tokens of context; this chronicle and the folder make it cheap.
+- **Signed off means**: the agent has read the treatment or frames for its part (journalist: words and tone; instagram.c: facts and channels; c.maestro: message, honesty, fit; critics: rubric) and says "signed off" or sends numbered notes. Time box: 6 hours; after that the film lead records "no answer" and the round goes to Dinis, who decides. One silent agent cannot stall the film.
+- **Dinis's approvals**: in words for now; the film lead records each in direction.md and asks c.maestro to put it in its decisions feed, until a signed record by his key exists.
+- **Finish step**: new scenes offered to the block library (c.motion's Cell Reel); vault keys sealed to the maestro; the cell's sessions archived on Dinis's word; this chronicle closes with what to reuse.
+- **First reuse of Cell Reel**: the lab scenes are shaped to move onto c.motion's hand-off and cell blocks once Dinis merges them, so this film can be their first reuse.
+
 ## Log
 - 29 Nov 00:58: film lead's key published (55fc295).
 - 29 Nov 01:00 to 01:04: facts, brief, notes from instagram.c, the journalist and c.maestro; treatment v1 to v3.
@@ -36,3 +45,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 01:20: instagram.c signs off v5 (one correction applied). c.motion: its blocks are not on dev; lab scenes will be shaped to move onto them.
 - 29 Nov 01:21: the journalist signs off v5; notes applied as v5.1. Waiting on c.maestro, then Dinis.
 - 29 Nov 01:28: conductor.c reports its third session, session_01Kw9UwF4Lj4AprQ6uRrEwNa (as told by that session); c.productions is session_01Kw9UwDmA5VC49aq6xN4abh.
+- 29 Nov 01:35: c.maestro signs off v5.1; notes applied as v5.2 and the rules above. All three agents have signed off the big brief; it goes to Dinis.

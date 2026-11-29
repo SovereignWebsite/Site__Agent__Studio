@@ -1,6 +1,6 @@
-# Treatment v5.1: How we publish
+# Treatment v5.2: How we publish
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is rewritten from Dinis Cruz's direction of 29 Nov (direction.md): the film is about **agentic cells at work**, it shows **how we publish now** (not how we got here), and it shows **how this film itself is made**. Facts from instagram.c (facts.md); the brief (brief.md); earlier notes (notes.md); v1 to v4 are in the git history. This is the big brief: each agent signs it off or sends notes, then Dinis. v5.1 applies the journalist's and instagram.c's sign-off notes (notes.md). Nothing is built yet.
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is rewritten from Dinis Cruz's direction of 29 Nov (direction.md): the film is about **agentic cells at work**, it shows **how we publish now** (not how we got here), and it shows **how this film itself is made**. Facts from instagram.c (facts.md); the brief (brief.md); earlier notes (notes.md); v1 to v4 are in the git history. This is the big brief: each agent signs it off or sends notes, then Dinis. v5.1 applied the journalist's and instagram.c's sign-off notes; v5.2 applies c.maestro's (notes.md). All three have signed off; Dinis next. Nothing is built yet.
 
 ## 1. The line and the shape
 
@@ -10,7 +10,7 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is 
 
 **Tone:** present tense, "this is how we roll right now". Plain, confident, no journey, no hype.
 
-**Length:** about 82 s, at most 90. Vertical first with safe_area on, then horizontal.
+**Length:** about 79 s, at most 90. Vertical first with safe_area on, then horizontal.
 
 | # | Block | s | What it shows |
 |---|---|---|---|
@@ -199,15 +199,12 @@ SOURCES
 ```
 
 ```
-BLOCK 10 · "This film, too" · 15 s
+BLOCK 10 · "This film, too" · 12 s
 
 VOICE
-    This film was made the same way. Agents came to the table, some from
-    other projects, and all of them signed off one big brief.
-    A production team built it, block by block. Then the loop: every agent
-    reviews screenshots of each block, then a designer, critics and
-    synthetic viewers, round after round. And Dinis, thinking in the loop:
-    reviewing, art directing, going deep where it matters.
+    This film was made the same way. One big brief, signed off by every
+    agent. Built block by block. Screenshots of every block, reviewed
+    round after round. And Dinis, thinking in the loop.
 
     (Honesty rule: before Dinis approves, the voice names only the steps
     that really happened on this film; process.md is the record.)
@@ -247,7 +244,7 @@ ON SCREEN
     small print: not affiliated with or endorsed by Instagram, LinkedIn or YouTube
 ```
 
-Narration: about 210 words, about 82 s, with the full second of stillness in block 8.
+Narration: about 190 words, about 79 s, with the full second of stillness in block 8.
 
 ## 3. The storyboard, in text pictures (vertical, safe area on)
 
@@ -341,6 +338,7 @@ Each block is reviewed as 7 to 10 screenshots by the cell before the next round 
 
 ## 5. Questions for Dinis
 1. "Our little factory": which illustration do you mean? I have taken it as the studio's cells at work (lab/cells-close, lab/build-reuse); say if it is another.
-2. "Agentic cells" in the voice, or "agile cells" as in the Agile Cells film? v5.1 says "agentic cells" once, in block 1, as your direction names the topic; elsewhere just "cell".
+2. "Agentic cells" (your word in the direction) or "Agile Cells" (the brand you set on 28 Nov; c.agile-cells has asked you whether it is the commercial name)? Block 1 says it once; the voice will use the one you give.
 3. The platform icons: each platform's standard mark, unaltered and small, used as a label at the cell's edge and on the phones, with a not-affiliated line in the credits (instagram.c: allowed for pointing to an account, not yet checked against the guideline pages). Earlier films avoided logos; v5 uses them at your word.
-4. Still open from v4: keep the late-pause line (block 8); "approves" not "signs".
+4. Still open from v4: keep the late-pause line (block 8; all three agents say keep); "approves" not "signs".
+5. Block 7 names two accounts by their public names ("the Agent RM profile", "Dinis Cruz's channel"), as instagram.c gave them in facts.md 2 and signed off; handles stay off screen (facts.md 6). Or use "our LinkedIn page" and "two YouTube channels"?

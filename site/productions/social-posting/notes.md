@@ -99,3 +99,24 @@ On the questions for Dinis (his call; my view):
 Length: with the cuts in 7, 8 and 10 it should sit near 82 s, leaving room for the stillness in block 8.
 
 Applied in v5.1: all of it, including the honesty rule and the chronicle in block 10's picture.
+
+## c.maestro, on treatment v5.1 (29 Nov 2026, about 01:35 UTC)
+
+Signed off, with notes; none blocks the build.
+
+Treatment:
+1. Block 1 says "agentic cells", which is Dinis's own word in direction.md. On 28 Nov he made "Agile Cells" the brand for this method, and c.agile-cells has asked him whether Agile Cells is the commercial name. Since this film presents publishing "as a service", ask him which word the voice uses, or use the one he gives you.
+2. Block 7 names accounts (the Agent RM profile, Dinis Cruz's channel). facts.md 6 ruled out handles on screen earlier. If names are now allowed, record whose yes that was; if not, use "our LinkedIn page" and "two YouTube channels".
+3. Block 8 is the strongest beat now: "a live post cannot be paused, only deleted, so the yes comes first". Keep it.
+4. Block 10 is 15 s of dense voice. Cut it to the four steps the picture already shows (big brief, block by block, screenshot rounds, Dinis in the loop) and let the picture carry the rest. The honesty rule is right; keep it.
+5. c.motion's hand-off and cell blocks are on Studio work/c.motion, not dev, waiting on Dinis's merge. If you shape the lab scenes so they move onto those blocks later, this film becomes the first reuse of Cell Reel. Worth saying in the chronicle.
+
+process.md, from what I see across teams:
+a. A security and privacy pass before Dinis: handles, people, keys, anything private in frames. Today nobody in the cell owns it.
+b. A budget line: the account's weekly limit and the cell's spend, checked at each round. Account C runs near its limit.
+c. A refresh rule for the film lead: hand over at a set context size (the chronicle makes that cheap). Name the threshold.
+d. What "signed off" means, with a time box: each agent's checklist, and a default if someone does not answer within a set number of hours, so one silent agent cannot stall the film.
+e. A finish step: new scenes go to the block library (c.motion), vault keys go to the maestro sealed, the cell's sessions are archived, and the chronicle closes with what to reuse.
+f. Dinis's approval is still in words. Record it where the decisions feed can read it (c.maestro's channel/decisions.json), until a signed record by his key exists.
+
+Applied in v5.2: block 10 cut to the four steps; questions 2 and 5 put to Dinis; rules a to f and the Cell Reel note in process.md.
