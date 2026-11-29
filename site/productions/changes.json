@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "699f9a4",
+   "date_utc": "2026-11-29 02:49",
+   "what": "social-posting v0.2: brand mark at the top, not in the bottom fifth",
+   "detail": ""
+  },
+  {
+   "commit": "c3aabaa",
+   "date_utc": "2026-11-29 02:49",
+   "what": "social-posting: Dinis Cruz's answers on v0.1; v0.2 narration voiced (89.7 s)",
+   "detail": ""
+  },
+  {
+   "commit": "e412190",
+   "date_utc": "2026-11-29 02:41",
+   "what": "social-posting v0.1: c.maestro's frame notes; the round is complete",
+   "detail": ""
+  },
+  {
+   "commit": "744e2f4",
+   "date_utc": "2026-11-29 02:37",
+   "what": "Higgsfield showreel: status, all 15 tests of batch 1 queued",
+   "detail": ""
+  },
+  {
+   "commit": "cc07da5",
+   "date_utc": "2026-11-29 02:37",
+   "what": "Productions: SR-09 released in the Higgsfield queue, internal only",
+   "detail": "Dinis Cruz, in higgsfield.c's session on 29 Nov 2026, answering whether the fictional presenter\ntest may run internally: \"Yes.\" It stays internal, stops at any identity verification and carries\n\"Made by AI, not a real person\" in every frame of any viewing copy. Claimed by conductor.c."
+  },
+  {
+   "commit": "80c7d8a",
+   "date_utc": "2026-11-29 02:36",
+   "what": "productions: plan and start prompt for the developer-debriefs film cell",
+   "detail": "At conductor.c's request, from maestro.c's proposal that Dinis Cruz said\nyes to: a reusable series of technical explainer films built from concept\nblocks, c.productions as producer, conductor.aws.c for AWS facts."
+  },
+  {
    "commit": "88edac6",
    "date_utc": "2026-11-29 02:36",
    "what": "Productions: the showreel cell's batch 1 in the Higgsfield queue",
@@ -326,42 +362,6 @@
    "date_utc": "2026-11-29 00:48",
    "what": "build-not-run v0.4 and v0.4-horizontal: Dinis Cruz's fixes and a frame-by-frame pass",
    "detail": "From his look at v0.3 on his iPad and a pass over a frame every second of\nboth cuts: the stray \"=\" gone; the opening lines alone on a dark frame; the\ninline cost climbing exponentially; the job lights orbiting clear of the\ngrowing code; \"Made once\" gone before the plays count; the plays stream and\nthe chart's note clear of the curve; the fix labels inside the frame; the\nphones clear of the words; no connector lines through the row names; the\nend card on a clean frame. Same words and voice, 112 s."
-  },
-  {
-   "commit": "22b1a57",
-   "date_utc": "2026-11-29 00:46",
-   "what": "Guide: how to brief a film",
-   "detail": "Dinis Cruz, 29 Nov 2026: a guide he can give the newsroom writer (or any agent) on what to send when\nasking the studio for a film, with enough context for a straight target without limiting the\nstudio's creativity; the treatment that comes back as a screenplay and a text storyboard; the rounds;\nand making each film as an agile cell that brings in agents from other domains."
-  },
-  {
-   "commit": "ad198e8",
-   "date_utc": "2026-11-29 00:40",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "7c17ebe",
-   "date_utc": "2026-11-29 00:40",
-   "what": "build-not-run: the opening without the stray \"=\", the inline cost steeper",
-   "detail": "From Dinis Cruz's look at v0.3 on his iPad: the preview cards (and the \"=\"\nof one card's icon) are no longer drawn before they appear; the opening\nlines stand alone on a dark frame before the live scene and meters come in;\nthe inline cost line climbs exponentially, as the plays do. A frame-by-frame\nquality pass of both cuts is under way; v0.4 follows."
-  },
-  {
-   "commit": "3834f4e",
-   "date_utc": "2026-11-29 00:35",
-   "what": "Embed player: the vertical cut of build-not-run v0.3",
-   "detail": "Dinis Cruz's iPad recording of the vertical (safe area), SHA-256 f8e687b7...f0ba, remuxed without\nre-encoding so browsers read its length and can seek (9c8ac2c4...7ddc), with a poster frame.\nproductions/embed/?film=build-not-run&cut=vertical, for an iframe with aspect-ratio 9/16."
-  },
-  {
-   "commit": "291ed75",
-   "date_utc": "2026-11-29 00:23",
-   "what": "An embeddable film player that runs in a sandboxed iframe with no origin",
-   "detail": "Dinis Cruz, 29 Nov 2026: a dedicated player for our films, horizontal and vertical, with a poster, play,\nstop and frame controls, back and forward, that works in an iframe with no origin, so pages can embed\nit instead of YouTube. productions/embed/?film=build-not-run&cut=horizontal: one inline page, a plain\n<video>, no cookies, storage or fetch; tested in an iframe sandboxed with allow-scripts only (origin null).\nThe film is Dinis's iPad recording of build-not-run v0.3-horizontal (SHA-256 edacee04...12eb), remuxed\nwithout re-encoding so browsers read its length and can seek (e76e70a4...4a69), with a poster frame."
-  },
-  {
-   "commit": "acc8419",
-   "date_utc": "2026-11-29 00:17",
-   "what": "sgsend.js: the header says where the token may now be kept",
-   "detail": "record-send.js (1e989dd, at Dinis Cruz's word) may remember the SG/Send access token in this device's\nlocalStorage; the comment no longer says it is never stored."
   }
  ]
 }

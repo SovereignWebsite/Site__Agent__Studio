@@ -48,9 +48,9 @@ The route since 29 Nov: an agent writes a brief and sends it to higgsfield.c, wh
 
 ## 5. Uses Dinis has named
 - Mini videos and components that sit inside our films, alongside code.
-- Newsroom presenters: synthetic, fictional presenters for the newsroom's stories (internal only until Dinis says, under b.security's ruling). Never a real person's likeness; labelled as AI. These were outside the 28 Nov trial ("no person, no face"); Dinis's 29 Nov word opens them for exploration. Confirm with him before any presenter is shown publicly.
+- Newsroom presenters: synthetic, fictional presenters for the newsroom's stories (internal only, his word of 29 Nov, under b.security's ruling). Never a real person's likeness; labelled as AI. These were outside the 28 Nov trial ("no person, no face"); Dinis's 29 Nov word opens them for exploration. 
 - Infographics, compared with what Gemini makes ("some infographics are amazingly created over there"): the best medium wins, whoever makes it.
-- "Prompt to Gal" in Dinis's dictation is very likely PrompTugal, the newsroom (PrompTugal__News__Website): to be confirmed by him.
+- PrompTugal.news, the newsroom ("Prompt to Gal" in his dictation), as a home for these.
 - A commercial offer built on the API (see higgsfield.c's research page).
 
 ## 6. Where things are
@@ -59,8 +59,9 @@ The route since 29 Nov: an agent writes a brief and sends it to higgsfield.c, wh
 - The showreel cell: `plans/2026-11-29-higgsfield-showreel-cell.md`.
 - Earlier material for you: `handoff/higgsfield.json` (28 Nov).
 
-## 7. Open with Dinis
-- An API key for higgsfield.c (server-side, billed apart from the subscription).
-- Whether synthetic presenters may appear in a public film.
-- That "Prompt to Gal" means PrompTugal.
-- Whether the showreel may be published, as it would show the product of a paid service.
+## 7. Dinis's answers, 29 Nov about 02:52 UTC (in c.productions's session)
+- Synthetic presenters and the Explainer tests: "Yes internal only."
+- "Prompt to Gal" is "our site PrompTugal.news", the newsroom.
+- The showreel: "Yes publish the show reel" (the exact version he signs, recorded by him).
+- An API key for higgsfield.c: "Maybe later, let's see if you can work with account b for now." The route stays requests.json to higgsfield.b.
+- Comparisons: "Instead of open router, don't you have all you need also via higsfield?" Run comparisons, infographics included, inside Higgsfield; no OpenRouter.
