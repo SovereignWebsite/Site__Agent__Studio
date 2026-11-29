@@ -63,7 +63,7 @@
    ],
    "seconds": 6,
    "title": "The wall",
-   "narration": "Seventeen came back; three were never run.",
+   "narration": "Eighteen came back; two were never run.",
    "sources": [
     {
      "claim": "T1 to T4 and SR-01 to SR-16, 29 Nov 2026.",
@@ -73,7 +73,7 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Twenty asked, seventeen back."
+   "on_screen": "Twenty asked, eighteen back."
   },
   {
    "id": "plate",
@@ -261,7 +261,7 @@
    ],
    "seconds": 9,
    "title": "Clips",
-   "narration": "Clips cost far more. Of four, one was worth keeping: a slow mist loop. The eighty-credit one failed from a weak start.",
+   "narration": "Clips cost far more. Of these four, one was worth keeping: a slow mist loop. The eighty-credit one failed from a weak start.",
    "sources": [
     {
      "claim": "Clips 1 of 4 usable; SR-05 80 from the weak SR-01 still.",
@@ -274,6 +274,28 @@
    "on_screen": "Clips: one of four worth keeping."
   },
   {
+   "id": "retest",
+   "kind": "component",
+   "component": "hf4-retest",
+   "span": [
+    0,
+    12
+   ],
+   "seconds": 12,
+   "title": "A fair retest",
+   "narration": "A fair retest, from the good plate. The clip is faithful: the glow breathes, the haze drifts. But it cost eighty credits, forty stills, for motion our code can add.",
+   "sources": [
+    {
+     "claim": "SR-17: usable, 80 credits, from the T1-2 plate (2 credits).",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Faithful, but forty stills."
+  },
+  {
    "id": "close",
    "kind": "component",
    "component": "hf4-wall",
@@ -283,10 +305,10 @@
    ],
    "seconds": 8,
    "title": "The verdict",
-   "narration": "Eleven of seventeen were usable. A talking presenter was tested and not shown. Stills, yes. Clips, not yet.",
+   "narration": "Eleven of eighteen were usable. A talking presenter was tested and not shown. Stills, yes. Clips, not yet.",
    "sources": [
     {
-     "claim": "Totals 236.77 credits, 17 judged, 11 usable; SR-09 internal.",
+     "claim": "Batch 1: 20 requests, 18 back, 11 usable, 326.47 credits (ledger total 406.47 less SR-17's 80, a later retest); SR-09 internal.",
      "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
      "title": "Higgsfield ledger, judged by higgsfield.c",
      "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"

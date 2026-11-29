@@ -255,6 +255,26 @@
    "id": "hf4-wall",
    "title": "Higgsfield v0.4: open, wall, close",
    "beat": "The wall with every usable result shown, including the infographics and the titled poster (Dinis Cruz, 29 Nov 2026)."
+  },
+  {
+   "id": "hf4-storyboard",
+   "title": "Higgsfield v0.4: storyboard",
+   "beat": "Six generated storyboard frames, large, then a strip; one briefs a code sketch."
+  },
+  {
+   "id": "hf4-mist-posters",
+   "title": "Higgsfield v0.4: mist and posters",
+   "beat": "The mist loop behind a code-set title, looping for free; posters titled by the page or by the model."
+  },
+  {
+   "id": "hf4-words",
+   "title": "Higgsfield v0.4: words",
+   "beat": "The two generated infographics, checked word by word, with a loupe."
+  },
+  {
+   "id": "hf4-retest",
+   "title": "Higgsfield v0.4: the fair retest",
+   "beat": "SR-17 beside the same still moved by code: alike, at forty times the cost."
   }
  ]
 }

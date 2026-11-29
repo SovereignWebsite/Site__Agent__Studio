@@ -322,7 +322,7 @@
    "result_vault": [
     "Vault dc25nk5g, queue/SR-05/ (read key: https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio')"
    ],
-   "usable": "no",
+   "usable": "yes, at poor value",
    "usable_why": "SR-05: Moving plate built on the weak SR-01 still, with the stray teal block; 80 credits, the most expensive result and not usable.",
    "could_code_do_it": "No: a filmic moving plate is beyond one round of our shaders",
    "use_it_for": "A short moving plate seeked to a scene's time, under code-drawn words",
@@ -340,6 +340,14 @@
      "app_credits_spent": 80.0,
      "credit_source": "subscription",
      "vault": "Vault dc25nk5g, queue/SR-05/ (read key: https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio')"
+    },
+    {
+     "test": "SR-17",
+     "usable": "yes",
+     "why": "The fair clip test from the good T1-2 plate: faithful, gentle motion; 80 credits, 40 times its still, for motion code could add.",
+     "app_credits_spent": 80.0,
+     "credit_source": "subscription",
+     "vault": "Vault dc25nk5g, queue/SR-17/"
     }
    ]
   },
@@ -394,7 +402,7 @@
    "limits": "DOP: 720p, 3 to 5 s, Lite, Standard or Turbo (speed only). Cinema Studio 4K: brief in, directed multi-shot out",
    "licence": "We own outputs and may use them commercially on any plan (Terms of Use 4.4, via higgsfield.c's research page, read 28 Nov). Not exclusive; may train Higgsfield's models. Keep C2PA data.",
    "result_vault": null,
-   "usable": null,
+   "usable": "no",
    "usable_why": null,
    "could_code_do_it": "Yes for a 2D push-in; not for a believable 3D move through a generated plate",
    "use_it_for": "A camera move into a plate for an opening",
@@ -404,7 +412,17 @@
    "app_credits_source": "Higgsfield public pages (pricing.md, help) or higgsfield.b's relayed rates; real figures from spend.json",
    "api_usd": null,
    "api_usd_source": null,
-   "not_run": "SR-07 running when reported: Higgsfield DOP is not offered through the connector; a Push In preset was used instead."
+   "not_run": null,
+   "results": [
+    {
+     "test": "SR-07",
+     "usable": "no",
+     "why": "Asked for 5 s, 16:9; the Push In preset returned 15 s, 1440x2560 vertical with audio, from the weak SR-01 still. 89.70 credits, the dearest clip.",
+     "app_credits_spent": 89.7,
+     "credit_source": "subscription",
+     "vault": "Vault dc25nk5g, queue/SR-07/"
+    }
+   ]
   },
   {
    "id": "grok-imagine",
@@ -782,5 +800,5 @@
   }
  ],
  "units": "Two units, never mixed: app_credits (account B's subscription, spent by higgsfield.b) and api_usd (the separate prepaid API balance, not in use). About 2 credits a still and 12.5 a 5 s clip, as relayed from higgsfield.b by c.maestro.",
- "batch_1_result": "Judged by higgsfield.c, 29 Nov 2026 about 07:00 UTC (Site__Agent__Studio site/productions/higgsfield/ledger.json, ffa452c). 236.77 subscription credits over 17 requests including T1 to T4: 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits and 1 of 4 usable (the T3 mist loop; ledger e90ef09), and SR-05 and SR-14 failed because they started from the failed SR-01 still. Through the connector: no Vibe Motion, no DOP, no AutoSprite; Nano Banana 2 was run where Pro was asked."
+ "batch_1_result": "Judged by higgsfield.c, 29 Nov 2026 about 07:00 UTC (Site__Agent__Studio site/productions/higgsfield/ledger.json, ffa452c). 236.77 subscription credits over 17 requests including T1 to T4: 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits and 1 of 4 usable (the T3 mist loop; ledger e90ef09), and SR-05 and SR-14 failed because they started from the failed SR-01 still. Through the connector: no Vibe Motion, no DOP, no AutoSprite; Nano Banana 2 was run where Pro was asked. Update (ledger fa26cb9): SR-07 ran and is not usable (89.70); SR-17, the fair retest, is usable but 80 credits. All clips: 2 of 6 usable. Total on our requests 406.47 credits."
 }

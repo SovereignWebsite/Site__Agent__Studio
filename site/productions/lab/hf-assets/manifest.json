@@ -418,9 +418,55 @@
    "model": "as recorded by higgsfield.b (ledger.json)",
    "kind": "still",
    "label": "Image made by AI"
+  },
+  {
+   "file": "sr07-sheet-480.webp",
+   "bytes": 44878,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-07/SR-07-push-in.mp4"
+   },
+   "sha256_original": "f70e499c79f8c7454ad31738fcc745d9a02ad8afc11e8a663437c346870a914e",
+   "request": "SR-07",
+   "model": "Push In preset (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 15.08,
+   "frame_at_t": "floor((t mod 15.08) / 15.08 * 24)",
+   "note": "centre crop to 16:9"
+  },
+  {
+   "file": "sr17-sheet-480.webp",
+   "bytes": 51316,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-17/SR-17-moving-plate.mp4"
+   },
+   "sha256_original": "c3355dc26677a8b10eed46fd7063ed1efaaeda8ff19639f003857f316524bc59",
+   "request": "SR-17",
+   "model": "image to video (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 5.04,
+   "frame_at_t": "floor((t mod 5.04) / 5.04 * 24)",
+   "note": null
   }
  ],
- "total_bytes": 1809217,
+ "total_bytes": 1905411,
  "limit": "Every file under 500 KB (Dinis Cruz, 29 Nov 2026); originals in the vault.",
  "shown_publicly_note": "SR-02, SR-03 and SR-16 (briefed internal) may be shown: Dinis Cruz, in the film lead's session, 29 Nov 2026. SR-09 (presenter) stays internal."
 }

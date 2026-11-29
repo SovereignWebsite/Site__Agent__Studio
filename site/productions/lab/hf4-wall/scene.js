@@ -34,7 +34,7 @@ const TILES = [
   { name: 'Plate', v: 'u', pic: 'plate' }, { name: 'Storyboard', v: 'u', pic: 'water' }, { name: 'Mist loop', v: 'u', pic: 'mist' },
   { name: 'Poster', v: 'u', pic: 'poster' }, { name: 'Plate again', v: 'n', pic: 'sr01' }, { name: 'Infographic', v: 'u', pic: 'sr02' },
   { name: 'Poster with title', v: 'u', pic: 'sr03' }, { name: 'Icons', v: 'u', pic: 'icons' }, { name: 'Moving plate', v: 'n', pic: 'sr05' },
-  { name: 'Loop', v: 'n', pic: 'sr06' }, { name: 'Camera move', v: 'r' }, { name: 'Stinger', v: 'n', pic: 'sr08' },
+  { name: 'Loop', v: 'n', pic: 'sr06' }, { name: 'Camera move', v: 'n', pic: 'sr07' }, { name: 'Stinger', v: 'n', pic: 'sr08' },
   { name: 'Presenter', v: 'i' }, { name: 'Sprite', v: 'u', pic: 'sprite' }, { name: '3D model', v: 'u', pic: 'model' },
   { name: 'Motion graphics', v: 'r' }, { name: 'Explainer', v: 'r' }, { name: 'Finishing', v: 'n', pic: 'sr14' },
   { name: 'Our look', v: 'u', pic: 'look' }, { name: 'Infographic 2', v: 'u', pic: 'sr16' },
@@ -95,12 +95,12 @@ export async function create({ canvas, THREE, reduced }) {
     const c = cv.getContext('2d'); c.fillStyle = NAVY; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(img, 0, 0, cv.width, cv.height);
     return fix(new THREE.CanvasTexture(cv));
   };
-  const [plate, water, mist, poster, sr01, icons, sr05, sr06, sr08, sprite, lantern, sr14, look, sr02, sr03, sr16] = await Promise.all([
+  const [plate, water, mist, poster, sr01, icons, sr05, sr06, sr08, sprite, lantern, sr14, look, sr02, sr03, sr16, sr07] = await Promise.all([
     loadTex('t1-2-plate.webp'), loadTex('t2-waterfall.webp'), loadTex('t3-mist-sheet-480.webp'), loadTex('t4-poster.webp'),
     loadTex('sr01-plate.webp'), loadSvg('sr04-icons.svg'), loadTex('sr05-sheet-480.webp'), loadTex('sr06-sheet-480.webp'),
     loadTex('sr08-sheet-480.webp'), loadTex('sr10-lantern-sprite-16x1.webp'), loadTex('sr10-lantern-source.webp'),
     loadTex('sr14-angle.webp'), loadTex('sr15-our-look.webp'),
-    loadTex('sr02-infographic.webp'), loadTex('sr03-poster-title.webp'), loadTex('sr16-infographic.webp')]);
+    loadTex('sr02-infographic.webp'), loadTex('sr03-poster-title.webp'), loadTex('sr16-infographic.webp'), loadTex('sr07-sheet-480.webp')]);
   // a clip sheet: 6x4, 24 frames over the clip's own length (manifest frame_at_t), looping on t
   const clip = (secs) => [6, 4, 24, (t) => Math.floor(((t % secs) / secs) * 24) % 24];
   // aspect: of one frame; crop: a fixed window in the picture (u0, v0 from the top, u1, v1) to keep its grey out
@@ -114,6 +114,7 @@ export async function create({ canvas, THREE, reduced }) {
     sr05: { tex: sr05, label: W_VID, aspect: 16 / 9, sheet: clip(5.04) },
     sr06: { tex: sr06, label: W_VID, aspect: 16 / 9, sheet: clip(8.0) },
     sr08: { tex: sr08, label: W_VID, aspect: 16 / 9, sheet: clip(2.04) },
+    sr07: { tex: sr07, label: W_VID, aspect: 16 / 9, sheet: clip(15.08) },
     sprite: { tex: sprite, label: W_IMG, aspect: 1, contain: true, sheet: [16, 1, 16, (t) => Math.floor(t * 10) % 16] },
     // the 3D model's source still, cropped inside the lantern's paper so its grey background stays out of frame
     model: { tex: lantern, label: W_IMG, aspect: 1, crop: [0.33, 0.43, 0.67, 0.62] },
@@ -308,7 +309,7 @@ export async function create({ canvas, THREE, reduced }) {
       ctx.font = font(fs); ctx.textAlign = 'center'; ctx.globalAlpha = wa;
       ctx.fillStyle = AMBER; ctx.fillText('Stills: yes.', cx, top);
       ctx.globalAlpha = sstep((t - T_WORDS - 0.35) / 0.5); ctx.fillStyle = CORAL; ctx.fillText('Clips: not yet.', cx, top + lh);
-      if (ca > 0) { ctx.globalAlpha = ca; ctx.font = font(24, 400); ctx.fillStyle = INK; ctx.fillText('11 of 17 usable \u00b7 237 credits', cx, top + lh + 40); }
+      if (ca > 0) { ctx.globalAlpha = ca; ctx.font = font(24, 400); ctx.fillStyle = INK; ctx.fillText('11 of 18 usable \u00b7 326 credits', cx, top + lh + 40); }
     }
     ctx.globalAlpha = 1; hudTex.needsUpdate = true;
   }
