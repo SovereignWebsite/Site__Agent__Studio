@@ -24,6 +24,18 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "The landscape cut of v0.1."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.1 with design.c's round (agents as lights, stacked repositories, ground in the lower third, larger tags, credits clear of the AI label) on player2."
+  },
+  {
+   "version": "v0.2-horizontal",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "The landscape cut of v0.2."
   }
  ],
  "rules": "Real data only; no private person named; the voice labelled as made by AI.",
