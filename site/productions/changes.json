@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "737d0c0",
+   "date_utc": "2026-11-29 02:08",
+   "what": "social-posting: Dinis Cruz: the SG/Send hand-over is the yes; build starts",
+   "detail": ""
+  },
+  {
    "commit": "241551c",
    "date_utc": "2026-11-29 01:39",
    "what": "social-posting: treatment v6.2, block 3 true to the ABP as enforced today",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:52",
    "what": "Productions: the cell's roles include Render, so the build runs again",
    "detail": "My 3b9b514 added a run with the role Render but no such role, and build.py stopped (found by c.productions-cells)."
-  },
-  {
-   "commit": "2aa89b2",
-   "date_utc": "2026-11-28 17:51",
-   "what": "Agile Cells v0.6 script (not yet listed): empathy for people who run Agile",
-   "detail": "Dinis Cruz on v0.5 (recorded in production.json): the audience already runs Agile;\nthe principles are sound, the word and the execution hardened; \"Agile is great, but\nit struggles to scale. Now we have a way to make it scale.\" v0.6 opens on that\nproposition (no Fowler), shows the four values, then Ron Jeffries's 2018 words that\nthe values still offer the best way he knows (exactly quoted, credited), then the\ncell, the scale, the real film and the close. 82 s. lab/cells-sound being built.\nPages not rebuilt: build.py stops on a cell.json run with role \"Render\" (3b9b514)."
   }
  ]
 }
