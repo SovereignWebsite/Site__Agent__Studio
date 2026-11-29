@@ -277,7 +277,13 @@ export async function mount(root) {
   let ac = null, gain = null, tap = null, buffers = null, live = [];
   const hasVoice = scenes.some((s) => s.audio);
   async function loadAudio() {
-    if (ac) return; ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.connect(ac.destination); tap = ac.createMediaStreamDestination(); gain.connect(tap);
+    if (ac) return;
+    // iPhone: Web Audio obeys the ring/silent switch unless the page asks for playback, and a context is only allowed to start inside the tap,
+    // so it is made and resumed here before any await (player2.js only; assets/player.js is untouched so signed films keep their digests)
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older browsers */ }
+    ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume().catch(() => {});
+    try { const u = ac.createBufferSource(); u.buffer = ac.createBuffer(1, 1, 22050); u.connect(ac.destination); u.start(0); } catch { /* unlock is best effort */ }
+    gain = ac.createGain(); gain.connect(ac.destination); tap = ac.createMediaStreamDestination(); gain.connect(tap);
     if (!hasVoice) return; say('Loading the voice.');
     buffers = await Promise.all(scenes.map(async (s) => { if (!s.audio) return null; try { const r = await fetch(new URL(s.audio, base)); return await ac.decodeAudioData(await r.arrayBuffer()); } catch { return null; } }));
     say('');

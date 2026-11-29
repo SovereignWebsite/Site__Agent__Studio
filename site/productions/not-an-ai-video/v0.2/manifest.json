@@ -2,11 +2,11 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "not-an-ai-video",
  "version": "v0.2",
- "digest": "ad67196b0ae06823826b97d115c9ac6976e3e9f39030b3c816688e23eb045d22",
+ "digest": "de9c842baf31b7bbfe20280125545413c290b334938f241eda37bf29e814122a",
  "files": [
   {
    "path": "assets/player2.js",
-   "sha256": "4087807adb4e26d195c7f1d14dadfada9630ff24ea9e9dc79eef057a8b5e9f03"
+   "sha256": "5ee72bc1672f0a403027afc3d5975f5ffd3e4f7ab091b4770dc0ecbdda089055"
   },
   {
    "path": "not-an-ai-video/v0.2/scenes.json",
