@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "304bfcc",
+   "date_utc": "2026-11-29 23:00",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "a41f031",
    "date_utc": "2026-11-29 23:00",
    "what": "newsreel v0.3: v0.2 on player 2 (the iPhone sound fix), for Dinis to try; v0.2 unchanged",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 21:33",
    "what": "sgit: film 1 cover mock-up stills for the cover test",
    "detail": ""
-  },
-  {
-   "commit": "30595d1",
-   "date_utc": "2026-11-29 21:32",
-   "what": "sgit: film 1 treatment v2.2, the private branch in one line",
-   "detail": "c.sgit's condition for the cut: name the private clone branch in the Git\ncomparison (S2, S4, S5); the full picture goes to film 2."
   }
  ]
 }

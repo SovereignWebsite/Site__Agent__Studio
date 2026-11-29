@@ -1,0 +1,554 @@
+{
+ "player": 2,
+ "id": "newsreel",
+ "version": "v0.4",
+ "title": "PrompTugal.news: the latest",
+ "theme": "ink",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Synthetic presenters, made by code · voice made by AI · sources on the page",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (a stock preset)",
+  "speed": 1.15
+ },
+ "from": {
+  "what": "Brief v0.3, signed off by the cell; scripts by journalist@newsroom",
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md",
+  "data": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/sources.md"
+ },
+ "scenes": [
+  {
+   "id": "desk-0",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    0,
+    3.15
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "Europe to back up to 7 AI gigafactories. Portugal's AI gigafactory plan, 1 of 5. Up to 7 AI gigafactories for the EU; Iberian bid: Portugal and Spain; Portugal: up to €200 million (first stage), matched by EuroHPC; the government's figures, not checked; not confirmed: whether the bid was submitted. EuroHPC, the EU's supercomputing body: call closed 12 November; selection expected early 2027.",
+   "seconds": 3.15
+  },
+  {
+   "id": "desk-1",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    3.15,
+    6.55
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "Portugal's bid for an EU AI gigafactory.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/02-desk-1.mp3",
+   "lead": 0.08,
+   "tail": 0.73,
+   "seconds": 3.4
+  },
+  {
+   "id": "desk-2",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    6.55,
+    8.5
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "Europe will support up to seven.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/03-desk-2.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 2.11
+  },
+  {
+   "id": "desk-3",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    8.5,
+    12.35
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "In June, the government said Portugal would join an Iberian bid.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/04-desk-3.mp3",
+   "lead": 0.08,
+   "tail": 0.53,
+   "seconds": 3.85
+  },
+  {
+   "id": "desk-4",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    12.35,
+    14.9
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "Portugal's share may reach two hundred million.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/05-desk-4.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 3.36
+  },
+  {
+   "id": "desk-5",
+   "kind": "component",
+   "component": "newsreel-desk",
+   "span": [
+    14.9,
+    20
+   ],
+   "title": "The latest: Portugal's AI gigafactory plan",
+   "narration": "The EuroHPC call closed on the twelfth of November, and a decision is expected in early twenty twenty-seven.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/06-desk-5.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 5.79
+  },
+  {
+   "id": "weather-0",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    0,
+    1.0
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "Faro 20.6 °C. London: no fresh forecast today. No weather warnings in Portugal (IPMA: all 25 areas green). Today's highs: Bragança 14.8, Porto 16.5, Lisboa 17.8, Faro 20.6 °C. Faro, the next three days: 20.6, 17.7, 17.8 °C; rain chance 2, 8, 0 %. The London check: no verdict today. Our London forecast is a day old.",
+   "seconds": 1.0
+  },
+  {
+   "id": "weather-1",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    1.0,
+    3.2
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "The weather, from IPMA.",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/08-weather-1.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 3.26
+  },
+  {
+   "id": "weather-2",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    3.2,
+    8.0
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "No warnings anywhere in Portugal today.",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/09-weather-2.mp3",
+   "lead": 0.08,
+   "tail": 2.45,
+   "seconds": 4.8
+  },
+  {
+   "id": "weather-3",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    8.0,
+    14.1
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "Today's highs: Bragança fifteen, Porto sixteen and a half, where rain is all but certain, Lisbon eighteen, and Faro almost twenty-one, with little chance of rain.",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/10-weather-3.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 11.35
+  },
+  {
+   "id": "weather-4",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    14.1,
+    18.0
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "Faro stays near eighteen for the next two days.",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/11-weather-4.mp3",
+   "lead": 0.08,
+   "tail": 1.5,
+   "seconds": 3.9
+  },
+  {
+   "id": "weather-5",
+   "kind": "component",
+   "component": "newsreel-weather",
+   "span": [
+    18.0,
+    24
+   ],
+   "title": "The weather: Portugal and the London check",
+   "narration": "And the London check? No verdict today: our London forecast is a day old.",
+   "sources": [
+    {
+     "claim": "City forecasts for 29 Nov to 1 Dec (Faro 20.6, 17.7, 17.8 °C; Lisboa 17.8; Porto 16.5; Bragança 14.8), read 29 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "No IPMA warning in force; all 25 areas green, read 29 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    },
+    {
+     "claim": "London forecast read 28 Nov 07:11 UTC, past its 13-hour stale-after limit, so no verdict is given.",
+     "url": "https://data.promptugal.news/api/v1/open-meteo-london/latest.json",
+     "title": "London forecast, via data.promptugal.news",
+     "publisher": "Weather data by Open-Meteo.com (CC BY 4.0)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/12-weather-5.mp3",
+   "lead": 0.08,
+   "tail": 1.06,
+   "seconds": 6.0
+  },
+  {
+   "id": "overnight-0",
+   "kind": "component",
+   "component": "newsreel-overnight",
+   "span": [
+    0,
+    0.8
+   ],
+   "title": "Overnight, for Dinis",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "140 commits between 28 Nov 22:00 and 29 Nov 07:00 UTC, 46 of them in the 02:00 hour, read 29 Nov 13:20 UTC.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev",
+     "title": "Site__Agent__Studio, dev branch history",
+     "publisher": "GitHub (public repository)"
+    },
+    {
+     "claim": "Eight items waiting on Dinis and two decided at 01:30 UTC on 29 Nov, feed updated 29 Nov 12:05 UTC.",
+     "url": "https://github.com/PrompTugal/PrompTugal__News__Website/blob/dev/board/team/maestro.c/channel/decisions.json",
+     "title": "The maestro's decisions feed",
+     "publisher": "maestro.c, account C (public repository)"
+    }
+   ],
+   "on_screen": "Overnight: 140 commits, 8 decisions wait for you. P800 index: 8 waiting, 140 commits, 2 decided. P801 Waiting on you (since yesterday), 1/2 and 2/2, each ask with its time. P802 The night in commits, by hour and by agent. P803 Decided overnight: both at 01:30 UTC.",
+   "seconds": 0.8
+  },
+  {
+   "id": "overnight-1",
+   "kind": "component",
+   "component": "newsreel-overnight",
+   "span": [
+    0.8,
+    3.0
+   ],
+   "title": "Overnight, for Dinis",
+   "narration": "Good morning.",
+   "sources": [
+    {
+     "claim": "140 commits between 28 Nov 22:00 and 29 Nov 07:00 UTC, 46 of them in the 02:00 hour, read 29 Nov 13:20 UTC.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev",
+     "title": "Site__Agent__Studio, dev branch history",
+     "publisher": "GitHub (public repository)"
+    },
+    {
+     "claim": "Eight items waiting on Dinis and two decided at 01:30 UTC on 29 Nov, feed updated 29 Nov 12:05 UTC.",
+     "url": "https://github.com/PrompTugal/PrompTugal__News__Website/blob/dev/board/team/maestro.c/channel/decisions.json",
+     "title": "The maestro's decisions feed",
+     "publisher": "maestro.c, account C (public repository)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/14-overnight-1.mp3",
+   "lead": 0.08,
+   "tail": 1.44,
+   "seconds": 2.2
+  },
+  {
+   "id": "overnight-2",
+   "kind": "component",
+   "component": "newsreel-overnight",
+   "span": [
+    3.0,
+    9.0
+   ],
+   "title": "Overnight, for Dinis",
+   "narration": "Eight decisions are waiting for you, from a skills folder in every agent to a talk-to-your-music cell.",
+   "sources": [
+    {
+     "claim": "140 commits between 28 Nov 22:00 and 29 Nov 07:00 UTC, 46 of them in the 02:00 hour, read 29 Nov 13:20 UTC.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev",
+     "title": "Site__Agent__Studio, dev branch history",
+     "publisher": "GitHub (public repository)"
+    },
+    {
+     "claim": "Eight items waiting on Dinis and two decided at 01:30 UTC on 29 Nov, feed updated 29 Nov 12:05 UTC.",
+     "url": "https://github.com/PrompTugal/PrompTugal__News__Website/blob/dev/board/team/maestro.c/channel/decisions.json",
+     "title": "The maestro's decisions feed",
+     "publisher": "maestro.c, account C (public repository)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/15-overnight-2.mp3",
+   "lead": 0.08,
+   "tail": 1.01,
+   "seconds": 6.0
+  },
+  {
+   "id": "overnight-3",
+   "kind": "component",
+   "component": "newsreel-overnight",
+   "span": [
+    9.0,
+    15.0
+   ],
+   "title": "Overnight, for Dinis",
+   "narration": "Overnight, your agents made a hundred and forty commits.",
+   "sources": [
+    {
+     "claim": "140 commits between 28 Nov 22:00 and 29 Nov 07:00 UTC, 46 of them in the 02:00 hour, read 29 Nov 13:20 UTC.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev",
+     "title": "Site__Agent__Studio, dev branch history",
+     "publisher": "GitHub (public repository)"
+    },
+    {
+     "claim": "Eight items waiting on Dinis and two decided at 01:30 UTC on 29 Nov, feed updated 29 Nov 12:05 UTC.",
+     "url": "https://github.com/PrompTugal/PrompTugal__News__Website/blob/dev/board/team/maestro.c/channel/decisions.json",
+     "title": "The maestro's decisions feed",
+     "publisher": "maestro.c, account C (public repository)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/16-overnight-3.mp3",
+   "lead": 0.08,
+   "tail": 2.92,
+   "seconds": 6.0
+  },
+  {
+   "id": "overnight-4",
+   "kind": "component",
+   "component": "newsreel-overnight",
+   "span": [
+    15.0,
+    20.0
+   ],
+   "title": "Overnight, for Dinis",
+   "narration": "Two were settled at half past one: approval is the download, and the name is Agile Cells.",
+   "sources": [
+    {
+     "claim": "140 commits between 28 Nov 22:00 and 29 Nov 07:00 UTC, 46 of them in the 02:00 hour, read 29 Nov 13:20 UTC.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev",
+     "title": "Site__Agent__Studio, dev branch history",
+     "publisher": "GitHub (public repository)"
+    },
+    {
+     "claim": "Eight items waiting on Dinis and two decided at 01:30 UTC on 29 Nov, feed updated 29 Nov 12:05 UTC.",
+     "url": "https://github.com/PrompTugal/PrompTugal__News__Website/blob/dev/board/team/maestro.c/channel/decisions.json",
+     "title": "The maestro's decisions feed",
+     "publisher": "maestro.c, account C (public repository)"
+    }
+   ],
+   "on_screen": "",
+   "audio": "audio/17-overnight-4.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 6.49
+  },
+  {
+   "id": "end",
+   "kind": "credits",
+   "seconds": 5.61,
+   "title": "PrompTugal.news",
+   "narration": "That was PrompTugal.news. Every line has a source, on the page.",
+   "lines": [
+    "PrompTugal.news · the latest",
+    "Powered by RiskMandate, and not independent of it",
+    "Synthetic presenters, made by code, no real person · voice made by AI",
+    "Every line has a source: on the page below"
+   ],
+   "sources": [
+    {
+     "claim": "PrompTugal.news's own disclosure.",
+     "url": "https://promptugal.news/about/",
+     "title": "About PrompTugal.news",
+     "publisher": "PrompTugal.news"
+    }
+   ],
+   "on_screen": "PrompTugal.news · the latest. Powered by RiskMandate, and not independent of it. Synthetic presenters, made by code, no real person · voice made by AI.",
+   "shape": "spine",
+   "lead": 0.25,
+   "tail": 1.0,
+   "audio": "audio/18-end.mp3"
+  }
+ ]
+}

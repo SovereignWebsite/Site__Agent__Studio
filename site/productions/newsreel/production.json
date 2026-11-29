@@ -29,13 +29,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "v0.2 unchanged, played by the studio's new player (player 2), which fixes the silent voice on iPhone (studio-manager, c722297: the audio session set to playback, the sound started inside the tap). Same scenes, voice and length. For Dinis only, not for posting as it stands: the overnight block is personal."
+  },
+  {
+   "version": "v0.4",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "From Dinis Cruz's note on v0.2 (29 Nov, on his iPhone): the voice ran ahead of the pictures. Now each spoken line is its own scene, starting with the picture it belongs to, and a picture slows to fit when its line is longer (the weather highs most, 1.86 times). The voice is slower (1.15 instead of 1.3). Player 2 (the iPhone sound fix). 79.1 s. For Dinis only, not for posting as it stands: the overnight block is personal."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
  "storyboard": "https://newsreel.video.cells.sovereignweb.site/storyboards/",
  "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.3: v0.2 on the new player, for the iPhone sound. For Dinis Cruz only, not for posting as it stands: its overnight block is a personal brief for him. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
+ "status_note": "v0.4: the voice in sync with the pictures, on the new player. For Dinis Cruz only, not for posting as it stands: its overnight block is a personal brief for him. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
  "links": [
   {
    "label": "The cell's site",
