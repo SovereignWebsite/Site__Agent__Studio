@@ -51,7 +51,7 @@ const LAY = {
     phones: { z: -3.6, xs: [-1.98, -0.66, 0.66, 1.98], w: 0.95, h: 1.85, yaw: -4 }, row: { z: 3.0, xs: [-1.35, -0.45, 0.45, 1.35] },
     cams: [{ t: 0, l: [-0.3, 0.8, 1.25], d: 8.9, p: 44, y: -18 }, { t: 2.7, l: [-0.1, 0.8, 1.05], d: 9.3, p: 44, y: -14 },
       { t: 4.7, l: [-0.15, 0.4, -1.55], d: 14.3, p: 40, y: -4 }, { t: 8.0, l: [-0.15, 0.4, -1.55], d: 14.0, p: 40, y: -3 },
-      { t: 11.8, l: [-0.15, 0.4, -1.5], d: 14.3, p: 41, y: -4 }, { t: 13.8, l: [-0.2, 0.6, -0.4], d: 16.5, p: 46, y: -5 }, { t: 16, l: [-0.2, 0.6, -0.35], d: 16.3, p: 46, y: -6 }] },
+      { t: 11.8, l: [-0.15, 0.4, -1.5], d: 14.3, p: 41, y: -4 }, { t: 13.4, l: [-0.1, 0.3, 0.9], d: 15.0, p: 47, y: -5 }, { t: 16, l: [0.0, 0.25, 2.35], d: 12.0, p: 48, y: -6 }] },
   land: { fov: 30, hexRot: 30, cell: [-4.7, 0.7], r: 1.9, agent: [-5.35, 0.5, 0.2], hash: [-5.4, 2.0, 0.3],
     S: [-4.6, 0.55, 0.45], G: [-3.05, 0.55, 0.35], P: [-2.3, 0.55, 0.15], hub: [-0.6, 1.5, -0.7], clock: [-0.6, 3.0, -0.9], bufSide: -1, labPx: 20, side: -1, whenLeft: true, listPx: 26,
     phones: { z: -1.3, xs: [1.2, 2.95, 4.7, 6.45], w: 1.0, h: 1.95, yaw: -6 }, row: { z: 1.4, xs: [-6.05, -5.15, -4.25, -3.35] },
@@ -127,6 +127,10 @@ export async function create({ canvas, THREE, reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(1); renderer.setClearColor(0x0b1420, 1);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 9 / 16, 0.3, 300); scene.add(camera);
+  const veilU = { uA: { value: 0 } }, veil = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: veilU,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'precision highp float; uniform float uA; varying vec2 vUv; void main(){ gl_FragColor = vec4(0.043, 0.078, 0.125, smoothstep(0.30, 0.21, vUv.y) * uA); }' }));
+  veil.position.z = -1; veil.renderOrder = 999; veil.frustumCulled = false; camera.add(veil);
   const disposables = [], keep = (x) => { disposables.push(x); return x; };
   const camU = { value: new V3() }, unitPlane = keep(new THREE.PlaneGeometry(1, 1));
   const shader = (o) => keep(new THREE.ShaderMaterial(o));
@@ -256,7 +260,7 @@ export async function create({ canvas, THREE, reduced }) {
   const L = {
     agent: label([{ text: 'posting agent', weight: 600 }]), hash: label([{ text: 'hash matches', weight: 600, color: '#5fd0c5' }]),
     refuse: label([{ text: 'no approval', weight: 700, color: '#ff6b5e' }]),
-    buffer: label([{ text: 'Buffer', weight: 700, size: 1.12 }, { text: 'paid plan', size: 0.98, color: '#c3ccd4' }]),
+    buffer: label([{ text: 'Buffer', weight: 700, size: 1.25 }, { text: 'paid plan', size: 1.12, color: '#c3ccd4' }]),
     when: label([{ text: 'now, or at a set time', weight: 700 }]),
     ch: STORY.channels.map((c) => label([{ text: c.name, weight: 700 }, ...(c.ai ? [{ text: c.setting + ',', size: 0.84, color: '#d7dde2' }, { text: 'AI label on', size: 0.84, weight: 600, color: '#5fd0c5' }] : [{ text: c.setting, size: 0.84, color: '#d7dde2' }])])),
     rec: ['film', 'file', 'hash', 'post'].map((s) => label([{ text: s, weight: 700 }])),
@@ -371,12 +375,12 @@ export async function create({ canvas, THREE, reduced }) {
       const s = out * (1 - 0.75 * c); ok.m.scale.set(0.5 * s, 0.65 * s, 1); ok.u.uA.value = out * (1 - seg(t, T.hubIn[1] - 0.15, T.hubIn[1])); ok.u.uGlow.value = pass * 0.6; }
 
     // Buffer: a hub of two thin rings, with a clock beside it
-    const hubA = seg(t, 2.9, 3.5), recv = Math.exp(-Math.pow((t - T.hubIn[1]) * 4, 2)), fanP = Math.exp(-Math.pow((t - T.fly - 0.2) * 3, 2));
+    const hubA = seg(t, 3.35, 3.75), recv = Math.exp(-Math.pow((t - T.hubIn[1]) * 4, 2)), fanP = Math.exp(-Math.pow((t - T.fly - 0.2) * 3, 2));
     hubRings.forEach((m, i) => { m.position.copy(hub); m.rotation.set(-Math.PI / 2, 0, t * (i ? -0.25 : 0.15)); m.scale.setScalar(1 + recv * 0.12 * (i + 1)); m.material.uniforms.uA.value = hubA * (0.75 + 0.6 * recv + 0.3 * fanP); });
     hubDisc.position.copy(hub).add(new V3(0, -0.01, 0)); hubDisc.rotation.x = -Math.PI / 2; hubDisc.material.uniforms.uA.value = hubA; hubDisc.material.uniforms.uP.value = recv + fanP * 0.6;
     setGlow(hubGlow, hub, 1.2, hubA * (0.18 + 0.6 * recv + 0.35 * fanP));
     lights[1].set(hub.x, 1.6, hub.z); lc[1].set(...INK).multiplyScalar(hubA * (0.05 + 0.08 * recv)); sh[1].set(hub.x, hub.z, 0.6, 0.35 * hubA);
-    place(L.buffer, hub.clone().addScaledVector(up, -0.42), 27, seg(t, 3.5, 4.0) * (1 - seg(t, 12, 12.6)), 0, 0.5);
+    place(L.buffer, hub.clone().addScaledVector(up, -0.42), 27, (t < 3.6 ? 0 : seg(t, 3.6, 3.85)) * (1 - seg(t, 12, 12.6)), 0, 0.5);
     const ck = backOut((t - T.clock[0]) / 0.5), hand = lerp(0, 120 * D2R, seg(t, T.sweep[0], T.sweep[1])), hit = seg(t, T.sched - 0.15, T.sched + 0.1);
     clockU.uHand.value = hand; clockU.uHit.value = hit * (0.6 + 0.4 * Math.exp(-Math.pow((t - T.sched) * 3, 2)));
     clockU.uA.value = clamp((t - T.clock[0]) * 3) * (1 - 0.75 * seg(t, 12, 12.8)); placeQuad(clock, new V3(...lay.clock), 0.95 * Math.max(0.001, ck), 1); clock.visible = t > T.clock[0];
@@ -432,9 +436,11 @@ export async function create({ canvas, THREE, reduced }) {
     lights[3].set(rc.x, 1.4, rc.z); lc[3].set(...TEAL).multiplyScalar(0.05 * seg(t, 12.5, 14) + 0.08 * done);
     cellRim.u.uA.value = intro * (0.9 + 0.5 * done); cellRim.u.uHead.value = lerp(-0.2, 1.2, seg(t, T.done, T.done + 1.2)); cellRim.u.uHeadA.value = done * (1 - seg(t, T.done + 1.0, T.done + 1.3)); cellRim.u.uHeadK.value = 6;
 
+    veilU.uA.value = key === 'port' ? seg(t, 12.0, 12.8) : 0; veil.visible = veilU.uA.value > 0.001;
+    { const vh = 2 * tanF * 1.02; veil.scale.set(vh * camera.aspect * 1.02, vh, 1); }
     renderer.render(scene, camera);
   }
 
-  function dispose() { for (const d of disposables) d.dispose && d.dispose(); renderer.dispose(); }
+  function dispose() { veil.geometry.dispose(); veil.material.dispose(); for (const d of disposables) d.dispose && d.dispose(); renderer.dispose(); }
   return { render, dispose };
 }
