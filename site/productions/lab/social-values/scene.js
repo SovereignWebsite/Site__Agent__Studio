@@ -1,0 +1,386 @@
+// The four values: this film was one sprint, and the four values of the Agile Manifesto are in it. Four warm lights hang
+// above the cell's table and light one by one. Each value is a trade: beside each light what is valued brightens while what
+// is given up dims, and under it the cell acts the value out. 1: spheres pass notes across the table while the file cards
+// slide out of the middle and sit beneath, serving the talk. 2: a tall stack of documents dims and sinks while strips of
+// film frames run out from the film to every sphere and notes fly back. 3: the amber sphere leaves the contract behind and
+// leans into one block of the film, then another, in the middle of the table. 4: the storyboard folds away and a new,
+// different one forms in seconds. Beside the table one small teal sphere keeps writing the chronicle on a growing scroll.
+// Three-quarter orthographic camera over a clean floor; composed for 720x1280 first, 1280x720 second.
+// A lab scene component (see ../harness.js for the contract). render(t) is a pure function of t. Apache-2.0. By c.productions.
+export const meta = {
+  id: 'social-values',
+  title: 'The four values',
+  beat: 'Four warm lights, the four values of the Agile Manifesto, light one by one over the cell, and under each the cell acts out the trade: talk over files, the film over documents, the customer in the middle, a new story in minutes.',
+  seconds: 18,
+  sources: [
+    { title: 'Manifesto for Agile Software Development (2001)', url: 'https://agilemanifesto.org/' },
+    { title: 'How we publish: how this film is made', url: 'https://studio.agents.sovereignweb.site/productions/social-posting/process.md' },
+  ],
+};
+
+// The story, in one place: each value is valued OVER what is given up (UNDER), and the cell ACTS it out, FROM..TO seconds.
+const STORY = {
+  caption: 'the Agile Manifesto, 2001',
+  intro: 3,
+  values: [
+    { over: 'individuals and interactions', under: 'processes and tools', act: 'notes pass across the table; the files slide out of the middle and serve from beneath', from: 3, to: 7 },
+    { over: 'working software', under: 'comprehensive documentation', act: 'the document stack dims and sinks; strips of film run out to every sphere and notes fly back', from: 7, to: 11 },
+    { over: 'customer collaboration', under: 'contract negotiation', act: 'the amber sphere leaves the contract and leans into one block, then another, in the middle', from: 11, to: 14 },
+    { over: 'responding to change', under: 'following a plan', act: 'the storyboard folds away and a new, different one forms in its place', from: 14, to: 18 },
+  ],
+};
+
+const AMBER = [1.0, 0.784, 0.341], TEAL = [0.373, 0.816, 0.773], INK = [0.957, 0.945, 0.91];
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const PI = Math.PI, D2R = PI / 180;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const env = (t, a, b) => sstep((t - a) / (b - a));
+const fract = (x) => x - Math.floor(x);
+function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const split2 = (s) => { const w = s.split(' '); if (w.length < 2) return [s]; let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; };
+
+// world: the cell sits at the origin. Platform (rounded hexagon) and the table on it.
+const PLAT = { r: 3.1, k: 0.5, h: 0.3 }, TABLE = { r: 1.72, k: 0.38, h: 0.13 }, PT = PLAT.h, TT = PLAT.h + TABLE.h;
+const SEAT_R = 2.58, AZ0 = 30 * D2R, EL = 34 * D2R;
+const LAY = {
+  port: { H: 12.6, f: 0.44, sp: 1.72, lampY: 3.35, stagger: 0.62 },
+  land: { H: 8.7, f: 0.37, sp: 2.55, lampY: 2.9, stagger: 0.32 },
+};
+
+export async function create({ canvas, THREE, reduced }) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1); renderer.setClearColor(0x0b1420, 1);
+  const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+  const disposables = [], keep = (x) => { disposables.push(x); return x; };
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+  const glsl = (a) => a.map((x) => x.toFixed(3)).join(', ');
+  const HEX = `float sdHex(vec2 p, float r){ const vec3 k = vec3(-0.866025404, 0.5, 0.577350269); p = abs(p); p -= 2.0 * min(dot(k.xy, p), 0.0) * k.xy; p -= vec2(clamp(p.x, -k.z * r, k.z * r), r); return length(p) * sign(p.y); }
+    float sdRHex(vec2 p, float r, float k){ return sdHex(p, r - k) - k; }`;
+  const POOLS = `uniform vec4 uPool[4];
+    vec3 pools(vec2 p){ vec3 c = vec3(0.0); for (int i = 0; i < 4; i++) { vec2 d = p - uPool[i].xy; c += vec3(${glsl(AMBER)}) * uPool[i].z * (0.55 * exp(-dot(d, d) / (uPool[i].w * uPool[i].w)) + 0.12 * exp(-length(d) / (2.2 * uPool[i].w))); } return c; }`;
+  const poolU = { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] };
+
+  // the floor: navy, a faint grid fading out, a teal breath round the platform, warm pools under the lit lamps, vignette
+  const floorU = { uRes: { value: new THREE.Vector2(720, 1280) }, uPool: poolU, uT: { value: 0 } };
+  const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(120, 120)), keep(new THREE.ShaderMaterial({ uniforms: floorU,
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `precision highp float; varying vec3 vW; uniform vec2 uRes; uniform float uT; ${HEX} ${POOLS}
+      void main(){ vec2 p = vW.xz; float r = length(p);
+        vec3 col = mix(vec3(0.071, 0.149, 0.227), vec3(0.043, 0.078, 0.125), smoothstep(2.0, 16.0, r));
+        vec2 g = abs(fract(p) - 0.5); float gw = fwidth(p.x) + fwidth(p.y); float gl = 1.0 - smoothstep(0.0, gw * 0.9, min(0.5 - g.x, 0.5 - g.y));
+        col += vec3(0.55, 0.70, 0.85) * gl * 0.045 * (1.0 - smoothstep(4.0, 13.0, r));
+        float d = sdRHex(p, ${PLAT.r.toFixed(2)}, ${PLAT.k.toFixed(2)});
+        col *= 1.0 - 0.45 * exp(-max(d, 0.0) / 0.22) * step(0.0, d);
+        col += vec3(${glsl(TEAL)}) * exp(-max(d, 0.0) / 0.9) * 0.07 * step(0.0, d);
+        col += pools(p) * 0.55;
+        vec2 uv = gl_FragCoord.xy / uRes; vec2 vc = (uv - 0.5) * vec2(uRes.x / max(uRes.x, uRes.y), uRes.y / max(uRes.x, uRes.y)) * 1.6;
+        col *= 1.0 - 0.5 * smoothstep(0.35, 0.95, length(vc));
+        gl_FragColor = vec4(col, 1.0); }` })));
+  floor.rotation.x = -PI / 2; scene.add(floor);
+
+  // the platform and the table: rounded hexagonal slabs with a thin glowing outline
+  const roundedHex = (r, k, n = 6) => { const s = new THREE.Shape(), rc = (r - k) * 2 / Math.sqrt(3); let first = true;
+    for (let i = 0; i < 6; i++) for (let j = 0; j <= n; j++) { const va = i * 60 * D2R, a = (i * 60 - 30 + 60 * j / n) * D2R, x = rc * Math.cos(va) + k * Math.cos(a), y = rc * Math.sin(va) + k * Math.sin(a); if (first) { s.moveTo(x, y); first = false; } else s.lineTo(x, y); }
+    s.closePath(); return s; };
+  const slab = (P, base, fill, side, edge, edgeI) => {
+    const geo = keep(new THREE.ExtrudeGeometry(roundedHex(P.r, P.k), { depth: P.h, bevelEnabled: false, curveSegments: 1 })); geo.rotateX(-PI / 2); geo.translate(0, base, 0);
+    const U = { uPool: poolU, uEdgeI: { value: edgeI }, uWarm: { value: 0 } };
+    const m = new THREE.Mesh(geo, keep(new THREE.ShaderMaterial({ uniforms: U,
+      vertexShader: 'varying vec3 vW; varying vec3 vN; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: `precision highp float; varying vec3 vW; varying vec3 vN; uniform float uEdgeI, uWarm; ${HEX} ${POOLS}
+        void main(){ vec2 p = vW.xz; float d = sdRHex(p, ${P.r.toFixed(3)}, ${P.k.toFixed(3)}); vec3 col;
+          if (vN.y > 0.5) {
+            col = vec3(${glsl(fill)}) * (0.9 + 0.35 * exp(-length(p) / ${(P.r * 0.6).toFixed(2)}));
+            float w = fwidth(d), l = 1.0 - smoothstep(0.0, w * 1.4, abs(d + 0.07));
+            col += vec3(${glsl(edge)}) * (l * 0.85 + exp(-abs(d + 0.07) / 0.16) * 0.12) * uEdgeI;
+            col += pools(p);
+          } else {
+            float y = clamp((vW.y - ${base.toFixed(3)}) / ${P.h.toFixed(3)}, 0.0, 1.0);
+            col = vec3(${glsl(side)}) * (0.65 + 0.35 * y) * (0.85 + 0.25 * vN.x - 0.1 * vN.z);
+            col += vec3(${glsl(edge)}) * exp(-(1.0 - y) * ${P.h.toFixed(3)} / 0.012) * 0.7 * uEdgeI;
+            col += pools(p) * 0.25;
+          }
+          gl_FragColor = vec4(col, 1.0); }` })));
+    scene.add(m); return U; };
+  const platU = slab(PLAT, 0, [0.075, 0.155, 0.235], [0.05, 0.10, 0.155], TEAL, 1.0);
+  const tableU = slab(TABLE, PT, [0.095, 0.19, 0.28], [0.06, 0.12, 0.18], INK, 0.55);
+
+  // spheres: a soft lit ball plus an additive halo
+  const haloC = document.createElement('canvas'); haloC.width = haloC.height = 128; { const g = haloC.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.18, 'rgba(255,255,255,0.45)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.10)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+  const haloT = keep(new THREE.CanvasTexture(haloC));
+  const sphGeo = keep(new THREE.SphereGeometry(1, 28, 18));
+  const SPH_VS = 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const SPH_FS = `precision highp float; varying vec3 vN; uniform vec3 uCol; uniform float uI;
+    void main(){ float f = clamp(vN.z, 0.0, 1.0), top = clamp(vN.y * 0.5 + 0.5, 0.0, 1.0);
+      vec3 c = uCol * (0.25 + 0.75 * pow(f, 0.7)) * (0.75 + 0.35 * top) * uI + vec3(1.0) * pow(f, 8.0) * 0.35 * uI + uCol * pow(1.0 - f, 2.0) * 0.6 * uI;
+      gl_FragColor = vec4(c, 1.0); }`;
+  const ball = (col, r) => { const U = { uCol: { value: new THREE.Vector3(...col) }, uI: { value: 1 } };
+    const m = new THREE.Mesh(sphGeo, keep(new THREE.ShaderMaterial({ uniforms: U, vertexShader: SPH_VS, fragmentShader: SPH_FS }))); m.scale.setScalar(r); scene.add(m);
+    const h = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: haloT, color: new THREE.Color(...col), blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, opacity: 0.8 }))); h.renderOrder = 13; scene.add(h);
+    return { m, U, h, r }; };
+  const seats = []; for (let i = 0; i < 6; i++) seats.push(i === 0 ? ball(AMBER, 0.27) : ball(TEAL, 0.17));
+  const writer = ball(TEAL, 0.12);
+
+  // the four lamps: a dark shade, a bulb, a cord, a soft beam of warm light down to the table
+  const shadeGeo = keep(new THREE.CylinderGeometry(0.1, 0.3, 0.24, 28, 1, true));
+  const shadeMat = keep(new THREE.MeshBasicMaterial({ color: 0x1c3047, side: THREE.DoubleSide }));
+  const beamGeo = keep(new THREE.CylinderGeometry(0.14, 1.0, 1, 40, 1, true)); beamGeo.translate(0, -0.5, 0);
+  const lamps = []; for (let i = 0; i < 4; i++) {
+    const shade = new THREE.Mesh(shadeGeo, shadeMat); scene.add(shade);
+    const bulb = ball(AMBER, 0.13);
+    const BU = { uI: { value: 0 } };
+    const beam = new THREE.Mesh(beamGeo, keep(new THREE.ShaderMaterial({ uniforms: BU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vN; uniform float uI;
+        void main(){ float f = abs(vN.z); float a = pow(f, 2.2) * (0.25 + 0.75 * vUv.y) * uI * 0.16; gl_FragColor = vec4(vec3(${glsl(AMBER)}) * a, 1.0); }` })));
+    beam.renderOrder = 12; scene.add(beam); lamps.push({ shade, bulb, beam, BU });
+  }
+
+  // the film: three slices that stand together as one block, then part into three blocks the customer leans into
+  const blockGeo = keep(new THREE.BoxGeometry(1, 1, 1));
+  const blocks = []; for (let i = 0; i < 3; i++) { const U = { uI: { value: 1 }, uWarm: { value: 0 } };
+    const m = new THREE.Mesh(blockGeo, keep(new THREE.ShaderMaterial({ uniforms: U,
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `precision highp float; varying vec2 vUv; varying vec3 vN; uniform float uI, uWarm;
+        void main(){ vec2 e2 = min(vUv, 1.0 - vUv) / fwidth(vUv); float e = min(e2.x, e2.y), l = 1.0 - smoothstep(0.6, 2.0, e);
+          vec3 base = mix(vec3(0.16, 0.42, 0.46), vec3(0.62, 0.44, 0.18), uWarm) * (vN.y > 0.5 ? 1.35 : (abs(vN.x) > 0.5 ? 0.9 : 0.7));
+          float frames = vN.y > 0.5 ? 0.0 : (1.0 - smoothstep(0.0, fwidth(vUv.y) * 1.2, abs(fract(vUv.y * 4.0) - 0.5) - 0.47)) * 0.25;
+          vec3 c = base * uI + mix(vec3(${glsl(TEAL)}), vec3(${glsl(AMBER)}), uWarm) * (l * 0.95 + frames) * uI;
+          gl_FragColor = vec4(c, 1.0); }` })));
+    scene.add(m); blocks.push({ m, U }); }
+
+  // the chronicle: a long pale scroll on the floor, lines of ink appearing behind the writer
+  const scrollU = { uLen: { value: 1 }, uW: { value: 0.5 } };
+  const scroll = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.ShaderMaterial({ uniforms: scrollU, transparent: true, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform float uLen, uW;
+      float h(float n){ return fract(sin(n * 78.233) * 43758.5453); }
+      void main(){ float s = vUv.x * uLen, y = vUv.y; vec2 e2 = min(vUv, 1.0 - vUv) / fwidth(vUv); float e = min(e2.x, e2.y), edge = 1.0 - smoothstep(0.6, 1.8, min(e2.y, e2.x));
+        float ink = 0.0; for (int r = 0; r < 4; r++) { float yc = 0.2 + 0.2 * float(r), q = s / 0.16 + float(r) * 0.37, wd = floor(q);
+          float on = step(0.22, h(wd * 3.1 + float(r) * 17.0)) * step(fract(q), 0.55 + 0.35 * h(wd + float(r) * 5.0));
+          ink += (1.0 - smoothstep(0.0, fwidth(y) * 1.3, abs(y - yc) - 0.018)) * on; }
+        float fresh = exp(-(uLen - s) / 0.35), wrote = step(s, uLen - 0.1 - 0.06 * float(0));
+        vec3 c = vec3(${glsl(INK)}) * (0.2 + edge * 0.5) + mix(vec3(${glsl(INK)}) * 0.55, vec3(${glsl(TEAL)}), fresh) * ink * wrote * 0.85;
+        gl_FragColor = vec4(c, 0.75); }` })));
+  scroll.renderOrder = 5; scene.add(scroll);
+  const roll = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.075, 0.075, 1, 20)), keep(new THREE.MeshBasicMaterial({ color: 0x8f8a7e }))); scene.add(roll);
+
+  // cards: every file, note, film frame and storyboard panel is one instance of a thin card
+  const MAXC = 400, cardGeo = keep(new THREE.PlaneGeometry(1, 1)), aCol = new Float32Array(MAXC * 4), aKind = new Float32Array(MAXC * 2);
+  const cAttr = new THREE.InstancedBufferAttribute(aCol, 4), kAttr = new THREE.InstancedBufferAttribute(aKind, 2); cAttr.setUsage(THREE.DynamicDrawUsage); kAttr.setUsage(THREE.DynamicDrawUsage);
+  cardGeo.setAttribute('aCol', cAttr); cardGeo.setAttribute('aKind', kAttr);
+  const cards = new THREE.InstancedMesh(cardGeo, keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: 'attribute vec4 aCol; attribute vec2 aKind; varying vec2 vUv; varying vec4 vC; varying vec2 vK; void main(){ vUv = uv; vC = aCol; vK = aKind; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
+    fragmentShader: `precision highp float; varying vec2 vUv; varying vec4 vC; varying vec2 vK;
+      float h(float n){ return fract(sin(n * 91.345) * 47453.21); }
+      void main(){ vec2 fw = fwidth(vUv), e2 = min(vUv, 1.0 - vUv) / fw; float e = min(e2.x, e2.y), line = 1.0 - smoothstep(0.5, 1.7, e);
+        float k = vK.x, v = vK.y; vec3 c; float a;
+        if (k < 0.5) { // a document or file: pale card, text lines
+          float r = floor(vUv.y * 7.0), fr = fract(vUv.y * 7.0); float tl = (1.0 - smoothstep(0.0, fw.y * 7.0 * 1.2, abs(fr - 0.5) - 0.06)) * step(1.0, r) * step(r, 5.0) * step(0.14, vUv.x) * step(vUv.x, 0.3 + 0.55 * h(r + v * 7.0));
+          c = vC.rgb; a = 0.16 + line * 0.85 + tl * 0.5;
+        } else if (k < 1.5) { // a film frame: dark cell, a picture, sprocket holes
+          float m = step(vUv.y, 0.16) + step(0.84, vUv.y); float sp = m * step(abs(fract(vUv.x * 7.0) - 0.5), 0.2) * step(abs(fract(vUv.y * 6.25 + 0.5) - 0.5), 0.2);
+          vec2 q = (vUv - vec2(0.5, 0.5)) * vec2(1.5, 1.0); float pic = (1.0 - m);
+          vec3 img = mix(vec3(0.20, 0.52, 0.55), vec3(1.0, 0.70, 0.36), smoothstep(0.1, 0.9, vUv.x * 0.6 + h(v) * 0.6 + vUv.y * 0.3));
+          img += vec3(1.0, 0.9, 0.75) * exp(-dot(q - vec2(h(v + 2.0) - 0.5, 0.0) * 0.6, q - vec2(h(v + 2.0) - 0.5, 0.0) * 0.6) * 30.0) * 0.8;
+          c = mix(vec3(0.05, 0.08, 0.11), img, pic * 0.85) + vec3(0.9) * sp * 0.6 + vC.rgb * line; c *= vC.rgb * 0.6 + 0.4; a = 0.92;
+        } else if (k < 2.5) { // a note: small, warm, solid
+          float tl = (1.0 - smoothstep(0.0, fw.y * 4.0 * 1.4, abs(fract(vUv.y * 4.0) - 0.5) - 0.05)) * step(1.0, floor(vUv.y * 4.0)) * step(floor(vUv.y * 4.0), 2.0) * step(0.18, vUv.x) * step(vUv.x, 0.8);
+          c = vC.rgb * (0.85 + 0.3 * line) - vec3(0.35) * tl; a = 0.95;
+        } else if (k < 3.5) { // a storyboard panel: outline and a simple picture
+          float hz = 0.3 + 0.35 * h(v), cx = 0.2 + 0.6 * h(v + 5.0), cy = hz + 0.12 + 0.25 * h(v + 8.0);
+          float horizon = 1.0 - smoothstep(0.0, fw.y * 1.3, abs(vUv.y - hz));
+          vec2 q = (vUv - vec2(cx, cy)) / fw * 0.5; float disc = 1.0 - smoothstep(-1.0, 1.0, length((vUv - vec2(cx, cy)) * vec2(1.6, 1.0)) - 0.12 - 0.08 * h(v + 11.0));
+          float ground = step(vUv.y, hz) * 0.25;
+          c = vC.rgb; a = 0.10 + line * 0.95 + horizon * 0.6 + disc * 0.75 + ground;
+        } else { // the contract: a document with a signature line and a seal
+          float sig = (1.0 - smoothstep(0.0, fw.y * 1.4, abs(vUv.y - 0.18 - 0.03 * sin(vUv.x * 40.0)))) * step(0.15, vUv.x) * step(vUv.x, 0.6);
+          float r = floor(vUv.y * 9.0), fr = fract(vUv.y * 9.0); float tl = (1.0 - smoothstep(0.0, fw.y * 9.0 * 1.2, abs(fr - 0.5) - 0.06)) * step(3.0, r) * step(r, 7.0) * step(0.12, vUv.x) * step(vUv.x, 0.88);
+          float seal = 1.0 - smoothstep(0.0, fw.x * 1.5, length((vUv - vec2(0.78, 0.17)) * vec2(1.0, 1.3)) - 0.08);
+          c = vC.rgb; a = 0.18 + line * 0.9 + tl * 0.45 + sig * 0.8 + seal * 0.8;
+        }
+        gl_FragColor = vec4(c, clamp(a, 0.0, 1.0) * vC.a); }` })), MAXC);
+  cards.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cards.frustumCulled = false; cards.renderOrder = 10; scene.add(cards);
+
+  // thin lines: cords, the serving lines, the builders' lines, the customer's call
+  const MAXL = 1200, lPos = new Float32Array(MAXL * 6), lCol = new Float32Array(MAXL * 6), lGeo = keep(new THREE.BufferGeometry());
+  lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3).setUsage(THREE.DynamicDrawUsage)); lGeo.setAttribute('color', new THREE.BufferAttribute(lCol, 3).setUsage(THREE.DynamicDrawUsage));
+  const lines = new THREE.LineSegments(lGeo, keep(new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+  lines.frustumCulled = false; lines.renderOrder = 11; scene.add(lines);
+
+  // small labels: the valued side and the side given up, beside each lamp; the caption at the top
+  const label = (lines2, px, weight) => { const cv = document.createElement('canvas'), g = cv.getContext('2d'), S = 2, f = `${weight} ${px * S}px ${FONT}`; g.font = f;
+    const w = Math.ceil(Math.max(...lines2.map((s) => g.measureText(s).width)) + 8 * S), lh = Math.round(px * 1.25 * S); cv.width = w; cv.height = lh * lines2.length + 4 * S;
+    g.font = f; g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines2.forEach((s, i) => g.fillText(s, w / 2, lh * (i + 0.5) + 2 * S));
+    const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }))); sp.renderOrder = 20; scene.add(sp);
+    return { sp, w: w / S, h: cv.height / S }; };
+  const labs = STORY.values.map((v) => ({ over: label(split2(v.over), 19, 600), under: label(split2(v.under), 14, 400) }));
+  const cap = label([STORY.caption], 15, 500);
+
+  // fixed-seed schedules, made once
+  const rnd = prng(20261129);
+  const notes1 = []; for (let k = 0; k < 15; k++) { const a = Math.floor(rnd() * 6); let b = Math.floor(rnd() * 5); if (b >= a) b++; notes1.push({ t0: 3.55 + k * 0.24 + rnd() * 0.12, a, b, c: Math.floor(rnd() * 6), dur: 0.85 + rnd() * 0.2 }); }
+  for (let k = 0; k < 4; k++) { const a = 1 + Math.floor(rnd() * 5); let b = Math.floor(rnd() * 5); if (b >= a) b++; notes1.push({ t0: 16.3 + k * 0.42, a, b, c: Math.floor(rnd() * 6), dur: 1.1, calm: 1 }); }
+  const notes2 = []; for (let s = 0; s < 6; s++) for (let j = 0; j < 2; j++) notes2.push({ s, t0: 8.7 + j * 0.9 + s * 0.17 + rnd() * 0.15, dur: 0.75 });
+  const procAng = [], procTwist = []; for (let i = 0; i < 6; i++) { procAng.push((60 * i) * D2R); procTwist.push((rnd() - 0.5) * 0.6); }
+  const docTwist = []; for (let i = 0; i < 26; i++) docTwist.push((rnd() - 0.5) * 0.18);
+  const oldRow = [], newRow = []; for (let i = 0; i < 6; i++) oldRow.push({ w: 0.52, h: 0.4, v: 10 + i }); { const ws = [0.34, 0.58, 0.4, 0.7, 0.36, 0.52]; for (let i = 0; i < 6; i++) newRow.push({ w: ws[i] * 1.05, h: 0.4 + 0.22 * rnd(), v: 40 + i * 3, by: 1 + (i % 5) }); }
+
+  const dummy = new THREE.Object3D(), tmpE = new THREE.Euler(), tmpV = V(), tmpQ = new THREE.Quaternion();
+  let nc = 0, nl = 0;
+  const card = (p, rot, sx, sy, col, a, kind, v = 0) => { if (nc >= MAXC || a <= 0.003 || sx <= 0 || sy <= 0) return; dummy.position.copy(p); if (rot.isQuaternion) dummy.quaternion.copy(rot); else dummy.rotation.copy(rot); dummy.scale.set(sx, sy, 1); dummy.updateMatrix(); cards.setMatrixAt(nc, dummy.matrix);
+    aCol.set([col[0], col[1], col[2], clamp(a)], nc * 4); aKind.set([kind, v], nc * 2); nc++; };
+  const line = (a, b, col, k) => { if (nl >= MAXL || k <= 0.003) return; lPos.set([a.x, a.y, a.z, b.x, b.y, b.z], nl * 6); lCol.set([col[0] * k, col[1] * k, col[2] * k, col[0] * k, col[1] * k, col[2] * k], nl * 6); nl++; };
+  const mixc = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+  const arc = (a, b, s, hgt) => V(lerp(a.x, b.x, s), lerp(a.y, b.y, s) + hgt * Math.sin(PI * s), lerp(a.z, b.z, s));
+  const azv = (az, r, y = 0) => V(Math.sin(az) * r, y, Math.cos(az) * r);
+
+  function render(tIn, w, h) {
+    const t = reduced ? meta.seconds : clamp(tIn, 0, meta.seconds), L = h > w ? LAY.port : LAY.land;
+    renderer.setSize(w, h, false); floorU.uRes.value.set(w, h);
+    // camera: a slow settle in the intro, then a very slow drift
+    const az = AZ0 + 0.05 * (t / meta.seconds - 0.5), H = L.H * (1 + 0.07 * (1 - sstep(t / 3.2))), W = H * w / h;
+    const dir = V(Math.sin(az) * Math.cos(EL), Math.sin(EL), Math.cos(az) * Math.cos(EL)), target = V(0, 0.4, 0);
+    camera.position.copy(target).addScaledVector(dir, 60); camera.up.set(0, 1, 0); camera.lookAt(target);
+    camera.left = -W / 2; camera.right = W / 2; camera.top = H * (1 - L.f); camera.bottom = -H * L.f; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const R = V(Math.cos(az), 0, -Math.sin(az)), Dn = V(Math.sin(az), 0, Math.cos(az)), Up = V(-Math.sin(EL) * Math.sin(az), Math.cos(EL), -Math.sin(EL) * Math.cos(az)), ppx = H / h;
+    const faceCam = camera.quaternion, upright = (fold = 0) => tmpE.set(-fold * PI / 2, az, 0, 'YXZ').clone(), flat = (tw = 0) => new THREE.Euler(-PI / 2, 0, tw + az, 'YXZ');
+    nc = 0; nl = 0;
+
+    const V4 = STORY.values, lit = V4.map((v) => env(t, v.from, v.from + 0.45)), flash = V4.map((v) => Math.exp(-Math.pow((t - v.from - 0.35) / 0.25, 2)));
+    const focus = V4.map((v, i) => env(t, v.from, v.from + 0.5) * (i === 3 ? 1 - 0.45 * env(t, 16.6, 17.6) : 1 - env(t, v.to, v.to + 0.7)));
+    const calm = env(t, 16.4, 17.6);
+
+    // seats: the customer (0, amber) and five agents. In the customer's beat the agents lean in, the customer goes to the middle.
+    const lean = env(t, 11.0, 11.6) * (1 - env(t, 13.7, 14.3));
+    const seatPos = seats.map((s, i) => { const a = (30 + 60 * i) * D2R, r = SEAT_R - (i ? 0.35 * lean : 0); return azv(a, r, PT + s.r + 0.05 + 0.04 * Math.sin(t * 1.7 + i * 1.3)); });
+    const pulse = new Array(6).fill(0);
+
+    // the film's three blocks: together as one block in the middle from 7.3, apart from 11.1 as three blocks
+    const bIn = env(t, 7.25, 7.75), apart = env(t, 11.05, 11.6), bPulse = [0, 0, 0];
+    const bW = 0.36, bH = 0.5, bD = 0.5;
+    const bPos = [0, 1, 2].map((i) => { const tog = V().addScaledVector(R, (i - 1) * (bW + 0.03)), sep = azv((90 + 120 * i) * D2R, 0.78); return V(lerp(tog.x, sep.x, apart), TT + bH / 2 * bIn, lerp(tog.z, sep.z, apart)); });
+    const filmTop = V(0, TT + bH + 0.05, 0);
+
+    // the customer: in beat 3, over the contract into the middle, leaning into block 0, then block 2, then back
+    const home = seatPos[0];
+    const legs = [[11.35, 11.95, home, 0], [12.75, 13.15, 0, 2], [13.75, 14.25, 2, home]];
+    const nearBlock = (i) => { const b = bPos[i], out = V(b.x, 0, b.z).normalize(); return V(b.x + out.x * 0.42, TT + 0.32, b.z + out.z * 0.42).addScaledVector(Dn, 0.12); };
+    let cp = home.clone(), leanInto = -1, leanK = 0;
+    if (t >= legs[0][0] && t < legs[2][1]) {
+      const at = (x) => (x === home ? home : nearBlock(x));
+      if (t < legs[0][1]) { const s = sstep((t - legs[0][0]) / (legs[0][1] - legs[0][0])); cp = arc(home, at(0), s, 0.7); }
+      else if (t < legs[1][0]) { cp = at(0); leanInto = 0; leanK = env(t, 11.95, 12.25) * (1 - env(t, 12.5, 12.75)); }
+      else if (t < legs[1][1]) { const s = sstep((t - legs[1][0]) / (legs[1][1] - legs[1][0])); cp = arc(at(0), at(2), s, 0.35); }
+      else if (t < legs[2][0]) { cp = at(2); leanInto = 2; leanK = env(t, 13.15, 13.4) * (1 - env(t, 13.5, 13.75)); }
+      else { const s = sstep((t - legs[2][0]) / (legs[2][1] - legs[2][0])); cp = arc(at(2), home, s, 0.5); }
+      if (leanInto >= 0) { const b = bPos[leanInto]; tmpV.set(b.x - cp.x, 0, b.z - cp.z).normalize(); cp.addScaledVector(tmpV, 0.2 * leanK); cp.y -= 0.16 * leanK; bPulse[leanInto] = Math.max(bPulse[leanInto], leanK); }
+    }
+    seatPos[0] = cp;
+
+    // lamps
+    const lampPos = [0, 1, 2, 3].map((i) => V().addScaledVector(R, (i - 1.5) * L.sp).addScaledVector(Dn, -0.35).add(V(0, L.lampY + (i % 2 ? L.stagger : 0) + 0.04 * Math.sin(t * 0.8 + i), 0)));
+    lampPos.forEach((p, i) => { const lp = lamps[i], I = lit[i], fo = focus[i];
+      lp.shade.position.copy(p).add(V(0, 0.16, 0)); lp.bulb.m.position.copy(p);
+      lp.bulb.U.uI.value = 0.22 + 1.1 * I + 0.6 * flash[i]; lp.bulb.h.position.copy(p); lp.bulb.h.scale.setScalar(0.5 + 1.5 * I * (0.7 + 0.3 * fo) + 1.0 * flash[i]); lp.bulb.h.material.opacity = 0.15 + 0.85 * I;
+      line(p.clone().add(V(0, 0.28, 0)), p.clone().add(V(0, 14, 0)), INK, 0.22);
+      const pool = V(p.x * 0.62, TT, p.z * 0.62).addScaledVector(Dn, 0.3), dv = p.clone().sub(pool), len = dv.length();
+      lp.beam.position.copy(p); lp.beam.quaternion.setFromUnitVectors(V(0, 1, 0), dv.normalize()); const rad = 0.62 + 0.15 * fo; lp.beam.scale.set(rad, len, rad);
+      lp.BU.uI.value = I * (0.35 + 0.65 * fo + 0.6 * flash[i]) * (1 - 0.25 * calm) + 0.12 * calm;
+      poolU.value[i].set(pool.x, pool.z, I * (0.25 + 0.45 * fo + 0.4 * flash[i]) * (1 - 0.2 * calm) + 0.1 * calm, 1.0 + 0.25 * fo);
+      // labels: the valued side brightens, the side given up dims
+      const lb = labs[i], intro = env(t, 0.6, 2.2);
+      const underY = p.clone().addScaledVector(Up, 0.5 + lb.under.h * ppx / 2), overY = underY.clone().addScaledVector(Up, (lb.under.h / 2 + 2 + lb.over.h / 2) * ppx);
+      lb.over.sp.position.copy(overY); lb.over.sp.scale.set(lb.over.w * ppx, lb.over.h * ppx, 1);
+      const oc = mixc(INK, [1.0, 0.86, 0.6], I * 0.6); lb.over.sp.material.color.setRGB(oc[0], oc[1], oc[2]); lb.over.sp.material.opacity = intro * (0.3 + 0.7 * I);
+      lb.under.sp.position.copy(underY); lb.under.sp.scale.set(lb.under.w * ppx, lb.under.h * ppx, 1);
+      lb.under.sp.material.color.setRGB(0.62, 0.68, 0.76); lb.under.sp.material.opacity = intro * (0.62 - 0.46 * I);
+    });
+    const capP = target.clone().addScaledVector(Up, H * (1 - L.f) - 34 * ppx); cap.sp.position.copy(capP); cap.sp.scale.set(cap.w * ppx, cap.h * ppx, 1); cap.sp.material.color.setRGB(0.75, 0.8, 0.86); cap.sp.material.opacity = 0.75 * env(t, 0.3, 1.5);
+
+    // 1. individuals and interactions over processes and tools
+    const spread = env(t, 3.2, 4.3), cardBright = new Array(6).fill(0);
+    for (const n of notes1) { const s = (t - n.t0) / n.dur; if (s < 0 || s > 1.15) continue;
+      const pa = seatPos[n.a], pb = seatPos[n.b], ss = sstep(s), p = arc(pa.clone().add(V(0, 0.1, 0)), pb.clone().add(V(0, 0.1, 0)), Math.min(ss, 1), 0.95);
+      const a = (n.calm ? 0.55 : 1) * env(s, 0, 0.12) * (1 - env(s, 0.92, 1.05));
+      card(p, faceCam, 0.24, 0.17, [1.0, 0.93, 0.78], a, 2);
+      if (s > 0.92) pulse[n.b] = Math.max(pulse[n.b], 1 - (s - 0.92) / 0.23);
+      // the conversation is served from beneath: a thin line down to the file it draws on
+      const fc = azv(procAng[n.c], 1.2, TT + 0.012), k = Math.sin(PI * clamp(s)) * (n.calm ? 0.25 : 0.55);
+      line(p, fc, TEAL, k); cardBright[n.c] = Math.max(cardBright[n.c], Math.sin(PI * clamp(s)));
+    }
+    // the process files: a stack in the middle of the table, then out to the edge, lying beneath the talk
+    for (let i = 0; i < 6; i++) { const mid = V(0, TT + 0.015 + i * 0.045, 0), out = azv(procAng[i], 1.2, TT + 0.012), s = sstep(clamp((spread - i * 0.06) / 0.7));
+      const p = V(lerp(mid.x, out.x, s), lerp(mid.y, out.y, s) + 0.25 * Math.sin(PI * s), lerp(mid.z, out.z, s)), dim = 0.55 + 0.2 * cardBright[i] - 0.15 * (1 - spread);
+      card(p, flat(procTwist[i] * s), 0.5, 0.36, mixc([0.62, 0.70, 0.78], INK, cardBright[i]), dim + 0.25 * (1 - s), 0, i);
+    }
+
+    // 2. working software over comprehensive documentation
+    const sink = env(t, 7.3, 10.3), docA = 1 - 0.8 * env(t, 7.3, 9.8), docBase = azv(120 * D2R, 2.62, PT);
+    for (let i = 0; i < 26; i++) { const y = docBase.y + 0.012 + i * 0.062 - sink * 1.95; if (y < PT - 0.02) continue;
+      card(V(docBase.x, y, docBase.z), flat(docTwist[i]), 0.52, 0.4, [0.78, 0.82, 0.88], docA * (y < PT + 0.02 ? 0.4 : 1) * (0.7 + 0.3 * (i / 25)), 0, i + 20); }
+    blocks.forEach((b, i) => { const p = bPos[i]; b.m.position.copy(p); b.m.rotation.set(0, az, 0); b.m.scale.set(bW, Math.max(0.001, bH * bIn), bD); b.m.visible = bIn > 0.01;
+      b.U.uI.value = 0.85 + 0.5 * bPulse[i]; b.U.uWarm.value = 0.85 * bPulse[i]; });
+    const strip = env(t, 7.6, 8.5) * (1 - env(t, 10.5, 11.05));
+    if (strip > 0) for (let s = 0; s < 6; s++) { const to = seatPos[s].clone().add(V(0, 0.18, 0)), from = filmTop, run = fract(t * 0.55 + s * 0.13), N = 5, grow = clamp(strip * 1.25 - s * 0.04);
+      for (let j = 0; j < N; j++) { const u = (j + run) / N; if (u > grow) continue; const p = arc(from, to, u, 0.75), a = env(u, 0, 0.08) * (1 - env(u, 0.88, 1)) * strip;
+        card(p, faceCam, 0.34, 0.24, s === 0 ? AMBER : INK, a, 1, s * 7 + ((j - Math.floor(t * 0.55 + s * 0.13)) % 7 + 7) % 7); }
+      for (let j = 0; j < 16; j++) { const u0 = j / 16, u1 = (j + 1) / 16; if (u1 > grow) break; line(arc(from, to, u0, 0.75), arc(from, to, u1, 0.75), s === 0 ? AMBER : TEAL, 0.35 * strip); }
+    }
+    for (const n of notes2) { const s = (t - n.t0) / n.dur; if (s < 0 || s > 1.1) continue; const p = arc(seatPos[n.s].clone().add(V(0, 0.15, 0)), filmTop, sstep(Math.min(s, 1)), 0.55);
+      card(p, faceCam, 0.2, 0.14, n.s === 0 ? [1.0, 0.86, 0.55] : [1.0, 0.93, 0.78], env(s, 0, 0.1) * (1 - env(s, 0.9, 1.0)), 2);
+      if (s > 0.9) for (let i = 0; i < 3; i++) bPulse[i] = Math.max(bPulse[i], 0.55 * (1 - (s - 0.9) / 0.2)); }
+
+    // 3. customer collaboration over contract negotiation: the contract stands between the customer and the table, then folds down and fades
+    const cIn = env(t, 10.85, 11.25), cFold = env(t, 11.45, 12.1), cBase = azv(30 * D2R, 2.12, TT);
+    if (cIn > 0 && cFold < 1) { const hgt = 0.62, e = upright(cFold * 1.0); tmpV.set(0, hgt / 2, 0).applyEuler(e);
+      card(cBase.clone().add(tmpV), e, 0.48, hgt, [0.70, 0.74, 0.80], cIn * (1 - cFold), 4); }
+    // the agents join the customer: a thin teal line from the nearest agent to the block being worked on
+    if (leanInto >= 0 && leanK > 0) { const b = bPos[leanInto].clone().add(V(0, bH * 0.5, 0)), near = leanInto === 0 ? [1, 2] : [4, 5];
+      for (const j of near) { line(seatPos[j], b, TEAL, 0.6 * leanK); pulse[j] = Math.max(pulse[j], 0.6 * leanK); }
+      line(cp, b, AMBER, 0.8 * leanK); }
+
+    // 4. responding to change over following a plan: the storyboard row folds away; a new, different row forms
+    const rowBase = V(0, TT + 0.2, 0).addScaledVector(Dn, -1.3);
+    const call = env(t, 14.2, 14.55) * (1 - env(t, 14.75, 15.0));
+    if (call > 0) { const k = env(t, 14.2, 14.6); line(seatPos[0], arc(seatPos[0], rowBase.clone().add(V(0, 0.25, 0)), k, 0.6), AMBER, 0.9 * call); }
+    const placeRow = (row, gap) => { const tot = row.reduce((s, c) => s + c.w, 0) + gap * (row.length - 1); let x = -tot / 2; return row.map((c) => { const cx = x + c.w / 2; x += c.w + gap; return cx; }); };
+    const ox = placeRow(oldRow, 0.05), nx = placeRow(newRow, 0.05);
+    // the old plan: each panel folds down flat, slides into a pile in the middle of the row, dims and is gone
+    oldRow.forEach((c, i) => { const f = env(t, 14.55 + i * 0.06, 14.9 + i * 0.06), g = env(t, 14.85 + i * 0.06, 15.25 + i * 0.06), a = 0.8 * (1 - env(t, 15.1 + i * 0.05, 15.45 + i * 0.05)) * env(t, 0.2, 1.4); if (a <= 0) return;
+      const e = upright(f), base = rowBase.clone().addScaledVector(R, ox[i] * (1 - 0.85 * g)); base.y = lerp(base.y, TT + 0.02, f) + i * 0.012 * g; tmpV.set(0, c.h / 2, 0).applyEuler(e);
+      if (f < 0.05) line(base, V(base.x, TT, base.z), INK, 0.25 * a);
+      card(base.add(tmpV), e, c.w * (1 - 0.3 * g), c.h * (1 - 0.3 * g), [0.55, 0.68, 0.76], a, 3, c.v); });
+    // the new story: the agents send up new panels, different in number, shape and colour, and they stand in a new row
+    newRow.forEach((c, i) => { const t0 = 15.15 + i * 0.09, s = sstep(clamp((t - t0) / 0.55)); if (t < t0) return;
+      const slot = rowBase.clone().addScaledVector(R, nx[i]), from = seatPos[c.by].clone().add(V(0, 0.15, 0)), e = upright(1 - s), q = arc(from, slot, s, 0.9);
+      tmpV.set(0, c.h / 2 * s, 0).applyEuler(e); const p = q.clone().add(tmpV), k = 0.35 + 0.65 * s;
+      card(p, s < 1 ? faceCam : e, c.w * k, c.h * k, mixc(INK, AMBER, 0.7), 0.95, 3, c.v);
+      if (s >= 1) line(slot, V(slot.x, TT, slot.z), AMBER, 0.3);
+      const build = Math.sin(PI * clamp((t - t0) / 0.75)); if (build > 0) { line(from, p, TEAL, 0.6 * build); pulse[c.by] = Math.max(pulse[c.by], build * 0.8); } });
+
+    // the chronicle: the scroll grows; the writer works at its end
+    const sDir = V(1, 0, 0), sOrig = V(-1.45, 0, 3.95), sLen = lerp(0.8, 4.6, t / meta.seconds), sw = scrollU.uW.value;
+    const sMid = sOrig.clone().addScaledVector(sDir, sLen / 2).add(V(0, 0.01, 0)); scroll.position.copy(sMid); scrollU.uLen.value = sLen;
+    scroll.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sDir, V().crossVectors(V(0, 1, 0), sDir), V(0, 1, 0))); scroll.scale.set(sLen, sw, 1);
+    const head = sOrig.clone().addScaledVector(sDir, sLen);
+    roll.position.copy(head).add(V(0, 0.075, 0)); roll.quaternion.setFromUnitVectors(V(0, 1, 0), V().crossVectors(V(0, 1, 0), sDir).normalize()); roll.scale.set(1, sw * 1.02, 1);
+    const wx = Math.sin(t * 1.9) * 0.6, wp = head.clone().addScaledVector(sDir, -0.14 + 0.05 * Math.sin(t * 9.0)).addScaledVector(V().crossVectors(V(0, 1, 0), sDir).normalize(), wx * sw * 0.42).add(V(0, 0.32 + 0.03 * Math.sin(t * 14), 0));
+    writer.m.position.copy(wp); writer.h.position.copy(wp); writer.h.scale.setScalar(0.9); writer.U.uI.value = 1.0;
+    line(wp, V(wp.x, 0.012, wp.z), TEAL, 0.5);
+
+    // spheres last: pulses from what reached them
+    seats.forEach((s, i) => { const p = seatPos[i], pu = pulse[i]; s.m.position.copy(p); s.h.position.copy(p); s.U.uI.value = 0.95 + 0.45 * pu;
+      s.h.scale.setScalar(s.r * (i === 0 ? 6.5 : 5.5) * (1 + 0.5 * pu)); s.h.material.opacity = 0.55 + 0.35 * pu; });
+    tableU.uEdgeI.value = 0.45 + 0.25 * calm; platU.uEdgeI.value = 0.9 + 0.1 * Math.sin(t * 0.9);
+
+    cards.count = nc; cards.instanceMatrix.needsUpdate = true; cAttr.needsUpdate = true; kAttr.needsUpdate = true;
+    lGeo.setDrawRange(0, nl * 2); lGeo.attributes.position.needsUpdate = true; lGeo.attributes.color.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  return { render, dispose() { for (const d of disposables) d.dispose(); renderer.dispose(); } };
+}

@@ -165,6 +165,11 @@
    "id": "social-lanes",
    "title": "Lanes",
    "beat": "The cell opens like a table; agents arrive, some from other cells; lanes are drawn from the agent behaviour policy; a step out of lane is logged and reviewed; the site's gate stops a failing change and passes a good one."
+  },
+  {
+   "id": "social-values",
+   "title": "The four values",
+   "beat": "Four lamps over the cell light one by one, each a trade from the Agile Manifesto: talk served by files, the film over a sinking stack of documents, the customer in the middle, and the story rebuilt by the agents; beside the table the chronicle keeps writing."
   }
  ]
 }

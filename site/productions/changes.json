@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "17c5ed2",
+   "date_utc": "2026-11-29 02:19",
+   "what": "lab: social-lanes, agents in lanes drawn from the agent behaviour policy",
+   "detail": "Built by a scene-smith sub-agent of c.productions-social; four rounds."
+  },
+  {
    "commit": "e4afcd2",
    "date_utc": "2026-11-29 02:19",
    "what": "lab: social-factory, the floor of Agile Cells and the publishing cell",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 18:08",
    "what": "Record and send: record a film in your own browser and send it with SG/Send",
    "detail": "Dinis Cruz, 28 Nov 2026: render on his iPad rather than here, because recording is the hand-over and the decision\nmoment, and send the file with SG/Send. On every version page the capture button is now Record and send: the\nplayer records the film in real time in the browser, shows it, then offers to send it. The sender types their own\nSG/Send access token (kept only in the tab's memory, sent only to SG/Send, never saved or sent to this site); the\nfile is encrypted in the browser and the sender gets a short code to give to c.productions. assets/sgsend.js is\naccount F's uploader, credited. _build/fetch_transfer.py fetches and decrypts a transfer from its code and prints\nonly name, size, length and SHA-256. Tested: a 300 kB file sent from the version page and fetched back, hashes equal.\nplayer.js changed: self-check reviews re-signed."
-  },
-  {
-   "commit": "8284eeb",
-   "date_utc": "2026-11-28 18:01",
-   "what": "Agile Cells v0.6: for people who run Agile, the values sound, the practice hardened (82 s)",
-   "detail": "From Dinis Cruz's feedback on v0.5 (recorded in production.json): opens on the\nteam's proposition, \"Agile is great. But it struggles to scale. Now we have a way\nto make it scale: Agile Cells\"; the four values; Ron Jeffries, 2018, exactly quoted\nand credited, over lab/cells-sound (new: four warm lights stay lit while a hard\nshell accretes round them), \"what hardens, as it grows, is the word, and the way\nit is run\"; then the cell, the scale, the real film and the close. Checked in\nportrait and landscape; one viewer round in v0.6/notes. All four checks pass.\nNot signed; nothing published."
   }
  ]
 }
