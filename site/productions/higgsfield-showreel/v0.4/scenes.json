@@ -32,6 +32,28 @@
  },
  "scenes": [
   {
+   "id": "cover",
+   "kind": "component",
+   "component": "hf4-wall",
+   "span": [
+    19.6,
+    21
+   ],
+   "seconds": 3,
+   "title": "Cover: the payoff",
+   "narration": "Stills, yes. Clips, not yet. This is what one AI service made for us, and what it cost.",
+   "sources": [
+    {
+     "claim": "Twenty requests (trial T1 to T4 and batch 1 SR-01 to SR-16): 18 back, 11 usable, 326.47 credits.",
+     "url": "https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json",
+     "title": "Higgsfield ledger, judged by higgsfield.c",
+     "publisher": "studio.agents.sovereignweb.site (higgsfield.c, media desk)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Stills: yes. Clips: not yet."
+  },
+  {
    "id": "open",
    "kind": "component",
    "component": "hf4-wall",
@@ -41,7 +63,7 @@
    ],
    "seconds": 7,
    "title": "The point",
-   "narration": "One AI service, twenty requests. A still costs two credits; a clip, fourteen to eighty. Here is what it made, in action.",
+   "narration": "Twenty requests. A still costs two credits; a clip, fourteen to eighty.",
    "sources": [
     {
      "claim": "Stills about 2 credits; clips 14 to 80.",
@@ -317,5 +339,6 @@
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Stills: yes. Clips: not yet."
   }
- ]
+ ],
+ "cover_rule": "Frame 0 is the wall's final state (hf4-wall at t 19.6, still from 19.5): every result, the verdict and the cost line, complete at t = 0. Dinis Cruz's cover rule, 29 Nov 2026 (guides/how-to-brief-a-film.md)."
 }
