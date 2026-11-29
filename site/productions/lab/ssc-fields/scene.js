@@ -184,20 +184,21 @@ export async function create({ canvas, THREE, reduced }) {
   // ---- people (lights only) and the song threads between them ----
   // The lights are placed where both cameras see them in the first half, inside the action box, off the river.
   const probe = new THREE.PerspectiveCamera(50, 1, 0.1, 3200), v3 = new THREE.Vector3();
-  let BOX = { port: [0.1, 0.9, 0.5, 0.70], land: [0.08, 0.92, 0.5, 0.71] };
+  let BOX = { port: [0.06, 0.94, 0.48, 0.70], land: [0.08, 0.92, 0.5, 0.71] };
   const seeIn = (o, x, z) => { const c = camAt(o, 5); probe.fov = CAM[o].fov; probe.aspect = o === 'port' ? 720 / 1280 : 1280 / 720; probe.updateProjectionMatrix();
     probe.position.set(c[0], c[1], c[2]); probe.lookAt(c[3], c[4], c[5]); probe.updateMatrixWorld(); v3.set(x, 0.6, z).project(probe);
     const sx = (v3.x + 1) / 2, sy = (1 - v3.y) / 2, b = BOX[o]; return v3.z < 1 && sx > b[0] && sx < b[1] && sy > b[2] && sy < b[3]; };
   const people = [], offField = (x, z) => !(x > FIELD.x0 - 3 && x < FIELD.x1 + 3 && z > FIELD.z0 - 3 && z < FIELD.z1 + 3);
   const offRiver = (x, z) => Math.abs(x - riverX(z)) > riverW(z) / 2 + 4;
   // four lights close to the camera, whose threads cross the near rows large
-  { const c = camAt('port', 5), fx = c[3] - c[0], fz = c[5] - c[2], fl = Math.hypot(fx, fz), ux = fx / fl, uz = fz / fl;
-    for (let tries = 0; people.length < 4 && tries < 20000; tries++) {
-      const D = lerp(30, 52, rnd()), lat = lerp(-26, 26, rnd()), x = c[0] + ux * D - uz * lat, z = c[2] + uz * D + ux * lat;
-      if (!seeIn('port', x, z) || !seeIn('land', x, z) || !offField(x, z) || !offRiver(x, z)) continue;
-      if (people.some((p) => Math.abs(p.lat - lat) < 11)) continue;
-      people.push({ x, z, side: Math.sign(x - riverX(z)), ph: rnd() * 6.28, near: true, lat }); }
-    people.sort((a, b) => a.lat - b.lat); }
+  // placed by where they fall on the vertical frame at 5 s (the narrower view), then put on solid ground
+  { const c = camAt('port', 5); probe.fov = CAM.port.fov; probe.aspect = 720 / 1280; probe.updateProjectionMatrix();
+    probe.position.set(c[0], c[1], c[2]); probe.lookAt(c[3], c[4], c[5]); probe.updateMatrixWorld();
+    for (const [sx, sy] of [[0.12, 0.665], [0.38, 0.575], [0.66, 0.655], [0.9, 0.585]]) {
+      v3.set(sx * 2 - 1, 1 - sy * 2, 0.5).unproject(probe).sub(probe.position).normalize();
+      const k = (0.6 - probe.position.y) / v3.y; let x = probe.position.x + v3.x * k; const z = probe.position.z + v3.z * k;
+      const dr = x - riverX(z), half = riverW(z) / 2 + 4; if (Math.abs(dr) < half) x = riverX(z) + Math.sign(dr || 1) * half;
+      people.push({ x, z, side: Math.sign(x - riverX(z)), ph: rnd() * 6.28, near: true }); } }
   const NEAR = people.length;
   BOX = { port: [0.04, 0.96, 0.405, 0.5], land: [0.04, 0.96, 0.405, 0.5] };
   for (let tries = 0; people.length < NEAR + 22 && tries < 40000; tries++) {
@@ -220,7 +221,7 @@ export async function create({ canvas, THREE, reduced }) {
   }
   const SEG_DUR = 1.35, segs = []; let segPts = 0;
   chains.forEach((ch, c) => { const near = people[ch[0]].near, dur = near ? 2.2 : SEG_DUR; for (let k = 0; k < ch.length - 1; k++) { const a = people[ch[k]], b = people[ch[k + 1]], d = Math.hypot(b.x - a.x, b.z - a.z);
-    const np = near ? 300 : 64; segs.push({ a: ch[k], b: ch[k + 1], t0: near ? 0.5 + k * 2.0 : 1.0 + (c - 1) * 0.75 + k * SEG_DUR, dur, d, near, np, bow: (rnd() < 0.5 ? -1 : 1) * (0.12 + 0.1 * rnd()) * d, lift: near ? 1.0 + d * 0.06 : 1.5 + d * 0.07, ph: rnd() * 6.28, freq: 3 + Math.floor(rnd() * 3) }); segPts += np; } });
+    const np = near ? 300 : 64; segs.push({ a: ch[k], b: ch[k + 1], t0: near ? 0.5 + k * 2.0 : 1.0 + (c - 1) * 0.75 + k * SEG_DUR, dur, d, near, np, bow: near ? 0.06 * d : (rnd() < 0.5 ? -1 : 1) * (0.12 + 0.1 * rnd()) * d, lift: near ? 0.5 + d * 0.035 : 0.6 + d * 0.03, ph: rnd() * 6.28, freq: 3 + Math.floor(rnd() * 3) }); segPts += np; } });
   // when the song first reaches each light
   const reached = people.map(() => 99); segs.forEach((s) => { reached[s.a] = Math.min(reached[s.a], s.t0); reached[s.b] = Math.min(reached[s.b], s.t0 + s.dur); });
   // the lights that gather into the line, nearest the field first, ordered by z so the paths do not cross much
@@ -294,8 +295,8 @@ export async function create({ canvas, THREE, reduced }) {
   const trailAt = (j, s, t) => { const [x, y, z] = lineLight(j, t); return [x - 0.5 - s * 6.5, y + 0.28 * Math.sin(s * 8.0 - t * 3.0 + j) * s, z + 0.18 * Math.sin(s * 5.0 - t * 2.0 + j) * s]; };
   // a point on a song thread (segment g, u along it)
   const threadAt = (g, u, t) => { const a = people[g.a], b = people[g.b], dx = b.x - a.x, dz = b.z - a.z, d = g.d || 1, nx = -dz / d, nz = dx / d, env = Math.sin(Math.PI * u);
-    const wig = g.near ? 0.15 : 1, lat = g.bow * env + 0.035 * wig * d * Math.sin(u * Math.PI * (g.near ? 2 : g.freq) + g.ph - t * 1.3) * env;
-    return [a.x + dx * u + nx * lat, 0.6 + g.lift * env + (g.near ? 0.35 : 0.5) * Math.sin(u * Math.PI * (g.near ? 3 : 5) + g.ph - t * 1.6) * env, a.z + dz * u + nz * lat]; };
+    const wig = g.near ? 0.3 : 0.5, lat = g.bow * env + 0.035 * wig * d * Math.sin(u * Math.PI * (g.near ? 2 : g.freq) + g.ph - t * 1.3) * env;
+    return [a.x + dx * u + nx * lat, 0.6 + g.lift * env + (g.near ? 0.35 : 0.25) * Math.sin(u * Math.PI * (g.near ? 3 : 4) + g.ph - t * 1.6) * env, a.z + dz * u + nz * lat]; };
 
   function render(time, w, h) {
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false);
