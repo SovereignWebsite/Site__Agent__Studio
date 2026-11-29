@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "97cd1a2",
+   "date_utc": "2026-11-29 17:09",
+   "what": "pipeline: SSC folk heritage, v0.1 on its branch",
+   "detail": ""
+  },
+  {
    "commit": "c83b70b",
    "date_utc": "2026-11-29 16:37",
    "what": "productions: rebuild after rebase",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 12:45",
    "what": "Higgsfield showreel v0.4: lab scene hf4-storyboard",
    "detail": "The six generated storyboard frames large in turn, frame 4 judged not\nusable, then a numbered grid, and frame 3 briefing a live code sketch of\nthe same idea. Built by a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "cddeb02",
-   "date_utc": "2026-11-29 12:46",
-   "what": "lab: register newsreel-desk in scenes.json (append only)",
-   "detail": ""
   }
  ]
 }
