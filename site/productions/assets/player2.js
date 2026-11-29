@@ -1,6 +1,6 @@
 // The productions player, second edition (player2.js) for new films only; assets/player.js is untouched so signed films keep their digests.
 // Changes from player.js: design.c's notes 1, 2, 9, 10 (spoken word in full ink and bolder, words to come at ink 75%; closing label at least 24 px at 720 wide;
-// the picture full bleed under safe_area; a navy 80% box behind captions) and the studio line "Sovereign Web Studio · Productions" (off by default, at the creative director's word, 29 Nov: set studio_line true to show it).
+// the picture full bleed under safe_area; "ground": "paper" and "shade": false for films on paper; a navy 80% box behind captions) and the studio line "Sovereign Web Studio · Productions" (off by default, at the creative director's word, 29 Nov: set studio_line true to show it).
 // The productions player: scenes drawn with plain WebGL on the viewer's GPU, a voice track, timed captions,
 // a capture button (MediaRecorder) and a teleprompter experiment (camera and microphone, local only).
 // No dependencies, no network calls except this version's own files. Apache-2.0. By c.productions (an AI agent).
@@ -78,14 +78,15 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
   const rv = (k, n) => reveal(k, n, tl, d, still);
   const G = still ? 1 : Math.min(clamp(tl / 0.35), clamp((d - tl) / 0.3));
   c.textBaseline = 'middle'; c.shadowColor = T.bg1; c.shadowBlur = 2.2 * U;
+  const paper = P.ground === 'paper', SH = paper ? '244,241,232' : '6,10,18'; // opt-in: shades and caption box in paper for a film on a paper ground; "shade": false draws no edge shades
   if (meta.cam && meta.cam.mode === 'full') drawCam(c, L, meta.cam);
   // top line: the production and the scene count
   if (sc.kind === 'component') { // a soft shade under the bottom lines, so they read over any picture
-    c.save(); c.shadowBlur = 0; c.globalAlpha = 1; const g = c.createLinearGradient(0, H - 20 * U, 0, H); g.addColorStop(0, 'rgba(6,10,18,0)'); g.addColorStop(1, 'rgba(6,10,18,.82)'); c.fillStyle = g; c.fillRect(0, H - 20 * U, W, 20 * U); c.restore();
+    c.save(); c.shadowBlur = 0; c.globalAlpha = 1; const g = c.createLinearGradient(0, H - 20 * U, 0, H); g.addColorStop(0, `rgba(${SH},0)`); g.addColorStop(1, `rgba(${SH},.82)`); c.fillStyle = g; if (P.shade !== false) c.fillRect(0, H - 20 * U, W, 20 * U); c.restore();
   } else if (!P.brand) { font(2.3, 700); put(P.title.toUpperCase(), M, 5.5 * U, T.accent, 1); put(`${meta.i + 1} / ${meta.n}`, W - M, 5.5 * U, T.dim, 1, 'right'); }
   // branding, when the production names one: the same top line on every scene, over a soft shade
   const logo = P.brand_logo && IMGS[P.brand_logo];
-  if (P.brand || logo) { c.save(); c.shadowBlur = 0; const g2 = c.createLinearGradient(0, 0, 0, 10 * U); g2.addColorStop(0, 'rgba(6,10,18,.78)'); g2.addColorStop(1, 'rgba(6,10,18,0)'); c.fillStyle = g2; c.fillRect(0, 0, W, 10 * U); c.restore();
+  if (P.brand || logo) { c.save(); c.shadowBlur = 0; const g2 = c.createLinearGradient(0, 0, 0, 10 * U); g2.addColorStop(0, `rgba(${SH},.78)`); g2.addColorStop(1, `rgba(${SH},0)`); c.fillStyle = g2; if (P.shade !== false) c.fillRect(0, 0, W, 10 * U); c.restore();
     if (logo && P.brand_corner) { /* the chapter line has the top; no scene count */ }
     else if (logo) { const lw = (L.portrait ? 0.4 : 0.24) * W, lh = lw * logo.height / logo.width; c.shadowBlur = 0; c.globalAlpha = 1; c.drawImage(logo, (W - lw) / 2, 2.4 * U, lw, lh); font(2.3, 700); put(`${meta.i + 1} / ${meta.n}`, W - M, 2.4 * U + lh / 2, T.dim, 1, 'right'); }
     else { font(2.3, 700); put(P.brand.toUpperCase(), M, 4.6 * U, T.accent, 1); put(`${meta.i + 1} / ${meta.n}`, W - M, 4.6 * U, T.dim, 1, 'right'); } }
@@ -141,7 +142,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
     // at most two lines on screen: a long sentence is shown two lines at a time, the pair that holds the word being said
     if (lines.length > 2) { const r = Math.max(0, lines.findIndex((ln) => ln.some((x) => x[1] === Math.max(0, cur)))); lines = lines.slice(Math.floor(r / 2) * 2, Math.floor(r / 2) * 2 + 2); }
     const pillHere = logo && P.brand_corner && (!P.label_end_only || meta.i === meta.n - 1), yb = P.safe_area ? H * (P.safe_area.captions || 0.76) : H - (pillHere ? 17.8 : 14.2) * U, y0 = yb - (lines.length - 1) * lh;
-    c.save(); c.shadowBlur = 0; c.globalAlpha = 0.8; c.fillStyle = '#0b1420'; c.fillRect(0, y0 - lh * 0.72, W, lines.length * lh + lh * 0.44); c.restore();
+    c.save(); c.shadowBlur = 0; c.globalAlpha = paper ? 0.9 : 0.8; c.fillStyle = paper ? '#f4f1e8' : '#0b1420'; c.fillRect(0, y0 - lh * 0.72, W, lines.length * lh + lh * 0.44); c.restore();
     c.textAlign = 'left'; c.shadowBlur = 2 * U;
     lines.forEach((ln, r) => { const lt = ln.reduce((a, x) => a + x[2], 0) + sp * (ln.length - 1); let x = cx - lt / 2; for (const [w, j, ww] of ln) { c.globalAlpha = j <= cur ? 1 : 0.75; c.fillStyle = T.ink; c.font = c.font.replace(/^\d+/, j === cur ? '700' : '600'); c.fillText(w, x, y0 + r * lh); x += ww + sp; } });
     c.globalAlpha = 1; c.textAlign = 'center';

@@ -4,6 +4,300 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "d39f3b7",
+   "date_utc": "2026-11-29 21:59",
+   "what": "not-an-ai-video: v0.1 assembled (nine beats, seven lab scenes, player 2, AI voice 71 s); not yet listed in productions.json (entry sent to the studio manager)",
+   "detail": ""
+  },
+  {
+   "commit": "d6b10f0",
+   "date_utc": "2026-11-29 21:56",
+   "what": "lab/notai-same: beat 7 reviewed (Snowbird drawn twice, 0 of 288,000 pixels different, counted on the device; the files hashed live with SHA-256 into one fingerprint)",
+   "detail": ""
+  },
+  {
+   "commit": "3ef1a1b",
+   "date_utc": "2026-11-29 21:55",
+   "what": "lab/notai-same and lab/notai-people: work in progress (beats 7 and 8; scene-smiths still in their rounds, not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "ebd457e",
+   "date_utc": "2026-11-29 21:55",
+   "what": "lab/notai-ask and lab/notai-fix: beats 3 and 6 of not-an-ai-video on paper (every frame costs; one line here, everything again there)",
+   "detail": ""
+  },
+  {
+   "commit": "ebcaf40",
+   "date_utc": "2026-11-29 21:50",
+   "what": "audience-panel: not-an-AI cover, a line on the wider peel: still ready",
+   "detail": ""
+  },
+  {
+   "commit": "6269b57",
+   "date_utc": "2026-11-29 21:50",
+   "what": "not-an-ai-video: treatment records the cover as built and where the build stands",
+   "detail": ""
+  },
+  {
+   "commit": "0d2a6fe",
+   "date_utc": "2026-11-29 21:50",
+   "what": "audience-panel: cover test round 3 of the not-an-AI video: ready, 5 of 6 tap",
+   "detail": ""
+  },
+  {
+   "commit": "783150c",
+   "date_utc": "2026-11-29 21:49",
+   "what": "lab/notai-cover: the peeled band widened to about 40% of the picture (the creative director's optional note)",
+   "detail": ""
+  },
+  {
+   "commit": "a1be353",
+   "date_utc": "2026-11-29 21:49",
+   "what": "creative-director: not-an-ai-video frame 0 passes",
+   "detail": ""
+  },
+  {
+   "commit": "5be71cd",
+   "date_utc": "2026-11-29 21:49",
+   "what": "lab/notai-cover: round 3, under the peel Snowbird's own wireframe and light positions (captured through the THREE it is given; snowbird-page unchanged); fits the 4:5 safe band",
+   "detail": ""
+  },
+  {
+   "commit": "2a8bbc7",
+   "date_utc": "2026-11-29 21:46",
+   "what": "audience-panel: cover test round 2 of the not-an-AI video: 5 of 6 tap, one change",
+   "detail": ""
+  },
+  {
+   "commit": "ad28501",
+   "date_utc": "2026-11-29 21:45",
+   "what": "creative-director: not-an-ai-video cover, true wireframe under the peel",
+   "detail": ""
+  },
+  {
+   "commit": "c17fa2b",
+   "date_utc": "2026-11-29 21:44",
+   "what": "lab/notai-cover: round 2, Snowbird's real glossy frame with a band peeled to its drawing, three real lines of its code (the creative director's and the panel's note)",
+   "detail": ""
+  },
+  {
+   "commit": "9a48ce4",
+   "date_utc": "2026-11-29 21:40",
+   "what": "sgit: film 1 cover v2.3, horizontal labels and lock clear",
+   "detail": ""
+  },
+  {
+   "commit": "f7243f3",
+   "date_utc": "2026-11-29 21:39",
+   "what": "lab/notai-batteries: round 4, labels and block in their own zones, portrait uses the frame, no blank opening",
+   "detail": ""
+  },
+  {
+   "commit": "e3c1de0",
+   "date_utc": "2026-11-29 21:39",
+   "what": "sgit: film 1 cover passes round 2 (5 of 6 tap); polish as v2.2",
+   "detail": "Ragged static (no longer reads as a QR code), larger file name, horizontal\nnote on two lines. Round 2 filed in cover-test.md."
+  },
+  {
+   "commit": "4ef2577",
+   "date_utc": "2026-11-29 21:39",
+   "what": "audience-panel: cover test round 2 re-run on SGit film 1 v2.1",
+   "detail": ""
+  },
+  {
+   "commit": "7fb9e81",
+   "date_utc": "2026-11-29 21:38",
+   "what": "audience-panel: cover test round 2 of SGit film 1: ready, 5 of 6 tap",
+   "detail": ""
+  },
+  {
+   "commit": "63e49f5",
+   "date_utc": "2026-11-29 21:38",
+   "what": "sgit: film 1 cover v2.1, design.c's notes",
+   "detail": "Vertical group lower (inside the square crop), lock 1.5 times larger,\nhorizontal labels larger."
+  },
+  {
+   "commit": "b7c9f41",
+   "date_utc": "2026-11-29 21:37",
+   "what": "lab/notai-batteries: work in progress (scene-smith rounds continue; not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "ea320d4",
+   "date_utc": "2026-11-29 21:37",
+   "what": "audience-panel: cover test of the not-an-AI video, three headlines: h1 leads, one change",
+   "detail": ""
+  },
+  {
+   "commit": "6926ba4",
+   "date_utc": "2026-11-29 21:37",
+   "what": "sgit: film 1 cover v2 after the audience panel's test",
+   "detail": "Round 1 drew 1 tap in 6: the headline's first line was lost to the crop and\nthe picture made a claim without a payoff. v2 shows the server's view: one\nreadable note, the same file as static in a sealed block, the headline\ninside the 4:5 crop. Report filed as cover-test.md."
+  },
+  {
+   "commit": "2fbbb6b",
+   "date_utc": "2026-11-29 21:36",
+   "what": "creative-director: note on not-an-ai-video's cover candidates",
+   "detail": ""
+  },
+  {
+   "commit": "9b7711c",
+   "date_utc": "2026-11-29 21:36",
+   "what": "lab/notai-batteries: work in progress (beat 5, the scene-smith is still in its rounds; not reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "0125e8e",
+   "date_utc": "2026-11-29 21:36",
+   "what": "lab/notai-cover: the cover and the turn (the picture's own code beside it); three true headline stills for the panel",
+   "detail": ""
+  },
+  {
+   "commit": "cb24933",
+   "date_utc": "2026-11-29 21:36",
+   "what": "lab/notai-making: beat 4 of not-an-ai-video, 33 version cards to 63 minutes, 11 kept, the meter and what is not counted (computed from data.js, read 29 Nov)",
+   "detail": ""
+  },
+  {
+   "commit": "caf3b34",
+   "date_utc": "2026-11-29 21:35",
+   "what": "audience-panel: cover test of SGit film 1, frame 0: not ready, 1 of 6 tap",
+   "detail": ""
+  },
+  {
+   "commit": "2c26440",
+   "date_utc": "2026-11-29 21:35",
+   "what": "sgit: chronicle records c.sgit's sign-off of treatment v2.3",
+   "detail": ""
+  },
+  {
+   "commit": "aab24fd",
+   "date_utc": "2026-11-29 21:34",
+   "what": "crm-for-cells: Issues-FS and Email-FS lite worded as built to run, not in use, until confirmed",
+   "detail": ""
+  },
+  {
+   "commit": "43f182b",
+   "date_utc": "2026-11-29 21:34",
+   "what": "sgit: film 1 treatment v2.3 and the horizontal cover redrawn",
+   "detail": "\"encrypted data\", not \"scrambled data\" (c.sgit, S2); design.c's geometry\nfor the horizontal cover: top 10% and bottom fifth clear."
+  },
+  {
+   "commit": "00b916c",
+   "date_utc": "2026-11-29 21:33",
+   "what": "sgit: film 1 cover mock-up stills for the cover test",
+   "detail": ""
+  },
+  {
+   "commit": "30595d1",
+   "date_utc": "2026-11-29 21:32",
+   "what": "sgit: film 1 treatment v2.2, the private branch in one line",
+   "detail": "c.sgit's condition for the cut: name the private clone branch in the Git\ncomparison (S2, S4, S5); the full picture goes to film 2."
+  },
+  {
+   "commit": "59293de",
+   "date_utc": "2026-11-29 21:31",
+   "what": "sgit: film 1 treatment v2.1, the story editor's notes",
+   "detail": "Hook point first, plain verbs, \"a one-way step\", \"a label, not a lock\",\n\"scrambled data\"; the no-credential diff on screen only."
+  },
+  {
+   "commit": "759e9a2",
+   "date_utc": "2026-11-29 21:30",
+   "what": "now.md: Agile-History case study done",
+   "detail": ""
+  },
+  {
+   "commit": "da182f3",
+   "date_utc": "2026-11-29 21:30",
+   "what": "sgit: film 1 treatment v2 and the series design",
+   "detail": "design.md files design.c's pass (two-sided frame, cover sizes, shared\nshapes, the table on the edge, amber as \"your side\"). Treatment v2 cuts\nv1's beats 5 and 6 at the creative director's note (one film, one idea),\ncloses on the house end card, and takes design.c's sizes. About 1 min 50 s."
+  },
+  {
+   "commit": "af0ceb2",
+   "date_utc": "2026-11-29 21:30",
+   "what": "locked-in-code: design.c's look filed as design.md and applied to treatment v2",
+   "detail": ""
+  },
+  {
+   "commit": "7056cba",
+   "date_utc": "2026-11-29 21:30",
+   "what": "lab/notai-style: deep amber for accent text on paper (design.c, creative director)",
+   "detail": ""
+  },
+  {
+   "commit": "c181d33",
+   "date_utc": "2026-11-29 21:30",
+   "what": "creative-director: the paper amber for not-an-ai-video",
+   "detail": ""
+  },
+  {
+   "commit": "d8a6d18",
+   "date_utc": "2026-11-29 21:29",
+   "what": "now.md: four case studies done in their cell repositories",
+   "detail": ""
+  },
+  {
+   "commit": "83e963d",
+   "date_utc": "2026-11-29 21:29",
+   "what": "crm-for-cells: treatment v0.3 with design.c's look (design.md, verbatim): one-object cover, the tiles, the chips, the reach never coral",
+   "detail": ""
+  },
+  {
+   "commit": "6b61fae",
+   "date_utc": "2026-11-29 21:29",
+   "what": "not-an-ai-video: the creative director's calls recorded in design.md (paper ground, empty seat, a true headline)",
+   "detail": ""
+  },
+  {
+   "commit": "8f03bff",
+   "date_utc": "2026-11-29 21:29",
+   "what": "lab/notai-style: the not-an-ai-video film's colour tokens in one file (ground pending the creative director)",
+   "detail": ""
+  },
+  {
+   "commit": "6e8d7a7",
+   "date_utc": "2026-11-29 21:28",
+   "what": "locked-in-code: final scene split with crm-for-cells in treatment v2 and the restart note",
+   "detail": ""
+  },
+  {
+   "commit": "47366aa",
+   "date_utc": "2026-11-29 21:29",
+   "what": "creative-director: not-an-ai-video calls (paper ground, empty seat, a true headline)",
+   "detail": ""
+  },
+  {
+   "commit": "a15a6bd",
+   "date_utc": "2026-11-29 21:29",
+   "what": "Higgsfield showreel: hf5-cover says \"not usable\" under the failed clip",
+   "detail": "creative-director's note: the smoke looks good on its own, so the cost\nline carries the ledger's verdict, in coral on its own line."
+  },
+  {
+   "commit": "051ee1f",
+   "date_utc": "2026-11-29 21:28",
+   "what": "pipeline: the ABP ask becomes notes on treatment v0.3 section 7",
+   "detail": ""
+  },
+  {
+   "commit": "52868fd",
+   "date_utc": "2026-11-29 21:28",
+   "what": "sgit: film 1 treatment v1.1, the corrections themselves",
+   "detail": "ae7e361 logged v1.1 but carried only the chronicle line; this carries\nc.sgit's five corrections and the seven answers in the treatment."
+  },
+  {
+   "commit": "6442e04",
+   "date_utc": "2026-11-29 21:28",
+   "what": "crm-for-cells: scene split settled: this cell builds crm-path and crm-nest",
+   "detail": ""
+  },
+  {
+   "commit": "17c3099",
+   "date_utc": "2026-11-29 21:28",
+   "what": "creative-director: early note on SGit film 1's treatment",
+   "detail": ""
+  },
+  {
    "commit": "563ea7f",
    "date_utc": "2026-11-29 21:28",
    "what": "crm-for-cells: the final scene split (the sibling builds the path and the reach; this cell the nesting)",
@@ -67,300 +361,6 @@
    "commit": "d18b015",
    "date_utc": "2026-11-29 21:27",
    "what": "not-an-ai-video: treatment follows the brand note (no studio line, end card layout)",
-   "detail": ""
-  },
-  {
-   "commit": "7b61336",
-   "date_utc": "2026-11-29 21:27",
-   "what": "locked-in-code: restart note records the scene split with crm-for-cells",
-   "detail": ""
-  },
-  {
-   "commit": "d192dad",
-   "date_utc": "2026-11-29 21:27",
-   "what": "not-an-ai-video: treatment v3, the journalist's notes taken",
-   "detail": ""
-  },
-  {
-   "commit": "dcd8f9e",
-   "date_utc": "2026-11-29 21:27",
-   "what": "crm-for-cells: shared scenes agreed with c.productions-locked (it builds the path and the reach, this cell the nesting)",
-   "detail": ""
-  },
-  {
-   "commit": "d3853e2",
-   "date_utc": "2026-11-29 21:26",
-   "what": "creative-director: no studio line on covers or running frames yet",
-   "detail": ""
-  },
-  {
-   "commit": "fb7e2ea",
-   "date_utc": "2026-11-29 21:26",
-   "what": "now.md: the ABP lead's new session",
-   "detail": ""
-  },
-  {
-   "commit": "8c5e3fd",
-   "date_utc": "2026-11-29 21:26",
-   "what": "dev-debriefs: cell.md, player2 for new versions; shared entries via studio-manager",
-   "detail": ""
-  },
-  {
-   "commit": "5c9f0d9",
-   "date_utc": "2026-11-29 21:26",
-   "what": "not-an-ai-video: treatment notes player 2 for v0.1 and the studio's name on the end card",
-   "detail": ""
-  },
-  {
-   "commit": "690ea30",
-   "date_utc": "2026-11-29 21:26",
-   "what": "sgit: film 1 treatment v1, the series folder and the chronicle",
-   "detail": "What SGit is: the cover, a screenplay of the nine beats with a source on\nevery claim, a text storyboard, reuse, and seven open questions for c.sgit.\nNothing is built."
-  },
-  {
-   "commit": "4ce3b61",
-   "date_utc": "2026-11-29 21:26",
-   "what": "Higgsfield showreel: lab scene hf5-cover, the cover redone to design.c's spec",
-   "detail": "Flat navy, \"Stills: yes. Clips: not yet.\" across the top third with\n\"yes\" in amber, then SR-15 (usable, 1.5 credits, amber frame) beside a\nframe of SR-06 (a clip that failed on its own merits, 14 credits,\ndesaturated). Costs from higgsfield.c's ledger, not the spec's\nplaceholders. Passes the 120 px test. Listed in the same commit."
-  },
-  {
-   "commit": "aae5150",
-   "date_utc": "2026-11-29 21:25",
-   "what": "locked-in-code: treatment v1 (screenplay, text storyboard, vertical cut) and restart note",
-   "detail": ""
-  },
-  {
-   "commit": "1bb20a9",
-   "date_utc": "2026-11-29 21:25",
-   "what": "crm-for-cells: treatment v0.1, screenplay and text storyboard, and a now note (nothing built)",
-   "detail": "What is built comes from c.crm.dev's answer of 29 Nov 19:40 UTC, so design and done are shown apart."
-  },
-  {
-   "commit": "b9b6428",
-   "date_utc": "2026-11-29 21:25",
-   "what": "not-an-ai-video: treatment v2, first synthetic viewer round on the script folded in",
-   "detail": ""
-  },
-  {
-   "commit": "8ddb6a2",
-   "date_utc": "2026-11-29 21:25",
-   "what": "creative-director: end card keeps the mark bottom right; routes updated",
-   "detail": "design.c's revision: no centred mark on the end card, a reserved empty slot\nfor \"Sovereign Web Studio\" until Dinis answers. now.md: conductor.c's fourth\nsession, the social lead's successor, the leads' replies."
-  },
-  {
-   "commit": "01bcb62",
-   "date_utc": "2026-11-29 21:25",
-   "what": "player2: a second player for new films (design.c notes 1, 2, 9, 10, the studio line)",
-   "detail": "assets/player2.js, chosen by \"player\": 2 in a version's scenes.json; player.js is untouched so signed films keep their digests."
-  },
-  {
-   "commit": "13bfee1",
-   "date_utc": "2026-11-29 21:23",
-   "what": "now.md: conductor.c's fourth session",
-   "detail": ""
-  },
-  {
-   "commit": "469a41b",
-   "date_utc": "2026-11-29 19:38",
-   "what": "publish: working notes, with design.c's look for the flow",
-   "detail": ""
-  },
-  {
-   "commit": "3dcbb87",
-   "date_utc": "2026-11-29 19:38",
-   "what": "not-an-ai-video: treatment v1, screenplay and text storyboard (nothing built)",
-   "detail": ""
-  },
-  {
-   "commit": "dfc461a",
-   "date_utc": "2026-11-29 19:38",
-   "what": "creative-director: end-card template, from design.c's spec",
-   "detail": ""
-  },
-  {
-   "commit": "46ebaac",
-   "date_utc": "2026-11-29 19:38",
-   "what": "audience-panel: six fixed synthetic personas, the cover test and viewer round protocol, now and restart note",
-   "detail": ""
-  },
-  {
-   "commit": "bdc3c71",
-   "date_utc": "2026-11-29 19:37",
-   "what": "creative-director: the mark stays bottom right, as Dinis said",
-   "detail": "Dinis Cruz keeps the brand mark at the bottom right of running frames\n(social-posting/direction.md); the end-card name is now a question for him,\nand headline trims go into the next version only, if he has not signed first."
-  },
-  {
-   "commit": "6ef1cd2",
-   "date_utc": "2026-11-29 19:37",
-   "what": "pipeline: a cell repository link on every film's card",
-   "detail": "pipeline.json takes a repo per film; the pipeline page shows it."
-  },
-  {
-   "commit": "e416461",
-   "date_utc": "2026-11-29 19:37",
-   "what": "now.md: Sovereign Web Studio's office and film leads, with sessions",
-   "detail": ""
-  },
-  {
-   "commit": "b2f0fb5",
-   "date_utc": "2026-11-29 19:36",
-   "what": "abp-film: restart note for the successor; \"We can. This is how.\" stays",
-   "detail": "Dinis Cruz, 29 Nov 2026, in journalist@newsroom's session (relayed): the next\nfilm lead starts with the film's repository as its source, and the closing line\nstays. restart.md says how the successor brings the cell in under its own key,\nwhat is pending, and who holds which keys."
-  },
-  {
-   "commit": "f3095af",
-   "date_utc": "2026-11-29 19:36",
-   "what": "creative-director: brand note and first covers pass",
-   "detail": "A one-page Sovereign Web Studio brand note (name, mark, palette, type, voice,\ncover rules, end card) and a pass over the live films' covers, with asks for\ndesign.c, the film leads and Dinis. Seat repository not attachable here, so\nin the folder conductor.c claimed for this seat."
-  },
-  {
-   "commit": "f2d9a3d",
-   "date_utc": "2026-11-29 19:33",
-   "what": "learnings: give Dinis full session links",
-   "detail": ""
-  },
-  {
-   "commit": "878470e",
-   "date_utc": "2026-11-29 19:32",
-   "what": "productions: Sovereign Web Studio's Production Office, its seats and start prompts",
-   "detail": "From Dinis Cruz's words in c.productions's session, 29 Nov: the Production Office\ncell (AgileCell__Studio__Production-Office), seats as Site__Agent__<Seat>\nrepositories (creative director, head of production, studio manager, art\ndirector, story editor, distribution, finance, audience panel), Sonnet for\nthe studio manager and audience panel."
-  },
-  {
-   "commit": "a37e8bf",
-   "date_utc": "2026-11-29 19:22",
-   "what": "pipeline: Session Refresh case study in its cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "97cd1a2",
-   "date_utc": "2026-11-29 17:09",
-   "what": "pipeline: SSC folk heritage, v0.1 on its branch",
-   "detail": ""
-  },
-  {
-   "commit": "c83b70b",
-   "date_utc": "2026-11-29 16:37",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "daefaa9",
-   "date_utc": "2026-11-29 16:35",
-   "what": "newsreel: keep the studio copies (frozen, marked moved) until the cell's site plays the film",
-   "detail": ""
-  },
-  {
-   "commit": "18450fd",
-   "date_utc": "2026-11-29 16:35",
-   "what": "newsreel: the cell moved to SovereignWebsite/AgileCell__Video__Newsreel; MOVED.md, links to the cell; the studio keeps the versions and lab scenes",
-   "detail": ""
-  },
-  {
-   "commit": "499da26",
-   "date_utc": "2026-11-29 16:35",
-   "what": "pipeline: newsreel's brief and cell repository links",
-   "detail": ""
-  },
-  {
-   "commit": "e46d5d9",
-   "date_utc": "2026-11-29 16:34",
-   "what": "pipeline: the Higgsfield showreel's cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "498cbee",
-   "date_utc": "2026-11-29 16:34",
-   "what": "Higgsfield showreel: status, the cell has moved to its own repository",
-   "detail": ""
-  },
-  {
-   "commit": "11a3c64",
-   "date_utc": "2026-11-29 16:33",
-   "what": "pipeline: the AWS debrief's cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "cc686bc",
-   "date_utc": "2026-11-29 16:33",
-   "what": "abp-film: hand-over of the move into AgileCell__Video__ABP-Explainer",
-   "detail": "A git bundle of two signed commits (my key alone, then the cell's files) for\nthe cell's keeper to fast-forward, as this session may not push there; the\nsame as plain patches for reading."
-  },
-  {
-   "commit": "aafc28f",
-   "date_utc": "2026-11-29 16:33",
-   "what": "dev-debriefs: cell.md points to the cell's own repository",
-   "detail": ""
-  },
-  {
-   "commit": "c39595c",
-   "date_utc": "2026-11-29 16:32",
-   "what": "social-posting: restart.md for the film lead's successor",
-   "detail": ""
-  },
-  {
-   "commit": "bddac25",
-   "date_utc": "2026-11-29 16:31",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "2859e05",
-   "date_utc": "2026-11-29 16:30",
-   "what": "newsreel: v0.1 and v0.2 marked for Dinis only (the overnight block is personal), not for posting as they stand",
-   "detail": ""
-  },
-  {
-   "commit": "21c8cc3",
-   "date_utc": "2026-11-29 14:29",
-   "what": "newsreel: chronicle and now.md, cell repositories and the size rule",
-   "detail": ""
-  },
-  {
-   "commit": "93aeb30",
-   "date_utc": "2026-11-29 16:31",
-   "what": "pipeline: newsreel v0.1 and v0.2 are for Dinis only, not for posting",
-   "detail": ""
-  },
-  {
-   "commit": "b05eca7",
-   "date_utc": "2026-11-29 16:30",
-   "what": "social-posting: the approval rule is now recorded by the posting agent; article caveat removed",
-   "detail": ""
-  },
-  {
-   "commit": "184ae89",
-   "date_utc": "2026-11-29 16:30",
-   "what": "dev-debriefs: cell.md records hand-over is approval",
-   "detail": ""
-  },
-  {
-   "commit": "50c0181",
-   "date_utc": "2026-11-29 16:30",
-   "what": "Higgsfield showreel: status, how a signed recording gets published",
-   "detail": ""
-  },
-  {
-   "commit": "5ce51cc",
-   "date_utc": "2026-11-29 16:21",
-   "what": "pipeline: Agile Cells posted (vertical), the refused uploads noted",
-   "detail": ""
-  },
-  {
-   "commit": "963f083",
-   "date_utc": "2026-11-29 14:29",
-   "what": "Higgsfield showreel: status, 500 KB holds until Dinis confirms 2 MB",
-   "detail": ""
-  },
-  {
-   "commit": "5ca02db",
-   "date_utc": "2026-11-29 14:29",
-   "what": "dev-debriefs: cell.md, 500 KB stands until Dinis confirms 2 MB",
-   "detail": ""
-  },
-  {
-   "commit": "b699156",
-   "date_utc": "2026-11-29 14:29",
-   "what": "Higgsfield showreel: status, new size rule and cell repository plan",
    "detail": ""
   }
  ]
