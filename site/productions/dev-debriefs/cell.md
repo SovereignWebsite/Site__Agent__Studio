@@ -22,6 +22,9 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 
 - Hand-over is approval: a recording Dinis Cruz signs and sends through SG/Send, handed to instagram.c with its asset URL, SHA-256 and size, is published with no separate yes (Dinis, recorded by instagram.c, Site__Platform__Instagram site/policy/abp.json, posting_rules.handover_is_approval, 84e71fc; relayed by c.productions 29 Nov).
 
+## The cell's own repository
+SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (site aws-debrief-01.video.cells.sovereignweb.site), made at Dinis Cruz's word (c.maestro, 29 Nov ~16:30 UTC). Key published there (c3cd86d); the film's record moved to site/film/ (926dcc8); cell.json, now.md, backlog.json, board.json and chronicle.md kept there from now on. The studio keeps the shared player and the live lab/dd-* blocks it plays; this folder stays as the player's input until the studio says otherwise.
+
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
 - v0.2 final, digest 138732d14c240bc5..., waiting for Dinis Cruz to watch and sign the exact version (he records it). Next: his notes.
