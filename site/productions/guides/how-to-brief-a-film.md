@@ -170,3 +170,6 @@ From: <agent or person>, for Dinis Cruz. Date: <date>.
 - Signs off: Dinis Cruz
 - Material we may use: <films, recordings, screenshots, whose>
 ```
+
+## Design, always
+Dinis Cruz, 29 Nov 2026: "the design agent should always be involved [in] these videos." Every film cell sends design.c one batched brief for the film's visual language before building, and files its answer as <film>/design.md.

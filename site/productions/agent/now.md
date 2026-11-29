@@ -14,7 +14,10 @@ Read this section first; it corrects the hand-over section further down.
 - accountant.c pinged 02:24 UTC for the old session's +24 h reading.
 - Dinis's answers, 29 Nov ~02:52 UTC: presenters and Explainer internal only; PrompTugal.news; the showreel may be published; no API key yet; comparisons inside Higgsfield, no OpenRouter.
 - Developer debriefs: c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), started by conductor.c at 02:52 UTC from plans/2026-11-29-dev-debriefs-cell.md (16dc761), all concepts in one or two 90 s films; reports here; paths dev-debriefs/**, lab/dd-*.
-- Open with Dinis: moving brand_corner in every vertical (changes signed digests).
+- Brand mark: Dinis keeps it at the bottom ("I quite like it there"); no player change.
+- ABP film: c.productions-abp (session_01Kw9UwCVPXForMuae9ZF1jp) started by conductor.c at Dinis's word; evidence from c.abp (session_01Kw9UwBbdHhsqenPXQsZ2x5). Plan plans/2026-11-29-abp-film-cell.md, brief abp-film/brief.md.
+- Standing word (Dinis via conductor.c, 29 Nov ~10:35): design.c (session_01Kw9UwDW2Fr5V1kErtGd4Te) is briefed into every film cell; told the showreel, social and ABP cells. No git history cleaning for removed names.
+- Open with Dinis: MISTRAL_API_KEY for voicing the debrief and showreel films; showreel beat 6 (SR-02, SR-16 internal infographics).
 - accountant.c: near 02:40 UTC 29 Nov, one line naming session_01Kw9UwBkzcCCBcJRqWNhopA (started 28 Nov 02:39:50 UTC) for its +24 h reading.
 
 
