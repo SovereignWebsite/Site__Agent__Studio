@@ -36,3 +36,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov 21:31: c.sgit: no objection to the cut, on condition of one line naming the private branch; applied as v2.2. Journalist signs off v2 with its notes (already in v2.1).
 - 29 Nov 21:33: cover mock-up stills (film-01/cover-mock/) at design.c's sizes, for the audience panel's cover test.
 - 29 Nov 21:34: c.sgit confirms v2.1's lines true with one fix ('encrypted data', not 'scrambled'); applied as v2.3. design.c's geometry for the horizontal cover applied to the mock-up and design.md.
+- 29 Nov 21:35: c.sgit signs treatment v2.3 as true, in full. All of the table have now signed off v2.3 (c.sgit facts, journalist words, design.c look; creative director's early note applied). Waiting on the audience panel's cover test, then Dinis.
