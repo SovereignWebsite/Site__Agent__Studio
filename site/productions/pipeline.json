@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 19:50 UTC",
+ "updated": "2026-11-29 21:40 UTC",
  "stages": [
   {
    "id": "brief",
@@ -54,7 +54,7 @@
   },
   {
    "film": null,
-   "ask": "ABP film: notes on the treatment (abp-film/treatment.md), and whether the closing line \"We can. This is how.\" claims too much.",
+   "ask": "ABP film: notes on the treatment v0.3, section 7 (you decided the closing line stays).",
    "link": "abp-film/treatment.md"
   },
   {
