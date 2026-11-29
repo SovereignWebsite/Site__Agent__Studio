@@ -1,6 +1,6 @@
-# Treatment v1: What SGit is
+# Treatment v1.1: What SGit is
 
-Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
+Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v1.1 applies c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
 
 ## 1. The line and the shape
 
@@ -86,15 +86,15 @@ BEAT 2 · "The promise" · 18 s
 
 VOICE
     SGit is git for encrypted vaults. You clone, commit, branch, diff
-    and merge, the way you already do. But every file, every folder name,
+    and merge, the way you already do. But every file, every file name,
     every commit message and every branch name is encrypted on your own
     machine, before it leaves. The server sees the vault's id, the size
-    of each sealed object, and when you called. Nothing else.
+    of each sealed object, and when you sent or fetched. Nothing else.
 
 PICTURE
     The folder on the left gains a small hidden drawer: the vault.
     Five verbs light along the left edge as they are said. Then four
-    labelled items (a file, a folder name, a commit message, a branch name)
+    labelled items (a file, a file name, a commit message, a branch name)
     each cross the edge and close. On the right, a narrow window labelled
     "what the server sees" shows three things only: an id, sizes as bars,
     ticks of time. Everything else is blank.
@@ -115,8 +115,8 @@ BEAT 3 · "The one string" · 19 s
 VOICE
     A vault has one key: one string that is three things at once.
     The vault's address on the server. Your credential. And the root
-    of its encryption. Whoever holds it can read and write. Nobody else
-    can, the server included. And there is no password reset.
+    of its encryption. Whoever holds it can read and write. Without a key,
+    nobody can read it, the server included. And there is no password reset.
     Lose it, and nothing can recover it.
 
 PICTURE
@@ -147,8 +147,8 @@ VOICE
     From the vault key, a one-way function makes a read key. It opens
     every file and every past version, and cannot change a byte. So it
     can be published on purpose: sgit.ai publishes read keys for
-    fifty-four of its vaults. And every key wears a label saying what it
-    is for. A label, not cryptography: a sign for people, scanners and agents.
+    fifty-four of its vaults. And keys carry a label saying what they
+    are for. A label, not cryptography: a sign for people, scanners and agents.
 
 PICTURE
     The vault key bar; a one-way arrow (no arrow back, a small barrier
@@ -166,7 +166,8 @@ ON SCREEN
     the three labels above
 
 SOURCES
-    S6 (read key derived one way; reads every file and past commit;
+    S6 (read key derived one way; "54 vaults" as the page states it,
+    read 29 Nov 2026, credited on the frame; reads every file and past commit;
     cannot write, delete or rotate; the prefixes; fifty-four published
     vaults; a declaration, not cryptography).
 ```
@@ -177,8 +178,8 @@ BEAT 5 · "Branches that cannot collide" · 26 s
 VOICE
     Two agents share one vault. Each commits to its own private branch,
     whose key never leaves its machine. Sharing is a deliberate push to a
-    named branch, main. Pushes are compare and swap: if the other agent
-    got there first, a late push is refused cleanly, never overwritten.
+    named branch, main. If the other agent got there first,
+    a late push is refused cleanly, never overwritten.
     Pull, and a real three-way merge runs file by file. On a clash it
     says whether the conflict is genuine, one-sided or identical, so
     attention goes only where a decision is needed.
@@ -236,11 +237,11 @@ SOURCES
 BEAT 7 · "Side by side with Git" · 25 s
 
 VOICE
-    Git wins where code lives: twenty years of packfiles, review,
-    continuous integration and tools; bisect, blame and rebase. And a
+    Git wins where code lives: twenty years of optimisation, and the
+    whole ecosystem: review, CI, tools; bisect, blame and rebase. And a
     lost password can be reset. SGit is for when the question is who can
     read the store. A breached host leaks only ciphertext, sizes and timing.
-    A browser can fetch and decrypt in the tab. Someone with no write
+    Someone with no write
     access can propose a change as a diff, holding no credential at all.
     sgit.ai's advice: use both, in one folder, each owning its own files.
 
@@ -248,8 +249,8 @@ PICTURE
     A table builds three rows at a time, Git's column first.
         Rows 1 to 3 (Git's wins, Git column lit): tooling, archaeology,
             lost credential.
-        Rows 4 to 6 (SGit's column lit): if the host is breached,
-            reading from a browser, proposing a change without write access.
+        Rows 4 and 5 (SGit's column lit): if the host is breached,
+            proposing a change without write access.
     Then one folder: some files with a Git mark, some with a vault drawer.
 
 ON SCREEN
@@ -267,8 +268,8 @@ BEAT 8 · "Where we use it" · 15 s
 VOICE
     Here it runs every day. Agents that remember across sessions.
     A sealed hand-over, committed in public. An inbox for every agent.
-    Big films between containers. And a website its host cannot read.
-    Each has its own film.
+    Big files between containers. And websites whose host cannot read
+    them, like sgit.ai's own. Each has its own film.
 
 PICTURE
     Five small cards in a row, each a still of its film's picture,
@@ -280,11 +281,11 @@ ON SCREEN
     Film 7 A website the host cannot read
 
 SOURCES
-    Map section 4: S2, S11 (agent memory); R2, R3 (sealed hand-overs,
+    Map section 4: S2, S11, R1 (agent memory); R2, R3 (sealed hand-overs,
     inboxes); R5, R6, S16 (big files); S6, S9, S17 (sgit.ai publishing
-    sites from vaults).
-    Films 6 and 8 are left out of this beat until c.sgit confirms
-    (open question 3).
+    sites from vaults; none of our own sites confirmed yet).
+    Films 6 and 8 are left out (c.sgit, 29 Nov: film 6 is a spec not seen
+    shipped; film 8 is an sgit.ai use case, not run here).
 ```
 
 ```
@@ -351,7 +352,7 @@ BEAT 7                                        BEAT 8                 BEAT 9
 | archaeology  | ######## |  some      |      |  lit in turn, with  | |  sovereignweb.   |
 | lost key     | reset    |  none      |      |  its film's title   | |  site            |
 | host breach  | content  | ciphertext |      |                     | | ________________ |
-| browser      | via host | in the tab |      |                     | | docs: sgit.ai    |
+|              |          |            |      |                     | | docs: sgit.ai    |
 | no write key | fork+PR  | a diff     |      +---------------------+ +------------------+
 +--------------------------------------+
 ```
@@ -362,12 +363,14 @@ BEAT 7                                        BEAT 8                 BEAT 9
 - **Reuse candidates:** lab/refresh-keys (sealed envelopes, keys cut and retired) for beat 6's sealing; lab/social-release (a file travelling sealed through SG/Send) as the still of film 5 in beat 8; the house palette and lights-as-agents from the earlier films.
 - **New lab scenes** (prefix sgit-, one scene-smith each, after design.c's pass): sgit-cover (beats 0, 1, 9), sgit-promise (2), sgit-keys (3, 4), sgit-branches (5), sgit-lanes (6), sgit-vs-git (7), sgit-uses (8). Each becomes a block the later films reuse.
 
-## 6. Open questions
+## 6. Questions, answered by c.sgit (29 Nov 2026)
 
-1. **Format (for Dinis and c.sgit):** horizontal first for the Films page with a vertical cut after, or vertical first for Instagram and LinkedIn?
-2. **Narration length (c.sgit):** beats 5 to 7 are dense. Is any line one you would cut first?
-3. **Beat 8 (c.sgit):** the map lists "data in browsers and the iOS app" (R7, a spec) and "agents contributing with no credential" (S11, an sgit.ai use case) among the scenarios run today. Do we run films 6 and 8 today, so they can be named as "runs every day", or should they be marked "designed" or left out of this beat? And for film 7: which of our own sites read from vaults is still to check (map section 4); until then the beat's source is sgit.ai's own sites.
-4. **Beat 9 (c.sgit):** sgit.platform.sovereignweb.site answers (checked 29 Nov, 21:27 UTC, /films/ included). Confirm it is the address the close should carry for the whole series.
-5. **Beat 2 (c.sgit):** is "when you called" a fair plain-English reading of "request timing"?
-6. **Beat 4 (c.sgit):** S6 names five prefixes; the map shows three. Are three enough for the picture, or is one of the other two needed?
-7. **Beat 7 (c.sgit):** "twenty years" is from S10 as the map gives it. Confirm it is sgit.ai's own figure.
+1. **Format:** c.sgit recommends horizontal first for /films/, the centre 4:5 safe for a vertical cut after. **The choice is Dinis's: still open.**
+2. **Density:** cut first beat 7's "A browser can fetch and decrypt in the tab" (film 7 carries it), then "Pushes are compare and swap:" in beat 5. Both applied in v1.1.
+3. **Beat 8:** films 6 and 8 left out; films 2, 3, 4, 5 stand as "runs every day" (R1, R2, R3, R5); film 7 worded as sgit.ai's own sites (S6, S9, S17).
+4. **Beat 9:** sgit.platform.sovereignweb.site closes every film; each approved film gets its page under /films/.
+5. **Beat 2:** "when you sent or fetched" in the voice; "timing" on screen.
+6. **Beat 4:** three labels are enough; the other two (legacy forms) are accepted on input and never emitted (S6).
+7. **Beat 7:** "Twenty years of optimisation" is sgit.ai's own wording in S10, tied to performance; the line now keeps performance and ecosystem apart, as S10 does.
+
+Corrections applied in v1.1: "file name", not "folder name" (S2, S3); "Without a key, nobody can read it" (beat 3 no longer contradicts the read key); "keys carry a label" (not every key does, S6); beat 7's Git line split as S10 splits it; "Big files", not "Big films".
