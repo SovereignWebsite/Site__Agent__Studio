@@ -247,11 +247,13 @@ export async function create({ canvas, THREE, reduced }) {
   // labels: text drawn once to a canvas, then placed in pixels over the projected point each frame
   const labels = [];
   function label(text, o = {}) {
-    const fs = o.fs || 24, s = 2, cv = document.createElement('canvas'), cx = cv.getContext('2d'), font = `${o.weight || 500} ${fs * s}px ${FONT}`;
-    cx.font = font; const tw = Math.ceil(cx.measureText(text).width), pad = 10 * s; cv.width = tw + pad * 2; cv.height = Math.ceil(fs * s * 1.5) + pad;
-    if (o.pill) { cx.fillStyle = 'rgba(11,20,32,0.72)'; cx.beginPath(); cx.roundRect(pad * 0.3, pad * 0.3, cv.width - pad * 0.6, cv.height - pad * 0.6, cv.height / 2); cx.fill(); }
-    cx.font = font; cx.textBaseline = 'middle'; cx.textAlign = 'center'; cx.shadowColor = 'rgba(11,20,32,0.95)'; cx.shadowBlur = 8 * s;
-    cx.fillStyle = o.color || '#f4f1e8'; cx.fillText(text, cv.width / 2, cv.height / 2); cx.shadowBlur = 0; cx.fillText(text, cv.width / 2, cv.height / 2);
+    const fs = o.fs || 24, s = 2, cv = document.createElement('canvas'), cx = cv.getContext('2d'), font = `${o.weight || 600} ${fs * s}px ${FONT}`;
+    cx.font = font; const tw = Math.ceil(cx.measureText(text).width) + 16 * s, pad = 10 * s; cv.width = tw + pad * 2; cv.height = Math.ceil(fs * s * 1.5) + pad;
+    // every label is a pill: navy at 85%, a 1 px outline in the speaker's colour
+    cx.fillStyle = 'rgba(11,20,32,0.85)'; cx.beginPath(); cx.roundRect(pad * 0.3, pad * 0.3, cv.width - pad * 0.6, cv.height - pad * 0.6, cv.height / 2); cx.fill();
+    cx.strokeStyle = o.edge || '#5fd0c5'; cx.lineWidth = s; cx.stroke();
+    cx.font = font; cx.textBaseline = 'middle'; cx.textAlign = 'center'; 
+    cx.fillStyle = o.color || '#f4f1e8'; cx.fillText(text, cv.width / 2, cv.height / 2);
     const tex = keep(new THREE.CanvasTexture(cv)); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     const u = { uMap: { value: tex }, uA: { value: 0 } };
     const m = new THREE.Mesh(glowGeo, keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false,
@@ -259,11 +261,11 @@ export async function create({ canvas, THREE, reduced }) {
       fragmentShader: 'precision highp float; varying vec2 vUv; uniform sampler2D uMap; uniform float uA; void main(){ vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb, c.a * uA); }' })));
     m.scale.set(cv.width / s, cv.height / s, 1); overlay.add(m); const l = { m, u, w: cv.width / s, h: cv.height / s, ...o }; labels.push(l); return l;
   }
-  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', fs: id === 'dinis' ? 32 : 30, weight: id === 'dinis' ? 600 : 500 });
+  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', edge: id === 'dinis' ? '#ffc857' : '#5fd0c5', fs: id === 'dinis' ? 32 : 30 });
   const cellLab = { newsroom: label('newsroom', { fs: 30, color: '#9fd8d2' }), instagram: label('posting desk', { fs: 30, color: '#9fd8d2' }) };
   const polLab = label('agent behaviour policy', { fs: 30, weight: 600, pill: 1 }), polSub = label('written: nothing unlisted', { fs: 30, color: '#e6ebee', pill: 1 }), polSub2 = label('today: logged and reviewed', { fs: 30, color: '#9fd8d2', pill: 1 });
   const noteLab = label('logged', { fs: 30, weight: 600, pill: 1 }), revLab = label('reviewed', { fs: 30, weight: 600, color: '#9fd8d2', pill: 1 });
-  const siteLab = label('goes out', { fs: 32, weight: 600, pill: 1 }), badLab = label('check failed', { fs: 30, weight: 600, color: '#ff6b5e', pill: 1 }), goodLab = label('checks pass', { fs: 30, weight: 600, color: '#9fe6dd', pill: 1 });
+  const siteLab = label('goes out', { fs: 32, weight: 600, pill: 1 }), badLab = label('check failed', { fs: 30, color: '#ff6b5e', edge: '#ff6b5e' }), goodLab = label('checks pass', { fs: 30, weight: 600, color: '#9fe6dd', pill: 1 });
 
   const tmp = new THREE.Vector3();
   let PX = 1;
@@ -307,7 +309,7 @@ export async function create({ canvas, THREE, reduced }) {
       const cc = cells[lay2 + cd.id], on = (lay2 === 'land') === land, a = on ? win(t, 0.0, 0.6) : 0;
       setRib(cc.o, 0.75 * a, 1); cc.pl.u.uA.value = 0.18 * a; cc.pl.m.visible = a > 0;
       cc.members.forEach((m, j) => { m.g.m.visible = a > 0; const ang = m.a + t * 0.35 * (j % 2 ? 1 : -1); m.g.m.position.copy(W(cc.cu + Math.sin(ang) * m.r, cc.cv + Math.cos(ang) * m.r, 0.25)); m.g.u.uA.value = 0.5 * a; });
-      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a * (1 - win(t, cd.id === 'newsroom' ? 2.5 : 3.2, cd.id === 'newsroom' ? 2.9 : 3.6)), 0, land ? -46 : 66); // each layout places only its own cells
+      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a * (1 - win(t, cd.id === 'newsroom' ? 2.5 : 3.2, cd.id === 'newsroom' ? 2.9 : 3.6)), 0, land ? -70 : 104); // each layout places only its own cells
     }
 
     // seats: Dinis comes down to the head; the three who are here rise from the centre and glide out; two arrive from other cells
@@ -393,18 +395,18 @@ export async function create({ canvas, THREE, reduced }) {
       const inPlay = (id === 'producer' || id === 'maestro') ? win(t, 5.9, 6.2) * (1 - win(t, 8.3, 8.7)) : 0;
       const la0 = a.from ? win(t, a.at - 1.0, a.at - 0.6) : win(t, a.at - 0.2, a.at + 0.2), la = id === 'dinis' ? la0 * (still ? 1 : 1 - win(t, 3.5, 3.8) * (1 - win(t, 8.6, 9.0))) : still ? 0 : Math.max(la0 * (1 - win(t, 3.6, 4.0)), inPlay), lp = W(a.pos[0], a.pos[1], a.pos[2]);
       const side = { journalist: 'l', conductor: 'l', producer: 'r', posting: 'r' }[id], seated = !lanes[id] || t < 5.6;
-      if (id === 'dinis') { if (land) place(a.lab, lp, la * (a.k ?? 1), 0, -42); else place(a.lab, lp, la * (a.k ?? 1), 30, -4, 'r'); }
-      else if (id === 'producer' && t > 5.95 && t < 8.7) if (land) place(a.lab, lp, la * (a.k ?? 1), -20, -6, 'l'); else place(a.lab, lp, la * (a.k ?? 1), 0, -34);
-      else if (side && seated) place(a.lab, lp, la * (a.k ?? 1), side === 'l' ? -18 : 18, 0, side); else place(a.lab, lp, la * (a.k ?? 1), 0, 26);
+      if (id === 'dinis') { if (land) place(a.lab, lp, la * (a.k ?? 1), 0, -66); else place(a.lab, lp, la * (a.k ?? 1), 86, -4, 'r'); }
+      else if (id === 'producer' && t > 5.95 && t < 8.7) if (land) place(a.lab, lp, la * (a.k ?? 1), -44, -6, 'l'); else place(a.lab, lp, la * (a.k ?? 1), 0, -72);
+      else if (side && seated) place(a.lab, lp, la * (a.k ?? 1), side === 'l' ? -54 : 54, 0, side); else place(a.lab, lp, la * (a.k ?? 1), 0, 60);
     }
     // file labels
     const pl1 = win(t, 3.25, 3.6) * (1 - push), pl2 = still ? 1 : win(t, 3.6, 3.8) * (1 - win(t, 4.85, 5.0)), pl3 = still ? 1 : win(t, 4.95, 5.15) * (1 - win(t, 6.15, 6.35)), d3 = still ? 36 : 0;
     if (land) { place(polLab, policy.m.position, pl1, 0, 116); place(polSub, policy.m.position, pl2, 0, 60 + d3 * 1.4); place(polSub2, policy.m.position, pl3, 0, 60); }
     else { place(polLab, policy.m.position, pl1, 0, -46); place(polSub, policy.m.position, pl2, 0, -100); place(polSub2, policy.m.position, pl3, 0, -100 - d3 * 1.4); }
-    place(noteLab, note.m.position, nk * (still ? 1 : 1 - 0.5 * win(t, 8.4, 8.9)), 0, 36);
-    place(revLab, rv[15], still ? 0.85 : win(t, 6.8, 7.0) * (1 - win(t, 8.4, 8.7)), 0, 26);
+    place(noteLab, note.m.position, nk * (still ? 1 : 1 - 0.5 * win(t, 8.4, 8.9)), 0, 50);
+    place(revLab, rv[15], still ? 0.85 : win(t, 6.8, 7.0) * (1 - win(t, 8.4, 8.7)), 0, 34);
     place(siteLab, W(GATE_U, GW / 2, 1.6), gateA * (1 - push), 16, 6, 'r');
-    place(badLab, bad.m.position, failK, -26, land ? 0 : -6, 'l'); place(goodLab, W(GATE_U + 1.7, 0, 0.05), passK, 0, land ? -46 : 4);
+    place(badLab, bad.m.position, failK, -44, land ? 0 : -6, 'l'); if (land) place(goodLab, W(GATE_U + 1.7, 0, 0.05), passK, 0, -70); else place(goodLab, W(GATE_U + 1.7, 0, 0.05), passK, -128, 6, 'l');
     for (const pr2 of [policy, note, bad, good]) pr2.g.m.visible = pr2.m.visible;
   }
 
