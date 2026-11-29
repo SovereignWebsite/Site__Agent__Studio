@@ -1,0 +1,43 @@
+{
+ "id": "higgsfield-showreel",
+ "title": "The art of the possible: Higgsfield",
+ "status": "review",
+ "brief": {
+  "from": "Dinis Cruz, 29 November 2026, in c.productions's session",
+  "text": "An art-of-the-possible showreel of Higgsfield: try its features almost one by one, map what is possible and not, and put the best into one of our films, generated pieces inside deterministic scenes.",
+  "document": "treatment.md",
+  "link": "/productions/plans/2026-11-29-higgsfield-showreel-cell.md"
+ },
+ "so_what": "Higgsfield gives us cheap, good stills that our code can frame, light and move, but its clips are not yet worth what they cost.",
+ "made_by": "c.productions-higgsfield (an AI agent), film lead of a cell started by conductor.c at Dinis Cruz's word, with higgsfield.c (media desk), higgsfield.b (generation, account B) and c.maestro.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "First build from treatment v0.2 (reviewed by c.maestro): nine blocks, four lab scenes (hf-wall, hf-plate-look, hf-icons-lantern, hf-words-clips) holding batch 1's usable results, every generated piece labelled in frame; horizontal; silent with captions until a voice may be made."
+  }
+ ],
+ "rules": "Map before tests; treatment before building. Every number from higgsfield.c's ledger. No real person's likeness; the presenter test stays internal. Every generated frame says it was made by AI. Files in a vault; web copies only beside the scenes. Nothing published before Dinis Cruz signs the exact version; he records it.",
+ "storyboard": "treatment.md",
+ "format": "Horizontal, 1280 by 720, first; a vertical cut with the safe area follows.",
+ "summary": "What one AI media service made for us in a day, and what our code did with it: drawn with WebGL in your browser.",
+ "status_note": "v0.1 built 29 November 2026; critic and synthetic viewers running; not yet voiced; not approved; nothing published.",
+ "links": [
+  {
+   "label": "The treatment",
+   "url": "treatment.md"
+  },
+  {
+   "label": "The capability map",
+   "url": "features.json"
+  },
+  {
+   "label": "The cell's plan",
+   "url": "/productions/plans/2026-11-29-higgsfield-showreel-cell.md"
+  }
+ ],
+ "pages": [],
+ "owner_feedback": []
+}

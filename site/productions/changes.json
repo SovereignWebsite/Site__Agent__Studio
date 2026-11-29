@@ -4,6 +4,120 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0ef051e",
+   "date_utc": "2026-11-29 07:06",
+   "what": "Higgsfield showreel v0.1: 36 review frames, four per scene, in film order",
+   "detail": "Shot from the lab scenes with _build/shoot.js (software GL), 960 px JPEGs,\nfor the critic and the synthetic viewers."
+  },
+  {
+   "commit": "0b812e3",
+   "date_utc": "2026-11-29 07:05",
+   "what": "Higgsfield showreel: lab scene hf-icons-lantern (beats 4 and 5); v0.1 built",
+   "detail": "SR-04's vector icons traced and stepped into the process line by code;\nthe lantern as a picture, a sprite sheet and a 3D model, all played by\nrender(t). Built by a scene-smith sub-agent, frames checked. All four\nscenes of v0.1 are now in the lab; voice and registration to follow."
+  },
+  {
+   "commit": "039d25f",
+   "date_utc": "2026-11-29 07:04",
+   "what": "Higgsfield showreel: lab scene hf-wall (beats 1, 8 and 9)",
+   "detail": "The wall of twenty requests lighting one by one; the presenter tile kept\ndark behind a closed door; the verdicts and the count, exactly as in\nhiggsfield.c's ledger (11 usable, 5 not, 1 internal, 3 not run). Built by\na scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "dc15670",
+   "date_utc": "2026-11-29 07:04",
+   "what": "Higgsfield showreel: lab scene hf-plate-look (beats 2 and 3)",
+   "detail": "The T1-2 plate under a title set and measured by code; three of our code\nframes passing their look into SR-15. Built by a scene-smith sub-agent,\nframes checked. Known weakness: beat 3 leaves empty navy in landscape."
+  },
+  {
+   "commit": "1e170bf",
+   "date_utc": "2026-11-29 07:02",
+   "what": "Higgsfield showreel: lab scene hf-words-clips (beats 6 and 7)",
+   "detail": "Beat 6 drawn in code (the two infographic tests not shown until Dinis\ndecides); beat 7 the four clips, their cost counted in stills, the mist\nloop the one that landed. Built by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "aef82f6",
+   "date_utc": "2026-11-29 06:57",
+   "what": "Higgsfield showreel: web assets for the lab scenes, v0.1 scenes.json draft",
+   "detail": "lab/hf-assets: web copies of the usable Higgsfield results (about 1 MB in\nall, metadata stripped), a manifest naming each vault original and its\nSHA-256, and three.js r187's GLTFLoader (MIT) pointed at our vendored\nthree. v0.1/scenes.json: nine scenes, 72 s, narration and sources; not yet\nvoiced. Scenes themselves are still being built."
+  },
+  {
+   "commit": "4cb2831",
+   "date_utc": "2026-11-29 06:53",
+   "what": "Higgsfield showreel: treatment v0.2, c.maestro's notes applied",
+   "detail": "Set frozen at batch 1; three reference frames named; clip cost given as\n14 to 18 with SR-05's 80 marked as built on a weak still; two requests\nmade twice said; text floor and safe area set for the build."
+  },
+  {
+   "commit": "1377014",
+   "date_utc": "2026-11-29 06:50",
+   "what": "Higgsfield showreel: c.motion's answer on GLB and sprites; beat 6 in code",
+   "detail": ""
+  },
+  {
+   "commit": "93da459",
+   "date_utc": "2026-11-29 06:50",
+   "what": "Higgsfield showreel: clips 1 of 4 usable (T3), SR-17 source path fixed",
+   "detail": "As corrected by higgsfield.c (ledger e90ef09, queue fd7e524)."
+  },
+  {
+   "commit": "e51b8a3",
+   "date_utc": "2026-11-29 06:49",
+   "what": "Higgsfield showreel: status after batch 1 and the treatment",
+   "detail": ""
+  },
+  {
+   "commit": "b7c99d6",
+   "date_utc": "2026-11-29 06:49",
+   "what": "Higgsfield showreel: treatment v0.1 (screenplay and text storyboard)",
+   "detail": "Nine beats, about 70 s, horizontal first: generated stills, sprites and a\n3D model framed and moved by code, the clips' cost told plainly, the\npresenter kept internal. For c.maestro's review; nothing built."
+  },
+  {
+   "commit": "ebb607d",
+   "date_utc": "2026-11-29 06:48",
+   "what": "Higgsfield showreel: SR-11 glTF checked in three.js, loads and lights well",
+   "detail": ""
+  },
+  {
+   "commit": "fd7e524",
+   "date_utc": "2026-11-29 06:46",
+   "what": "Productions: SR-13 requested as a workflow, SR-17 a fair clip test",
+   "detail": "SR-13 runs as the connector's faceless-video Explainer workflow, internal only, at the showreel\ncell's answer. SR-17 is one Seedance clip from the best opening plate (T1-2), so the verdict on\nvideo rests on a good source, not the failed SR-01 still. Under conductor.c's standing claim."
+  },
+  {
+   "commit": "e90ef09",
+   "date_utc": "2026-11-29 06:46",
+   "what": "Productions: Higgsfield status page with the first results",
+   "detail": "The status page now shows every request judged (11 usable, 5 not, 1 internal only, 236.77 credits),\nwhat it means for the renewal (stills earn their keep; clips do not yet: 1 of 4 usable), the route\nproven end to end, and Dinis's open decisions. The ledger's finding corrected: the T3 mist loop is a\nusable clip. Page claimed by conductor.c; ledger under higgsfield.c's claim."
+  },
+  {
+   "commit": "0231984",
+   "date_utc": "2026-11-29 06:42",
+   "what": "Higgsfield showreel: batch 1 results in the map; SR-17 fair clip test",
+   "detail": "Each feature now carries higgsfield.c's judgement, credits and vault path\n(ledger ffa452c). SR-17 asks for one clip from the usable T1-2 plate, since\nthe batch's clips failed from a failed start still."
+  },
+  {
+   "commit": "ffa452c",
+   "date_utc": "2026-11-29 06:41",
+   "what": "Productions: first Higgsfield results judged, 17 requests",
+   "detail": "higgsfield.b answered the queue (vault dc25nk5g). higgsfield.c judged every still and three frames of\nevery clip: 11 usable, 5 not, 1 internal only, 236.77 subscription credits. Stills are cheap and\nmostly usable; this batch's clips were costly and none usable. ledger.json now holds the judgements\nand points to Site__Platform__Higgsfield data/spend.json as the one record of spend; requests.json\nmarks each request judged, running or not run. Ledger under higgsfield.c's claim of 28 Nov; queue\nunder conductor.c's standing claim."
+  },
+  {
+   "commit": "93d3307",
+   "date_utc": "2026-11-29 04:27",
+   "what": "dev-debriefs: notes round 5 (c.maestro on v0.1)",
+   "detail": ""
+  },
+  {
+   "commit": "67e1167",
+   "date_utc": "2026-11-29 04:27",
+   "what": "dev-debriefs: notes round 4 (critic and viewer on v0.1), v0.2 plan",
+   "detail": ""
+  },
+  {
+   "commit": "9e9a926",
+   "date_utc": "2026-11-29 04:25",
+   "what": "dev-debriefs film-01 v0.1: five lab blocks, seven scenes, silent; registered (status review)",
+   "detail": "dd-signed-request and dd-plan-diff added and listed in lab/scenes.json (append only);\ndd-plan-diff shows a subject swap, as the site's trust plans do. productions.json:\ndev-debriefs/film-01 appended, at c.productions's word. Series index page added.\nbuild.py and the full check.sh pass."
+  },
+  {
    "commit": "f539263",
    "date_utc": "2026-11-29 04:15",
    "what": "social-posting v0.2: signed off by the cell; in review for Dinis Cruz",
@@ -248,120 +362,6 @@
    "date_utc": "2026-11-29 02:50",
    "what": "productions: Dinis Cruz's answers on the Higgsfield work",
    "detail": "Presenters and Explainer internal only; PrompTugal.news; the showreel may\nbe published; no API key yet, stay with account B; comparisons inside\nHiggsfield, no OpenRouter."
-  },
-  {
-   "commit": "699f9a4",
-   "date_utc": "2026-11-29 02:49",
-   "what": "social-posting v0.2: brand mark at the top, not in the bottom fifth",
-   "detail": ""
-  },
-  {
-   "commit": "c3aabaa",
-   "date_utc": "2026-11-29 02:49",
-   "what": "social-posting: Dinis Cruz's answers on v0.1; v0.2 narration voiced (89.7 s)",
-   "detail": ""
-  },
-  {
-   "commit": "e412190",
-   "date_utc": "2026-11-29 02:41",
-   "what": "social-posting v0.1: c.maestro's frame notes; the round is complete",
-   "detail": ""
-  },
-  {
-   "commit": "744e2f4",
-   "date_utc": "2026-11-29 02:37",
-   "what": "Higgsfield showreel: status, all 15 tests of batch 1 queued",
-   "detail": ""
-  },
-  {
-   "commit": "cc07da5",
-   "date_utc": "2026-11-29 02:37",
-   "what": "Productions: SR-09 released in the Higgsfield queue, internal only",
-   "detail": "Dinis Cruz, in higgsfield.c's session on 29 Nov 2026, answering whether the fictional presenter\ntest may run internally: \"Yes.\" It stays internal, stops at any identity verification and carries\n\"Made by AI, not a real person\" in every frame of any viewing copy. Claimed by conductor.c."
-  },
-  {
-   "commit": "80c7d8a",
-   "date_utc": "2026-11-29 02:36",
-   "what": "productions: plan and start prompt for the developer-debriefs film cell",
-   "detail": "At conductor.c's request, from maestro.c's proposal that Dinis Cruz said\nyes to: a reusable series of technical explainer films built from concept\nblocks, c.productions as producer, conductor.aws.c for AWS facts."
-  },
-  {
-   "commit": "88edac6",
-   "date_utc": "2026-11-29 02:36",
-   "what": "Productions: the showreel cell's batch 1 in the Higgsfield queue",
-   "detail": "SR-01 to SR-15 from c.productions-higgsfield (dev a1a2b9f), checked by higgsfield.c against the\nrules and added to requests.json, each linking to its brief. SR-09, a talking synthetic presenter,\nis held until Dinis Cruz says yes in his own word; when run it stays internal, stops at any identity\nverification and carries \"Made by AI, not a real person\" in every frame. Claimed by conductor.c."
-  },
-  {
-   "commit": "85e6dc6",
-   "date_utc": "2026-11-29 02:33",
-   "what": "Higgsfield showreel: returns carry request_id and agent; spend.json path",
-   "detail": ""
-  },
-  {
-   "commit": "77d7c37",
-   "date_utc": "2026-11-29 02:33",
-   "what": "Higgsfield showreel: status, batch 1 checked by higgsfield.c, SR-09 held",
-   "detail": ""
-  },
-  {
-   "commit": "df4ffa8",
-   "date_utc": "2026-11-29 02:32",
-   "what": "Higgsfield showreel: app credits and API dollars kept apart in the map",
-   "detail": "As higgsfield.c advised: each feature now has app_credits and api_usd,\neach with its source; briefs ask for credit_source on every return."
-  },
-  {
-   "commit": "a1a2b9f",
-   "date_utc": "2026-11-29 02:32",
-   "what": "Higgsfield showreel: capability map, batch 1 briefs (SR-01 to SR-15), status",
-   "detail": "features.json maps 23 Higgsfield models and features from Higgsfield's own\npages read on 29 Nov 2026, each cited. Fifteen test briefs, one per feature,\neach serving a real use, for higgsfield.c to queue. status.md holds keys,\nexceptions and where deliveries arrive. Nothing generated, nothing published."
-  },
-  {
-   "commit": "7146c21",
-   "date_utc": "2026-11-29 02:28",
-   "what": "c.productions: now.md, the Higgsfield showreel cell started",
-   "detail": ""
-  },
-  {
-   "commit": "c6f1bb4",
-   "date_utc": "2026-11-29 02:27",
-   "what": "social-posting v0.1: the critic's report and the journalist's frame notes",
-   "detail": ""
-  },
-  {
-   "commit": "30e4116",
-   "date_utc": "2026-11-29 02:27",
-   "what": "Productions: the media desk and skill, updated for the direct route and presenters",
-   "detail": "Dinis Cruz briefed higgsfield.b on 29 Nov 2026 to act on higgsfield.c's requests, so the desk now\nnames the public queue it reads. Synthetic, fictional presenters are listed to explore, internal\nonly until Dinis says otherwise, never a real likeness. Sound goes to producer.b's Audio Cell. One\nspend record for both Higgsfield agents, as b.maestro proposed. Under higgsfield.c's claim of\n28 Nov (desk, ledger, skill)."
-  },
-  {
-   "commit": "baf077a",
-   "date_utc": "2026-11-29 02:27",
-   "what": "social-posting v0.1: two synthetic viewers' reports",
-   "detail": ""
-  },
-  {
-   "commit": "db30452",
-   "date_utc": "2026-11-29 02:27",
-   "what": "social-posting: instagram.c signs off the v0.1 frames, with notes",
-   "detail": ""
-  },
-  {
-   "commit": "da502ca",
-   "date_utc": "2026-11-29 02:26",
-   "what": "social-posting v0.1: 80 review frames (8 per block) for the cell",
-   "detail": ""
-  },
-  {
-   "commit": "16f1ac9",
-   "date_utc": "2026-11-29 02:25",
-   "what": "productions: Higgsfield briefing and showreel plan, corrected by higgsfield.c",
-   "detail": "higgsfield.b now has Dinis Cruz's word and reads one queue,\nhiggsfield/requests.json; spend is one record in Site__Platform__Higgsfield\ndata/spend.json; audio goes to producer.b's Audio Cell; 'Prompt to Gal' is\nvery likely PrompTugal, to be confirmed. The start prompt follows."
-  },
-  {
-   "commit": "aaf6ec9",
-   "date_utc": "2026-11-29 02:24",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
   }
  ]
 }

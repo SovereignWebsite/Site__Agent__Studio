@@ -200,6 +200,26 @@
    "id": "dd-plan-diff",
    "title": "Nothing by surprise",
    "beat": "dev-debriefs film-01 beat 5: a trust-policy plan as a diff; Approve, a re-read of the role, then the change lands (in the twin)."
+  },
+  {
+   "id": "hf-wall",
+   "title": "Higgsfield: the wall",
+   "beat": "Twenty requests light one by one; the presenter tile stays shut; the verdicts and the count, from the ledger."
+  },
+  {
+   "id": "hf-plate-look",
+   "title": "Higgsfield: plate and look",
+   "beat": "A generated plate under a title our code sets and measures; three of our frames pass their look into a new one."
+  },
+  {
+   "id": "hf-icons-lantern",
+   "title": "Higgsfield: icons and lantern",
+   "beat": "Generated vector icons traced into a process; a lantern as picture, sprite sheet and 3D model, all played by render(t)."
+  },
+  {
+   "id": "hf-words-clips",
+   "title": "Higgsfield: words and clips",
+   "beat": "Two models spell the same five steps; four clips, their cost counted in stills, one that landed."
   }
  ]
 }
