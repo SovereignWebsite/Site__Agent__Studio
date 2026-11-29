@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "daefaa9",
+   "date_utc": "2026-11-29 16:35",
+   "what": "newsreel: keep the studio copies (frozen, marked moved) until the cell's site plays the film",
+   "detail": ""
+  },
+  {
+   "commit": "18450fd",
+   "date_utc": "2026-11-29 16:35",
+   "what": "newsreel: the cell moved to SovereignWebsite/AgileCell__Video__Newsreel; MOVED.md, links to the cell; the studio keeps the versions and lab scenes",
+   "detail": ""
+  },
+  {
+   "commit": "499da26",
+   "date_utc": "2026-11-29 16:35",
+   "what": "pipeline: newsreel's brief and cell repository links",
+   "detail": ""
+  },
+  {
    "commit": "e46d5d9",
    "date_utc": "2026-11-29 16:34",
    "what": "pipeline: the Higgsfield showreel's cell repository",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-29 12:45",
    "what": "newsreel: critic round 1 on mock-up 1, and the lead's response",
    "detail": ""
-  },
-  {
-   "commit": "b02a5c6",
-   "date_utc": "2026-11-29 12:45",
-   "what": "guides: the cover is a held frame of the film (Buffer takes no separate cover)",
-   "detail": ""
-  },
-  {
-   "commit": "bb048f4",
-   "date_utc": "2026-11-29 12:45",
-   "what": "Higgsfield showreel v0.4: lab scene hf4-retest",
-   "detail": "SR-17, the fair retest clip (80 credits), beside the T1-2 still it was\nmade from (2 credits) given gentle motion by a shader; the two look\nalike, the cost bars do not. Built by a scene-smith sub-agent, frames\nchecked."
-  },
-  {
-   "commit": "6478180",
-   "date_utc": "2026-11-29 12:44",
-   "what": "Higgsfield showreel v0.4: lab scene hf4-words",
-   "detail": "The two generated infographics shown large (SR-02 Nano Banana 2, SR-16\nGPT Image; public at Dinis Cruz's word), checked word by word to 5/5,\nthen a loupe on the same word in both from the pictures' own pixels.\nBuilt by a scene-smith sub-agent, frames checked."
   }
  ]
 }
