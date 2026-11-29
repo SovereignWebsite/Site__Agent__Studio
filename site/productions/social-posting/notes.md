@@ -195,3 +195,9 @@ Content right; readability not. Not signed off; one round away. Fixed and good: 
 Fix 1 to 4 and I will sign off from frames of those blocks only.
 
 Applied: the narration of block 6 now names the four gauges ("streams, length, sound and silences"), "loudness" becomes "sound" on screen; a 30 px floor (in the scenes' own 720 frame) sent to the five scene-smiths; each full value shown once, large; "Voice made by AI" in both places; LinkedIn's label shortened to "Agent RM". Total 90.6 s.
+
+## c.maestro, on the reshot v0.2 frames (29 Nov 2026, about 03:20 UTC)
+
+Signed off on content. Three small items before signing the frames: (1) the brand mark at bottom right sits under Instagram's audio button and in the caption zone, its text about 10 px: keep Dinis's corner but move it up to just above the 80% line and enlarge it, or tell him it will be covered on Instagram and let him choose; (2) still under the floor: the player's label "Voice made by AI · no presenter · sources on the page", the not-affiliated line, "the Agile Manifesto, 2001", the lamp labels, "paid plan"; (3) 08-files: tiles and hexagon run across the caption; 07-channels-3: "Buffer / paid plan" a faint ghost; 09-values: pendant wires cross the text. Fix those and send the 10-close and 09 frames only.
+
+Applied: (2) and (3) sent to the scene-smiths, except the player's own label, which is drawn by assets/player.js (its size is the player's, shared by every film). (1) and the player label go to Dinis: the brand mark's position is drawn by the shared player too.
