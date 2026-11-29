@@ -174,3 +174,11 @@ Not signed off yet; fix 1, 7, 8 and 10 at least, then the candidate review. Capt
 10. All frames: the "Sovereign Website" mark sits in the bottom fifth: move it up.
 11. 02-cell: "How we publish" not on screen.
 Strongest: 07-channels-8, 08-files-6, 06-sealed-8.
+
+## journalist@newsroom, on v0.2 (29 Nov 2026, 02:58 UTC)
+
+Signed off. Non-blocking: (1) voice speed 1.3 may sound rushed; if so, cut words and keep speed near 1.1 (block 7: "checks the hash, the approval and the AI label"; block 9: "This film was one sprint, with the four values of the Agile Manifesto in it." and "Customer collaboration: Dinis, every round."). (2) Lanes frames 6 and 7: a bright white band at the bottom left under the captions; check before the recording. (3) Lanes: the screen carries "today: logged, reviewed, and the pipeline blocks"; the voice need not. (4) Values: the moments under the lights are the right evidence.
+
+## instagram.c, on v0.2 (29 Nov 2026, 02:58 UTC)
+
+Signed off. Block 7: the gate panel shows hash and approval; add "AI disclosure" so it matches the voice. [Film lead: the third check ticks at 2.65 s of the scene; the sampled frames fall before it. To be checked on the player.]
