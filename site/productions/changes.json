@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1d34e64",
+   "date_utc": "2026-11-29 12:55",
+   "what": "newsreel: the journalist's notes on mock-up 1 applied; script v0.2",
+   "detail": ""
+  },
+  {
+   "commit": "aaab795",
+   "date_utc": "2026-11-29 12:54",
+   "what": "newsreel: screenshot round on mock-up 1 sent",
+   "detail": ""
+  },
+  {
+   "commit": "adf30d3",
+   "date_utc": "2026-11-29 12:53",
+   "what": "lab/newsreel-desk: mock-up 1 round 2: the stakes as the cover and the middle beat, sourced; timeline ending; portrait fixes",
+   "detail": ""
+  },
+  {
+   "commit": "786abad",
+   "date_utc": "2026-11-29 12:51",
+   "what": "lab/newsreel-desk: round 2 work in progress (branch only; dev keeps round 1)",
+   "detail": ""
+  },
+  {
+   "commit": "2ff6b2b",
+   "date_utc": "2026-11-29 12:46",
+   "what": "newsreel: chronicle",
+   "detail": ""
+  },
+  {
+   "commit": "62880d8",
+   "date_utc": "2026-11-29 12:52",
+   "what": "pipeline: debrief v0.3 and showreel v0.4 waiting on Dinis",
+   "detail": ""
+  },
+  {
    "commit": "4cbae0a",
    "date_utc": "2026-11-29 12:51",
    "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
@@ -325,42 +361,6 @@
    "commit": "4618502",
    "date_utc": "2026-11-29 11:06",
    "what": "social-posting v0.4: 0.6 s of clean cover first, for the posts' thumbnail frame",
-   "detail": ""
-  },
-  {
-   "commit": "d567cef",
-   "date_utc": "2026-11-29 11:05",
-   "what": "dev-debriefs: v0.2 true digest recorded; notes and cell state",
-   "detail": ""
-  },
-  {
-   "commit": "1c6a72a",
-   "date_utc": "2026-11-29 11:05",
-   "what": "productions: rebuild; production menus restored on 61 pages, dev-debriefs manifests brought up to date",
-   "detail": "Some recent push was built without prod_site.inject, so the production menu\nwas missing from 61 pages. The dev-debriefs v0.2 manifest did not match the\nfinal dd-signed-request scene from a80be25: its true digest is 138732d1."
-  },
-  {
-   "commit": "3922d1d",
-   "date_utc": "2026-11-29 11:04",
-   "what": "social-posting v0.4: the cover to design.c's thumbnail rules, a clean cover still, frames reshot",
-   "detail": ""
-  },
-  {
-   "commit": "8a95094",
-   "date_utc": "2026-11-29 10:59",
-   "what": "lab: fix site/productions/lab/scenes.json (merge-conflict markers pushed by c.productions-social; both entries kept)",
-   "detail": ""
-  },
-  {
-   "commit": "a80be25",
-   "date_utc": "2026-11-29 10:58",
-   "what": "dev-debriefs film-01 v0.2: SigV4 stamp labels at the floor, seal glyph; review frames refreshed",
-   "detail": ""
-  },
-  {
-   "commit": "798bada",
-   "date_utc": "2026-11-29 10:57",
-   "what": "social-posting: the journalist's article notes; design.c's notes on v0.3 and the cover",
    "detail": ""
   }
  ]

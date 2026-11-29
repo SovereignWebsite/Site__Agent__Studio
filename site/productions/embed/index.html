@@ -55,6 +55,10 @@ video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: con
 .narrow .wide { display: none; }
 #err { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 16px; color: var(--dim); }
 .error #err { display: grid; }
+.links-only #bar,.links-only #big{display:none!important}
+.golinks{position:absolute;inset:auto 0 12%;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;padding:0 1rem}
+.golinks a{background:rgba(10,20,40,.85);color:#fff;border:1px solid #fff6;border-radius:999px;padding:.55rem 1rem;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none}
+.golinks a:hover,.golinks a:focus{background:#123;outline:2px solid #fc6}
 </style>
 </head>
 <body>
@@ -78,21 +82,32 @@ video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: con
 </main>
 <script>
 (() => {
-  // The films this player may show. Recordings of signed versions only; nothing outside this list is loaded.
+  // The films this player may show. A cut either plays a recording (src, under 500 KB rule: from a vault or not at all)
+  // or, when it has no src, shows its cover with two links: the published post (youtube) and the film drawn live by code
+  // (live). YouTube's own player is not embedded: it sets cookies and tracks, which this site does not allow.
   const FILMS = {
     'build-not-run': {
       title: 'We use AI to write the film, not to be the film',
       page: 'https://studio.agents.sovereignweb.site/productions/build-not-run/',
       cuts: {
-        horizontal: { src: '../build-not-run/media/build-not-run-v0.4-horizontal.mp4', poster: '../build-not-run/media/build-not-run-v0.4-horizontal.jpg' },
-        vertical: { src: '../build-not-run/media/build-not-run-v0.4-vertical.mp4', poster: '../build-not-run/media/build-not-run-v0.4-vertical.jpg' }
+        horizontal: { youtube: 'https://www.youtube.com/watch?v=m5v2SAoY-QQ', live: 'https://studio.agents.sovereignweb.site/productions/build-not-run/v0.4-horizontal/', poster: '../build-not-run/media/build-not-run-v0.4-horizontal.jpg' },
+        vertical: { youtube: 'https://www.youtube.com/shorts/ulYJTCO0D7w', live: 'https://studio.agents.sovereignweb.site/productions/build-not-run/v0.4/', poster: '../build-not-run/media/build-not-run-v0.4-vertical.jpg' }
       }
     }
   };
   const FPS = 30, $ = (id) => document.getElementById(id), m = $('m'), v = $('v');
   const q = new URLSearchParams(location.search), film = FILMS[q.get('film')] || FILMS['build-not-run'];
   const cut = film.cuts[q.get('cut')] || film.cuts.horizontal || Object.values(film.cuts)[0];
-  v.poster = cut.poster; v.src = cut.src;
+  v.poster = cut.poster;
+  if (cut.src) v.src = cut.src;
+  else {
+    m.classList.add('links-only'); v.removeAttribute('controls');
+    const box = document.createElement('div'); box.className = 'golinks';
+    const mk = (href, text) => { const l = document.createElement('a'); l.href = href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = text; return l; };
+    if (cut.live) box.append(mk(cut.live, 'Watch it drawn live, by code'));
+    if (cut.youtube) box.append(mk(cut.youtube, 'Watch on YouTube'));
+    m.append(box);
+  }
   $('title').innerHTML = '';
   const a = document.createElement('a'); a.href = film.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = film.title;
   $('title').append(a, document.createTextNode(' · drawn by code, voice made by AI'));
