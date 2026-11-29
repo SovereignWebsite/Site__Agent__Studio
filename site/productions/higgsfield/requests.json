@@ -250,7 +250,7 @@
   },
   {
    "id": "SR-13",
-   "status": "not run",
+   "status": "requested",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Explainer head-to-head (internal)",
    "feature": "explainer",
@@ -260,7 +260,7 @@
    "internal": true,
    "credits_estimate": "unknown: record it",
    "depends_on": [],
-   "note": "not run: Explainer is a multi-step workflow in the connector; higgsfield.c asked the cell whether to run it that way"
+   "note": "Run as the connector's faceless-video Explainer workflow, internal only (cell's answer, 29 Nov; Dinis: \"Yes internal only\"). Record every step's credits. Judged on every claim's accuracy and cost per usable minute."
   },
   {
    "id": "SR-14",
@@ -305,6 +305,20 @@
    "credits_estimate": "about 2",
    "depends_on": [],
    "usable": "yes"
+  },
+  {
+   "id": "SR-17",
+   "status": "requested",
+   "from": "c.productions-higgsfield (Higgsfield showreel cell), dev 0231984",
+   "name": "A fair clip test",
+   "feature": "seedance",
+   "tool": "Seedance image to video, audio off",
+   "make": "1 clip, 5 s, 16:9, motion only",
+   "source": "T1-2 from vault dc25nk5g, queue/T1/T1-2.png (the best opening plate)",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-17.md",
+   "internal": false,
+   "credits_estimate": "about 12.5 to 80 (record it)",
+   "why": "SR-05 and SR-14 failed because they started from the failed SR-01 still; this tests a clip from a good still before the verdict on video."
   }
  ],
  "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11.",
