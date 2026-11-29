@@ -290,7 +290,7 @@ export async function create({ canvas, THREE, reduced }) {
     const px = R1.x + 32, S = P.factS;
     txt('EuroHPC, the EU’s supercomputing body', px, R1.y + 24 + S, S, 700, INK);
     // the line: call closed (amber, past) to today (29 Nov) to selection (teal, still to come)
-    const ly = R1.y + R1.h * 0.56, x0 = px + 14, x2 = R1.x + R1.w - 46, x1 = lerp(x0, x2, P.todayAt);
+    const ly = R1.y + R1.h * 0.5, x0 = px + 14, x2 = R1.x + R1.w - 46, x1 = lerp(x0, x2, P.todayAt);
     const f1 = ease(prog(t, T_FACT + 0.9, T_FACT + 2.0)), f2 = ease(prog(t, T_FACT + 2.0, T_FACT + 3.4));
     hud.fillStyle = 'rgba(244,241,232,0.16)'; hud.fillRect(x0, ly - 2, x2 - x0, 4);
     hud.fillStyle = AMBER; hud.fillRect(x0, ly - 3, (x1 - x0) * f1, 6);
@@ -303,16 +303,16 @@ export async function create({ canvas, THREE, reduced }) {
     if (s2 > 0) dot(x2, false, TEAL, s2);
     hud.globalAlpha = a * clamp(s0); txt('Call closed: 12 November', x0 - 12, ly - 26, P.fact2S, 600, AMBER);
     hud.globalAlpha = a * clamp(s1); txt('29 Nov', x1, ly + 22 + P.fact3S, P.fact3S, 600, INK, 'center');
-    hud.globalAlpha = a * clamp(s2); txt('Selection expected: early 2027', x2 + 12, ly + 46 + P.fact2S + (P.portrait ? 0 : 0), P.fact2S, 600, TEAL, 'right');
+    hud.globalAlpha = a * clamp(s2); txt('Selection expected: early 2027', x2 + 12, ly + 64 + P.fact2S, P.fact2S, 600, TEAL, 'right');
     hud.restore();
   }
 
   const LAYOUT = {
     land: { portrait: false, m: 40, bugY: 68, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 58, markS: 92, markY: 330, lineS: 30,
-      tickH: 50, tickS: 26, crawl: 80, ltBottom: 612, ltS: 32, lt2S: 26, fact: { x: 40, y: 170, w: 600, h: 230 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
+      tickH: 50, tickS: 26, crawl: 80, ltBottom: 612, ltS: 32, lt2S: 26, fact: { x: 40, y: 160, w: 600, h: 256 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
       wall: { pos: [-1.3, 1.56, -2.6], rotY: 0.16 } },
     port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, libS: 16, clockS: 24, clockY: 176, markS: 70, markY: 420, lineS: 28,
-      tickH: 64, tickS: 26, crawl: 80, ltBottom: 1090, ltS: 32, lt2S: 26, fact: { x: 32, y: 300, w: 656, h: 240 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
+      tickH: 64, tickS: 26, crawl: 80, ltBottom: 1090, ltS: 32, lt2S: 26, fact: { x: 32, y: 300, w: 656, h: 256 }, factS: 28, fact2S: 26, fact3S: 24, todayAt: 0.27,
       wall: { pos: [0.6, 3.15, -2.6], rotY: 0 } },
   };
 
