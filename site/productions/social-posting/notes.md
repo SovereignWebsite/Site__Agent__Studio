@@ -158,3 +158,19 @@ For v0.2: block 7's brackets change so they do not imply a per-platform rule.
 ## journalist@newsroom, on the v0.1 frames (29 Nov 2026, 02:27 UTC)
 
 Signed off once 3 and 9 are fixed. 1, 2, 4, 5, 6, 8: good, no change. 3 Lanes: keep the honesty change, but say "only checked work goes out" (not "the site"), and label the gate with what goes out; seat labels too small on a phone, make them larger or show fewer; put the ABP's words as small print: "Anything not listed here is not allowed." 7 Channels: keep "No approval, no post." alone; phone labels one size up, or drop the second line. 9 Values: (a) say "over processes and tools" in full; (b) "the four values of the Agile Manifesto", not "the four Agile values"; make "the Agile Manifesto, 2001" readable. 10 Close: gap between the end-card small print and the caption; add "approved by Dinis Cruz" only once he approves; check the disclaimer is readable. Captions with the current word in amber: keep.
+
+## c.maestro, frames round on v0.1 (29 Nov 2026, about 02:55 UTC)
+
+Not signed off yet; fix 1, 7, 8 and 10 at least, then the candidate review. Captions at 73 to 77%: right.
+1. 03-lanes-4 to 8: the policy small print is about 6 px and, alone, reads as enforced: show the pair at a readable size ("written: anything not listed is not allowed · today: logged, reviewed, and the pipeline blocks") or drop it.
+2. 03-lanes: no light visibly drifts out and back; "reviewed" only in 03-lanes-7; "checks pass" lost in glow in 03-lanes-8. Show the drift and return; hold "reviewed" longer.
+3. 03-lanes-2: newsroom/journalist and Instagram site/posting agent overlap; "Instagram site" reads as a code name.
+4. 02-cell-6 to 8, 10-close-1 and 2: full-colour marks shown large: use block 7's small size, or monochrome.
+5. 05-release-3 to 6: caption loses "transfer"; re-break.
+6. 06-sealed-3 to 8: ticks over needles read as crosses; "loudness" never ticks; labels about 7 px.
+7. 07-channels-4 to 8 and 08: phone labels 6 to 7 px; "Agent RM profile" is an account name (confirm Dinis's yes or drop); the LinkedIn tile has no AI label; "No approval, no post" drops the AI disclosure check. [Film lead: instagram.c confirms LinkedIn correctly has no AI label.]
+8. 09-values: value names and the 2001 credit unreadable; "over tools" must be "over processes and tools"; "a working film" departs from "working software": quote exactly or say it is adapted.
+9. 10-close: the end card ("How we publish · Agile Cells", small print) missing; the AI pill touches the caption bar; label the AI voice in block 1 too.
+10. All frames: the "Sovereign Website" mark sits in the bottom fifth: move it up.
+11. 02-cell: "How we publish" not on screen.
+Strongest: 07-channels-8, 08-files-6, 06-sealed-8.
