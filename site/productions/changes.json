@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "2df3061",
+   "date_utc": "2026-11-29 23:29",
+   "what": "player.js: sound on iPhone, at Dinis's word (every version digest moves)",
+   "detail": "Dinis Cruz, 29 Nov 2026: \"Yes fix it\". Audio session set to playback; the AudioContext made and resumed inside the tap. Nothing else changed in player.js. Decision recorded in agent/decisions.md. Not tested on an iPhone."
+  },
+  {
    "commit": "75930ea",
    "date_utc": "2026-11-29 23:14",
    "what": "productions: rebuild",
@@ -355,12 +361,6 @@
    "commit": "cb24933",
    "date_utc": "2026-11-29 21:36",
    "what": "lab/notai-making: beat 4 of not-an-ai-video, 33 version cards to 63 minutes, 11 kept, the meter and what is not counted (computed from data.js, read 29 Nov)",
-   "detail": ""
-  },
-  {
-   "commit": "caf3b34",
-   "date_utc": "2026-11-29 21:35",
-   "what": "audience-panel: cover test of SGit film 1, frame 0: not ready, 1 of 6 tap",
    "detail": ""
   }
  ]
