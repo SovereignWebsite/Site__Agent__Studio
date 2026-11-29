@@ -135,7 +135,7 @@ export async function create({ canvas, THREE, reduced }) {
         float sh = h21(sc), sd = length(px - (sc + 0.2 + 0.6 * so) * 26.0 * s);
         float star = step(sh, 0.07) * smoothstep(1.3 * s, 0.2 * s, sd) * (0.35 + 0.65 * h21(sc + 4.4)) * (0.75 + 0.25 * sin(uT * (1.0 + 2.0 * so.x) + sh * 60.0));
         star *= smoothstep(uHor, uHor - 60.0 * s, px.y) * (1.0 - 0.75 * pool);
-        col += vec3(0.85, 0.87, 0.92) * star * 0.32;
+        col += vec3(0.85, 0.87, 0.92) * star * 0.5;
         col += vec3(0.949, 0.706, 0.353) * exp(-pow((px.y - uHor) / (14.0 * s), 2.0)) * 0.035;
         // the ground: a quiet river plain in perspective (fields, a silver river), as in the film's own frame
         float dy = px.y - uHor;
