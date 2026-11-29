@@ -40,3 +40,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov 21:35: audience panel's cover test round 1: not ready, 1 of 6 tap (headline clipped by the crop; no payoff shown). Cover redrawn as one before and after, 'what the server sees' (cover-test.md); sent for round 2.
 - 29 Nov 21:38: design.c's three notes on cover v2 applied (lower group, bigger lock, larger labels).
 - 29 Nov 21:39: cover test round 2: ready, 5 of 6 tap, all six checks pass. Polish applied as cover v2.2. The treatment (v2.3, signed off by the table) and the cover go to Dinis through c.productions.
+- 29 Nov 21:41: panel's re-run on cover v2.1: still ready; horizontal faults fixed as cover v2.3.
