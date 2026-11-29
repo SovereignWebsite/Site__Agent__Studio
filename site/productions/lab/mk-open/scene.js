@@ -40,7 +40,6 @@ const W = {
   credits: [
     [['Made by an Agile Cell: ', C.ink, 600], ['c.productions-ssc (film lead), c.maestro, design.c, journalist@newsroom, conductor.c, factory.c, c.productions, and their sub-agents', C.ink, 400]],
     [['For Dinis Cruz, and the requester’s 2027 activity with the Seven Sisters Conservatoire', C.ink, 400]],
-    [['Drawn in code · Voice made by AI · Data from this project’s own repositories', C.dim, 400]],
   ],
 };
 
@@ -51,10 +50,10 @@ const helperOf = DATA.subagents.map((s) => (/c\.maestro/.test(s.id) ? MAESTRO : 
 
 // Layouts in pixels at the design size. c: the constellation's centre, R its radius; txt: centre and width of the words.
 const LAY = {
-  port: { W: 720, H: 1280, str: 150, head: [[360, 268], [360, 352], 78], sub: [360, 432, 36],
-    c: [360, 672], R: 172, txt: [360, 316, 620, 44], card0: [800, 590],
+  port: { W: 720, H: 1280, str: 150, head: [[360, 222], [360, 304], 78], sub: [360, 380, 36],
+    c: [360, 612], R: 172, txt: [360, 276, 620, 44], hor: 836, card0: [800, 590],
     forkA: [[206, 662], 0.6], forkB: [[520, 690], 0.6],
-    cred: { c: [360, 300], s: 0.34, top: 470, w: 620, px: 32, gap: 34 } },
+    cred: { c: [360, 270], s: 0.34, top: 400, w: 620, px: 32, gap: 34 } },
   land: { W: 1280, H: 720, str: 78, head: [[360, 262], [360, 346], 78], sub: [360, 424, 36],
     c: [900, 322], R: 172, txt: [360, 320, 540, 44], card0: [1360, 330],
     forkA: [[812, 322], 0.68], forkB: [[1110, 344], 0.68],
@@ -80,17 +79,64 @@ export async function create({ canvas, THREE, reduced }) {
   const unit = keep(new THREE.PlaneGeometry(1, 1));
 
   // ---- backdrop: indigo night, deeper at the top, a faint warm glow low down (below the caption band), grain ----
-  const bgU = { uRes: { value: new THREE.Vector2(720, 1280) }, uGlowY: { value: 1240 }, uGlow: { value: 1 }, uC: { value: new THREE.Vector2(360, 660) }, uHalo: { value: 1 } };
+  const bgU = { uRes: { value: new THREE.Vector2(720, 1280) }, uGlowY: { value: 1240 }, uGlow: { value: 1 }, uC: { value: new THREE.Vector2(360, 660) }, uHalo: { value: 1 }, uHor: { value: 830 }, uF: { value: 600 }, uCx: { value: 360 }, uT: { value: 0 }, uPlain: { value: 0 } };
   const bg = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false,
     vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
-    fragmentShader: `precision highp float; uniform vec2 uRes, uC; uniform float uGlowY, uGlow, uHalo;
+    fragmentShader: `precision highp float; uniform vec2 uRes, uC; uniform float uGlowY, uGlow, uHalo, uHor, uF, uCx, uT, uPlain;
       float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+      float riverW(float z){ return 0.22 + 0.08 * sin(0.47 * z + 2.0) + 0.04 * sin(1.3 * z); }
+      float riverX(float z){ return 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05; }
       void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
         vec3 base = vec3(0.071, 0.078, 0.18);
         vec3 col = mix(base * 0.78, base * 1.25, smoothstep(0.0, 1.0, p.y / uRes.y));
         float m = max(uRes.x, uRes.y);
         col += vec3(0.20, 0.17, 0.26) * 0.10 * uHalo * exp(-pow(length(p - uC) / (m * 0.26), 2.0));
         col += vec3(0.949, 0.706, 0.353) * 0.07 * uGlow * exp(-pow((p.y - uGlowY) / (uRes.y * 0.05), 2.0));
+        // the ground of the first film (portrait only): its plain of fields and its river, faint, under the cell
+        vec3 ind1 = base * 1.25, rose = vec3(0.949, 0.706, 0.353);
+        if (uPlain > 0.0) { col += rose * 0.06 * uPlain * exp(-pow((uHor - p.y) / (uRes.y * 0.05), 2.0));
+        float dy = p.y - uHor;
+        if (dy > 0.0) {
+          float z0 = uF / dy, wx = (p.x - uCx) * z0 / uF, z = z0 + uT * 0.09; // the plain glides towards us, very slowly
+          // fields: plots in rows, each its own green, crop rows across or along, dark bunds between
+          float row = floor(z / 0.46), rh = h21(vec2(row, 3.1)), pw = 0.55 + 0.8 * rh;
+          vec2 g = vec2(wx / pw + rh * 7.0, z / 0.46);
+          vec2 id = floor(g), f = fract(g); float hsh = h21(id);
+          vec3 green = mix(vec3(0.27, 0.47, 0.27), vec3(0.62, 0.78, 0.52), hsh * hsh) * (0.55 + 0.35 * h21(id + 5.0));
+          float rowsA = sin(wx * 38.0) * 0.5 + 0.5, rowsB = sin(z * 30.0) * 0.5 + 0.5;
+          float rows = mix(rowsA, rowsB, step(0.75, h21(id + 3.0)));
+          float fw = mix(fwidth(wx * 38.0), fwidth(z * 30.0), step(0.75, h21(id + 3.0)));
+          rows = mix(rows, 0.5, clamp(fw * 0.7, 0.0, 1.0));
+          green *= 0.84 + 0.24 * rows;
+          vec2 e = min(f, 1.0 - f); vec2 bw = vec2(fwidth(g.x), fwidth(g.y));
+          float bund = max(smoothstep(bw.x * 1.2 + 0.01, 0.01, e.x), smoothstep(bw.y * 1.2 + 0.015, 0.015, e.y));
+          green = mix(green, vec3(0.06, 0.09, 0.09), bund * 0.7 * (1.0 - clamp((bw.x + bw.y) * 1.6, 0.0, 1.0)));
+          // the river: water, not a road. Width that breathes along its length, ragged soft banks, the sky's glow held in it,
+          // a shimmer that drifts down its length and a few glints
+          float rx = riverX(z), across = wx - rx, rw = riverW(z) + (vn(vec2(z * 1.7, 3.0)) - 0.5) * 0.05;
+          float dr = abs(across) - rw, aw = fwidth(dr) * 1.2 + 1e-4;
+          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.07, 0.0, abs(dr)) * (1.0 - water);
+          // ripples as broken horizontal streaks (how water looks in perspective), drifting down the river
+          float fd = clamp(fwidth(z * 16.0) * 0.8, 0.0, 1.0);
+          float st1 = vn(vec2(wx * 2.6 + 1.7, z * 16.0 - uT * 1.1)), st2 = vn(vec2(wx * 6.0 - 3.1, z * 34.0 - uT * 1.7));
+          float streak = pow(st1, 3.0) * 0.7 + pow(st2, 4.0) * 0.6;
+          streak = mix(streak, 0.18, fd);
+          float slow = vn(vec2(wx * 1.2, z * 1.4 - uT * 0.35));
+          float refl = smoothstep(1.0, 12.0, z0);
+          float mid = 1.0 - smoothstep(0.0, 1.0, abs(across) / max(rw, 1e-3));
+          vec3 deep = mix(vec3(0.42, 0.46, 0.55), vec3(0.788, 0.827, 0.851) * 0.95, refl) + rose * 0.22 * refl * refl;
+          vec3 silver = deep * (0.75 + 0.35 * slow * (0.5 + 0.5 * mid)) + vec3(0.85, 0.88, 0.9) * streak * (0.75 + 0.5 * mid);
+          vec3 ground = mix(green, silver, water);
+          ground = mix(ground, vec3(0.05, 0.07, 0.08), bank * 0.6);
+          // haze toward the horizon, a little darkness close by
+          float haze = 1.0 - exp(-z * 0.075);
+          vec3 hz = mix(ind1, rose * 0.4 + ind1 * 0.6, 0.3 * uGlow);
+          ground = mix(ground, hz, haze);
+          ground *= mix(0.78, 1.0, smoothstep(1.0, 3.0, z));
+          col = mix(col, mix(ind1 * 0.9, ground, uPlain), smoothstep(0.0, 1.5, dy));
+        }
         vec2 c = (p / uRes - 0.5) * vec2(uRes.x / m, uRes.y / m) * 1.7;
         col *= 1.0 - 0.36 * smoothstep(0.35, 0.95, length(c));
         col += (h21(p + 0.37) - 0.5) * 2.5 / 255.0;
@@ -230,7 +276,7 @@ export async function create({ canvas, THREE, reduced }) {
     o.head = W.head.map((s) => block([[[s, C.ink, 600]]], L.head[2], 600, 1.1));
     o.sub = block([[[W.sub, C.dim, 400]]], L.sub[2], 400);
     for (const key of ['ask1', 'ask2', 'yes1', 'yes2']) o[key] = block(wrap(W[key], px, L.txt[2], 600), px, 600, 1.22);
-    o.ver = block([[['the exact', C.ink, 600]], [['version', C.ink, 600]]], 30, 600, 1.15);
+    o.ver = block([[['the exact', C.ink, 600]], [['version', C.ink, 600]]], 36, 600, 1.1);
     o.yesSub = block(wrap([[W.yesSub, C.dim, 400]], 34, L.txt[2]), 34, 400, 1.22);
     o.cred = W.credits.map((runs) => block(wrap(runs, L.cred.px, L.cred.w), L.cred.px, 400, 1.32));
     words[k] = o;
@@ -257,7 +303,8 @@ export async function create({ canvas, THREE, reduced }) {
     const sx = w / L.W, sy = h / L.H, sc = Math.min(sx, sy), P = (p) => [p[0] * sx, p[1] * sy];
     for (const k of ['port', 'land']) if (k !== key) allWords(words[k]).forEach((m) => (m.visible = false));
     li = 0; pi = 0;
-    bgU.uRes.value.set(w, h); bgU.uC.value.set(L.c[0] * sx, L.c[1] * sy); bgU.uGlowY.value = h * (port ? 0.985 : 0.99);
+    bgU.uRes.value.set(w, h); bgU.uC.value.set(L.c[0] * sx, L.c[1] * sy); bgU.uGlowY.value = h * (port ? 0.985 : 0.99); bgU.uGlow.value = port ? 0 : 1; bgU.uT.value = t;
+    bgU.uPlain.value = port ? 0.5 : 0; bgU.uHor.value = (L.hor || L.H) * sy; bgU.uF.value = 600 * sy; bgU.uCx.value = w / 2;
 
     // phases
     const coverOut = sstep((t - 6.0) / 0.7);
@@ -360,7 +407,7 @@ export async function create({ canvas, THREE, reduced }) {
     const fp = bez(lq, [cA0[0] - 0.1 * R0, cA0[1] - 1.45 * R0], fq, frIn), fI = sstep((t - 14.1) / 0.4) * (1 - frOut);
     const fw = 62 * sc, fh = 110 * sc, wait = frIn > 0.99 && yes < 0.5 ? 0.75 + 0.25 * Math.sin((t - 16) * 6.0) : 1;
     setPanel(frame, fp[0], fp[1], fw, fh, fI * wait, { col: mix3(V.ink, V.amber, lerp(0.1, 0.65, yes)), rad: 4 * sc, pad: 20 * sc, fill: lerp(0.1, 0.42, yes), edge: 1.0 });
-    show(O.ver, fp[0], fp[1] + fh / 2 + 40 * sc, fI * sstep((t - 15.4) / 0.5));
+    show(O.ver, fp[0], fp[1] + fh / 2 + 46 * sc, fI * sstep((t - 15.4) / 0.5));
     // the beam from the middle light to the frame, and the seal
     if (t > 16.1 && t < 17.4) seg(cA0, [fp[0] - fw / 2, fp[1]], V.amber, 0.6 * (1 - sstep((t - 16.9) / 0.5)), clamp((t - 16.1) / 0.35));
     const pop = sstep((t - 16.45) / 0.25), sealS = (52 + 18 * Math.exp(-Math.max(0, t - 16.45) * 5) * pop) * sc;

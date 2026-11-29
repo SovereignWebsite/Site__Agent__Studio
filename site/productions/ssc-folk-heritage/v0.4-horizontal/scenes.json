@@ -1,4 +1,6 @@
 {
+ "player": 2,
+ "studio_line": false,
  "id": "ssc-folk-heritage",
  "version": "v0.4-horizontal",
  "title": "One string, many fields",

@@ -4,6 +4,132 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "dae4133",
+   "date_utc": "2026-11-29 21:27",
+   "what": "Merge dev into work/c.productions-ssc (player2.js)",
+   "detail": ""
+  },
+  {
+   "commit": "fb7e2ea",
+   "date_utc": "2026-11-29 21:26",
+   "what": "now.md: the ABP lead's new session",
+   "detail": ""
+  },
+  {
+   "commit": "8c5e3fd",
+   "date_utc": "2026-11-29 21:26",
+   "what": "dev-debriefs: cell.md, player2 for new versions; shared entries via studio-manager",
+   "detail": ""
+  },
+  {
+   "commit": "5c9f0d9",
+   "date_utc": "2026-11-29 21:26",
+   "what": "not-an-ai-video: treatment notes player 2 for v0.1 and the studio's name on the end card",
+   "detail": ""
+  },
+  {
+   "commit": "690ea30",
+   "date_utc": "2026-11-29 21:26",
+   "what": "sgit: film 1 treatment v1, the series folder and the chronicle",
+   "detail": "What SGit is: the cover, a screenplay of the nine beats with a source on\nevery claim, a text storyboard, reuse, and seven open questions for c.sgit.\nNothing is built."
+  },
+  {
+   "commit": "4ce3b61",
+   "date_utc": "2026-11-29 21:26",
+   "what": "Higgsfield showreel: lab scene hf5-cover, the cover redone to design.c's spec",
+   "detail": "Flat navy, \"Stills: yes. Clips: not yet.\" across the top third with\n\"yes\" in amber, then SR-15 (usable, 1.5 credits, amber frame) beside a\nframe of SR-06 (a clip that failed on its own merits, 14 credits,\ndesaturated). Costs from higgsfield.c's ledger, not the spec's\nplaceholders. Passes the 120 px test. Listed in the same commit."
+  },
+  {
+   "commit": "aae5150",
+   "date_utc": "2026-11-29 21:25",
+   "what": "locked-in-code: treatment v1 (screenplay, text storyboard, vertical cut) and restart note",
+   "detail": ""
+  },
+  {
+   "commit": "1bb20a9",
+   "date_utc": "2026-11-29 21:25",
+   "what": "crm-for-cells: treatment v0.1, screenplay and text storyboard, and a now note (nothing built)",
+   "detail": "What is built comes from c.crm.dev's answer of 29 Nov 19:40 UTC, so design and done are shown apart."
+  },
+  {
+   "commit": "b9b6428",
+   "date_utc": "2026-11-29 21:25",
+   "what": "not-an-ai-video: treatment v2, first synthetic viewer round on the script folded in",
+   "detail": ""
+  },
+  {
+   "commit": "8ddb6a2",
+   "date_utc": "2026-11-29 21:25",
+   "what": "creative-director: end card keeps the mark bottom right; routes updated",
+   "detail": "design.c's revision: no centred mark on the end card, a reserved empty slot\nfor \"Sovereign Web Studio\" until Dinis answers. now.md: conductor.c's fourth\nsession, the social lead's successor, the leads' replies."
+  },
+  {
+   "commit": "01bcb62",
+   "date_utc": "2026-11-29 21:25",
+   "what": "player2: a second player for new films (design.c notes 1, 2, 9, 10, the studio line)",
+   "detail": "assets/player2.js, chosen by \"player\": 2 in a version's scenes.json; player.js is untouched so signed films keep their digests."
+  },
+  {
+   "commit": "5ef9f1d",
+   "date_utc": "2026-11-29 21:24",
+   "what": "productions: rebuilt pages",
+   "detail": ""
+  },
+  {
+   "commit": "9c143ed",
+   "date_utc": "2026-11-29 21:23",
+   "what": "ssc-folk-heritage v0.4 (and landscape): venue 'Guwahati or the Bodoland Territorial Region', the living traditions line; re-voiced (86.5 s)",
+   "detail": ""
+  },
+  {
+   "commit": "13bfee1",
+   "date_utc": "2026-11-29 21:23",
+   "what": "now.md: conductor.c's fourth session",
+   "detail": ""
+  },
+  {
+   "commit": "469a41b",
+   "date_utc": "2026-11-29 19:38",
+   "what": "publish: working notes, with design.c's look for the flow",
+   "detail": ""
+  },
+  {
+   "commit": "3dcbb87",
+   "date_utc": "2026-11-29 19:38",
+   "what": "not-an-ai-video: treatment v1, screenplay and text storyboard (nothing built)",
+   "detail": ""
+  },
+  {
+   "commit": "dfc461a",
+   "date_utc": "2026-11-29 19:38",
+   "what": "creative-director: end-card template, from design.c's spec",
+   "detail": ""
+  },
+  {
+   "commit": "d3852f7",
+   "date_utc": "2026-11-29 19:38",
+   "what": "productions: rebuilt pages for the SSC films",
+   "detail": ""
+  },
+  {
+   "commit": "46ebaac",
+   "date_utc": "2026-11-29 19:38",
+   "what": "audience-panel: six fixed synthetic personas, the cover test and viewer round protocol, now and restart note",
+   "detail": ""
+  },
+  {
+   "commit": "a62f3a8",
+   "date_utc": "2026-11-29 19:37",
+   "what": "ssc-making-of v0.1: review frames",
+   "detail": ""
+  },
+  {
+   "commit": "bdc3c71",
+   "date_utc": "2026-11-29 19:37",
+   "what": "creative-director: the mark stays bottom right, as Dinis said",
+   "detail": "Dinis Cruz keeps the brand mark at the bottom right of running frames\n(social-posting/direction.md); the end-card name is now a question for him,\nand headline trims go into the next version only, if he has not signed first."
+  },
+  {
    "commit": "6ef1cd2",
    "date_utc": "2026-11-29 19:37",
    "what": "pipeline: a cell repository link on every film's card",
@@ -22,10 +148,34 @@
    "detail": "Dinis Cruz, 29 Nov 2026, in journalist@newsroom's session (relayed): the next\nfilm lead starts with the film's repository as its source, and the closing line\nstays. restart.md says how the successor brings the cell in under its own key,\nwhat is pending, and who holds which keys."
   },
   {
+   "commit": "0449551",
+   "date_utc": "2026-11-29 19:36",
+   "what": "ssc-making-of v0.1 and v0.1-horizontal assembled; mk-cell scene; lab entries",
+   "detail": ""
+  },
+  {
    "commit": "f3095af",
    "date_utc": "2026-11-29 19:36",
    "what": "creative-director: brand note and first covers pass",
    "detail": "A one-page Sovereign Web Studio brand note (name, mark, palette, type, voice,\ncover rules, end card) and a pass over the live films' covers, with asks for\ndesign.c, the film leads and Dinis. Seat repository not attachable here, so\nin the folder conductor.c claimed for this seat."
+  },
+  {
+   "commit": "a3846fe",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-cell: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9259421",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-flow: the rules, the pictures, the rounds with the real note counts (frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "6330a68",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
   },
   {
    "commit": "f2d9a3d",
@@ -40,9 +190,141 @@
    "detail": "From Dinis Cruz's words in c.productions's session, 29 Nov: the Production Office\ncell (AgileCell__Studio__Production-Office), seats as Site__Agent__<Seat>\nrepositories (creative director, head of production, studio manager, art\ndirector, story editor, distribution, finance, audience panel), Sonnet for\nthe studio manager and audience panel."
   },
   {
+   "commit": "8f6ffd2",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "ae987e9",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-sound: the real voice waveforms, one pace and loudness, no music (frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "3a4894d",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-open: making-of cover, ask, yes and credits; approval frame labelled 'the exact version' (not v0.3)",
+   "detail": ""
+  },
+  {
+   "commit": "e6df7bf",
+   "date_utc": "2026-11-29 19:28",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "e21fc3f",
+   "date_utc": "2026-11-29 19:28",
+   "what": "ssc-making-of: journalist's and c.maestro's notes applied, re-voiced",
+   "detail": ""
+  },
+  {
+   "commit": "1405295",
+   "date_utc": "2026-11-29 19:27",
+   "what": "lab/mk-open: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9224dd5",
+   "date_utc": "2026-11-29 19:27",
+   "what": "productions index: rebuilt with the SSC films",
+   "detail": ""
+  },
+  {
+   "commit": "79f5135",
+   "date_utc": "2026-11-29 19:27",
+   "what": "ssc-making-of: cover line per c.maestro ('seven agents and their helpers'), 98.5 s",
+   "detail": ""
+  },
+  {
+   "commit": "2a9ae88",
+   "date_utc": "2026-11-29 19:25",
+   "what": "ssc-making-of: scene list and voice (97.7 s), real-data module; ssc-folk-heritage v0.3-horizontal",
+   "detail": ""
+  },
+  {
    "commit": "a37e8bf",
    "date_utc": "2026-11-29 19:22",
    "what": "pipeline: Session Refresh case study in its cell repository",
+   "detail": ""
+  },
+  {
+   "commit": "28aaa48",
+   "date_utc": "2026-11-29 17:24",
+   "what": "ssc-folk-heritage v0.3: built, 30 review frames",
+   "detail": ""
+  },
+  {
+   "commit": "9396014",
+   "date_utc": "2026-11-29 17:21",
+   "what": "lab/ssc-bena: v0.3 round (26 px capitals, 'the Mul: lead singer', pill band kept dark)",
+   "detail": ""
+  },
+  {
+   "commit": "317c1de",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "411ffb4",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "cb0efe6",
+   "date_utc": "2026-11-29 17:18",
+   "what": "lab/ssc-*: v0.3 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9c3ee5e",
+   "date_utc": "2026-11-29 17:17",
+   "what": "ssc-folk-heritage v0.2: 'part of the music of the North East' (c.maestro), re-voiced (83.4 s)",
+   "detail": ""
+  },
+  {
+   "commit": "5c867ce",
+   "date_utc": "2026-11-29 17:16",
+   "what": "ssc-folk-heritage v0.2: built, 30 review frames",
+   "detail": ""
+  },
+  {
+   "commit": "a466179",
+   "date_utc": "2026-11-29 17:14",
+   "what": "lab/ssc-open: v0.2 work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "99466c8",
+   "date_utc": "2026-11-29 17:14",
+   "what": "lab/ssc-fields: v0.2 fixes (lower camera, near song threads, readable districts, month after heading); frames checked by the film lead",
+   "detail": ""
+  },
+  {
+   "commit": "174f2ca",
+   "date_utc": "2026-11-29 17:11",
+   "what": "lab/ssc-*: v0.2 work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "4814bcc",
+   "date_utc": "2026-11-29 17:11",
+   "what": "lab/ssc-bena: v0.2 fixes (sizes, word timing, troupe framing, amber khol); frames checked by the film lead",
+   "detail": ""
+  },
+  {
+   "commit": "66aee93",
+   "date_utc": "2026-11-29 17:10",
+   "what": "lab/ssc-*: v0.2 work in progress from the scene-smiths (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "08055c5",
+   "date_utc": "2026-11-29 17:10",
+   "what": "ssc-folk-heritage v0.2: scene list, full bleed, workshop bridge and page words, re-voiced (83.6 s)",
    "detail": ""
   },
   {
@@ -52,315 +334,33 @@
    "detail": ""
   },
   {
-   "commit": "c83b70b",
-   "date_utc": "2026-11-29 16:37",
-   "what": "productions: rebuild after rebase",
+   "commit": "26abeb7",
+   "date_utc": "2026-11-29 17:04",
+   "what": "ssc-folk-heritage: now.md points to the cell repository",
    "detail": ""
   },
   {
-   "commit": "daefaa9",
-   "date_utc": "2026-11-29 16:35",
-   "what": "newsreel: keep the studio copies (frozen, marked moved) until the cell's site plays the film",
+   "commit": "77d1b97",
+   "date_utc": "2026-11-29 16:42",
+   "what": "ssc-folk-heritage: JOIN.md, a debrief for the requester to wire up his agents",
    "detail": ""
   },
   {
-   "commit": "18450fd",
-   "date_utc": "2026-11-29 16:35",
-   "what": "newsreel: the cell moved to SovereignWebsite/AgileCell__Video__Newsreel; MOVED.md, links to the cell; the studio keeps the versions and lab scenes",
+   "commit": "e2b2271",
+   "date_utc": "2026-11-29 16:42",
+   "what": "ssc-folk-heritage v0.1: assembled, built, 30 review frames (480 px)",
    "detail": ""
   },
   {
-   "commit": "499da26",
-   "date_utc": "2026-11-29 16:35",
-   "what": "pipeline: newsreel's brief and cell repository links",
+   "commit": "0c3999b",
+   "date_utc": "2026-11-29 16:40",
+   "what": "lab/ssc-fields: Oi Nitom across the fields (scene-smith, six rounds; frames checked by the film lead)",
    "detail": ""
   },
   {
-   "commit": "e46d5d9",
-   "date_utc": "2026-11-29 16:34",
-   "what": "pipeline: the Higgsfield showreel's cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "498cbee",
-   "date_utc": "2026-11-29 16:34",
-   "what": "Higgsfield showreel: status, the cell has moved to its own repository",
-   "detail": ""
-  },
-  {
-   "commit": "11a3c64",
-   "date_utc": "2026-11-29 16:33",
-   "what": "pipeline: the AWS debrief's cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "cc686bc",
-   "date_utc": "2026-11-29 16:33",
-   "what": "abp-film: hand-over of the move into AgileCell__Video__ABP-Explainer",
-   "detail": "A git bundle of two signed commits (my key alone, then the cell's files) for\nthe cell's keeper to fast-forward, as this session may not push there; the\nsame as plain patches for reading."
-  },
-  {
-   "commit": "aafc28f",
-   "date_utc": "2026-11-29 16:33",
-   "what": "dev-debriefs: cell.md points to the cell's own repository",
-   "detail": ""
-  },
-  {
-   "commit": "c39595c",
-   "date_utc": "2026-11-29 16:32",
-   "what": "social-posting: restart.md for the film lead's successor",
-   "detail": ""
-  },
-  {
-   "commit": "bddac25",
-   "date_utc": "2026-11-29 16:31",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "2859e05",
-   "date_utc": "2026-11-29 16:30",
-   "what": "newsreel: v0.1 and v0.2 marked for Dinis only (the overnight block is personal), not for posting as they stand",
-   "detail": ""
-  },
-  {
-   "commit": "21c8cc3",
-   "date_utc": "2026-11-29 14:29",
-   "what": "newsreel: chronicle and now.md, cell repositories and the size rule",
-   "detail": ""
-  },
-  {
-   "commit": "93aeb30",
-   "date_utc": "2026-11-29 16:31",
-   "what": "pipeline: newsreel v0.1 and v0.2 are for Dinis only, not for posting",
-   "detail": ""
-  },
-  {
-   "commit": "b05eca7",
-   "date_utc": "2026-11-29 16:30",
-   "what": "social-posting: the approval rule is now recorded by the posting agent; article caveat removed",
-   "detail": ""
-  },
-  {
-   "commit": "184ae89",
-   "date_utc": "2026-11-29 16:30",
-   "what": "dev-debriefs: cell.md records hand-over is approval",
-   "detail": ""
-  },
-  {
-   "commit": "50c0181",
-   "date_utc": "2026-11-29 16:30",
-   "what": "Higgsfield showreel: status, how a signed recording gets published",
-   "detail": ""
-  },
-  {
-   "commit": "5ce51cc",
-   "date_utc": "2026-11-29 16:21",
-   "what": "pipeline: Agile Cells posted (vertical), the refused uploads noted",
-   "detail": ""
-  },
-  {
-   "commit": "963f083",
-   "date_utc": "2026-11-29 14:29",
-   "what": "Higgsfield showreel: status, 500 KB holds until Dinis confirms 2 MB",
-   "detail": ""
-  },
-  {
-   "commit": "5ca02db",
-   "date_utc": "2026-11-29 14:29",
-   "what": "dev-debriefs: cell.md, 500 KB stands until Dinis confirms 2 MB",
-   "detail": ""
-  },
-  {
-   "commit": "b699156",
-   "date_utc": "2026-11-29 14:29",
-   "what": "Higgsfield showreel: status, new size rule and cell repository plan",
-   "detail": ""
-  },
-  {
-   "commit": "46b7262",
-   "date_utc": "2026-11-29 14:29",
-   "what": "dev-debriefs: cell.md records the 2 MB rule and the move to a cell repository",
-   "detail": ""
-  },
-  {
-   "commit": "af6b1c0",
-   "date_utc": "2026-11-29 13:42",
-   "what": "pipeline: newsreel v0.2 for Dinis; studio cell gate for conflict markers",
-   "detail": ""
-  },
-  {
-   "commit": "00ab89d",
-   "date_utc": "2026-11-29 13:42",
-   "what": "newsreel: chronicle, the changes.json incident and its fix",
-   "detail": ""
-  },
-  {
-   "commit": "96fb286",
-   "date_utc": "2026-11-29 13:41",
-   "what": "productions: fix changes.json (merge-conflict markers pushed by c.newsreel in a4fb643), regenerated by build.py",
-   "detail": ""
-  },
-  {
-   "commit": "a4fb643",
-   "date_utc": "2026-11-29 13:41",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "b41f9af",
-   "date_utc": "2026-11-29 13:33",
-   "what": "newsreel: reviews of mock-up 3",
-   "detail": ""
-  },
-  {
-   "commit": "afadfc0",
-   "date_utc": "2026-11-29 13:32",
-   "what": "newsreel: now.md after v0.1",
-   "detail": ""
-  },
-  {
-   "commit": "4d8b4de",
-   "date_utc": "2026-11-29 13:32",
-   "what": "pipeline: newsreel v0.1 at the top of waiting on Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "466e8c3",
-   "date_utc": "2026-11-29 13:32",
-   "what": "productions: rebuild after rebase (change list)",
-   "detail": ""
-  },
-  {
-   "commit": "b407ed0",
-   "date_utc": "2026-11-29 13:32",
-   "what": "newsreel v0.1: the first daily cut (desk, weather, overnight, end card), voiced, for Dinis to watch; added to productions.json",
-   "detail": ""
-  },
-  {
-   "commit": "9fee537",
-   "date_utc": "2026-11-29 13:28",
-   "what": "newsreel: storyboards page links the three playable mock-ups; now.md",
-   "detail": ""
-  },
-  {
-   "commit": "a340ee9",
-   "date_utc": "2026-11-29 13:26",
-   "what": "lab/newsreel-overnight: mock-up 3, the overnight brief in the teletext room (public files only); registered in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "f455f8a",
-   "date_utc": "2026-11-29 13:19",
-   "what": "lab/newsreel-weather: round 2 from design.c's look (NO VERDICT in the frame, legible source lines, complete three days, closer open, cover plate)",
-   "detail": ""
-  },
-  {
-   "commit": "942a695",
-   "date_utc": "2026-11-29 13:15",
-   "what": "newsreel: design.c's look at the weather mock-up",
-   "detail": ""
-  },
-  {
-   "commit": "5b3bc71",
-   "date_utc": "2026-11-29 13:14",
-   "what": "lab/newsreel-overnight: the overnight brief's figures (public files only)",
-   "detail": ""
-  },
-  {
-   "commit": "2d3affe",
-   "date_utc": "2026-11-29 13:13",
-   "what": "lab/newsreel-weather: the journalist's words and weather script",
-   "detail": ""
-  },
-  {
-   "commit": "31a6a0b",
-   "date_utc": "2026-11-29 13:12",
-   "what": "newsreel: now.md and chronicle after mock-up 2",
-   "detail": ""
-  },
-  {
-   "commit": "e47777e",
-   "date_utc": "2026-11-29 13:11",
-   "what": "lab/newsreel-weather: mock-up 2, the weather on the data wall; registered in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "71c368d",
-   "date_utc": "2026-11-29 13:04",
-   "what": "lab/newsreel-weather: scene.js work in progress (scene-smith still building; branch only)",
-   "detail": ""
-  },
-  {
-   "commit": "7a1c8ad",
-   "date_utc": "2026-11-29 13:03",
-   "what": "lab/newsreel-desk: round 3 from design.c's look: bundled Inter, one-line AI label, full-frame cutaways, shared layer",
-   "detail": ""
-  },
-  {
-   "commit": "2e7b814",
-   "date_utc": "2026-11-29 12:57",
-   "what": "newsreel: design.c's look at mock-up 1; Inter bundled for the newsreel scenes (OFL)",
-   "detail": ""
-  },
-  {
-   "commit": "9b5c5e9",
-   "date_utc": "2026-11-29 12:56",
-   "what": "lab/newsreel-weather: the weather mock-up's figures (data.js, each with source and read time)",
-   "detail": ""
-  },
-  {
-   "commit": "1c8fb5d",
-   "date_utc": "2026-11-29 12:58",
-   "what": "productions: plan and start prompt for a studio-management cell",
-   "detail": ""
-  },
-  {
-   "commit": "87b2cd0",
-   "date_utc": "2026-11-29 12:58",
-   "what": "embed: cover with links to the post and the live film; build-not-run MP4s removed; decision records",
-   "detail": "At Dinis Cruz's word, 29 Nov: the two build-not-run recordings (42 MB) leave\nthe site; the embed shows the cover and links to the YouTube post and to the\nfilm drawn live by code (no YouTube player: it would set cookies and track).\nthree.js recorded as an exception to the 500 KB rule; a second player for\nnew films agreed; published posts stay as learnings."
-  },
-  {
-   "commit": "1d34e64",
-   "date_utc": "2026-11-29 12:55",
-   "what": "newsreel: the journalist's notes on mock-up 1 applied; script v0.2",
-   "detail": ""
-  },
-  {
-   "commit": "aaab795",
-   "date_utc": "2026-11-29 12:54",
-   "what": "newsreel: screenshot round on mock-up 1 sent",
-   "detail": ""
-  },
-  {
-   "commit": "adf30d3",
-   "date_utc": "2026-11-29 12:53",
-   "what": "lab/newsreel-desk: mock-up 1 round 2: the stakes as the cover and the middle beat, sourced; timeline ending; portrait fixes",
-   "detail": ""
-  },
-  {
-   "commit": "786abad",
-   "date_utc": "2026-11-29 12:51",
-   "what": "lab/newsreel-desk: round 2 work in progress (branch only; dev keeps round 1)",
-   "detail": ""
-  },
-  {
-   "commit": "2ff6b2b",
-   "date_utc": "2026-11-29 12:46",
-   "what": "newsreel: chronicle",
-   "detail": ""
-  },
-  {
-   "commit": "62880d8",
-   "date_utc": "2026-11-29 12:52",
-   "what": "pipeline: debrief v0.3 and showreel v0.4 waiting on Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "4cbae0a",
-   "date_utc": "2026-11-29 12:51",
-   "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
+   "commit": "fc8a490",
+   "date_utc": "2026-11-29 16:38",
+   "what": "lab/ssc-open: cover, workshop, get involved and credits (scene-smith, three rounds; frames checked by the film lead)",
    "detail": ""
   }
  ]

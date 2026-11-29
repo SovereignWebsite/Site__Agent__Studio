@@ -46,14 +46,14 @@ const T = { pill: 0.15, text: 0.2, sweep: [0.9, 2.6], stack: 3.0, pace: 3.7, spe
 // Layouts in design pixels. Portrait: no words above 102, nothing key below 870, no light from 870 to 1024.
 // Landscape: no words above 58, nothing key below 576.
 const LAY = {
-  port: { W: 720, H: 1280, pill: [360, 140, 'c'], spec: { x: 360, y: [212, 254], al: 'c' }, sent: { x: 360, y: 470, maxW: 600, px: 36, lh: 50 },
-    A: { x0: 60, x1: 660, y: 470, amp: 100 }, lanes: { x0: 60, w: 600, y0: 312, dy: 60, amp: 21 }, sup: { y: 530, amp: 92 },
-    track: { x0: 60, w: 600, vy: 476, vamp: 46, my: 620, vLab: 398, mLab: 574 },
-    tags: [[60, 795], [null, 795], [60, 845], [null, 845]], none: { x: 360, y: 712, px: 58, al: 'c' }, sub: { x: 360, y: [776], al: 'c' }, stars: [0.08, 0.64] },
+  port: { W: 720, H: 1280, pill: [360, 140, 'c'], spec: { x: 360, y: [212, 254], al: 'c' }, sent: { x: 360, y: 560, maxW: 600, px: 36, lh: 50 },
+    A: { x0: 60, x1: 660, y: 560, amp: 100 }, lanes: { x0: 60, w: 600, y0: 352, dy: 55, amp: 20 }, sup: { y: 580, amp: 92 },
+    track: { x0: 60, w: 600, vy: 556, vamp: 46, my: 700, vLab: 478, mLab: 654 },
+    tags: [[60, 800], [null, 800], [60, 850], [null, 850]], none: { x: 360, y: 784, px: 58, al: 'c' }, sub: { x: 360, y: [846], al: 'c' }, stars: [0.08, 0.81] },
   land: { W: 1280, H: 720, pill: [70, 92, 'l'], spec: { x: 1210, y: [80, 120], al: 'r' }, sent: { x: 840, y: 350, maxW: 720, px: 38, lh: 54 },
     A: { x0: 470, x1: 1210, y: 350, amp: 105 }, lanes: { x0: 470, w: 740, y0: 196, dy: 48, amp: 16 }, sup: { y: 360, amp: 100 },
     track: { x0: 470, w: 740, vy: 318, vamp: 52, my: 470, vLab: 238, mLab: 425 },
-    tags: [[70, 250], [70, 304], [70, 358], [70, 412]], none: { x: 70, y: 300, px: 58, al: 'l' }, sub: { x: 70, y: [364, 406], al: 'l' }, stars: [0.06, 0.8] },
+    tags: [[70, 250], [70, 304], [70, 358], [70, 412]], none: { x: 70, y: 300, px: 58, al: 'l' }, sub: { x: 70, y: [364, 406], al: 'l' }, stars: [0.06, 0.84] },
 };
 
 async function loadInter() {
@@ -79,15 +79,29 @@ export async function create({ canvas, THREE, reduced }) {
     vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.9999, 1.0); }',
     fragmentShader: `precision highp float; uniform vec2 uRes, uRange; uniform float uStar, uT; ${bandGL}
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n1(float p){ float i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(h(vec2(i, 0.0)), h(vec2(i + 1.0, 0.0)), f); }
       void main(){ vec2 uv = gl_FragCoord.xy / uRes; float yd = 1.0 - uv.y;
         vec3 c = mix(vec3(0.050, 0.055, 0.135), vec3(0.078, 0.084, 0.190), smoothstep(0.0, 0.9, yd));
         float cell = 7.0; vec2 g = floor(gl_FragCoord.xy / cell), f = fract(gl_FragCoord.xy / cell) - 0.5;
         vec2 o = vec2(h(g + 1.7), h(g + 5.3)) - 0.5; float r = h(g);
         float s = step(0.985, r) * smoothstep(0.24, 0.0, length(f - o * 0.5));
         float tw = 0.65 + 0.35 * sin(uT * (0.6 + 1.4 * h(g + 9.1)) + 6.283 * h(g + 2.2));
-        float m = smoothstep(uRange.x, uRange.x + 0.05, yd) * smoothstep(uRange.y, uRange.y - 0.08, yd);
+        float m = smoothstep(uRange.x, uRange.x + 0.05, yd) * smoothstep(uRange.y - 0.005, uRange.y - 0.03, yd);
         vec3 sc = mix(vec3(0.79, 0.83, 0.85), vec3(0.95, 0.71, 0.35), step(0.9, h(g + 4.4)));
-        c += sc * s * tw * m * uStar * (0.25 + 0.75 * h(g + 3.1)) * band();
+        c += sc * s * tw * m * uStar * (0.25 + 0.75 * h(g + 3.1)) * (0.3 + 0.7 * band());
+        // the ground: a low dark ridge at the horizon, faint land, and a river coming toward us, as in the first film
+        float x = uv.x * uRes.x / uRes.y, hz = uRange.y;
+        float ridge = 0.010 * n1(x * 3.0 + 1.3) + 0.005 * n1(x * 11.0 + 4.1) - 0.006;
+        float land = smoothstep(hz - 0.002, hz + 0.002, yd + ridge);
+        float d = clamp((yd - hz) / (1.0 - hz), 0.0, 1.0);
+        vec3 lc = mix(vec3(0.040, 0.046, 0.105), vec3(0.055, 0.064, 0.120), n1(x * 9.0 + d * 30.0) * 0.6 + d * 0.4);
+        float cx = 0.5 * uRes.x / uRes.y + (0.10 + 0.25 * d) * sin(d * 4.2 + 0.8) + 0.05 * sin(d * 11.0);
+        float rw = 0.004 + 0.075 * pow(d, 1.4), dx = abs(x - cx);
+        float river = smoothstep(rw, rw * 0.55, dx) * (0.5 + 0.5 * n1(vec2(x * 40.0, d * 60.0 - uT * 0.6).x + d * 90.0));
+        vec3 rc = vec3(0.788, 0.827, 0.851) * river * (0.06 + 0.10 * d) + vec3(0.788, 0.827, 0.851) * smoothstep(rw * 1.8, rw, dx) * 0.02;
+        rc *= smoothstep(0.0, 0.08, d);
+        c = mix(c, lc + rc, land);
+        c += vec3(0.79, 0.83, 0.85) * 0.025 * exp(-pow((yd - hz) / 0.006, 2.0)) * land;
         c += (h(gl_FragCoord.xy + uT) - 0.5) * 1.5 / 255.0;
         gl_FragColor = vec4(c, 1.0); }` })));
   sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
@@ -169,9 +183,9 @@ export async function create({ canvas, THREE, reduced }) {
   const TXT = {
     sentP: quoteOf(LAY.port), sentL: quoteOf(LAY.land),
     specP: make(WORDS.spec, 32, 400, SECOND, { lh: 42 }), specL: make(WORDS.spec, 32, 400, SECOND, { lh: 40, align: 'r' }),
-    tags: WORDS.tags.map((s, i) => make([s], 36, i === 3 ? 400 : 600, i === 3 ? SECOND : PAPER)),
+    tags: WORDS.tags.map((s) => make([s], 36, 600, PAPER)),
     lufs: make([WORDS.lufs], 36, 600, AMBER_CSS),
-    voice: make([WORDS.voice], 36, 400, SECOND), music: make([WORDS.music], 36, 400, SECOND),
+    voice: make([WORDS.voice], 36, 600, SECOND), music: make([WORDS.music], 36, 600, PAPER),
     none: make([WORDS.none], 58, 600, PAPER),
     subP: make([WORDS.sub], 36, 400, SECOND), subL: make(['no imitation of', 'living traditions'], 36, 400, SECOND, { lh: 42, align: 'l' }),
   };
@@ -187,7 +201,7 @@ export async function create({ canvas, THREE, reduced }) {
     m.frustumCulled = false; m.renderOrder = 6; scene.add(m); m.userData = { w: cw / S, h: ch / S, pad: m0 + padX, top: bh / 2 + m0 }; return m; })();
   // small silver marks before the tags
   const dotTex = tex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(201,211,217,1)'); gr.addColorStop(0.55, 'rgba(201,211,217,0.3)'); gr.addColorStop(1, 'rgba(201,211,217,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-  const dots = WORDS.tags.map((_, i) => { const m = new THREE.Mesh(unit, textMat(dotTex, true)); m.frustumCulled = false; m.renderOrder = 7; if (i === 3) m.visible = false; scene.add(m); return m; });
+  const dots = WORDS.tags.map((_, i) => { const m = new THREE.Mesh(unit, textMat(dotTex, true)); m.frustumCulled = false; m.renderOrder = 7; scene.add(m); return m; });
   const glint = new THREE.Mesh(unit, textMat(dotTex, true)); glint.frustumCulled = false; glint.renderOrder = 7; scene.add(glint);
   const nubs = [0, 1].map(() => { const m = new THREE.Mesh(unit, textMat(dotTex, true)); m.frustumCulled = false; m.renderOrder = 7; scene.add(m); return m; });
 
@@ -271,10 +285,10 @@ export async function create({ canvas, THREE, reduced }) {
     place(spec, L.spec.x, L.spec.y[0], fin(t, T.spec, 0.6), L.spec.al, k);
     const tin = [T.pace, T.loud, T.timed, T.timed + 0.25];
     let rowX = 0;
-    TXT.tags.forEach((m, i) => { const [x0, y] = L.tags[i], mark = i === 3 ? 0 : 30;
+    TXT.tags.forEach((m, i) => { const [x0, y] = L.tags[i], mark = 30;
       const x = x0 === null ? rowX + 34 : x0; const a = win(t, tin[i], T.tagsOut, 0.45), rise = 10 * (1 - fin(t, tin[i], 0.6));
       place(m, x + mark, y + rise, a, 'l', k); rowX = x + mark + m.userData.tw;
-      const d = dots[i]; if (i !== 3) { d.visible = a > 0.001; d.material.uniforms.uOp.value = a; d.scale.set(26 * k, 26 * k, 1); d.position.set((x + 9) * k, -(y + rise) * k, 0); } });
+      const d = dots[i]; { d.visible = a > 0.001; d.material.uniforms.uOp.value = a; d.scale.set(26 * k, 26 * k, 1); d.position.set((x + 9) * k, -(y + rise) * k, 0); } });
 
     cam.left = 0; cam.right = w; cam.top = 0; cam.bottom = -h; cam.updateProjectionMatrix();
     renderer.render(scene, cam);
