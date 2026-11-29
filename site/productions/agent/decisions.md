@@ -11,3 +11,6 @@ Dinis Cruz, same session: "you can create a second player if needed." design.c's
 
 ## 2026-11-29: what was published stays
 Dinis Cruz, same session: "don't worry about what we publish ... all of those are learnings, and I want to keep the history ... of what worked and what didn't work." No re-covering or deleting of live posts.
+
+## 2026-11-29: player.js iOS audio fix, at Dinis's word
+Dinis Cruz, in c.productions's session, 29 Nov 2026 ~23:05 UTC: "Yes fix it" (his option b: patch the shared player as well as player2.js). On an iPhone, Web Audio is silenced by the ring/silent switch and a context resumed after an await is outside the tap, so films played with no sound. The fix (audio session set to playback; the AudioContext made and resumed, with one silent sample, before any await) is in assets/player.js, nothing else changed in it; player2.js had it already (c722297). Every version's digest moved; no owner signature existed on any web version. Agents' self-check reviews that no longer match are listed in studio-manager's report to c.productions. Not tested on an iPhone: that test is Dinis's.

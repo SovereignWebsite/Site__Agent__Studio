@@ -2,11 +2,11 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "agile-history",
  "version": "v0.5",
- "digest": "624670fe8483c79bed263724b16f3ddfd21cbee5d8f5c768da7b5e26a274d8c4",
+ "digest": "be9c73dc6f98b2241046bd46e8d6aa2d2ed19c41f902ebc26b765bc4c974b188",
  "files": [
   {
    "path": "assets/player.js",
-   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+   "sha256": "8fede60cd8a3ec03f1de82406bb742ee1f5f499b6d49503997bd09ea0eb64c89"
   },
   {
    "path": "agile-history/v0.5/scenes.json",

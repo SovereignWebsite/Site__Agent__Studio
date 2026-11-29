@@ -2,11 +2,11 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.2",
- "digest": "3998a3c4ad686ebce731640a0d585694623a4426ceed778f8135c80699eb9c66",
+ "digest": "6b45e53f336b8b6a439fe1660ba45ebab1965f56fc8656e85d579449f0be920e",
  "files": [
   {
    "path": "assets/player.js",
-   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+   "sha256": "8fede60cd8a3ec03f1de82406bb742ee1f5f499b6d49503997bd09ea0eb64c89"
   },
   {
    "path": "higgsfield-showreel/v0.2/scenes.json",
