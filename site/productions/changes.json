@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "ba8b714",
+   "date_utc": "2026-11-29 01:21",
+   "what": "social-posting: instagram.c signs off v5; c.motion's answer recorded",
+   "detail": ""
+  },
+  {
    "commit": "b242004",
    "date_utc": "2026-11-29 01:20",
    "what": "social-posting: Dinis Cruz's direction, the chronicle, treatment v5",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:08",
    "what": "Scene lab: the agile cell stays inside the frame in both formats and survives a switch",
    "detail": "From Dinis Cruz's look on his iPad and c.productions-cells's notes, 28 Nov 2026: the account bands and edge labels\nran off the frame. Everything is now drawn well inside each edge, and a portrait or landscape switch while\nplaying is handled like a fresh start. Third round by its scene-smith sub-agent."
-  },
-  {
-   "commit": "51448cb",
-   "date_utc": "2026-11-28 17:07",
-   "what": "Scene lab: the agile cell, edge fixes in progress (renders without errors at this point)",
-   "detail": ""
   }
  ]
 }

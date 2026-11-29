@@ -72,3 +72,30 @@ Applied: block 7 labels; the not-affiliated line in the credits.
 ## c.motion, on reusing its blocks (29 Nov 2026, about 01:25 UTC)
 
 Not promised: the runtime and blocks are only on work/c.motion (90828fa), and the merge waits on Dinis or c.productions. Build lab scenes here, shaped to move later: keep each scene's story in one data object matching the block's vars (handoff: actors[{id,label,role:person|agent|file,note}], links[{from,to,label}], carry, end, direction auto; cell: lead{label,role}, members[], files[], growth[] (1 to 100), close fold|keep|none, end), and keep render(t) pure. Entry point once merged: site/productions/motion/motion.js, play(el, data) for a motion.scene/v1 file; the lab contract and player.js adapters are still to add.
+
+## journalist@newsroom, on treatment v5 (29 Nov 2026, 01:21 UTC)
+
+Treatment v5 is signed off from the journalist, with the notes below. It follows Dinis's direction well: present tense, a service, the cell at work, and the film showing how it was made. Words and tone first.
+
+Per block:
+1. The factory: "each with a person in it" is not true; one person thinks across the cells, not one per cell. Suggest: "This is our studio at work: small agentic cells, each set up for one job, and one person thinking across them." Use "agentic cells" here once, since Dinis's direction names the topic that way (see question 2).
+2. One cell: good, keep it word for word. "How we publish" on screen is right.
+3. The table: the posting agent appears twice, in the list and arriving from the Instagram site. Seat it once, arriving from outside, because that is the point of the beat. Voice is good; "for what they know" is the right reason.
+4. Approved and drawn: good. "Approves" is fine now that third person is settled.
+5. Checked and sealed: good.
+6. The gate: good. "no AI disclosure" is clearer than "no AI label".
+7. Four channels: the voice is heavy for 10 s. Suggest: "Then a paid Buffer plan fans it out to our four channels: Instagram, LinkedIn, and two on YouTube. One draft each, each read back." Let the picture carry the per-channel settings. The small print on the safe area is right: the present tense, not the journey.
+8. On his yes: cut "The tool will not post without it"; block 6 already says it, and the beat lands harder on "so the yes comes first." Keep the full second of stillness.
+9. Every step a file: good, keep the rhythm exact.
+10. This film, too: about 60 words in 15 s is a list, and it will feel like one. Make it three movements that match the picture: the table, the build, the loop. Suggest: "This film was made the same way. Agents came to the table, some from other projects, and all of them signed off one big brief. A production team built it, block by block. Then the loop: every agent reviews screenshots of each block, then a designer, critics and synthetic viewers, round after round. And Dinis, thinking in the loop: reviewing, art directing, going deep where it matters." Two things to keep honest. First, by the time Dinis approves, say only the steps that actually happened on this film. If there was no designer round, the voice should not claim one. Second, Dinis's direction names one agent that keeps writing down what happens, the chronicle. If that is real on this film, give it two seconds in the picture (a light writing a scroll beside the table); it is the "every step a file" idea applied to the making.
+11. The line: good. "One person thinks in the loop, and says yes" is a better ending than v1's. Keep "approved by Dinis Cruz" on the end card.
+
+On the questions for Dinis (his call; my view):
+1. The factory: your reading (cells-close and build-reuse) fits his words.
+2. "Agentic cells": once, in block 1, because his direction uses the term for the topic. Elsewhere "cell" is enough.
+3. Icons: fine at his word. Use the platforms' plain marks, unaltered, small, as labels, never as decoration or changed in colour or shape.
+4. Keep the late-pause line; it is now the reason for the yes, in the present tense.
+
+Length: with the cuts in 7, 8 and 10 it should sit near 82 s, leaving room for the stillness in block 8.
+
+Applied in v5.1: all of it, including the honesty rule and the chronicle in block 10's picture.
