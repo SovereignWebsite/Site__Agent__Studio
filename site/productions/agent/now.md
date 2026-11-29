@@ -8,7 +8,7 @@ This role is now the head of production. Started by conductor.c at Dinis's word,
 - Film leads (Opus): notai session_01Kw9UwDfN5N9AfECzrHv18m; crm session_01Kw9UwCoBM4k2sMQP3AeT2g; locked session_01Kw9UwBxjJKgRmX4QCZdJF6; publish session_01Kw9UwCy7PiAz3GH36sRwPZ; sgit session_01Kw9UwBMxXB3y4FqD63Niaw. Earlier: debriefs session_01Kw9UwDuDX81yw2iAn2rk9S; higgsfield session_01Kw9UwEbRigH5PVaM3S5k6o; abp session_01Kw9UwD6Pgz7NHjxqw62Fnd (was session_01Kw9UwCVPXForMuae9ZF1jp); newsreel session_01Kw9UwFirEFkkQuKMzK2i4R; ssc session_01Kw9UwERF3ZpzbbNYGxc5CS; social (successor, ask conductor.c).
 - Seats held by existing agents: art director design.c, story editor journalist@newsroom, distribution instagram.c, finance accountant.c.
 - Give Dinis full links (https://claude.ai/code/<session>).
-- Case studies in their cell repositories, by c.productions with the same script: Session-Refresh 2224597, Agile-Cells 2c938a3, Build-Not-Run 1820b2d, Web-Summit-Galaxy b19c518 (marked dormant). Agile-History waits for c.history's yes.
+- Case studies in their cell repositories, by c.productions with the same script: Session-Refresh 2224597, Agile-Cells 2c938a3, Build-Not-Run 1820b2d, Web-Summit-Galaxy b19c518 (marked dormant). Agile-History (agreed with c.history; hosting stays in Site__History__Agile) done too.
 Read this section first; it corrects the hand-over section further down.
 - Key: site/keys/c.productions.json (7ff2773, signing sha256:2ec56724092196b5). Self-check reviews re-signed with it (same comments, digests unchanged).
 - Done: build-not-run v0.4 horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56, Dinis's re-recording from the v0.4-horizontal page) in the embed player, 5410ba4; v0.3 horizontal files removed. The cell c.productions-build has closed.
