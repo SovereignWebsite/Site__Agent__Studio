@@ -23,7 +23,7 @@
  },
  "brand": "Sovereign Website",
  "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
- "brand_corner": false,
+ "brand_corner": true,
  "captions_in_frame": true,
  "safe_area": {
   "scale": 0.82,

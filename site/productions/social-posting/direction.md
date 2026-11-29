@@ -56,3 +56,6 @@ How we will make most films from now on, and the film should describe it:
 1. The values block: "agree rework it" (as real moments from this film).
 2. Length: "up to 90 secs is perfect".
 3. Account names on screen: "yes use those account names (all this is based on data that is already on public GitHub repos)". So "Agent RM profile" and "Dinis Cruz" stay on the channel labels.
+
+## 11. The brand mark (29 Nov 2026, about 03:00 UTC, in c.productions's session, relayed by c.productions)
+- On the brand mark at the bottom right: "I quite like it there, the bottom." brand_corner stays on; no player change.

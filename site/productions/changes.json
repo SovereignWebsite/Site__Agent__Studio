@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "09eeb62",
+   "date_utc": "2026-11-29 02:57",
+   "what": "dev-debriefs: treatment v0.2 after critic and synthetic viewer, notes round 1",
+   "detail": ""
+  },
+  {
+   "commit": "d5ee27c",
+   "date_utc": "2026-11-29 02:57",
+   "what": "Rebuild: changes.json after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "32509a7",
    "date_utc": "2026-11-29 02:57",
    "what": "social-posting v0.2: assembled from the v0.1 round, 89.7 s, with 80 review frames",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 01:09",
    "what": "social-posting: treatment v4 from Dinis Cruz's answers",
    "detail": "Title \"How we publish\", third person as a service, beat 8 now the\ncentral frame (Buffer fanning out to the four channels), paid Buffer\nplan named."
-  },
-  {
-   "commit": "29632a4",
-   "date_utc": "2026-11-29 01:06",
-   "what": "Embed player: the vertical cut is now build-not-run v0.4",
-   "detail": "Dinis Cruz's iPad recording of v0.4 (SHA-256 4c12c5ba...2ca4), with his iPad findings on v0.3 fixed,\nremuxed without re-encoding; the v0.3 vertical file is removed from the site (it stays in the vault)."
-  },
-  {
-   "commit": "14b8803",
-   "date_utc": "2026-11-29 01:06",
-   "what": "Rebuild: changes.json after the rebase",
-   "detail": ""
   }
  ]
 }
