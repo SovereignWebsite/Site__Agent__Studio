@@ -76,7 +76,7 @@ const LAYOUT = {
     real: [5.85, 3.5], twin: [5.85, -2.6], slots: [[-9.5, -1.95], [-6.3, -1.95]], chip: [5.85, 0.95, -0.6], twinRight: false,
     slots6: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]], // grid cell per service; the target sits nearest the paths
     path: (d) => [[-3.4, 0], [-2.0, 0], [-0.3, d[1]], [d[0] - 0.42, d[1]]],
-    guard: [-3.6, 1.35], noLeak: [-3.25, 2.45], unknownDy: 0.55, unknownDx: -0.9, doorLabel: [-2.35, -0.9],
+    guard: [-3.6, 1.35], noLeak: [-3.25, 2.45], unknownDy: 0.55, unknownDx: -0.9, doorLabel: [-2.0, -1.15],
     cam: { code: [-7.9, 0.85, 3.75], start: 5.6, wide: [0, 0, 14], door: [-3.7, 0.4, 7], log: [5.85, -1.05, 6.4] },
     log: { c: [5.85, -1.0], w: BOX_W, h: 3.9, title: [0.35, 0.42], tabs: [2.35, 0.42], tabSize: 0.27, rows: [0.35, 0.85, 6.0, 2.87, 7], font: 0.25, hist: [6.75, 1.35, 3.6, 1.65], cap: [8.55, 3.45], capSize: 0.3 },
   },
@@ -85,7 +85,7 @@ const LAYOUT = {
     real: [0, 6.4], twin: [0, -4.35], slots: [[-3.65, -1.25], [-0.45, -1.25]], chip: [0, 4.0, 3.8], twinRight: true,
     slots6: [[1, 0], [1, 1], [1, 2], [0, 0], [0, 1], [0, 2]],
     path: (d, up) => [[2.35, 0.6], [3.4, 0.6], [3.4, up ? 4.25 : -2.55], [d[0], up ? 4.25 : -2.55], [d[0], d[1] + (up ? -0.45 : 0.45)]],
-    guard: [2.0, 2.05], noLeak: [2.0, 3.05], unknownDy: -0.6, unknownDx: -0.5, doorLabel: [3.3, -0.35],
+    guard: [2.0, 2.05], noLeak: [2.0, 3.05], unknownDy: -0.6, unknownDx: -0.5, doorLabel: [3.2, -0.66],
     cam: { code: [-2.05, 1.25, 10.6], start: 15, wide: [0, 0, 21.5], door: [1.2, 0.9, 11.8], log: [0, -1.2, 12.6] },
     log: { c: [0, -1.05], w: 6.6, h: 7.9, title: [0.35, 0.45], tabs: [0.35, 1.05], tabSize: 0.3, rows: [0.3, 1.5, 6.0, 3.5, 7], font: 0.29, hist: [0.45, 5.65, 5.7, 1.15], cap: [3.3, 7.3], capSize: 0.36 },
   },
@@ -189,7 +189,7 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- the door on the page edge, and the switch beside it ----
     o.door = block(1.0, 1.6, 160, (p) => { p.rr(0.15, 0.1, 0.7, 1.4, 0.08, { stroke: C.ink, fill: C.navy, lw: 0.05 }); p.circle(0.68, 0.82, 0.05, { fill: C.ink }); }, root);
     o.doorLit = block(1.0, 1.6, 160, (p) => { p.rr(0.15, 0.1, 0.7, 1.4, 0.08, { fill: 'rgba(244,241,232,0.16)', stroke: C.ink, lw: 0.07 }); }, root);
-    o.doorLabel = block(4.4, 0.8, 120, (p, w, h) => (p.rr(0.45, 0.06, w - 0.9, h - 0.12, 0.12, { fill: 'rgba(11,20,32,0.9)' }), p.text(P.doorLabel, w / 2, h / 2, { mono: true, size: 0.5, align: 'center', color: 'rgba(244,241,232,0.85)' })), root);
+    o.doorLabel = block(6.0, 1.0, 120, (p, w, h) => (p.rr(0.45, 0.06, w - 0.9, h - 0.12, 0.12, { fill: 'rgba(11,20,32,0.9)' }), p.text(P.doorLabel, w / 2, h / 2, { mono: true, size: 0.7, weight: 600, align: 'center', color: C.ink })), root);
     o.pivot = block(0.5, 0.5, 160, (p) => p.circle(0.25, 0.25, 0.14, { stroke: C.ink, fill: C.navy, lw: 0.045 }), root);
     const lever = (col, dash) => block(0.8, 0.16, 200, (p) => { p.line([[0.08, 0.08], [0.64, 0.08]], { stroke: col, lw: 0.07, dash }); p.circle(0.68, 0.08, 0.07, { fill: col }); }, root);
     o.leverUp = lever(C.amber); o.leverDn = lever(C.teal, [0.11, 0.09]);
