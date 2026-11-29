@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b242004",
+   "date_utc": "2026-11-29 01:20",
+   "what": "social-posting: Dinis Cruz's direction, the chronicle, treatment v5",
+   "detail": "direction.md records his direction of 29 Nov: agentic cells at work,\nhow we publish now, how this film is made. process.md is the chronicle\nof the cell and its rounds. Treatment v5 is rewritten from it."
+  },
+  {
    "commit": "1c1042e",
    "date_utc": "2026-11-29 01:15",
    "what": "productions: rebuild the change list after the key hand-over",
@@ -355,12 +361,6 @@
    "commit": "51448cb",
    "date_utc": "2026-11-28 17:07",
    "what": "Scene lab: the agile cell, edge fixes in progress (renders without errors at this point)",
-   "detail": ""
-  },
-  {
-   "commit": "7ee182e",
-   "date_utc": "2026-11-28 17:05",
-   "what": "Productions: pages rebuilt after rebase",
    "detail": ""
   }
  ]

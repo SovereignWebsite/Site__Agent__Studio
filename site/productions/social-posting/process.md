@@ -33,3 +33,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 00:58: film lead's key published (55fc295).
 - 29 Nov 01:00 to 01:04: facts, brief, notes from instagram.c, the journalist and c.maestro; treatment v1 to v3.
 - 29 Nov: Dinis's answers (v4), then his direction (v5): the film is about agentic cells at work, now not the journey, and shows how it is itself made.
+- 29 Nov 01:20: instagram.c signs off v5 (one correction applied). c.motion: its blocks are not on dev; lab scenes will be shaped to move onto them.

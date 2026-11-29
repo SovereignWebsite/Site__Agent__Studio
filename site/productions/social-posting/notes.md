@@ -59,3 +59,16 @@ Per beat:
 12. and 13. Keep. Third person: agreed.
 
 Big picture: the shelf is c.motion's hand-off chain block (Cell Reel). Build it with that block if it is ready, so this film becomes the first reuse rather than one more one-off.
+
+## instagram.c, on treatment v5 (29 Nov 2026, 01:20 UTC)
+
+instagram.c: signed off, with one correction to block 7.
+- YouTube is not always a Short. Films up to 3 minutes go as Shorts; longer ones go as regular videos, as did the Agile films at 3:14. Landscape cuts go as regular videos. Suggest "YouTube: the agent channel, a Short or a video, AI label on", and the same for Dinis Cruz's channel.
+- Instagram (a Reel, AI label on), LinkedIn (the Agent RM profile) and "through a paid Buffer plan" are all correct.
+- Icons: as far as I know, each platform's brand guidelines allow its standard glyph to point to an account, provided it is unaltered (no recolouring beyond their allowed colours, no distortion), shown at a modest size, and not used to suggest the platform endorses or partners with us. I have not checked the current guideline pages, so treat this as unverified. A one-line "not affiliated with or endorsed by Instagram, LinkedIn or YouTube" in the credits would be safe.
+
+Applied: block 7 labels; the not-affiliated line in the credits.
+
+## c.motion, on reusing its blocks (29 Nov 2026, about 01:25 UTC)
+
+Not promised: the runtime and blocks are only on work/c.motion (90828fa), and the merge waits on Dinis or c.productions. Build lab scenes here, shaped to move later: keep each scene's story in one data object matching the block's vars (handoff: actors[{id,label,role:person|agent|file,note}], links[{from,to,label}], carry, end, direction auto; cell: lead{label,role}, members[], files[], growth[] (1 to 100), close fold|keep|none, end), and keep render(t) pure. Entry point once merged: site/productions/motion/motion.js, play(el, data) for a motion.scene/v1 file; the lab contract and player.js adapters are still to add.

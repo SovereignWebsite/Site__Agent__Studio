@@ -154,8 +154,8 @@ PICTURE
     phones, each topped by its small icon and labelled with its settings:
       Instagram: a Reel, AI label on
       LinkedIn: the Agent RM profile
-      YouTube: the agent channel, a Short, AI label on
-      YouTube: Dinis Cruz's channel, a Short, AI label on
+      YouTube: the agent channel, a Short or a video, AI label on
+      YouTube: Dinis Cruz's channel, a Short or a video, AI label on
     A draft lands face down in each and flips to be read back. The screens
     stay grey. In each phone a faint line at 76% shows where the words sit,
     clear of the platform's buttons.
@@ -240,6 +240,7 @@ PICTURE
 ON SCREEN
     How we publish
     Voice made by AI · drawn by code · approved by Dinis Cruz
+    small print: not affiliated with or endorsed by Instagram, LinkedIn or YouTube
 ```
 
 Narration: about 230 words, about 85 s.
@@ -308,7 +309,8 @@ Block 7, the central frame, larger:
 |   |----|  |----|  |----|  |----|  <- words line at 76%
 |   +----+  +----+  +----+  +----+     |
 |   Reel    Agent   agent   Dinis      |
-|   AI on   RM      Short   Cruz       |
+|   AI on   RM      Short/  Cruz       |
+|                   video              |
 |                                      |
 | Buffer -> Instagram · LinkedIn ·     |
 |           YouTube · YouTube          |
@@ -326,13 +328,15 @@ Reuse first, new where the old does not fit. Dinis: "this should not just look l
 | 2, 3 Cell, table | lab/refresh-cell, lab/cells-grow; c.motion's cell and hand-off blocks if on dev | labelled seats, lights arriving from other cells, platform icons |
 | 4 to 6 | lab/refresh-shelf (files on a shelf) | tablet, gauges, gate |
 | 7, 8 Channels, yes | nothing close | new: the Buffer hub and four phones; the central frame |
-| 9 | c.motion's hand-off chain | |
+| 9 | c.motion's hand-off chain (shape only) | |
 | 10 This film | lab/build-day (the clock of rounds) | new: frames fanning out to reviewers and notes coming back |
+
+c.motion's runtime is not on dev and has no date (c.motion, 29 Nov 01:25). So the lab scenes are built here, shaped to move onto its blocks later: each scene keeps its story in one data object matching the block's vars (hand-off: actors, links, carry, end; cell: lead, members, files, growth, close, end), and render(t) stays pure.
 
 Each block is reviewed as 7 to 10 screenshots by the cell before the next round (process.md).
 
 ## 5. Questions for Dinis
 1. "Our little factory": which illustration do you mean? I have taken it as the studio's cells at work (lab/cells-close, lab/build-reuse); say if it is another.
 2. "Agentic cells" in the voice, or "agile cells" as in the Agile Cells film? v5 avoids the term in the voice ("small cells of agents") until you say.
-3. The platform icons: simple drawn marks of Instagram, LinkedIn and YouTube, small, at the cell's edge and on the phones. Earlier films avoided logos; v5 uses them at your word.
+3. The platform icons: each platform's standard glyph, unaltered and small (instagram.c: allowed for pointing to an account, unverified), with a not-affiliated line in the credits; simple drawn marks of Instagram, LinkedIn and YouTube, small, at the cell's edge and on the phones. Earlier films avoided logos; v5 uses them at your word.
 4. Still open from v4: keep the late-pause line (block 8); "approves" not "signs".
