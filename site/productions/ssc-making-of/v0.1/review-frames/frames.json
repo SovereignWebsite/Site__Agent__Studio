@@ -1,0 +1,239 @@
+{
+ "production": "ssc-making-of",
+ "version": "v0.1",
+ "made": "2026-11-29",
+ "how": "Player frames taken in headless Chromium (software GL) at 30%, 60% and 93% of each scene.",
+ "frames": [
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 1,
+   "t": 0.2,
+   "file": "01-thumb-1.png"
+  },
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 2,
+   "t": 0.4,
+   "file": "01-thumb-2.png"
+  },
+  {
+   "scene": "thumb",
+   "n": 1,
+   "k": 3,
+   "t": 0.6,
+   "file": "01-thumb-3.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 1,
+   "t": 3.5,
+   "file": "02-cover-1.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 2,
+   "t": 6.5,
+   "file": "02-cover-2.png"
+  },
+  {
+   "scene": "cover",
+   "n": 2,
+   "k": 3,
+   "t": 9.7,
+   "file": "02-cover-3.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 1,
+   "t": 12.7,
+   "file": "03-ask-1.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 2,
+   "t": 15,
+   "file": "03-ask-2.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 3,
+   "t": 17.6,
+   "file": "03-ask-3.png"
+  },
+  {
+   "scene": "cell",
+   "n": 4,
+   "k": 1,
+   "t": 21.9,
+   "file": "04-cell-1.png"
+  },
+  {
+   "scene": "cell",
+   "n": 4,
+   "k": 2,
+   "t": 25.6,
+   "file": "04-cell-2.png"
+  },
+  {
+   "scene": "cell",
+   "n": 4,
+   "k": 3,
+   "t": 29.8,
+   "file": "04-cell-3.png"
+  },
+  {
+   "scene": "repos",
+   "n": 5,
+   "k": 1,
+   "t": 33.4,
+   "file": "05-repos-1.png"
+  },
+  {
+   "scene": "repos",
+   "n": 5,
+   "k": 2,
+   "t": 36.1,
+   "file": "05-repos-2.png"
+  },
+  {
+   "scene": "repos",
+   "n": 5,
+   "k": 3,
+   "t": 39.1,
+   "file": "05-repos-3.png"
+  },
+  {
+   "scene": "rules",
+   "n": 6,
+   "k": 1,
+   "t": 43.1,
+   "file": "06-rules-1.png"
+  },
+  {
+   "scene": "rules",
+   "n": 6,
+   "k": 2,
+   "t": 46.6,
+   "file": "06-rules-2.png"
+  },
+  {
+   "scene": "rules",
+   "n": 6,
+   "k": 3,
+   "t": 50.4,
+   "file": "06-rules-3.png"
+  },
+  {
+   "scene": "pictures",
+   "n": 7,
+   "k": 1,
+   "t": 54.7,
+   "file": "07-pictures-1.png"
+  },
+  {
+   "scene": "pictures",
+   "n": 7,
+   "k": 2,
+   "t": 58.2,
+   "file": "07-pictures-2.png"
+  },
+  {
+   "scene": "pictures",
+   "n": 7,
+   "k": 3,
+   "t": 62.1,
+   "file": "07-pictures-3.png"
+  },
+  {
+   "scene": "sound",
+   "n": 8,
+   "k": 1,
+   "t": 67.6,
+   "file": "08-sound-1.png"
+  },
+  {
+   "scene": "sound",
+   "n": 8,
+   "k": 2,
+   "t": 72.3,
+   "file": "08-sound-2.png"
+  },
+  {
+   "scene": "sound",
+   "n": 8,
+   "k": 3,
+   "t": 77.4,
+   "file": "08-sound-3.png"
+  },
+  {
+   "scene": "rounds",
+   "n": 9,
+   "k": 1,
+   "t": 81.6,
+   "file": "09-rounds-1.png"
+  },
+  {
+   "scene": "rounds",
+   "n": 9,
+   "k": 2,
+   "t": 84.6,
+   "file": "09-rounds-2.png"
+  },
+  {
+   "scene": "rounds",
+   "n": 9,
+   "k": 3,
+   "t": 88,
+   "file": "09-rounds-3.png"
+  },
+  {
+   "scene": "yes",
+   "n": 10,
+   "k": 1,
+   "t": 91.8,
+   "file": "10-yes-1.png"
+  },
+  {
+   "scene": "yes",
+   "n": 10,
+   "k": 2,
+   "t": 94.9,
+   "file": "10-yes-2.png"
+  },
+  {
+   "scene": "yes",
+   "n": 10,
+   "k": 3,
+   "t": 98.4,
+   "file": "10-yes-3.png"
+  },
+  {
+   "scene": "credits",
+   "n": 11,
+   "k": 1,
+   "t": 100.6,
+   "file": "11-credits-1.png"
+  },
+  {
+   "scene": "credits",
+   "n": 11,
+   "k": 2,
+   "t": 102.1,
+   "file": "11-credits-2.png"
+  },
+  {
+   "scene": "credits",
+   "n": 11,
+   "k": 3,
+   "t": 103.7,
+   "file": "11-credits-3.png"
+  }
+ ]
+}
