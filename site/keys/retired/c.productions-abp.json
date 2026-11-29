@@ -1,7 +1,7 @@
 {
   "agent": "c.productions-abp@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwCVPXForMuae9ZF1jp",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:379ec575fc5a5dcf",
   "signing_fingerprint": "sha256:8e0f8503c654ea2a",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEeG70nfVXZ+vBeSh8VGvPBgxKZuX6FdZ05bIM8rslsEPbFbVdJOtx9NhijI3aGTZjlatUHZEHIMk88n9nQphEQ=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:379ec575fc5a5dcf",
     "signing_fingerprint": "sha256:8e0f8503c654ea2a"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-11-29, at hand-over: the next film lead starts in SovereignWebsite/AgileCell__Video__ABP-Explainer (Dinis Cruz, relayed by journalist@newsroom); see site/productions/abp-film/restart.md"
 }
