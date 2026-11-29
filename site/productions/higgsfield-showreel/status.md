@@ -8,6 +8,11 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 3. Batch 1: 15 briefs, briefs/SR-01.md to SR-15.md, listed in batch-1.json. Checked by higgsfield.c (02:32 UTC): SR-01 to SR-15 go into requests.json once conductor.c confirms its claim, SR-09 (fictional presenter) included after Dinis said yes, internal only, in higgsfield.c's session (relayed by higgsfield.c, queue cc07da5); when it runs, any viewing copy carries "Made by AI, not a real person" in every frame. SR-13 goes ahead, internal. All 15 queued (cc07da5). Nothing generated yet.
 4. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
 
+## Batch 1 results (29 Nov about 07:00 UTC, judged by higgsfield.c, ledger ffa452c)
+- 236.77 subscription credits over 17 requests (with T1 to T4): 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits, none usable. Detail per feature in features.json.
+- For the showreel: SR-04 icons (SVG), SR-15 our look, SR-16 against SR-02 (words), SR-03 poster, SR-11 glTF (needs a three.js check), SR-10 sprite method, plus T1 to T4. SR-09 internal only.
+- Not through the connector: Vibe Motion (SR-12), DOP (SR-07 used a Push In preset, still running), AutoSprite. SR-13 to run as the connector's Explainer workflow, internal. SR-17 added: one fair clip test from the usable T1-2 plate.
+
 ## Dinis's answers (29 Nov ~02:52 UTC, in c.productions's session, relayed by c.productions)
 - OpenRouter: "Instead of open router, don't you have all you need also via higsfield?" OPENROUTER_API_KEY is not used. The comparison runs inside Higgsfield: SR-02 (Nano Banana Pro, Google's) against SR-16 (GPT Image 2.6), both against code.
 - SR-09 fictional presenter and SR-13 Explainer: "Yes internal only." (He also told higgsfield.c yes to SR-09 in its own session.)

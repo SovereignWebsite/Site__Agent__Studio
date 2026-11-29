@@ -202,6 +202,20 @@
    "credits_estimate": "about 2",
    "depends_on": [],
    "status": "briefed"
+  },
+  {
+   "id": "SR-17",
+   "name": "A fair clip test, from a plate that worked",
+   "feature": "seedance",
+   "tool": "Seedance 2.0 or 2.5, image to video, audio off",
+   "make": "1 clip, 5 s, 16:9",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-17.md",
+   "internal": false,
+   "credits_estimate": "14 to 80",
+   "depends_on": [
+    "T1"
+   ],
+   "status": "briefed"
   }
  ]
 }
