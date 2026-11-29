@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "4d02275",
+   "date_utc": "2026-11-29 12:18",
+   "what": "productions: rebuild after rebase",
+   "detail": ""
+  },
+  {
    "commit": "200c28f",
    "date_utc": "2026-11-29 12:18",
    "what": "productions: the pipeline page, every film from brief to posted",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 06:57",
    "what": "Higgsfield showreel: web assets for the lab scenes, v0.1 scenes.json draft",
    "detail": "lab/hf-assets: web copies of the usable Higgsfield results (about 1 MB in\nall, metadata stripped), a manifest naming each vault original and its\nSHA-256, and three.js r187's GLTFLoader (MIT) pointed at our vendored\nthree. v0.1/scenes.json: nine scenes, 72 s, narration and sources; not yet\nvoiced. Scenes themselves are still being built."
-  },
-  {
-   "commit": "4cb2831",
-   "date_utc": "2026-11-29 06:53",
-   "what": "Higgsfield showreel: treatment v0.2, c.maestro's notes applied",
-   "detail": "Set frozen at batch 1; three reference frames named; clip cost given as\n14 to 18 with SR-05's 80 marked as built on a weak still; two requests\nmade twice said; text floor and safe area set for the build."
   }
  ]
 }

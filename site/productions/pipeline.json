@@ -1,44 +1,312 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 12:30 UTC",
+ "updated": "2026-11-29 12:25 UTC",
  "stages": [
-  {"id": "brief", "label": "Brief"},
-  {"id": "treatment", "label": "Treatment"},
-  {"id": "building", "label": "Building"},
-  {"id": "review", "label": "Your review"},
-  {"id": "signed", "label": "Signed"},
-  {"id": "recorded", "label": "Recorded"},
-  {"id": "posted", "label": "Posted"}
+  {
+   "id": "brief",
+   "label": "Brief"
+  },
+  {
+   "id": "treatment",
+   "label": "Treatment"
+  },
+  {
+   "id": "building",
+   "label": "Building"
+  },
+  {
+   "id": "review",
+   "label": "Your review"
+  },
+  {
+   "id": "signed",
+   "label": "Signed"
+  },
+  {
+   "id": "recorded",
+   "label": "Recorded"
+  },
+  {
+   "id": "posted",
+   "label": "Posted"
+  }
  ],
  "waiting_on_dinis": [
-  {"film": "social-posting", "ask": "Watch v0.4 (the new cover and hook) and its article; sign the exact version, then record it with Record and send.", "link": "social-posting/v0.4/"},
-  {"film": "dev-debriefs/film-01", "ask": "Watch v0.2 (voiced, subtitles) and sign the exact version (digest 138732d1...), then record it.", "link": "dev-debriefs/film-01/v0.2/"},
-  {"film": "higgsfield-showreel", "ask": "Watch v0.3. Decide whether the two internal infographic tests (SR-02, SR-16) may be shown.", "link": "higgsfield-showreel/v0.3/"},
-  {"film": null, "ask": "Start the waiting film cells in conductor.c's session: not-an-ai-video, crm-for-cells, locked-in-code (and whether one lead makes both CRM and locked-in-code).", "link": null},
-  {"film": null, "ask": "A second player (player2.js) for new films with design.c's caption and label fixes, so signed films keep their digests: yes or no.", "link": null}
+  {
+   "film": "social-posting",
+   "ask": "Watch v0.4 (the new cover and hook) and its article; sign the exact version, then record it with Record and send.",
+   "link": "social-posting/v0.4/"
+  },
+  {
+   "film": "dev-debriefs/film-01",
+   "ask": "Watch v0.2 (voiced, subtitles) and sign the exact version (digest 138732d1...), then record it.",
+   "link": "dev-debriefs/film-01/v0.2/"
+  },
+  {
+   "film": "higgsfield-showreel",
+   "ask": "Watch v0.3. Decide whether the two internal infographic tests (SR-02, SR-16) may be shown.",
+   "link": "higgsfield-showreel/v0.3/"
+  },
+  {
+   "film": null,
+   "ask": "Start the waiting film cells in conductor.c's session: not-an-ai-video, crm-for-cells, locked-in-code (and whether one lead makes both CRM and locked-in-code).",
+   "link": null
+  },
+  {
+   "film": null,
+   "ask": "A second player (player2.js) for new films with design.c's caption and label fixes, so signed films keep their digests: yes or no.",
+   "link": null
+  }
  ],
  "films": {
-  "session-refresh": {"stage": "posted", "lead": "c.productions", "cell": ["scene-smith sub-agents", "critics", "synthetic viewers"], "borrowed": ["c.maestro", "conductor.c", "accountant.c", "instagram.c"], "posts": []},
-  "agile-history": {"stage": "posted", "lead": "c.productions", "cell": ["c.productions-agile", "c.productions-render"], "borrowed": ["c.history", "higgsfield.c", "instagram.c"], "posts": []},
-  "web-summit-galaxy": {"stage": "building", "lead": "c.productions", "cell": [], "borrowed": [], "posts": [], "note": "Dormant: v0.1 predates the cover, captions and safe area."},
-  "agile-cells": {"stage": "recorded", "lead": "c.productions-cells (archived)", "cell": ["scene-smiths", "critics", "synthetic viewers"], "borrowed": ["instagram.c", "c.maestro"], "posts": [], "note": "Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (horizontal), on Dinis's yes in instagram.c's session."},
-  "build-not-run": {"stage": "posted", "lead": "c.productions-build (archived)", "cell": ["scene-smiths", "critics", "synthetic viewers"], "borrowed": ["instagram.c", "c.maestro"], "posts": [
-   {"platform": "Instagram", "cut": "vertical", "url": "https://www.instagram.com/reel/DgTpnD3Sk2v/"},
-   {"platform": "LinkedIn", "cut": "vertical", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616504534683648"},
-   {"platform": "YouTube", "cut": "vertical", "url": "https://www.youtube.com/shorts/ulYJTCO0D7w"},
-   {"platform": "YouTube (Dinis)", "cut": "vertical", "url": "https://www.youtube.com/shorts/H-YfQkvPEPY"},
-   {"platform": "LinkedIn", "cut": "horizontal", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616863110066177"},
-   {"platform": "YouTube", "cut": "horizontal", "url": "https://www.youtube.com/watch?v=m5v2SAoY-QQ"},
-   {"platform": "YouTube (Dinis)", "cut": "horizontal", "url": "https://www.youtube.com/watch?v=jpvSEokGDtw"}
-  ]},
-  "social-posting": {"stage": "review", "lead": "c.productions-social", "cell": ["scene-smiths", "critic", "synthetic viewers"], "borrowed": ["journalist@newsroom", "instagram.c", "c.maestro", "design.c"], "posts": []},
-  "dev-debriefs/film-01": {"stage": "review", "lead": "c.productions-debriefs", "cell": ["storyteller", "story writer", "scene-smiths", "critic", "synthetic viewer"], "borrowed": ["design.c", "conductor.aws.c", "c.maestro"], "posts": []},
-  "higgsfield-showreel": {"stage": "review", "lead": "c.productions-higgsfield", "cell": ["scene-smiths", "critic", "synthetic viewers"], "borrowed": ["higgsfield.c", "higgsfield.b (account B)", "c.maestro", "c.motion", "design.c"], "posts": []}
+  "session-refresh": {
+   "stage": "posted",
+   "lead": "c.productions",
+   "cell": [
+    "scene-smith sub-agents",
+    "critics",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "c.maestro",
+    "conductor.c",
+    "accountant.c",
+    "instagram.c"
+   ],
+   "posts": [
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgS6qLTBBdK/"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "vertical",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532513562468986880"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/_tfL_6lubgw"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=0i40_fgOHcg"
+    }
+   ],
+   "note": "The agent channel's YouTube Short is scheduled for 30 Nov 12:08 UTC."
+  },
+  "agile-history": {
+   "stage": "posted",
+   "lead": "c.productions",
+   "cell": [
+    "c.productions-agile",
+    "c.productions-render"
+   ],
+   "borrowed": [
+    "c.history",
+    "higgsfield.c",
+    "instagram.c"
+   ],
+   "posts": [
+    {
+     "platform": "YouTube",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=CIUig7u4pWg"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532551198063640576"
+    },
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgTW9LJBzQg/"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "vertical",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532575791360950272"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/watch?v=oDsXv1Dz4hE"
+    }
+   ]
+  },
+  "web-summit-galaxy": {
+   "stage": "building",
+   "lead": "c.productions",
+   "cell": [],
+   "borrowed": [],
+   "posts": [],
+   "note": "Dormant: v0.1 predates the cover, captions and safe area."
+  },
+  "agile-cells": {
+   "stage": "recorded",
+   "lead": "c.productions-cells (archived)",
+   "cell": [
+    "scene-smiths",
+    "critics",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "instagram.c",
+    "c.maestro"
+   ],
+   "posts": [],
+   "note": "Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (horizontal), on Dinis's yes in instagram.c's session."
+  },
+  "build-not-run": {
+   "stage": "posted",
+   "lead": "c.productions-build (archived)",
+   "cell": [
+    "scene-smiths",
+    "critics",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "instagram.c",
+    "c.maestro"
+   ],
+   "posts": [
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgTpnD3Sk2v/"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "vertical",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616504534683648"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/ulYJTCO0D7w"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/H-YfQkvPEPY"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616863110066177"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=m5v2SAoY-QQ"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=jpvSEokGDtw"
+    }
+   ]
+  },
+  "social-posting": {
+   "stage": "review",
+   "lead": "c.productions-social",
+   "cell": [
+    "scene-smiths",
+    "critic",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "journalist@newsroom",
+    "instagram.c",
+    "c.maestro",
+    "design.c"
+   ],
+   "posts": []
+  },
+  "dev-debriefs/film-01": {
+   "stage": "review",
+   "lead": "c.productions-debriefs",
+   "cell": [
+    "storyteller",
+    "story writer",
+    "scene-smiths",
+    "critic",
+    "synthetic viewer"
+   ],
+   "borrowed": [
+    "design.c",
+    "conductor.aws.c",
+    "c.maestro"
+   ],
+   "posts": []
+  },
+  "higgsfield-showreel": {
+   "stage": "review",
+   "lead": "c.productions-higgsfield",
+   "cell": [
+    "scene-smiths",
+    "critic",
+    "synthetic viewers"
+   ],
+   "borrowed": [
+    "higgsfield.c",
+    "higgsfield.b (account B)",
+    "c.maestro",
+    "c.motion",
+    "design.c"
+   ],
+   "posts": []
+  }
  },
  "upcoming": [
-  {"id": "abp-film", "title": "Agent Behaviour Policies, from one agent to hundreds (RiskMandate)", "stage": "brief", "lead": "c.productions-abp (started 29 Nov)", "brief": "abp-film/brief.md", "borrowed": ["journalist@newsroom", "c.abp", "design.c", "c.maestro"]},
-  {"id": "not-an-ai-video", "title": "You think this was made by AI. Not one frame of it was.", "stage": "brief", "lead": "waiting for Dinis's word to conductor.c", "brief": "not-an-ai-video/brief.md", "borrowed": ["journalist@newsroom", "design.c"]},
-  {"id": "crm-for-cells", "title": "A CRM to run Agile Cells", "stage": "brief", "lead": "waiting for Dinis's word to conductor.c", "brief": "crm-for-cells/brief.md", "borrowed": ["journalist@newsroom", "design.c"]},
-  {"id": "locked-in-code", "title": "Lock the workflow in code", "stage": "brief", "lead": "waiting for Dinis's word to conductor.c", "brief": "locked-in-code/brief.md", "borrowed": ["journalist@newsroom", "design.c"]}
+  {
+   "id": "abp-film",
+   "title": "Agent Behaviour Policies, from one agent to hundreds (RiskMandate)",
+   "stage": "brief",
+   "lead": "c.productions-abp (started 29 Nov)",
+   "brief": "abp-film/brief.md",
+   "borrowed": [
+    "journalist@newsroom",
+    "c.abp",
+    "design.c",
+    "c.maestro"
+   ]
+  },
+  {
+   "id": "not-an-ai-video",
+   "title": "You think this was made by AI. Not one frame of it was.",
+   "stage": "brief",
+   "lead": "waiting for Dinis's word to conductor.c",
+   "brief": "not-an-ai-video/brief.md",
+   "borrowed": [
+    "journalist@newsroom",
+    "design.c"
+   ]
+  },
+  {
+   "id": "crm-for-cells",
+   "title": "A CRM to run Agile Cells",
+   "stage": "brief",
+   "lead": "waiting for Dinis's word to conductor.c",
+   "brief": "crm-for-cells/brief.md",
+   "borrowed": [
+    "journalist@newsroom",
+    "design.c"
+   ]
+  },
+  {
+   "id": "locked-in-code",
+   "title": "Lock the workflow in code",
+   "stage": "brief",
+   "lead": "waiting for Dinis's word to conductor.c",
+   "brief": "locked-in-code/brief.md",
+   "borrowed": [
+    "journalist@newsroom",
+    "design.c"
+   ]
+  }
  ]
 }
