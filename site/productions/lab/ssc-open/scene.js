@@ -41,7 +41,7 @@ const W = {
     [['Oi Nitom:', C.ink, 600], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 400]],
     [['Sources:', C.ink, 600], [' Wikipedia · A.\u00a0Barua\u00a0(2015) · The\u00a0Sentinel\u00a0(2024) · sevensistersconservatoire.org', C.ink, 400]],
     [['A draft for review; not yet approved by the Seven Sisters Conservatoire', C.ink, 400]],
-    [['Drawn in code · Voice made by AI', C.dim, 400]],
+    [['Drawn in code · Voice made by AI', '#c3c9d6', 400]],
   ],
 };
 
@@ -52,14 +52,14 @@ const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, inv
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
-    thread: [[34, 912], [360, 760], [690, 884]], answer: [[650, 990], [330, 860], [70, 960]], threadB: [[700, 930], [540, 690], [360, 672]],
+    thread: [[34, 852], [360, 772], [690, 840]], answer: [[650, 858], [330, 806], [70, 856]], threadB: [[700, 850], [540, 690], [360, 672]],
     title: [[360, 150, 54], [360, 206, 38]], young: [360, 250, 26], date: [360, 300, 34], spons: [360, 344, 34], strW: 404, gw: [360, 672], place: [360, 744, 34],
     arc: { x0: 92, x1: 628, y: 548, lift: 92 },
     kick: [360, 560, 26], addr: [[360, 616], [360, 672], 46, 640], roles: [[360, 796], null, 26, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
-    thread: [[70, 548], [640, 408], [1210, 536]], answer: [[1100, 600], [700, 500], [230, 580]], threadB: [[1220, 560], [960, 446], [640, 430]],
+    thread: [[70, 472], [640, 410], [1210, 466]], answer: [[1100, 476], [700, 444], [230, 470]], threadB: [[1220, 474], [960, 440], [640, 430]],
     title: [[640, 84, 46], null], young: [640, 124, 26], date: [640, 168, 32], spons: [640, 208, 32], strW: 252, gw: [640, 430], place: [640, 484, 32],
     arc: { x0: 250, x1: 1030, y: 352, lift: 66 },
     kick: [640, 290, 26], addr: [[640, 346], null, 50, 1120], roles: [[640, 446], null, 26, 1120],
@@ -281,7 +281,7 @@ export async function create({ canvas, THREE, reduced }) {
     show(O.young, ...P(L.young), sstep((t - 7.0) / 0.6) * wOut, 10);
     show(O.date, ...P(L.date), sstep((t - 7.3) / 0.6) * wOut, 10);
     show(O.spons, ...P(L.spons), sstep((t - 7.8) / 0.5) * wOut, 8);
-    show(O.place, ...P(L.place), sstep((t - 7.6) / 0.6) * wOut, 8);
+    show(O.place, ...P(L.place), sstep((t - 10.9) / 0.6) * wOut, 8); // only once both threads have met at the point
     const iOut = 1 - sstep((t - 23.6) / 0.5);
     show(O.kick, ...P(L.kick), sstep((t - 16.8) / 0.6) * iOut, 8);
     O.addr.forEach((m, i) => show(m, ...P(L.addr[i]), sstep((t - 17.0 - i * 0.2) / 0.7) * iOut, 10));
@@ -290,7 +290,7 @@ export async function create({ canvas, THREE, reduced }) {
     const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
     const total = heights.reduce((q, v) => q + v, 0) + L.cred.gap * (O.cred.length - 1);
     if (port) cy = (L.H * 0.5 - total / 2 - 130) * sy;
-    O.cred.forEach((m, i) => { show(m, w / 2, cy + heights[i] / 2, sstep((t - 24.4 - i * 0.45) / 0.8), 12); cy += (heights[i] + L.cred.gap) * sy; });
+    O.cred.forEach((m, i) => { show(m, w / 2, cy + heights[i] / 2, sstep((t - 24.2 - i * 0.12) / 0.5), 12); cy += (heights[i] + L.cred.gap) * sy; });
     const boxes = allWords(O).filter((m) => m.visible).map((m) => [m.position.x, -m.position.y, m.userData.tw + 16, m.userData.h * 0.5 + 12, m.material.opacity]);
     const clear = (x, y) => { let k = 1; for (const [bx, by, hw, hh, a] of boxes) if (Math.abs(x - bx) < hw && Math.abs(y - by) < hh) k *= 1 - a; return k; };
 

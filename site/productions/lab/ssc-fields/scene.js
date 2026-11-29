@@ -54,8 +54,8 @@ const furrowZ = (j) => FIELD.z0 + (j + 0.5) * FIELD.sp;
 
 // ---- cameras: [time, x, y, z, tx, ty, tz] keys per orientation ----
 const CAM = {
-  port: { fov: 54, keys: [[0, -74, 9, 22, -20, -1.2, -66], [9.4, -70, 8.5, 12, -16, -1.7, -76], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
-  land: { fov: 38, keys: [[0, -76, 7, 24, -26, 0.2, -66], [9.4, -72, 6.8, 14, -22, 0, -76], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
+  port: { fov: 54, keys: [[0, -74, 9, 22, -20, -1.2, -66], [9.4, -72, 8.8, 17, -18, -1.4, -71], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
+  land: { fov: 38, keys: [[0, -76, 7, 24, -26, 0.2, -66], [9.4, -74, 6.9, 19, -24, 0.1, -71], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
 };
 const camAt = (o, t) => {
   const k = CAM[o].keys; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
@@ -194,7 +194,7 @@ export async function create({ canvas, THREE, reduced }) {
   // placed by where they fall on the vertical frame at 5 s (the narrower view), then put on solid ground
   { const c = camAt('port', 5); probe.fov = CAM.port.fov; probe.aspect = 720 / 1280; probe.updateProjectionMatrix();
     probe.position.set(c[0], c[1], c[2]); probe.lookAt(c[3], c[4], c[5]); probe.updateMatrixWorld();
-    for (const [sx, sy] of [[0.12, 0.665], [0.38, 0.575], [0.66, 0.655], [0.9, 0.585]]) {
+    for (const [sx, sy] of [[0.12, 0.625], [0.38, 0.56], [0.66, 0.615], [0.9, 0.57]]) {
       v3.set(sx * 2 - 1, 1 - sy * 2, 0.5).unproject(probe).sub(probe.position).normalize();
       const k = (0.6 - probe.position.y) / v3.y; let x = probe.position.x + v3.x * k; const z = probe.position.z + v3.z * k;
       const dr = x - riverX(z), half = riverW(z) / 2 + 4; if (Math.abs(dr) < half) x = riverX(z) + Math.sign(dr || 1) * half;

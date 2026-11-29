@@ -32,6 +32,9 @@ const WORDS = {
 const SHOW = { title: [0.5, 9.1], folk: [2.3, 9.1], ramayana: [5.4, 9.1], mul: [9.7, 17.1], bena: [12.4, 17.1], dowari: [18.0, 26], pails: [20.5, 26], khol: [23.0, 26] };
 const T = { dolly: [9, 11.2], irisIn: [10.7, 11.7], bowIn: 11.9, bowOff: 15.6, irisOut: [16.1, 17.0], dowari: 17.4, pails: 20.1, drums: 22.4, still: 24.6 };
 
+// Line sizes are font sizes in canvas pixels at 720 wide (portrait) or 720 high (landscape). A capital in Inter is about
+// 0.73 of the font size, so 36 px type gives 26 px capitals, which is what design asked the lines to measure.
+const LINE_PX = 36;
 const PAPER = '#f3ead8', SECOND = '#9aa3b8';
 const KHOL = [0.722, 0.510, 0.227], AMBER = [0.949, 0.706, 0.353], SILVER = [0.788, 0.827, 0.851], ROSE = [0.949, 0.627, 0.482], INKW = [0.953, 0.918, 0.847];
 const FONT = '"SSC Inter", Inter, system-ui, sans-serif';
@@ -55,9 +58,9 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // Design layouts, in pixels. Portrait keeps words below the top 8% and everything key above the bottom 26%;
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
-  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
+  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.0], text: { x: 360, align: 'c', y: [140, 200, 244, 300] }, lab: { y: [140, 200, 260] },
     str: { A: [168, 770], B: [580, 340], amp: 62 }, troupeK: 1.0 },
-  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
+  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.12, 0.0], text: { x: 70, align: 'l', y: [96, 154, 198, 252] }, lab: { y: [96, 156, 216] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
 
@@ -224,11 +227,12 @@ export async function create({ canvas, THREE, reduced }) {
       runs.forEach(([s, wt, colr], i) => { g.font = fs[i]; g.fillStyle = colr; g.fillText(s, x, h / 2 + px * 0.06 * S); g.fillText(s, x, h / 2 + px * 0.06 * S); x += ws[i]; });
     }), transparent: true, depthTest: false, depthWrite: false })));
     m.frustumCulled = false; m.renderOrder = 6; over.add(m); m.userData = { w: cw / S, h: ch / S, pad: padX / S }; return m; };
-  const label = ([a, b], px = 26) => words([[a, 600, PAPER], [b, 400, SECOND]], px, true);
+  const label = ([a, b], px = LINE_PX) => words([[a, 600, PAPER], [b, 400, SECOND]], px, true);
   const TXT = {
     title: words([[WORDS.title, 600, PAPER]], 44),
-    folk: words([[WORDS.folk, 400, SECOND]], 26),
-    ramayana: words([[WORDS.ramayana[0], 600, PAPER], [WORDS.ramayana[1], 400, PAPER]], 28),
+    // the community line wraps after 'the' so it fits 720 wide at this size
+    folk: words([[WORDS.folk.slice(0, 19), 400, SECOND]], LINE_PX), folk2: words([[WORDS.folk.slice(20), 400, SECOND]], LINE_PX),
+    ramayana: words([[WORDS.ramayana[0], 600, PAPER], [WORDS.ramayana[1], 400, PAPER]], LINE_PX),
     mul: label(WORDS.mul), bena: label(WORDS.bena), dowari: label(WORDS.dowari), pails: label(WORDS.pails), khol: label(WORDS.khol),
   };
   // small marks before the troupe labels, in each role's own light
@@ -366,7 +370,8 @@ export async function create({ canvas, THREE, reduced }) {
     const tx = L.text.x, al = L.text.align, rise = (key) => 10 * (1 - s5((t - SHOW[key][0]) / 0.7));
     place(TXT.title, tx, L.text.y[0] + rise('title'), op('title'), al);
     place(TXT.folk, tx, L.text.y[1] + rise('folk'), op('folk'), al);
-    place(TXT.ramayana, tx, L.text.y[2] + rise('ramayana'), op('ramayana'), al);
+    place(TXT.folk2, tx, L.text.y[2] + rise('folk'), op('folk'), al);
+    place(TXT.ramayana, tx, L.text.y[3] + rise('ramayana'), op('ramayana'), al);
     // labels: the troupe labels take a small mark of their light; in portrait they sit centred, in landscape left
     const labs = [['mul', 0], ['bena', 1], ['dowari', 0], ['pails', 1], ['khol', 2]];
     for (const [key, row] of labs) { const m = TXT[key], a = op(key), y = L.lab.y[row] + rise(key), dm = DOTS[key];
