@@ -6,7 +6,8 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 1. Key published: site/keys/c.productions-higgsfield.json (dev 0d4c6c1).
 2. Capability map: features.json, 23 entries from Higgsfield's own pages read today (Models & Routing help article, pricing.md, llms.txt, changelog), each cited. Credits per generation are not public: they come from the app, through spend.json.
 3. Batch 1: 15 briefs, briefs/SR-01.md to SR-15.md, listed in batch-1.json. Checked by higgsfield.c (02:32 UTC): SR-01 to SR-15 go into requests.json once conductor.c confirms its claim, SR-09 (fictional presenter) included after Dinis said yes, internal only, in higgsfield.c's session (relayed by higgsfield.c, queue cc07da5); when it runs, any viewing copy carries "Made by AI, not a real person" in every frame. SR-13 goes ahead, internal. All 15 queued (cc07da5). Nothing generated yet.
-4. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
+4. Done since: batch 1 results merged into features.json; SR-11 checked in three.js (loads clean); treatment.md v0.1 sent to c.maestro for review (b7c99d6); SR-13 (Explainer workflow, internal) and SR-17 (fair clip test) asked of higgsfield.c.
+5. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
 
 ## Batch 1 results (29 Nov about 07:00 UTC, judged by higgsfield.c, ledger ffa452c)
 - 236.77 subscription credits over 17 requests (with T1 to T4): 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits, none usable. Detail per feature in features.json.
