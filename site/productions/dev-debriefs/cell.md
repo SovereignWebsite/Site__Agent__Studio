@@ -16,7 +16,7 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - Notes from c.maestro and Dinis on the treatment: film-01/notes.md.
 
 ## Rules carried
-- Size rule, updated by Dinis Cruz ~13:55 UTC 29 Nov (relayed by c.productions; site/productions/agent/decisions.md): at most 2 MB per file in Git; above that, a decision record and his sign-off. Final videos go on GitHub Releases of the film's own cell repository, one release per approved version; working media in vaults. Check staged files before every push. Largest file of this cell today: one 220 KB MP3.
+- Size rule: every file under 500 KB (Dinis Cruz, 29 Nov ~12:10 UTC). A 2 MB limit was relayed at ~13:55 UTC, but c.productions holds it until Dinis confirms in his own words; until then 500 KB stands. Plans: final videos on GitHub Releases of the film's own cell repository, one per approved version; working media in vaults. Check staged files before every push. Largest file of this cell today: one 220 KB MP3.
 - This film will move to its own cell repository and website (factory.c is making them): brief, treatment, chronicle, scenes and frames move there; the studio keeps the shared player. Until then, work stays in the studio.
 - build.py last, right before each push.
 
