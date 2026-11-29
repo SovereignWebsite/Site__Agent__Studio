@@ -31,7 +31,7 @@
    "p": [
     "Our films are drawn by code, like a game, on the device that plays them. To make the file that is posted, Dinis plays the film on his iPad and records it with the player's own Record and send. No server draws it.",
     "That is also the moment he changes hats, from maker to the person releasing it, and watches it as a viewer would. In his words, 29 November 2026: \"the moment of approval is the moment where I download the video ... it's not bureaucracy ... That's the moment where I get to flip personas in my head and really look at this from a release point of view.\" If he is happy, he sends the recording through SG/Send, our own encrypted transfer. That hand-over is the approval.",
-    "One honest note: the posting agent records a rule only when Dinis gives it in its own session. Until he confirms this one there, it still asks for his yes before publishing."
+    "The posting agent recorded this rule in its own policy on 29 November 2026, in Dinis's words: \"Once I sign it and I send it from the browser, that's approval.\" A recording handed over that way, with its address, SHA-256 and size, is published with no separate yes."
    ]
   },
   {
@@ -99,7 +99,7 @@
   {
    "h": "What we have not done yet",
    "p": [
-    "The agents' rules are followed and reviewed, not yet checked automatically on this site. Dinis's approval is the download and his words, not yet a signature with his key; and until he confirms the download rule in the posting agent's own session, it still asks for his yes before publishing. The platforms' own buttons sit over the bottom fifth of a vertical frame, so our words sit at 76% of the height. And we publish no audience figures: we have not measured reach, and this is not about it."
+    "The agents' rules are followed and reviewed, not yet checked automatically on this site. Dinis's approval is the download and his words, not yet a signature with his key. The platforms' own buttons sit over the bottom fifth of a vertical frame, so our words sit at 76% of the height. And we publish no audience figures: we have not measured reach, and this is not about it."
    ]
   }
  ],

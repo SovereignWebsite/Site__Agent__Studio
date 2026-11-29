@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5ce51cc",
+   "date_utc": "2026-11-29 16:21",
+   "what": "pipeline: Agile Cells posted (vertical), the refused uploads noted",
+   "detail": ""
+  },
+  {
    "commit": "963f083",
    "date_utc": "2026-11-29 14:29",
    "what": "Higgsfield showreel: status, 500 KB holds until Dinis confirms 2 MB",
@@ -355,12 +361,6 @@
    "commit": "427f139",
    "date_utc": "2026-11-29 12:27",
    "what": "newsreel: script v0.1.1, EuroHPC wording agreed with the journalist",
-   "detail": ""
-  },
-  {
-   "commit": "f0d6354",
-   "date_utc": "2026-11-29 12:26",
-   "what": "newsreel: brief v0.2 and storyboards v0.2 from the journalist's round 1; first script; PrompTugal description draft",
    "detail": ""
   }
  ]
