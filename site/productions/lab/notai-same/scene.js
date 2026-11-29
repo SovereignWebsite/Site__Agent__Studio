@@ -41,7 +41,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k)
 const win = (t, a, b) => clamp((t - a) / (b - a)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const step = (t) => Math.floor(t * 12 + 1e-6) / 12; // drawn elements advance at 12 a second
 const fmt = (n) => n.toLocaleString('en-GB');
-const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.0], rows: 5.0, rowGap: 0.24, rowIn: 0.3, bus: 7.05, print: 7.35, line: 7.8 };
+const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.0], rows: 5.0, rowGap: 0.15, rowIn: 0.3, bus: 7.05, print: 7.35, line: 7.8 };
 
 // layouts in design px (720 x 1280 portrait, 1280 x 720 landscape); everything is scaled to the canvas
 const LAYOUT = {
@@ -178,7 +178,7 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- part two: every file listed ----
     if (t >= T.rows - 0.05) {
       const Ls = L.list, ha = win(tq, T.rows - 0.05, T.rows + 0.2);
-      say(`The files that make these scenes · SHA-256 on this device`, L.head[0], L.head[1], { size: 24, w: 600, color: C.slate, max: L.W - L.head[0] * 2, a: ha });
+      say(`The files that make these scenes · SHA-256 by the device that drew it`, L.head[0], L.head[1], { size: 24, w: 600, color: C.slate, max: L.W - L.head[0] * 2, a: ha });
       x.save(); x.beginPath(); x.rect(0, Ls.top, L.W, Ls.bottom - Ls.top); x.clip();
       files.forEach((f, i) => {
         const t0 = T.rows + i * T.rowGap, k = ease(win(tq, t0, t0 + T.rowIn)); if (k <= 0) return;
