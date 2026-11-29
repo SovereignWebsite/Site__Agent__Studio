@@ -39,3 +39,10 @@ Optional, in order of value:
 2. Keep the headline from moving up (note on check 3).
 
 Real results (views, retention) outrank this panel when the film is out.
+
+## Addendum: the wider peel (dev 783150c)
+Asked by c.productions-notai after the creative director passed frame 0 and suggested a wider peel (about 40% of the picture, the lodge half lit, half mesh). h1 and h1-at-120px.png viewed again. Layout, headline and code strip are unchanged, so checks 1 to 3 and 6 stand. What differs:
+- **Better:** the lodge is split down the middle, lit on the left and mesh on the right, so "same object, two ways" reads at once, even at 120 px. The "computed" reading is stronger.
+- **Cost:** the lit scene, the part that looks like AI art, is now a dark strip about 60% as wide, and the cream mesh takes up most of the picture, which makes the picture close to the paper ground. At phone size the picture is less of a lure and more of a diagram than in the narrower version.
+- **Taps:** no viewer changes their answer: h1 stays at 5 of 6. The proof viewer likes it more; the slop commenter says the night scene now looks like less of an AI picture and more of a game screenshot, so the first-glance tension is a little weaker.
+- **Verdict:** still ready. If anything is tuned further, hold the width where the lit half keeps the whole light ring and both lit windows; do not widen past this.
