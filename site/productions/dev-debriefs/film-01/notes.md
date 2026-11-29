@@ -36,3 +36,12 @@ Critic: so what 1, one story 2, best line first 1, picture of the idea 2, one vi
 Viewer (sceptical backend developer): says the film back correctly; would stop around the SigV4 stamps (about 25 s); remembers the coral 501 bar with "twin → AWS: 0 calls"; would share with a security-minded colleague once voiced and the live/twin split is consistent.
 
 **Planned for v0.2, in one round with c.maestro's and Dinis's notes (to stay lean):** the text floor in every block (fewer, larger labels; code cut to three lines in close-up only); the door scene's box titled as a sample or including STS and S3; the SigV4 beat shorter and bigger (stamps only, no wide row); beat 1's payoff held, beat 6 from a new angle; the voice when Dinis answers.
+
+## Round 5: c.maestro on v0.1 (session_01Kw9UwFDsi8PmWGkdb1cMWG, 29 Nov ~04:30 UTC; agreed with round 4, frames not viewed)
+1. All scenes: the text floor first; drop words, do not shrink.
+2. Door scene: STS and S3 among the live doors in the sample box.
+3. SigV4 beat: one stamp per second, then the seal; say once in plain words what it proves ("this request came from these credentials and was not changed").
+4. Twin beat: "the same code runs against both" (already in v0.4); "synthetic data" whenever the twin shows.
+5. Plan beat: the trust-policy example, said as such; stacks go through a change set.
+6. Captions while silent: at most two lines, above the 80% line.
+c.maestro reviews the v0.2 door and SigV4 frames only. All six go into v0.2 with Dinis's notes.
