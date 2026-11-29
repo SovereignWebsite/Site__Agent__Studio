@@ -295,6 +295,11 @@
    "id": "newsreel-overnight",
    "title": "Newsreel: overnight (mock-up 3)",
    "beat": "Setting C, the teletext room: a personal overnight brief from public files only, 140 commits in the night and 8 decisions that wait on the owner, every page with its source."
+  },
+  {
+   "id": "hf5-cover",
+   "title": "Higgsfield: the cover",
+   "beat": "The payoff at t = 0: the verdict over one usable still and one failed clip (design.c spec via creative-director)."
   }
  ]
 }
