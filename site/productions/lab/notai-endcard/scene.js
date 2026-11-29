@@ -17,7 +17,6 @@ export const meta = {
 const NAVY = '#0f1e3d', WHITE = '#ffffff', AMBER = '#ffc857', SOFT = 'rgba(255,255,255,0.75)';
 const LINE = [['Not', true], [' one frame', false]], LINE2 = 'is an AI image.';
 const SOURCE = ['Sources: studio.agents.sovereignweb.site/', 'productions/not-an-ai-video'];
-const DISCLOSE = 'Voice made by AI · drawn by code';
 
 export async function create({ canvas }) {
   const x = canvas.getContext('2d');
@@ -37,7 +36,7 @@ export async function create({ canvas }) {
     y += 80 * s + 27 * s + 43 * s;
     x.font = `400 ${small}px ${FONT}`; x.fillStyle = SOFT;
     for (const l of SOURCE) { x.fillText(l, cx, y); y += small * 1.35; }
-    y += 11 * s; x.fillText(DISCLOSE, cx, y);
+    // the AI disclosure is the player's label, on every frame including this one: not repeated here (creative director, 29 Nov)
   }
   return { render, dispose() {} };
 }
