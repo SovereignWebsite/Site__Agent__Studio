@@ -1,6 +1,6 @@
-# Treatment v6: How we publish
+# Treatment v6.1: How we publish
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v6 applies Dinis Cruz's answers on v5.2 (direction.md section 8): **Agile Cells** is the word; the film is **an agile sprint** and maps onto **the four values of the Agile Manifesto**; **agent behaviour policies keep every agent in its lane**; the moment of approval is **the download**, sent through **SG/Send**, after which Buffer posts **now or on a schedule**; the late pause is cut. v5.2 was signed off by the journalist, instagram.c and c.maestro (notes.md); v6 goes back to them for one round. Nothing is built yet.
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v6 applies Dinis Cruz's answers on v5.2 (direction.md section 8): **Agile Cells** is the word; the film is **an agile sprint** and maps onto **the four values of the Agile Manifesto**; **agent behaviour policies keep every agent in its lane**; the moment of approval is **the download**, sent through **SG/Send**, after which Buffer posts **now or on a schedule**; the late pause is cut. v5.2 was signed off by the journalist, instagram.c and c.maestro (notes.md); v6 went back to them for one round; v6.1 applies the journalist's notes (notes.md). Nothing is built yet.
 
 ## 1. The line and the shape
 
@@ -16,13 +16,13 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v6 app
 |---|---|---|---|
 | 1 | The factory | 0 to 7 | the studio's Agile Cells at work |
 | 2 | One cell, one sprint | 7 to 12 | the camera finds the publishing cell; three small platform marks at its edge |
-| 3 | Lanes | 12 to 23 | the team gathers; each agent gets a lane from the agent behaviour policies; a step outside the lane is refused |
-| 4 | Drawn on the iPad | 23 to 29 | the film drawn by Dinis's iPad, no server |
-| 5 | The release | 29 to 39 | Dinis switches from maker to release, downloads it, sends it through SG/Send: the approval |
-| 6 | Checked and sealed | 39 to 45 | the producer agent checks it, vaults it with its hash |
-| 7 | Four channels | 45 to 56 | the posting agent's gate, then a paid Buffer plan fans out to four channels, now or on a schedule |
-| 8 | Every step a file | 56 to 60 | the links come back: film, file, hash, post |
-| 9 | The four values | 60 to 77 | this film's own sprint, mapped onto the four values |
+| 3 | Lanes | 12 to 22 | the team gathers; each agent gets a lane from the agent behaviour policies; a step outside the lane is refused |
+| 4 | Drawn on the iPad | 22 to 28 | the film drawn by Dinis's iPad, no server |
+| 5 | The release | 28 to 38 | Dinis switches from maker to release, downloads it, sends it through SG/Send: the approval |
+| 6 | Checked and sealed | 38 to 44 | the producer agent checks it, vaults it with its hash |
+| 7 | Four channels | 44 to 55 | the posting agent's gate, then a paid Buffer plan fans out to four channels, now or on a schedule |
+| 8 | Every step a file | 55 to 59 | the links come back: film, file, hash, post |
+| 9 | The four values | 59 to 77 | this film's own sprint, mapped onto the four values |
 | 10 | The line | 77 to 85 | pull back to the factory |
 
 ## 2. The script
@@ -62,7 +62,7 @@ ON SCREEN
 ```
 
 ```
-BLOCK 3 · "Lanes" · 11 s
+BLOCK 3 · "Lanes" · 10 s
 
 VOICE
     Some agents are new for the sprint. Some come from other projects,
@@ -105,7 +105,8 @@ SOURCES
 BLOCK 5 · "The release" · 10 s
 
 VOICE
-    Then he switches from maker to release, and watches it as a viewer.
+    Then he changes hats, from maker to the person releasing it,
+    and watches it as a viewer would.
     If he is happy, he downloads it and sends it through SG/Send,
     our own encrypted transfer. That download is the approval.
 
@@ -181,32 +182,37 @@ SOURCES
 ```
 
 ```
-BLOCK 9 · "The four values" · 17 s
+BLOCK 9 · "The four values" · 18 s
 
 VOICE
-    This film was one sprint, and it kept the four values.
-    People and interactions: agents talking, each in its lane.
-    A working film over documents: frames of every block, every round.
-    Collaboration over contracts: Dinis in the loop, round after round.
-    Responding to change: he changed the whole story at version five,
-    and the cell rewrote it within the hour.
+    This film was one sprint, and the four values of the Agile Manifesto
+    are in it. Individuals and interactions over processes and tools:
+    the files serve the conversation, they do not replace it.
+    Working software over documents: once the brief was signed off,
+    every round reviewed the film itself. The customer in the room,
+    every round. And responding to change: at version five, Dinis changed
+    the whole story, and the cell rewrote it in minutes.
 
 PICTURE
     The four warm lights of the values (as in the Agile Cells film) hang
-    above the table and light one by one as the voice names them. Under
-    each, the cell does it: lights passing notes; strips of frames fanning
+    above the table and light one by one as the voice names them. Each
+    value is a trade: beside it, what was given up dims (a stack of
+    documents fades as the frames light). Under each, the cell does it: lights passing notes; strips of frames fanning
     out to reviewers and notes flying back; the amber light leaning into a
     block; a whole storyboard folding and re-forming as a new one. Beside
     the table, one light keeps writing on a long scroll: the chronicle.
 
 ON SCREEN
-    individuals and interactions · working film · collaboration ·
-    responding to change
+    the Agile Manifesto (2001)
+    small print: individuals and interactions over processes and tools ·
+    working software over comprehensive documentation · customer
+    collaboration over contract negotiation · responding to change over
+    following a plan
 
 SOURCES
     The Agile Manifesto (agilemanifesto.org, 2001); process.md and the git
     history of treatment.md (v4 at 01:09, Dinis's new direction, v5 at
-    01:20, 29 Nov 2026). Honesty rule: before Dinis approves, the voice
+    01:20, 29 Nov 2026: eleven minutes). Honesty rule: before Dinis approves, the voice
     names only what really happened in this sprint.
 
 REUSE
@@ -230,7 +236,7 @@ ON SCREEN
     small print: not affiliated with or endorsed by Instagram, LinkedIn or YouTube
 ```
 
-Narration: about 230 words, about 85 s.
+Narration: about 235 words, about 85 s.
 
 ## 3. The storyboard, in text pictures (vertical, safe area on)
 

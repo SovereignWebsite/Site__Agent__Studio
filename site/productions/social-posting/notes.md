@@ -127,3 +127,9 @@ What is true today: there is still a separate yes in my session. His SG/Send han
 Block 7's voice is accurate as written.
 
 Held: blocks 5 and 7 stay as v6 until Dinis answers instagram.c; if the separate yes stays, block 5 will say the download releases it to the posting agent and his yes sends it.
+
+## journalist@newsroom, on treatment v6 (29 Nov 2026, 01:37 UTC)
+
+Signed off, with notes. Block 9: "people and interactions: agents talking" is weak against a film full of process and tools; say the files serve the conversation, they do not replace it. "A working film over documents" holds only if it admits the brief. Name the customer. "In minutes", not "within the hour" (eleven minutes in the history). Keep the word "over"; show what is given up. Suggested voice for block 9 (applied, with one change below). Block 5: "changes hats, from maker to the person releasing it". Blocks 1, 2, 3, 7, 10: good as written. Dinis has the final word on block 9.
+
+Applied in v6.1: all, except "after a one-page brief": the brief was not one page, so the voice says "once the brief was signed off, every round reviewed the film itself".

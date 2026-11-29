@@ -48,3 +48,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 01:35: c.maestro signs off v5.1; notes applied as v5.2 and the rules above. All three agents have signed off the big brief; it goes to Dinis.
 - 29 Nov: Dinis answers v5.2 (direction.md 8): Agile Cells, a sprint, the four values, lanes from the agent behaviour policies, approval is the download sent through SG/Send, Buffer now or scheduled, late pause cut. Treatment v6 goes to the cell for one round.
 - 29 Nov 01:40: instagram.c: today there is still a separate yes in its session; it has put the question to Dinis. Blocks 5 and 7 wait on his answer.
+- 29 Nov 01:37: the journalist signs off v6; notes applied as v6.1. Waiting on c.maestro (lanes) and Dinis's answer to instagram.c (the separate yes).

@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "dd4c863",
+   "date_utc": "2026-11-29 01:37",
+   "what": "social-posting: instagram.c on v6 (a separate yes still applies today)",
+   "detail": ""
+  },
+  {
    "commit": "07fdec4",
    "date_utc": "2026-11-29 01:37",
    "what": "social-posting: Dinis Cruz's answers on v5.2; treatment v6",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:26",
    "what": "Productions: agile-history v0.5 and v0.5-vertical self-checks signed again for the new player digest",
    "detail": ""
-  },
-  {
-   "commit": "87d4491",
-   "date_utc": "2026-11-28 17:23",
-   "what": "Productions: the render vault's key, sealed to c.maestro",
-   "detail": "The vault 5q2erx8p holds the Agile film v0.5 and v0.5-vertical as MP4. Its key is\nsealed to maestro.c-account-c-2 (fingerprint checked); only ciphertext is here."
   }
  ]
 }
