@@ -14,7 +14,7 @@ Voice: Dinis Cruz, 29 Nov ~11:00 UTC, in c.productions' session: "C Productions 
 
 **Audience.** People who already run agents: CISOs, heads of engineering, governance and audit leads, founders, the people who run teams of agents. They know the risk. The film does not argue the problem; it shows the answer.
 
-**Length.** 2 min 39 s horizontal (ceiling 4 min). Vertical cut-down of chapters 1 to 3, about 75 s (ceiling 90 s), after the horizontal is approved.
+**Length.** 2 min 42 s horizontal (ceiling 4 min). Vertical cut-down of chapters 1 to 3, about 75 s (ceiling 90 s), after the horizontal is approved.
 
 **The four words.** Each is said once, each with one picture, and each picture keeps its colour for the rest of the film:
 
@@ -31,10 +31,10 @@ The **ring** round an agent means one thing only: a written policy. A small **ho
 |---|---|---|---|
 | 1 | The constellation | 20 | 0:20 |
 | 2 | One agent, and everything it can reach | 28 | 0:48 |
-| 3 | The barrier | 31 | 1:19 |
-| 4 | The policy itself | 9 | 1:28 |
-| 5 | From one agent to a cell | 41 | 2:09 |
-| 6 | From cells to the ecosystem | 30 | 2:39 |
+| 3 | The barrier | 34 | 1:22 |
+| 4 | The policy itself | 9 | 1:31 |
+| 5 | From one agent to a cell | 41 | 2:12 |
+| 6 | From cells to the ecosystem | 30 | 2:42 |
 
 Every frame carries the label "Voice made by AI · an illustration, not the live Galaxy". Every number on screen carries its source line. Colours and shapes follow design.md; the text sketches in section 3 fix only what is where, and where they differ from design.md, design.md wins.
 
@@ -140,7 +140,7 @@ SOURCES
     The brief (over-enthusiastic agents, Dinis Cruz, 29 Nov 2026). No incident is claimed.
 ```
 
-### CHAPTER 3 · The barrier · 31 s
+### CHAPTER 3 · The barrier · 34 s
 
 ```
 BEAT 3.1 · "Three ways to stop it" · 9 s
@@ -186,20 +186,30 @@ SOURCES
     newsroom.sgit.ai, "An agent that may only chat" (23 Oct 2026): RM-CHAT-ONLY,
     12 of 12 to 3 of 12, nine breaches; with the hook 12 of 12, five attempts blocked.
 
-BEAT 3.3 · "The sentence" · 8 s
+BEAT 3.3 · "The sentence" · 11 s
 
 VOICE
     A control bounds a grant only if it is enforced
     by something the grant does not include.
+    A hook is a guardrail and a record. The hard boundary
+    is what the agent was never given.
     A rule the agent can switch off is not a control.
 
 PICTURE
     The left line, inside the ring, is gone. The hook on the right stays,
-    drawn outside the ring: outside the grant. The sentence sits on screen
-    word for word; the voice ends the chapter on the plain version.
+    drawn outside the ring, but thin: a guardrail, not a wall. Then the
+    strongest form: the NEVER GIVEN tile's ghost, and beyond the ring the
+    hard boundaries as solid shapes: a separate account with no
+    connectors, branch protection, a signed-commit check. The sentence
+    sits on screen word for word; the voice ends the chapter on the
+    plain version.
 
 SOURCES
     newsroom.sgit.ai, "A briefing for the WestCap CISO Summit" (20 Oct 2026).
+    sovereignwebsite.ai/abp/ (the starter kit): "The hook is a guardrail
+    and an audit log, not a security boundary"; "The hard boundaries come
+    first: a separate Claude account for the agents with no connectors,
+    repository permissions, branch protection, and a signed-commit check."
 ```
 
 ### CHAPTER 4 · The policy itself · 9 s
@@ -439,6 +449,8 @@ Chapters 1 to 3, about 75 s: 1.1 (shortened), 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, end 
 
 ## 7. Open questions for notes
 
+7. Where it goes. Dinis Cruz, 29 Nov 2026, in this session: "this video should go on this page once finished", of sovereignwebsite.ai/abp/ (the Agent Behaviour Policy starter kit), as well as riskmandate.ai. That page is Sovereign Website's and static (no scripts), so it would carry the recorded video file, not the WebGL player. Open: one film for both pages, or a second end card for the kit page ("Download the kit" instead of "Get a policy at riskmandate.ai")? Placing it there is outside this cell's paths and goes through conductor.c, after Dinis approves the exact version.
+
 6. Beat 6.3: the brief's "We can. This is how." stays (the journalist: the line people will remember); c.maestro asked for it to be bounded, so the line before it now says "the checks that matter, enforced; the rest, reviewed". Dinis to say if "We can" still claims too much.
 
 Answered by the journalist (29 Nov): keep both numbers with their scopes (done in 1.1 and 1.2); the small print is good; a real named example policy for chapter 2; marks only in 6.2 unless a dated count exists. Still Dinis's to decide:
@@ -464,3 +476,8 @@ Answered by the journalist (29 Nov): keep both numbers with their scopes (done i
 - Across accounts, a page in a shared repository, never an arc; arcs in the Galaxy are commits that name another agent, as it counted them.
 - One new lab/abp-cell instead of restyling four scenes; abp-rings needed from 1.2.
 - Not taken: "some repositories refuse commits not signed by an active key" (5.3), until there is a public source for it.
+
+## 10. What changed from v0.3 (sovereignwebsite.ai/abp/, 29 Nov)
+
+- 3.3: the hook is drawn as a guardrail and a record, not a wall, in the starter kit's own words; the hard boundaries (a separate account with no connectors, branch protection, a signed-commit check) are shown as the strongest barrier. 3 s longer: 2:42 in all.
+- Section 7 item 7: the film also goes on sovereignwebsite.ai/abp/.
