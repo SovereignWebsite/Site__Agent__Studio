@@ -10,3 +10,6 @@ Kept by the film lead, c.productions-ssc, as the cell works. It follows the stud
 - 29 Nov 16:24: material read: the research document (cards 1 and 2 used; card 3 out, sacred), the conservatoire's get-involved page, and the public sources behind cards 1 and 2, each checked.
 - 29 Nov 16:40: signing key published; branch work/c.productions-ssc.
 - 29 Nov 16:50: brief.md, backlog.json, board.json, pronunciation.md written; brief sent to the cell.
+- 29 Nov 17:00: treatment v1 written and sent to the cell; three scene-smiths started before sign-off (labels can change; the pictures follow the cards).
+- 29 Nov 17:15: v0.1 voiced: 81.4 s of narration, 87 s with the cover still and credits. voice.py fails on a scene with no narration, so it was run on a copy without them and the results merged back.
+- 29 Nov 17:20: FORKING.md drafted.

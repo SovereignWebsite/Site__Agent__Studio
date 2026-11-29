@@ -11,7 +11,7 @@
    "title": "Brief written and signed off by the cell",
    "where": "brief.md",
    "owner": "c.productions-ssc",
-   "status": "in-progress",
+   "status": "review",
    "done_when": "Signed off by design.c, the journalist and c.maestro, then Dinis"
   },
   {
@@ -19,7 +19,7 @@
    "title": "Treatment: script, storyboard and sources, signed off",
    "where": "treatment.md",
    "owner": "c.productions-ssc",
-   "status": "ready",
+   "status": "review",
    "done_when": "Every line sourced; card rules kept; signed off"
   },
   {
@@ -27,7 +27,7 @@
    "title": "Scene: cover and close (ssc-open)",
    "where": "lab/ssc-open",
    "owner": "scene-smith",
-   "status": "backlog",
+   "status": "in-progress",
    "done_when": "Both formats; frames looked at; no Math.random, Date or fetch"
   },
   {
@@ -35,7 +35,7 @@
    "title": "Scene: the bena and Kushan Gaan (ssc-bena)",
    "where": "lab/ssc-bena",
    "owner": "scene-smith",
-   "status": "backlog",
+   "status": "in-progress",
    "done_when": "Performers as lights; labels readable at phone size"
   },
   {
@@ -43,7 +43,7 @@
    "title": "Scene: Oi Nitom across the fields (ssc-fields)",
    "where": "lab/ssc-fields",
    "owner": "scene-smith",
-   "status": "backlog",
+   "status": "in-progress",
    "done_when": "No ritual elements; February sowing shown"
   },
   {
@@ -51,7 +51,7 @@
    "title": "Voice v0.1 through _build/voice.py",
    "where": "v0.1/audio",
    "owner": "c.productions-ssc",
-   "status": "backlog",
+   "status": "done",
    "done_when": "Labelled made by AI; 60 to 90 s"
   },
   {
