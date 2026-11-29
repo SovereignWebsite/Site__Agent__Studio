@@ -23,13 +23,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "v0.1 with the overnight brief reworked from the journalist's and design.c's round: the asks stamped 'asked' and titled 'Waiting on you (since yesterday)', teletext subpages, a highlight that follows the row being read, a true index page (8, 140, 2), readable sizes, and the journalist's voice line ('Good morning. Overnight, your agents made a hundred and forty commits...'). Not approved; nothing posted."
+  },
+  {
+   "version": "v0.3",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.2 unchanged, played by the studio's new player (player 2), which fixes the silent voice on iPhone (studio-manager, c722297: the audio session set to playback, the sound started inside the tap). Same scenes, voice and length. For Dinis only, not for posting as it stands: the overnight block is personal."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
  "storyboard": "https://newsreel.video.cells.sovereignweb.site/storyboards/",
  "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.2: a mock-up for Dinis Cruz to watch, not for posting as it stands: its overnight block is a personal brief for him. A public daily cut will leave that block out. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
+ "status_note": "v0.3: v0.2 on the new player, for the iPhone sound. For Dinis Cruz only, not for posting as it stands: its overnight block is a personal brief for him. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
  "links": [
   {
    "label": "The cell's site",
