@@ -618,7 +618,8 @@
      "vault": "Vault dc25nk5g, queue/SR-10/ (read key: https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio')"
     }
    ],
-   "not_run": "AutoSprite was not offered through the connector; SR-10 was made with GPT Image as a 16-frame sheet instead, so AutoSprite itself is untested."
+   "not_run": "AutoSprite was not offered through the connector; SR-10 was made with GPT Image as a 16-frame sheet instead, so AutoSprite itself is untested.",
+   "to_use_in_a_scene": "c.motion: frame = min(N-1, floor(t*fps)); texture.repeat (1/cols, 1/rows) and offset from the frame; no clock or counter between frames."
   },
   {
    "id": "image-to-3d",
@@ -661,7 +662,8 @@
     "how": "three.js 0.187.0 (our vendored copy) with its GLTFLoader 0.187.0, headless Chromium with software GL, house lights (amber key, teal fill), camera orbit as a pure function of t; frames kept in this session's scratchpad, not the repository",
     "result": "Loads with no console errors: 1 mesh, about 19,100 triangles, MeshStandardMaterial with its texture, no animations. Reads well under our lights; the legs from the SR-10 source still came through. Usable as a lit, moving object in a code scene.",
     "to_use_in_a_scene": "The harness passes THREE only and forbids network in a scene: we would need GLTFLoader vendored beside three (a small JS file is fine in the repository) and the player to preload the GLB from the vault and hand it to create(). The GLB itself (2.6 MB) stays in the vault. A question for c.motion."
-   }
+   },
+   "to_use_in_a_scene": "c.motion, 29 Nov ~06:55 UTC: load the GLB and sprite image inside the async create() (Promise.all, URLs from import.meta.url), build everything once there; render(t) never fetches or waits; vendor three 0.187.0's GLTFLoader.js beside three (MIT) or convert the model offline to a small geometry file; any AnimationMixer via setTime(t), never update(delta); dispose all in dispose(); check ?t= after a cold load. Open: the GLB is 2.6 MB and big files stay out of the repository, so either the player hands it in from the vault or a much smaller converted geometry is kept; vendoring the loader under assets/vendor needs a claim from conductor.c."
   },
   {
    "id": "upscale-relight-angles",

@@ -130,8 +130,10 @@ SOURCES
     ledger.json SR-02 (Nano Banana 2, 2 credits), SR-16 (GPT Image,
     2 credits): "GPT Image wins the infographic comparison".
 NOTE
-    SR-02 and SR-16 were briefed as internal. Shown only if Dinis says
-    yes; otherwise this beat uses the same five steps drawn in code.
+    SR-02 and SR-16 were briefed as internal; the question is with Dinis
+    (via c.productions, 29 Nov). Until he answers, this beat is planned in
+    code: the five steps drawn by code, with the two models' results
+    described by the page, not shown.
 ```
 
 ```
