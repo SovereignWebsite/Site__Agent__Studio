@@ -449,7 +449,7 @@ Chapters 1 to 3, about 75 s: 1.1 (shortened), 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, end 
 
 ## 7. Open questions for notes
 
-7. Where it goes. Dinis Cruz, 29 Nov 2026, in this session: "this video should go on this page once finished", of sovereignwebsite.ai/abp/ (the Agent Behaviour Policy starter kit), as well as riskmandate.ai. That page is Sovereign Website's and static (no scripts), so it would carry the recorded video file, not the WebGL player. Open: one film for both pages, or a second end card for the kit page ("Download the kit" instead of "Get a policy at riskmandate.ai")? Placing it there is outside this cell's paths and goes through conductor.c, after Dinis approves the exact version.
+7. Where it goes. Dinis Cruz, 29 Nov 2026, in this session: "this video should go on this page once finished", of sovereignwebsite.ai/abp/ (the Agent Behaviour Policy starter kit), as well as riskmandate.ai. That page is Sovereign Website's and static (no scripts), so it would carry the recorded video file, not the WebGL player. Decided by Dinis Cruz, 29 Nov 2026, in this session: "In this case use the RiskMandate brand and website." One film, one end card (RiskMandate, riskmandate.ai) on both pages; no second end card. Placing it there is outside this cell's paths and goes through conductor.c, after Dinis approves the exact version.
 
 6. Beat 6.3: the brief's "We can. This is how." stays (the journalist: the line people will remember); c.maestro asked for it to be bounded, so the line before it now says "the checks that matter, enforced; the rest, reviewed". Dinis to say if "We can" still claims too much.
 
@@ -481,3 +481,4 @@ Answered by the journalist (29 Nov): keep both numbers with their scopes (done i
 
 - 3.3: the hook is drawn as a guardrail and a record, not a wall, in the starter kit's own words; the hard boundaries (a separate account with no connectors, branch protection, a signed-commit check) are shown as the strongest barrier. 3 s longer: 2:42 in all.
 - Section 7 item 7: the film also goes on sovereignwebsite.ai/abp/.
+- Section 7 item 7 decided: one film, RiskMandate brand and riskmandate.ai on both pages.
