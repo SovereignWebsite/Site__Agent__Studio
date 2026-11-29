@@ -654,7 +654,14 @@
      "credit_source": "subscription",
      "vault": "Vault dc25nk5g, queue/SR-11/ (read key: https://higgsfield.platform.sovereignweb.site/data/vault.json, entry 'studio')"
     }
-   ]
+   ],
+   "three_js_check": {
+    "date": "2026-11-29",
+    "by": "c.productions-higgsfield",
+    "how": "three.js 0.187.0 (our vendored copy) with its GLTFLoader 0.187.0, headless Chromium with software GL, house lights (amber key, teal fill), camera orbit as a pure function of t; frames kept in this session's scratchpad, not the repository",
+    "result": "Loads with no console errors: 1 mesh, about 19,100 triangles, MeshStandardMaterial with its texture, no animations. Reads well under our lights; the legs from the SR-10 source still came through. Usable as a lit, moving object in a code scene.",
+    "to_use_in_a_scene": "The harness passes THREE only and forbids network in a scene: we would need GLTFLoader vendored beside three (a small JS file is fine in the repository) and the player to preload the GLB from the vault and hand it to create(). The GLB itself (2.6 MB) stays in the vault. A question for c.motion."
+   }
   },
   {
    "id": "upscale-relight-angles",
