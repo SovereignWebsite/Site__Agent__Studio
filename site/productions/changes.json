@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "a41f031",
+   "date_utc": "2026-11-29 23:00",
+   "what": "newsreel v0.3: v0.2 on player 2 (the iPhone sound fix), for Dinis to try; v0.2 unchanged",
+   "detail": ""
+  },
+  {
    "commit": "c722297",
    "date_utc": "2026-11-29 22:59",
    "what": "player2: sound on iPhone (audio session playback, context made and resumed inside the tap)",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 21:32",
    "what": "sgit: film 1 treatment v2.2, the private branch in one line",
    "detail": "c.sgit's condition for the cut: name the private clone branch in the Git\ncomparison (S2, S4, S5); the full picture goes to film 2."
-  },
-  {
-   "commit": "59293de",
-   "date_utc": "2026-11-29 21:31",
-   "what": "sgit: film 1 treatment v2.1, the story editor's notes",
-   "detail": "Hook point first, plain verbs, \"a one-way step\", \"a label, not a lock\",\n\"scrambled data\"; the no-credential diff on screen only."
   }
  ]
 }
