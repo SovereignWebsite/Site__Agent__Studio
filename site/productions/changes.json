@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "a0cedf5",
+   "date_utc": "2026-11-29 21:27",
+   "what": "ssc-folk-heritage v0.4: opt in to player2 (studio line off)",
+   "detail": ""
+  },
+  {
    "commit": "dae4133",
    "date_utc": "2026-11-29 21:27",
    "what": "Merge dev into work/c.productions-ssc (player2.js)",
@@ -355,12 +361,6 @@
    "commit": "0c3999b",
    "date_utc": "2026-11-29 16:40",
    "what": "lab/ssc-fields: Oi Nitom across the fields (scene-smith, six rounds; frames checked by the film lead)",
-   "detail": ""
-  },
-  {
-   "commit": "fc8a490",
-   "date_utc": "2026-11-29 16:38",
-   "what": "lab/ssc-open: cover, workshop, get involved and credits (scene-smith, three rounds; frames checked by the film lead)",
    "detail": ""
   }
  ]

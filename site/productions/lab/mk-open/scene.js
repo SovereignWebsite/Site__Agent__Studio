@@ -52,7 +52,7 @@ const helperOf = DATA.subagents.map((s) => (/c\.maestro/.test(s.id) ? MAESTRO : 
 const LAY = {
   port: { W: 720, H: 1280, str: 150, head: [[360, 222], [360, 304], 78], sub: [360, 380, 36],
     c: [360, 612], R: 172, txt: [360, 276, 620, 44], hor: 836, card0: [800, 590],
-    forkA: [[206, 662], 0.6], forkB: [[520, 690], 0.6],
+    forkA: [[206, 612], 0.6], forkB: [[520, 636], 0.6],
     cred: { c: [360, 270], s: 0.34, top: 400, w: 620, px: 32, gap: 34 } },
   land: { W: 1280, H: 720, str: 78, head: [[360, 262], [360, 346], 78], sub: [360, 424, 36],
     c: [900, 322], R: 172, txt: [360, 320, 540, 44], card0: [1360, 330],
@@ -136,6 +136,7 @@ export async function create({ canvas, THREE, reduced }) {
           ground = mix(ground, hz, haze);
           ground *= mix(0.78, 1.0, smoothstep(1.0, 3.0, z));
           col = mix(col, mix(ind1 * 0.9, ground, uPlain), smoothstep(0.0, 1.5, dy));
+        }
         }
         vec2 c = (p / uRes - 0.5) * vec2(uRes.x / m, uRes.y / m) * 1.7;
         col *= 1.0 - 0.36 * smoothstep(0.35, 0.95, length(c));
