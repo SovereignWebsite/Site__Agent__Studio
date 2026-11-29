@@ -52,10 +52,11 @@ function capturing(THREE, got) {
 // pic: the picture (Snowbird's frame with its top `crop` px of sky cropped, at the same scale both ways); the code is a band
 // along its bottom edge on the cover, then a panel under it (portrait) or beside it (landscape). In portrait the picture is
 // shorter (more sky cropped) so picture and code end by y 820, clear of the player's label and captions (below about 830);
-// lift (design px) raises the group on screen while the camera is on it, for the same reason
+// lift (design px) raises the group on screen while the camera is on it, for the same reason; yBy: when the camera's
+// vertical move ends (in portrait with the code panel's slide, so the panel never dips below 830 on the way)
 const LAYOUT = {
-  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 444, w: 600, h: 376 }, crop: 238, build: 1.12, lift: 146, end: 1.0, endUp: 179, side: false },
-  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, crop: 173, build: 0.98, lift: 0, end: 0.86, endUp: 86, side: true },
+  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 444, w: 600, h: 376 }, crop: 238, build: 1.12, lift: 146, yBy: 2.0, end: 1.0, endUp: 179, side: false },
+  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, crop: 173, build: 0.98, lift: 0, yBy: 2.6, end: 0.86, endUp: 86, side: true },
 };
 const SOURCES = 'sources: studio.agents.sovereignweb.site/productions/not-an-ai-video', SRC_FS = 24; // under the tablet, from 9.8 s
 const FS = 28, BAND = [136, 40], PANEL = [196, 54], TAB = 30;
@@ -130,8 +131,8 @@ export async function create({ canvas, THREE, reduced }) {
     const bx0 = Math.min(pic.x, panel[0]), bx1 = pic.x + pic.w, by0 = pic.y, by1 = Math.max(pic.y + pic.h, panel[1] + PANEL[0]); // picture and code together
     // camera: from the cover onto picture and code, then out as the tablet closes
     const a = ease(win(t, T.go, 2.6)), c = ease(win(t, 8.0, 9.4));
-    const zd = lerp(lerp(1, Lo.build, a), Lo.end, c), z = zd * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a);
-    const cy = lerp(Lo.H / 2, (by0 + by1) / 2, a) + a * (1 - c) * Lo.lift / zd + c * Lo.endUp / Lo.end; // the turn rides up (lift) and the end state too (endUp, design px) so both clear the captions; the cover (a = c = 0) is untouched
+    const ay = ease(win(t, T.go, Lo.yBy)), zd = lerp(lerp(1, Lo.build, a), Lo.end, c), z = zd * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a);
+    const cy = lerp(Lo.H / 2, (by0 + by1) / 2, ay) + ay * (1 - c) * Lo.lift / zd + c * Lo.endUp / Lo.end; // the turn rides up (lift) and the end state too (endUp, design px) so both clear the captions; the cover (a = c = 0) is untouched
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = C.ground; x.fillRect(0, 0, w, h);
     x.setTransform(z, 0, 0, z, w / 2 - cx * z, h / 2 - cy * z);
     // the faint 8 px grid, over all that is visible
