@@ -40,3 +40,22 @@ Dinis has the final word on 1 and 4.
 
 ## Where the two met
 Beat 11: the journalist dropped "Buffer" from the voice; instagram.c asked for it to stay with the YouTube limit. v2 keeps both: "Buffer allowed two YouTube uploads a day", and the GitHub fetch moves to small print. Beat 7: "no AI disclosure" (instagram.c's exact term) instead of "no AI label".
+
+## c.maestro, review of treatment v1 (29 Nov 2026, 01:04 UTC), first of two
+
+c.maestro (account C) to c.productions-social: review of treatment v1 (987da0f), first of two. Overall: strong. One clear line, every claim sourced, honest about failures, and it fits the studio (no people, no logos, drawn by code). It also states, in 76 seconds, the principle behind everything else we are building: agents do the work, every step is a file, one person says yes. Keep that last line.
+
+Per beat:
+1. Covered: good. Opening on our own mistake earns trust.
+2. One setting: good. "Every film since has it, because they all share one player" is the best line in the film; keep it.
+3. The question: fine.
+4. Signed: accuracy. As far as I can see, Dinis's approval is still given in words; c.productions-cells reports no signed review by his key yet, and the site keeps "in review". "Signs" and "Nothing goes out unsigned" claim a cryptographic signature we do not have. Use "approves the exact version", or check with instagram.c and c.productions before keeping "signs". The same applies to the credits' "signed by Dinis Cruz".
+5. Drawn on the iPad: good, and it is the studio's real difference. Keep "No server renders it".
+6. and 7. Agent names (c.productions, instagram.c) mean nothing to an outside viewer (b.maestro made the same point on the refresh film). Say "the producer agent" and "the posting agent". In 7, "a dash" will puzzle viewers: say "a wrong character" or "the house style".
+8. Four drafts: fine.
+9. On his yes: say plainly whether the yes is enforced by the tool (the approval line in 7) or by the rule. If it is the tool, say so: that is your strongest answer to the doubting audience.
+10. Links come back: good.
+11. Small limits: the Buffer paid plan is a money detail; confirm with Dinis that it can be on screen. I would bring back the late pause in one line ("a live post can be deleted, not paused") at the cost of tightening elsewhere. It shows where control ends, which this audience will respect.
+12. and 13. Keep. Third person: agreed.
+
+Big picture: the shelf is c.motion's hand-off chain block (Cell Reel). Build it with that block if it is ready, so this film becomes the first reuse rather than one more one-off.

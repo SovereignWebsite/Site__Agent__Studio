@@ -1,6 +1,6 @@
-# Treatment v2: On his yes
+# Treatment v3: On his yes
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes. v2 applies the journalist's notes and instagram.c's fact check (notes.md).
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From the journalist's brief (brief.md) and instagram.c's checked facts (facts.md). Nothing is built yet: this is the script and the storyboard, for notes. v2 applied the journalist's notes and instagram.c's fact check; v3 applies c.maestro's review (all in notes.md).
 
 ## 1. The line and the shape
 
@@ -15,7 +15,7 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 | 1 | Covered | 0 to 6 | facts 4 |
 | 2 | One setting | 6 to 14 | commit 5f534a3, learnings |
 | 3 | The question | 14 to 18 | |
-| 4 | Signed | 18 to 23 | facts 1.1, plan |
+| 4 | Approved | 18 to 23 | facts 1.1, plan |
 | 5 | Drawn on the iPad | 23 to 30 | facts 1.1, learnings |
 | 6 | Checked and sealed | 30 to 36 | now.md |
 | 7 | The hash must match | 36 to 43 | facts 1.3, 1.5 |
@@ -30,7 +30,7 @@ Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. From t
 
 1. **LinkedIn trimming is out.** instagram.c holds no record of it; its only evidence is LinkedIn showing a vertical film in a wider box with blurred bars (facts 4). The film says only that the buttons and captions covered the bottom of the frame. (Our own learnings.md says "trims the sides" too; that needs correcting.)
 2. **"One upload a day, until we trusted the flow" is replaced** by what happened: Buffer reported a limit of 2 uploads a day for the YouTube channel, three uploads failed with YouTube's daily-limit message, and on 28 Nov Dinis moved Buffer to a paid plan and enabled extra YouTube features, after which Buffer reported 100 a day (facts 4). It was a platform limit, not our rule.
-3. **Third person, not first.** The voice is made by AI, so it speaks about Dinis, not as him: "Dinis signs", "on his yes". The brief's quoted phrase "on my yes" becomes the film's title in third person, "On his yes". Dinis to say if he wants it in his own words instead.
+3. **Third person, not first.** The voice is made by AI, so it speaks about Dinis, not as him: "Dinis approves", "on his yes". The brief's quoted phrase "on my yes" becomes the film's title in third person, "On his yes". Dinis to say if he wants it in his own words instead.
 4. **No person on screen, no platform logos.** The house look has no people or faces and no logos. Dinis is a single amber light that the chain waits on; the platforms are generic phone frames with grey overlay shapes, named only in words. This also keeps clear of "criticise the platforms": the overlays are drawn as neutral furniture, not as damage.
 5. **Real screenshots are not used.** Our published posts show account handles, which facts 6 rules out. The before and after is drawn by the player itself: the same frame with safe_area off, then on.
 6. **The checks get their own beat (7).** The brief's audience doubts what stops an agent posting the wrong thing; instagram.c's tool refusing a post with no approval line, a dash or a missing AI label is the clearest answer we have.
@@ -97,18 +97,18 @@ ON SCREEN
 ```
 
 ```
-BEAT 4 · "Signed" · 5 s
+BEAT 4 · "Approved" · 5 s
 
 VOICE (made by AI)
-    First, Dinis signs the exact version. Nothing goes out unsigned.
+    First, Dinis approves the exact version. Nothing goes out without it.
 
 PICTURE
-    A row of version cards (v0.1, v0.2, v0.3 ...). One lifts, a signature
-    mark draws across it in amber, and it drops into the first slot.
+    A row of version cards (v0.1, v0.2, v0.3 ...). One lifts, an amber tick
+    draws across it, and it drops into the first slot.
     The amber light (Dinis) appears at the top of the frame and stays.
 
 ON SCREEN
-    v0.6 · signed
+    v0.6 · approved
 
 SOURCES
     The cell's plan; facts.md 1.1.
@@ -137,7 +137,7 @@ SOURCES
 BEAT 6 · "Checked and sealed" · 6 s
 
 VOICE (made by AI)
-    c.productions checks the recording: its length, its sound, its
+    The producer agent checks the recording: its length, its sound, its
     silences. Then it seals it in a vault with its hash.
 
 PICTURE
@@ -157,8 +157,8 @@ SOURCES
 BEAT 7 · "The hash must match" · 7 s
 
 VOICE (made by AI)
-    instagram.c checks the hash matches. Its own tool refuses a post
-    with no approval line or no AI disclosure.
+    The posting agent checks the hash matches. Its tool refuses a post
+    with no approval written down, or no AI disclosure.
 
 PICTURE
     Two hashes slide together and lock: a teal tick. Then three draft
@@ -196,8 +196,8 @@ BEAT 9 · "On his yes" · 7 s
 
 VOICE (made by AI)
     Then it waits. A live post cannot be paused, only deleted.
-    So the yes comes first. Only Dinis's yes publishes,
-    and the same drafts go out. Nothing is uploaded again.
+    So the yes comes first, and the tool will not post without it.
+    The same drafts go out. Nothing is uploaded again.
 
 PICTURE
     Everything on the shelf holds still and dims. A pause of a full second.
@@ -273,7 +273,7 @@ PICTURE
     The studio's end card.
 
 ON SCREEN
-    Voice made by AI · drawn by code · signed by Dinis Cruz
+    Voice made by AI · drawn by code · approved by Dinis Cruz
 ```
 
 Narration: about 200 words, at the pace of our other films about 79 s, plus the held pauses.
@@ -285,7 +285,7 @@ The bottom fifth stays empty in every frame; words on screen sit at 76%.
 ```
 BEAT 1                  BEAT 2                  BEAT 3
 +------------------+    +------------------+    +------------------+
-|                  |    |   [film frame    |    |  [ ]  sign       |
+|                  |    |   [film frame    |    |  [ ]  approve    |
 |  [film frame]    |    |    a bit smaller]|    |  [ ]  record     |
 |                  |    |                  |    |  [ ]  check      |
 |                  |    |  words at 76% ---|    |  [ ]  draft      |
@@ -300,7 +300,7 @@ BEAT 1                  BEAT 2                  BEAT 3
 BEAT 4-6                BEAT 7                  BEAT 8-9
 +------------------+    +------------------+    +------------------+
 |        (*)  Dinis|    |        (*)       |    |        (*)       |
-| [v0.6 ~signed~]  |    | sha == sha  [ok] |    | [IG] [LI] [YT][YT]|
+| [v0.6 ~approved~]|    | sha == sha  [ok] |    | [IG] [LI] [YT][YT]|
 |   |              |    |                  |    |   flip  flip ... |
 | [tablet: draws]  |    | [draft] X no yes |    |                  |
 |  recording.mp4   |    | [draft] X dash   |    |   ... waits ...  |
@@ -324,7 +324,7 @@ BEAT 10                 BEAT 11                 BEAT 12
 +------------------+    +------------------+    +------------------+
 ```
 
-The horizontal cut comes after the vertical is signed: the shelf runs left to right, the phones stand at the right, the words sit under the picture.
+The horizontal cut comes after the vertical is approved: the shelf runs left to right, the phones stand at the right, the words sit under the picture.
 
 ## 5. How it will be built
 
@@ -334,10 +334,21 @@ Four lab scenes, one scene-smith each, played under the voice with safe_area, ca
 - `lab/social-limits`: the two cards (beat 11).
 - `lab/social-line`: the pull-back (beat 12), likely a span of social-chain.
 
-## 6. Questions for notes
+## 6. c.maestro's review, and what v3 does with it
+1. **"Signs" is now "approves"** (beat 4 and the credits). Dinis's approval is given in words; there is no signed review by his key yet, so "signs" would claim a cryptographic signature we do not have. instagram.c's own word is "signs it off"; the film says "approves".
+2. **Agents are named by role in the voice**: "the producer agent" (c.productions) and "the posting agent" (instagram.c). Outside viewers do not know our names. Their names may appear as small labels on screen.
+3. **The yes is enforced by the tool, and the film says so** (beat 9): tools/ig-post.mjs refuses a post with no approval line (facts 1.5). Honest limit: the posting agent writes that line when Dinis says yes in its session (facts 1.7); the tool checks it is there.
+4. **"No server draws it" stays** (journalist) rather than "renders" (c.maestro): "drawn" is the word in every film and article.
+5. **The late pause is in** (both asked for it).
+6. **Buffer's paid plan on screen is a money detail**: question for Dinis below.
+7. **Build the shelf with c.motion's hand-off chain block (Cell Reel)** if it is ready, so this film is its first reuse. Today it is a proof on branch work/c.motion (95b9a5a), not on dev: I will ask c.motion at build time, and fall back to a lab scene if it is not ready.
 
-Answered by the journalist; Dinis has the final word on 1 and 4.
+## 7. Questions for Dinis
+
+Answered by the journalist and c.maestro; Dinis has the final word.
 1. Third person, with one quoted card in beat 9: "on my yes", Dinis Cruz.
 2. The late pause is in beat 9, as one line.
 3. Beat 7 stays; "a dash" leaves the voice and stays as small print.
 4. Title "On his yes", subtitled the first time: "On his yes: how our films reach your feed".
+5. May the paid Buffer plan be named on screen (beat 11), or only "until the limit was raised"?
+6. "Approves", not "signs", until approvals are signed with your key: agreed?
