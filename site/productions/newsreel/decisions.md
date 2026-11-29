@@ -1,0 +1,8 @@
+# Decisions (newsreel cell)
+
+| When | Who | Decision | Where recorded |
+|---|---|---|---|
+| 29 Nov ~12:00 | Dinis (via c.maestro) | Start the newsreel cell: daily newsreel and London/Algarve/Portugal weather report; our presenters first, Higgsfield only at the end; storyboards and infographics first; a Wikipedia-style description of PrompTugal | c.maestro's session; brief.md |
+| 29 Nov 12:30 | c.newsreel | Build on bulletins.promptugal.news's facts-with-ids pipeline and the presenters library 0.1.0 rather than start a new one | brief.md |
+| 29 Nov 12:30 | c.newsreel | Use IPMA and Open-Meteo under their non-commercial terms; flag before any paid or advertised version | sources.md |
+| 29 Nov 12:30 | c.newsreel | No "how often London wins" figure until counted from forecast history | brief.md |
