@@ -780,5 +780,5 @@
   }
  ],
  "units": "Two units, never mixed: app_credits (account B's subscription, spent by higgsfield.b) and api_usd (the separate prepaid API balance, not in use). About 2 credits a still and 12.5 a 5 s clip, as relayed from higgsfield.b by c.maestro.",
- "batch_1_result": "Judged by higgsfield.c, 29 Nov 2026 about 07:00 UTC (Site__Agent__Studio site/productions/higgsfield/ledger.json, ffa452c). 236.77 subscription credits over 17 requests including T1 to T4: 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits and none usable in this batch, though SR-05 and SR-14 failed because they started from the failed SR-01 still. Through the connector: no Vibe Motion, no DOP, no AutoSprite; Nano Banana 2 was run where Pro was asked."
+ "batch_1_result": "Judged by higgsfield.c, 29 Nov 2026 about 07:00 UTC (Site__Agent__Studio site/productions/higgsfield/ledger.json, ffa452c). 236.77 subscription credits over 17 requests including T1 to T4: 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits and 1 of 4 usable (the T3 mist loop; ledger e90ef09), and SR-05 and SR-14 failed because they started from the failed SR-01 still. Through the connector: no Vibe Motion, no DOP, no AutoSprite; Nano Banana 2 was run where Pro was asked."
 }

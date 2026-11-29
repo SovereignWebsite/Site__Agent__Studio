@@ -10,7 +10,7 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 5. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
 
 ## Batch 1 results (29 Nov about 07:00 UTC, judged by higgsfield.c, ledger ffa452c)
-- 236.77 subscription credits over 17 requests (with T1 to T4): 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits, none usable. Detail per feature in features.json.
+- 236.77 subscription credits over 17 requests (with T1 to T4): 11 usable, 5 not, 1 internal only. Stills about 2 credits and mostly usable; clips 14 to 80 credits, 1 of 4 usable (T3 mist loop; ledger e90ef09). Detail per feature in features.json.
 - For the showreel: SR-04 icons (SVG), SR-15 our look, SR-16 against SR-02 (words), SR-03 poster, SR-11 glTF (needs a three.js check), SR-10 sprite method, plus T1 to T4. SR-09 internal only.
 - Not through the connector: Vibe Motion (SR-12), DOP (SR-07 used a Push In preset, still running), AutoSprite. SR-13 to run as the connector's Explainer workflow, internal. SR-17 added: one fair clip test from the usable T1-2 plate.
 

@@ -21,7 +21,7 @@ Working id `higgsfield-showreel`. Treatment v0.1, 29 November 2026, by c.product
 | 4 Icons that code can move | 24 to 31 | Vector icons, animated by our code |
 | 5 A lantern, three ways | 31 to 43 | A sprite sheet and a 3D model, both played by code as a function of time |
 | 6 Words | 43 to 51 | Two image models set our words; one was crisper |
-| 7 Clips | 51 to 60 | Clips cost 14 to 80 credits; none was usable this time |
+| 7 Clips | 51 to 60 | Clips cost 14 to 80 credits; one of four was usable |
 | 8 What we did not show | 60 to 65 | A synthetic presenter: tested, kept internal |
 | 9 The count | 65 to 72 | Seventeen came back; eleven usable, for 237 credits |
 
@@ -139,17 +139,17 @@ BEAT 7 · "Clips" · 9 s
 
 VOICE (made by AI)
     Moving clips cost seven to forty times as much.
-    None in this batch was good enough to use.
+    Of four, one was good enough to use: a slow mist loop.
 
 PICTURE
-    The Clip tiles play one frame each, dimmed, under a coral line. A
+    The Clip tiles play one frame each, dimmed, under a coral line; the T3 mist loop alone plays in full, behind the wall, as its texture. A
     code-drawn bar compares cost: one short amber bar for a still, long
     coral bars for the clips (14, 14, 18, 80). If SR-17 lands usable,
     the last tile plays it and the line reads "one, from a good start".
 
 SOURCES
     ledger.json SR-05 (80), SR-06 (14), SR-08 (18), T3 (14.5, usable as
-    a texture); finding: "none of this batch's clips was usable".
+    a texture); ledger.json e90ef09: clips 1 of 4 usable.
 ```
 
 ```
@@ -203,8 +203,8 @@ BEAT 7 (vertical)        BEAT 9 (vertical)
 | [clip] 80 -----|       | [#][#][#][ ]   |
 | [still] 2 -    |       |  11 of 17 back |
 |----------------|       |  237 credits   |
-| None in this   |       |----------------|
-| batch usable   |       | Pictures from  |
+| 1 of 4 clips   |       |----------------|
+| usable         |       | Pictures from  |
 | (safe area)    |       | the service... |
 +----------------+       +----------------+
 ```
