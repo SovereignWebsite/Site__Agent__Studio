@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1e3408b",
+   "date_utc": "2026-11-29 02:52",
+   "what": "lab: social-channels v0.2 fixes (readable labels, one now-or-later label, three checks at the gate, the files filling in step)",
+   "detail": ""
+  },
+  {
    "commit": "c736a3b",
    "date_utc": "2026-11-29 02:52",
    "what": "lab: social-factory and social-release v0.2 fixes",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 01:05",
    "what": "Record and send: send at once when a recording stops, with Stop sending",
    "detail": "At Dinis Cruz's word (29 Nov 2026): with an access token already saved in\nthis browser, a recording made on the page is sent as soon as it stops, and\na Stop sending button aborts it. sendFile takes an abort signal; a stopped\nmultipart upload is cancelled on the SG/Send side (presigned/cancel). With\nno saved token, or a file picked by hand, it asks first as before. The\ntoken rules are unchanged: saved only after a successful send, Forget clears\nit, never logged or put in a URL. Tested: one version page of each film\nloads without errors; the instant send, the stop and the no-token path in\nChromium with SG/Send stubbed; the multipart cancel in Node."
-  },
-  {
-   "commit": "ff25da9",
-   "date_utc": "2026-11-29 01:04",
-   "what": "social-posting: treatment v2 from the journalist's notes and instagram.c's check",
-   "detail": ""
   }
  ]
 }

@@ -12,6 +12,9 @@ Read this section first; it corrects the hand-over section further down.
 - conductor.c is now session_01Kw9UwF4Lj4AprQ6uRrEwNa (third, from 01:24 UTC 29 Nov).
 - Higgsfield, at Dinis's word 29 Nov: briefing guides/higgsfield-agents-briefing.md and cell plan plans/2026-11-29-higgsfield-showreel-cell.md (16f1ac9, corrected by higgsfield.c). Film lead c.productions-higgsfield (session_01Kw9UwEbRigH5PVaM3S5k6o), started by conductor.c at 02:27 UTC, reports here; paths higgsfield-showreel/**, lab/hf-*. Open with Dinis: "Prompt to Gal" = PrompTugal?; synthetic presenters internal only; may the showreel be published; an API key for higgsfield.c.
 - accountant.c pinged 02:24 UTC for the old session's +24 h reading.
+- Dinis's answers, 29 Nov ~02:52 UTC: presenters and Explainer internal only; PrompTugal.news; the showreel may be published; no API key yet; comparisons inside Higgsfield, no OpenRouter.
+- Developer debriefs: c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), started by conductor.c at 02:52 UTC from plans/2026-11-29-dev-debriefs-cell.md (16dc761), all concepts in one or two 90 s films; reports here; paths dev-debriefs/**, lab/dd-*.
+- Open with Dinis: moving brand_corner in every vertical (changes signed digests).
 - accountant.c: near 02:40 UTC 29 Nov, one line naming session_01Kw9UwBkzcCCBcJRqWNhopA (started 28 Nov 02:39:50 UTC) for its +24 h reading.
 
 

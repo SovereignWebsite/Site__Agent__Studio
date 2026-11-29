@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "social-posting",
  "version": "v0.1",
- "digest": "d76644cba05d2829cc0d00a9ab3e3e5d3a58a5c834aff33ced8e0b53333cff4d",
+ "digest": "542d26e7b61abb9a6651c62572596ceeb63346b33b20fb7b1abf50ef110f8be6",
  "files": [
   {
    "path": "assets/player.js",
@@ -74,7 +74,7 @@
   },
   {
    "path": "lab/social-values/scene.js",
-   "sha256": "8859b14a4e168fd9c2c32c458ab2e89d855d9d08353641d81e97e6b76639069d"
+   "sha256": "d1b372a8964840235965c28add0298d71bf25af21594d27c59c73761fdc63c27"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",
