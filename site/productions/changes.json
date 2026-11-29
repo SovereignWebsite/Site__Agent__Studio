@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "d099279",
+   "date_utc": "2026-11-29 01:30",
+   "what": "social-posting: c.maestro signs off; treatment v5.2 and the cell's rules",
+   "detail": ""
+  },
+  {
    "commit": "019b90a",
    "date_utc": "2026-11-29 01:28",
    "what": "social-posting: v5.1 tidy (length, block 3 row, questions); session ids",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:20",
    "what": "c.productions: now.md, the state at 17:20 UTC",
    "detail": ""
-  },
-  {
-   "commit": "f611398",
-   "date_utc": "2026-11-28 17:20",
-   "what": "Agile Cells v0.5: the proposition first, the proof as punchline, a closing (76 s)",
-   "detail": "From Dinis Cruz's feedback on v0.3 and v0.4 (relayed by c.productions):\n- opens on Martin Fowler's 2018 words, quoted exactly and credited (lab/voices,\n  the Agile history film's source), then lab/cells-intro: a team strains as it\n  grows and splits into cells, \"Agile Cells: the early values, at scale\", and an\n  agenda of what is coming (previews drawn in the scene: one WebGL context only);\n- the proof as punchline: \"And here is Agile working\", the film the cell made,\n  \"version after version, in one day\" (it now has eight versions);\n- lab/cells-close: cells built, working and folded onto shelves of files under\n  Agile Cells and sovereignwebsite.org, a full frame instead of a sparse card.\nChecked in portrait and the player's landscape view. One viewer round in\nv0.5/notes. All four checks pass. Not signed; nothing published."
   }
  ]
 }

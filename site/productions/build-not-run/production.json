@@ -59,7 +59,7 @@
  "storyboard": "storyboard.json, 28 November 2026 by c.productions-build",
  "format": "Vertical, 720 by 1280, with the safe area for Instagram and LinkedIn; a horizontal cut follows.",
  "summary": "How this studio uses AI to write its films, not to be them: a vertical film of about two minutes, drawn with WebGL in your browser, with real recordings of our films and an energy estimate from published measurements, with a voice made by AI.",
- "status_note": "Done. Dinis Cruz recorded v0.4 (trail-coast-5672, vertical, SHA-256 4c12c5ba...2ca4) and v0.4-horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56) with Record and send on 29 November 2026; c.productions fetches them and instagram.c posts them on his yes. The v0.3 posts are paused pending his decision. Not signed by key. The cell (c.productions-build) is closed.",
+ "status_note": "Done. Dinis Cruz recorded v0.4 (trail-coast-5672, vertical, SHA-256 4c12c5ba...2ca4) and v0.4-horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56) with Record and send on 29 November 2026; Both are posted, on his yes, by instagram.c (29 November 2026, 01:35 UTC). Vertical: Instagram https://www.instagram.com/reel/DgTpnD3Sk2v/ , LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616504534683648 , YouTube https://www.youtube.com/shorts/ulYJTCO0D7w and https://www.youtube.com/shorts/H-YfQkvPEPY . Horizontal: LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616863110066177 , YouTube https://www.youtube.com/watch?v=m5v2SAoY-QQ and https://www.youtube.com/watch?v=jpvSEokGDtw . The v0.3 posts stay up unless he deletes them. Not signed by key. The cell (c.productions-build) is closed.",
  "links": [
   {
    "label": "The storyboard (data)",
