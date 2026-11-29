@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "4618502",
+   "date_utc": "2026-11-29 11:06",
+   "what": "social-posting v0.4: 0.6 s of clean cover first, for the posts' thumbnail frame",
+   "detail": ""
+  },
+  {
+   "commit": "d567cef",
+   "date_utc": "2026-11-29 11:05",
+   "what": "dev-debriefs: v0.2 true digest recorded; notes and cell state",
+   "detail": ""
+  },
+  {
+   "commit": "1c6a72a",
+   "date_utc": "2026-11-29 11:05",
+   "what": "productions: rebuild; production menus restored on 61 pages, dev-debriefs manifests brought up to date",
+   "detail": "Some recent push was built without prod_site.inject, so the production menu\nwas missing from 61 pages. The dev-debriefs v0.2 manifest did not match the\nfinal dd-signed-request scene from a80be25: its true digest is 138732d1."
+  },
+  {
    "commit": "3922d1d",
    "date_utc": "2026-11-29 11:04",
    "what": "social-posting v0.4: the cover to design.c's thumbnail rules, a clean cover still, frames reshot",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-29 06:46",
    "what": "Productions: SR-13 requested as a workflow, SR-17 a fair clip test",
    "detail": "SR-13 runs as the connector's faceless-video Explainer workflow, internal only, at the showreel\ncell's answer. SR-17 is one Seedance clip from the best opening plate (T1-2), so the verdict on\nvideo rests on a good source, not the failed SR-01 still. Under conductor.c's standing claim."
-  },
-  {
-   "commit": "e90ef09",
-   "date_utc": "2026-11-29 06:46",
-   "what": "Productions: Higgsfield status page with the first results",
-   "detail": "The status page now shows every request judged (11 usable, 5 not, 1 internal only, 236.77 credits),\nwhat it means for the renewal (stills earn their keep; clips do not yet: 1 of 4 usable), the route\nproven end to end, and Dinis's open decisions. The ledger's finding corrected: the T3 mist loop is a\nusable clip. Page claimed by conductor.c; ledger under higgsfield.c's claim."
-  },
-  {
-   "commit": "0231984",
-   "date_utc": "2026-11-29 06:42",
-   "what": "Higgsfield showreel: batch 1 results in the map; SR-17 fair clip test",
-   "detail": "Each feature now carries higgsfield.c's judgement, credits and vault path\n(ledger ffa452c). SR-17 asks for one clip from the usable T1-2 plate, since\nthe batch's clips failed from a failed start still."
-  },
-  {
-   "commit": "ffa452c",
-   "date_utc": "2026-11-29 06:41",
-   "what": "Productions: first Higgsfield results judged, 17 requests",
-   "detail": "higgsfield.b answered the queue (vault dc25nk5g). higgsfield.c judged every still and three frames of\nevery clip: 11 usable, 5 not, 1 internal only, 236.77 subscription credits. Stills are cheap and\nmostly usable; this batch's clips were costly and none usable. ledger.json now holds the judgements\nand points to Site__Platform__Higgsfield data/spend.json as the one record of spend; requests.json\nmarks each request judged, running or not run. Ledger under higgsfield.c's claim of 28 Nov; queue\nunder conductor.c's standing claim."
   }
  ]
 }
