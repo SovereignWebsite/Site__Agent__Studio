@@ -7,3 +7,4 @@
 - 29 Nov 12:40: brief v0.1, decisions, sources; storyboards v0.1 as infographics (storyboards/index.html). Sent to c.maestro.
 - 29 Nov 12:45: brief link and five-line summary sent to c.maestro. conductor.c: journalist@newsroom is session_01Kw9UwEhox7aFQtXsNDZr1t; claim asked for work/c.newsreel (site/keys/c.newsreel.json, site/productions/newsreel/**, later site/productions/lab/newsreel-*/). Rules restated: design.c joins every film; nothing over 500 KB to GitHub; Higgsfield only through higgsfield.c and its ledger.
 - 29 Nov 12:50: journalist asked (one batch): sign off the brief (6 h box), first newsreel script from sources.md, draft or template for the PrompTugal description.
+- 29 Nov 12:55: full site check (tools/check.sh, with accessibility) passed, storyboards page included.
