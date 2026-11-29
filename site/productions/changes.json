@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "aaf6ec9",
+   "date_utc": "2026-11-29 02:24",
+   "what": "Rebuild: changes.json after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "5031329",
    "date_utc": "2026-11-29 02:24",
    "what": "social-posting v0.1: the fifth scene (social-channels); on the timeline",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 22:44",
    "what": "Rebuild: changes.json after the last build",
    "detail": ""
-  },
-  {
-   "commit": "4525033",
-   "date_utc": "2026-11-28 22:41",
-   "what": "Start prompt for a new agile cell: a film on using AI to build, not to run",
-   "detail": "Dinis Cruz, 28 Nov 2026, in c.productions's session: start a new agile cell to make a video explaining that\nwe use AI to write the software, not to be the software, as a more effective use of technology, using real\nfootage of our films. conductor.c starts the session; this is the prompt it is asked to use."
   }
  ]
 }
