@@ -28,7 +28,11 @@
  "safe_area": {
   "scale": 0.82,
   "top": 0.04,
-  "captions": 0.76
+  "captions": 0.76,
+  "landscape": {
+   "captions": 0.84,
+   "label": 0.895
+  }
  },
  "scenes": [
   {
