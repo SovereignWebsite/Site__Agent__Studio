@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "241551c",
+   "date_utc": "2026-11-29 01:39",
+   "what": "social-posting: treatment v6.2, block 3 true to the ABP as enforced today",
+   "detail": ""
+  },
+  {
    "commit": "da577b3",
    "date_utc": "2026-11-29 01:38",
    "what": "social-posting: the journalist signs off v6; treatment v6.1",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:51",
    "what": "Agile Cells v0.6 script (not yet listed): empathy for people who run Agile",
    "detail": "Dinis Cruz on v0.5 (recorded in production.json): the audience already runs Agile;\nthe principles are sound, the word and the execution hardened; \"Agile is great, but\nit struggles to scale. Now we have a way to make it scale.\" v0.6 opens on that\nproposition (no Fowler), shows the four values, then Ron Jeffries's 2018 words that\nthe values still offer the best way he knows (exactly quoted, credited), then the\ncell, the scale, the real film and the close. 82 s. lab/cells-sound being built.\nPages not rebuilt: build.py stops on a cell.json run with role \"Render\" (3b9b514)."
-  },
-  {
-   "commit": "3b9b514",
-   "date_utc": "2026-11-28 17:28",
-   "what": "Productions: record the Agile film's render run, register its portrait lab copies, and its sign-off note",
-   "detail": "c.productions-render rendered agile-history v0.5 and v0.5-vertical to MP4 (193.7 s each), put them in an SG/Send\nvault with a published read key (its vault key sealed to c.maestro) and handed them to instagram.c for Buffer\ndrafts. cell.json records its runs; lab/scenes.json lists the two portrait copies it made. The production note\nrecords Dinis Cruz's sign-off in the credits as his word in chat; no signed review record by his key exists yet."
   }
  ]
 }

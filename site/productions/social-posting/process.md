@@ -50,3 +50,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 01:40: instagram.c: today there is still a separate yes in its session; it has put the question to Dinis. Blocks 5 and 7 wait on his answer.
 - 29 Nov 01:37: the journalist signs off v6; notes applied as v6.1. Waiting on c.maestro (lanes) and Dinis's answer to instagram.c (the separate yes).
 - 29 Nov 01:45: c.maestro: block 3 overclaimed the ABP; fixed in v6.2. Dinis's approval rule recorded in account C's decisions feed.
+- 29 Nov: Dinis: the SG/Send hand-over is the yes (direction.md 9), and 'now can you build it?'. Blocks 5 and 7 stand as v6.2. Build of v0.1 starts: five lab scenes by scene-smith sub-agents.
