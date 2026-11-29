@@ -38,4 +38,4 @@ The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is
 ## End card
 - Last 3 s, held still: the film's one line (the takeaway), the SWS mark and "Sovereign Web Studio" (pending Dinis), the source line, the AI disclosure ("Voice made by AI", or as true for the film), and "Approved by Dinis Cruz" once he has.
 - Above the 80% line on vertical cuts, so the platform's buttons do not cover it.
-- Same layout on every film, so the studio is recognised at the end, not on the cover.
+- Same layout on every film, so the studio is recognised at the end, not on the cover. Sizes and order: end-card-template.md (design.c's spec).
