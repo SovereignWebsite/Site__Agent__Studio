@@ -1,0 +1,197 @@
+{
+ "production": "not-an-ai-video",
+ "version": "v0.3",
+ "made": "2026-11-29",
+ "how": "Player frames taken in headless Chromium (software GL) at 30%, 60% and 93% of each scene.",
+ "frames": [
+  {
+   "scene": "hook",
+   "n": 1,
+   "k": 1,
+   "t": 0.8,
+   "file": "01-hook-1.png"
+  },
+  {
+   "scene": "hook",
+   "n": 1,
+   "k": 2,
+   "t": 1.5,
+   "file": "01-hook-2.png"
+  },
+  {
+   "scene": "hook",
+   "n": 1,
+   "k": 3,
+   "t": 2.3,
+   "file": "01-hook-3.png"
+  },
+  {
+   "scene": "turn",
+   "n": 2,
+   "k": 1,
+   "t": 4.6,
+   "file": "02-turn-1.png"
+  },
+  {
+   "scene": "turn",
+   "n": 2,
+   "k": 2,
+   "t": 6.6,
+   "file": "02-turn-2.png"
+  },
+  {
+   "scene": "turn",
+   "n": 2,
+   "k": 3,
+   "t": 8.9,
+   "file": "02-turn-3.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 1,
+   "t": 11.5,
+   "file": "03-ask-1.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 2,
+   "t": 13.5,
+   "file": "03-ask-2.png"
+  },
+  {
+   "scene": "ask",
+   "n": 3,
+   "k": 3,
+   "t": 15.8,
+   "file": "03-ask-3.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 1,
+   "t": 20.3,
+   "file": "04-making-1.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 2,
+   "t": 24.4,
+   "file": "04-making-2.png"
+  },
+  {
+   "scene": "making",
+   "n": 4,
+   "k": 3,
+   "t": 28.9,
+   "file": "04-making-3.png"
+  },
+  {
+   "scene": "piles",
+   "n": 5,
+   "k": 1,
+   "t": 33.7,
+   "file": "05-piles-1.png"
+  },
+  {
+   "scene": "piles",
+   "n": 5,
+   "k": 2,
+   "t": 37.5,
+   "file": "05-piles-2.png"
+  },
+  {
+   "scene": "piles",
+   "n": 5,
+   "k": 3,
+   "t": 41.6,
+   "file": "05-piles-3.png"
+  },
+  {
+   "scene": "change",
+   "n": 6,
+   "k": 1,
+   "t": 44.7,
+   "file": "06-change-1.png"
+  },
+  {
+   "scene": "change",
+   "n": 6,
+   "k": 2,
+   "t": 46.9,
+   "file": "06-change-2.png"
+  },
+  {
+   "scene": "change",
+   "n": 6,
+   "k": 3,
+   "t": 49.4,
+   "file": "06-change-3.png"
+  },
+  {
+   "scene": "same",
+   "n": 7,
+   "k": 1,
+   "t": 53,
+   "file": "07-same-1.png"
+  },
+  {
+   "scene": "same",
+   "n": 7,
+   "k": 2,
+   "t": 56.2,
+   "file": "07-same-2.png"
+  },
+  {
+   "scene": "same",
+   "n": 7,
+   "k": 3,
+   "t": 59.6,
+   "file": "07-same-3.png"
+  },
+  {
+   "scene": "people",
+   "n": 8,
+   "k": 1,
+   "t": 63.5,
+   "file": "08-people-1.png"
+  },
+  {
+   "scene": "people",
+   "n": 8,
+   "k": 2,
+   "t": 66.5,
+   "file": "08-people-2.png"
+  },
+  {
+   "scene": "people",
+   "n": 8,
+   "k": 3,
+   "t": 69.9,
+   "file": "08-people-3.png"
+  },
+  {
+   "scene": "line",
+   "n": 9,
+   "k": 1,
+   "t": 72.6,
+   "file": "09-line-1.png"
+  },
+  {
+   "scene": "line",
+   "n": 9,
+   "k": 2,
+   "t": 74.6,
+   "file": "09-line-2.png"
+  },
+  {
+   "scene": "line",
+   "n": 9,
+   "k": 3,
+   "t": 76.8,
+   "file": "09-line-3.png"
+  }
+ ]
+}
