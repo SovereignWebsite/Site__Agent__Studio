@@ -1,5 +1,5 @@
 // The data wall, mock-up 2 of the PrompTugal.news newsreel (setting B): the weather report, 24 seconds. v0.1.
-// [0,0.5] the cover, held still: "Faro 20.6 °C. London: check skipped" over the map, Faro's bar lit amber.
+// [0,0.5] the cover, held still: "Faro 20.6 °C. London: no fresh forecast today" over the map, Faro's bar lit amber.
 // [0.5,0.8] the house wipe. [0.8,3] the open: Tejo (the library's hologram) builds from his projector and opens; the
 // outline of mainland Portugal glows on the studio floor. [3,8] the map rises out of the floor as a projected slab;
 // the 18 district capitals light up in their IPMA warning colour, all green today, and the four-step scale shows
@@ -18,7 +18,7 @@ const CF = DATA.ipma_city_forecasts, WARN = DATA.ipma_warnings, LON = DATA.londo
 export const meta = {
   id: 'newsreel-weather',
   title: 'PrompTugal.news, the data wall: the weather and the London check',
-  beat: 'Faro is at 20.6 °C today, no IPMA warning is above green, and the London check is skipped: a hologram presenter stands beside a 3D Portugal that rises from the floor, the highs grow out of it, and the check against London stops halfway because the London forecast is from yesterday.',
+  beat: 'Faro is at 20.6 °C today, there are no weather warnings in Portugal, and the London check gives no verdict because the London forecast is a day old: a hologram presenter stands beside a 3D Portugal that rises from the floor, the highs grow out of it, and the check against London stops halfway because the London forecast is from yesterday.',
   seconds: 24,
   sources: [
     { title: 'IPMA city forecasts via data.promptugal.news (ipma-city-forecasts, read 29 Nov 2026 07:08 UTC)', url: CF.source },
@@ -37,7 +37,7 @@ const FONT = 'Inter, system-ui, "Roboto Condensed", "Arial Narrow", sans-serif';
 
 const AI_LABEL = 'synthetic presenter, made by code, no real person · voice made by AI';
 const CLOCK = 'LISBON 13:00 · LONDON 13:00';
-const COVER = ['Faro 20.6 °C.', 'London: check skipped'];
+const COVER = ['Faro 20.6 °C.', 'London: no fresh forecast today'];
 // the ticker: dated headlines from the PrompTugal.news feed (sources.md), none of them read in this piece
 const TICK = [['26 Nov', 'London Tube drivers strike: dates, closures and the dispute'],
   ['29 Nov', "Portugal's AI gigafactory plan and where the EU call stands"],
@@ -49,7 +49,7 @@ const hhmm = (iso) => { const [, mo, d, hh, mi] = iso.match(/^\d{4}-(\d\d)-(\d\d
 const SRC_CITY = `IPMA, read ${hhmm(CF.data_read_at)}`;      // 29 Nov 07:08 UTC
 const SRC_WARN = `IPMA, read ${hhmm(WARN.data_read_at)}`;    // 29 Nov 07:10 UTC
 const SRC_LON = `Open-Meteo, read ${hhmm(LON.data_read_at)}`; // 28 Nov 07:11 UTC
-const STALE = `London forecast from yesterday, read ${hhmm(LON.data_read_at)}`;
+const STALE = `London: our latest forecast is from yesterday, ${hhmm(LON.data_read_at).replace(/^\d+ \w+ /, '')}`;
 const CREDIT = 'Weather data by Open-Meteo.com · IPMA';
 
 // the figures
@@ -90,11 +90,12 @@ function mouthCues(text, seconds) {
   out.push({ start: seconds, end: seconds + 5, value: 'X' }); return { mouthCues: out };
 }
 const SAY = [
-  [1.05, 2.95, 'w1', 'The weather: Portugal, the Algarve, and the London check.'],
-  [3.4, 7.6, 'w2', 'No IPMA warning above green on the mainland today.'],
-  [8.3, 13.5, 'w3', 'The highs climb as you go south. Faro, twenty point six.'],
-  [14.3, 17.7, 'w4', 'Faro: twenty point six, seventeen point seven, seventeen point eight.'],
-  [18.3, 23.0, 'w5', 'And the London check is skipped today. Its forecast is from yesterday.'],
+  // the journalist's weather script, 29 Nov (screen shows the exact figures; the voice rounds them)
+  [1.05, 2.95, 'w1', 'The weather, from IPMA.'],
+  [3.4, 7.6, 'w2', 'No warnings anywhere in Portugal today.'],
+  [8.3, 13.9, 'w3', "Today's highs: Bragança fifteen, Porto sixteen and a half, where rain is all but certain, Lisbon eighteen, and Faro almost twenty-one, with little chance of rain."],
+  [14.3, 17.7, 'w4', 'Faro stays near eighteen for the next two days.'],
+  [18.3, 23.0, 'w5', 'And the London check? No verdict today: our London forecast is a day old.'],
 ];
 
 // ---- the map's geometry: equirectangular with the cos(39.6°) correction, in stage units ----
@@ -316,7 +317,7 @@ export async function create({ canvas, THREE, reduced }) {
   // lower thirds: [in, out, headline, date and source]; each slides in over 0.3 s and out before the next
   const LTS = [
     [1.2, 3.05, 'Weather: Portugal and London', '29 Nov · IPMA and Open-Meteo, via data.promptugal.news'],
-    [3.6, 7.9, 'No IPMA warning above green', SRC_WARN],
+    [3.6, 7.9, 'No weather warnings in Portugal', `IPMA: all ${WARN.areas} areas green · read ${hhmm(WARN.data_read_at)}`],
     [8.6, 13.9, "Today's highs", SRC_CITY],
     [18.35, 20.15, 'The London check', STALE],
   ];
@@ -459,9 +460,9 @@ export async function create({ canvas, THREE, reduced }) {
     hud.translate(V.x + V.w / 2, V.y + V.h / 2); hud.scale(s, s); hud.translate(-(V.x + V.w / 2), -(V.y + V.h / 2));
     hud.fillStyle = 'rgba(159,179,200,0.12)'; rrect(V.x, V.y, V.w, V.h, 10); hud.fill();
     hud.strokeStyle = LONDON; hud.lineWidth = 3; rrect(V.x + 1.5, V.y + 1.5, V.w - 3, V.h - 3, 10); hud.stroke();
-    const hs = fit('London check: skipped today.', P.verdS, 800, V.w - 40, 26);
-    txt('London check: skipped today.', V.x + 22, V.y + 18 + hs, hs, 800, INK);
-    txt('No verdict on stale data.', V.x + 22, V.y + 30 + hs + P.dayS, P.dayS, 600, LONDON);
+    const hs = fit('The London check: no verdict today.', P.verdS, 800, V.w - 40, 26);
+    txt('The London check: no verdict today.', V.x + 22, V.y + 18 + hs, hs, 800, INK);
+    txt('Our London forecast is a day old.', V.x + 22, V.y + 30 + hs + P.dayS, P.dayS, 600, LONDON);
     hud.fillStyle = 'rgba(159,179,200,0.35)'; hud.fillRect(V.x + 22, V.y + 48 + hs + P.dayS, V.w - 44, 1.5);
     const rule = 'The rule: skip the check, visibly, when either side is past its stale-after time.';
     let ry = V.y + 54 + hs + P.dayS + P.smallS; for (const l of wrapT(rule, P.smallS, 500, V.w - 44)) { txt(l, V.x + 22, ry, P.smallS, 500, SOFT); ry += P.smallS * 1.3; }
