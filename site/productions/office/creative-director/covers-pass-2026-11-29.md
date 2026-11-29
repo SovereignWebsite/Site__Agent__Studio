@@ -47,3 +47,6 @@ Passes the checklist (seven words or fewer, inside the centre crop, bottom fifth
 
 ### Rebuilt frame 0 (c17fa2b)
 Much stronger: a frame anyone could take for AI, the peel, the cursor, real code you can read at phone size. Honesty call: **no hand-placed drawing under the peel.** In a film whose claim is "every frame is code", a construction picture that is not the real construction is the one thing a sceptic will catch, and it undoes the film. Use Snowbird's own geometry as wireframe under the peel (true construction). The flap's white column, as the lead says, must read as paper, or be dropped and let the peel's edge do the work.
+
+### Wireframe frame 0 (5be71cd)
+**Passes.** True construction under the peel (Snowbird's own scene re-rendered as wireframe), no hand-drawn layer, no flap, the group inside the 4:5 band. The turn sheet reads cleanly: mesh, lights with their line, gloss back, tablet. One optional note: widen the peeled band to about 40% of the picture so the mesh still reads at grid size; at present it is a narrow strip. Ready to go to Dinis with the panel's verdict.
