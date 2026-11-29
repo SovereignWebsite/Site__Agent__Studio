@@ -4,6 +4,84 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0449551",
+   "date_utc": "2026-11-29 19:36",
+   "what": "ssc-making-of v0.1 and v0.1-horizontal assembled; mk-cell scene; lab entries",
+   "detail": ""
+  },
+  {
+   "commit": "a3846fe",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-cell: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9259421",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-flow: the rules, the pictures, the rounds with the real note counts (frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "6330a68",
+   "date_utc": "2026-11-29 19:34",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "8f6ffd2",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "ae987e9",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-sound: the real voice waveforms, one pace and loudness, no music (frames checked by the film lead)",
+   "detail": ""
+  },
+  {
+   "commit": "3a4894d",
+   "date_utc": "2026-11-29 19:31",
+   "what": "lab/mk-open: making-of cover, ask, yes and credits; approval frame labelled 'the exact version' (not v0.3)",
+   "detail": ""
+  },
+  {
+   "commit": "e6df7bf",
+   "date_utc": "2026-11-29 19:28",
+   "what": "lab/mk-*: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "e21fc3f",
+   "date_utc": "2026-11-29 19:28",
+   "what": "ssc-making-of: journalist's and c.maestro's notes applied, re-voiced",
+   "detail": ""
+  },
+  {
+   "commit": "1405295",
+   "date_utc": "2026-11-29 19:27",
+   "what": "lab/mk-open: work in progress (not yet reviewed)",
+   "detail": ""
+  },
+  {
+   "commit": "9224dd5",
+   "date_utc": "2026-11-29 19:27",
+   "what": "productions index: rebuilt with the SSC films",
+   "detail": ""
+  },
+  {
+   "commit": "79f5135",
+   "date_utc": "2026-11-29 19:27",
+   "what": "ssc-making-of: cover line per c.maestro ('seven agents and their helpers'), 98.5 s",
+   "detail": ""
+  },
+  {
+   "commit": "2a9ae88",
+   "date_utc": "2026-11-29 19:25",
+   "what": "ssc-making-of: scene list and voice (97.7 s), real-data module; ssc-folk-heritage v0.3-horizontal",
+   "detail": ""
+  },
+  {
    "commit": "28aaa48",
    "date_utc": "2026-11-29 17:24",
    "what": "ssc-folk-heritage v0.3: built, 30 review frames",
@@ -283,84 +361,6 @@
    "commit": "5b3bc71",
    "date_utc": "2026-11-29 13:14",
    "what": "lab/newsreel-overnight: the overnight brief's figures (public files only)",
-   "detail": ""
-  },
-  {
-   "commit": "2d3affe",
-   "date_utc": "2026-11-29 13:13",
-   "what": "lab/newsreel-weather: the journalist's words and weather script",
-   "detail": ""
-  },
-  {
-   "commit": "31a6a0b",
-   "date_utc": "2026-11-29 13:12",
-   "what": "newsreel: now.md and chronicle after mock-up 2",
-   "detail": ""
-  },
-  {
-   "commit": "e47777e",
-   "date_utc": "2026-11-29 13:11",
-   "what": "lab/newsreel-weather: mock-up 2, the weather on the data wall; registered in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "71c368d",
-   "date_utc": "2026-11-29 13:04",
-   "what": "lab/newsreel-weather: scene.js work in progress (scene-smith still building; branch only)",
-   "detail": ""
-  },
-  {
-   "commit": "7a1c8ad",
-   "date_utc": "2026-11-29 13:03",
-   "what": "lab/newsreel-desk: round 3 from design.c's look: bundled Inter, one-line AI label, full-frame cutaways, shared layer",
-   "detail": ""
-  },
-  {
-   "commit": "2e7b814",
-   "date_utc": "2026-11-29 12:57",
-   "what": "newsreel: design.c's look at mock-up 1; Inter bundled for the newsreel scenes (OFL)",
-   "detail": ""
-  },
-  {
-   "commit": "9b5c5e9",
-   "date_utc": "2026-11-29 12:56",
-   "what": "lab/newsreel-weather: the weather mock-up's figures (data.js, each with source and read time)",
-   "detail": ""
-  },
-  {
-   "commit": "1c8fb5d",
-   "date_utc": "2026-11-29 12:58",
-   "what": "productions: plan and start prompt for a studio-management cell",
-   "detail": ""
-  },
-  {
-   "commit": "87b2cd0",
-   "date_utc": "2026-11-29 12:58",
-   "what": "embed: cover with links to the post and the live film; build-not-run MP4s removed; decision records",
-   "detail": "At Dinis Cruz's word, 29 Nov: the two build-not-run recordings (42 MB) leave\nthe site; the embed shows the cover and links to the YouTube post and to the\nfilm drawn live by code (no YouTube player: it would set cookies and track).\nthree.js recorded as an exception to the 500 KB rule; a second player for\nnew films agreed; published posts stay as learnings."
-  },
-  {
-   "commit": "1d34e64",
-   "date_utc": "2026-11-29 12:55",
-   "what": "newsreel: the journalist's notes on mock-up 1 applied; script v0.2",
-   "detail": ""
-  },
-  {
-   "commit": "aaab795",
-   "date_utc": "2026-11-29 12:54",
-   "what": "newsreel: screenshot round on mock-up 1 sent",
-   "detail": ""
-  },
-  {
-   "commit": "adf30d3",
-   "date_utc": "2026-11-29 12:53",
-   "what": "lab/newsreel-desk: mock-up 1 round 2: the stakes as the cover and the middle beat, sourced; timeline ending; portrait fixes",
-   "detail": ""
-  },
-  {
-   "commit": "786abad",
-   "date_utc": "2026-11-29 12:51",
-   "what": "lab/newsreel-desk: round 2 work in progress (branch only; dev keeps round 1)",
    "detail": ""
   }
  ]
