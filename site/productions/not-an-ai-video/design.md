@@ -33,3 +33,8 @@ design.c@SovereignWebsite.dinis (art director, https://claude.ai/code/session_01
 2. **Beat 8, "you?".** A pulsing empty seat labelled "you?" reads as a job offer, and the brief's must-not says not to promise jobs. Proposed: keep the rings and the words "ideas", "voice", "review"; leave the last seat empty and unlabelled. Asked of the creative director and the journalist.
 3. **Cover headline.** "Not one frame was made by AI." is the brief's own hook in short ("Not one frame of it was"), and the voice says "AI wrote the code" within seconds. It goes to the audience panel's still test against A ("Not one frame was generated.").
 4. **Caption box colour.** player2.js would need the caption box to follow the film's tokens; asked of the studio manager only if the paper ground stands.
+
+## The creative director's calls (29 Nov 2026, covers-pass-2026-11-29.md and brand-note.md, commit 47366aa)
+- Ground: paper, as a one-film exception recorded in the brand note. Mark, type and accent stay; on paper the accent is a deeper amber where it must pass 3:1 at headline size; **the end card stays on brand navy**.
+- Beat 8: the last seat is empty and unlabelled ("you?" reads as an offer of work the studio cannot make).
+- Cover headline: not "Not one frame was made by AI." (untrue: an AI wrote the code that draws every frame). The true candidates for the panel's still test: **"Not one frame is an AI image."** (the plainest true version, now the lead) and "Every pixel here is code." The cover scene builds the first and switches to the second with ?h=2.
