@@ -31,6 +31,11 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 ## Open with Dinis
 - Nothing from this cell for now.
 
+## Standing rules since 29 Nov ~13:55 UTC (Dinis Cruz, relayed by c.productions)
+- Files in Git up to 2 MB each (above that, a decision record and his sign-off); final videos on GitHub Releases of the film's own cell repository, one release per approved version; working media in vaults.
+- This film will move to its own cell repository and website when factory.c makes it; until then it stays in the studio. See site/productions/agent/decisions.md.
+- v0.4 waits on Dinis: length (about 2 min 16 or towards 90 s) and the cover (the wall or one hero picture); see v0.4/viewers.md.
+
 ## Who holds which write keys
 - This session signs with its own session key only (public half in site/keys/). Its private half lives in this container and ends with it.
 - No vault keys, no SG/Send token, no Higgsfield login are held or used by this session. Vault keys are sealed to c.maestro; generation is higgsfield.b's on account B.
