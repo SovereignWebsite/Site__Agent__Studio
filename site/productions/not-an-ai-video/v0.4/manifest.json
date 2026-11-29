@@ -1,0 +1,92 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "not-an-ai-video",
+ "version": "v0.4",
+ "digest": "70dc2992817eaeef35ff25eac13d205cc32f6b7204c6c21f182f76627ef7be05",
+ "files": [
+  {
+   "path": "assets/player2.js",
+   "sha256": "182200f48c1313e2cc7b67d9d88bb22d328b2b48dffe76a65e34e0999e2eb377"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/scenes.json",
+   "sha256": "83266a52c4573d761e745c34fd1be43d22ffb2e266bf92284928cd8f2684cadf"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/01-hook.mp3",
+   "sha256": "2f03db004e5cb64a5166ebcd96d5963261fc034b8a5b95d1bbb0f5b7ec6304f8"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/02-turn.mp3",
+   "sha256": "738b631d6fb9ac58d69b68a2de9c229ab5ae029470212d6d175dbaf7bd5171ee"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/03-ask.mp3",
+   "sha256": "bc32d13fccd2d4eacd8ebfe24178cee249b7b5bf276d7a64f311310d812c1781"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/04-making.mp3",
+   "sha256": "4510bf28f4f68bba3a09a2312203e4b27bd6d08cb5706a7d41cacf0d349dddb3"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/05-piles.mp3",
+   "sha256": "f67fd6043c2fd6882b94250bcefbca9876662e2331a192e37598cae0750cd614"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/06-change.mp3",
+   "sha256": "c20dc0046227cc143d6147febbadcefc95262f7a4b6568a2bda010dfd4ab6995"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/07-same.mp3",
+   "sha256": "a493113974417801f0cae6fbf604af416098c3cd69d3163070294dc2419dd583"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/08-people.mp3",
+   "sha256": "847f37139c5cd348dd714ed100f87b77f76a1841f8b384fa9d887e2d2a65d857"
+  },
+  {
+   "path": "not-an-ai-video/v0.4/audio/09-line.mp3",
+   "sha256": "84c2650bda485b3300883375b1b762e0f8578ac1c87c7fdb3f60c2a9fbb1ecd3"
+  },
+  {
+   "path": "assets/brand/sws-wordmark.svg",
+   "sha256": "ede7cfad399d721917d8c7f9b854b0d71b81e9b0d96c45dcbb117cefebce2188"
+  },
+  {
+   "path": "lab/notai-ask/scene.js",
+   "sha256": "580dfdfa7c15b4301d643ac8449c3c493d3b738e893f6245d48e1dc205b383a2"
+  },
+  {
+   "path": "lab/notai-batteries/scene.js",
+   "sha256": "b10708b9826393dac5924a7ecc262cc715c9600df9afa5f4e230e2baadb847da"
+  },
+  {
+   "path": "lab/notai-cover/scene.js",
+   "sha256": "5af600616173e91365fa1cf72656e8017b91ab5da8524d428c2f4fd2eb005d0e"
+  },
+  {
+   "path": "lab/notai-endcard/scene.js",
+   "sha256": "ac81d94b950944e3d68c785ba9f627f804bc5ab333416131c4b2ec83a477b4bb"
+  },
+  {
+   "path": "lab/notai-fix/scene.js",
+   "sha256": "0f3e48e3d87216de01c3e1984c4e02055150b16e251cffb798fbdaeb81902905"
+  },
+  {
+   "path": "lab/notai-making/scene.js",
+   "sha256": "8071ae59fb5f8bcc2dd8bdd6dab44210f15e54a5d369e364b61bf680179128a5"
+  },
+  {
+   "path": "lab/notai-people/scene.js",
+   "sha256": "fc9408f4ff6e1c2cdf9e09441dc6ec16c4400dac81610d7e0afa22e28b4f9142"
+  },
+  {
+   "path": "lab/notai-same/scene.js",
+   "sha256": "6a5d6d2f17fca7dfcadb5b3cc6582ba4158bd4cd8f68619507de38a02b92ab27"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

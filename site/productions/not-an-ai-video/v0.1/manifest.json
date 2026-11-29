@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "not-an-ai-video",
  "version": "v0.1",
- "digest": "ac96b91e57b481471f9e6c31e456828bc50e0074fe7b81c9d8f5e425ca26f973",
+ "digest": "70bbfc6bf0cbd97263f4878b981df1988f6cedd423f85450bf6f7e2fbb7b8d08",
  "files": [
   {
    "path": "assets/player2.js",
@@ -58,7 +58,7 @@
   },
   {
    "path": "lab/notai-batteries/scene.js",
-   "sha256": "a405da496451fbcccc83e483bf3e2c0edf9158dc00bfb4437e6336a487ff0d35"
+   "sha256": "b10708b9826393dac5924a7ecc262cc715c9600df9afa5f4e230e2baadb847da"
   },
   {
    "path": "lab/notai-cover/scene.js",
@@ -74,7 +74,7 @@
   },
   {
    "path": "lab/notai-people/scene.js",
-   "sha256": "d78f748f7ab2bbaf8f592c87d62effa06d602247e2935b2f524a6163558933b2"
+   "sha256": "fc9408f4ff6e1c2cdf9e09441dc6ec16c4400dac81610d7e0afa22e28b4f9142"
   },
   {
    "path": "lab/notai-same/scene.js",

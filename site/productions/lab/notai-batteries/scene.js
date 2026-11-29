@@ -230,7 +230,7 @@ export async function create({ canvas, THREE, reduced }) {
       const [lx, ly] = L.top, bg = e < 1;
       const done = n >= CHARGES && t >= T_RING[0];
       if (done) { let hx = lx; hx += text(fmt(MID), hx, ly, { size: L.head, weight: 700, color: C.coral }); hx += text(' to ', hx, ly, { size: L.head, weight: 400, color: C.coral }); text(fmt(CHARGES), hx, ly, { size: L.head, weight: 700, color: C.coral }); }
-      else text(fmt(n), lx, ly, { size: L.head, weight: 700, color: C.coral, bg });
+      else if (n >= MID) text(fmt(n), lx, ly, { size: L.head, weight: 700, color: C.coral, bg }); // shown from the mid-sized model's figure up, so every number on screen is one the voice says or passes through
       L.labs.forEach(([dy, s, size, weight]) => text(s, lx, ly + dy, { size, weight, bg }));
     }
     if (L.rule && n > 0) { // portrait: an ink bracket over the whole block, under its label
@@ -260,7 +260,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.stroke(); g.setLineDash([]);
       if (f >= 1) { g.fillStyle = C.slate; g.fillRect(x0 + b[0], y0 + Math.round(b[1] * 0.3), 4, Math.round(b[1] * 0.4)); text('?', c[0] - 2, y0 + Math.round(b[1] / 2), { size: 24, weight: 700, color: C.slate, align: 'center', base: 'middle' }); }
       if (qs >= 6) {
-        const lines = [['+ the AI that wrote the code:', 400], ['not measured yet', 700]], k = Math.min(2, Math.floor((qs - 6) / 3) + 1);
+        const lines = [['+ AI writing (code, script, reviews):', 400], ['not measured yet', 700]], k = Math.min(2, Math.floor((qs - 6) / 3) + 1);
         for (let i = 0; i < k; i++) text(lines[i][0], txt[0], txt[1] + i * gap, { size, weight: lines[i][1] });
       }
     }

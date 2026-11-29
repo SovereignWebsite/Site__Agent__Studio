@@ -25,7 +25,7 @@ const steps = (t, t0) => Math.floor((t - t0) * FPS + 1e-6); // whole 1/12 s step
 // The ring, clockwise from the top: P = a person (with its word), A = an agent, E = the seat left empty.
 const SEATS = [
   { k: 'P', word: 'ideas', i: 0 }, { k: 'A', i: 0 }, { k: 'A', i: 1 }, { k: 'A', i: 2 },
-  { k: 'P', word: 'judgement', i: 1 }, { k: 'A', i: 3 }, { k: 'P', word: 'review', i: 2 },
+  { k: 'P', word: 'judgement', i: 1 }, { k: 'A', i: 3 }, { k: 'P', word: 'taste', i: 2 },
   { k: 'A', i: 4 }, { k: 'E' }, { k: 'A', i: 5 },
 ];
 const NS = SEATS.length;
