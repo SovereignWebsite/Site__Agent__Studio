@@ -44,11 +44,13 @@ const gapW = (s) => (s < 1.5 ? 0 : Math.max(1, Math.round(s * 0.5)));   // at tr
 
 // Layouts at true scale (s = 1). block: top-left on screen; hero: the half battery's cell (col, row) beside the block.
 const LAY = {
-  port: { block: [49, 316], hero: [0, 53], start: [230, 690], close: 'below', top: [49, 128], tag: 'below', small: [49, 944], smallLines: 2 },
-  land: { block: [64, 136], hero: [54, 49], start: [880, 450], close: 'right', top: [760, 136], tag: 'right', small: [64, 650], smallLines: 1 },
+// keep: the labels' zone (x0, y0, x1, y1); the block is never drawn inside it, so the words and the pile never overlap.
+// rule: in portrait an ink rule under the labels, the edge of the block's zone.
+  port: { block: [49, 394], hero: [0, 53], start: [230, 780], top: [49, 128], tag: 'below', small: [49, 312], smallLines: 2, keep: [0, 0, 720, 382], rule: 374 },
+  land: { block: [64, 136], hero: [54, 49], start: [880, 450], top: [760, 136], tag: 'right', small: [64, 650], smallLines: 1, keep: [748, 0, 1280, 330] },
 };
 
-const T_DRAW = [0.1, 1.15], T_NUB = 1.25, T_FILL = [1.35, 1.75], T_HALF = 1.75;
+const T_DRAW = [-0.45, 0.9], T_NUB = 1.0, T_FILL = [1.05, 1.45], T_HALF = 1.45;   // the outline is a third drawn at t = 0
 const T_PULL = [2, 8], T_FILLIN = [2.4, 7.4], T_RING = [7.4, 7.9], T_HOLD = 8;
 
 export async function create({ canvas, THREE, reduced }) {
@@ -57,7 +59,7 @@ export async function create({ canvas, THREE, reduced }) {
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), scene = new THREE.Scene();
   const col = (hex) => new THREE.Vector3(...['r', 'g', 'b'].map((k, i) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) / 255));
   const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uCam: { value: new THREE.Vector2() }, uS: { value: 1 },
-    uLine: { value: 1 }, uGap: { value: 1 }, uCount: { value: 0 }, uGround: { value: col(C.ground) }, uGrid: { value: col(C.grid) },
+    uLine: { value: 1 }, uGap: { value: 1 }, uCount: { value: 0 }, uKeep: { value: new THREE.Vector4(0, 0, 0, 0) }, uGround: { value: col(C.ground) }, uGrid: { value: col(C.grid) },
     uCoral: { value: col(C.coral) } };
   const head = `uniform vec2 uRes; uniform vec2 uCam; uniform float uS;
     vec2 toScreen(vec2 w) { return (w - uCam) * uS + uRes * 0.5; }
@@ -92,13 +94,14 @@ export async function create({ canvas, THREE, reduced }) {
         if (aIdx >= uCount) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
         vec2 p = vTL + position.xy * vec2(${BW}.0, ${BH}.0) * uS + (position.xy * 2.0 - 1.0) * 2.0;
         gl_Position = toClip(p); }`,
-    fragmentShader: `${fhead} uniform float uLine; uniform float uGap; uniform vec3 uCoral; uniform vec3 uGround; varying vec2 vTL;
+    fragmentShader: `${fhead} uniform vec4 uKeep; uniform float uLine; uniform float uGap; uniform vec3 uCoral; uniform vec3 uGround; varying vec2 vTL;
       bool inR(vec2 q, vec2 a, vec2 b) { return q.x >= a.x && q.x < b.x && q.y >= a.y && q.y < b.y; }
       void main() { vec2 q = fragPx() - floor(vTL + 0.5); float s = uS;
         vec2 body = floor(vec2(9.0, 7.0) * s + 0.5);
         bool nub = inR(q, vec2(body.x, floor(2.0 * s + 0.5)), vec2(floor(10.0 * s + 0.5), floor(5.0 * s + 0.5)));
         bool inB = inR(q, vec2(0.0), body);
         if (!inB && !nub) discard;
+        vec2 f = fragPx(); if (f.x >= uKeep.x && f.x < uKeep.z && f.y >= uKeep.y && f.y < uKeep.w) discard;
         bool edge = nub || !inR(q, vec2(uLine), body - uLine);
         bool fill = inR(q, vec2(uLine + uGap), body - uLine - uGap);
         gl_FragColor = vec4((edge || fill) ? uCoral : uGround, 1.0); }` });
@@ -179,7 +182,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // The block fills in row by row, stepped, a little faster as it goes.
     const fp = clamp((tq - T_FILLIN[0]) / (T_FILLIN[1] - T_FILLIN[0]), 0, 1), n = Math.round(CHARGES * Math.pow(fp, 1.25));
-    U.uCam.value.set(cam[0], cam[1]); U.uS.value = s; U.uLine.value = lineW(s); U.uGap.value = gapW(s); U.uCount.value = n;
+    U.uCam.value.set(cam[0], cam[1]); U.uS.value = s; U.uLine.value = lineW(s); U.uGap.value = gapW(s); U.uCount.value = n; U.uKeep.value.set(...L.keep);
 
     g.clearRect(0, 0, w, h);
     const [hx, hy] = toS(heroW[0], heroW[1]); hero(hx, hy, s, tq);
@@ -192,9 +195,8 @@ export async function create({ canvas, THREE, reduced }) {
 
     // "½" rides with its battery: from beside the close-up to its place beside the ring.
     const heroPx = 10 * s, tagIn = tq >= T_HALF ? 1 : 0;
-    const closeOff = L.close === 'below' ? [-52, 7 * s / 2 + 36] : [heroPx / 2 + 40, -52];
-    const endOff = L.tag === 'below' ? [-5, 32] : [44, -52];
-    const off = [closeOff[0] + (endOff[0] - closeOff[0]) * e, closeOff[1] + (endOff[1] - closeOff[1]) * e];
+    // The tag hugs its battery at every scale: a fixed gap past the battery's edge (room for the ring at the end).
+    const off = L.tag === 'below' ? [-52 + 47 * e, 3.5 * s + 28.5] : [heroPx / 2 + 39, -52];
     const tagX = Math.round(hc[0] + off[0]), tagY = Math.round(hc[1] + off[1]);
     const tagW = halfTag(tagX, tagY, tagIn);
     if (tagIn && t >= T_HOLD) { // the drawn line beside the "½"
@@ -211,6 +213,7 @@ export async function create({ canvas, THREE, reduced }) {
       text('Same films, generated:', lx, ly + 108, { size: 32, bg });
       text(`about ${fmt(CHARGES)} iPad charges`, lx, ly + 146, { size: 32, weight: 700, bg });
     }
+    if (L.rule && n > 0) { g.fillStyle = C.ink; g.fillRect(L.top[0], L.rule, w - 2 * L.top[0], 2); }
     if (t >= T_HOLD) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };
       if (L.smallLines === 2) { text(`iPad Air battery, ${IPAD_WH} Wh`, sx, sy, o); text('an estimate · sources on the page', sx, sy + 30, o); }
       else text(`iPad Air battery, ${IPAD_WH} Wh · an estimate · sources on the page`, sx, sy, o);
