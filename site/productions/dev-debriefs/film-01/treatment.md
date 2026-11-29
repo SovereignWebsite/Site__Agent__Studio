@@ -1,6 +1,6 @@
-# Treatment v0.1: One page, one door, two worlds
+# Treatment v0.2: One page, one door, two worlds
 
-Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: waiting for design.c (asked through conductor.c); the pictures below fix what is where and what moves, not the look.
+Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.2 applies the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: waiting for design.c (asked through conductor.c); the pictures below fix what is where and what moves, not the look.
 
 ## 1. The line and the shape
 
@@ -8,38 +8,41 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 
 **For:** developers who know AWS and doubt that a browser can do this safely, or that a mock can be faithful.
 
-**Length:** 90 s, 232 words of narration at about 2.5 words a second (about 93 s: the critic and the voice timing will say what to trim). Horizontal first.
+**Length:** about 85 s, 200 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
 
-**The camera:** one world, one continuous camera. The film opens wide on a single browser window floating over a dark map; AWS sits far off at the right edge as a ring of service doors. Each beat zooms *in* to one thing (a token, a request, a line of code) and back *out* to the same wide shot, which changes a little each time: a path is added, a door opens, a second world appears. Beat 4 is the widest shot of all, the moment the map doubles.
+**Sound:** one quiet bed; soft ticks for the stamps, a click for the switch, a low knock for the guard, all under the voice.
+
+**The camera:** one world, one continuous camera. The film opens on its payoff for two seconds (the doubled map), then collapses to a single browser window floating over a dark map; AWS sits far off at the right edge as a ring of service doors. Each beat zooms *in* to one thing (a token, a request, a line of code) and back *out* to the same wide shot, which changes a little each time: a path is added, a door opens, a second world appears. Beat 4 is the widest shot of all, the moment the map doubles.
 
 | # | Beat | s | Badge | Blocks |
 |---|---|---|---|---|
-| 1 | One page | 0 to 8 | | browser, aws-ring |
+| 1 | One page, two worlds | 0 to 8 | | twin-world, browser, aws-ring |
 | 2 | Your Google sign-in is the key | 8 to 23 | LIVE | token, sts-gate |
-| 3 | The page signs its own calls | 23 to 38 | LIVE, some TWIN ONLY | signed-request, cors-door |
-| 4 | One door, two worlds | 38 to 63 | TWIN | transport-switch, twin-world |
-| 5 | Nothing by surprise | 63 to 75 | LIVE and TWIN | plan-diff |
-| 6 | What is real today | 75 to 84 | strip | badge-strip, roles-keyring |
-| 7 | Close | 84 to 90 | | browser, end-card |
+| 3 | The page signs its own calls | 23 to 37 | LIVE, some TWIN ONLY | signed-request, aws-ring |
+| 4 | One door, two worlds | 37 to 62 | TWIN | transport-switch, twin-world |
+| 5 | Nothing by surprise | 62 to 74 | TWIN (shown on synthetic data) | plan-diff |
+| 6 | What is real today | 74 to 81 | strip | badge-strip, roles-keyring |
+| 7 | Close | 81 to 86 | | browser, end-card |
 
 ## 2. The script
 
 ```
-BEAT 1 · "One page" · 0 to 8 s · 22 words
+BEAT 1 · "One page, two worlds" · 0 to 8 s · 22 words
 
 VOICE (made by AI)
-    This is an AWS console in a single web page.
-    No server. No AWS keys.
-    Just a browser, signed in with Google.
+    One web page. One door. Two worlds:
+    real AWS, or a twin of it.
+    No server. No AWS keys. Here is how.
 
 PICTURE
-    Wide. One browser window floats in the dark. Far right, a ring of
-    AWS service doors, unlabelled but for small service names. Between
-    them: nothing. The words "no server" sit where a server would be,
-    as an empty dashed box that fades out.
+    Open wide on the payoff: a browser window with a door, a real AWS
+    ring above, a glass copy below labelled "twin: synthetic". Two
+    seconds, then the glass copy folds away and the camera settles on
+    one window and the far ring of service doors. An empty dashed box
+    where a server would be fades out.
 
 SOURCES
-    FS 1 (README.md:2-6). The site is unofficial, not endorsed by AWS: end card.
+    FS 1 (README.md:2-6), FS e (transport.js:24-30).
 ```
 
 ```
@@ -52,130 +55,128 @@ VOICE (made by AI)
     accepted only for this site, and only for you.
 
 PICTURE
-    Zoom in on the window. A card drops into it: "ID token (JWT)", its
-    fields drawn as placeholder bars with labels only: sub, aud, exp.
-    The card flies right to a gate, "STS · AssumeRoleWithWebIdentity".
-    Zoom into the gate: a lock with two tumblers, "aud = this site",
-    "sub = you". Both turn. A second card comes back: "credentials",
-    no values, a ring timer at 60:00 that starts to burn down.
-    Zoom out: a thin amber path now joins window and AWS.
-    On screen: "OpenID Connect, on OAuth 2.0".
+    Zoom in on the window. A card drops in: "ID token (JWT)", fields as
+    labelled placeholder bars only: sub, aud, exp. It flies right to a
+    gate, "STS · AssumeRoleWithWebIdentity". Zoom into the gate: a lock
+    with two tumblers, "aud = this site", "sub = you" (the trust policy's
+    two StringEquals). Both turn. A card comes back: "credentials", no
+    values, a ring timer at 60:00 burning down. Zoom out: a thin path
+    now joins window and AWS. On screen: "OpenID Connect, on OAuth 2.0".
 
 SOURCES
     Google Identity Services overview; OpenID Connect Core 1.0 s2; RFC 7519;
-    RFC 6749. FS a.1, a.3, a.4 (app.js:156-163; bootstrap.yaml:24-34);
-    AWS STS API reference.
+    RFC 6749; AWS STS API reference. FS a.1, a.3, a.4 (app.js:156-163;
+    bootstrap.yaml:24-34).
 ```
 
 ```
-BEAT 3 · "The page signs its own calls" · 23 to 38 s · 39 words · LIVE, some TWIN ONLY
+BEAT 3 · "The page signs its own calls" · 23 to 37 s · 38 words · LIVE, some TWIN ONLY
 
 VOICE (made by AI)
-    Then the page calls AWS itself.
-    Every request is signed in the browser, with Signature Version 4:
-    four chained HMACs, no SDK.
-    Some AWS services answer a browser. Some do not,
-    and the page keeps a map of which.
+    After that, the page signs every AWS call itself,
+    with Signature Version 4, in WebCrypto.
+    No SDK. No server in between.
+    Where a service answers a browser, the call is live.
+    The rest are read from the twin.
 
 PICTURE
-    Zoom in on one request leaving the window: an envelope "GET".
-    It passes four stamps in a row: date, region, service, aws4_request;
-    a seal forms: "Authorization". Zoom out with it to the ring of doors:
-    Cost Explorer, IAM, CloudFormation open (amber light spills out);
-    Route 53, CloudTrail stay shut, a small "CORS" bar across them.
+    Zoom in on one request leaving the window: an envelope "GET". It
+    passes four stamps: date, region, service, aws4_request; a seal forms,
+    "Authorization". Zoom out with it to the ring: Cost Explorer, Budgets,
+    IAM, CloudFormation lit; the others frosted glass, "twin only",
+    "synthetic". No claim of why a frosted door is frosted.
 
 SOURCES
     AWS SigV4 reference; Fetch standard (CORS). FS b.1 to b.6
-    (sigv4.js:58-70; consoles.js:13-14). FS 3 (the LIVE map).
+    (sigv4.js:58-70; app.js:178-191; consoles.js:13-14). FS 3.
 ```
 
 ```
-BEAT 4 · "One door, two worlds" · 38 to 63 s · 65 words · TWIN
+BEAT 4 · "One door, two worlds" · 37 to 62 s · 57 words · TWIN
 
 VOICE (made by AI)
-    Every call goes through one door.
-    Behind that door, two worlds: real AWS, or a digital twin,
-    a synthetic AWS inside the page, answering in AWS's own formats.
-    The code above cannot tell which one answered.
-    If the twin does not know a service, the call stops there.
-    It never leaks out.
-    So you can load an attack, or a surge, and break it safely.
+    Every one of those calls goes through one door.
+    Behind it: real AWS, or the twin, answering in AWS's own formats,
+    quirks included. The code above cannot tell which.
+    In twin mode, an unknown call stops at the door,
+    and a test proves nothing leaks out.
+    So load an attack, or a surge, and break it safely.
 
 PICTURE
-    Zoom in to the six lines of the door, drawn as code, two lines lit:
+    Zoom in to the door's six lines, drawn as code, two lit:
     "if (twin) ... AwsTwin.handle" and "else fetch".
-    Pull out wide, wider than the opening: the map doubles. Above, the
-    real AWS ring; below, a glass copy of it inside the browser window,
-    labelled "twin: synthetic". A railway switch at the door flips; the
-    same envelope runs to either and the same answer card comes back.
-    A request to an unknown service hits a coral guard: "501 NotImplemented".
-    Last shot: the twin's log fills, first calm ("baseline"), then one
-    address scanning ("attack"), then ten times the visitors ("surge").
-    Corner label throughout: "synthetic data".
+    Pull out wider than ever: the map doubles again, real ring above,
+    glass twin below, "twin: synthetic". A switch flips; the same envelope
+    runs to either; the same answer card returns. Two quirk chips pass:
+    "IAM policies URL-encoded", "S3 paging past 1000 keys".
+    A call to an unknown service hits a coral guard: "501 NotImplemented".
+    Last shot: the twin's log fills, calm ("baseline"), then one source
+    scanning ("attack", the address drawn as a placeholder, never an IP),
+    then ten times the visitors ("surge"). Corner label: "synthetic data".
 
 SOURCES
-    FS e.1, e.2, e.7, e.9 (transport.js:5-30; twin.js packs;
-    test/twin.e2e.cjs:105). FS 4: 3 demo packs, 25 and 250 visitors an
-    hour (synthetic). FS 6: twin figures labelled synthetic.
+    FS e.1, e.2, e.7, e.9 (transport.js:5-30; test/twin.e2e.cjs:105);
+    FS e quirks (twin.js:449, :577); FS 4 (3 packs, 25 and 250 visitors
+    an hour, synthetic); FS 6.
 ```
 
 ```
-BEAT 5 · "Nothing by surprise" · 63 to 75 s · 31 words · LIVE and TWIN
+BEAT 5 · "Nothing by surprise" · 62 to 74 s · 24 words · TWIN
 
 VOICE (made by AI)
     Nothing changes AWS by surprise.
-    Every change is a plan: what AWS holds now, and what it will hold.
-    You press Approve. The page reads AWS again, then applies, and checks.
+    Every change is a plan: now, and after.
+    You press Approve. The page reads AWS again, applies, then checks.
 
 PICTURE
     Zoom in to a split pane, "Now" and "After you approve": one red line
-    out, one green line in. A cursor on "Approve". Freeze; a small read
-    arrow goes out to AWS and back ("same as shown"). The change lands;
-    a tick after the read-back.
+    out, one green line in. Cursor on "Approve". Freeze; a read arrow goes
+    out and back ("same as shown"). The change lands; a tick after the
+    read-back. Corner label: "synthetic data".
 
 SOURCES
-    FS d.1 to d.5 (plan.js:11-67; app.js:416-437).
+    FS d.1 to d.5 (plan.js:11-67; app.js:416-437). Shown in the twin: which
+    template version runs on a real account is not established (FS c).
 ```
 
 ```
-BEAT 6 · "What is real today" · 75 to 84 s · 25 words · strip
+BEAT 6 · "What is real today" · 74 to 81 s · 15 words · strip
 
 VOICE (made by AI)
-    Two roles, read and change, written as code.
     Of the ten services on the map, four answer live today.
-    The rest run on the twin.
+    The rest, twin only.
 
 PICTURE
     Zoom out to the ring. Two small keyrings by the window, "read" and
-    "change". Every door gets a badge: LIVE (amber) or TWIN ONLY (teal):
-    Cost Explorer, Budgets, CloudFormation, IAM live; Route 53, Lambda,
-    Firehose, CloudWatch Logs, CloudFront, CloudTrail twin only.
+    "change" (roles as code, on screen only). Every door gets a badge:
+    LIVE: Cost Explorer, Budgets, CloudFormation, IAM; TWIN ONLY:
+    Route 53, Lambda, Firehose, CloudWatch Logs, CloudFront, CloudTrail.
+    Small line: "sign-in, Cloud Control and S3 objects live too".
 
 SOURCES
     FS c (bootstrap.yaml:19-22, 61-64); FS 3 and 4 (consoles.js:14).
+    Wording waits for conductor.aws.c (section 4).
 ```
 
 ```
-BEAT 7 · "Close" · 84 to 90 s · 12 words
+BEAT 7 · "Close" · 81 to 86 s · 6 words
 
 VOICE (made by AI)
     One page. One door. Two worlds.
-    Next time: how the twin works.
 
 PICTURE
-    Widest shot again, both worlds, the window in the middle. End card:
+    Widest shot, both worlds, the window in the middle. End card:
     "aws.platform.sovereignweb.site · unofficial, not made or endorsed by
     Amazon Web Services · voice made by AI".
 
 SOURCES
-    FS 1. "Next time" only if Dinis asks for film 2; otherwise
-    "Every call, one door." (5 words).
+    FS 1.
 ```
 
 ## 3. The storyboard, in text pictures (horizontal)
 
 ```
-BEAT 1 wide                              BEAT 2 zoom in: the gate
+BEAT 1 after the payoff                             BEAT 2 zoom in: the gate
 +--------------------------------------+ +--------------------------------------+
 |                               o CE   | |  [ ID token (JWT) ]      STS         |
 |  +--------+     .........     o IAM  | |   sub ▬▬▬               +-----+      |
@@ -190,7 +191,7 @@ BEAT 3 four stamps, doors              BEAT 4 the map doubles
 | [GET]->|date|region|service|aws4|-># | |                 real AWS  o o o o    |
 |                                      | |  +--------+   /                      |
 |   o CE  open    o IAM open           | |  | page   |-<  switch                |
-|   o R53 |CORS|  o CloudTrail |CORS|  | |  | twin:  |   \                      |
+|   o R53 frosted  o CloudTrail frosted | |  | twin:  |   \                      |
 |                                      | |  |synthetic|   twin (glass) o o o o  |
 |                               LIVE   | |  +--------+   501 x  (coral guard)  |
 +--------------------------------------+ +--------------------------------------+
@@ -205,6 +206,7 @@ BEAT 5 the plan                        BEAT 6 the badge strip
 ```
 
 ## 4. Open questions for notes
-1. conductor.aws.c: is "four chained HMACs" right as said (date, region, service, aws4_request: FS b.3)? Is "of the ten services on the map, four answer live" fair given STS and Cloud Control are live outside the map (FS 3)?
-2. Dinis: the close line, "Next time: how the twin works" (a second film) or "Every call, one door."
-3. Dinis: name the site aloud, or only in the end card?
+1. conductor.aws.c (asked 29 Nov): beat 6's line, given STS, Cloud Control and S3 objects are live outside the map; and anything else to correct. The HMAC line is cut.
+2. Dinis: a second film, "how the twin works" (FS 7), only if you ask; this film no longer promises it.
+3. Dinis: name the site aloud, or only in the end card (as now)?
+4. design.c: amber is LIVE, so the credentials path and lit doors need another light (asked through conductor.c).

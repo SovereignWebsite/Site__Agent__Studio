@@ -15,5 +15,5 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - Notes from c.maestro and Dinis on the treatment: film-01/notes.md.
 
 ## Where it stands
-- Done: key published; brief.md, treatment.md v0.1, blocks.json (11 blocks, planned), series.md.
-- Next: critic and synthetic viewer on the treatment; design language; notes; then blocks and v0.1. Nothing built, nothing rendered.
+- Done: key published; brief.md, treatment.md v0.2 (after critic and synthetic viewer, notes.md), blocks.json (11 blocks, planned), series.md.
+- Next: design language (asked); conductor.aws.c fact answers (asked); notes from c.maestro and Dinis; then blocks and v0.1. Nothing built, nothing rendered.
