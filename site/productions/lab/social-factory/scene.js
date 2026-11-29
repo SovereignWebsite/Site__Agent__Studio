@@ -201,7 +201,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.fillStyle = `rgba(244, 241, 232, ${alpha})`; g.fillText(text, w / 2, hh / 2 + px * 0.08); });
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, opacity: 0 })));
     m.scale.set(cw / 2, ch / 2, 1); m.frustumCulled = false; hud.add(m); return m; };
-  const W = STORY.words, voiceP = plate(W.voice, 30, 500, 0.75), titleP = plate(W.title, 44, 600, 1), endP = plate(W.end, 44, 600, 1), discP = W.disclaimer.map((l) => plate(l, 26, 400, 0.88));
+  const W = STORY.words, voiceP = plate(W.voice, 30, 500, 0.75), titleP = plate(W.title, 44, 600, 1), endP = plate(W.end, 48, 600, 1), discP = W.disclaimer.map((l) => plate(l, 34, 400, 0.9));
   const place = (m, w, h, yk, op) => { m.position.set(Math.round(w / 2), -Math.round(h * yk), 0); m.material.opacity = op; m.visible = op > 0.004; };
 
   // a final soft overlay: vignette, and in the vertical cut a darker band under the captions
@@ -363,8 +363,8 @@ export async function create({ canvas, THREE, reduced }) {
     const TM = STORY.timing, endK = sstep((t - TM.end[0]) / 0.6), titleK = sstep((t - TM.title[0]) / 0.5) * (1 - sstep((t - TM.title[1] + 0.5) / 0.5));
     const voiceK = 1 - sstep((t - TM.voice[1] + 0.5) / 0.5);
     place(voiceP, w, h, port ? 0.05 : 0.07, voiceK); place(titleP, w, h, port ? 0.115 : 0.085, titleK);
-    place(endP, w, h, 0.28, endK); discP.forEach((m, j) => place(m, w, h, 0.28 + (54 + j * 36) / h, endK));
-    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.28 - 45 / h;
+    place(endP, w, h, 0.28, endK); discP.forEach((m, j) => place(m, w, h, 0.28 + (64 + j * 46) / h, endK));
+    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.28 - 55 / h;
     hudCam.right = w; hudCam.bottom = -h; hudCam.updateProjectionMatrix();
     renderer.autoClear = true; renderer.render(scene, camera); renderer.autoClear = false; renderer.render(hud, hudCam); renderer.autoClear = true;
   }
