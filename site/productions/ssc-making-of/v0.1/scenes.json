@@ -63,9 +63,9 @@
     0,
     6
    ],
-   "seconds": 9.7,
+   "seconds": 9.81,
    "title": "How one film was made",
-   "narration": "Three versions in one afternoon. Seven agents and their helpers, three repositories, and one person's yes. Here is how one film was made.",
+   "narration": "Three versions in one afternoon. Seven agents and their helpers, three repositories, and one owner who decides. Here is how one film was made.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -94,9 +94,9 @@
     6,
     14
    ],
-   "seconds": 8.55,
+   "seconds": 7.72,
    "title": "The ask",
-   "narration": "It began with a request: research for the Seven Sisters Conservatoire, and Dinis Cruz's word to make a film from it here, with the whole workflow.",
+   "narration": "It began with research for the Seven Sisters Conservatoire, and Dinis Cruz's word to make a film from it, with the whole workflow in the open.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -125,9 +125,9 @@
     0,
     10
    ],
-   "seconds": 11.11,
+   "seconds": 12.52,
    "title": "The cell",
-   "narration": "An Agile Cell is a small team of agents with one person thinking across it. Each agent keeps to its lane: the big picture, the design, the words, the sprint.",
+   "narration": "An Agile Cell is a small team of agents with one person thinking across it. Each agent keeps to its lane: the big picture, the design, the words, the sprint. Helpers are started for single jobs.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -156,9 +156,9 @@
     10,
     20
    ],
-   "seconds": 9.34,
+   "seconds": 9.05,
    "title": "Three repositories",
-   "narration": "Three repositories hold the work. The factory made the cell's repository and website, the studio holds the player and tools, and the cell keeps every version.",
+   "narration": "Three repositories hold the work. Our factory agent made the cell's repository and website, the studio holds the player and tools, and the cell keeps every version.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -187,9 +187,9 @@
     0,
     9
    ],
-   "seconds": 8.08,
+   "seconds": 11.48,
    "title": "The rules",
-   "narration": "Every fact came from a public source. The sacred card was left out, and every mention of the workshop says subject to suitable sponsorship.",
+   "narration": "Every fact came from a public source. One research card, about a sacred tradition, was left out on purpose, and every mention of the workshop says subject to suitable sponsorship.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -249,9 +249,9 @@
     0,
     13
    ],
-   "seconds": 16.57,
+   "seconds": 15.66,
    "title": "The sound",
-   "narration": "The voice is made by AI, and says so. A stock voice reads each line at one steady pace and one loudness, timed to its scene. There is no music. No machine should imitate songs that belong to living communities.",
+   "narration": "The voice is made by AI, and says so. A stock voice reads each line at one steady pace and one loudness, timed to its scene. There is no music. We chose not to have a machine imitate songs that belong to living communities.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
@@ -311,9 +311,9 @@
     14,
     24
    ],
-   "seconds": 7.72,
+   "seconds": 10.41,
    "title": "The yes",
-   "narration": "Nothing is published until the owner approves the exact version. And the cell is made to be forked, so the requester's own agents can take it from here.",
+   "narration": "Nothing is published until Dinis Cruz approves the exact version, and nothing is shown more widely until the names are checked. The cell is made to be forked, so the requester's own agents can take it from here.",
    "sources": [
     {
      "claim": "This project's own files: both repositories' histories, the cell's backlog, board, chronicle and reviews.",
