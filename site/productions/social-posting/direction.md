@@ -37,3 +37,13 @@ How we will make most films from now on, and the film should describe it:
 
 ## 7. Ask the agents
 - "Now I'm going to provide you guidance that you then should write down, and you should be asking the multiple agents for comment."
+
+## 8. Answers on treatment v5.2 (29 Nov 2026, later)
+- **Agent behaviour policies**: "make sure you mention our agent behavior policies, which are the ones that control a lot of this, and make sure that we have all these agents that stay within the lane and don't do stuff they're not supposed to do. That is super critical." (Source on screen: site/policy/abp.json, "Anything not listed here is not allowed".)
+- **Agile Cells is the word**: "You can mention it is an agentic workflow, but the word that you should be using is agile cells, because that's our brand. And then you can mention cells."
+- **Agile analogies**: "this is an agile sprint ... try to use agile analogies here ... it'll be interesting to see if you can actually correlate this to the 4 principles of agile, because I think we're now doing them here quite effectively." (The film uses the Agile Manifesto's four values.)
+- **The factory**: "our little factory is the studio cells at work. That's correct."
+- **Icons**: "you can put a standard mark, unaltered and small, as a label."
+- **The late pause**: "I don't think that late pause is needed." Cut.
+- **The moment of approval** is the download: "the moment of approval is the moment where I download the video ... from the website, it's not bureaucracy ... That's the moment where I get to flip personas in my head and really look at this from a release point of view, which is why sometimes you only pick up certain things at that moment in time, which is okay." Then he gives the SG/Send link: "maybe just put a little animation that says we actually use our own technology to send the files encrypted around ... when the file goes to SG/Send and then comes back, that's the moment of approval, and from that moment on, the thing happens automatically or happens on the schedule that we set up. Buffer has the option to send it straight away, or ... schedule it for a particular time, which is also very important."
+- **Signed, later**: "you could sign that video with my key on the client ... we can add that later." Until then the film says "approves" / "the approval", not "signs".

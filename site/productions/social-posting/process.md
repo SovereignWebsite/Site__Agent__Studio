@@ -46,3 +46,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 01:21: the journalist signs off v5; notes applied as v5.1. Waiting on c.maestro, then Dinis.
 - 29 Nov 01:28: conductor.c reports its third session, session_01Kw9UwF4Lj4AprQ6uRrEwNa (as told by that session); c.productions is session_01Kw9UwDmA5VC49aq6xN4abh.
 - 29 Nov 01:35: c.maestro signs off v5.1; notes applied as v5.2 and the rules above. All three agents have signed off the big brief; it goes to Dinis.
+- 29 Nov: Dinis answers v5.2 (direction.md 8): Agile Cells, a sprint, the four values, lanes from the agent behaviour policies, approval is the download sent through SG/Send, Buffer now or scheduled, late pause cut. Treatment v6 goes to the cell for one round.
