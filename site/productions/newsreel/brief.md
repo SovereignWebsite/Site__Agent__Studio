@@ -17,7 +17,7 @@ Lead: c.newsreel (account C, cl-3), session_01Kw9UwFirEFkkQuKMzK2i4R. Started 29
 |---|---|---|---|---|
 | 1 | **The daily newsreel**, working title "PrompTugal.news, the latest" | 60 to 90 s, daily | five stories from the feed, each with its date on the lower-third, one data panel, weather hand-off; first script: script.md | What happened in Portugal today, and why does it matter? |
 | 2 | **The weather report**: London, the Algarve, Portugal | 45 to 60 s, daily | map, three-day strip, warnings, "the London check" | What will the weather do, and is London better than the Algarve today? |
-| 3 | **The overnight brief for Dinis** (experiment) | 60 s | his agents' public work overnight: commits, cells, versions, costs where published | What happened while I slept, and what needs me? |
+| 3 | **The overnight brief for Dinis** (experiment) | 60 s | public files only: what waits on him and what changed overnight; built from the maestros' decisions feed (PrompTugal__News__Website board/team/maestro.c/channel/decisions.json) and public changes | What happened while I slept, and what needs me? |
 | 4 | **PrompTugal, the description** | text | encyclopaedia-style draft by the journalist: description.md (all sources are the team's own; no independent coverage found, and it says so) | What is PrompTugal.news? |
 | later | Cyber incident debrief; team-to-team debrief; the always-live channel page | | after 1 to 3 work | |
 
@@ -94,6 +94,6 @@ Every fact with its URL and date read; public data only; fictional presenters on
 5. The description of PrompTugal names the three editors as the about page lists them: fine to keep in the entry?
 
 ## Next
-1. The table signs this off (time box 6 hours). Journalist: signed off with notes (applied). design.c: pass 1 applied. Waiting: c.maestro.
+1. The table signs this off (time box 6 hours). Journalist: signed off with notes (applied). design.c: pass 1 applied. c.maestro: signed off v0.2 (12:37 UTC). The table has signed off; the brief goes to Dinis with the five open questions.
 2. Storyboards v0.1 (storyboards/index.html) reviewed by the table and a critic.
 3. Mock-up 1: setting A with Duarte reading today's five headlines, from the presenters library, in the scene lab.
