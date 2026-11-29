@@ -11,7 +11,9 @@
  "label_end_only": true,
  "voice": {
   "made_by_ai": true,
-  "note": "Not yet voiced: c.productions runs voice.py (the film lead holds no token)."
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3 (planned; v0.1 is not yet voiced)",
+  "speed": 1.3
  },
  "from": {
   "what": "Treatment v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis Cruz's answers)",

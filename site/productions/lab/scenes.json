@@ -190,6 +190,16 @@
    "id": "dd-door",
    "title": "One door, two worlds",
    "beat": "dev-debriefs film-01 beat 4: one transport sends the same call to real AWS or to a synthetic twin and gets the same answer; an unknown call stops at the door; the twin's log under three demo packs."
+  },
+  {
+   "id": "dd-signed-request",
+   "title": "The page signs its own calls",
+   "beat": "dev-debriefs film-01 beat 3: four stamps cut a signing key, the request is sealed in the browser, and the doors resolve live or twin only."
+  },
+  {
+   "id": "dd-plan-diff",
+   "title": "Nothing by surprise",
+   "beat": "dev-debriefs film-01 beat 5: a trust-policy plan as a diff; Approve, a re-read of the role, then the change lands (in the twin)."
   }
  ]
 }

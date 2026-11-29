@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f539263",
+   "date_utc": "2026-11-29 04:15",
+   "what": "social-posting v0.2: signed off by the cell; in review for Dinis Cruz",
+   "detail": ""
+  },
+  {
    "commit": "e3b8226",
    "date_utc": "2026-11-29 04:11",
    "what": "dev-debriefs: film-01 production.json and v0.1 scenes (silent, not yet registered); lab work in progress",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 02:24",
    "what": "Rebuild: changes.json after the rebase",
    "detail": ""
-  },
-  {
-   "commit": "5031329",
-   "date_utc": "2026-11-29 02:24",
-   "what": "social-posting v0.1: the fifth scene (social-channels); on the timeline",
-   "detail": "Five lab scenes built by scene-smith sub-agents and checked by the film\nlead; v0.1 assembled from treatment v6.2, voiced at 88 s, vertical with\nthe safe area. Status: building, not reviewed, nothing published."
   }
  ]
 }
