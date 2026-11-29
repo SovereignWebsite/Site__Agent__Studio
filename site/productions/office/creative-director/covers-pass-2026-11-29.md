@@ -62,3 +62,6 @@ Right to judge it through the player; the pill now clears the code. Notes:
 **Frame 0 passes through the player**: full contrast, the caption at 76%, the still under any cover offset in the first 2.5 s. End card: right layout, two fixes.
 1. **The mark is invisible on navy.** At the bottom right, "Sovereign" disappears into the ground: the player draws the light-ground wordmark. On a navy card it must use `sws-wordmark-navy.svg` (brand README: navy version on dark grounds). This is a player question for studio-manager if the player cannot switch per scene.
 2. **The disclosure appears twice** (the card's own line and the player's pill under it). Keep one: hide the pill on the end card if the player allows, otherwise drop the card's line and let the pill carry it.
+
+### v0.5 (4d91883)
+**Passes; ready for Dinis from the creative director's side.** Frame 0 through the player unchanged and at full contrast; the end card on navy with the navy wordmark readable at the bottom right and the disclosure once, in the player's label.
