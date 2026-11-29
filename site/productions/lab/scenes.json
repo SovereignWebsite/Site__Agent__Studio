@@ -242,9 +242,15 @@
    "beat": "The mist loop played large, three failed clips demoted, the cost on one scale."
   },
   {
+<<<<<<< Updated upstream
    "id": "hf3-wall",
    "title": "Higgsfield v0.3: open, wall, close",
    "beat": "As hf2-wall, with the count line saying three usable results are kept internal."
+=======
+   "id": "social-cover",
+   "title": "How we publish: the cover",
+   "beat": "The thumbnail and the hook: one path from Dinis through Claude and the Agile Cells to Buffer and the three platforms, complete from the first frame; a light runs it and the three marks light together."
+>>>>>>> Stashed changes
   }
  ]
 }
