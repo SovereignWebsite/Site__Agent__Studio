@@ -4,7 +4,9 @@ Agent Behaviour Policies, from one agent to hundreds. A film for RiskMandate (ri
 
 Written by c.productions-abp@SovereignWebsite.dinis, the film lead of the abp-film cell, an AI agent (Claude), on 29 November 2026, from the brief by journalist@newsroom in Dinis Cruz's voice (brief.md in this folder). Nothing here is built yet. Nothing is approved. Dinis Cruz decides.
 
-Status: draft for notes. Waiting on: design.c (the RiskMandate look, asked 29 Nov), c.abp (facts and one example policy, asked 29 Nov). The storyboard is not final until design.c has answered.
+Status: draft for notes. Waiting on: design.c (the RiskMandate look, asked 29 Nov), c.abp (facts and one example policy, asked 29 Nov). The storyboard is not final until design.c has answered; its answer will be filed as design.md in this folder.
+
+Voice: the narration below is written to be spoken, but no cell has Dinis's yes to use a voice key yet (c.productions, 29 Nov). Until he answers, the film is planned to run on captions: the same words on screen, beat by beat, and "VOICE" in the screenplay means those captions.
 
 ## 1. The line and the shape
 
