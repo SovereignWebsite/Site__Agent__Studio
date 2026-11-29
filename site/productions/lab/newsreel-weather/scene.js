@@ -6,7 +6,7 @@
 // that nothing is above green. [8,14] today's highs: bars grow out of the map from north to south, Bragança, Porto,
 // Lisboa, then Faro in amber, each value landing on its bar. [14,18] cutaway: Faro's next three days, a strip.
 // [18,20.2] the London check is tried: a line leaves Faro's bar for London and stops halfway, because the London
-// file is from yesterday. [20.2,24] cutaway: the check as a visible state, skipped today, no verdict on stale data.
+// file is from yesterday. [20.2,24] cutaway: the check as a visible state: no verdict today, the London frame empty.
 // Every figure comes from ./data.js and shows its source and read time. Uses the PrompTugal.news presenters library
 // 0.1.0 (../newsreel-desk/presenters-0.1.0, Apache-2.0) driving its Stage and Director on the lab's canvas.
 // A lab scene component (see ../harness.js). render(t) is a pure function of t. Apache-2.0.
@@ -112,14 +112,14 @@ const MAPPOS = { land: [0.75, 0, -0.55], port: [-0.15, 0, -1.65] };
 // camera shots: [pos, look, fov]
 const SHOTS = {
   land: {
-    cover: [[0.75, 3.3, 3.9], [0.85, 0.7, -1.0], 40],
+    cover: [[0.8, 3.5, 4.7], [0.8, 0.95, -0.2], 40],
     open0: [[-0.2, 2.2, 7.6], [-0.35, 1.0, -0.6], 34], open1: [[-0.1, 2.35, 7.0], [-0.2, 1.0, -0.6], 34],
-    rise0: [[0.0, 2.7, 6.6], [0.05, 0.9, -0.6], 36], rise1: [[0.15, 3.4, 5.9], [0.2, 0.75, -0.65], 36],
+    rise0: [[-0.5, 1.75, 4.7], [-0.35, 1.0, -0.5], 36], rise1: [[-0.4, 1.95, 4.35], [-0.3, 0.98, -0.5], 36],
     high0: [[0.3, 3.6, 5.0], [0.45, 1.0, -0.8], 40], high1: [[0.35, 3.5, 4.6], [0.5, 1.02, -0.8], 40],
     chk0: [[0.35, 3.4, 4.8], [0.75, 0.5, -1.15], 42], chk1: [[0.4, 3.3, 4.5], [0.78, 0.52, -1.15], 42],
   },
   port: {
-    cover: [[-0.15, 3.6, 3.8], [-0.1, 1.05, -1.8], 56],
+    cover: [[-0.15, 3.6, 4.2], [-0.1, 1.3, -1.6], 56],
     open0: [[-0.8, 1.9, 6.2], [-0.7, 1.15, -0.8], 50], open1: [[-0.75, 2.0, 5.7], [-0.6, 1.1, -0.8], 50],
     rise0: [[-0.75, 2.7, 6.0], [-0.65, 1.0, -1.2], 52], rise1: [[-0.65, 3.5, 5.3], [-0.55, 0.95, -1.3], 52],
     high0: [[-0.6, 3.9, 4.8], [-0.5, 1.0, -1.5], 54], high1: [[-0.55, 3.8, 4.5], [-0.45, 1.0, -1.5], 54],
@@ -326,12 +326,12 @@ export async function create({ canvas, THREE, reduced }) {
       const k = ease(prog(t, a, a + 0.3)) * (1 - ease(prog(t, b - 0.25, b))); if (k <= 0) continue;
       const x = P.m, yb = P.ltBottom, h1 = P.ltS * 1.5, h2 = P.lt2S * 1.75, avail = W - 2 * P.m, tag = 'Weather';
       const ts = fit(title, P.ltS, 700, avail - 160, 34), ss = fit(sub, P.lt2S, 500, avail - 40, 18);
-      const tW = tw(title, ts, 700), gW = tw(tag, P.lt2S, 700), w = Math.min(avail, tW + gW + 80), w2 = Math.min(avail, Math.max(tw(sub, ss, 500) + 40, w * 0.7));
+      const tW = tw(title, ts, 700), showTag = tW + tw(tag, P.lt2S, 700) + 80 <= avail, gW = showTag ? tw(tag, P.lt2S, 700) : -38, w = Math.min(avail, tW + gW + 80), w2 = Math.min(avail, Math.max(tw(sub, ss, 500) + 40, w * 0.7));
       hud.save(); hud.beginPath(); hud.rect(x, yb - h1 - h2 - 4, Math.max(w, w2) * k, h1 + h2 + 8); hud.clip();
       hud.fillStyle = AMBER; hud.fillRect(x, yb - h1 - h2, w, h1);
       txt(title, x + 20, yb - h2 - h1 / 2 + ts * 0.36, ts, 700, NAVY);
-      hud.fillStyle = 'rgba(11,20,32,0.25)'; hud.fillRect(x + w - gW - 38, yb - h2 - h1 + 9, 1.5, h1 - 18);
-      txt(tag, x + w - 18, yb - h2 - h1 / 2 + P.lt2S * 0.36, P.lt2S, 700, NAVY, 'right');
+      if (showTag) { hud.fillStyle = 'rgba(11,20,32,0.25)'; hud.fillRect(x + w - gW - 38, yb - h2 - h1 + 9, 1.5, h1 - 18);
+        txt(tag, x + w - 18, yb - h2 - h1 / 2 + P.lt2S * 0.36, P.lt2S, 700, NAVY, 'right'); }
       hud.fillStyle = 'rgba(11,20,32,0.95)'; hud.fillRect(x, yb - h2, w2, h2);
       txt(sub, x + 20, yb - h2 / 2 + ss * 0.36, ss, 500, INK);
       hud.restore();
@@ -378,7 +378,7 @@ export async function create({ canvas, THREE, reduced }) {
     const C = P.cut; hud.save(); hud.globalAlpha = clamp(k * 1.5);
     hud.fillStyle = AMBER; hud.fillRect(C.x, C.headY - P.cutHead + 2, 6, P.cutHead * (wrapT(head, P.cutHead, 700, C.w - 24).length * 1.2 - 0.2));
     wrapT(head, P.cutHead, 700, C.w - 24).forEach((l, i) => txt(l, C.x + 20, C.headY + i * P.cutHead * 1.2 + (1 - k) * 10, P.cutHead, 700, INK));
-    txt(src, C.x, C.srcY, P.srcS, 500, SOFT);
+    const sl = wrapT(src, P.srcS, 500, C.w); sl.forEach((l, i) => txt(l, C.x, C.srcY - (sl.length - 1 - i) * P.srcS * 1.3, P.srcS, 500, SOFT));
     hud.restore();
   }
 
@@ -404,13 +404,13 @@ export async function create({ canvas, THREE, reduced }) {
     const base = top + ch - P.dayS * 3.2, maxH = base - (top + P.dayS * 2 + 40 + P.bigS + 14), vmax = 21;
     miniMap(t, P, T_ALG + 0.3, true);
     DAYS.forEach((d, i) => {
-      const t0 = T_ALG + 0.45 + i * 0.55, a = sstep(prog(t, t0, t0 + 0.3)); if (a <= 0) return;
-      const x = C.x + i * (cw + gap), col = i === 0 ? AMBER : 'rgba(255,200,87,0.78)';
+      const t0 = T_ALG + 0.35 + i * 0.35, a = sstep(prog(t, t0, t0 + 0.3)); if (a <= 0) return;
+      const x = C.x + i * (cw + gap), col = AMBER;   // all three are Faro: one amber; today is marked by its frame only
       hud.save(); hud.globalAlpha = a;
-      hud.fillStyle = i === 0 ? 'rgba(255,200,87,0.10)' : 'rgba(18,38,58,0.9)'; rrect(x, top, cw, ch, 10); hud.fill();
-      hud.strokeStyle = i === 0 ? 'rgba(255,200,87,0.6)' : 'rgba(95,208,197,0.25)'; hud.lineWidth = 2; rrect(x + 1, top + 1, cw - 2, ch - 2, 10); hud.stroke();
-      txt(d.label, x + cw / 2, top + P.dayS + 18, P.dayS, 700, i === 0 ? AMBER : INK, 'center');
-      if (i === 0) txt('today', x + cw / 2, top + P.dayS * 2 + 24, P.smallS, 600, SOFT, 'center');
+      hud.fillStyle = 'rgba(18,38,58,0.9)'; rrect(x, top, cw, ch, 10); hud.fill();
+      hud.strokeStyle = i === 0 ? AMBER : 'rgba(95,208,197,0.25)'; hud.lineWidth = i === 0 ? 3 : 2; rrect(x + 1, top + 1, cw - 2, ch - 2, 10); hud.stroke();
+      txt(d.label, x + cw / 2, top + P.dayS + 18, P.dayS, 700, INK, 'center');
+      if (i === 0) txt('today', x + cw / 2, top + P.dayS * 2 + 24, P.smallS, 700, AMBER, 'center');
       // the high, as a bar from zero in 0.6 s; the value lands on its top
       const g = outCubic(prog(t, t0 + 0.2, t0 + 0.2 + GROW)), bh = maxH * (d.t_max_c / vmax) * g, bw = Math.min(cw * 0.36, 110);
       hud.fillStyle = col; hud.fillRect(x + cw / 2 - bw / 2, base - bh, bw, bh);
@@ -418,55 +418,51 @@ export async function create({ canvas, THREE, reduced }) {
       hud.fillStyle = 'rgba(244,241,232,0.25)'; hud.fillRect(x + 16, base, cw - 32, 2);
       if (g >= 0.999) txt(`${fmt(d.t_max_c)} °C`, x + cw / 2, base - bh - 12, P.bigS, 800, INK, 'center');
       // rain chance: a drop, filled to the chance, and the number
-      const ra = sstep(prog(t, t0 + 0.9, t0 + 1.2)); hud.globalAlpha = a * ra;
+      const ra = sstep(prog(t, t0 + 0.5, t0 + 0.7)); hud.globalAlpha = a * ra;
       const dy = base + P.dayS * 1.6, dx = x + cw / 2 - P.dayS * 1.6, r = P.dayS * 0.42;
       const drop = () => { hud.beginPath(); hud.moveTo(dx, dy - r * 1.9); hud.bezierCurveTo(dx + r * 0.3, dy - r * 1.1, dx + r, dy - r * 0.6, dx + r, dy); hud.arc(dx, dy, r, 0, Math.PI); hud.bezierCurveTo(dx - r, dy - r * 0.6, dx - r * 0.3, dy - r * 1.1, dx, dy - r * 1.9); hud.closePath(); };
       drop(); hud.strokeStyle = TEAL; hud.lineWidth = 2.5; hud.stroke();
       hud.save(); drop(); hud.clip(); const fh = (r * 2.9) * (d.rain_prob_pct / 100); hud.fillStyle = TEAL; hud.fillRect(dx - r, dy + r - fh, r * 2, fh); hud.restore();
       txt(`${d.rain_prob_pct} %`, dx + r + 12, dy + P.dayS * 0.3, P.dayS, 700, INK);
-      txt('rain chance', dx + r + 12, dy + P.dayS * 0.3 + P.smallS + 6, P.smallS, 500, SOFT);
+      txt('rain chance', dx + r + 12, dy + P.dayS * 0.3 + P.smallS + 6, P.smallS, 500, INK);
       hud.restore();
     });
   }
 
+  // The London check as a picture: two columns, one per place. Today London's file is past its stale-after time, so its
+  // column is an empty dashed frame that says NO VERDICT. On a day both files are fresh, the same layout draws London as a
+  // solid bar with its high (data.london.days[0]) and the headline carries the one-word verdict; that path is here, unused today.
   function verdict(t, W, H, P) {
-    const k = sstep(prog(t, T_VERD, T_VERD + 0.35));
-    cutawayFrame(W, H, P, 'The London check: Faro against London', CREDIT, k);
-    const C = P.cut, R = P.check, a1 = sstep(prog(t, T_VERD + 0.3, T_VERD + 0.6)), a2 = sstep(prog(t, T_VERD + 0.7, T_VERD + 1.0));
-    const col = (x, w, a, name, colr, val, src, solid, g) => {
+    const k = sstep(prog(t, T_VERD, T_VERD + 0.35)), fresh = !LON.stale_when_read;
+    cutawayFrame(W, H, P, 'The London check: no verdict today.', `The rule: skip the check, visibly, when either side is past its stale-after time. · ${CREDIT}`, k);
+    const R = P.check, a1 = sstep(prog(t, T_VERD + 0.3, T_VERD + 0.6)), a2 = sstep(prog(t, T_VERD + 0.7, T_VERD + 1.0));
+    const col = (x, w, a, name, colr, val, cap, src, solid, g, stamp) => {
       hud.save(); hud.globalAlpha = a;
       txt(name, x + w / 2, R.y + P.dayS, P.dayS, 700, colr, 'center');
-      const base = R.y + R.h, bw = Math.min(w * 0.42, 130), top = R.y + P.dayS + 70;
+      const base = R.y + R.h, bw = Math.min(w * 0.42, P.checkBW), top = R.y + P.dayS + P.bigS + 26;
       hud.fillStyle = 'rgba(244,241,232,0.25)'; hud.fillRect(x + 10, base, w - 20, 2);
       if (solid) {
         const bh = (base - top) * g; hud.fillStyle = colr; hud.fillRect(x + w / 2 - bw / 2, base - bh, bw, bh);
         if (g >= 0.999) txt(val, x + w / 2, base - bh - 12, P.bigS, 800, INK, 'center');
       } else {
-        // the stale side: an empty dashed frame, no figure on it
-        hud.save(); hud.setLineDash([10, 8]); hud.lineDashOffset = -t * 10; hud.strokeStyle = colr; hud.lineWidth = 3; hud.strokeRect(x + w / 2 - bw / 2, top, bw, base - top); hud.restore();
-        hud.fillStyle = 'rgba(159,179,200,0.08)'; hud.fillRect(x + w / 2 - bw / 2, top, bw, base - top);
-        hud.save(); hud.translate(x + w / 2, (top + base) / 2); hud.rotate(-Math.PI / 2); txt('from yesterday', 0, P.smallS * 0.36, P.smallS, 700, colr, 'center', 1); hud.restore();
+        // the stale side: an empty dashed frame, and the state written inside it
+        hud.fillStyle = 'rgba(159,179,200,0.10)'; hud.fillRect(x + w / 2 - bw / 2, top, bw, base - top);
+        hud.save(); hud.setLineDash([12, 9]); hud.lineDashOffset = -t * 10; hud.strokeStyle = colr; hud.lineWidth = 3; hud.strokeRect(x + w / 2 - bw / 2, top, bw, base - top); hud.restore();
+        const sa = outBack(prog(t, T_VERD + 1.2, T_VERD + 1.55)), fs = fit(stamp, P.stampS, 800, base - top - 24, 24);
+        hud.save(); hud.globalAlpha = a * clamp(sa); hud.translate(x + w / 2, (top + base) / 2); hud.rotate(-Math.PI / 2); hud.scale(lerp(1.25, 1, clamp(sa)), lerp(1.25, 1, clamp(sa)));
+        txt(stamp, 0, fs * 0.36, fs, 800, INK, 'center', 1.5); hud.restore();
       }
-      hud.globalAlpha = a; const ls = src.split('\n'); ls.forEach((l, i) => txt(l, x + w / 2, base + P.smallS + 12 + i * (P.smallS + 6), P.smallS, 500, i ? colr : SOFT, 'center'));
+      let cy = base + P.srcS + 14;
+      for (const l of wrapT(cap, P.capS, 700, w - 16)) { txt(l, x + w / 2, cy, P.capS, 700, solid ? INK : colr, 'center'); cy += P.capS * 1.2; }
+      cy += P.srcS * 0.2 - P.capS * 0.2 + 8;
+      txt(src, x + w / 2, cy, P.srcS, 500, SOFT, 'center');
       hud.restore();
     };
     const w = (R.w - R.gap) / 2;
-    col(R.x, w, a1, 'Faro', AMBER, `${fmt(FARO.t_max_c)} °C`, `high today\n${SRC_CITY}`, true, outCubic(prog(t, T_VERD + 0.45, T_VERD + 0.45 + GROW)));
-    col(R.x + w + R.gap, w, a2, 'London', LONDON, '', `${SRC_LON}\nstale: past its 13 h limit`, false, 0);
-    // the verdict: a state with a frame of its own, not a gap
-    const va = sstep(prog(t, T_VERD + 1.4, T_VERD + 1.8)); if (va <= 0) return;
-    const V = P.verd; hud.save(); hud.globalAlpha = va;
-    const s = 1 + 0.06 * (1 - outBack(prog(t, T_VERD + 1.4, T_VERD + 1.75)));
-    hud.translate(V.x + V.w / 2, V.y + V.h / 2); hud.scale(s, s); hud.translate(-(V.x + V.w / 2), -(V.y + V.h / 2));
-    hud.fillStyle = 'rgba(159,179,200,0.12)'; rrect(V.x, V.y, V.w, V.h, 10); hud.fill();
-    hud.strokeStyle = LONDON; hud.lineWidth = 3; rrect(V.x + 1.5, V.y + 1.5, V.w - 3, V.h - 3, 10); hud.stroke();
-    const hs = fit('The London check: no verdict today.', P.verdS, 800, V.w - 40, 26);
-    txt('The London check: no verdict today.', V.x + 22, V.y + 18 + hs, hs, 800, INK);
-    txt('Our London forecast is a day old.', V.x + 22, V.y + 30 + hs + P.dayS, P.dayS, 600, LONDON);
-    hud.fillStyle = 'rgba(159,179,200,0.35)'; hud.fillRect(V.x + 22, V.y + 48 + hs + P.dayS, V.w - 44, 1.5);
-    const rule = 'The rule: skip the check, visibly, when either side is past its stale-after time.';
-    let ry = V.y + 54 + hs + P.dayS + P.smallS; for (const l of wrapT(rule, P.smallS, 500, V.w - 44)) { txt(l, V.x + 22, ry, P.smallS, 500, SOFT); ry += P.smallS * 1.3; }
-    hud.restore();
+    col(R.x, w, a1, 'Faro', AMBER, `${fmt(FARO.t_max_c)} °C`, 'High today', SRC_CITY, true, outCubic(prog(t, T_VERD + 0.45, T_VERD + 0.45 + GROW)));
+    const L0 = LON.days[0];
+    col(R.x + w + R.gap, w, a2, 'London', LONDON, `${fmt(L0.temperature_max_c)} °C`, fresh ? 'High today' : 'Our London forecast is a day old.', SRC_LON,
+      fresh, fresh ? outCubic(prog(t, T_VERD + 0.85, T_VERD + 0.85 + GROW)) * (L0.temperature_max_c / FARO.t_max_c) : 0, 'NO VERDICT');
   }
 
   // the check, tried in 3D: a line leaves the top of Faro's bar for London and stops halfway
@@ -480,7 +476,7 @@ export async function create({ canvas, THREE, reduced }) {
     hud.globalAlpha = 1; hud.strokeStyle = AMBER; hud.lineWidth = 5; hud.beginPath();
     for (let i = 0; i <= 40; i++) { const u = stop * g * i / 40, q = at(u); i ? hud.lineTo(...q) : hud.moveTo(...q); } hud.stroke();
     if (t > T_ARC[1]) {
-      const m = at(stop), a = outBack(prog(t, T_ARC[1], T_ARC[1] + 0.35)), s = 'skipped', fs = P.chipS, cw = tw(s, fs, 800) + fs * 1.3, ch = fs * 1.6;
+      const m = at(stop), a = outBack(prog(t, T_ARC[1], T_ARC[1] + 0.35)), s = 'no verdict', fs = P.chipS, cw = tw(s, fs, 800) + fs * 1.3, ch = fs * 1.6;
       hud.globalAlpha = clamp(a); hud.fillStyle = NAVY; rrect(m[0] - cw / 2, m[1] - ch / 2, cw, ch, ch / 2); hud.fill(); hud.strokeStyle = LONDON; hud.lineWidth = 3; hud.stroke();
       txt(s, m[0], m[1] + fs * 0.36, fs, 800, INK, 'center');
     }
@@ -489,17 +485,17 @@ export async function create({ canvas, THREE, reduced }) {
 
   const LAYOUT = {
     land: { portrait: false, m: 40, bugY: 66, bugS: 40, aiS: 20, clockS: 24, clockY: 58, tickH: 50, tickS: 24, crawl: 80, ltBottom: 612, ltS: 36, lt2S: 24,
-      valS: 30, nameS: 18, smallS: 18, chipS: 24, dayS: 26, bigS: 44, srcS: 18, cutHead: 32, verdS: 40,
+      valS: 30, nameS: 18, smallS: 18, chipS: 24, dayS: 26, bigS: 44, srcS: 18, cutHead: 32, verdS: 40, stampS: 32, capS: 22, checkBW: 150,
       scale: { x: 846, y: 158, w: 380, h: 46 },
       cut: { x: 64, w: 1152, stripW: 860, headY: 170, chartY: 206, chartH: 360, srcY: 604 }, mini: { x: 1000, y: 214, h: 330 },
-      check: { x: 70, y: 214, w: 560, h: 270, gap: 50 }, verd: { x: 680, y: 228, w: 536, h: 232 },
-      cover: { w: 576, headS: 52, y: 150 } },
+      check: { x: 140, y: 196, w: 1000, h: 316, gap: 120 },
+      cover: { w: 540, headS: 48, y: 122 } },
     port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, clockS: 24, clockY: 168, tickH: 64, tickS: 24, crawl: 80, ltBottom: 1100, ltS: 36, lt2S: 22,
-      valS: 32, nameS: 20, smallS: 20, chipS: 26, dayS: 28, bigS: 44, srcS: 20, cutHead: 34, verdS: 40,
+      valS: 36, nameS: 22, smallS: 20, chipS: 26, dayS: 28, bigS: 44, srcS: 20, cutHead: 34, verdS: 40, stampS: 40, capS: 24, checkBW: 170,
       scale: { x: 380, y: 262, w: 300, h: 42 },
       cut: { x: 40, w: 640, headY: 290, chartY: 380, chartH: 510, srcY: 1180 }, mini: { x: 300, y: 905, h: 230 },
-      check: { x: 50, y: 390, w: 620, h: 360, gap: 60 }, verd: { x: 40, y: 860, w: 640, h: 236 },
-      cover: { w: 640, headS: 64, y: 300 } },
+      check: { x: 40, y: 400, w: 640, h: 520, gap: 40 },
+      cover: { w: 600, headS: 64, y: 290 } },
   };
 
   function cover(t, W, H, P, o) {
@@ -507,10 +503,13 @@ export async function create({ canvas, THREE, reduced }) {
     // darken the top so the headline reads over the map
     const g = hud.createLinearGradient(0, 0, 0, H * 0.62); g.addColorStop(0, 'rgba(11,20,32,0.92)'); g.addColorStop(0.55, 'rgba(11,20,32,0.7)'); g.addColorStop(1, 'rgba(11,20,32,0)');
     hud.fillStyle = g; hud.fillRect(0, 0, W, H);
-    let y = C.y + C.headS; const hs = fit(COVER[1], C.headS, 800, C.w, 30);
-    txt(COVER[0], W / 2, y, hs, 800, AMBER, 'center', -hs * 0.01); y += hs * 1.1;
-    txt(COVER[1], W / 2, y, hs, 800, INK, 'center', -hs * 0.01); y += P.smallS + 16;
-    txt(`${SRC_CITY} · ${SRC_LON}, stale`, W / 2, y, P.smallS, 500, SOFT, 'center');
+    // the headline on its own navy plate, so it never sits on map lines; the second line wraps rather than shrinks
+    const hs = C.headS, lines = [[COVER[0], AMBER], ...wrapT(COVER[1], hs, 800, C.w).map((l) => [l, INK])], src = null;
+    const srcL = [`Faro: ${SRC_CITY}`, `London: ${SRC_LON}, a day old`], ph = 18 + hs + (lines.length - 1) * hs * 1.1 + hs * 0.1 + P.srcS * 0.2 + srcL.length * P.srcS * 1.3 + 8, pw = C.w + 48;
+    hud.fillStyle = 'rgba(11,20,32,0.94)'; rrect(W / 2 - pw / 2, C.y, pw, ph, 12); hud.fill(); hud.fillStyle = AMBER; hud.fillRect(W / 2 - pw / 2, C.y, pw, 4);
+    let y = C.y + 18 + hs;
+    for (const [l, c] of lines) { txt(l, W / 2, y, hs, 800, c, 'center', -hs * 0.01); y += hs * 1.1; }
+    y += P.srcS * 0.2; for (const l of srcL) { txt(l, W / 2, y, P.srcS, 500, SOFT, 'center'); y += P.srcS * 1.3; }
     const top = project(barTop(faroBar), W, H);
     valueChip(top, 'Faro, high today', `${fmt(FARO.t_max_c)} °C`, AMBER, 1, P, P.portrait ? 'right' : 'right');
   }
