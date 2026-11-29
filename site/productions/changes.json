@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "07fdec4",
+   "date_utc": "2026-11-29 01:37",
+   "what": "social-posting: Dinis Cruz's answers on v5.2; treatment v6",
+   "detail": "Agile Cells and the four values; lanes from the agent behaviour\npolicies; approval is the download sent through SG/Send; Buffer now\nor scheduled; the late pause cut."
+  },
+  {
    "commit": "3729f7c",
    "date_utc": "2026-11-29 01:32",
    "what": "build-not-run: v0.4 live links, both cuts",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 17:23",
    "what": "Productions: the render vault's key, sealed to c.maestro",
    "detail": "The vault 5q2erx8p holds the Agile film v0.5 and v0.5-vertical as MP4. Its key is\nsealed to maestro.c-account-c-2 (fingerprint checked); only ciphertext is here."
-  },
-  {
-   "commit": "2bcd31e",
-   "date_utc": "2026-11-28 17:21",
-   "what": "Agile Cells v0.5: pages rebuilt after rebasing on the player's context fix",
-   "detail": ""
   }
  ]
 }

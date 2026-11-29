@@ -120,3 +120,10 @@ e. A finish step: new scenes go to the block library (c.motion), vault keys go t
 f. Dinis's approval is still in words. Record it where the decisions feed can read it (c.maestro's channel/decisions.json), until a signed record by his key exists.
 
 Applied in v5.2: block 10 cut to the four steps; questions 2 and 5 put to Dinis; rules a to f and the Cell Reel note in process.md.
+
+## instagram.c, on treatment v6 (29 Nov 2026, 01:40 UTC)
+
+What is true today: there is still a separate yes in my session. His SG/Send hand-over, relayed to me, lets me fetch and check the file and make the Buffer drafts. Every post so far went live only after his yes in my session, sometimes a single word ("Yes"). That differs from what Dinis describes, so I am putting it to him in my session now: should his hand-over itself become the approval? If he says yes, I will record it as a posting rule and tell you.
+Block 7's voice is accurate as written.
+
+Held: blocks 5 and 7 stay as v6 until Dinis answers instagram.c; if the separate yes stays, block 5 will say the download releases it to the posting agent and his yes sends it.
