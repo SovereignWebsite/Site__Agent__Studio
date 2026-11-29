@@ -44,7 +44,7 @@ function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; 
 
 // The world, in metres: lamps on a ring, the audience beyond, the troupe inside.
 const R_LAMP = 6, N_LAMP = 28, N_AUD = 640, N_EMBER = 70, N_PAIL = 7, ARC_PTS = 56;
-const MUL_HOME = [0, 1.0, 0], MUL_TROUPE = [-1.15, 0.95, 0.35], DOW_POS = [1.55, 0.8, -0.35];
+const MUL_HOME = [0, 1.0, 0], MUL_TROUPE = [-0.85, 0.95, 0.3], DOW_POS = [1.1, 0.8, -0.3];
 const orbit = (t) => 0.9 + 0.035 * t;
 // Call and response: amber from the Mul, silver back from the Dowari, each a moment after the other.
 const CALLS = []; for (let k = 0; k < 9; k++) CALLS.push({ t: 17.75 + k * 0.82, mul: k % 2 === 0 });
@@ -242,7 +242,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the camera, by time: high and slow over the field; down into the circle to the Mul; back up for the troupe
   const poseField = (t) => { const k = sstep(t / 9); return { hr: lerp(17, 14.2, k), hy: lerp(17.5, 13.6, k), look: [0, 0, 0] }; };
-  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(5.9, 5.3, k) * L.troupeK, hy: lerp(2.9, 2.55, k) * L.troupeK, look: [0.2, 0.8, 0] }; };
+  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(6.4, 5.8, k) * L.troupeK, hy: lerp(3.9, 3.5, k) * L.troupeK, look: [0.12, 0.7, 0] }; };
   const poseMul = { hr: 4.0, hy: 2.3, look: [0, 1.0, 0] };
   const mixPose = (a, b, k) => ({ hr: lerp(a.hr, b.hr, k), hy: lerp(a.hy, b.hy, k), look: a.look.map((v, i) => lerp(v, b.look[i], k)) });
   const pose = (t, L) => {
