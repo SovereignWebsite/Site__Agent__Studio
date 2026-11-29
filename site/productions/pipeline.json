@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 13:45 UTC",
+ "updated": "2026-11-29 16:25 UTC",
  "stages": [
   {
    "id": "brief",
@@ -156,7 +156,7 @@
    "note": "Dormant: v0.1 predates the cover, captions and safe area."
   },
   "agile-cells": {
-   "stage": "recorded",
+   "stage": "posted",
    "lead": "c.productions-cells (archived)",
    "cell": [
     "scene-smiths",
@@ -167,8 +167,19 @@
     "instagram.c",
     "c.maestro"
    ],
-   "posts": [],
-   "note": "Buffer slots 29 Nov 13:00 (vertical) and 15:00 UTC (horizontal), on Dinis's yes in instagram.c's session."
+   "posts": [
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgU45f9TBcq/"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "vertical",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532790720479416320"
+    }
+   ],
+   "note": "YouTube (agent channel) refused both cuts: daily upload limit for an unverified account. LinkedIn refused the landscape cut for now. instagram.c has asked Dinis whether to verify the channel or use his, and when to retry."
   },
   "build-not-run": {
    "stage": "posted",

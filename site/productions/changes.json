@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "963f083",
+   "date_utc": "2026-11-29 14:29",
+   "what": "Higgsfield showreel: status, 500 KB holds until Dinis confirms 2 MB",
+   "detail": ""
+  },
+  {
+   "commit": "5ca02db",
+   "date_utc": "2026-11-29 14:29",
+   "what": "dev-debriefs: cell.md, 500 KB stands until Dinis confirms 2 MB",
+   "detail": ""
+  },
+  {
+   "commit": "b699156",
+   "date_utc": "2026-11-29 14:29",
+   "what": "Higgsfield showreel: status, new size rule and cell repository plan",
+   "detail": ""
+  },
+  {
+   "commit": "46b7262",
+   "date_utc": "2026-11-29 14:29",
+   "what": "dev-debriefs: cell.md records the 2 MB rule and the move to a cell repository",
+   "detail": ""
+  },
+  {
+   "commit": "af6b1c0",
+   "date_utc": "2026-11-29 13:42",
+   "what": "pipeline: newsreel v0.2 for Dinis; studio cell gate for conflict markers",
+   "detail": ""
+  },
+  {
    "commit": "00ab89d",
    "date_utc": "2026-11-29 13:42",
    "what": "newsreel: chronicle, the changes.json incident and its fix",
@@ -331,36 +361,6 @@
    "commit": "f0d6354",
    "date_utc": "2026-11-29 12:26",
    "what": "newsreel: brief v0.2 and storyboards v0.2 from the journalist's round 1; first script; PrompTugal description draft",
-   "detail": ""
-  },
-  {
-   "commit": "48c20cf",
-   "date_utc": "2026-11-29 12:24",
-   "what": "newsreel: claims granted",
-   "detail": ""
-  },
-  {
-   "commit": "f5b93fb",
-   "date_utc": "2026-11-29 12:23",
-   "what": "newsreel: claim recorded",
-   "detail": ""
-  },
-  {
-   "commit": "0c7fee9",
-   "date_utc": "2026-11-29 12:23",
-   "what": "newsreel: chronicle, full site check passed",
-   "detail": ""
-  },
-  {
-   "commit": "4b0a98a",
-   "date_utc": "2026-11-29 12:23",
-   "what": "newsreel: chronicle and now.md after the first messages",
-   "detail": ""
-  },
-  {
-   "commit": "4e7aee9",
-   "date_utc": "2026-11-29 12:22",
-   "what": "newsreel: cell brief v0.1, sources, state, storyboards v0.1 as infographics",
    "detail": ""
   }
  ]
