@@ -4,15 +4,27 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
-   "commit": "b470edf",
+   "commit": "7e675ef",
    "date_utc": "2026-11-29 04:09",
    "what": "Rebuild after the rebase",
    "detail": ""
   },
   {
-   "commit": "d7bf16f",
+   "commit": "a1d49db",
+   "date_utc": "2026-11-29 04:09",
+   "what": "Rebuild after the rebase",
+   "detail": ""
+  },
+  {
+   "commit": "12e70ff",
    "date_utc": "2026-11-29 04:09",
    "what": "social-posting v0.2: last small fixes (channels files part, Buffer label); frames reshot",
+   "detail": ""
+  },
+  {
+   "commit": "6ee7668",
+   "date_utc": "2026-11-29 04:09",
+   "what": "lab: dd-door, dd-world, dd-signed-request work in progress",
    "detail": ""
   },
   {
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-29 02:19",
    "what": "lab: social-lanes, agents in lanes drawn from the agent behaviour policy",
    "detail": "Built by a scene-smith sub-agent of c.productions-social; four rounds."
-  },
-  {
-   "commit": "e4afcd2",
-   "date_utc": "2026-11-29 02:19",
-   "what": "lab: social-factory, the floor of Agile Cells and the publishing cell",
-   "detail": "Built by a scene-smith sub-agent of c.productions-social; three rounds."
-  },
-  {
-   "commit": "48aa379",
-   "date_utc": "2026-11-29 02:18",
-   "what": "lab: social-release, the iPad, the SG/Send release and the vault",
-   "detail": "Built by a scene-smith sub-agent of c.productions-social; three rounds."
   }
  ]
 }
