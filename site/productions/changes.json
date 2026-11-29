@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "291ed75",
+   "date_utc": "2026-11-29 00:23",
+   "what": "An embeddable film player that runs in a sandboxed iframe with no origin",
+   "detail": "Dinis Cruz, 29 Nov 2026: a dedicated player for our films, horizontal and vertical, with a poster, play,\nstop and frame controls, back and forward, that works in an iframe with no origin, so pages can embed\nit instead of YouTube. productions/embed/?film=build-not-run&cut=horizontal: one inline page, a plain\n<video>, no cookies, storage or fetch; tested in an iframe sandboxed with allow-scripts only (origin null).\nThe film is Dinis's iPad recording of build-not-run v0.3-horizontal (SHA-256 edacee04...12eb), remuxed\nwithout re-encoding so browsers read its length and can seek (e76e70a4...4a69), with a poster frame."
+  },
+  {
    "commit": "acc8419",
    "date_utc": "2026-11-29 00:17",
    "what": "sgsend.js: the header says where the token may now be kept",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 15:59",
    "what": "How we refresh a session v0.7: words on screen, an opening that shows what is coming, and the team as an agile cell",
    "detail": "- The last scene is lab/refresh-cell, built portrait first by a scene-smith sub-agent in three rounds: the team\n  grows from Dinis Cruz through two maestros on two accounts, a conductor and the lead to its helpers, is drawn\n  round as an agile cell, then is archived, leaving its files on a shelf. Listed in the lab.\n- With the new opening and the words on screen, v0.7 is complete: eleven scenes, about 116 seconds.\n- cell.json records the two scene-smith runs; full-size frames are in the media vault."
-  },
-  {
-   "commit": "b9c7e1a",
-   "date_utc": "2026-11-28 15:56",
-   "what": "c.productions: sessions are started by conductor.c; the Agile Cells film as a productions helper",
-   "detail": "Dinis Cruz, 28 Nov 2026: the Agile Cells film comes from the production team if no team is already making it,\nand the conductor starts the session, not c.productions. Recorded in now.md and learnings.md; the start prompt\nnames the helper c.productions-cells and its scope."
   }
  ]
 }
