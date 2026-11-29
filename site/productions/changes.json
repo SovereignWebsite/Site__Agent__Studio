@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "84f94f9",
+   "date_utc": "2026-11-29 12:49",
+   "what": "dev-debriefs film-01 v0.3: cover block dd-cover (frame 0 shows the payoff), hook first; registered",
+   "detail": ""
+  },
+  {
+   "commit": "8ac6a02",
+   "date_utc": "2026-11-29 12:48",
+   "what": "productions: rebuild (menus on dev-debriefs pages, change list)",
+   "detail": ""
+  },
+  {
    "commit": "10c92fe",
    "date_utc": "2026-11-29 12:47",
    "what": "Higgsfield showreel v0.4: 42 review frames from the player",
@@ -349,18 +361,6 @@
    "commit": "139dc8c",
    "date_utc": "2026-11-29 10:56",
    "what": "dev-debriefs: notes round 6 (c.maestro signs off door and SigV4 scenes, two label fixes)",
-   "detail": ""
-  },
-  {
-   "commit": "b51ce00",
-   "date_utc": "2026-11-29 10:55",
-   "what": "abp-film: one film, RiskMandate brand and website on both pages",
-   "detail": "Dinis Cruz, 29 Nov 2026, in this session: \"In this case use the RiskMandate\nbrand and website.\""
-  },
-  {
-   "commit": "101fd33",
-   "date_utc": "2026-11-29 10:55",
-   "what": "dev-debriefs film-01 v0.2: review frames from the player (subtitles below the picture)",
    "detail": ""
   }
  ]
