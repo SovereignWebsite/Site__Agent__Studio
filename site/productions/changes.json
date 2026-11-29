@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "4cbae0a",
+   "date_utc": "2026-11-29 12:51",
+   "what": "dev-debriefs film-01 v0.3: cover says the gain (twin: break it safely); cover frames at phone size",
+   "detail": ""
+  },
+  {
+   "commit": "e71af20",
+   "date_utc": "2026-11-29 12:50",
+   "what": "dev-debriefs: cover test result (tapped first by all three viewers)",
+   "detail": ""
+  },
+  {
+   "commit": "1bd471d",
+   "date_utc": "2026-11-29 12:50",
+   "what": "Higgsfield showreel v0.4: critic and viewer filed, with the v0.5 questions",
+   "detail": ""
+  },
+  {
    "commit": "84f94f9",
    "date_utc": "2026-11-29 12:49",
    "what": "dev-debriefs film-01 v0.3: cover block dd-cover (frame 0 shows the payoff), hook first; registered",
@@ -343,24 +361,6 @@
    "commit": "798bada",
    "date_utc": "2026-11-29 10:57",
    "what": "social-posting: the journalist's article notes; design.c's notes on v0.3 and the cover",
-   "detail": ""
-  },
-  {
-   "commit": "acae8f2",
-   "date_utc": "2026-11-29 10:56",
-   "what": "lab: dd-door, transport.js label enlarged (c.maestro's note)",
-   "detail": ""
-  },
-  {
-   "commit": "258b9ca",
-   "date_utc": "2026-11-29 10:56",
-   "what": "social-posting v0.4: the cover and hook Dinis Cruz asked for; review frames",
-   "detail": ""
-  },
-  {
-   "commit": "139dc8c",
-   "date_utc": "2026-11-29 10:56",
-   "what": "dev-debriefs: notes round 6 (c.maestro signs off door and SigV4 scenes, two label fixes)",
    "detail": ""
   }
  ]
