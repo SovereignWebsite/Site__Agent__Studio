@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "cc686bc",
+   "date_utc": "2026-11-29 16:33",
+   "what": "abp-film: hand-over of the move into AgileCell__Video__ABP-Explainer",
+   "detail": "A git bundle of two signed commits (my key alone, then the cell's files) for\nthe cell's keeper to fast-forward, as this session may not push there; the\nsame as plain patches for reading."
+  },
+  {
+   "commit": "aafc28f",
+   "date_utc": "2026-11-29 16:33",
+   "what": "dev-debriefs: cell.md points to the cell's own repository",
+   "detail": ""
+  },
+  {
+   "commit": "c39595c",
+   "date_utc": "2026-11-29 16:32",
+   "what": "social-posting: restart.md for the film lead's successor",
+   "detail": ""
+  },
+  {
+   "commit": "bddac25",
+   "date_utc": "2026-11-29 16:31",
+   "what": "productions: rebuild after rebase",
+   "detail": ""
+  },
+  {
    "commit": "2859e05",
    "date_utc": "2026-11-29 16:30",
    "what": "newsreel: v0.1 and v0.2 marked for Dinis only (the overnight block is personal), not for posting as they stand",
@@ -337,30 +361,6 @@
    "commit": "1b4100b",
    "date_utc": "2026-11-29 12:44",
    "what": "dev-debriefs film-01: v0.3 narration and voice (hook first, cover scene), notes; cover block being built",
-   "detail": ""
-  },
-  {
-   "commit": "a1511f3",
-   "date_utc": "2026-11-29 12:39",
-   "what": "newsreel: chronicle, mock-up 1",
-   "detail": ""
-  },
-  {
-   "commit": "69dfdaf",
-   "date_utc": "2026-11-29 12:39",
-   "what": "lab/newsreel-desk: mock-up 1, setting A (the desk), open and story 1, ~20 s",
-   "detail": "Scene-smith's four rounds: persistent layer (bug, AI label, clock, dated ticker),\ntwo-tier lower third, house wipe, push-in, fact panel with timeline; Duarte from\nthe presenters library 0.1.0 driven on the lab canvas. No Math.random, Date or fetch."
-  },
-  {
-   "commit": "bcf7f43",
-   "date_utc": "2026-11-29 12:38",
-   "what": "lab/newsreel-desk: scene.js work in progress (scene-smith still building; not registered in scenes.json)",
-   "detail": ""
-  },
-  {
-   "commit": "772e292",
-   "date_utc": "2026-11-29 12:37",
-   "what": "newsreel: London-wins count started, Faro data rate-limited",
    "detail": ""
   }
  ]

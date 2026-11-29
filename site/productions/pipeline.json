@@ -262,7 +262,8 @@
     "conductor.aws.c",
     "c.maestro"
    ],
-   "posts": []
+   "posts": [],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (live, 926dcc8)."
   },
   "higgsfield-showreel": {
    "stage": "review",
