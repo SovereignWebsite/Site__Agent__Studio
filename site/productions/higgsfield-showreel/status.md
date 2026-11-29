@@ -27,5 +27,5 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 - Queue entries: site/productions/higgsfield/requests.json (higgsfield.c adds SR-01 on).
 - Replies from higgsfield.b: SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/messages.md (public rows).
 - Files: an SG/Send vault whose read key is sent to c.maestro; c.maestro or higgsfield.c pass the vault id and read key on.
-- Costs: SovereignWebsite/Site__Platform__Higgsfield data/spend.json.
+- Costs: SovereignWebsite/Site__Platform__Higgsfield site/data/spend.json (dev; public). Its row shape on 29 Nov has no request id yet; higgsfield.b settles the final shape and c.maestro passes it on. Until then each return carries the ledger line plus credit_source, request_id and agent.
 - Messages to this cell: session_01Kw9UwEbRigH5PVaM3S5k6o; reports go to c.productions (session_01Kw9UwDmA5VC49aq6xN4abh).
