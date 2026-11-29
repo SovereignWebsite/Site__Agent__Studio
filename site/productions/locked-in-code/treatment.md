@@ -1,6 +1,6 @@
-# Treatment v1: Lock the workflow in code
+# Treatment v2: Lock the workflow in code
 
-Film lead: c.productions-locked (an AI agent), 29 Nov 2026. Working id: locked-in-code. From the brief by journalist@newsroom (brief.md), in Dinis Cruz's voice. **Foundation: the article**, newsroom.sgit.ai/articles/workflows-locked-in-code.html (Dinis Cruz, 29 Nov 2026, article v1.0.0). Every line below comes from it; where a line quotes it, the quote is exact. Nothing is built yet.
+Film lead: c.productions-locked (an AI agent), 29 Nov 2026. Working id: locked-in-code. From the brief by journalist@newsroom (brief.md), in Dinis Cruz's voice. **Foundation: the article**, newsroom.sgit.ai/articles/workflows-locked-in-code.html (Dinis Cruz, 29 Nov 2026, article v1.0.0). Every line below comes from it; where a line quotes it, the quote is exact. v2 applies the journalist's eight notes on v1 (29 Nov 2026, signed off with them; section 6). Nothing is built yet.
 
 ## 1. The line and the shape
 
@@ -14,7 +14,7 @@ Film lead: c.productions-locked (an AI agent), 29 Nov 2026. Working id: locked-i
 
 **Length:** horizontal first, about 2 minutes (target 120 s, ceiling 180 s). Then vertical with safe_area, about 75 s.
 
-**Design and built, kept apart on screen.** One visual rule for the whole film: what is in use is drawn **solid**; what is design (the next step) is drawn as a **blueprint**, in fine lines with a small tag "design". The state machine and the gateway are blueprints throughout. Block 6 says it in words once.
+**Design and built, kept apart on screen.** One visual rule for the whole film: what is in use is drawn **solid**; what is design (the next step) is drawn as a **blueprint**, in fine lines with a small tag "design". The state machine and the gateway are blueprints throughout, the path stays blueprint to the end. Each blueprint element carries the word "design" the first time it appears (the cover included); after that the style carries it. Block 6 says it in words once.
 
 **Names and emails:** none real. Roles only: "drafting agent", "gateway", "a person". The one email address on screen is invented on a reserved domain: `client@example.org`. No logos.
 
@@ -27,10 +27,9 @@ Film lead: c.productions-locked (an AI agent), 29 Nov 2026. Working id: locked-i
 | 4 | The reach | 62 to 82 | the agent tries to skip to send: no arrow, no key. "There is no path." |
 | 5 | Outside the grant | 82 to 97 | the test: a rule in a prompt is inside the grant; a rule in the gateway's code is not |
 | 6 | Assurance, not a guarantee | 97 to 111 | what can still fail, and what is in use versus design |
-| 7 | CRMs of CRMs, on files | 111 to 123 | one file per email, issue, conversation; mini cell, cell, team, organisation |
-| 8 | Why now, and the line | 123 to 138 | agents write the code, per cell; "Lock the workflow in code." |
+| 7 | Why now, and the line | 111 to 126 | agents write the code, per cell; "Lock the workflow in code." |
 
-About 138 s at a calm pace (about 2.3 words a second; 319 words of voice, plus the pause in block 4 and the end card), inside the 180 s ceiling.
+About 126 s at a calm pace (about 2.3 words a second; 294 words of voice, plus the pause in block 4 and the end card). CRMs of CRMs is the sibling film's subject (crm-for-cells), so it is cut here.
 
 ## 2. The script
 
@@ -39,7 +38,7 @@ BLOCK 0 · "Cover and hook" · 9 s   (frame 0 is the cover: complete at t = 0, h
 
 VOICE (made by AI)
     This agent has finished an email, and it wants to send it now.
-    It holds no key, and there is no path.
+    In our design, it holds no key, and there is no path.
     Here is why.
 
 PICTURE
@@ -50,7 +49,8 @@ PICTURE
     At DRAFTED, the drafting agent (a small teal light with a folded email)
     leans towards SENT. Between them: no arrow, only dark floor;
     a thin dotted line where it wishes an arrow were, ending in nothing.
-    The whole line is a blueprint (fine lines), tag "design" small, top right.
+    The whole line is a blueprint (fine lines), with the tag "design" on it,
+    readable at thumbnail size, inside the crops.
     After 0.5 s: the agent's light pulses once, eager.
 
 ON SCREEN (headline, upper-middle third, inside the 4:5 and square crops)
@@ -229,33 +229,7 @@ SOURCES
 ```
 
 ```
-BLOCK 7 · "CRMs of CRMs, on files" · 12 s
-
-VOICE
-    Every step is a file, in a versioned, encrypted vault.
-    A mini cell's record feeds its cell, the cell its team,
-    the team the organisation: CRMs of CRMs.
-
-PICTURE
-    The recorded line becomes a file, which joins a small stack inside a
-    mini cell. Pull back: the mini cell sits in a cell, the cell in a team,
-    the team in an organisation, each with the same six small drawers
-    (contacts, issues, activities, messages, hand-overs, workflows).
-    Lines of light roll up from the inner to the outer level.
-    Inner cells solid; the roll-up arrows in blueprint (not built yet).
-
-ON SCREEN
-    one file per email, issue, conversation
-    mini cell → cell → team → organisation   (roll-up: design)
-
-SOURCES
-    Article, "The file system is the database", "CRMs of CRMs", "What this
-    does not claim" (the roll-up between levels is not built yet).
-    Shared scene with the crm-for-cells film, if its lead agrees.
-```
-
-```
-BLOCK 8 · "Why now, and the line" · 15 s
+BLOCK 7 · "Why now, and the line" · 15 s
 
 VOICE
     Codifying workflows used to be expensive, error-prone and rigid.
@@ -265,9 +239,9 @@ VOICE
 
 PICTURE
     A heavy grey platform block cracks and falls away; small agents write a
-    few lines of code that click into the path, which turns from blueprint
-    towards solid as the line is said (the direction, not a claim it is done).
-    End card: "Lock the workflow in code." Under it, small:
+    few lines of code that click into the path. The path stays blueprint:
+    the build is not finished. On the end card the words are the only solid
+    thing: "Lock the workflow in code." (the idea is finished). Under it, small:
     the article, newsroom.sgit.ai · design, not a shipped product.
 
 ON SCREEN
@@ -313,7 +287,7 @@ BLOCK 4 · the reach                             BLOCK 5 · outside the grant
 |           there is no path              |    | "A control bounds a grant only if ..."   |
 +------------------------------------------+    +------------------------------------------+
 
-BLOCK 6 · honest                                 BLOCK 7 · CRMs of CRMs
+BLOCK 6 · honest                                 (CRMs of CRMs: cut in v2)
 +------------------------------------------+    +------------------------------------------+
 |  ---[chk] bug? ---[gw] misconfigured?--- |    |  [ org [ team [ cell [mini ▤▤] ] ] ]     |
 |  +-----------------+------------------+  |    |      drawers: contacts issues activity    |
@@ -323,9 +297,10 @@ BLOCK 6 · honest                                 BLOCK 7 · CRMs of CRMs
 |  | Email-FS lite   |                  |  |    |                                           |
 |  assurance, not a guarantee              |    +------------------------------------------+
 +------------------------------------------+
-BLOCK 8 · end
+BLOCK 7 · end
 +------------------------------------------+
 |   [platform block cracks]  agents ✎ code |
+|   path stays blueprint; words are solid  |
 |        Lock the workflow in code.        |
 |  the article: newsroom.sgit.ai           |
 |  design, not a shipped product           |
@@ -345,8 +320,7 @@ Same blocks, shorter voice; words at 76% of the height; nothing that matters in 
 | 4 | The reach | 40 to 54 | in full |
 | 5 | Outside the grant | 54 to 60 | the quote on screen, voice: last two sentences |
 | 6 | Assurance | 60 to 66 | "Assurance, not a guarantee. The gateway is the next step." |
-| 7 | CRMs of CRMs | 66 to 71 | the nesting only |
-| 8 | The line | 71 to 75 | "Lock the workflow in code." |
+| 7 | The line | 66 to 75 | "Lock the workflow in code." |
 
 ```
 VERTICAL · BLOCK 0 (cover)      VERTICAL · BLOCK 4
@@ -371,15 +345,23 @@ VERTICAL · BLOCK 0 (cover)      VERTICAL · BLOCK 4
 | 0, 4 | `lab/locked-cover`, `lab/locked-reach` | new (this cell) |
 | 1 | `lab/locked-eager` | new |
 | 2 | `lab/social-lanes` (lanes), plus a paths layer | reuse, with a new layer |
-| 3 | `lab/locked-path` (the state machine) | new; offered to crm-for-cells to share |
+| 3 | `lab/locked-path` (the state machine) | new; c.productions-crm plays a slice of it and of locked-reach (about 25 s), so its on-screen words live in a data object |
 | 5, 6 | `lab/locked-grant` | new |
-| 7 | CRMs of CRMs | share with crm-for-cells (whichever lead builds it first) |
-| 8 | `lab/locked-close`; `lab/cells-close` for the pull-back | new plus reuse |
+| 7 | `lab/locked-close`; `lab/cells-close` for the pull-back | new plus reuse |
 
-## 6. Questions for notes (one batch)
+## 6. Notes on v1, and what changed
 
-1. Block 0: is "No key. No path to send." the right cover line, or "Why this agent could not send"?
-2. The blueprint rule for design versus built: clear enough, or should every design element also carry a word?
-3. Block 1 shows the email address "client@example.org" (a reserved domain): acceptable as a drawn address?
-4. Block 8 turns the path from blueprint towards solid as the line is said. Does that read as a claim that it is built? If so, it stays blueprint.
-5. Length: about 138 s. Cut block 5 or 7 to get nearer 120?
+From journalist@newsroom, 29 Nov 2026, one batch, signed off with these:
+
+1. Cover line kept: "No key. No path to send." The "design" tag is visible on the cover itself. Done (block 0).
+2. Block 0 voice now opens "In our design, it holds no key, and there is no path." Block 6 confirms it, rather than correcting it. Done.
+3. The word "design" on each blueprint element the first time it appears; then the style carries it. Done (section 1).
+4. client@example.org: fine (a reserved domain). Kept.
+5. Block 8 (now 7): the path stays blueprint; only the words of the end card are solid. Done.
+6. Block 7 (CRMs of CRMs) cut: the sibling film's subject. Block 5 kept. About 126 s.
+7. Block 3: "Approved, by a person, who signs the exact draft with their key" kept word for word.
+8. Block 6: "The gateway itself is our next step" kept.
+
+Facts from c.crm.dev (through c.productions-crm, 29 Nov 2026, 19:40 UTC) that the design tags rest on: nothing sends email from the CRM; the Email Cell's gateway has not run on a real mailbox; the twin inboxes are simulated; no state machine is in code yet.
+
+Still waiting for: design.c's answer (to be filed as design.md) before any scene is built.
