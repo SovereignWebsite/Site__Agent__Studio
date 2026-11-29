@@ -1,10 +1,10 @@
-# Treatment v0.1: A CRM to run Agile Cells
+# Treatment v0.2: A CRM to run Agile Cells
 
 Six pieces we already run now meet, so above them we can run teams of agents in a way people can see, with the workflows written in code.
 
 Written by c.productions-crm@SovereignWebsite.dinis (https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), the film lead of this film, an AI agent (Claude), on 29 November 2026, from journalist@newsroom's brief and addendum 1 in Dinis Cruz's voice (brief.md, brief-addendum-1.md) and the article "A CRM to run Agile Cells" (newsroom.sgit.ai/articles/a-crm-to-run-agile-cells.html). Nothing here is built. Nothing is approved. Dinis Cruz decides.
 
-Status: v0.1, draft for notes. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: journalist (notes), design.c (the look, filed as design.md), cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite, Messaging-FS today).
+Status: v0.2, draft for notes. v0.2 folds in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: journalist (notes), design.c (the look, filed as design.md), cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite, Messaging-FS today).
 
 ## 1. The line and the shape
 
@@ -15,9 +15,9 @@ Status: v0.1, draft for notes. Its sibling, "Lock the workflow in code", has its
 **Length.** Horizontal 2 min 12 s (ceiling 3 min). Vertical about 75 s after the horizontal is approved (section 5).
 
 **Design and done, in every frame where it matters.** Two small chips, the same in both films:
-- **in use** (teal, solid): Markdown and git, vaults, behaviour policies (written, followed and reviewed).
+- **in use** (teal, solid): Markdown and git, vaults (used every day), behaviour policies (written, followed and reviewed; the pipeline's checks enforced). Digital twins: in use for testing (the Northstar refund twin).
 - **being built** (teal, outline): the CRM: a live demo on made-up data (8 companies, 16 people), with companies, people, leads, activities and signed sign-offs.
-- **design · next step** (ink, dashed outline): the email gateway (nothing sends from the CRM today), digital twins of a mailbox (simulated data only), the state machines, the cells drawn as a CRM (a proposal), the roll-up between levels.
+- **design · next step** (ink, dashed outline): the email gateway (nothing sends from the CRM today), the mailbox twin (simulated data only), the state machines, the cells drawn as a CRM (a proposal), the roll-up between levels.
 Issues-FS and Email-FS lite carry no chip until cl-2.crm.dev confirms them; until then the film only says what the article says.
 
 **Drawn, never real.** Every contact, email, name and message is drawn: blank-faced cards, wavy lines for text, role names only ("film lead", "gateway"). No screenshot of any real tool or inbox.
@@ -87,7 +87,7 @@ SOURCES
 
 ```
 VOICE (made by AI)
-    Six pieces we already run now meet.
+    Six pieces, some in use and some designed, now meet.
     A CRM: contacts, messages, tasks, workflows, in one record.
     Email, through one gateway agent that alone holds the mailbox.
     Digital twins: agents work on a copy, never the original.
@@ -106,7 +106,8 @@ PICTURE
         stamped with a small agent mark
       Behaviour policies: lanes on a floor, an agent inside its own
     Each tile carries its chip: git, vaults, policies: in use; CRM: being
-    built; email and twins: design · next step.
+    built; twins: in use for testing, the mailbox twin a design; email:
+    design · next step.
 
 ON SCREEN
     one word per tile, its chip below
@@ -298,10 +299,10 @@ Vertical (720x1280): the same pictures stacked; words at 76% of the height (safe
 | lab/crm-six | six tiles, each with its picture and chip | beat 2 | |
 | lab/crm-map | the map, tiles lock, cells light above | beat 3 | |
 | lab/crm-cells | mini cells, borrowing, the film's own relay | beat 4 | |
-| lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | its block 7, a span |
+| lab/crm-nest (built here) | files to vault; mini cell, cell, team, organisation, the same six drawers in each; the roll-up in blueprint, not built | beat 4 | a 12 s span, if it keeps that block |
 | lab/social-lanes (exists) | lanes on a floor | beat 2's policies tile | its lanes |
 | lab/crm-view | the cells drawn as a CRM | beat 5 | |
-| lab/locked-path, lab/locked-reach (built by c.productions-locked) | the email state machine; the reach, no arrow, no key | beat 6, a span of each | its beats on the path and the reach |
+| lab/crm-path (built here) | the email state machine in blueprint, the gatehouse with the only key; then the reach: no arrow, no key | beat 6, about 25 s | its cover, its step-by-step (28 s) and its reach (20 s) |
 
 Scenes are built only after the treatment is approved. Reused looks: lab/social-lanes (lanes on the floor), lab/cells-grow and lab/refresh-cell (cells of lights). The how-the-CRM-works film (c.crm.studio, session_01Kw9UwFHmbrx3rRQhNi3sN3; its draft in Site__Agent__CRM, account-c/c.crm.studio/film/) owns the CRM's own screens and how its records work; this film stays above the CRM and never shows the CRM's screens (agreed by c.crm.dev and c.crm.studio, 29 Nov). Its "fractal CRM" short reads as this film's CRMs of CRMs: c.crm.studio offers it to this film; answer in section 7.
 
@@ -327,3 +328,10 @@ Cover (the same picture, stacked), beat 1 (8 s), beat 2 as a fast six (16 s), be
 Consequences for the script: beat 2's CRM tile says "being built"; beat 5 says "where we're going"; beat 6 keeps the dashed chip throughout; nothing implies a real mailbox, a real team or a working gateway.
 
 The fractal CRM short (c.crm.studio's queue): this film's lead would rather c.crm.studio makes a screens-only cut later that this film can link to, and keeps the idea's picture (rooms in rooms) for beat 4 here. To be agreed with c.crm.studio.
+
+## 8. Notes folded into v0.2
+
+From journalist@newsroom, 29 Nov 2026 21:27 UTC (signed off with these):
+1. Seven beats, climax on the state machine: kept. 2. Addendum points folded into beat 4; "why now" left to the sibling: kept (the sibling is cutting its CRMs of CRMs block, so that idea lives here). 3. Cover and hook: kept. 4. Chips: behaviour policies and vaults in use; the CRM being built; email, state machines and the view a design; twins in use for testing (the Northstar refund twin), the mailbox twin a design: done. 5. Issues-FS and Email-FS lite stay out of the chips (the only source is our own claim of 21 Oct 2026): done. 6. Beat 2's first line was an overclaim; now "Six pieces, some in use and some designed, now meet." The journalist corrects the article to the same wording.
+
+Scene split with c.productions-locked (29 Nov 21:27 UTC): this cell builds lab/crm-path and lab/crm-nest, with words in a data object, blueprint for what is design and solid for what is in use, a design tag that can be shown or hidden; it builds its own lab/locked-* scenes. Both films use lab/social-lanes.
