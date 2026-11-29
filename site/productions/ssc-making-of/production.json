@@ -16,8 +16,14 @@
   {
    "version": "v0.1",
    "date": "2026-11-29",
-   "status": "building",
+   "status": "review",
    "notes": "First build: four lab scenes (mk-open, mk-cell, mk-flow, mk-sound) drawing on the project's real data."
+  },
+  {
+   "version": "v0.1-horizontal",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "The landscape cut of v0.1."
   }
  ],
  "rules": "Real data only; no private person named; the voice labelled as made by AI.",

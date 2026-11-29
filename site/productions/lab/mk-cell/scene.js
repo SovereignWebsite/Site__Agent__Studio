@@ -94,12 +94,12 @@ export async function create({ canvas, THREE, reduced }) {
     uSeg: { value: Array.from({ length: MAXS }, () => new THREE.Vector4()) }, uSegC: { value: Array.from({ length: MAXS }, () => new THREE.Vector4()) },
     uSegW: { value: Array.from({ length: MAXS }, () => new THREE.Vector2(1, 10)) },
     uBox: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) }, uBoxC: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) },
-    uBoxM: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) },
+    uBoxM: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) }, uBoxF: { value: [0, 0, 0] },
   };
   const field = new THREE.Mesh(quad, keep(new THREE.ShaderMaterial({ uniforms: fU, depthTest: false, depthWrite: false,
     vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float; uniform vec2 uRes; uniform float uK, uPort;
-      uniform vec4 uSeg[${MAXS}], uSegC[${MAXS}]; uniform vec2 uSegW[${MAXS}]; uniform vec4 uBox[3], uBoxC[3], uBoxM[3];
+      uniform vec4 uSeg[${MAXS}], uSegC[${MAXS}]; uniform vec2 uSegW[${MAXS}]; uniform vec4 uBox[3], uBoxC[3], uBoxM[3]; uniform float uBoxF[3];
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float sdBox(vec2 p, vec2 c, vec2 b, float r){ vec2 q = abs(p - c) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
       void main(){
@@ -113,12 +113,12 @@ export async function create({ canvas, THREE, reduced }) {
           vec2 a = uSeg[i].xy, b = uSeg[i].zw, ab = b - a; float k = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-4), 0.0, 1.0);
           float d = length(p - a - ab * k); vec2 w = uSegW[i];
           L += S.rgb * S.w * (exp(-d * d / (w.x * w.x)) * 0.9 + exp(-d / w.y) * 0.22); }
-        for (int i = 0; i < 3; i++){ vec4 B = uBoxC[i]; if (B.w <= 0.0) continue; vec4 R = uBox[i];
+        for (int i = 0; i < 3; i++){ vec4 B = uBoxC[i]; vec4 M = uBoxM[i]; if (B.w <= 0.0 && M.w <= 0.0) continue; vec4 R = uBox[i];
           vec2 cc = (R.xy + R.zw) * 0.5, hb = (R.zw - R.xy) * 0.5; float d = sdBox(p, cc, hb, 22.0);
-          vec4 M = uBoxM[i]; float rv = M.z < 0.0 ? 1.0 : smoothstep(M.z, M.z - 60.0, distance(p, M.xy));
+          float rv = M.z < 0.0 ? 1.0 : smoothstep(M.z, M.z - 60.0, distance(p, M.xy));
           float edge = exp(-d * d / 2.2) * 0.85 + exp(-abs(d) / 14.0) * 0.20;
-          float fill = (1.0 - smoothstep(-2.0, 1.0, d)) * 0.075 * M.w;
-          L += B.rgb * B.w * rv * (edge + fill); }
+          float fill = (1.0 - smoothstep(-2.0, 1.0, d)) * 0.075 * uBoxF[i];
+          L += B.rgb * ((M.w + B.w * rv) * edge + B.w * rv * fill); }
         c += L * lit;
         c += (h(gl_FragCoord.xy) - 0.5) * 2.0 / 255.0;
         gl_FragColor = vec4(c, 1.0); }` })));
@@ -238,13 +238,14 @@ export async function create({ canvas, THREE, reduced }) {
       seg(P[0], end, r === 'factory' ? GREEN : SILVER, 0.75, 1.4, 10); }
     for (let i = ns; i < MAXS; i++) fU.uSegC.value[i].set(0, 0, 0, 0);
     // blocks: the factory and studio fade up; the cell's block is drawn outward from where the factory's line arrives
-    const boxes = ['factory', 'studio', 'cell'];
+    const boxes = ['factory', 'studio', 'cell'], ghost = sstep((t - 10.4) / 0.8);
     const cellArrive = flowPath('factory')[1], cellR = s5((t - T.factory - 1.1) / 1.4) * 1400;
     boxes.forEach((r, i) => { const B = bx[r]; fU.uBox.value[i].set(B[0], B[1], B[2], B[3]);
       const colr = r === 'factory' ? GREEN : r === 'studio' ? SILVER : AMBER;
       const a = r === 'cell' ? (cellR > 0 ? 0.7 + 0.35 * sstep((t - T.cell) / 0.6) : 0) : bA[r] * 0.8;
       fU.uBoxC.value[i].set(colr[0], colr[1], colr[2], a);
-      fU.uBoxM.value[i].set(cellArrive[0], cellArrive[1], r === 'cell' ? cellR : -1, r === 'cell' ? sstep((cellR - 700) / 600) : 1); });
+      fU.uBoxM.value[i].set(cellArrive[0], cellArrive[1], r === 'cell' ? cellR : -1, 0.16 * ghost * (1 - (r === 'cell' ? 0 : bA[r])));
+      fU.uBoxF.value[i] = r === 'cell' ? sstep((cellR - 700) / 600) : 1; });
 
     // ---- lights
     let n = 0; const put = (x, y, c, s, hl, b = 1) => { if (n >= NPTS) return; pos[n * 3] = x * k; pos[n * 3 + 1] = -y * k; pos[n * 3 + 2] = 0; col[n * 3] = c[0] * b; col[n * 3 + 1] = c[1] * b; col[n * 3 + 2] = c[2] * b; siz[n] = s * k; hal[n] = hl; n++; };
@@ -302,9 +303,11 @@ export async function create({ canvas, THREE, reduced }) {
       const tr = r === 'cell' ? T.cell : T[r], a = show ? sstep((t - tr - 0.2) / 0.6) : 0;
       let y = B[1] + 26; for (const ln of lines) { y += ln.dy; if (!show) { ln.m.visible = false; continue; } place(ln.m, B[0] + PADX, y - 18 + rise(tr + 0.2), a, 'l'); } }
     // file chips moving along the flows, again and again while the scene runs
-    for (const r of ['factory', 'studio']) { const P = flowPath(r), list = CHIPS[r], t0 = T[r] + 1.0, per = 1.7, travel = 1.5;
-      list.forEach((m, i) => { const first = t0 + i * (per * 0.62); let a = 0, x = 0, y = 0;
-        if (t >= first) { const loopT = (t - first) % (per * list.length * 0.62 + 0.4), u = loopT / travel; if (u <= 1) { const pnt = along(P, s5(u) * 0.7 + 0.08); x = pnt[0]; y = pnt[1]; a = win(u, 0, 1, 0.18); } }
+    for (const r of ['factory', 'studio']) { const P = flowPath(r), list = CHIPS[r], t0 = T[r] + 1.0, per = 1.55, travel = 1.4;
+      list.forEach((m, i) => { const first = t0 + i * per; let a = 0, x = 0, y = 0;
+        if (t >= first) { const loopT = (t - first) % (per * list.length), u = loopT / travel; if (u <= 1) { const half = L.flowDir === 'v' ? m.userData.h / 2 + 4 : m.userData.w / 2 + 4, dir = L.flowDir === 'v' ? [0, 1] : [1, 0];
+          const Q = [[P[0][0] + dir[0] * half, P[0][1] + dir[1] * half], [P[1][0] - dir[0] * half, P[1][1] - dir[1] * half]];
+          const pnt = along(Q, s5(u)); x = pnt[0]; y = pnt[1]; a = win(u, 0, 1, 0.2); } }
         if (r === 'factory' && t > T.studio + 2.2) a *= 1 - sstep((t - T.studio - 2.2) / 0.5);
         place(m, x, y, a, 'c'); }); }
     // what the cell keeps: chips that settle into its block, two rows, wrapped to its width
