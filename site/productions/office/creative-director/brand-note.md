@@ -1,0 +1,41 @@
+# Sovereign Web Studio: the brand note
+
+Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from the production office plan, the cover rule (guides/how-to-brief-a-film.md), the cover review of the same day and the brand files in assets/brand/. One page for every film lead, design.c and instagram.c. Where it proposes something new, it says so: those points wait on Dinis Cruz's yes.
+
+## Name
+- **Sovereign Web Studio** is the studio that makes the films. **Sovereign Website** is the project the films are about and the name in the mark. Do not mix them: "Sovereign Web Studio presents"; "the Sovereign Website project".
+- Agents are named by their agent names (c.productions, design.c). Dinis Cruz is named as the owner who approves. No other person is named without consent on record.
+
+## Mark
+- The SWS mark and wordmark chosen by Dinis on 28 November (direction B, design.c), in assets/brand/: `sws-wordmark-navy.svg` on dark, `sws-wordmark.svg` on light, `sws-mark.svg` square. CC BY 4.0, attribute to Dinis Cruz and the Sovereign Website project.
+- Never redraw, recolour or stretch it. Clear space: the height of the S on every side.
+- Not in the bottom fifth of a vertical frame (Instagram's buttons cover it), and not on the cover. On the end card only, at about 24 px on a 1080-wide frame (design.c's view on social-posting, which I adopt). Running frames carry no mark. Already-signed films keep theirs until Dinis decides.
+- Proposed, for Dinis: the end card reads "Sovereign Web Studio" under the mark in plain type, since the wordmark itself says "Sovereign Website".
+
+## Palette
+- Ground: brand navy `#0f1e3d` (the films' night sky may deepen it, never turn it purple or black).
+- Brand accent: mint `#86c9a6`, deep green `#2b6448` on light grounds. White `#ffffff` for type, ink `#1d1d1b` on light.
+- The one film accent: amber (the player's `#ffc857` family) for the single word that matters in a headline and the current word in captions. Teal `#5fd0c5` only for a second, opposite idea (the "twin" to the "real").
+- One accent word per headline. Never more than three colours on a cover besides the ground.
+
+## Type
+- One sans, the player's system stack (system-ui, -apple-system, Segoe UI, Roboto, Arial). Bold for headlines, regular for everything else. No webfonts (no requests, no tracking).
+- Serif (Georgia) only where a film quotes a document, and monospace only for real code shown as proof.
+- Nothing on screen below the readability floor the films already use (about 30 px on a 1080-wide vertical frame); headlines at least three times body size.
+
+## Voice
+- Plain British English, short sentences, no em dashes. Say what happened and what it means; show the proof.
+- Every fact on screen comes from a public source, cited in small print. No invented numbers, prices or customers.
+- Honest about the machine: AI voices, synthetic presenters and AI images are labelled as such. "Approved by Dinis Cruz" appears only once he has approved.
+- Speak to the viewer's problem first, the studio's method second. No hype words ("revolutionary", "game-changing").
+
+## Cover rules (frame 0)
+The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is the cover, complete at t = 0 and held for 0.5 s; the payoff as a picture; a headline of 7 words or fewer with one accent word; everything inside the centre 4:5 and square crop; nothing that matters in the top 10% or the bottom fifth; one clear picture, not a stack or a blur; different from the tiles beside it. The audience panel tests it as a still in a grid before Dinis sees the film. Added by this note:
+- No date chips or kickers on covers ("AGENT NEWS", "23 NOV 2026"): they used up the top of half the grid.
+- No mascots on covers (the owl, robot and suit read as stock).
+- The headline is the film's one sentence made short; the voice's first line says the same.
+
+## End card
+- Last 3 s, held still: the film's one line (the takeaway), the SWS mark and "Sovereign Web Studio" (pending Dinis), the source line, the AI disclosure ("Voice made by AI", or as true for the film), and "Approved by Dinis Cruz" once he has.
+- Above the 80% line on vertical cuts, so the platform's buttons do not cover it.
+- Same layout on every film, so the studio is recognised at the end, not on the cover.
