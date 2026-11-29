@@ -34,18 +34,19 @@ function sgmeta(bytes, meta) {
 }
 
 // sendFile({ blob, filename, service, access, onStage(text, fraction) }) -> { token, id, url }
-export async function sendFile({ blob, filename, service = SERVICES[0], access, onStage = () => {} }) {
+export async function sendFile({ blob, filename, service = SERVICES[0], access, onStage = () => {}, signal }) {
+  const halt = () => { if (signal?.aborted) throw new DOMException("Stopped.", "AbortError"); }; // a Stop sending button aborts the upload
   if (!/^[a-z0-9_-]+$/i.test(access || "")) throw new Error("That access token does not look right: letters, digits, - and _ only.");
   const api = `https://${service}`, H = { "x-sgraph-access-token": access };
   const call = async (path, opts = {}) => {
-    const r = await fetch(api + path, { mode: "cors", ...opts, headers: { ...H, ...(opts.headers || {}) } });
+    halt(); const r = await fetch(api + path, { mode: "cors", signal, ...opts, headers: { ...H, ...(opts.headers || {}) } });
     if (r.status === 401) throw new Error("SG/Send did not accept that access token.");
     if (!r.ok) throw new Error(`SG/Send said ${r.status} at ${path.split("/").slice(0, 4).join("/")}.`);
     return r.json();
   };
   onStage("Making the key (a few seconds)", 0.02);
   const token = makeToken(), { id, key } = await derive(token);
-  onStage("Encrypting in this browser", 0.08);
+  halt(); onStage("Encrypting in this browser", 0.08);
   const plain = sgmeta(await blob.arrayBuffer(), { filename }), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain)), body = new Uint8Array(12 + ct.length);
   body.set(iv, 0); body.set(ct, 12);
@@ -66,7 +67,7 @@ export async function sendFile({ blob, filename, service = SERVICES[0], access, 
     const worker = async () => {
       while (next < n) {
         const i = next++, slice = body.subarray(i * part, Math.min((i + 1) * part, body.byteLength));
-        const r = await fetch(init.part_urls[i].upload_url, { method: "PUT", body: slice });
+        halt(); const r = await fetch(init.part_urls[i].upload_url, { method: "PUT", body: slice, signal });
         if (!r.ok) throw new Error(`A part of the upload failed (${r.status}).`);
         parts[i] = { part_number: init.part_urls[i].part_number, etag: r.headers.get("ETag") };
         onStage(`Uploading, part ${++done} of ${n}`, 0.15 + 0.8 * (done / n));
