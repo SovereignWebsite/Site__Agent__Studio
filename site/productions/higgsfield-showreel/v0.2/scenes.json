@@ -7,15 +7,14 @@
   "w": 1280,
   "h": 720
  },
- "label": "Pictures made by AI, labelled in frame · no voice yet · sources on the page",
+ "label": "Voice made by AI · pictures made by AI, labelled in frame · sources on the page",
  "label_end_only": true,
  "voice": {
   "made_by_ai": true,
   "provider": "Mistral",
   "model": "voxtral-mini-tts-3",
   "voice": "voice_3150 (James, a stock preset)",
-  "speed": 1.25,
-  "status": "not yet spoken: this session has no leave to use MISTRAL_API_KEY; to be voiced by a session that has"
+  "speed": 1.3
  },
  "from": {
   "what": "Treatment v0.2, the v0.1 round (critic, two synthetic viewers) and design.c's design.md",
@@ -35,7 +34,7 @@
     0,
     7
    ],
-   "seconds": 7,
+   "seconds": 8.55,
    "title": "The point",
    "narration": "A still costs two credits. A clip costs fourteen to eighty. Here is what one AI service made for us, and what our code did with it.",
    "sources": [
@@ -47,7 +46,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "A still: 2 credits. A clip: 14 to 80."
+   "on_screen": "A still: 2 credits. A clip: 14 to 80.",
+   "audio": "audio/01-open.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "wall",
@@ -57,7 +59,7 @@
     7,
     13
    ],
-   "seconds": 6,
+   "seconds": 4.32,
    "title": "The wall",
    "narration": "We asked for twenty things. Every tile is what came back.",
    "sources": [
@@ -69,7 +71,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Twenty requests. Every tile is what came back."
+   "on_screen": "Twenty requests. Every tile is what came back.",
+   "audio": "audio/02-wall.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "plate",
@@ -79,7 +84,7 @@
     0,
     7
    ],
-   "seconds": 7,
+   "seconds": 4.14,
    "title": "Words set by code",
    "narration": "Code sets the words on a picture, so the words are always exact.",
    "sources": [
@@ -91,7 +96,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Code sets the words: always exact."
+   "on_screen": "Code sets the words: always exact.",
+   "audio": "audio/03-plate.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "look",
@@ -101,7 +109,7 @@
     7,
     15
    ],
-   "seconds": 8,
+   "seconds": 4.79,
    "title": "Our own look",
    "narration": "Shown three frames our code drew, it made a new one in the same look.",
    "sources": [
@@ -113,7 +121,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Three of our frames in, one new frame out, same look."
+   "on_screen": "Three of our frames in, one new frame out, same look.",
+   "audio": "audio/04-look.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "lantern",
@@ -123,7 +134,7 @@
     0,
     10
    ],
-   "seconds": 10,
+   "seconds": 7.87,
    "title": "A lantern on a plate",
    "narration": "It made a lantern as a sprite sheet and a 3D model. Our code decides where it walks and how the light falls.",
    "sources": [
@@ -135,7 +146,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Generated lantern, code-drawn path and light."
+   "on_screen": "Generated lantern, code-drawn path and light.",
+   "audio": "audio/05-lantern.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "clips",
@@ -145,7 +159,7 @@
     0,
     9
    ],
-   "seconds": 9,
+   "seconds": 9.96,
    "title": "Clips",
    "narration": "Clips cost far more. Of four, one was worth keeping: a slow mist loop. One failed because it started from a weak still.",
    "sources": [
@@ -157,7 +171,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Clips: one of four worth keeping."
+   "on_screen": "Clips: one of four worth keeping.",
+   "audio": "audio/06-clips.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "close",
@@ -167,7 +184,7 @@
     13,
     21
    ],
-   "seconds": 8,
+   "seconds": 9.54,
    "title": "The verdict",
    "narration": "Eleven of seventeen were usable. A talking presenter was tested and kept internal. Stills, yes. Clips, not yet.",
    "sources": [
@@ -179,7 +196,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Stills: yes. Clips: not yet."
+   "on_screen": "Stills: yes. Clips: not yet.",
+   "audio": "audio/07-close.mp3",
+   "lead": 0.25,
+   "tail": 0.7
   }
  ]
 }

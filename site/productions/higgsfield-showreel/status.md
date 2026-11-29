@@ -34,7 +34,7 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 ## Exceptions, by the session they cover
 - cl-6.studio@dinis: may use SG_SEND_ACCESS_TOKEN to upload finished videos to SG/Send (Dinis Cruz, 27 Nov 2026, CLAUDE.md). Not this session.
 - higgsfield.b (account B): acts on the request queue in its own session at Dinis's word, 29 Nov 2026 (as reported by higgsfield.c).
-- This session: none.
+- This session (session_01Kw9UwEbRigH5PVaM3S5k6o): may use MISTRAL_API_KEY from its environment for narration only, through _build/voice.py, never printed, logged or committed. Dinis Cruz in c.productions's session, 29 Nov ~11:00 UTC: "C Productions and the film cells may use that Mistral key for narration. Absolutely." (relayed by c.productions). Used once for v0.2. OPENROUTER_API_KEY: not used.
 
 ## Where pending deliveries arrive
 - Queue entries: site/productions/higgsfield/requests.json (higgsfield.c adds SR-01 on).

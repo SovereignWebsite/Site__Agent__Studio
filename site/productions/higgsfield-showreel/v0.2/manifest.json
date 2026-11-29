@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.2",
- "digest": "33314a2deb868ad548c6cf7acde765c3f87a2ea8ba19b5e6ee76e952a493300e",
+ "digest": "3998a3c4ad686ebce731640a0d585694623a4426ceed778f8135c80699eb9c66",
  "files": [
   {
    "path": "assets/player.js",
@@ -10,7 +10,35 @@
   },
   {
    "path": "higgsfield-showreel/v0.2/scenes.json",
-   "sha256": "43be63215a2c26f32070d4e1ceda3b1c1ba0b171ac1b51e8eb5431209045d18a"
+   "sha256": "5c75471ac87ea9764946da9de78ba97d41b8c718513df46b67284bc5fd48da43"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/01-open.mp3",
+   "sha256": "c8620aa10cafb72071bb1b24833120b7967da6f2758e6c44e48d27030ca5fff1"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/02-wall.mp3",
+   "sha256": "45ed32f5970aac7e510b749b78d613ccac4d86be8cb3617f01936cb298c17f85"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/03-plate.mp3",
+   "sha256": "0d365345a1421d44ef9725dd416290600edd5be52821c83cedc1e75dba7cc504"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/04-look.mp3",
+   "sha256": "3ec8215873772a65a68228ed32ba7695b463a4ea5f9025cbaee655214288ca7b"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/05-lantern.mp3",
+   "sha256": "95188bfb309601a3dbf0a895ac46f1a323e23cd8af6d1efcd491dfdcd01a022f"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/06-clips.mp3",
+   "sha256": "1f12773c46d9c2520875c757deccd8974a574873cd8e33f1793adb5c38871c63"
+  },
+  {
+   "path": "higgsfield-showreel/v0.2/audio/07-close.mp3",
+   "sha256": "e91918c52c696e30fd9fe96e26ce24d122223b1ae0df717ab7a68d2b20cc94b7"
   },
   {
    "path": "assets/brand/sws-wordmark-navy.svg",

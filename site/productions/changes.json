@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1f6b316",
+   "date_utc": "2026-11-29 10:49",
+   "what": "Higgsfield showreel v0.2: review frames from the player; honest end label",
+   "detail": "21 frames from the player with captions. The end label said \"voice made\nby AI\" while the film has no voice yet; v0.1 and v0.2 now say so."
+  },
+  {
+   "commit": "ca8cd61",
+   "date_utc": "2026-11-29 10:48",
+   "what": "abp-film: voice granted for narration, recorded in the treatment",
+   "detail": ""
+  },
+  {
+   "commit": "34e9fee",
+   "date_utc": "2026-11-29 10:48",
+   "what": "c.productions: now.md, Dinis Cruz's word on the Mistral key for narration",
+   "detail": ""
+  },
+  {
    "commit": "e65374d",
    "date_utc": "2026-11-29 10:48",
    "what": "Higgsfield showreel v0.2: hf2 scenes in the lab list; build.py run",
@@ -343,24 +361,6 @@
    "commit": "4a0845c",
    "date_utc": "2026-11-29 04:06",
    "what": "lab: social-factory end card larger (48 px title, 34 px disclaimer)",
-   "detail": ""
-  },
-  {
-   "commit": "2a6d13d",
-   "date_utc": "2026-11-29 04:06",
-   "what": "social-posting v0.2: c.maestro signs off on content; three small items",
-   "detail": ""
-  },
-  {
-   "commit": "f224f1d",
-   "date_utc": "2026-11-29 03:06",
-   "what": "social-posting v0.2: readability pass on all five scenes; frames reshot",
-   "detail": ""
-  },
-  {
-   "commit": "237feef",
-   "date_utc": "2026-11-29 03:03",
-   "what": "lab: social-values readability (each value shown once, in full and large)",
    "detail": ""
   }
  ]
