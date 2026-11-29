@@ -8,7 +8,7 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 
 **For:** developers who know AWS and doubt that a browser can do this safely, or that a mock can be faithful.
 
-**Length:** about 87 s, 210 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
+**Length:** about 88 s, 215 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
 
 **Sound:** one quiet bed; soft ticks for the stamps, a click for the switch, a low knock for the guard, all under the voice.
 
@@ -22,7 +22,7 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 | 4 | One door, two worlds | 37 to 62 | TWIN | transport-switch, twin-world |
 | 5 | Nothing by surprise | 62 to 74 | TWIN (shown on synthetic data) | plan-diff |
 | 6 | What is real today | 74 to 82 | strip | badge-strip, roles-keyring |
-| 7 | Close | 82 to 87 | | browser, end-card |
+| 7 | Close | 82 to 88 | | browser, end-card |
 
 ## 2. The script
 
@@ -159,10 +159,11 @@ SOURCES
 ```
 
 ```
-BEAT 7 · "Close" · 82 to 87 s · 6 words
+BEAT 7 · "Close" · 82 to 88 s · 11 words
 
 VOICE (made by AI)
     One page. One door. Two worlds.
+    The Sovereign Website AWS platform.
 
 PICTURE
     Widest shot, both worlds, the window in the middle. End card:
@@ -206,5 +207,4 @@ BEAT 5 the plan                        BEAT 6 the badge strip
 ```
 
 ## 4. Open questions for notes
-1. Dinis: name the site aloud, or only in the end card (as now)?
-2. Dinis: a second film, "how the twin works" (fact sheet section 7), only if you ask; this film does not promise it.
+None open. Dinis, 29 Nov: one film; the close names "The Sovereign Website AWS platform" aloud, the address on the end card (notes.md).

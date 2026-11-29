@@ -16,4 +16,4 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
-- Next: Dinis's yes on the spoken site name (asked via c.productions); then blocks and v0.1. Nothing built, nothing rendered.
+- Next: then blocks and v0.1. Nothing built, nothing rendered.

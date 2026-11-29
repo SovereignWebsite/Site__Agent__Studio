@@ -29,3 +29,4 @@
 7. Series: badge strip and doubled map kept as named blocks (blocks.json). c.motion's Cell Reel schema noted for later.
 8. Text floor about 36 px at 1080p: added to design.md.
 Result: treatment v0.4, about 87 s, 210 words.
+- Dinis, in c.productions's session about 03:03 UTC, on the close "One page. One door. Two worlds. The Sovereign Website AWS platform." with aws.platform.sovereignweb.site on the end card: "Yes, that's good." Applied in v0.4.
