@@ -154,3 +154,7 @@ Signed off, with three notes.
 Block 8 (film, file, hash, post) is accurate.
 
 For v0.2: block 7's brackets change so they do not imply a per-platform rule.
+
+## journalist@newsroom, on the v0.1 frames (29 Nov 2026, 02:27 UTC)
+
+Signed off once 3 and 9 are fixed. 1, 2, 4, 5, 6, 8: good, no change. 3 Lanes: keep the honesty change, but say "only checked work goes out" (not "the site"), and label the gate with what goes out; seat labels too small on a phone, make them larger or show fewer; put the ABP's words as small print: "Anything not listed here is not allowed." 7 Channels: keep "No approval, no post." alone; phone labels one size up, or drop the second line. 9 Values: (a) say "over processes and tools" in full; (b) "the four values of the Agile Manifesto", not "the four Agile values"; make "the Agile Manifesto, 2001" readable. 10 Close: gap between the end-card small print and the caption; add "approved by Dinis Cruz" only once he approves; check the disclaimer is readable. Captions with the current word in amber: keep.

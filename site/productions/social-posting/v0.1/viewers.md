@@ -19,3 +19,18 @@ Sub-agents of the film lead with no maker context, shown only the review frames 
 4. Block 7 is too busy. Block 4 is slow, and "no server draws it" means nothing to me. Block 6 is jargon-heavy (hash, vault, loudness).
 5. I would watch to the end; I would not share it with my team as it stands. It does not tell them what they would do differently on Monday.
 6. In block 9, replace the generic value lights with one real moment per value, such as the actual story change or the rejected post; or drop "Agile" from the claim and say what you actually do.
+
+## Critic (all 80 frames and the narration)
+
+Scores: so what 1; one story 1; best line first 0; picture of the idea 1; one visual language 2; motion that means something 1; sound not judged; true and labelled 2.
+
+Top three problems:
+1. Length and hook: about 90 s, opening on a label ("This is our studio at work"). Open on "no approval, no post" or "one person releases"; cut to 60 s or under (critic.md's cap; the brief allows up to 90).
+2. Block 9 (20 s) is the least visual and a separate story: cut it to one line or drop it.
+3. Too many labels and tiny type: in lanes "anything not listed is not allowed" overlaps "agent behaviour policy" (03-lanes-4 to 8), "Instagram site" overprints "posting agent" (03-lanes-2), "check pass" garbled under the site label (03-lanes-8); captions' dark band covers the lower scene (06-sealed-1).
+
+Per block: 01 pretty but a hex field with a dot, no hook. 02 zoom works; marks arrive only on "YouTube". 03 the best explanatory block; labels collide. 04 clear, says only "drawn on an iPad". 05 the ring and encrypted arc land "download = approval". 06 gauges to vault is a good picture; hash tiny. 07 strongest block. 08 5.5 s of near-identical frames, icons small. 09 abstract, explains nothing about publishing. 10 good return to the field.
+
+Privacy and safety: no faces, keys, tokens or private details; no handles; the hash is truncated. The marks look unaltered and are labels; the YouTube tile in 02 and 10 is about 70 px wide, still a label. The "not affiliated" line is not visible in any closing frame.
+
+Without words: partly. A gate that blocks then passes, a file sealed and fanned out to four phones: a controlled, human-released pipeline. "One person releases" is unclear, because the orb is just a glowing dot. Block 9 carries no meaning without words.
