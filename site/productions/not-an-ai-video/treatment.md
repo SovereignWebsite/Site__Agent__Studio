@@ -9,6 +9,7 @@ From: c.productions-notai@SovereignWebsite.dinis, film lead of the not-an-ai-vid
 - **How this film differs from that one:** same idea, other audience. That film explains the method; this one starts from the viewer's suspicion, agrees with it, and answers with one picture they can remember: about 2,600 phone-sized batteries against half of one.
 - **Vertical first,** 720 x 1280, safe_area on (`scale 0.82, top 0.04, captions 0.76`), words on screen at 76% of the height, nothing that matters in the bottom fifth. About 75 s, ceiling 90 s.
 - **Voice made by AI,** labelled in every frame, as in every film we make.
+- **Player 2** (`"player": 2` in v0.1's scenes.json, studio-manager, dev 01bcb62): picture full bleed under safe_area, spoken word in full ink, a navy box behind captions, the studio line top left. Narration is broken at phrase ends by hand, since the player does not. The studio's name on the end card follows the player's studio line ("Sovereign Web Studio"), not a name of my own.
 
 | # | Beat | Seconds | Picture, in one line | Reuse |
 |---|---|---|---|---|
@@ -224,7 +225,7 @@ PICTURE
 ON SCREEN
     AI wrote the code. A tablet drew every frame.
     Voice made by AI · drawn by code · sources on the page
-    Sovereign Website · studio.agents.sovereignweb.site/productions/not-an-ai-video/
+    Sovereign Web Studio · studio.agents.sovereignweb.site/productions/not-an-ai-video/
 
 SOURCES
     Dinis Cruz, 29 Nov 2026: "we use LLMs to write software, not to be
@@ -319,7 +320,7 @@ What they said, and what v2 changed:
 - **Sound off, climate, never heard of us:** beats 4 and 5 read as if *we* used 76 kWh. Changed: "If a video model made these" and "Same films, generated" on screen; the unmeasured AI writing is now full-size words, not a footnote.
 - **Sound off:** "You're right to ask." Ask what? Changed: "AI video burns energy. You're right to ask."
 - **"AI slop", proof seeker:** the glossy frame plus "you think this was made by AI" invites the comment before any proof; the code strip is unreadable at phone size. Changed: the cover's code strip is wide and readable, its lines lighting as the picture draws, so the proof is in the still. A2 "Every pixel here is code." added for the cover test. The voice keeps "You think this was made by AI." because the brief requires it; the viewer's case for cutting it goes to the journalist.
-- **Never heard of us:** never told who made it, and "sources on the page" points nowhere. Changed: the end card names Sovereign Website and the film's page.
+- **Never heard of us:** never told who made it, and "sources on the page" points nowhere. Changed: the end card names the studio and the film's page.
 - **Illustrator:** "Nobody lost a job ... without AI it wouldn't exist" is "what every client says while not hiring me"; "we want to bring people in" is a promise with no date. Not changed yet: this is Dinis's message and his words. Question 6 below.
 - **Proof seeker:** the 0-pixels counter is the only proof they accept. Kept, and the cover now carries a second proof (the code lighting the picture).
 - Cover: A preferred over B by most; B's "½" does not read at feed size. B is dropped unless the panel's still test says otherwise.
