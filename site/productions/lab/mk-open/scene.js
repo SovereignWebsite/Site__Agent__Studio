@@ -4,7 +4,7 @@
 // round the film lead who started them, one round c.maestro, whose critic it was) and three small solid blocks (the three
 // repositories). The counts come from the cell's own data (../mk-data/data.js). For the ask, a stack of story cards comes
 // in from the edge to the middle light, which brightens, and its word runs out along the spokes and wakes the cell. For
-// the yes, a film frame (v0.3) waits before the middle light; an amber seal lands on it when it is approved; then the
+// the yes, a film frame (the exact version) waits before the middle light; an amber seal lands on it when it is approved; then the
 // whole cell is copied, cooler, and drifts aside: the fork. The credits rest under the string.
 // Everything is laid out in pixels under an orthographic camera, one layout per orientation.
 // A lab scene component (see ../harness.js for the contract). render(t) is a pure function of t. Apache-2.0. By c.productions-ssc's scene-smith.
@@ -35,7 +35,8 @@ const W = {
   ask2: [['Dinis Cruz: ', C.amber, 600], ['make it here, with the whole workflow', C.ink, 600]],
   yes1: [['No yes, no publish', C.ink, 600]],
   yes2: [['Fork the cell: ', C.amber, 600], ['your agents, your account', C.ink, 600]],
-  ver: 'v0.3',
+  ver: 'the exact version',
+  yesSub: 'the owner approves the exact version',
   credits: [
     [['Made by an Agile Cell: ', C.ink, 600], ['c.productions-ssc (film lead), c.maestro, design.c, journalist@newsroom, conductor.c, factory.c, c.productions, and their sub-agents', C.ink, 400]],
     [['For Dinis Cruz, and the requester’s 2027 activity with the Seven Sisters Conservatoire', C.ink, 400]],
@@ -51,11 +52,11 @@ const helperOf = DATA.subagents.map((s) => (/c\.maestro/.test(s.id) ? MAESTRO : 
 // Layouts in pixels at the design size. c: the constellation's centre, R its radius; txt: centre and width of the words.
 const LAY = {
   port: { W: 720, H: 1280, str: 150, head: [[360, 268], [360, 352], 78], sub: [360, 432, 36],
-    c: [360, 672], R: 172, txt: [360, 316, 620, 44], card0: [800, 470],
+    c: [360, 672], R: 172, txt: [360, 316, 620, 44], card0: [800, 590],
     forkA: [[206, 662], 0.6], forkB: [[520, 690], 0.6],
     cred: { c: [360, 300], s: 0.34, top: 470, w: 620, px: 32, gap: 34 } },
   land: { W: 1280, H: 720, str: 78, head: [[360, 262], [360, 346], 78], sub: [360, 424, 36],
-    c: [900, 322], R: 172, txt: [360, 320, 540, 44], card0: [1360, 150],
+    c: [900, 322], R: 172, txt: [360, 320, 540, 44], card0: [1360, 330],
     forkA: [[812, 322], 0.68], forkB: [[1110, 344], 0.68],
     cred: { c: [640, 180], s: 0.3, top: 300, w: 1140, px: 30, gap: 26 } },
 };
@@ -229,11 +230,12 @@ export async function create({ canvas, THREE, reduced }) {
     o.head = W.head.map((s) => block([[[s, C.ink, 600]]], L.head[2], 600, 1.1));
     o.sub = block([[[W.sub, C.dim, 400]]], L.sub[2], 400);
     for (const key of ['ask1', 'ask2', 'yes1', 'yes2']) o[key] = block(wrap(W[key], px, L.txt[2], 600), px, 600, 1.22);
-    o.ver = block([[[W.ver, C.ink, 600]]], 30, 600);
+    o.ver = block([[['the exact', C.ink, 600]], [['version', C.ink, 600]]], 30, 600, 1.15);
+    o.yesSub = block(wrap([[W.yesSub, C.dim, 400]], 34, L.txt[2]), 34, 400, 1.22);
     o.cred = W.credits.map((runs) => block(wrap(runs, L.cred.px, L.cred.w), L.cred.px, 400, 1.32));
     words[k] = o;
   }
-  const allWords = (o) => [...o.head, o.sub, o.ask1, o.ask2, o.yes1, o.yes2, o.ver, ...o.cred];
+  const allWords = (o) => [...o.head, o.sub, o.ask1, o.ask2, o.yes1, o.yesSub, o.yes2, o.ver, ...o.cred];
   const show = (m, x, y, a, dy = 0) => { m.visible = a > 0.003; m.position.set(x, -(y + dy * (1 - a)), 0); m.material.opacity = a; };
 
   // ---- the cell's shape, in units of R about the centre ----
@@ -244,8 +246,8 @@ export async function create({ canvas, THREE, reduced }) {
     const spread = n > 1 ? lerp(-1.25, 1.25, sib / (n - 1)) : 0.35, a = ag.a + spread, r = 0.4 + (rnd() - 0.5) * 0.06;
     return { ai, x: ag.x + Math.cos(a) * r, y: ag.y + Math.sin(a) * r, ph: rnd() * 6.28 }; });
   const repos = Array.from({ length: NR }, (_, i) => { const a = Math.PI / 3 + i * 2 * Math.PI / NR; return { x: Math.cos(a) * 0.5, y: Math.sin(a) * 0.5 }; });
-  // the film frame waits on the right of the middle light, between the two agents there
-  const FR = { x: 0.6, y: 0 };
+  // the film frame waits before the middle light, on its right, just outside the ring
+  const FR = { x: 1.4, y: 0 };
 
   // ---- the frame at time t ----
   function render(time, w, h) {
@@ -276,6 +278,7 @@ export async function create({ canvas, THREE, reduced }) {
     show(O.ask1, tx[0], tx[1], win(t, 6.7, 10.6, 0.6, 0.45), 12);
     show(O.ask2, tx[0], tx[1], win(t, 10.75, 14.0, 0.55, 0.45), 12);
     show(O.yes1, tx[0], tx[1], win(t, 14.4, 18.9, 0.6, 0.45), 12);
+    show(O.yesSub, tx[0], tx[1] + (O.yes1.userData.lines * L.txt[3] * 1.22 + O.yesSub.userData.lines * 34 * 1.22) / 2 + 8, win(t, 14.8, 18.9, 0.6, 0.45), 12);
     show(O.yes2, tx[0], tx[1], win(t, 19.1, 23.9, 0.6, 0.5), 12);
 
     // where the cell is: whole, then two cells side by side, then small above the credits
@@ -352,12 +355,12 @@ export async function create({ canvas, THREE, reduced }) {
     // a short trail behind the cards
     if (cI > 0.01) for (let k = 1; k <= 5; k++) { const q = bez(c0, ctl, cEnd, clamp(cardGo - k * 0.025)); pt(q[0], q[1], 22 * sc, 1.6, V.amber, cI * 0.3 * (1 - k / 6)); }
 
-    // the film frame (v0.3): comes from the film lead, over the top, waits before the middle light; the yes seals it
+    // the film frame (the exact version): comes from the film lead, over the top, waits before the middle light; the yes seals it
     const lead = agents[LEAD], lq = [cA0[0] + lead.x * R0, cA0[1] + lead.y * R0], fq = [cA0[0] + FR.x * R0, cA0[1] + FR.y * R0];
     const fp = bez(lq, [cA0[0] - 0.1 * R0, cA0[1] - 1.45 * R0], fq, frIn), fI = sstep((t - 14.1) / 0.4) * (1 - frOut);
-    const fw = 58 * sc, fh = 103 * sc, wait = frIn > 0.99 && yes < 0.5 ? 0.75 + 0.25 * Math.sin((t - 16) * 6.0) : 1;
+    const fw = 62 * sc, fh = 110 * sc, wait = frIn > 0.99 && yes < 0.5 ? 0.75 + 0.25 * Math.sin((t - 16) * 6.0) : 1;
     setPanel(frame, fp[0], fp[1], fw, fh, fI * wait, { col: mix3(V.ink, V.amber, lerp(0.1, 0.65, yes)), rad: 4 * sc, pad: 20 * sc, fill: lerp(0.1, 0.42, yes), edge: 1.0 });
-    show(O.ver, fp[0], fp[1] + fh / 2 + 26 * sc, fI * sstep((t - 15.4) / 0.5));
+    show(O.ver, fp[0], fp[1] + fh / 2 + 40 * sc, fI * sstep((t - 15.4) / 0.5));
     // the beam from the middle light to the frame, and the seal
     if (t > 16.1 && t < 17.4) seg(cA0, [fp[0] - fw / 2, fp[1]], V.amber, 0.6 * (1 - sstep((t - 16.9) / 0.5)), clamp((t - 16.1) / 0.35));
     const pop = sstep((t - 16.45) / 0.25), sealS = (52 + 18 * Math.exp(-Math.max(0, t - 16.45) * 5) * pop) * sc;
