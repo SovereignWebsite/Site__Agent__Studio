@@ -157,7 +157,7 @@ export async function create({ canvas, THREE, reduced }) {
     const sx = pic.w / IW, sy = pic.h / (IH - CROP), X = (u, v) => [pic.x + u * pic.w, pic.y + v * pic.h];
     const clipPic = () => { x.beginPath(); x.roundRect(pic.x, pic.y, pic.w, pic.h, 12); x.clip(); };
     // the peel: a band between edges A and B is lifted to the wireframe; it spreads to the whole picture
-    const k = ease(win(t, ...T.peel)), sl = lerp(0.07, 0, k), uA = lerp(0.52, -0.1, k), uB = lerp(0.8, 1.1, k);
+    const k = ease(win(t, ...T.peel)), sl = lerp(0.07, 0, k), uA = lerp(0.52, -0.1, k), uB = lerp(0.92, 1.1, k);
     const band = [X(uA, 0), X(uB, 0), X(uB - sl, 1), X(uA - sl, 1)];
     // the gloss returning: everything left of edge G is glossy again
     const g = ease(win(t, ...T.gloss)), uG = lerp(-0.1, 1.1, g), back = [X(-0.2, 0), X(uG, 0), X(uG - 0.07, 1), X(-0.2, 1)];
