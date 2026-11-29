@@ -54,8 +54,8 @@ const furrowZ = (j) => FIELD.z0 + (j + 0.5) * FIELD.sp;
 
 // ---- cameras: [time, x, y, z, tx, ty, tz] keys per orientation ----
 const CAM = {
-  port: { fov: 54, keys: [[0, -92, 34, 30, 0, 0, -120], [9.4, -82, 31, 8, 8, 0, -135], [12.8, -76, 9.5, -39, -42, -2.5, -58], [END, -72, 9, -41, -37, -2.5, -59]] },
-  land: { fov: 38, keys: [[0, -100, 32, 36, 0, 0, -115], [9.4, -88, 29, 14, 8, 0, -128], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
+  port: { fov: 54, keys: [[0, -92, 34, 30, 0, 0, -120], [9.4, -82, 31, 8, 8, 0, -135], [12.8, -81, 9.5, -40, -49, -2.5, -57.5], [END, -72, 9, -42, -38, -2.5, -59]] },
+  land: { fov: 38, keys: [[0, -92, 27, 24, -4, 0, -112], [9.4, -82, 25, 4, 4, 0, -124], [12.8, -70, 11, -31, -49, -3, -60], [END, -65, 10.5, -32, -45, -3, -61]] },
 };
 const camAt = (o, t) => {
   const k = CAM[o].keys; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
@@ -140,14 +140,11 @@ export async function create({ canvas, THREE, reduced }) {
         float fw = fwidth(rc), rows = mix(0.5 + 0.5 * cos(rc * 6.2831), 0.5, smoothstep(0.25, 0.6, fw));
         vec3 green = vec3(0.56, 0.81, 0.48);
         vec3 land = mix(base, green, 0.08 + 0.12 * hash(id + 1.7)) * (0.86 + 0.26 * rows);
-        if (h1 < 0.06) { vec3 r = reflect(vd, vec3(0.0, 1.0, 0.0)); land = mix(base, skyCol(normalize(vec3(r.x, r.y * 0.35, r.z))), 0.5); } // flooded paddy, holding the horizon
-        else if (h1 < 0.14) land = vec3(0.125, 0.11, 0.09) * (0.9 + 0.2 * rows); // bare earth
+        if (h1 < 0.06) { vec3 r = reflect(vd, vec3(0.0, 1.0, 0.0)); land = mix(base, skyCol(normalize(vec3(r.x, 0.03, r.z))), 0.35) * (0.95 + 0.1 * rows); } // flooded paddy, holding the horizon
+        else if (h1 < 0.14) land = vec3(0.16, 0.15, 0.12) * (0.9 + 0.2 * rows); // bare earth
         vec2 e = min(f, 1.0 - f) * cs; float bw = 0.22 + fwidth(q.x) * 0.8;
         float bund = 1.0 - smoothstep(bw * 0.5, bw, min(e.x, e.y));
         land = mix(land, vec3(0.15, 0.19, 0.16), bund * 0.6);
-        float gv = vn(p * 0.035) * 0.6 + vn(p * 0.14) * 0.4;
-        float canopy = 0.6 + 0.8 * vn(p * 0.9) * vn(p * 0.37 + 3.0);
-        land = mix(land, vec3(0.05, 0.095, 0.075) * canopy, smoothstep(0.78, 0.80, gv) * 0.8);
         // the bank: a strip of sand and grass
         float shore = smoothstep(0.62, 0.52, abs(u));
         land = mix(land, mix(vec3(0.13, 0.135, 0.12), base, vn(p * 0.3)), shore);

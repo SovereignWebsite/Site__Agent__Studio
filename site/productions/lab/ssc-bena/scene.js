@@ -56,8 +56,8 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
   port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.2], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
-    str: { A: [176, 838], B: [578, 392], amp: 62 }, troupeK: 1.18 },
-  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.24, 0.14], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
+    str: { A: [168, 770], B: [580, 340], amp: 62 }, troupeK: 1.18 },
+  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.28, 0.06], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
 
@@ -208,7 +208,7 @@ export async function create({ canvas, THREE, reduced }) {
     fragmentShader: `precision highp float; uniform vec2 uRes; uniform float uPort, uA;
       void main(){ vec2 uv = vec2(gl_FragCoord.x / uRes.x, 1.0 - gl_FragCoord.y / uRes.y);
         float a = uPort > 0.5 ? smoothstep(0.30, 0.04, uv.y) : smoothstep(0.62, 0.0, uv.x) * smoothstep(0.62, 0.05, uv.y);
-        gl_FragColor = vec4(0.047, 0.051, 0.12, a * 0.62 * uA); }` })));
+        gl_FragColor = vec4(0.047, 0.051, 0.12, a * (uPort > 0.5 ? 0.62 : 0.8) * uA); }` })));
   scrim.frustumCulled = false; scrim.renderOrder = 4; over.add(scrim);
 
   // words: drawn on canvas at twice the size, paper names, secondary rests, a soft dark shadow for contrast
@@ -280,7 +280,7 @@ export async function create({ canvas, THREE, reduced }) {
     // lamps catch one after another round the ring as the night begins
     const lampTh = (i) => (i / N_LAMP) * Math.PI * 2;
     let lampSum = 0;
-    for (let i = 0; i < N_LAMP; i++) { const [p1, p2, s] = lampPh[i], on = sstep((t + 0.4 - i * 0.045) / 0.3), fl = 0.86 + 0.14 * Math.sin(t * 7.1 * s + p1) * Math.sin(t * 3.3 + p2);
+    for (let i = 0; i < N_LAMP; i++) { const [p1, p2, s] = lampPh[i], on = sstep((t + 0.75 - i * 0.04) / 0.3), fl = 0.86 + 0.14 * Math.sin(t * 7.1 * s + p1) * Math.sin(t * 3.3 + p2);
       lampSum += on; put([Math.cos(lampTh(i)) * R_LAMP, 0.32, Math.sin(lampTh(i)) * R_LAMP], AMBER, 1.15, 0.9, on * fl * 1.25); }
     gU.uLamp.value = lampSum / N_LAMP;
     // the audience gathers from the dark and settles round the lamps
@@ -340,9 +340,9 @@ export async function create({ canvas, THREE, reduced }) {
       cU.uRes.value.set(w, h); cU.uK.value = k; cU.uIris.value.set(mx, my, ir);
       cU.uA.value.set(...A); cU.uB.value.set(...B); cU.uT.value = t;
       // the bow: enters sliding along itself, crosses the string, then long strokes down and up; lifts at the end
-      const bowLen = port ? 470 : 520, sb = 0.2, stroke = 2.0;
+      const bowLen = port ? 400 : 520, sb = 0.2, stroke = 2.0;
       const enter = s5((t - T.bowIn) / 0.9), ph = Math.max(0, t - T.bowIn - 0.9);
-      const off = lerp(bowLen * 0.5 + 260, 0, enter) + 150 * Math.sin((ph / stroke) * Math.PI * 2 * 0.5 + 0) * enter;
+      const off = lerp(-(bowLen * 0.5 + 260), 0, enter) + (port ? 110 : 150) * Math.sin((ph / stroke) * Math.PI * 2 * 0.5 + 0) * enter;
       const lift = sstep((t - T.bowOff) / 0.5), bowA = sstep((t - T.bowIn + 0.2) / 0.4) * (1 - lift);
       // the string: rises once the bow bites, holds with the stroke, sags a touch at each turn, rings down after the bow lifts
       const bite = clamp((t - T.bowIn - 0.55) / 0.01), grow = 1 - Math.exp(-Math.max(0, t - T.bowIn - 0.55) / 0.45);
