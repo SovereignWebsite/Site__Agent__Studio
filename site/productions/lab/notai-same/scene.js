@@ -38,7 +38,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k)
 const win = (t, a, b) => clamp((t - a) / (b - a)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
 const step = (t) => Math.floor(t * 12 + 1e-6) / 12; // drawn elements advance at 12 a second
 const fmt = (n) => n.toLocaleString('en-GB');
-const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.15], rows: 5.0, rowGap: 0.24, rowIn: 0.3, bus: 7.05, print: 7.35, line: 7.8 };
+const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.0], rows: 5.0, rowGap: 0.24, rowIn: 0.3, bus: 7.05, print: 7.35, line: 7.8 };
 
 // layouts in design px (720 x 1280 portrait, 1280 x 720 landscape); everything is scaled to the canvas
 const LAYOUT = {
@@ -135,7 +135,7 @@ export async function create({ canvas, THREE, reduced }) {
         frame(A.c, ra, a1); frame(B.c, rb, a1 * lerp(1, 0.5, m)); // B half seen through as it comes over A: the ghost is any difference
         box(ra, a1); box(rb, a1, m > 0.02 && m < 0.98);
       } else {
-        const M = L.M; frame(A.c, M, a1); frame(B.c, M, a1 * 0.5);
+        const M = L.M; if (sc < 1) { frame(A.c, M, a1); frame(B.c, M, a1 * 0.5); } // once the scan has passed, only A minus B is left
         x.save(); x.beginPath(); x.roundRect(M[0], M[1], M[2], M[3], 12); x.clip(); x.beginPath(); x.rect(M[0], M[1], sx - M[0], M[3]); x.clip();
         x.globalAlpha = a1; x.fillStyle = C.ground; x.fillRect(M[0], M[1], M[2], M[3]);
         x.lineWidth = 1 / S; x.strokeStyle = C.grid; x.globalAlpha = 0.28 * a1; x.beginPath(); for (let gy = Math.ceil(M[1] / 8) * 8; gy < M[1] + M[3]; gy += 8) { x.moveTo(M[0], gy); x.lineTo(M[0] + M[2], gy); } for (let gx = Math.ceil(M[0] / 8) * 8; gx < M[0] + M[2]; gx += 8) { x.moveTo(gx, M[1]); x.lineTo(gx, M[1] + M[3]); } x.stroke();
@@ -153,7 +153,7 @@ export async function create({ canvas, THREE, reduced }) {
         say('drawn again', L.B[0] + L.B[2] / 2, L.lab, { size: 28, w: 600, color: C.slate, align: 'center', a: la });
       }
       // the counter: the pixels that differ in the columns the scan has passed (the device's own count)
-      const ca = a1 * win(tq, T.scan[0] - 0.1, T.scan[0] + 0.15), wa = a1 * (1 - ca);
+      const cw0 = win(tq, T.scan[0] - 0.1, T.scan[0] + 0.15), ca = a1 * cw0, wa = a1 * (1 - cw0);
       if (wa > 0.01) { // the empty slot the count will fill
         x.globalAlpha = wa; x.lineWidth = 3; x.strokeStyle = C.ink; x.setLineDash([12, 9]); x.beginPath(); x.roundRect(L.num[0] - 60, L.num[1] - 122, 120, 134, 12); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
         say('?', L.num[0], L.num[1] - 14, { size: 96, w: 800, color: C.slate, align: 'center', a: wa });
@@ -171,8 +171,8 @@ export async function create({ canvas, THREE, reduced }) {
     }
 
     // ---- part two: every file listed ----
-    if (t >= T.rows - 0.2) {
-      const Ls = L.list, ha = win(tq, T.rows - 0.2, T.rows + 0.1);
+    if (t >= T.rows - 0.05) {
+      const Ls = L.list, ha = win(tq, T.rows - 0.05, T.rows + 0.2);
       say(`The files that make these scenes · SHA-256 on this device`, L.head[0], L.head[1], { size: 24, w: 600, color: C.slate, max: L.W - L.head[0] * 2, a: ha });
       x.save(); x.beginPath(); x.rect(0, Ls.top, L.W, Ls.bottom - Ls.top); x.clip();
       files.forEach((f, i) => {
