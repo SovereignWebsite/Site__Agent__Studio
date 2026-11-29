@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "16dc761",
+   "date_utc": "2026-11-29 02:51",
+   "what": "productions: developer debriefs, all concepts in one or two 90 s films",
+   "detail": "Dinis Cruz's word in c.productions's session, 29 Nov. Start prompt updated."
+  },
+  {
    "commit": "7007001",
    "date_utc": "2026-11-29 02:51",
    "what": "Productions: SR-16 in the Higgsfield queue",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 01:02",
    "what": "Hand-over notes: state at 01:00 UTC, 29 Nov",
    "detail": ""
-  },
-  {
-   "commit": "86bfe24",
-   "date_utc": "2026-11-29 01:01",
-   "what": "social-posting: instagram.c's checked facts of the posting flow",
-   "detail": "Saved verbatim from instagram.c's reply; every fact on screen will cite it."
   }
  ]
 }

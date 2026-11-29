@@ -21,25 +21,25 @@ export const meta = {
 export const STORY = {
   actors: [
     { id: 'dinis', label: 'Dinis', role: 'person', note: 'the owner, at the head of the table', seat: 270, at: 1.55 },
-    { id: 'journalist', label: 'journalist', role: 'agent', note: 'comes from another project for what it knows', seat: 210, at: 2.75, from: 'newsroom', lane: 1 },
+    { id: 'journalist', label: 'journalist', role: 'agent', note: 'comes from another project for what it knows', seat: 210, at: 2.45, from: 'newsroom', lane: 1 },
     { id: 'conductor', label: 'conductor', role: 'agent', note: 'new for the sprint', seat: 150, at: 2.05, lane: 1 },
     { id: 'maestro', label: 'maestro', role: 'agent', note: 'reads what is logged', seat: 90, at: 1.9, lane: 1 },
     { id: 'producer', label: 'producer agent', role: 'agent', note: 'new for the sprint; drifts out of its lane once', seat: 30, at: 1.75, lane: 1 },
-    { id: 'posting', label: 'posting agent', role: 'agent', note: 'comes from another project for what it knows', seat: 330, at: 2.95, from: 'instagram', lane: 1 },
-    { id: 'policy', label: 'agent behaviour policy', role: 'file', note: 'anything not listed is not allowed' },
+    { id: 'posting', label: 'posting agent', role: 'agent', note: 'comes from another project for what it knows', seat: 330, at: 3.15, from: 'instagram', lane: 1 },
+    { id: 'policy', label: 'agent behaviour policy', role: 'file', note: 'written: anything not listed is not allowed; today: logged, reviewed, and the pipeline blocks' },
     { id: 'note', label: 'logged', role: 'file', note: 'written the moment an agent steps outside its lane' },
     { id: 'bad', label: 'check failed', role: 'file', note: 'a change that fails a check' },
     { id: 'good', label: 'checks pass', role: 'file', note: 'a change that passes' },
   ],
-  cells: [{ id: 'newsroom', label: 'newsroom' }, { id: 'instagram', label: 'Instagram site' }],
+  cells: [{ id: 'newsroom', label: 'newsroom' }, { id: 'instagram', label: 'posting desk' }],
   links: [
     { from: 'newsroom', to: 'journalist', label: 'from another project' },
     { from: 'instagram', to: 'posting', label: 'from another project' },
     { from: 'policy', to: 'lanes', label: 'each lane written down' },
     { from: 'producer', to: 'note', label: 'logged' },
     { from: 'maestro', to: 'note', label: 'reviewed' },
-    { from: 'conductor', to: 'site', label: 'stops at the gate' },
-    { from: 'maestro', to: 'site', label: 'passes' },
+    { from: 'conductor', to: 'gate', label: 'check failed' },
+    { from: 'maestro', to: 'gate', label: 'checks pass: goes out' },
   ],
   drift: { who: 'producer', reviewer: 'maestro' },
   carry: { bad: 'conductor', good: 'maestro' },
@@ -59,7 +59,7 @@ function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; 
 // The floor, in units: the table at the origin, the gate straight ahead (+u), the two other cells off to the sides.
 const R = 2.25, RC = 0.38, AP = R * Math.cos(30 * D2R), TOP = 0.22, GATE_U = 9.2, SLOT = 0.5, LANE_W = 0.44;
 const LAY = {
-  port: { cells: { newsroom: [3.0, -4.0], instagram: [7.4, 4.0] }, cam: { az: 6, el: 52, fov: 30, dist: 29, tu: 3.6, tv: 0.0, sy: -0.065 } },
+  port: { cells: { newsroom: [4.6, -4.1], instagram: [7.6, 4.0] }, cam: { az: 6, el: 52, fov: 30, dist: 29, tu: 3.6, tv: 0.0, sy: -0.065 } },
   land: { cells: { newsroom: [5.2, -4.3], instagram: [-1.0, 3.4] }, cam: { az: 80, el: 52, fov: 30, dist: 19, tu: 3.7, tv: 0.3, sy: 0.0 } },
 };
 
@@ -132,13 +132,13 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the table: six leaves of a rounded hexagon, each hinged on its outer edge; closed they make a tent, open a table
   const corner = (k) => { const a = k * 60 * D2R, d = R - RC / Math.sin(60 * D2R); return [Math.cos(a) * d, Math.sin(a) * d]; }; // shape coords: x = v, y = u
-  const leafMat = keep(new THREE.ShaderMaterial({ uniforms: { uLit: { value: 0 } },
+  const leafMat = keep(new THREE.ShaderMaterial({ uniforms: { uLit: { value: 0 }, uOpen: { value: 0 } },
     vertexShader: 'varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: `precision highp float; varying vec3 vN; varying vec3 vW; uniform float uLit;
-      void main(){ float up = clamp(vN.y, 0.0, 1.0); float r = length(vW.xz);
+      uniform float uOpen; void main(){ float up = clamp(vN.y, 0.0, 1.0); float r = length(vW.xz); vec3 V = normalize(cameraPosition - vW); float rim = pow(1.0 - abs(dot(normalize(vN), V)), 2.0);
         vec3 top = vec3(0.12, 0.22, 0.31) + vec3(0.05, 0.08, 0.09) * exp(-r * r / 3.0) * uLit;
         vec3 side = vec3(0.07, 0.13, 0.19) + vec3(0.03, 0.05, 0.06) * max(dot(vN, normalize(vec3(0.3, 0.2, 1.0))), 0.0);
-        gl_FragColor = vec4(mix(side, top, up), 1.0); }` }));
+        vec3 c = mix(side, top, up) + vec3(0.06, 0.1, 0.12) * (1.0 - uOpen) * (0.5 + 0.5 * vW.y / 2.0) + vec3(${TEAL}) * rim * (0.12 + 0.25 * (1.0 - uOpen)); gl_FragColor = vec4(c, 1.0); }` }));
   const leaves = [];
   for (let k = 0; k < 6; k++) {
     const s = new THREE.Shape(), c0 = corner(k), c1 = corner(k + 1), a0 = k * 60 * D2R, a1 = (k + 1) * 60 * D2R;
@@ -249,6 +249,7 @@ export async function create({ canvas, THREE, reduced }) {
   function label(text, o = {}) {
     const fs = o.fs || 24, s = 2, cv = document.createElement('canvas'), cx = cv.getContext('2d'), font = `${o.weight || 500} ${fs * s}px ${FONT}`;
     cx.font = font; const tw = Math.ceil(cx.measureText(text).width), pad = 10 * s; cv.width = tw + pad * 2; cv.height = Math.ceil(fs * s * 1.5) + pad;
+    if (o.pill) { cx.fillStyle = 'rgba(11,20,32,0.72)'; cx.beginPath(); cx.roundRect(pad * 0.3, pad * 0.3, cv.width - pad * 0.6, cv.height - pad * 0.6, cv.height / 2); cx.fill(); }
     cx.font = font; cx.textBaseline = 'middle'; cx.textAlign = 'center'; cx.shadowColor = 'rgba(11,20,32,0.95)'; cx.shadowBlur = 8 * s;
     cx.fillStyle = o.color || '#f4f1e8'; cx.fillText(text, cv.width / 2, cv.height / 2); cx.shadowBlur = 0; cx.fillText(text, cv.width / 2, cv.height / 2);
     const tex = keep(new THREE.CanvasTexture(cv)); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
@@ -258,11 +259,11 @@ export async function create({ canvas, THREE, reduced }) {
       fragmentShader: 'precision highp float; varying vec2 vUv; uniform sampler2D uMap; uniform float uA; void main(){ vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb, c.a * uA); }' })));
     m.scale.set(cv.width / s, cv.height / s, 1); overlay.add(m); const l = { m, u, w: cv.width / s, h: cv.height / s, ...o }; labels.push(l); return l;
   }
-  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', fs: id === 'dinis' ? 27 : 23, weight: id === 'dinis' ? 600 : 500 });
-  const cellLab = { newsroom: label('newsroom', { fs: 21, color: '#9fd8d2' }), instagram: label('Instagram site', { fs: 21, color: '#9fd8d2' }) };
-  const polLab = label('agent behaviour policy', { fs: 22 }), polSub = label('anything not listed is not allowed', { fs: 17, color: '#b9c4cc' });
-  const noteLab = label('logged', { fs: 20 }), revLab = label('reviewed', { fs: 20, color: '#9fd8d2' });
-  const siteLab = label('site', { fs: 26, weight: 600 }), badLab = label('check failed', { fs: 19, color: '#ff6b5e' }), goodLab = label('checks pass', { fs: 19, color: '#9fd8d2' });
+  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', fs: id === 'dinis' ? 30 : 26, weight: id === 'dinis' ? 600 : 500 });
+  const cellLab = { newsroom: label('newsroom', { fs: 24, color: '#9fd8d2' }), instagram: label('posting desk', { fs: 24, color: '#9fd8d2' }) };
+  const polLab = label('agent behaviour policy', { fs: 26, weight: 600, pill: 1 }), polSub = label('written: anything not listed is not allowed', { fs: 20, color: '#d6dde2', pill: 1 }), polSub2 = label('today: logged, reviewed, and the pipeline blocks', { fs: 20, color: '#9fd8d2', pill: 1 });
+  const noteLab = label('logged', { fs: 26, weight: 600, pill: 1 }), revLab = label('reviewed', { fs: 26, weight: 600, color: '#9fd8d2', pill: 1 });
+  const siteLab = label('goes out', { fs: 28, weight: 600, pill: 1 }), badLab = label('check failed', { fs: 24, weight: 600, color: '#ff6b5e', pill: 1 }), goodLab = label('checks pass', { fs: 24, weight: 600, color: '#9fe6dd', pill: 1 });
 
   const tmp = new THREE.Vector3();
   let PX = 1;
@@ -284,25 +285,27 @@ export async function create({ canvas, THREE, reduced }) {
     const land = w > h, lay = land ? LAY.land : LAY.port, still = reduced;
     PX = land ? 0.92 : 1.0;
     // camera: three-quarter, looking down on the floor
-    const c = lay.cam, tgt = W(c.tu, c.tv, 0), az = c.az * D2R, el = c.el * D2R;
-    camera.fov = c.fov; camera.aspect = w / h; camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * c.dist, Math.sin(el) * c.dist, tgt.z + Math.cos(az) * Math.cos(el) * c.dist);
-    camera.lookAt(tgt); camera.setViewOffset(w, h, 0, -c.sy * h, w, h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const c = lay.cam, push = still ? 0 : win(t, 5.75, 6.35) * (1 - win(t, 8.0, 8.6));
+    const fu = (2 * maQ.u + outP[0] + notePos[0]) / 4 - 0.3, fv = (2 * maQ.v + outP[1] + notePos[1]) / 4;
+    const tgt = W(lerp(c.tu, fu, push), lerp(c.tv, fv, push), 0), az = c.az * D2R, el = c.el * D2R, dist = c.dist * lerp(1, land ? 0.7 : 0.64, push);
+    camera.fov = c.fov; camera.aspect = w / h; camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist);
+    camera.lookAt(tgt); camera.setViewOffset(w, h, 0, -c.sy * (1 - push) * h, w, h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     ocam.left = 0; ocam.right = w; ocam.top = h; ocam.bottom = 0; ocam.updateProjectionMatrix();
     for (const l of labels) { l.W = w; l.H = h; }
 
     // 0 to 1.6 s: the table opens, leaf by leaf, then its outline is traced
-    floorU.uGlowA.value = win(t, 0.2, 1.6);
+    floorU.uGlowA.value = 0.6 + 0.4 * win(t, 0.2, 1.6); leafMat.uniforms.uOpen.value = win(t, 0.1, 1.3);
     for (const lf of leaves) { const k = win(t, 0.05 + lf.k * 0.08, 0.7 + lf.k * 0.08); lf.grp.quaternion.setFromAxisAngle(lf.axis, (1 - k) * 62 * D2R); }
     leafMat.uniforms.uLit.value = win(t, 1.0, 2.0);
-    const ot = win(t, 0.75, 1.5); setRib(outline, 0.9 * win(t, 0.75, 0.85), ot, ot < 1 ? 2 : 0); setRib(outGlow, 0.22 * ot, 1);
-    tablePool.u.uA.value = 0.25 * win(t, 1.0, 2.0); setRib(ring, 0.45 * win(t, 1.6, 2.4), win(t, 1.6, 2.4));
+    const ot = win(t, 0.75, 1.5); setRib(outline, 0.9 * win(t, 0.75, 0.85), ot, ot < 1 ? 2 : 0); setRib(outGlow, 0.22 * Math.max(ot, 0.8 * win(t, 0.0, 0.3)), 1);
+    tablePool.u.uA.value = 0.14 + 0.11 * win(t, 1.0, 2.0); setRib(ring, 0.45 * win(t, 1.6, 2.4), win(t, 1.6, 2.4));
 
     // the other cells, already at work, and the thin lines from them to the table
     for (const lay2 of ['port', 'land']) for (const cd of STORY.cells) {
       const cc = cells[lay2 + cd.id], on = (lay2 === 'land') === land, a = on ? win(t, 0.0, 0.6) : 0;
       setRib(cc.o, 0.75 * a, 1); cc.pl.u.uA.value = 0.18 * a; cc.pl.m.visible = a > 0;
       cc.members.forEach((m, j) => { m.g.m.visible = a > 0; const ang = m.a + t * 0.35 * (j % 2 ? 1 : -1); m.g.m.position.copy(W(cc.cu + Math.sin(ang) * m.r, cc.cv + Math.cos(ang) * m.r, 0.25)); m.g.u.uA.value = 0.5 * a; });
-      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a, 0, land ? -46 : -62); // each layout places only its own cells
+      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a * (1 - win(t, 3.8, 4.3) * 0.6) * (1 - push), 0, land ? -46 : 66); // each layout places only its own cells
     }
 
     // seats: Dinis comes down to the head; the three who are here rise from the centre and glide out; two arrive from other cells
@@ -350,17 +353,17 @@ export async function create({ canvas, THREE, reduced }) {
         a.pos = [u, v, y]; }
     }
     // 6 to 8 s: the producer drifts out; a note is written at once; the maestro turns, reads it, and the producer goes back
-    const dOut = win(t, 6.0, 6.55), dBack = win(t, 7.25, 7.9), dk = still ? 0 : dOut * (1 - dBack);
+    const dOut = win(t, 6.0, 6.6), dBack = win(t, 7.45, 8.05), dk = still ? 0 : dOut * (1 - dBack);
     if (t > 5.95) { const q = pr.at(S_WORK), wob = Math.sin(dk * Math.PI) * 0.25; actors.producer.pos = [lerp(q.u, outP[0], dk) + wob * q.tu, lerp(q.v, outP[1], dk) + wob * q.tv, 0.3]; }
-    const nk = still ? 1 : win(t, 6.4, 6.62);
+    const nk = still ? 1 : win(t, 6.45, 6.65);
     note.m.visible = nk > 0.01; note.m.position.copy(W(notePos[0], notePos[1], 0.32 + 0.1 * nk)); note.m.scale.setScalar(Math.max(0.01, nk * (1 + 0.25 * Math.sin(Math.PI * win(t, 6.4, 6.75)))));
     note.m.rotation.set(-0.5, (land ? 74 : 14) * D2R, 0, 'YXZ'); note.g.m.position.copy(note.m.position); note.g.u.uA.value = 0.6 * nk * (1 - 0.6 * win(t, 7.6, 8.4)) + (still ? 0 : 0.8 * Math.exp(-Math.pow((t - 6.5) / 0.12, 2)));
-    const gk = still ? 0 : win(t, 6.55, 6.85) * (1 - win(t, 7.6, 8.1));
+    const gk = still ? 0 : win(t, 6.55, 6.85) * (1 - win(t, 8.1, 8.5));
     const mp = actors.maestro.pos; gazeGrp.position.copy(W(mp ? mp[0] : maQ.u, mp ? mp[1] : maQ.v, 0.02));
     const toNote = Math.atan2(notePos[0] - maQ.u, notePos[1] - maQ.v), ahead = Math.atan2(maQ.tu, maQ.tv); // turns +x (v) towards (u, v)
     gazeGrp.rotation.set(0, lerp(ahead, toNote, win(t, 6.5, 6.85)), 0); gaze.material.uniforms.uA.value = gk;
-    const rk = still ? 1 : win(t, 6.8, 7.1), rFade = still ? 0.45 : 1 - 0.7 * win(t, 7.9, 8.5);
-    setRib(review, 0.85 * (rk > 0 ? 1 : 0) * rFade, rk, rk < 1 ? 2 : 0, !still && t > 7.1 && t < 7.7 ? (t - 7.1) / 0.6 : -9);
+    const rk = still ? 1 : win(t, 6.7, 6.95), rFade = still ? 0.45 : 1 - 0.7 * win(t, 8.3, 8.8);
+    setRib(review, 0.85 * (rk > 0 ? 1 : 0) * rFade, rk, rk < 1 ? 2 : 0, !still && t > 6.95 && t < 7.55 ? (t - 6.95) / 0.6 : -9);
 
     // 8 to 10 s: two changes travel to the gate; the conductor's fails a check and stops in coral; the maestro's passes and the gate glows teal
     const bk = win(t, 7.95, 8.85), gk2 = win(t, 8.25, 9.25), through = win(t, 9.2, 9.7);
@@ -385,19 +388,21 @@ export async function create({ canvas, THREE, reduced }) {
     for (const id in actors) {
       const a = actors[id]; if (!a.pos) { showSphere(a, 0, 0, 0, 0); a.lab.m.visible = false; continue; }
       showSphere(a, a.pos[0], a.pos[1], a.pos[2], a.k ?? 1, id === 'producer' && dk > 0.5 ? 1.25 : 1);
-      const la = a.from ? win(t, a.at - 1.5, a.at - 1.0) : win(t, a.at - 0.2, a.at + 0.2), lp = W(a.pos[0], a.pos[1], a.pos[2]);
+      const inPlay = (id === 'producer' || id === 'maestro') ? win(t, 5.9, 6.2) * (1 - win(t, 8.3, 8.7)) : 0;
+      const la0 = a.from ? win(t, a.at - 1.0, a.at - 0.6) : win(t, a.at - 0.2, a.at + 0.2), la = id === 'dinis' ? la0 * (still ? 1 : 1 - win(t, 3.5, 3.8) * (1 - win(t, 8.6, 9.0))) : still ? 0 : Math.max(la0 * (1 - win(t, 3.6, 4.0)), inPlay), lp = W(a.pos[0], a.pos[1], a.pos[2]);
       const side = { journalist: 'l', conductor: 'l', producer: 'r', posting: 'r' }[id], seated = !lanes[id] || t < 5.6;
       if (id === 'dinis') { if (land) place(a.lab, lp, la * (a.k ?? 1), 0, -42); else place(a.lab, lp, la * (a.k ?? 1), 30, -4, 'r'); }
-      else if (id === 'producer' && t > 5.95 && t < 8.2) place(a.lab, lp, la * (a.k ?? 1), 0, -30);
+      else if (id === 'producer' && t > 5.95 && t < 8.7) if (land) place(a.lab, lp, la * (a.k ?? 1), -20, -6, 'l'); else place(a.lab, lp, la * (a.k ?? 1), 0, -34);
       else if (side && seated) place(a.lab, lp, la * (a.k ?? 1), side === 'l' ? -18 : 18, 0, side); else place(a.lab, lp, la * (a.k ?? 1), 0, 26);
     }
     // file labels
-    if (land) { place(polLab, policy.m.position, win(t, 3.25, 3.6), -20, -50, 'r'); place(polSub, policy.m.position, win(t, 3.45, 3.9), -20, -72, 'r'); }
-    else { place(polLab, policy.m.position, win(t, 3.25, 3.6), 0, -44); place(polSub, policy.m.position, win(t, 3.45, 3.9), 0, -66); }
-    place(noteLab, note.m.position, nk, 0, 34);
-    place(revLab, rv[15], still ? 0.8 : rk * (1 - win(t, 7.9, 8.5)), 0, 20);
-    place(siteLab, W(GATE_U, 0, 1.65), gateA, 0, 24);
-    place(badLab, bad.m.position, failK, -26, land ? 0 : -6, 'l'); place(goodLab, W(GATE_U + 1.7, 0, 0.05), passK, 0, -28);
+    const pl1 = win(t, 3.25, 3.6) * (1 - push), pl2 = still ? 1 : win(t, 3.6, 3.9) * (1 - win(t, 5.7, 6.0)), pl3 = still ? 1 : win(t, 4.2, 4.5) * (1 - win(t, 5.7, 6.0));
+    if (land) { place(polLab, policy.m.position, pl1, 0, 108); place(polSub, policy.m.position, pl2, 0, 78); place(polSub2, policy.m.position, pl3, 0, 52); }
+    else { place(polLab, policy.m.position, pl1, 0, -46); place(polSub, policy.m.position, pl2, 0, -76); place(polSub2, policy.m.position, pl3, 0, -102); }
+    place(noteLab, note.m.position, nk * (still ? 1 : 1 - 0.5 * win(t, 8.4, 8.9)), 0, 36);
+    place(revLab, rv[15], still ? 0.85 : win(t, 6.8, 7.0) * (1 - win(t, 8.4, 8.7)), 0, 26);
+    place(siteLab, W(GATE_U, GW / 2, 1.6), gateA * (1 - push), 16, 6, 'r');
+    place(badLab, bad.m.position, failK, -26, land ? 0 : -6, 'l'); place(goodLab, W(GATE_U + 1.7, 0, 0.05), passK, 0, land ? -46 : 4);
     for (const pr2 of [policy, note, bad, good]) pr2.g.m.visible = pr2.m.visible;
   }
 

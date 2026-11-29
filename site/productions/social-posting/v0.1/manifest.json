@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "social-posting",
  "version": "v0.1",
- "digest": "a3c1a8883fc4805570ce3a27001ac118bb8e001272a35a820d9c921b35007582",
+ "digest": "0ea9419dad7085b9b57de8a79bf079880918a5e858b092718620ec038d48887d",
  "files": [
   {
    "path": "assets/player.js",
@@ -58,19 +58,19 @@
   },
   {
    "path": "lab/social-channels/scene.js",
-   "sha256": "293e70dec1abad91e4f7565dd0c06087a9612567194a910661db289d17326c40"
+   "sha256": "e50fac12e84e23f6111189038f5b11e71359b4e2a6822ebde0208ee6a3cad129"
   },
   {
    "path": "lab/social-factory/scene.js",
-   "sha256": "f64687fc1848dae6657ab38c7968db4ac944b674eae1f9ef575abc72d29c860c"
+   "sha256": "3e041083ac708d1d9d61d2afcbd88977066ac5e04da1c52357eb1346fd2e41c6"
   },
   {
    "path": "lab/social-lanes/scene.js",
-   "sha256": "25f658c947a9e99ea172e59018c101525da4ad7c9857b7be67dc4bd4192dedd2"
+   "sha256": "7df8e8a60245264bd7c8727c8a227b8fbbd582a92c24e4444bbd7f0a43b41666"
   },
   {
    "path": "lab/social-release/scene.js",
-   "sha256": "7281dd626088a9f6caf01986e4d83ceb405d1088962205b622eaf01cb7aad460"
+   "sha256": "92ed4b75b8a4a04bcd4e7e1e229acb4a675ccf524816e1f49563e0b655f640e3"
   },
   {
    "path": "lab/social-values/scene.js",
