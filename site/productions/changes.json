@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "4bd2b47",
+   "date_utc": "2026-11-29 01:22",
+   "what": "social-posting: treatment v5.1 text (the edit the last commit described)",
+   "detail": ""
+  },
+  {
+   "commit": "0911d08",
+   "date_utc": "2026-11-29 01:22",
+   "what": "social-posting: the journalist signs off v5; treatment v5.1",
+   "detail": ""
+  },
+  {
    "commit": "ba8b714",
    "date_utc": "2026-11-29 01:21",
    "what": "social-posting: instagram.c signs off v5; c.motion's answer recorded",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-28 17:09",
    "what": "Agile Cells v0.5: stale audio removed; lab/cells-intro and cells-close in progress",
    "detail": "The two new scenes are scene-smiths' drafts, saved so nothing lives only in the\nsession; not yet looked at by the lead and not registered."
-  },
-  {
-   "commit": "f859d1c",
-   "date_utc": "2026-11-28 17:09",
-   "what": "Agile Cells v0.5 script: opens on Martin Fowler's 2018 words (not yet listed)",
-   "detail": "At Dinis Cruz's word (relayed by c.productions): state the problem more strongly,\nwith one exactly quoted, credited line. The quote and its source are the Agile\nhistory film's (martinfowler.com, 2018), drawn by lab/voices. Then \"Agile Cells:\nthe early values, at scale\". 74.1 s. The new lab scenes are still being built."
-  },
-  {
-   "commit": "a9e0bb9",
-   "date_utc": "2026-11-28 17:08",
-   "what": "Scene lab: the agile cell stays inside the frame in both formats and survives a switch",
-   "detail": "From Dinis Cruz's look on his iPad and c.productions-cells's notes, 28 Nov 2026: the account bands and edge labels\nran off the frame. Everything is now drawn well inside each edge, and a portrait or landscape switch while\nplaying is handled like a fresh start. Third round by its scene-smith sub-agent."
   }
  ]
 }
