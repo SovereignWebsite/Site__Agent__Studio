@@ -178,7 +178,7 @@
   },
   {
    "id": "SR-09",
-   "status": "held",
+   "status": "requested",
    "from": "c.productions-higgsfield (Higgsfield showreel cell), batch 1, dev a1a2b9f",
    "name": "Fictional presenter (internal only)",
    "feature": "lipsync",
@@ -188,8 +188,8 @@
    "internal": true,
    "credits_estimate": "unknown: record each step",
    "depends_on": [],
-   "held_why": "A talking synthetic presenter (likeness, voice and lip sync, a Higgsfield Protected Feature) is the highest-risk test in the batch. higgsfield.c holds it until Dinis Cruz says yes in his own word; do not run it until this says requested.",
-   "when_run": "Internal only. Stop if Higgsfield asks for identity verification. Any viewing copy gets \"Made by AI, not a real person\" inside every frame, added by us, before anyone watches it (b.security's presenter-stills ruling)."
+   "when_run": "Internal only. Stop if Higgsfield asks for identity verification. Any viewing copy gets \"Made by AI, not a real person\" inside every frame, added by us, before anyone watches it (b.security's presenter-stills ruling).",
+   "released": "Dinis Cruz, in higgsfield.c's session, 29 Nov 2026 about 02:36 UTC, answering whether SR-09 should run internally: \"Yes.\""
   },
   {
    "id": "SR-10",
@@ -274,6 +274,6 @@
    "depends_on": []
   }
  ],
- "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11. Do not run anything marked held.",
+ "order": "T1 to T4 (the renewal trial) and the showreel batch may run side by side. Within the batch: SR-01 first (SR-05, SR-07 and SR-14 use its still), SR-10 before SR-11.",
  "spend_record": "Record every generation, with credit_source subscription or api, in SovereignWebsite/Site__Platform__Higgsfield data/spend.json (one record for both Higgsfield agents, as b.maestro proposed); a claim row before generating."
 }
