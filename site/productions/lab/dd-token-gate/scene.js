@@ -142,7 +142,7 @@ export async function create({ canvas, THREE, reduced }) {
   stroke(gWin, [[-2.6, 1.2], [0.6, 1.2]], { ...winO, closed: false, a: 0.35 }); stroke(gWin, [[-2.6, 0.85], [-0.6, 0.85]], { ...winO, closed: false, a: 0.35 });
   const btn = { fill: fill(gWin, rrect(0, -0.35, 3.9, 0.78, 0.14), { ...winO, color: AMBER, a: 0 }), frame: stroke(gWin, rrect(0, -0.35, 3.9, 0.78, 0.14), winO),
     label: text(gWin, P.signIn, 0.36, 0, -0.35, { ...winO, align: 'center' }) };
-  const gPulse = group(gWin); gPulse.position.set(0, -0.35, 0); const pulse = stroke(gPulse, circle(0, 0, 1, 64), { ...winO, color: AMBER, a: 0, layer: 2 });
+  const gPulse = group(gWin); gPulse.position.set(0, -0.35, 0); const pulse = stroke(gPulse, circle(0, 0, 1, 64), { ...winO, color: AMBER, a: 0, layer: 0 });
 
   // The ring of AWS doors. The door facing the window opens at the end (one per layout).
   const gRing = group(); const ringO = { tag: 'ring' }, R = 2.8, doors = [];
@@ -226,7 +226,7 @@ export async function create({ canvas, THREE, reduced }) {
     gWin.position.set(...Lo.win, 0); gGate.position.set(...Lo.gate, 0); gRing.position.set(...Lo.ring, 0);
     // The click.
     const press = span(t, T.click, T.click + 0.15) * (1 - span(t, T.click + 0.35, T.click + 0.9));
-    btn.fill.a = 0.16 * press; const pk = span(t, T.click, T.click + 0.6); gPulse.scale.setScalar(0.4 + 1.6 * ease(pk)); pulse.a = pk > 0 && pk < 1 ? 0.8 * (1 - pk) : 0;
+    btn.fill.a = 0.16 * press; const pk = span(t, T.click, T.click + 0.6); gPulse.scale.setScalar(0.4 + 1.6 * ease(pk)); pulse.a = pk > 0 && pk < 1 ? 0.55 * (1 - pk) : 0;
     btn.label.a = btn.frame.a = 1 - 0.6 * span(t, T.drop, T.drop + 0.4);
 
     // The token card: drop, rows, stamp, flight, check, consumed by the lock.

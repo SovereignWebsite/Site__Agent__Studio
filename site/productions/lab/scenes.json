@@ -175,6 +175,11 @@
    "id": "social-channels",
    "title": "Four channels",
    "beat": "The posting agent's gate: the hash matches, a draft with no approval is refused; Buffer fans the post out to Instagram, LinkedIn and two YouTube channels, read back, two now and two at a set hour; the links come back as film, file, hash, post."
+  },
+  {
+   "id": "dd-token-gate",
+   "title": "Your Google sign-in is the key",
+   "beat": "dev-debriefs film-01 beat 2: a Google ID token is checked at STS on two tumblers, aud and sub, and comes back as one-hour credentials."
   }
  ]
 }
