@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b05eca7",
+   "date_utc": "2026-11-29 16:30",
+   "what": "social-posting: the approval rule is now recorded by the posting agent; article caveat removed",
+   "detail": ""
+  },
+  {
+   "commit": "184ae89",
+   "date_utc": "2026-11-29 16:30",
+   "what": "dev-debriefs: cell.md records hand-over is approval",
+   "detail": ""
+  },
+  {
+   "commit": "50c0181",
+   "date_utc": "2026-11-29 16:30",
+   "what": "Higgsfield showreel: status, how a signed recording gets published",
+   "detail": ""
+  },
+  {
    "commit": "5ce51cc",
    "date_utc": "2026-11-29 16:21",
    "what": "pipeline: Agile Cells posted (vertical), the refused uploads noted",
@@ -343,24 +361,6 @@
    "commit": "d306eb9",
    "date_utc": "2026-11-29 12:30",
    "what": "newsreel: design.c's pass 1; brief v0.3; storyboards v0.3 (real outline of Portugal, persistent layer)",
-   "detail": ""
-  },
-  {
-   "commit": "f39aab8",
-   "date_utc": "2026-11-29 12:28",
-   "what": "newsreel: presenters library 0.1.0 copied into the lab (three.js shimmed to the studio's), state updated",
-   "detail": ""
-  },
-  {
-   "commit": "24d3826",
-   "date_utc": "2026-11-29 12:27",
-   "what": "newsreel: script v0.1.1 note",
-   "detail": ""
-  },
-  {
-   "commit": "427f139",
-   "date_utc": "2026-11-29 12:27",
-   "what": "newsreel: script v0.1.1, EuroHPC wording agreed with the journalist",
    "detail": ""
   }
  ]
