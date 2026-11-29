@@ -240,6 +240,11 @@
    "id": "hf2-clips",
    "title": "Higgsfield v0.2: clips",
    "beat": "The mist loop played large, three failed clips demoted, the cost on one scale."
+  },
+  {
+   "id": "hf3-wall",
+   "title": "Higgsfield v0.3: open, wall, close",
+   "beat": "As hf2-wall, with the count line saying three usable results are kept internal."
   }
  ]
 }

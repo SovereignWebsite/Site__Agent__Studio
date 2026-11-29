@@ -1,0 +1,68 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "higgsfield-showreel",
+ "version": "v0.3",
+ "digest": "546b3688e051cb6aa73e9fe8af83483173ae2d74ee113222cb92fcc6248d40cb",
+ "files": [
+  {
+   "path": "assets/player.js",
+   "sha256": "75455c8fcbb3f61b2569fb0bd5491c9f601dfa859f416c40c50e2bc33d19ed1f"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/scenes.json",
+   "sha256": "10436983fe9b29a67d79835b8055e0de1b085ffca33edac431ad2fc4874832f9"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/01-open.mp3",
+   "sha256": "c8620aa10cafb72071bb1b24833120b7967da6f2758e6c44e48d27030ca5fff1"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/02-wall.mp3",
+   "sha256": "fbf301f98e3b3cbe999e75aaba464dfb945d28801e1ea4d8d21dd0df1761fe16"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/03-plate.mp3",
+   "sha256": "0d365345a1421d44ef9725dd416290600edd5be52821c83cedc1e75dba7cc504"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/04-look.mp3",
+   "sha256": "3ec8215873772a65a68228ed32ba7695b463a4ea5f9025cbaee655214288ca7b"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/05-lantern.mp3",
+   "sha256": "95188bfb309601a3dbf0a895ac46f1a323e23cd8af6d1efcd491dfdcd01a022f"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/06-clips.mp3",
+   "sha256": "86358d57704cce6f356730b44a889034e670c5fac6dc22bdd2dfde21a2c401bf"
+  },
+  {
+   "path": "higgsfield-showreel/v0.3/audio/07-close.mp3",
+   "sha256": "ef449ce6361bbbba3ee6d3258a16fee1b3e10e3db23e661c396c1c9f6bfb8406"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/hf2-clips/scene.js",
+   "sha256": "4b8805f833de9b273286276e5169d45ec7eaa3e904ef8407e66694e5252ed626"
+  },
+  {
+   "path": "lab/hf2-lantern/scene.js",
+   "sha256": "a81f67b04cc2a803885483d7b4d1fd9fbe2f043761c517c7fefa1dd4fd412203"
+  },
+  {
+   "path": "lab/hf2-plate-look/scene.js",
+   "sha256": "b42df70ce3bd79388002d9bd09adef0fb40bc39dfd82eafad08c5d8b8f38643c"
+  },
+  {
+   "path": "lab/hf3-wall/scene.js",
+   "sha256": "48d2d57eac7a76ea93622aa5279a1543f20031f85ae0ed060dd75456bd775ede"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

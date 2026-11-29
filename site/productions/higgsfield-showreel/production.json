@@ -23,13 +23,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "From the v0.1 round (critic, two synthetic viewers) and design.c's design.md: seven blocks, 55 s, point first and last; the wall filled with every result's own picture and its state; the lantern walking a generated plate and relit; clips played large; the infographics kept internal until Dinis Cruz decides; four new lab scenes (hf2-wall, hf2-plate-look, hf2-lantern, hf2-clips). Silent with captions."
+  },
+  {
+   "version": "v0.3",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.2 with its round's truth fixes: the wall says seventeen came back and three were never run; the close says three usable results are kept internal; the clips line names the eighty-credit failure only. Voice made by AI (Mistral, at Dinis Cruz's word), captions in frame, 51 s."
   }
  ],
  "rules": "Map before tests; treatment before building. Every number from higgsfield.c's ledger. No real person's likeness; the presenter test stays internal. Every generated frame says it was made by AI. Files in a vault; web copies only beside the scenes. Nothing published before Dinis Cruz signs the exact version; he records it.",
  "storyboard": "treatment.md",
  "format": "Horizontal, 1280 by 720, first; a vertical cut with the safe area follows.",
  "summary": "What one AI media service made for us in a day, and what our code did with it: drawn with WebGL in your browser.",
- "status_note": "v0.2 built 29 November 2026; not yet voiced; critic and synthetic viewers next; not approved; nothing published.",
+ "status_note": "v0.3 ready for Dinis Cruz to watch, 29 November 2026; voiced and captioned; not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",

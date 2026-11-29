@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f6fb5b2",
+   "date_utc": "2026-11-29 10:51",
+   "what": "social-posting: the article, with eight frames from v0.3; Dinis Cruz's notes on v0.3",
+   "detail": ""
+  },
+  {
    "commit": "8101eb2",
    "date_utc": "2026-11-29 10:51",
    "what": "dev-debriefs film-01 v0.2: voiced (86.9 s), treatment v0.5, notes; blocks being fixed",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-29 04:08",
    "what": "productions: ABP film cell plan and brief, copied from journalist@newsroom",
    "detail": "Verbatim from SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__abp-film-cell.md, brief__abp-film.md),\nwritten by journalist@newsroom (writer-13), at conductor.c's request. One\naddress in the brief is held back because its path names a person."
-  },
-  {
-   "commit": "db80bfe",
-   "date_utc": "2026-11-29 04:08",
-   "what": "lab: dd-door, dd-token-gate, dd-world work in progress (not listed, not reviewed)",
-   "detail": ""
   }
  ]
 }
