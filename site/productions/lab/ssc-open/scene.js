@@ -50,15 +50,15 @@ const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, inv
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
-    thread: [[34, 905], [360, 700], [690, 878]], threadB: [[700, 930], [560, 810], [360, 670]],
-    title: [[360, 150, 54], [360, 208, 38]], date: [360, 270, 34], strW: 382, gw: [360, 670], place: [360, 728, 34], spons: [360, 316, 34],
+    thread: [[34, 912], [360, 760], [690, 884]], threadB: [[700, 930], [560, 810], [360, 670]],
+    title: [[360, 150, 54], [360, 208, 38]], date: [360, 270, 34], strW: 382, gw: [360, 670], place: [360, 612, 34], spons: [360, 316, 34],
     arc: { x0: 92, x1: 628, y: 530, lift: 92 },
     line: { y: 532, x0: 70, x1: 650 }, addr: [[360, 612], [360, 670], 46, 640], roles: [[360, 770], [360, 812], 30, 640],
     cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
     thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 480], [640, 420]],
-    title: [[640, 88, 46], null], date: [640, 144, 32], strW: 236, gw: [640, 420], place: [640, 470, 32], spons: [640, 186, 32],
+    title: [[640, 88, 46], null], date: [640, 144, 32], strW: 236, gw: [640, 420], place: [640, 372, 32], spons: [640, 186, 32],
     arc: { x0: 250, x1: 1030, y: 340, lift: 70 },
     line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 28, 1120],
     cred: { top: 112, w: 1080, px: 28, gap: 22 }, credStr: 70 },
@@ -100,24 +100,26 @@ export async function create({ canvas, THREE, reduced }) {
         if (dy > 0.0) {
           float z = uF / dy, wx = (p.x - uCx) * z / uF;
           // fields: plots in rows, each its own green, crop rows across or along, dark bunds between
-          vec2 g = vec2(wx / 0.95, z / 0.62); g.x += floor(g.y) * 0.37;
+          float row = floor(z / 0.46), rh = h21(vec2(row, 3.1)), pw = 0.55 + 0.8 * rh;
+          vec2 g = vec2(wx / pw + rh * 7.0, z / 0.46);
           vec2 id = floor(g), f = fract(g); float hsh = h21(id);
-          vec3 green = mix(vec3(0.33, 0.52, 0.30), vec3(0.725, 0.851, 0.659), 0.35 * hsh) * (0.48 + 0.34 * hsh);
-          float rowsA = sin(z * 26.0) * 0.5 + 0.5, rowsB = sin(wx * 34.0) * 0.5 + 0.5;
-          float rows = mix(rowsA, rowsB, step(0.55, h21(id + 3.0)));
-          float fw = fwidth(z * 26.0) + fwidth(wx * 34.0);
-          rows = mix(rows, 0.5, clamp(fw * 0.6, 0.0, 1.0));
-          green *= 0.82 + 0.28 * rows;
-          vec2 e = min(f, 1.0 - f); float bw = fwidth(g.x) + fwidth(g.y);
-          float bund = smoothstep(bw * 1.4 + 0.012, 0.012, min(e.x, e.y));
-          green = mix(green, vec3(0.05, 0.08, 0.10), bund * 0.75 * (1.0 - clamp(bw * 2.0, 0.0, 1.0)));
-          // the river: a silver bend coming toward us, ripples drifting slowly
-          float rx = riverX(z), dr = abs(wx - rx) - 0.21, aw = fwidth(dr) * 1.2 + 1e-4;
-          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.05, 0.0, abs(dr)) * (1.0 - water);
-          float rip = pow(0.5 + 0.5 * sin(z * 15.0 + (wx - rx) * 5.0 - uT * 0.9), 6.0) * (1.0 - clamp(fwidth(z * 15.0), 0.0, 1.0));
-          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.62 + 0.25 * rip) + rose * 0.06 * exp(-z * 0.08);
+          vec3 green = mix(vec3(0.27, 0.47, 0.27), vec3(0.62, 0.78, 0.52), hsh * hsh) * (0.55 + 0.35 * h21(id + 5.0));
+          float rowsA = sin(wx * 38.0) * 0.5 + 0.5, rowsB = sin(z * 30.0) * 0.5 + 0.5;
+          float rows = mix(rowsA, rowsB, step(0.75, h21(id + 3.0)));
+          float fw = mix(fwidth(wx * 38.0), fwidth(z * 30.0), step(0.75, h21(id + 3.0)));
+          rows = mix(rows, 0.5, clamp(fw * 0.7, 0.0, 1.0));
+          green *= 0.84 + 0.24 * rows;
+          vec2 e = min(f, 1.0 - f); vec2 bw = vec2(fwidth(g.x), fwidth(g.y));
+          float bund = max(smoothstep(bw.x * 1.2 + 0.01, 0.01, e.x), smoothstep(bw.y * 1.2 + 0.015, 0.015, e.y));
+          green = mix(green, vec3(0.06, 0.09, 0.09), bund * 0.7 * (1.0 - clamp((bw.x + bw.y) * 1.6, 0.0, 1.0)));
+          // the river: a silver bend coming toward us, carrying the horizon's light, ripples drifting slowly
+          float rx = riverX(z), dr = abs(wx - rx) - 0.25, aw = fwidth(dr) * 1.2 + 1e-4;
+          float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.06, 0.0, abs(dr)) * (1.0 - water);
+          float rip = pow(0.5 + 0.5 * sin(z * 13.0 + (wx - rx) * 6.0 - uT * 0.9), 8.0) * (1.0 - clamp(fwidth(z * 13.0), 0.0, 1.0));
+          float sheen = 0.5 + 0.5 * smoothstep(0.25, 0.0, abs(wx - rx + 0.06));
+          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.66 + 0.22 * sheen + 0.35 * rip) + rose * 0.10 * exp(-z * 0.05);
           vec3 ground = mix(green, silver, water);
-          ground = mix(ground, vec3(0.04, 0.06, 0.09), bank * 0.6);
+          ground = mix(ground, vec3(0.05, 0.07, 0.08), bank * 0.6);
           // haze toward the horizon, a little darkness close by
           float haze = 1.0 - exp(-z * 0.075);
           vec3 hz = mix(ind1, rose * 0.4 + ind1 * 0.6, 0.3 * uGlow);
@@ -143,7 +145,8 @@ export async function create({ canvas, THREE, reduced }) {
         void main(){ float s = vUv.x, across = abs(vUv.y - 0.5) * 2.0 * uW;
           float env = sin(3.14159 * s); float core = uCore + uBlur * env;
           float cr = smoothstep(core + 1.0, core - 0.6, across) * (uCore + 0.6) / (core + 0.6);
-          float glow = exp(-across / (5.0 + uBlur * env * 0.6)) * uGlowI + exp(-across / 16.0) * uGlowI * 0.35;
+          float sg = 4.5 + uBlur * env * 0.5;
+          float glow = (exp(-across * across / (2.0 * sg * sg)) * 0.8 + exp(-across * across / 200.0) * 0.25) * uGlowI;
           float vis = smoothstep(uA - 0.004, uA + 0.004, s) * smoothstep(uB + 0.004, uB - 0.004, s);
           float head = uPulse < 0.0 ? 0.0 : exp(-abs(s - uPulse) * uL / 26.0);
           vec3 c = uCol * (cr + glow) * uI + vec3(1.0) * cr * 0.25 * uI + (uCol + 0.6) * head * (cr * 1.4 + glow * 1.6) * uI;
@@ -327,7 +330,7 @@ export async function create({ canvas, THREE, reduced }) {
     let y = L.cred.top * sy;
     const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
     const total = heights.reduce((s, v) => s + v, 0) + L.cred.gap * (O.cred.length - 1);
-    if (port) y = (L.H * 0.5 - total / 2 + 30) * sy;
+    if (port) y = (L.H * 0.5 - total / 2 - 130) * sy;
     O.cred.forEach((m, i) => { show(m, w / 2, y + heights[i] / 2, sstep((t - 24.4 - i * 0.45) / 0.8), 12); y += (heights[i] + L.cred.gap) * sy; });
 
     renderer.render(scene, camera);

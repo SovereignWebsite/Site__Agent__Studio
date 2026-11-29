@@ -55,9 +55,9 @@ const BEATS = []; for (let k = 0; k < 8; k++) BEATS.push({ t: T.drums + 0.35 + k
 // Design layouts, in pixels. Portrait keeps words below the top 8% and everything key above the bottom 26%;
 // landscape keeps words in a left column below the top 8% and the bottom 20% clear.
 const LAY = {
-  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
+  port: { W: 720, H: 1280, fov: 62, shift: [0, 0.12], shift3: [0, 0.2], text: { x: 360, align: 'c', y: [140, 188, 232] }, lab: { y: [140, 192, 244] },
     str: { A: [176, 838], B: [578, 392], amp: 62 }, troupeK: 1.18 },
-  land: { W: 1280, H: 720, fov: 40, shift: [0.36, 0.06], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
+  land: { W: 1280, H: 720, fov: 40, shift: [0.36, -0.04], shift3: [0.24, 0.14], text: { x: 70, align: 'l', y: [96, 144, 186] }, lab: { y: [96, 146, 196] },
     str: { A: [520, 498], B: [1190, 250], amp: 56 }, troupeK: 1.0 },
 };
 
@@ -95,22 +95,22 @@ export async function create({ canvas, THREE, reduced }) {
   const gU = { uLamp: { value: 1 }, uMul: { value: new THREE.Vector4() }, uDow: { value: new THREE.Vector4() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uLit: { value: 1 } };
   const groundGeo = keep(new THREE.PlaneGeometry(320, 320)); groundGeo.rotateX(-Math.PI / 2);
   const ground = new THREE.Mesh(groundGeo, keep(new THREE.ShaderMaterial({ uniforms: gU,
-    vertexShader: 'varying vec3 vW; varying float vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vD = distance(w.xyz, cameraPosition); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `precision highp float; varying vec3 vW; varying float vD; uniform float uLamp, uLit; uniform vec4 uMul, uDow; uniform vec4 uRings[8];
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `precision highp float; varying vec3 vW; uniform float uLamp, uLit; uniform vec4 uMul, uDow; uniform vec4 uRings[8];
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-      void main(){ vec2 p = vW.xz; float r = length(p), th = atan(p.y, p.x);
+      void main(){ vec2 p = vW.xz; float r = length(p), th = atan(p.y, p.x), vD = distance(vW, cameraPosition);
         float grass = 0.55 * n(p * 2.3) + 0.3 * n(p * 7.0) + 0.15 * n(p * 0.35);
-        vec3 alb = mix(vec3(0.20, 0.23, 0.26), vec3(0.34, 0.36, 0.33), grass);
-        float earth = smoothstep(${R_LAMP - 0.45}, ${R_LAMP - 1.0}, r);
-        alb = mix(alb, mix(vec3(0.42, 0.33, 0.27), vec3(0.50, 0.40, 0.32), n(p * 1.6)), earth);
-        vec3 amb = vec3(0.060, 0.068, 0.15);
-        float lampAng = pow(0.5 + 0.5 * cos(${N_LAMP}.0 * th), 4.0);
-        float dr = r - ${R_LAMP}.0;
-        float pool = exp(-dr * dr / 0.35) * (0.25 + 1.1 * lampAng) + 0.55 * exp(-max(dr, 0.0) / 1.6) * smoothstep(0.0, ${R_LAMP}.0, r) + 0.42 * smoothstep(${R_LAMP + 1}.0, 0.0, r);
+        vec3 alb = mix(vec3(0.16, 0.20, 0.22), vec3(0.36, 0.40, 0.34), grass * grass * 1.3);
+        float earth = smoothstep(5.6, 4.9, r + 0.25 * (n(vec2(th * 6.0, 1.0)) - 0.5));
+        alb = mix(alb, mix(vec3(0.30, 0.27, 0.25), vec3(0.40, 0.36, 0.32), n(p * 1.3) * 0.7 + n(p * 5.0) * 0.3), earth);
+        vec3 amb = vec3(0.075, 0.085, 0.19);
+        float seg = 6.2831853 / ${N_LAMP}.0, dth = mod(th + seg * 0.5, seg) - seg * 0.5;
+        float dr = r - ${R_LAMP}.0, dl2 = dr * dr + pow(r * dth, 2.0);
+        float pool = 1.3 * exp(-dl2 / 0.45) + 0.35 * exp(-dl2 / 3.0) + 0.30 * exp(-max(dr, 0.0) / 1.8) * smoothstep(2.0, ${R_LAMP}.0, r) + 0.30 * smoothstep(${R_LAMP + 1}.0, 0.0, r);
         vec3 light = amb + vec3(0.949, 0.706, 0.353) * pool * uLamp * 0.9;
-        float dm = distance(p, uMul.xy); light += vec3(0.949, 0.706, 0.353) * uMul.z * 1.3 * exp(-dm * dm / 1.4);
-        float dd = distance(p, uDow.xy); light += vec3(0.788, 0.827, 0.851) * uDow.z * 0.9 * exp(-dd * dd / 0.9);
+        float dm = distance(p, uMul.xy); light += vec3(0.949, 0.706, 0.353) * uMul.z * 0.7 * exp(-dm * dm / 0.45);
+        float dd = distance(p, uDow.xy); light += vec3(0.788, 0.827, 0.851) * uDow.z * 0.45 * exp(-dd * dd / 0.3);
         vec3 col = alb * light;
         float ring = 0.0; for (int i = 0; i < 8; i++){ vec4 R = uRings[i]; float d = distance(p, R.xy) - R.z; ring += R.w * (exp(-d * d / 0.03) + 0.35 * exp(-d * d / 0.5)); }
         col += vec3(0.949, 0.627, 0.482) * ring * 0.55;
@@ -165,7 +165,7 @@ export async function create({ canvas, THREE, reduced }) {
         vec2 uv = px / uRes;
         vec3 c = mix(vec3(0.078, 0.086, 0.200), vec3(0.040, 0.044, 0.110), uv.y * 0.6 + 0.2 * uv.x);
         // far lamps out of focus behind the string
-        for (int i = 0; i < 12; i++){ vec4 b = uBok[i]; float d = distance(px, b.xy); float disc = smoothstep(b.z, b.z - 3.0 * uK, d); c += vec3(0.949, 0.706, 0.353) * b.w * (0.05 * disc + 0.03 * smoothstep(b.z, b.z - 10.0 * uK, d) * smoothstep(b.z * 0.7, b.z, d)); }
+        for (int i = 0; i < 12; i++){ vec4 b = uBok[i]; float d = distance(px, b.xy); float disc = smoothstep(b.z, b.z - 3.0 * uK, d); c += vec3(0.949, 0.706, 0.353) * b.w * (0.035 * disc * (0.6 + 0.4 * d / b.z) + 0.02 * exp(-pow((d - b.z * 0.92) / (4.0 * uK), 2.0))); }
         vec2 d = uB - uA; float L = length(d); vec2 tt = d / L, nn = vec2(-tt.y, tt.x);
         float s = dot(p - uA, tt) / L, y = dot(p - uA, nn);
         float inS = smoothstep(-0.002, 0.004, s) * smoothstep(1.002, 0.996, s);
@@ -188,12 +188,12 @@ export async function create({ canvas, THREE, reduced }) {
         c += warm * exp(-dB * dB / 20.0) * 0.7 + amber * exp(-dB * dB / 600.0) * 0.18;
         // the bow: a line of light that slides along itself across the string
         vec2 bd = uBowD, bm = vec2(-bd.y, bd.x); vec2 r = p - uBowC; float al = dot(r, bd) - uBow.x, ac = dot(r, bm);
-        float half = uBow.y * 0.5, ends = smoothstep(half, half - 40.0, abs(al));
+        float hb = uBow.y * 0.5, ends = smoothstep(hb, hb - 40.0, abs(al));
         float bow = (exp(-ac * ac / 0.9) * 0.9 + exp(-abs(ac) / 6.0) * 0.18) * ends * uBow.z;
         c += vec3(0.96, 0.93, 0.86) * bow;
         // where bow meets string
         vec2 cp = uBowC; float dc = distance(p, cp);
-        float touch = uBow.z * step(abs(uBow.x), half - 30.0) * clamp(uE / 15.0, 0.0, 1.0);
+        float touch = uBow.z * step(abs(uBow.x), hb - 30.0) * clamp(uE / 15.0, 0.0, 1.0);
         c += warm * touch * (exp(-dc * dc / 40.0) * 0.9 + exp(-dc * dc / 900.0) * 0.25) * (0.85 + 0.15 * sin(uT * 37.0));
         // vignette and grain
         vec2 v = uv - 0.5; c *= 1.0 - 0.5 * smoothstep(0.25, 0.85, length(v * vec2(uRes.x / max(uRes.x, uRes.y), uRes.y / max(uRes.x, uRes.y)) * 1.6));
@@ -241,7 +241,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the camera, by time: high and slow over the field; down into the circle to the Mul; back up for the troupe
   const poseField = (t) => { const k = sstep(t / 9); return { hr: lerp(17, 14.2, k), hy: lerp(17.5, 13.6, k), look: [0, 0, 0] }; };
-  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(12.4, 10.8, k) * L.troupeK, hy: lerp(9.0, 7.6, k) * L.troupeK, look: [0, 0.55, 0] }; };
+  const poseTroupe = (t, L) => { const k = sstep((t - 16) / 9); return { hr: lerp(10.6, 9.4, k) * L.troupeK, hy: lerp(7.4, 6.4, k) * L.troupeK, look: [0, 0.55, 0] }; };
   const poseMul = { hr: 4.0, hy: 2.3, look: [0, 1.0, 0] };
   const mixPose = (a, b, k) => ({ hr: lerp(a.hr, b.hr, k), hy: lerp(a.hy, b.hy, k), look: a.look.map((v, i) => lerp(v, b.look[i], k)) });
   const pose = (t, L) => {
@@ -269,7 +269,8 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- camera
     const P = pose(t, L), a = orbit(t);
     cam.fov = L.fov; cam.aspect = w / h; cam.position.set(Math.cos(a) * P.hr, P.hy, Math.sin(a) * P.hr); cam.lookAt(...P.look); cam.updateProjectionMatrix();
-    cam.projectionMatrix.elements[8] = -L.shift[0]; cam.projectionMatrix.elements[9] = -L.shift[1]; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    const sk = s5((t - 14.4) / 1.6), shx = lerp(L.shift[0], L.shift3[0], sk), shy = lerp(L.shift[1], L.shift3[1], sk);
+    cam.projectionMatrix.elements[8] = -shx; cam.projectionMatrix.elements[9] = -shy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.updateMatrixWorld();
     pU.uPx.value = h / (2 * Math.tan((L.fov * Math.PI) / 360));
     skyU.uRes.value.set(w, h);
@@ -296,17 +297,17 @@ export async function create({ canvas, THREE, reduced }) {
     put(M, AMBER, t < T.dolly[0] ? 0.75 : 0.95, 1.3, mulB + mulFlare * 0.6);
     // the Dowari: smaller, cooler, arrives after the Mul has made the space its own
     const D = dowPos(t); let dowFlare = 0; for (const c of CALLS) if (c.mul) dowFlare += Math.exp(-Math.pow((t - c.t - ARC_DUR) / 0.22, 2));
-    put(D, SILVER, 0.55, 1.0, sstep((t - T.dowari) / 0.6) * (0.85 + dowFlare * 0.8));
+    put(D, SILVER, 0.7, 1.1, sstep((t - T.dowari) / 0.6) * (0.85 + dowFlare * 0.8));
     // the Pails: in the field they dance round the Mul; for the troupe they stand in a soft row behind it and echo each call
-    const rowA0 = orbit(20) + Math.PI - 0.85, rowA1 = orbit(20) + Math.PI + 0.85;
+    const rowA0 = orbit(20) + Math.PI - 0.7, rowA1 = orbit(20) + Math.PI + 0.7;
     for (let i = 0; i < N_PAIL; i++) { const dp = dancePh[i], ang = dp.a + t * 0.45, rr = 2.3 + 0.25 * Math.sin(t * 1.9 + dp.b);
       const dance = [Math.cos(ang) * rr, 0.55 + 0.12 * Math.abs(Math.sin(t * 2.4 + dp.b)), Math.sin(ang) * rr];
-      const ra = lerp(rowA0, rowA1, i / (N_PAIL - 1)), row = [Math.cos(ra) * 3.4, 0.5, Math.sin(ra) * 3.4];
+      const ra = lerp(rowA0, rowA1, i / (N_PAIL - 1)), row = [Math.cos(ra) * 3.0, 0.5, Math.sin(ra) * 3.0];
       const toRow = s5((t - 14.6) / 1.4), p = dance.map((v, j) => lerp(v, row[j], toRow));
       const fieldB = (t < T.dolly[0] ? 0.55 : 0.55 * (1 - sstep((t - 9.2) / 0.8))) * sstep((t - 0.5) / 1.5);
       let echo = 0; for (const c of CALLS) if (c.mul && c.t + ARC_DUR > T.pails + 0.4) echo += Math.exp(-Math.pow((t - c.t - ARC_DUR - 0.2 - i * 0.05) / 0.2, 2));
-      const troupeB = sstep((t - T.pails) / 0.7) * (0.42 + 0.7 * echo);
-      p[1] += 0.12 * echo; put(p, t < 14 ? INKW.map((v, j) => lerp(v, AMBER[j], 0.5)) : AMBER, 0.42, 0.8, t < 14 ? fieldB : troupeB); }
+      const troupeB = sstep((t - T.pails) / 0.7) * (0.6 + 0.9 * echo);
+      p[1] += 0.12 * echo; put(p, t < 14 ? INKW.map((v, j) => lerp(v, AMBER[j], 0.5)) : AMBER, 0.5, 1.0, t < 14 ? fieldB : troupeB); }
     // the drummers, at the edge of the circle, in soft rose
     const drumA = [orbit(20) + Math.PI + 1.35, orbit(20) + Math.PI - 1.35], drum = drumA.map((q) => [Math.cos(q) * 4.7, 0.42, Math.sin(q) * 4.7]);
     drum.forEach((p, j) => { let hit = 0; for (const b of BEATS) if (b.d === j) hit += Math.exp(-Math.pow((t - b.t) / 0.12, 2)); put(p, ROSE, 0.5, 0.9, sstep((t - T.drums) / 0.5) * (0.6 + hit * 0.8)); });
@@ -318,7 +319,7 @@ export async function create({ canvas, THREE, reduced }) {
         const head = s5((t - c.t) / ARC_DUR), fade = 1 - clamp((t - c.t - ARC_DUR) / 0.5), u = head - (j / ARC_PTS) * 0.5;
         if (u < 0) { put([0, -5, 0], AMBER, 0, 0, 0); continue; }
         const A = c.mul ? M : D, B = c.mul ? D : M, f = 1 - j / ARC_PTS;
-        put(arcPoint(A, B, u, !c.mul), c.mul ? AMBER : SILVER, 0.08 + 0.16 * f * f, 0.6, fade * Math.pow(f, 1.4) * 1.3); } }
+        put(arcPoint(A, B, u, !c.mul), c.mul ? AMBER : SILVER, 0.07 + 0.13 * f * f, 0.9, fade * Math.pow(f, 1.4) * 0.75); } }
     aPos.needsUpdate = aCol.needsUpdate = aSiz.needsUpdate = aHal.needsUpdate = true;
     // performers' light on the floor and the khol pulses
     gU.uMul.value.set(M[0], M[2], mulB * (t < T.dolly[0] ? 0.4 : 1), 0); gU.uDow.value.set(D[0], D[2], sstep((t - T.dowari) / 0.6), 0);
