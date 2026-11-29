@@ -33,7 +33,7 @@ const step = (t) => Math.floor(t * 12 + 1e-6) / 12; // drawn elements advance at
 const TAU = Math.PI * 2;
 
 // ---- the Snowbird frame: which second, at what size, how much empty sky is cropped, and its code lines ----
-const SNOW_T = 6.6, IW = 1152, IH = 960, CROP = 173; // second 6.6: the lights ring the lodge, no words on screen
+const SNOW_T = 6.6, IW = 1152, IH = 960; // second 6.6: the lights ring the lodge, no words on screen (each layout crops its own sky)
 const WW = 720, WH = 600; // the wireframe pass is rendered smaller, so its 1 px lines stay dark when shown at about 600 px
 const PICK = [/^for \(let i = 0; i < LIGHTS; i\+\+\) \{$/, /^for \(let k = 0; k < TRAIL; k\+\+\) \{$/, /^renderer\.render\(scene, camera\);$/];
 const LIT = 0; // the amber line: the loop that places the lights
@@ -49,12 +49,15 @@ function capturing(THREE, got) {
 }
 
 // ---- layouts in frame px at the primary sizes (720x1280, 1280x720); everything is scaled to the canvas ----
-// pic: the picture (Snowbird's frame with its top 173 px of sky cropped); the code is a band along its bottom edge on the
-// cover, then a panel under it (portrait) or beside it (landscape)
+// pic: the picture (Snowbird's frame with its top `crop` px of sky cropped, at the same scale both ways); the code is a band
+// along its bottom edge on the cover, then a panel under it (portrait) or beside it (landscape). In portrait the picture is
+// shorter (more sky cropped) so picture and code end by y 820, clear of the player's label and captions (below about 830);
+// lift (design px) raises the group on screen while the camera is on it, for the same reason
 const LAYOUT = {
-  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 452, w: 600, h: 410 }, build: 1.12, end: 1.0, endUp: 160, side: false },
-  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, build: 0.98, end: 0.86, endUp: 60, side: true },
+  P: { W: 720, H: 1280, head: { x: 60, base: 318, lh: 80, size: 64, maxW: 600 }, pic: { x: 60, y: 444, w: 600, h: 376 }, crop: 238, build: 1.12, lift: 146, end: 1.0, endUp: 179, side: false },
+  L: { W: 1280, H: 720, head: { x: 72, base: 322, lh: 92, size: 80, maxW: 480 }, pic: { x: 620, y: 140, w: 600, h: 410 }, crop: 173, build: 0.98, lift: 0, end: 0.86, endUp: 86, side: true },
 };
+const SOURCES = 'sources: studio.agents.sovereignweb.site/productions/not-an-ai-video', SRC_FS = 24; // under the tablet, from 9.8 s
 const FS = 28, BAND = [136, 40], PANEL = [196, 54], TAB = 30;
 const T = { go: 0.6, peel: [0.6, 2.6], slide: [1.0, 2.0], lights: [2.6, 4.2], trails: [4.2, 6.4], gloss: [6.6, 8.4], tablet: [8.4, 9.6] };
 
@@ -114,7 +117,7 @@ export async function create({ canvas, THREE, reduced }) {
   const poly = (pts) => { x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); };
 
   function render(time, w, h) {
-    const t = reduced ? 0 : clamp(time, 0, meta.seconds), tq = reduced ? 0 : step(t), P = h > w, Lo = P ? LAYOUT.P : LAYOUT.L, S = w / Lo.W, pic = Lo.pic;
+    const t = reduced ? 0 : clamp(time, 0, meta.seconds), tq = reduced ? 0 : step(t), P = h > w, Lo = P ? LAYOUT.P : LAYOUT.L, S = w / Lo.W, pic = Lo.pic, CROP = Lo.crop;
     if (`${w}x${h}` !== size) {
       size = `${w}x${h}`; pane.width = w; pane.height = h; renderer.setSize(w, h, false);
       if (tex) tex.dispose(); tex = new THREE.CanvasTexture(pane); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false;
@@ -127,7 +130,8 @@ export async function create({ canvas, THREE, reduced }) {
     const bx0 = Math.min(pic.x, panel[0]), bx1 = pic.x + pic.w, by0 = pic.y, by1 = Math.max(pic.y + pic.h, panel[1] + PANEL[0]); // picture and code together
     // camera: from the cover onto picture and code, then out as the tablet closes
     const a = ease(win(t, T.go, 2.6)), c = ease(win(t, 8.0, 9.4));
-    const z = lerp(lerp(1, Lo.build, a), Lo.end, c) * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a), cy = lerp(Lo.H / 2, (by0 + by1) / 2, a) + c * Lo.endUp / Lo.end; // the end state rides up (endUp, design px) so the tablet clears the captions; the cover (c = 0) is untouched
+    const zd = lerp(lerp(1, Lo.build, a), Lo.end, c), z = zd * S, cx = lerp(Lo.W / 2, (bx0 + bx1) / 2, a);
+    const cy = lerp(Lo.H / 2, (by0 + by1) / 2, a) + a * (1 - c) * Lo.lift / zd + c * Lo.endUp / Lo.end; // the turn rides up (lift) and the end state too (endUp, design px) so both clear the captions; the cover (a = c = 0) is untouched
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = C.ground; x.fillRect(0, 0, w, h);
     x.setTransform(z, 0, 0, z, w / 2 - cx * z, h / 2 - cy * z);
     // the faint 8 px grid, over all that is visible
@@ -198,6 +202,13 @@ export async function create({ canvas, THREE, reduced }) {
     if (tp > 0) {
       const rp = rrPoly(tx, ty, tw, th, 46); x.lineCap = 'round'; strokeTo(rp.slice(0, 28), tp); strokeTo(rp.slice(27).reverse(), tp);
       if (tp >= 1) { x.fillStyle = C.ink; x.beginPath(); x.arc(tx + tw / 2, ty + TAB / 2, 5, 0, TAU); x.fill(); }
+    }
+    // the sources line under the tablet, in slate; at 24 px unless the tablet is narrower than the line (portrait), then fitted
+    const sa = ease(win(t, 9.8, 10.4));
+    if (sa > 0.001) {
+      let fs = SRC_FS; x.font = `400 ${fs}px ${FONT}`; const sw = x.measureText(SOURCES).width; if (sw > tw) fs *= tw / sw;
+      x.save(); x.globalAlpha = sa; x.font = `400 ${fs}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'top'; x.fillStyle = C.slate;
+      x.fillText(SOURCES, tx + tw / 2, ty + th + 14); x.restore();
     }
     tex.needsUpdate = true; renderer.render(scene, cam);
   }
