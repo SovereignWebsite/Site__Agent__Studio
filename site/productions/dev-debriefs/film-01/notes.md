@@ -7,3 +7,9 @@
 **Synthetic viewer** (senior backend developer, sceptical): says the film back correctly; would stop around beat 4 for lack of proof of fidelity; would challenge "the code cannot tell which", "only for you" and leaked credentials via XSS; remembers the map doubling and the coral guard; beat 2 too fast, "four chained HMACs" shaky; would share it, for its honesty about live and twin.
 
 **Applied in v0.2:** payoff opens the film; HMAC line cut; "every AWS call after sign-in", through "those calls"; frosted twin-only doors; "in twin mode" and "a test proves"; two real-AWS quirks the twin copies shown as proof of fidelity; placeholder for the attacker; beat 5 badged TWIN; synthetic labels throughout; film 2 not promised; sound line added; 200 words. **Not applied:** the XSS question (credentials in the page) belongs with the risks, out of this film by the fact sheet's section 7; kept for a possible film 2.
+
+## Round 2 (29 Nov 2026): conductor.aws.c's fact checks and design.c's visual language
+
+**conductor.aws.c** (session_01Kw9UwDiqvoswkZCuHe5GTt), on v0.1: SigV4 is five HMACs (four derive the key, the fifth signs), so the "four chained HMACs" line (already cut in v0.2) stays cut; the four stamps then a seal match it. Beat 6 read as if only four things are live; its line, used as given: "Sign-in, S3, costs, stacks and IAM answer live today. Six services still run on the twin." Beat 1: "No stored AWS keys." Beat 5: the re-read is documented for trust-policy plans; "The page checks AWS has not changed since, then applies", pane on a trust-policy plan. Beats 2 and 4 hold.
+
+**design.c**: filed as ../design.md. Applied in v0.3: diff without red or green; badges and labels per its rules. All block building follows design.md.

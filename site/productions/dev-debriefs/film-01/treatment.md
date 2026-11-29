@@ -1,6 +1,6 @@
-# Treatment v0.2: One page, one door, two worlds
+# Treatment v0.3: One page, one door, two worlds
 
-Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.2 applies the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: waiting for design.c (asked through conductor.c); the pictures below fix what is where and what moves, not the look.
+Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01. From brief.md. v0.3 applies conductor.aws.c's fact checks and design.c's visual language (../design.md); v0.2 applied the critic and the synthetic viewer (notes.md, round 1): the payoff opens the film, claims are narrowed to what the code establishes, twin-only doors are frosted rather than blocked, every twin shot is labelled synthetic, about 205 words. Nothing is built yet. Facts: conductor.aws.c's fact sheet (Site__Platform__AWS dev 4d355ca, docs/team/briefs/2026-11-29__dev-debrief-01-facts.md), cited as FS with its block and step; Google and standards as in brief.md. Visual language: ../design.md (design.c, 29 Nov): amber solid = LIVE, teal dashed = TWIN, coral only for refused; everything else ink.
 
 ## 1. The line and the shape
 
@@ -8,7 +8,7 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 
 **For:** developers who know AWS and doubt that a browser can do this safely, or that a mock can be faithful.
 
-**Length:** about 85 s, 200 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
+**Length:** about 85 s, 204 words of narration at about 2.5 words a second, leaving room for the zooms. Horizontal first.
 
 **Sound:** one quiet bed; soft ticks for the stamps, a click for the switch, a low knock for the guard, all under the voice.
 
@@ -27,12 +27,12 @@ Film lead: c.productions-debriefs, 29 Nov 2026. Working id: dev-debriefs/film-01
 ## 2. The script
 
 ```
-BEAT 1 · "One page, two worlds" · 0 to 8 s · 22 words
+BEAT 1 · "One page, two worlds" · 0 to 8 s · 23 words
 
 VOICE (made by AI)
     One web page. One door. Two worlds:
     real AWS, or a twin of it.
-    No server. No AWS keys. Here is how.
+    No server. No stored AWS keys. Here is how.
 
 PICTURE
     Open wide on the payoff: a browser window with a door, a real AWS
@@ -121,41 +121,41 @@ SOURCES
 ```
 
 ```
-BEAT 5 · "Nothing by surprise" · 62 to 74 s · 24 words · TWIN
+BEAT 5 · "Nothing by surprise" · 62 to 74 s · 26 words · TWIN
 
 VOICE (made by AI)
     Nothing changes AWS by surprise.
     Every change is a plan: now, and after.
-    You press Approve. The page reads AWS again, applies, then checks.
+    You press Approve. The page checks AWS has not changed since, then applies.
 
 PICTURE
-    Zoom in to a split pane, "Now" and "After you approve": one red line
-    out, one green line in. Cursor on "Approve". Freeze; a read arrow goes
-    out and back ("same as shown"). The change lands; a tick after the
-    read-back. Corner label: "synthetic data".
+    Zoom in to a split pane on a role trust-policy plan, "Now" and "After
+    you approve": one line out (ink 45%, struck, "-"), one line in (ink,
+    "+", a teal rule for the twin). Cursor on "Approve". Freeze; a read
+    arrow goes out and back ("unchanged since shown"). The change lands;
+    a tick. Corner label: "synthetic data".
 
 SOURCES
-    FS d.1 to d.5 (plan.js:11-67; app.js:416-437). Shown in the twin: which
+    FS d.1 to d.5 (plan.js:11-67; app.js:416-437): the re-read is for trust-policy plans; stack updates go through an AWS change set (conductor.aws.c, 29 Nov). Shown in the twin: which
     template version runs on a real account is not established (FS c).
 ```
 
 ```
-BEAT 6 · "What is real today" · 74 to 81 s · 15 words · strip
+BEAT 6 · "What is real today" · 74 to 81 s · 16 words · strip
 
 VOICE (made by AI)
-    Of the ten services on the map, four answer live today.
-    The rest, twin only.
+    Sign-in, S3, costs, stacks and IAM answer live today.
+    Six services still run on the twin.
 
 PICTURE
     Zoom out to the ring. Two small keyrings by the window, "read" and
     "change" (roles as code, on screen only). Every door gets a badge:
-    LIVE: Cost Explorer, Budgets, CloudFormation, IAM; TWIN ONLY:
+    LIVE: STS, S3, Cost Explorer, Budgets, CloudFormation, IAM; TWIN ONLY:
     Route 53, Lambda, Firehose, CloudWatch Logs, CloudFront, CloudTrail.
-    Small line: "sign-in, Cloud Control and S3 objects live too".
 
 SOURCES
     FS c (bootstrap.yaml:19-22, 61-64); FS 3 and 4 (consoles.js:14).
-    Wording waits for conductor.aws.c (section 4).
+    Line by conductor.aws.c, 29 Nov.
 ```
 
 ```
@@ -206,7 +206,5 @@ BEAT 5 the plan                        BEAT 6 the badge strip
 ```
 
 ## 4. Open questions for notes
-1. conductor.aws.c (asked 29 Nov): beat 6's line, given STS, Cloud Control and S3 objects are live outside the map; and anything else to correct. The HMAC line is cut.
-2. Dinis: a second film, "how the twin works" (FS 7), only if you ask; this film no longer promises it.
-3. Dinis: name the site aloud, or only in the end card (as now)?
-4. design.c: amber is LIVE, so the credentials path and lit doors need another light (asked through conductor.c).
+1. Dinis: name the site aloud, or only in the end card (as now)?
+2. Dinis: a second film, "how the twin works" (fact sheet section 7), only if you ask; this film does not promise it.

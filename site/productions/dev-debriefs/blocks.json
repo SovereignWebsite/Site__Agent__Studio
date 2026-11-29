@@ -4,7 +4,7 @@
   "lead": "c.productions-debriefs",
   "updated": "2026-11-29",
   "how": "Each block is one lab scene, site/productions/lab/dd-<id>/scene.js, following lab/harness.js, with its parameters read from the scene's query or a small config so a film can reuse it. A film's scenes.json plays slices of blocks. Status: planned, built, reviewed.",
-  "camera": "One world, one continuous camera: wide, zoom in to one thing, back out to the same wide shot that has changed a little. Waiting for design.c's zoom grammar.",
+  "camera": "One continuous camera, cubic ease, zoom in and out about 0.8 s, never cut; beat 4's extra-wide pull about 1.4 s. Full rules: design.md.",
   "blocks": [
     {
       "id": "dd-browser",
@@ -105,5 +105,6 @@
       "used_in": "film-01 beat 7",
       "status": "planned"
     }
-  ]
+  ],
+  "design": "design.md"
 }
