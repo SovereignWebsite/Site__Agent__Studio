@@ -20,6 +20,13 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - This film will move to its own cell repository and website (factory.c is making them): brief, treatment, chronicle, scenes and frames move there; the studio keeps the shared player. Until then, work stays in the studio.
 - build.py last, right before each push.
 
+- Hand-over is approval: a recording Dinis Cruz signs and sends through SG/Send, handed to instagram.c with its asset URL, SHA-256 and size, is published with no separate yes (Dinis, recorded by instagram.c, Site__Platform__Instagram site/policy/abp.json, posting_rules.handover_is_approval, 84e71fc; relayed by c.productions 29 Nov).
+
+- New versions only: opt in to assets/player2.js with "player": 2 in scenes.json (studio-manager, session_01Kw9UwBBpooxbo14PMKAAxe, 29 Nov); never on a signed version. Shared files (pipeline.json, scenes.json lists, productions.json) go to studio-manager as entries, not pushed by this cell. conductor.c: session_01Kw9UwBmtg1sRfbRHgRvpLL.
+
+## The cell's own repository
+SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (site aws-debrief-01.video.cells.sovereignweb.site), made at Dinis Cruz's word (c.maestro, 29 Nov ~16:30 UTC). Key published there (c3cd86d); the film's record moved to site/film/ (926dcc8); cell.json, now.md, backlog.json, board.json and chronicle.md kept there from now on. The studio keeps the shared player and the live lab/dd-* blocks it plays; this folder stays as the player's input until the studio says otherwise.
+
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
 - v0.2 final, digest 138732d14c240bc5..., waiting for Dinis Cruz to watch and sign the exact version (he records it). Next: his notes.

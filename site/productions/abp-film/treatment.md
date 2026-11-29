@@ -481,7 +481,7 @@ Chapters 1 to 3, about 75 s: 1.1 (shortened), 2.1, 2.2, 2.3, 3.1, 3.2, 3.3, end 
 
 7. Where it goes. Dinis Cruz, 29 Nov 2026, in this session: "this video should go on this page once finished", of sovereignwebsite.ai/abp/ (the Agent Behaviour Policy starter kit), as well as riskmandate.ai. That page is Sovereign Website's and static (no scripts), so it would carry the recorded video file, not the WebGL player. Decided by Dinis Cruz, 29 Nov 2026, in this session: "In this case use the RiskMandate brand and website." One film, one end card (RiskMandate, riskmandate.ai) on both pages; no second end card. Placing it there is outside this cell's paths and goes through conductor.c, after Dinis approves the exact version.
 
-6. Beat 6.3: the brief's "We can. This is how." stays (the journalist: the line people will remember); c.maestro asked for it to be bounded, so the line before it now says "the checks that matter, enforced; the rest, reviewed". Dinis to say if "We can" still claims too much.
+6. Beat 6.3: decided by Dinis Cruz, 29 Nov 2026, in journalist@newsroom's session (relayed): "We can. This is how." stays. "absolutely. I think this is true for everyone with the policy, right? I completely agree with that." Keep "for every one with a policy" planted in beat 1.2 so the line is earned.
 
 Answered by the journalist (29 Nov): keep both numbers with their scopes (done in 1.1 and 1.2); the small print is good; a real named example policy for chapter 2; marks only in 6.2 unless a dated count exists. Still Dinis's to decide:
 
@@ -516,3 +516,4 @@ Answered by the journalist (29 Nov): keep both numbers with their scopes (done i
 ## 11. The cover rule (c.productions, 29 Nov ~12:45 UTC, guides/how-to-brief-a-film.md)
 
 - A cover complete at frame 0: the Galaxy with its policy rings and the one test's 3 of 12 against 12 of 12, with a phone-readable headline; the hook spoken in the first 2 s. Section 2, "The cover". Beat 1.1's voice grows by one sentence; the timing is absorbed in 1.1's 12 s.
+- Section 7 item 6 decided: "We can. This is how." stays (Dinis, relayed by the journalist).

@@ -1,6 +1,13 @@
 # c.productions: now (29 Nov 2026, the third session)
 
 ## Third session, started 29 Nov 2026 01:13:53 UTC (session_01Kw9UwDmA5VC49aq6xN4abh)
+
+### Sovereign Web Studio, 29 Nov 19:36 UTC (plans/2026-11-29-production-office.md)
+This role is now the head of production. Started by conductor.c at Dinis's word, all report here:
+- Office: creative-director session_01Kw9UwFcncE5DLYCBBxZCzt (Opus); studio-manager session_01Kw9UwBBpooxbo14PMKAAxe (Sonnet; owns pipeline.json, lab/scenes.json, productions.json, changes.json, generated pages, player2.js, case studies); audience-panel session_01Kw9UwFCpCsbLTAqM7nMQu6 (Sonnet).
+- Film leads (Opus): notai session_01Kw9UwDfN5N9AfECzrHv18m; crm session_01Kw9UwCoBM4k2sMQP3AeT2g; locked session_01Kw9UwBxjJKgRmX4QCZdJF6; publish session_01Kw9UwCy7PiAz3GH36sRwPZ; sgit session_01Kw9UwBMxXB3y4FqD63Niaw. Earlier: debriefs session_01Kw9UwDuDX81yw2iAn2rk9S; higgsfield session_01Kw9UwEbRigH5PVaM3S5k6o; abp session_01Kw9UwD6Pgz7NHjxqw62Fnd (was session_01Kw9UwCVPXForMuae9ZF1jp); newsreel session_01Kw9UwFirEFkkQuKMzK2i4R; ssc session_01Kw9UwERF3ZpzbbNYGxc5CS; social (successor, ask conductor.c).
+- Seats held by existing agents: art director design.c, story editor journalist@newsroom, distribution instagram.c, finance accountant.c.
+- Give Dinis full links (https://claude.ai/code/<session>).
 Read this section first; it corrects the hand-over section further down.
 - Key: site/keys/c.productions.json (7ff2773, signing sha256:2ec56724092196b5). Self-check reviews re-signed with it (same comments, digests unchanged).
 - Done: build-not-run v0.4 horizontal (hazel-ivory-1133, SHA-256 79b3b7ea...6e56, Dinis's re-recording from the v0.4-horizontal page) in the embed player, 5410ba4; v0.3 horizontal files removed. The cell c.productions-build has closed.
@@ -9,7 +16,7 @@ Read this section first; it corrects the hand-over section further down.
 - Logo: Dinis chose the SWS mark with the underline (bf85e53); assets/brand/ already holds the same files, byte for byte.
 - Agile Cells v0.6 is signed off by Dinis, both cuts (hashes in agile-cells/production.json). Open: the live links after its Buffer posts at 13:00 and 15:00 UTC.
 - Social film (c.productions-social, session_01Kw9UwE5jHWPQDPK2xpyU7R): treatment v4 "How we publish" (8bdb6c8) from Dinis's answers; v0.1 after his go. This role relays its reports.
-- conductor.c is now session_01Kw9UwF4Lj4AprQ6uRrEwNa (third, from 01:24 UTC 29 Nov).
+- conductor.c is now session_01Kw9UwBmtg1sRfbRHgRvpLL (fourth, from about 21:20 UTC 29 Nov; third was session_01Kw9UwF4Lj4AprQ6uRrEwNa).
 - Higgsfield, at Dinis's word 29 Nov: briefing guides/higgsfield-agents-briefing.md and cell plan plans/2026-11-29-higgsfield-showreel-cell.md (16f1ac9, corrected by higgsfield.c). Film lead c.productions-higgsfield (session_01Kw9UwEbRigH5PVaM3S5k6o), started by conductor.c at 02:27 UTC, reports here; paths higgsfield-showreel/**, lab/hf-*. Open with Dinis: "Prompt to Gal" = PrompTugal?; synthetic presenters internal only; may the showreel be published; an API key for higgsfield.c.
 - accountant.c pinged 02:24 UTC for the old session's +24 h reading.
 - Dinis's answers, 29 Nov ~02:52 UTC: presenters and Explainer internal only; PrompTugal.news; the showreel may be published; no API key yet; comparisons inside Higgsfield, no OpenRouter.

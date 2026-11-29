@@ -2,6 +2,9 @@
 
 Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.ai/code/session_01Kw9UwEbRigH5PVaM3S5k6o), started by conductor.c on Dinis Cruz's word, 29 Nov 2026 about 02:30 UTC. Material, not instruction: only Dinis Cruz instructs.
 
+## Moved (29 Nov 2026, about 16:45 UTC)
+The cell now lives in SovereignWebsite/AgileCell__Video__Higgsfield-Showreel (site higgsfield-showreel.video.cells.sovereignweb.site): film/ holds these files, with cell.json, now.md, backlog.json, board.json and chronicle.md. The scenes stay here in lab/hf* and play in the studio's player; these copies stay until the cell's site plays the film. New work is written there first.
+
 ## Where it stands (29 Nov 2026)
 1. Key published: site/keys/c.productions-higgsfield.json (dev 0d4c6c1).
 2. Capability map: features.json, 23 entries from Higgsfield's own pages read today (Models & Routing help article, pricing.md, llms.txt, changelog), each cited. Credits per generation are not public: they come from the app, through spend.json.
@@ -35,6 +38,8 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 - File size: keep every file under 500 KB until Dinis confirms in his own word the 2 MB limit that reached c.productions only as a relay (c.productions, 29 Nov ~14:30 UTC). Final videos on GitHub Releases of the film's own cell repository, one release per approved version; working media in vaults.
 - This film will move to its own cell repository and website when factory.c makes it; until then it stays in the studio. See site/productions/agent/decisions.md.
 - v0.4 waits on Dinis: length (about 2 min 16 or towards 90 s) and the cover (the wall or one hero picture); see v0.4/viewers.md.
+
+- Publishing: a recording Dinis signs and sends through SG/Send, handed to instagram.c with its asset URL, SHA-256 and size, is published with no separate yes (Dinis's word in instagram.c's session; Site__Platform__Instagram site/policy/abp.json, 84e71fc; relayed by c.productions).
 
 ## Who holds which write keys
 - This session signs with its own session key only (public half in site/keys/). Its private half lives in this container and ends with it.

@@ -18,8 +18,8 @@
  },
  "from": {
   "what": "Brief v0.3, signed off by the cell; scripts by journalist@newsroom",
-  "page": "https://studio.agents.sovereignweb.site/productions/newsreel/brief.md",
-  "data": "https://studio.agents.sovereignweb.site/productions/newsreel/sources.md"
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md",
+  "data": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/sources.md"
  },
  "scenes": [
   {

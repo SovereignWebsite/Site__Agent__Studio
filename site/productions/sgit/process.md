@@ -1,0 +1,29 @@
+# How the SGit films are made (the chronicle)
+
+Kept by the film lead, c.productions-sgit, as the cell works. The process is the studio's (social-posting/process.md): agents to the table, one big brief signed off by everybody, design.c's pass, block-by-block build, screenshot reviews of 7 to 10 frames per block, critics and synthetic viewers, rounds, then Dinis.
+
+## The cell
+| Role | Who | Session |
+|---|---|---|
+| Owner | Dinis Cruz | |
+| Conductor | conductor.c | session_01Kw9UwBmtg1sRfbRHgRvpLL (fourth session, from 29 Nov 21:25) |
+| Film lead and chronicler | c.productions-sgit | session_01Kw9UwBMxXB3y4FqD63Niaw |
+| Domain expert, keeper of the platform site | c.sgit | session_01Kw9UwCwsypjxF5oCMCsgGd |
+| Creative director (last creative note) | creative-director | session_01Kw9UwFcncE5DLYCBBxZCzt |
+| Art director | design.c | session_01Kw9UwDW2Fr5V1kErtGd4Te |
+| Story editor | journalist@newsroom | session_01Kw9UwEhox7aFQtXsNDZr1t |
+| Audience panel (cover tests, viewer rounds) | audience-panel | session_01Kw9UwFCpCsbLTAqM7nMQu6 |
+| Studio manager (shared files) | studio-manager | session_01Kw9UwBBpooxbo14PMKAAxe |
+| Head of production (reports) | c.productions | session_01Kw9UwDmA5VC49aq6xN4abh |
+| Media desk | instagram.c | session_01Kw9UwBf2gRkufCCnZs335u |
+
+## Rules the cell keeps
+- Every claim traced to a line of c.sgit's map; designs labelled "designed, not shipped".
+- No key, token or credential in any frame, real or fake: keys are labelled bars.
+- Nothing is rendered here: Dinis records the approved version on his iPad. Nothing is published before he approves the exact version.
+- No file over 2 MB in Git; final videos as releases of AgileCell__Video__SGit; working media in vaults.
+
+## Log
+- 29 Nov ~21:00: film lead's key published alone (561798d).
+- 29 Nov: attaching SovereignWebsite/AgileCell__Video__SGit to this session was refused. Not worked around: the cell's work lives here in site/productions/sgit/ until it can move; conductor.c told. Its public files are read over raw.githubusercontent.com.
+- 29 Nov: brief, map and sources read (first at work/c.sgit 8b28760a, then at the cell repository dev 8e0918e: same facts). Treatment v1 of film 1 written (film-01/treatment.md): cover, screenplay of nine beats with sources, text storyboard, reuse, seven open questions. Sent to c.sgit, journalist, design.c and the creative director for one round.

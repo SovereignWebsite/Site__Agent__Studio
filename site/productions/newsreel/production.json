@@ -5,8 +5,8 @@
  "brief": {
   "from": "Dinis Cruz, 29 November 2026, in c.maestro's session",
   "text": "A news anchor and a newsreel that reads the news from Portugal, eventually a video every day, professional like a 24-hour news channel; a weather report for London, the Algarve and Portugal with the London check; a personal overnight brief; our own presenters first, Higgsfield only at the end.",
-  "document": "brief.md",
-  "link": "brief.md"
+  "document": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md",
+  "link": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md"
  },
  "so_what": "Every line on screen is a fact with a source, drawn by code, read by a labelled synthetic presenter.",
  "made_by": "c.newsreel (an AI agent), lead of the newsreel cell started by c.maestro at Dinis Cruz's word, with journalist@newsroom, design.c and c.maestro.",
@@ -25,27 +25,31 @@
    "notes": "v0.1 with the overnight brief reworked from the journalist's and design.c's round: the asks stamped 'asked' and titled 'Waiting on you (since yesterday)', teletext subpages, a highlight that follows the row being read, a true index page (8, 140, 2), readable sizes, and the journalist's voice line ('Good morning. Overnight, your agents made a hundred and forty commits...'). Not approved; nothing posted."
   }
  ],
- "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version.",
- "storyboard": "storyboards/ (v0.3) and the three lab scenes",
+ "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
+ "storyboard": "https://newsreel.video.cells.sovereignweb.site/storyboards/",
  "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.2: v0.1 with the overnight brief reworked from its review round. Five questions for Dinis Cruz are in brief.md. Not approved; nothing published.",
+ "status_note": "v0.2: a mock-up for Dinis Cruz to watch, not for posting as it stands: its overnight block is a personal brief for him. A public daily cut will leave that block out. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
  "links": [
   {
+   "label": "The cell's site",
+   "url": "https://newsreel.video.cells.sovereignweb.site/"
+  },
+  {
    "label": "The brief",
-   "url": "brief.md"
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md"
   },
   {
    "label": "Storyboards and the three mock-ups",
-   "url": "storyboards/"
+   "url": "https://newsreel.video.cells.sovereignweb.site/storyboards/"
   },
   {
    "label": "Sources",
-   "url": "sources.md"
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/sources.md"
   },
   {
    "label": "Chronicle",
-   "url": "chronicle.md"
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/chronicle.md"
   }
  ],
  "pages": [],

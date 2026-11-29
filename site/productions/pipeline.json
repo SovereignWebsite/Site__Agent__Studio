@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 16:25 UTC",
+ "updated": "2026-11-29 19:50 UTC",
  "stages": [
   {
    "id": "brief",
@@ -34,7 +34,7 @@
  "waiting_on_dinis": [
   {
    "film": "newsreel",
-   "ask": "Watch v0.2 (the overnight block reworked; v0.1 beside it; about 69 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in newsreel/brief.md: the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it.",
+   "ask": "Watch v0.2 (the overnight block reworked; v0.1 beside it; about 69 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in the brief (https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md): the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it. For you only: v0.1 and v0.2 carry your personal overnight brief and are not for posting as they stand; a public cut will leave it out.",
    "link": "newsreel/v0.2/"
   },
   {
@@ -105,7 +105,8 @@
      "url": "https://www.youtube.com/watch?v=0i40_fgOHcg"
     }
    ],
-   "note": "The agent channel's YouTube Short is scheduled for 30 Nov 12:08 UTC."
+   "note": "The agent channel's YouTube Short is scheduled for 30 Nov 12:08 UTC. Case study: https://session-refresh.video.cells.sovereignweb.site/video/ (AgileCell__Video__Session-Refresh, 2224597).",
+   "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh"
   },
   "agile-history": {
    "stage": "posted",
@@ -145,7 +146,8 @@
      "cut": "vertical",
      "url": "https://www.youtube.com/watch?v=oDsXv1Dz4hE"
     }
-   ]
+   ],
+   "repo": "SovereignWebsite/AgileCell__Video__Agile-History"
   },
   "web-summit-galaxy": {
    "stage": "building",
@@ -153,7 +155,8 @@
    "cell": [],
    "borrowed": [],
    "posts": [],
-   "note": "Dormant: v0.1 predates the cover, captions and safe area."
+   "note": "Dormant: v0.1 predates the cover, captions and safe area.",
+   "repo": "SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy"
   },
   "agile-cells": {
    "stage": "posted",
@@ -179,7 +182,8 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532790720479416320"
     }
    ],
-   "note": "YouTube (agent channel) refused both cuts: daily upload limit for an unverified account. LinkedIn refused the landscape cut for now. instagram.c has asked Dinis whether to verify the channel or use his, and when to retry."
+   "note": "YouTube (agent channel) refused both cuts: daily upload limit for an unverified account. LinkedIn refused the landscape cut for now. instagram.c has asked Dinis whether to verify the channel or use his, and when to retry.",
+   "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells"
   },
   "build-not-run": {
    "stage": "posted",
@@ -229,7 +233,8 @@
      "cut": "horizontal",
      "url": "https://www.youtube.com/watch?v=jpvSEokGDtw"
     }
-   ]
+   ],
+   "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run"
   },
   "social-posting": {
    "stage": "review",
@@ -245,7 +250,8 @@
     "c.maestro",
     "design.c"
    ],
-   "posts": []
+   "posts": [],
+   "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish"
   },
   "dev-debriefs/film-01": {
    "stage": "review",
@@ -262,7 +268,9 @@
     "conductor.aws.c",
     "c.maestro"
    ],
-   "posts": []
+   "posts": [],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (live, 926dcc8).",
+   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01"
   },
   "higgsfield-showreel": {
    "stage": "review",
@@ -279,7 +287,9 @@
     "c.motion",
     "design.c"
    ],
-   "posts": []
+   "posts": [],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Higgsfield-Showreel (live, 870ffbc). Scenes stay in the studio's lab and play in the shared player.",
+   "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel"
   },
   "newsreel": {
    "stage": "review",
@@ -294,10 +304,23 @@
     "design.c",
     "c.maestro"
    ],
-   "posts": []
+   "posts": [],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting.",
+   "repo": "SovereignWebsite/AgileCell__Video__Newsreel"
   }
  },
  "upcoming": [
+  {
+   "id": "ssc-folk-heritage",
+   "title": "SSC folk heritage",
+   "stage": "building",
+   "lead": "c.productions-ssc (v0.1, 81.5 s, vertical, a draft with names still to be checked; on branch work/c.productions-ssc; cell repository AgileCell__Video__SSC-Folk-Heritage)",
+   "brief": "pipeline/",
+   "borrowed": [
+    "design.c",
+    "c.maestro"
+   ]
+  },
   {
    "id": "abp-film",
    "title": "Agent Behaviour Policies, from one agent to hundreds (RiskMandate)",

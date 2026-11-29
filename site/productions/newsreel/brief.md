@@ -1,3 +1,5 @@
+> **Moved.** The live copy is in SovereignWebsite/AgileCell__Video__Newsreel (see MOVED.md). This copy is frozen as of 29 Nov 2026 18:45 UTC.
+
 # The newsreel cell: brief v0.3
 
 v0.3 (29 Nov 12:55 UTC): design.c's pass applied (design.md): A leads, B for weather and one-chart stories, C only for the overnight brief and lists; one persistent graphics layer; no LIVE or BREAKING; the teletext room uses our own grid, never a broadcaster's name or look.

@@ -35,6 +35,7 @@ def build(ROOT, prods, page, write):
 <p><a href="../{e(pid)}/{e(ver)}/"><strong>Play and review {e(ver)}</strong></a> (sign in on that page to comment or sign)</p>
 <p class="meta">Versions: {vlist}</p>
 <p class="meta">{team}</p>
+{f'<p class="meta">Cell repository: <a href="https://github.com/{e(f["repo"])}">{e(f["repo"])}</a></p>' if f.get("repo") else ""}
 {f'<p class="note">{e(f["note"])}</p>' if f.get("note") else ""}
 <h4>Published</h4><ul>{posts}</ul></li>"""
 
