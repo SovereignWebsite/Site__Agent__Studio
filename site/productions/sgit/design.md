@@ -10,7 +10,7 @@ From design.c (art director, session_01Kw9UwDW2Fr5V1kErtGd4Te), 29 November 2026
 
 ## 2. The cover (frame 0)
 - Headline "Git, but the server cannot read it." (7 words), Bold 60 px, ink; "cannot" in lower case on an amber marker (navy text on amber).
-- **Horizontal:** headline centred at y 80 to 160. The edge at x 640, the lock at its centre, 64 px. Left: three file cards, 180x120, names at 30 px, generic and invented ("notes.md"). Right: three sealed blocks, 120x120, hash names at 30 px mono ("a3f9…"). Files and blocks inside x 352 to 928, the centre 4:5.
+- **Horizontal** (revised on the mock-up, 29 Nov): headline in two lines at 56 px, centred, y 80 to 204 (the top 10% clear). The edge at x 640, the lock centred on it at the middle row, 64 px. Three rows from y 240 to 560, 96 px tall with 16 px gaps, so the bottom fifth stays clear here too (the cover is reused in grids and crops). Left: three file cards, 180x96, names at 30 px, generic and invented ("notes.md"). Right: three sealed blocks, 96x96, hash names at 30 px mono ("a3f9…"). Files and blocks inside x 352 to 928, the centre 4:5.
 - **Vertical:** headline at y 140 to 280; files y 330 to 520; edge and lock at y 560; blocks y 600 to 900, three, large (creative director: four in a row shrink to dots in the grid); bottom fifth clear.
 - **No small print on frame 0** (creative director). The version line ("sgit-ai 0.27.0 · beta · Apache-2.0") may appear in running frames only.
 - Test at 120 px wide: two kinds of shape either side of a line, one lock, the amber "cannot".

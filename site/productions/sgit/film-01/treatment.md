@@ -1,6 +1,6 @@
-# Treatment v2.2: What SGit is
+# Treatment v2.3: What SGit is
 
-Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.2 adds c.sgit's one line on private branches (its condition for the cut). v2.1 took the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
+Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.3: "encrypted data", not "scrambled data" (c.sgit: it is strong encryption, S2); v2.1's lines confirmed true; horizontal cover geometry from design.c. v2.2 added c.sgit's one line on private branches (its condition for the cut). v2.1 took the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
 
 ## 1. The line and the shape
 
@@ -47,7 +47,7 @@ COVER (horizontal, 1280x720)                    COVER (vertical cut, 720x1280)
                                                    +----------------------+
 ```
 
-- **Headline (7 words):** "Git, but the server cannot read it." Bold 60 px, ink; "cannot" in lower case on an amber marker (navy on amber). Horizontal: y 80 to 160; vertical: y 140 to 280. Sizes and positions as design.md section 2.
+- **Headline (7 words):** "Git, but the server cannot read it." Bold 60 px, ink; "cannot" in lower case on an amber marker (navy on amber). Horizontal: two lines at 56 px, y 80 to 204, cards and blocks 96 px tall with 16 px gaps, rows from y 240 to 560, nothing in the top 10% or the bottom fifth; vertical: y 140 to 280. Sizes and positions as design.md section 2.
 - **Three and three:** three file cards (180x120) and three sealed blocks (120x120), large, inside the centre 4:5; in the vertical cut stacked, never four in a row. No small print on frame 0.
 - **Picture:** the same three files on both sides of the edge: readable on the left, sealed blocks with short hash names on the right. A closed lock on the edge. File names are generic and invented for the picture; the hash names are short (four characters and an ellipsis), so they read as names, not secrets.
 - **Why it should be tapped:** it is a tension a Git user feels at once (my host reads everything) with a payoff in seven words. To be tested as a still in a grid by the audience panel before Dinis sees it.
@@ -178,7 +178,7 @@ VOICE
     Git wins where code lives: twenty years of optimisation, and the
     whole ecosystem of review and tools. And a lost password can be reset.
     SGit is for when the question is who can read the store. A breached
-    host leaks only scrambled data, sizes and timing. And every clone
+    host leaks only encrypted data, sizes and timing. And every clone
     works on its own private branch; sharing is a deliberate push.
     sgit.ai's advice: use both, in one folder, each owning its own files.
 
@@ -324,7 +324,7 @@ Signed off with notes, all for the founder who knows neither git nor crypto.
 - Beat 2: "You save versions, branch and merge, the way developers already do." The rest kept word for word ("the strongest line in the film").
 - Beat 3: kept word for word.
 - Beat 4: "a one-way step"; "A label, not a lock".
-- Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice; the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
+- Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice (v2.3: "encrypted data", c.sgit); the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
 - Notes 5 and 6 (branches; sealing and lanes) fall with v2's cut; kept for films 2, 3 and 4.
 - Every replaced line goes to c.sgit before voicing.
 

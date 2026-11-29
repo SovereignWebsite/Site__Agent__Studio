@@ -7,21 +7,21 @@ body{margin:0;background:#0f1e3d;font-family:"DejaVu Sans",sans-serif;color:#f4f
 .card i{display:block;height:6px;background:#c9c2b0;margin-top:12px;border-radius:3px;width:80%}
 .card i+i{width:60%}
 .blk{position:absolute;width:120px;height:120px;border-radius:6px;background:#12263a;border:2px solid #5fd0c5;box-sizing:border-box;font:30px "DejaVu Sans Mono",monospace;color:#5fd0c5;display:flex;align-items:center;justify-content:center}
-.blk:before{content:"";position:absolute;left:0;right:0;top:38px;border-top:2px solid #5fd0c5;opacity:.6}
+.blk:before{content:"";position:absolute;left:0;right:0;top:30%;border-top:2px solid #5fd0c5;opacity:.6}
 .edge{position:absolute;border:0 dashed rgba(244,241,232,.7)}
 .lbl{position:absolute;font-size:24px;letter-spacing:.08em;color:rgba(244,241,232,.75)}
 </style></head><body>
 <div class="f" id="h" style="width:1280px;height:720px">
- <div class="h" style="top:40px;font-size:56px">Git, but the server<br><span class="m">cannot</span> read it.</div>
- <div class="edge" style="left:640px;top:220px;height:440px;border-left-width:2px"></div>
- <svg style="position:absolute;left:608px;top:388px" width="64" height="64" viewBox="0 0 64 64"><path d="M20 30V20a12 12 0 0 1 24 0v10" fill="none" stroke="#f4f1e8" stroke-width="4"/><rect x="12" y="30" width="40" height="30" rx="4" fill="#0f1e3d" stroke="#f4f1e8" stroke-width="4"/></svg>
- <div class="lbl" style="left:395px;top:222px">YOUR MACHINE</div><div class="lbl" style="left:700px;top:222px">THE STORE</div>
- <div class="card" style="left:400px;top:270px">notes.md<i></i><i></i></div>
- <div class="card" style="left:400px;top:400px">plan.md<i></i><i></i></div>
- <div class="card" style="left:400px;top:530px">ideas.md<i></i><i></i></div>
- <div class="blk" style="left:760px;top:260px">a3f9…</div>
- <div class="blk" style="left:760px;top:395px">0c71…</div>
- <div class="blk" style="left:760px;top:530px">e4b2…</div>
+ <div class="h" style="top:80px;font-size:56px;line-height:62px">Git, but the server<br><span class="m">cannot</span> read it.</div>
+ <div class="edge" style="left:640px;top:236px;height:328px;border-left-width:2px"></div>
+ <svg style="position:absolute;left:608px;top:368px" width="64" height="64" viewBox="0 0 64 64"><path d="M20 30V20a12 12 0 0 1 24 0v10" fill="none" stroke="#f4f1e8" stroke-width="4"/><rect x="12" y="30" width="40" height="30" rx="4" fill="#0f1e3d" stroke="#f4f1e8" stroke-width="4"/></svg>
+ <div class="lbl" style="left:395px;top:208px;font-size:20px">YOUR MACHINE</div><div class="lbl" style="left:700px;top:208px;font-size:20px">THE STORE</div>
+ <div class="card" style="left:400px;top:240px;height:96px;padding-top:10px">notes.md<i></i></div>
+ <div class="card" style="left:400px;top:352px;height:96px;padding-top:10px">plan.md<i></i></div>
+ <div class="card" style="left:400px;top:464px;height:96px;padding-top:10px">ideas.md<i></i></div>
+ <div class="blk" style="left:770px;top:240px;width:96px;height:96px;font-size:26px">a3f9…</div>
+ <div class="blk" style="left:770px;top:352px;width:96px;height:96px;font-size:26px">0c71…</div>
+ <div class="blk" style="left:770px;top:464px;width:96px;height:96px;font-size:26px">e4b2…</div>
 </div>
 <div class="f" id="v" style="width:720px;height:1280px">
  <div class="h" style="top:140px;padding:0 40px">Git, but the server <span class="m">cannot</span> read it.</div>
