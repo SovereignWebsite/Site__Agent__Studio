@@ -285,6 +285,11 @@
    "id": "dd-cover",
    "title": "The cover: one page, two worlds",
    "beat": "dev-debriefs film-01 cover: frame 0 shows the payoff, one page with one door to real AWS or a synthetic twin, a call stopped before it leaks."
+  },
+  {
+   "id": "newsreel-weather",
+   "title": "Newsreel: the weather (mock-up 2)",
+   "beat": "Setting B for PrompTugal.news: a hologram presenter, a real map of Portugal rising from the floor, IPMA figures with their read times, and the London check skipped because its data is stale."
   }
  ]
 }

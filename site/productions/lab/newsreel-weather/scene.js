@@ -98,30 +98,31 @@ const SAY = [
 ];
 
 // ---- the map's geometry: equirectangular with the cos(39.6°) correction, in stage units ----
-const LON0 = -7.85, LAT0 = 39.6, KM = 0.5, CS = Math.cos(39.6 * Math.PI / 180);
+const LON0 = -7.85, LAT0 = 39.6, KM = 0.56, CS = Math.cos(39.6 * Math.PI / 180);
 const mx = (lon) => (lon - LON0) * CS * KM, mn = (lat) => (lat - LAT0) * KM;   // x east, "north" (local z = -north)
-const SLAB = 0.07, LIFT = 0.62, TOP = LIFT + SLAB;  // a slightly extruded slab, projected up to waist height
-const BAR_K = 0.052, BAR_W = 0.1;
+const SLAB = 0.07, LIFT = 0.42, TILT = 18 * Math.PI / 180;  // a slightly extruded slab, projected up and tilted to the camera
+const ZS = -mn(36.96);   // the south coast, the hinge it tilts on (local z)
+const BAR_K = 0.052, BAR_W = 0.12;
 const LONDON_AT = [1.45, -1.05];  // the London pad, off the map, beside it (not to scale)
 
 // Tejo's slot and where the map stands, per orientation
 const TEJO = [-1.55, 0.15];
-const MAPPOS = { land: [0.75, 0, -0.55], port: [0.45, 0, -1.25] };
+const MAPPOS = { land: [0.75, 0, -0.55], port: [-0.15, 0, -1.65] };
 // camera shots: [pos, look, fov]
 const SHOTS = {
   land: {
-    cover: [[0.95, 3.7, 4.3], [0.78, 0.75, -0.7], 36],
+    cover: [[0.75, 3.3, 3.9], [0.85, 0.7, -1.0], 40],
     open0: [[-0.2, 2.2, 7.6], [-0.35, 1.0, -0.6], 34], open1: [[-0.1, 2.35, 7.0], [-0.2, 1.0, -0.6], 34],
     rise0: [[0.0, 2.7, 6.6], [0.05, 0.9, -0.6], 36], rise1: [[0.15, 3.4, 5.9], [0.2, 0.75, -0.65], 36],
-    high0: [[0.55, 3.9, 4.9], [0.4, 0.95, -0.7], 38], high1: [[0.6, 3.75, 4.55], [0.45, 0.98, -0.7], 38],
-    chk0: [[0.9, 3.2, 5.0], [0.95, 0.95, -0.9], 40], chk1: [[0.95, 3.1, 4.7], [0.98, 0.98, -0.9], 40],
+    high0: [[0.3, 3.6, 5.0], [0.45, 1.0, -0.8], 40], high1: [[0.35, 3.5, 4.6], [0.5, 1.02, -0.8], 40],
+    chk0: [[0.35, 3.4, 4.8], [0.75, 0.5, -1.15], 42], chk1: [[0.4, 3.3, 4.5], [0.78, 0.52, -1.15], 42],
   },
   port: {
-    cover: [[0.45, 4.6, 4.6], [0.42, 0.7, -1.3], 54],
-    open0: [[-0.3, 2.4, 8.6], [-0.4, 1.35, -0.8], 52], open1: [[-0.25, 2.5, 8.0], [-0.3, 1.3, -0.8], 52],
-    rise0: [[-0.2, 3.0, 7.6], [-0.15, 1.15, -0.9], 54], rise1: [[-0.1, 3.9, 6.8], [-0.05, 0.9, -1.0], 54],
-    high0: [[0.0, 4.4, 6.0], [0.05, 1.05, -1.1], 56], high1: [[0.05, 4.3, 5.6], [0.1, 1.05, -1.1], 56],
-    chk0: [[0.4, 4.0, 5.8], [0.55, 1.1, -1.3], 56], chk1: [[0.45, 3.9, 5.5], [0.6, 1.1, -1.3], 56],
+    cover: [[-0.15, 3.6, 3.8], [-0.1, 1.05, -1.8], 56],
+    open0: [[-0.8, 1.9, 6.2], [-0.7, 1.15, -0.8], 50], open1: [[-0.75, 2.0, 5.7], [-0.6, 1.1, -0.8], 50],
+    rise0: [[-0.75, 2.7, 6.0], [-0.65, 1.0, -1.2], 52], rise1: [[-0.65, 3.5, 5.3], [-0.55, 0.95, -1.3], 52],
+    high0: [[-0.6, 3.9, 4.8], [-0.5, 1.0, -1.5], 54], high1: [[-0.55, 3.8, 4.5], [-0.45, 1.0, -1.5], 54],
+    chk0: [[-0.1, 3.8, 4.9], [0.0, 0.85, -1.6], 56], chk1: [[-0.05, 3.7, 4.6], [0.05, 0.85, -1.6], 56],
   },
 };
 
@@ -140,35 +141,6 @@ export async function create({ canvas, THREE, reduced }) {
   const renderer = stage.renderer, scene = stage.scene;
   const disposables = [], keep = (x) => { disposables.push(x); return x; };
   const tejoH = stage.byId.holo.height;
-
-  // ---------- Tejo's cues: two directors, since the map stands in a different place in portrait ----------
-  const tracks = {}; for (const [a, b, id, text] of SAY) tracks[id] = mouthCues(text, b - a);
-  const W3 = (o, lx, ly, lz) => { const p = MAPPOS[o]; return [p[0] + lx, p[1] + ly, p[2] + lz]; };
-  const cuesFor = (o) => {
-    const mapC = W3(o, 0, TOP, -0.2), faroTop = W3(o, mx(FARO.lon), TOP + FARO.t_max_c * BAR_K, -mn(FARO.lat));
-    const lonPad = W3(o, LONDON_AT[0], TOP + 0.3, LONDON_AT[1]);
-    return [
-      { t: 0.55, who: 'holo', do: 'materialise', dur: 1.6 },
-      { t: 1.0, who: 'holo', do: 'look', dir: 'camera' },
-      { t: 1.4, who: 'holo', do: 'expression', name: 'smile', dur: 1.2 },
-      ...SAY.map(([a, b, id]) => ({ t: a, who: 'holo', do: 'speak', track: id, dur: b - a })),
-      { t: 2.95, who: 'holo', do: 'lookAt', target: mapC, dur: 2.0 },          // he watches it rise
-      { t: 3.5, who: 'holo', do: 'present', side: 'L', dur: 2.6 },            // and offers it
-      { t: 5.6, who: 'holo', do: 'look', dir: 'camera' },
-      { t: 7.0, who: 'holo', do: 'nod', amount: 0.5 },
-      { t: 8.3, who: 'holo', do: 'lookAt', target: W3(o, 0.3, TOP + 0.6, -1.2), dur: 1.6 },
-      { t: 10.2, who: 'holo', do: 'pointAt', side: 'L', target: faroTop, dur: 2.4 },   // Faro lands under his finger
-      { t: 12.4, who: 'holo', do: 'look', dir: 'camera' },
-      { t: 13.0, who: 'holo', do: 'nod', amount: 0.45 },
-      { t: 18.2, who: 'holo', do: 'lookAt', target: lonPad, dur: 1.6 },
-      { t: 19.6, who: 'holo', do: 'look', dir: 'camera' },
-      { t: 20.3, who: 'holo', do: 'openPalms', dur: 1.8 },
-      { t: 22.9, who: 'holo', do: 'nod', amount: 0.6 },
-    ].sort((a, b) => a.t - b.t);
-  };
-  const makeDirector = (o) => new Director({ specs: [spec], moves: data.moves, chars: stage.byId, tracks,
-    chor: { duration: SECONDS, auto: { idle: true, blink: true, fidget: false }, groups: { all: ['holo'] }, beats: [], camera: [], cues: cuesFor(o) } });
-  const directors = { land: makeDirector('land'), port: makeDirector('port') };
 
   // the light: a cool hologram studio with an amber key
   scene.traverse((o) => { if (o.isHemisphereLight) { o.color.set('#c9d6ea'); o.groundColor.set('#141a24'); } });
@@ -201,7 +173,7 @@ export async function create({ canvas, THREE, reduced }) {
       c += vec3(0.07, 0.13, 0.19) * exp(-pow(vW.x - 0.5, 2.0) / 12.0) * exp(-pow(vW.y - 1.6, 2.0) / 4.0);
       gl_FragColor = vec4(c, 1.0);
     }` }));
-  const wall = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 12)), wallMat); wall.position.set(0, 4, -4.6); scene.add(wall);
+  const wall = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 24)), wallMat); wall.position.set(0, 10, -4.6); scene.add(wall);
   const pillarGeo = keep(new THREE.BoxGeometry(0.1, 4.0, 0.1));
   for (const [x, z, col] of [[-4.4, -3.9, AMBER], [-3.2, -4.2, TEAL], [3.6, -4.1, TEAL], [4.9, -3.8, AMBER], [-6.0, -3.0, TEAL], [6.4, -2.9, AMBER]]) {
     const p = new THREE.Mesh(pillarGeo, keep(new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6 }))); p.position.set(x, 2.0, z); scene.add(p);
@@ -211,7 +183,8 @@ export async function create({ canvas, THREE, reduced }) {
   const ring = DATA.outline.ring.map(([lon, lat]) => new THREE.Vector2(mx(lon), mn(lat)));
   const shape = new THREE.Shape(ring);
   const mapG = new THREE.Group(); scene.add(mapG);        // at the floor, where the map stands
-  const slabG = new THREE.Group(); mapG.add(slabG);       // rises with the slab
+  const hinge = new THREE.Group(); mapG.add(hinge); hinge.position.z = ZS;   // rises, and tilts on the south coast
+  const slabG = new THREE.Group(); hinge.add(slabG); slabG.position.z = -ZS;
   // the slab: navy, the degree graticule, a glow that can gather at Faro; the side walls bright at the lip
   const uFaro = { value: 0 }, uLit = { value: 1 };
   const capMat = keep(new THREE.ShaderMaterial({ uniforms: { uFaro, uLit, uF: { value: new THREE.Vector2(mx(FARO.lon), mn(FARO.lat)) } },
@@ -231,14 +204,13 @@ export async function create({ canvas, THREE, reduced }) {
     fragmentShader: `varying vec3 vP; void main(){ float k = vP.z / ${SLAB.toFixed(3)}; vec3 c = mix(vec3(0.05, 0.22, 0.25), vec3(0.55, 1.0, 0.95), smoothstep(0.55, 1.0, k)); gl_FragColor = vec4(c, 1.0); }` }));
   const slabGeo = keep(new THREE.ExtrudeGeometry(shape, { depth: SLAB, bevelEnabled: false, curveSegments: 1 }));
   const slab = new THREE.Mesh(slabGeo, [capMat, sideMat]); slab.rotation.x = -Math.PI / 2; slabG.add(slab);
-  // the projection under it: a light curtain from the floor outline up to the slab, and the footprint on the floor
+  // the projection under it: a beam from a projector disc on the floor, and the footprint the map rose from
   const curtainMat = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uA: { value: 0 } },
-    vertexShader: 'varying vec3 vP; varying vec3 vW; void main(){ vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform float uA; varying vec3 vP; varying vec3 vW; void main(){ float k = vP.z; float a = (0.5 * pow(1.0 - k, 3.0) + 0.35 * pow(k, 6.0)) * uA;
-      float s = 0.6 + 0.4 * sin((vW.x + vW.z) * 90.0); gl_FragColor = vec4(vec3(0.373, 0.816, 0.773) * a * s, 1.0); }` }));
-  const hideMat = keep(new THREE.MeshBasicMaterial({ visible: false }));
-  const curtain = new THREE.Mesh(keep(new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: false, curveSegments: 1 })), [hideMat, curtainMat]);
-  curtain.rotation.x = -Math.PI / 2; mapG.add(curtain);
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform float uA; varying vec2 vU; void main(){ float a = (0.10 + 0.5 * pow(1.0 - vU.y, 3.0)) * uA * (0.75 + 0.25 * sin(vU.x * 6.2831 * 40.0)); gl_FragColor = vec4(vec3(0.373, 0.816, 0.773) * a, 1.0); }` }));
+  const curtain = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.75, 0.32, 1, 48, 1, true)), curtainMat); curtain.geometry.translate(0, 0.5, 0); curtain.position.set(0, 0, 0.15); mapG.add(curtain);
+  const disc = new THREE.Mesh(keep(new THREE.RingGeometry(0.26, 0.36, 48)), keep(new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0.8, side: THREE.DoubleSide })));
+  disc.rotation.x = -Math.PI / 2; disc.position.set(0, 0.008, 0.15); mapG.add(disc);
   const footMat = keep(new THREE.MeshBasicMaterial({ color: TEAL, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   const foot = new THREE.Mesh(keep(new THREE.ShapeGeometry(shape)), footMat); foot.rotation.x = -Math.PI / 2; foot.position.y = 0.004; mapG.add(foot);
   const lineGeo = keep(new THREE.BufferGeometry().setFromPoints(ring.map((p) => new THREE.Vector3(p.x, 0.006, -p.y))));
@@ -270,7 +242,7 @@ export async function create({ canvas, THREE, reduced }) {
     const mat = barShader(b.col), m = new THREE.Mesh(barGeo, mat); m.position.set(mx(b.c.lon), SLAB, -mn(b.c.lat)); m.scale.set(1, 0.0001, 1); slabG.add(m);
     const hm = keep(new THREE.ShaderMaterial({ ...haloMatBase, uniforms: { uC: { value: new THREE.Color(b.col) }, uA: { value: 0 } } }));
     const h = new THREE.Mesh(haloGeo, hm); h.scale.setScalar(1.6); h.rotation.x = -Math.PI / 2; h.position.set(mx(b.c.lon), SLAB + 0.006, -mn(b.c.lat)); slabG.add(h);
-    return { ...b, m, mat, hm, H: b.c.t_max_c * BAR_K };
+    return { ...b, m, mat, h, hm, H: b.c.t_max_c * BAR_K };
   });
   const faroBar = bars[3];
 
@@ -284,7 +256,11 @@ export async function create({ canvas, THREE, reduced }) {
   const padCol = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uA: { value: 0 } },
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: 'uniform float uA; varying vec2 vU; void main(){ float a = pow(1.0 - vU.y, 2.0) * 0.45 * uA * (0.7 + 0.3 * step(0.5, fract(vU.y * 14.0))); gl_FragColor = vec4(vec3(0.62, 0.70, 0.78) * a, 1.0); }' }));
-  const padBeam = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, TOP, 40, 1, true)), padCol); padBeam.position.y = -TOP / 2; padG.add(padBeam);
+  const padBeam = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.95, 40, 1, true)), padCol); padBeam.position.y = -0.95 / 2; padG.add(padBeam);
+
+  const WV = new THREE.Vector3();
+  const wpt = (lx, ly, lz) => { WV.set(lx, ly, lz); slabG.localToWorld(WV); return [WV.x, WV.y, WV.z]; };   // a point on the slab, in the world
+  const barTop = (b, g = 1) => wpt(mx(b.c.lon), SLAB + b.H * g, -mn(b.c.lat));
 
   // ---------- the HUD: every word on a 2D canvas, laid over the 3D in one quad ----------
   const hudCv = document.createElement('canvas'), hud = hudCv.getContext('2d');
@@ -299,6 +275,7 @@ export async function create({ canvas, THREE, reduced }) {
   }
   const tw = (s, size, weight, spacing = 0) => { hud.font = `${weight} ${size}px ${FONT}`; hud.letterSpacing = spacing + 'px'; const w = hud.measureText(s).width; hud.letterSpacing = '0px'; return w; };
   const rrect = (x, y, w, h, r) => { hud.beginPath(); hud.moveTo(x + r, y); hud.arcTo(x + w, y, x + w, y + h, r); hud.arcTo(x + w, y + h, x, y + h, r); hud.arcTo(x, y + h, x, y, r); hud.arcTo(x, y, x + w, y, r); hud.closePath(); };
+  const wrapT = (s, size, weight, maxW) => { const out = []; let line = ''; for (const wd of s.split(' ')) { const t2 = line ? line + ' ' + wd : wd; if (line && tw(t2, size, weight) > maxW) { out.push(line); line = wd; } else line = t2; } out.push(line); return out; };
   const fit = (s, size, weight, maxW, min = 18) => { let z = size; while (z > min && tw(s, z, weight) > maxW) z -= 1; return z; };
 
   function mark(x, y, size) {
@@ -338,7 +315,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   // lower thirds: [in, out, headline, date and source]; each slides in over 0.3 s and out before the next
   const LTS = [
-    [1.2, 3.05, 'Weather: Portugal, the Algarve, London', '29 Nov · IPMA and Open-Meteo, via data.promptugal.news'],
+    [1.2, 3.05, 'Weather: Portugal and London', '29 Nov · IPMA and Open-Meteo, via data.promptugal.news'],
     [3.6, 7.9, 'No IPMA warning above green', SRC_WARN],
     [8.6, 13.9, "Today's highs", SRC_CITY],
     [18.35, 20.15, 'The London check', STALE],
@@ -361,14 +338,16 @@ export async function create({ canvas, THREE, reduced }) {
   }
 
   // a chip that sits on a point of the 3D: the figure on top, the place under it
-  function valueChip(pt, name, value, col, a, P, below = false) {
+  function valueChip(pt, name, value, col, a, P, pos = 'above') {
     if (a <= 0) return;
     const vs = P.valS, ns = P.nameS, vw = tw(value, vs, 800), nw = tw(name, ns, 600), w = Math.max(vw, nw) + 22, h = vs + ns + 16;
-    const x = pt[0] - w / 2, y = below ? pt[1] + 10 : pt[1] - h - 10 + (1 - a) * 8;
+    let x = pt[0] - w / 2, y = pt[1] - h - 10 + (1 - a) * 8;
+    if (pos === 'below') y = pt[1] + 10;
+    if (pos === 'right' || pos === 'left') { x = pos === 'right' ? pt[0] + 16 : pt[0] - w - 16; y = pt[1] - h * 0.35; hud.save(); hud.globalAlpha = a; hud.strokeStyle = col; hud.lineWidth = 2; hud.beginPath(); hud.moveTo(pt[0], pt[1]); hud.lineTo(pos === 'right' ? x : x + w, pt[1]); hud.stroke(); hud.restore(); }
     hud.save(); hud.globalAlpha = a;
     hud.fillStyle = 'rgba(5,10,17,0.82)'; rrect(x, y, w, h, 6); hud.fill(); hud.fillStyle = col; hud.fillRect(x, y + h - 3, w, 3);
-    txt(name, pt[0], y + ns + 4, ns, 600, SOFT, 'center');
-    txt(value, pt[0], y + ns + vs + 6, vs, 800, col === LONDON ? LONDON : INK, 'center');
+    txt(name, x + w / 2, y + ns + 4, ns, 600, SOFT, 'center');
+    txt(value, x + w / 2, y + ns + vs + 6, vs, 800, col === LONDON ? LONDON : INK, 'center');
     hud.restore();
   }
 
@@ -378,7 +357,7 @@ export async function create({ canvas, THREE, reduced }) {
     const R = P.scale, sw = (R.w - 3 * 8) / 4;
     hud.save(); hud.globalAlpha = a;
     hud.fillStyle = 'rgba(5,10,17,0.82)'; rrect(R.x - 14, R.y - P.smallS - 20, R.w + 28, R.h + P.smallS * 2 + 44, 8); hud.fill();
-    txt('IPMA warning level, now', R.x, R.y - 10, P.smallS, 600, SOFT);
+    txt('IPMA warning level, now', R.x, R.y - 10, P.smallS + 2, 700, INK);
     IPMA_LEVELS.forEach(([n, col], i) => {
       const x = R.x + i * (sw + 8), lit = i === 0, kk = outBack(prog(t, T_LEG + 0.2 + i * 0.12, T_LEG + 0.5 + i * 0.12));
       hud.globalAlpha = a * clamp(kk);
@@ -396,17 +375,33 @@ export async function create({ canvas, THREE, reduced }) {
     const g = hud.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.45, Math.max(W, H) * 0.7); g.addColorStop(0, 'rgba(18,38,58,1)'); g.addColorStop(1, 'rgba(11,20,32,1)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
     hud.strokeStyle = 'rgba(95,208,197,0.06)'; hud.lineWidth = 1; for (let x = 0; x < W; x += 40) { hud.beginPath(); hud.moveTo(x + 0.5, 0); hud.lineTo(x + 0.5, H); hud.stroke(); }
     const C = P.cut; hud.save(); hud.globalAlpha = clamp(k * 1.5);
-    hud.fillStyle = AMBER; hud.fillRect(C.x, C.headY - P.cutHead + 2, 6, P.cutHead);
-    txt(head, C.x + 20, C.headY + (1 - k) * 10, P.cutHead, 700, INK);
+    hud.fillStyle = AMBER; hud.fillRect(C.x, C.headY - P.cutHead + 2, 6, P.cutHead * (wrapT(head, P.cutHead, 700, C.w - 24).length * 1.2 - 0.2));
+    wrapT(head, P.cutHead, 700, C.w - 24).forEach((l, i) => txt(l, C.x + 20, C.headY + i * P.cutHead * 1.2 + (1 - k) * 10, P.cutHead, 700, INK));
     txt(src, C.x, C.srcY, P.srcS, 500, SOFT);
+    hud.restore();
+  }
+
+  // the map again, flat, in the cutaway: the motif that returns, with Faro lit
+  function miniMap(t, P, t0, algarveBox) {
+    const M = P.mini; if (!M) return; const a = sstep(prog(t, t0, t0 + 0.4)); if (a <= 0) return;
+    const r = DATA.outline.ring, s = M.h / (mn(42.16) - mn(36.96)), X = (lon) => M.x + (mx(lon) - mx(-9.52)) * s, Y = (lat) => M.y + (mn(42.16) - mn(lat)) * s;
+    hud.save(); hud.globalAlpha = a;
+    hud.beginPath(); r.forEach(([lon, lat], i) => (i ? hud.lineTo(X(lon), Y(lat)) : hud.moveTo(X(lon), Y(lat)))); hud.closePath();
+    hud.fillStyle = 'rgba(95,208,197,0.10)'; hud.fill(); hud.strokeStyle = TEAL; hud.lineWidth = 2; hud.stroke();
+    if (algarveBox) { hud.save(); hud.clip(); hud.fillStyle = 'rgba(255,200,87,0.45)'; hud.fillRect(M.x - 10, Y(37.42), M.h, M.h); hud.restore(); }
+    const fx = X(FARO.lon), fy = Y(FARO.lat), pu = 0.5 + 0.5 * Math.sin((t - t0) * 4);
+    hud.fillStyle = 'rgba(255,200,87,0.35)'; hud.beginPath(); hud.arc(fx, fy, 10 + 5 * pu, 0, Math.PI * 2); hud.fill();
+    hud.fillStyle = AMBER; hud.beginPath(); hud.arc(fx, fy, 6, 0, Math.PI * 2); hud.fill();
+    txt('Faro', fx + 14, fy + 26, P.smallS, 700, AMBER);
     hud.restore();
   }
 
   function algarve(t, W, H, P) {
     const k = sstep(prog(t, T_ALG, T_ALG + 0.35));
-    cutawayFrame(W, H, P, 'Faro, the next three days', `${SRC_CITY} · city forecast for Faro`, k);
-    const C = P.cut, n = 3, gap = P.portrait ? 18 : 28, cw = (C.w - gap * (n - 1)) / n, top = C.chartY, ch = C.chartH;
-    const base = top + ch * 0.66, maxH = ch * 0.48, vmax = 22;
+    cutawayFrame(W, H, P, 'Faro, the next three days: highs and rain chance', `${SRC_CITY} · city forecast for Faro`, k);
+    const C = P.cut, n = 3, gap = P.portrait ? 18 : 24, SW = C.stripW || C.w, cw = (SW - gap * (n - 1)) / n, top = C.chartY, ch = C.chartH;
+    const base = top + ch - P.dayS * 3.2, maxH = base - (top + P.dayS * 2 + 40 + P.bigS + 14), vmax = 21;
+    miniMap(t, P, T_ALG + 0.3, true);
     DAYS.forEach((d, i) => {
       const t0 = T_ALG + 0.45 + i * 0.55, a = sstep(prog(t, t0, t0 + 0.3)); if (a <= 0) return;
       const x = C.x + i * (cw + gap), col = i === 0 ? AMBER : 'rgba(255,200,87,0.78)';
@@ -421,10 +416,9 @@ export async function create({ canvas, THREE, reduced }) {
       hud.fillStyle = 'rgba(255,255,255,0.35)'; hud.fillRect(x + cw / 2 - bw / 2, base - bh, bw, 3);
       hud.fillStyle = 'rgba(244,241,232,0.25)'; hud.fillRect(x + 16, base, cw - 32, 2);
       if (g >= 0.999) txt(`${fmt(d.t_max_c)} °C`, x + cw / 2, base - bh - 12, P.bigS, 800, INK, 'center');
-      txt('high', x + cw / 2, base + P.smallS + 10, P.smallS, 600, SOFT, 'center');
       // rain chance: a drop, filled to the chance, and the number
       const ra = sstep(prog(t, t0 + 0.9, t0 + 1.2)); hud.globalAlpha = a * ra;
-      const dy = base + ch * 0.2, dx = x + cw / 2 - P.dayS * 1.6, r = P.dayS * 0.42;
+      const dy = base + P.dayS * 1.6, dx = x + cw / 2 - P.dayS * 1.6, r = P.dayS * 0.42;
       const drop = () => { hud.beginPath(); hud.moveTo(dx, dy - r * 1.9); hud.bezierCurveTo(dx + r * 0.3, dy - r * 1.1, dx + r, dy - r * 0.6, dx + r, dy); hud.arc(dx, dy, r, 0, Math.PI); hud.bezierCurveTo(dx - r, dy - r * 0.6, dx - r * 0.3, dy - r * 1.1, dx, dy - r * 1.9); hud.closePath(); };
       drop(); hud.strokeStyle = TEAL; hud.lineWidth = 2.5; hud.stroke();
       hud.save(); drop(); hud.clip(); const fh = (r * 2.9) * (d.rain_prob_pct / 100); hud.fillStyle = TEAL; hud.fillRect(dx - r, dy + r - fh, r * 2, fh); hud.restore();
@@ -468,12 +462,15 @@ export async function create({ canvas, THREE, reduced }) {
     const hs = fit('London check: skipped today.', P.verdS, 800, V.w - 40, 26);
     txt('London check: skipped today.', V.x + 22, V.y + 18 + hs, hs, 800, INK);
     txt('No verdict on stale data.', V.x + 22, V.y + 30 + hs + P.dayS, P.dayS, 600, LONDON);
+    hud.fillStyle = 'rgba(159,179,200,0.35)'; hud.fillRect(V.x + 22, V.y + 48 + hs + P.dayS, V.w - 44, 1.5);
+    const rule = 'The rule: skip the check, visibly, when either side is past its stale-after time.';
+    let ry = V.y + 54 + hs + P.dayS + P.smallS; for (const l of wrapT(rule, P.smallS, 500, V.w - 44)) { txt(l, V.x + 22, ry, P.smallS, 500, SOFT); ry += P.smallS * 1.3; }
     hud.restore();
   }
 
   // the check, tried in 3D: a line leaves the top of Faro's bar for London and stops halfway
   function arc(t, W, H, P, o) {
-    const p = MAPPOS[o], f0 = [p[0] + mx(FARO.lon), p[1] + TOP + faroBar.H + 0.02, p[2] - mn(FARO.lat)], f1 = [p[0] + LONDON_AT[0], p[1] + TOP + 0.05, p[2] + LONDON_AT[1]];
+    const p = MAPPOS[o], f0 = barTop(faroBar), f1 = [p[0] + LONDON_AT[0], p[1] + 1.0, p[2] + LONDON_AT[1]];
     const at = (u) => { const q = L3(f0, f1, u); q[1] += Math.sin(Math.PI * u) * 0.75; return project(q, W, H); };
     const g = ease(prog(t, T_ARC[0], T_ARC[1])), stop = 0.5;
     hud.save(); hud.lineCap = 'round';
@@ -492,15 +489,15 @@ export async function create({ canvas, THREE, reduced }) {
   const LAYOUT = {
     land: { portrait: false, m: 40, bugY: 66, bugS: 40, aiS: 20, clockS: 24, clockY: 58, tickH: 50, tickS: 24, crawl: 80, ltBottom: 612, ltS: 36, lt2S: 24,
       valS: 30, nameS: 18, smallS: 18, chipS: 24, dayS: 26, bigS: 44, srcS: 18, cutHead: 32, verdS: 40,
-      scale: { x: 900, y: 150, w: 330, h: 40 },
-      cut: { x: 64, w: 1152, headY: 170, chartY: 206, chartH: 360, srcY: 604 },
-      check: { x: 90, y: 214, w: 560, h: 236, gap: 60 }, verd: { x: 700, y: 262, w: 516, h: 128 },
+      scale: { x: 846, y: 158, w: 380, h: 46 },
+      cut: { x: 64, w: 1152, stripW: 860, headY: 170, chartY: 206, chartH: 360, srcY: 604 }, mini: { x: 1000, y: 214, h: 330 },
+      check: { x: 70, y: 214, w: 560, h: 270, gap: 50 }, verd: { x: 680, y: 228, w: 536, h: 232 },
       cover: { w: 576, headS: 52, y: 150 } },
     port: { portrait: true, m: 32, bugY: 70, bugS: 40, aiS: 20, clockS: 24, clockY: 168, tickH: 64, tickS: 24, crawl: 80, ltBottom: 1100, ltS: 36, lt2S: 22,
       valS: 32, nameS: 20, smallS: 20, chipS: 26, dayS: 28, bigS: 44, srcS: 20, cutHead: 34, verdS: 40,
       scale: { x: 380, y: 262, w: 300, h: 42 },
-      cut: { x: 40, w: 640, headY: 300, chartY: 340, chartH: 560, srcY: 1180 },
-      check: { x: 50, y: 350, w: 620, h: 360, gap: 60 }, verd: { x: 40, y: 860, w: 640, h: 140 },
+      cut: { x: 40, w: 640, headY: 290, chartY: 380, chartH: 510, srcY: 1180 }, mini: { x: 300, y: 905, h: 230 },
+      check: { x: 50, y: 390, w: 620, h: 360, gap: 60 }, verd: { x: 40, y: 860, w: 640, h: 236 },
       cover: { w: 640, headS: 64, y: 300 } },
   };
 
@@ -513,32 +510,65 @@ export async function create({ canvas, THREE, reduced }) {
     txt(COVER[0], W / 2, y, hs, 800, AMBER, 'center', -hs * 0.01); y += hs * 1.1;
     txt(COVER[1], W / 2, y, hs, 800, INK, 'center', -hs * 0.01); y += P.smallS + 16;
     txt(`${SRC_CITY} · ${SRC_LON}, stale`, W / 2, y, P.smallS, 500, SOFT, 'center');
-    const p = MAPPOS[o], top = project([p[0] + mx(FARO.lon), p[1] + TOP + faroBar.H, p[2] - mn(FARO.lat)], W, H);
-    valueChip(top, 'Faro, high today', `${fmt(FARO.t_max_c)} °C`, AMBER, 1, P);
+    const top = project(barTop(faroBar), W, H);
+    valueChip(top, 'Faro, high today', `${fmt(FARO.t_max_c)} °C`, AMBER, 1, P, P.portrait ? 'right' : 'right');
   }
 
   // ---------- the state of the 3D at time t ----------
   function apply3D(t, o, isCover) {
     const p = MAPPOS[o]; mapG.position.set(...p); uMap.value.set(p[0], p[2]);
     const rise = isCover ? 1 : ease(prog(t, T_RISE[0], T_RISE[1])), footA = isCover ? 0.3 : sstep(prog(t, T_FOOT[0], T_FOOT[1]));
-    const y = lerp(-SLAB - 0.02, LIFT, rise); slabG.position.y = y; slabG.visible = rise > 0;
-    curtain.scale.set(1, 1, Math.max(0.0001, y)); curtainMat.uniforms.uA.value = rise > 0 ? (isCover ? 0.7 : 0.7 + 0.8 * Math.sin(Math.PI * prog(t, T_RISE[0], T_RISE[1] + 0.4))) : 0;
+    const y = lerp(-SLAB - 0.02, LIFT, rise); hinge.position.y = y; hinge.rotation.x = TILT * ease(prog(rise, 0.35, 1)); slabG.visible = rise > 0;
+    curtain.scale.set(1, Math.max(0.0001, y + 0.35 * rise), 1); curtainMat.uniforms.uA.value = rise > 0 ? (isCover ? 0.8 : 0.8 + 1.2 * Math.sin(Math.PI * prog(t, T_RISE[0], T_RISE[1] + 0.4))) : 0;
+    mapG.updateMatrixWorld(true);
     footMat.opacity = 0.16 * footA; footLineMat.opacity = 0.9 * footA; uGlow.value = footA;
     for (let i = 0; i < dots.length; i++) {
       const d = dots[i], k = isCover ? 0.5 : outBack(prog(t, T_DOTS + i * 0.07, T_DOTS + 0.3 + i * 0.07));
       const dim = isCover ? 1 : 1 - 0.45 * sstep(prog(t, T_HIGHS, T_HIGHS + 0.5));
-      d.m.scale.setScalar(Math.max(0.0001, k)); d.m.visible = k > 0.001; d.hm.uniforms.uA.value = clamp(k) * 0.9 * dim;
+      const land = T_DOTS + 0.3 + i * 0.07, rp = isCover ? 1 : prog(t, land - 0.1, land + 0.7);   // each lands with a ripple
+      d.m.scale.setScalar(Math.max(0.0001, k)); d.m.visible = k > 0.001;
+      d.h.scale.setScalar(1 + 2.2 * Math.sin(Math.PI * rp)); d.hm.uniforms.uA.value = clamp(k) * 0.9 * dim * (1 - 0.5 * Math.sin(Math.PI * rp));
     }
     for (const b of bars) {
       const g = isCover ? (b === faroBar ? 1 : 0) : outCubic(prog(t, b.t0, b.t0 + GROW));
       b.m.scale.set(1, Math.max(0.0001, b.H * g), 1); b.m.visible = g > 0.001; b.hm.uniforms.uA.value = g;
+      if (b === faroBar) { const pu = isCover ? 0 : Math.sin(Math.PI * prog(t, 11.2, 12.2)); b.h.scale.setScalar(1.6 + 3.0 * pu); b.hm.uniforms.uA.value = g * (1 + 0.6 * pu); }
       const fade = isCover ? 1 : (b === faroBar ? 1 : 1 - 0.6 * sstep(prog(t, T_CHECK, T_CHECK + 0.5)));
       b.mat.uniforms.uA.value = fade;
     }
     uFaro.value = isCover ? 1 : Math.max(sstep(prog(t, faroBar.t0, faroBar.t0 + 0.6)), 0);
     const la = isCover ? 0 : sstep(prog(t, T_CHECK + 0.1, T_CHECK + 0.5));
-    padMat.opacity = 0.55 * la; dashMat.opacity = la; padCol.uniforms.uA.value = la; padG.position.y = TOP * 0.55; padG.visible = la > 0;
+    padMat.opacity = 0.55 * la; dashMat.opacity = la; padCol.uniforms.uA.value = la; padG.position.y = 0.95; padG.visible = la > 0;
   }
+
+  // ---------- Tejo's cues: two directors, since the map stands in a different place in portrait ----------
+  const tracks = {}; for (const [a, b, id, text] of SAY) tracks[id] = mouthCues(text, b - a);
+  const W3 = (o, lx, ly, lz) => { const p = MAPPOS[o]; return [p[0] + lx, p[1] + ly, p[2] + lz]; };
+  const cuesFor = (o) => {
+    apply3D(21, o, false);   // the map as it stands once risen, so he looks and points at the right places
+    const mapC = wpt(0, SLAB, -0.2), faroTop = barTop(faroBar), lonPad = W3(o, LONDON_AT[0], 1.1, LONDON_AT[1]), north = wpt(0.3, SLAB + 0.5, -1.3);
+    return [
+      { t: 0.55, who: 'holo', do: 'materialise', dur: 1.6 },
+      { t: 1.0, who: 'holo', do: 'look', dir: 'camera' },
+      { t: 1.4, who: 'holo', do: 'expression', name: 'smile', dur: 1.2 },
+      ...SAY.map(([a, b, id]) => ({ t: a, who: 'holo', do: 'speak', track: id, dur: b - a })),
+      { t: 2.95, who: 'holo', do: 'lookAt', target: mapC, dur: 2.0 },          // he watches it rise
+      { t: 3.5, who: 'holo', do: 'present', side: 'L', dur: 2.6 },            // and offers it
+      { t: 5.6, who: 'holo', do: 'look', dir: 'camera' },
+      { t: 7.0, who: 'holo', do: 'nod', amount: 0.5 },
+      { t: 8.3, who: 'holo', do: 'lookAt', target: north, dur: 1.6 },
+      { t: 10.2, who: 'holo', do: 'pointAt', side: 'L', target: faroTop, dur: 2.4 },   // Faro lands under his finger
+      { t: 12.4, who: 'holo', do: 'look', dir: 'camera' },
+      { t: 13.0, who: 'holo', do: 'nod', amount: 0.45 },
+      { t: 18.2, who: 'holo', do: 'lookAt', target: lonPad, dur: 1.6 },
+      { t: 19.6, who: 'holo', do: 'look', dir: 'camera' },
+      { t: 20.3, who: 'holo', do: 'openPalms', dur: 1.8 },
+      { t: 22.9, who: 'holo', do: 'nod', amount: 0.6 },
+    ].sort((a, b) => a.t - b.t);
+  };
+  const makeDirector = (o) => new Director({ specs: [spec], moves: data.moves, chars: stage.byId, tracks,
+    chor: { duration: SECONDS, auto: { idle: true, blink: true, fidget: false }, groups: { all: ['holo'] }, beats: [], camera: [], cues: cuesFor(o) } });
+  const directors = { land: makeDirector('land'), port: makeDirector('port') };
 
   const shot = (S, A, B, k) => ({ pos: L3(S[A][0], S[B][0], k), look: L3(S[A][1], S[B][1], k), fov: lerp(S[A][2], S[B][2], k) });
   const camAt = (t, S) => t < 3.0 ? shot(S, 'open0', 'open1', sstep(prog(t, T_COVER, 3.0)))
@@ -576,18 +606,18 @@ export async function create({ canvas, THREE, reduced }) {
         const mp = MAPPOS[o];
         for (const b of bars) {
           const g = outCubic(prog(t, b.t0, b.t0 + GROW)); if (g <= 0) continue;
-          const pt = project([mp[0] + mx(b.c.lon), mp[1] + TOP + b.H * g, mp[2] - mn(b.c.lat)], w, h);
-          valueChip(pt, b.c.name, `${fmt(b.c.t_max_c)} °C`, b.col, sstep(prog(t, b.t0 + GROW - 0.05, b.t0 + GROW + 0.2)), P);
+          const pt = project(barTop(b, g), w, h);
+          valueChip(pt, b.c.name, `${fmt(b.c.t_max_c)} °C`, b.col, sstep(prog(t, b.t0 + GROW - 0.05, b.t0 + GROW + 0.2)), P, { Porto: 'left', Bragança: 'right', Lisboa: 'left', Faro: 'right' }[b.c.name]);
         }
       }
       if (t >= T_CHECK) {
         const mp = MAPPOS[o];
         arc(t, w, h, P, o);
-        const fp = project([mp[0] + mx(FARO.lon), mp[1] + TOP + faroBar.H, mp[2] - mn(FARO.lat)], w, h);
-        valueChip(fp, 'Faro, today', `${fmt(FARO.t_max_c)} °C`, AMBER, 1, P);
-        const lp = project([mp[0] + LONDON_AT[0], mp[1] + TOP * 0.55 - 0.05, mp[2] + LONDON_AT[1]], w, h);
+        const fp = project(barTop(faroBar), w, h);
+        valueChip(fp, 'Faro, today', `${fmt(FARO.t_max_c)} °C`, AMBER, 1, P, 'left');
+        const lp = project([mp[0] + LONDON_AT[0], mp[1] + 0.9, mp[2] + LONDON_AT[1]], w, h);
         const la = sstep(prog(t, T_CHECK + 0.2, T_CHECK + 0.6));
-        valueChip(lp, 'London', 'from yesterday', LONDON, la, P, true);
+        valueChip(lp, 'London', 'from yesterday', LONDON, la, P, 'below');
       }
       lowerThird(t, w, h, P); persistent(w, h, P); ticker(t - T_COVER, w, h, P);
     };
