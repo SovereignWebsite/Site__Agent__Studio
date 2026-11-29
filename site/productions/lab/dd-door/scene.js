@@ -19,13 +19,11 @@ export const meta = {
 export const params = {
   badge: 'TWIN ONLY',
   corner: 'synthetic data',
-  // The door, in spirit (transport.js:5-30), trimmed to fit: at most 6 lines, about 40 characters, 2 lit.
+  // The door, in spirit (transport.js:5-30), trimmed to fit: at most 3 lines in v0.2 (shown only in the close-up), about 40 characters, 2 lit.
   code: [
-    { text: '// transport: every AWS call, one door' },
-    { text: '(url, init) => {' },
-    { text: '  if (twin) return AwsTwin.handle(url, init)', lit: 'twin' },
-    { text: '  return fetch(url, init)', lit: 'live' },
-    { text: '}' },
+    { text: '// transport.js: every AWS call' },
+    { text: 'if (twin) return AwsTwin.handle(url, init)', lit: 'twin' },
+    { text: 'return fetch(url, init)', lit: 'live' },
   ],
   doorLabel: 'transport.js',
   page: 'page',
@@ -33,14 +31,14 @@ export const params = {
   twin: 'twin: synthetic',
   // The ring: live doors are solid amber; the others are read from the twin (beat 3), drawn frosted in the real world.
   services: [
+    { name: 'STS', live: true },
+    { name: 'S3', live: true },
     { name: 'IAM', live: true },
     { name: 'Cost Explorer', live: true },
-    { name: 'Budgets', live: true },
-    { name: 'CloudFormation', live: true },
     { name: 'Route 53', live: false },
     { name: 'CloudTrail', live: false },
   ],
-  target: 0, // the service the envelope visits in both worlds
+  target: 2, // the service the envelope visits in both worlds (must be a live door)
   request: 'GET',
   answer: '200 OK',
   quirks: ['IAM policies URL-encoded', 'S3 paging past 1000 keys'],
@@ -56,7 +54,7 @@ export const params = {
   times: {
     land: 0.8, lit: [1.3, 2.4], pullOut: 5.0, pullDur: 1.4, twinDraw: 6.4,
     live: 7.0, flip: 8.55, twinRun: 8.8, run: 0.75, back: 0.75,
-    quirks: [10.0, 11.3], quirkDur: 1.7,
+    quirks: [10.0, 11.45], quirkDur: 1.45,
     doorIn: 13.0, call: 13.9, hit: 14.55, noLeak: 15.3,
     logIn: 16.6, packs: [17.5, 20.0, 22.4], end: 25,
   },
@@ -71,25 +69,25 @@ const win = (t, a, d) => cubic((t - a) / d);
 const prng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 
 // Layout in world units, y up. Landscape first (wide shot 14 units tall); portrait stacks AWS, page, twin.
-const BOX_W = 10.7, BOX_H = 4.1, COLX = [0.6, 5.7], ROWY = [1.25, 2.2, 3.15];
+const BOX_W = 10.7, BOX_H = 4.1, TWIN_H = 2.6, TDOOR_Y = 1.65, TDOOR_DX = 1.75, COLX = [0.6, 5.7], ROWY = [1.25, 2.2, 3.15];
 const LAYOUT = {
   land: {
-    page: [-7.9, 0, 6.6, 6.4], code: [-7.9, 0.95, 5.9, 3.0], door: [-4.6, 0], sw: [-3.4, 0],
-    real: [5.85, 3.45], twin: [5.85, -2.75], slots: [[-9.5, -1.95], [-6.3, -1.95]],
+    page: [-7.9, 0, 6.6, 6.4], code: [-7.9, 1.0, 5.9, 2.4], door: [-4.6, 0], sw: [-3.4, 0],
+    real: [5.85, 3.5], twin: [5.85, -2.6], slots: [[-9.5, -1.95], [-6.3, -1.95]], chip: [5.85, 0.95, -0.6], twinRight: false,
     slotsTarget: [[0, 2], [0, 1], [0, 0], [1, 2], [1, 1], [1, 0]],
     path: (d) => [[-3.4, 0], [-2.0, 0], [-0.3, d[1]], [d[0] - 0.42, d[1]]],
     guard: [-3.6, 1.35], noLeak: [-3.25, 2.45], unknownDy: 0.55, unknownDx: -0.9,
-    cam: { code: [-7.9, 0.95, 3.75], start: 5.6, wide: [0, 0, 14], door: [-3.7, 0.4, 7], log: [5.85, -2.6, 6.4] },
-    log: { c: [5.85, -2.75], w: BOX_W, h: BOX_H, title: [0.35, 0.42], tabs: [2.35, 0.42], tabSize: 0.27, rows: [0.35, 0.85, 6.0, 3.05, 7], font: 0.25, hist: [6.75, 1.35, 3.6, 1.8], cap: [8.55, 3.62], capSize: 0.3 },
+    cam: { code: [-7.9, 0.85, 3.75], start: 5.6, wide: [0, 0, 14], door: [-3.7, 0.4, 7], log: [5.85, -1.05, 6.4] },
+    log: { c: [5.85, -1.0], w: BOX_W, h: 3.9, title: [0.35, 0.42], tabs: [2.35, 0.42], tabSize: 0.27, rows: [0.35, 0.85, 6.0, 2.87, 7], font: 0.25, hist: [6.75, 1.35, 3.6, 1.65], cap: [8.55, 3.45], capSize: 0.3 },
   },
   port: {
-    page: [-2.05, 0.7, 6.6, 6.4], code: [-2.05, 1.5, 5.7, 3.0], door: [1.25, 0.6], sw: [2.35, 0.6],
-    real: [0, 6.45], twin: [0, -4.95], slots: [[-3.65, -1.55], [-0.45, -1.55]],
+    page: [-2.05, 0.6, 6.6, 5.4], code: [-2.05, 1.25, 5.7, 2.2], door: [1.25, 0.6], sw: [2.35, 0.6],
+    real: [0, 6.4], twin: [0, -4.35], slots: [[-3.65, -1.25], [-0.45, -1.25]], chip: [0, 4.0, 3.8], twinRight: true,
     slotsTarget: [[1, 2], [1, 1], [1, 0], [0, 2], [0, 1], [0, 0]],
-    path: (d, up) => [[2.35, 0.6], [3.4, 0.6], [3.4, up ? 4.3 : -2.5], [d[0], up ? 4.3 : -2.5], [d[0], d[1] + (up ? -0.45 : 0.45)]],
+    path: (d, up) => [[2.35, 0.6], [3.4, 0.6], [3.4, up ? 4.25 : -2.55], [d[0], up ? 4.25 : -2.55], [d[0], d[1] + (up ? -0.45 : 0.45)]],
     guard: [2.0, 2.05], noLeak: [2.0, 3.05], unknownDy: 0.55, unknownDx: -0.25,
-    cam: { code: [-2.05, 1.5, 10.6], start: 15, wide: [0, 0, 21.5], door: [1.2, 0.9, 11.8], log: [0, -3.2, 12.6] },
-    log: { c: [0, -3.3], w: 6.6, h: 8.4, title: [0.35, 0.45], tabs: [0.35, 1.05], tabSize: 0.3, rows: [0.3, 1.5, 6.0, 4.0, 8], font: 0.29, hist: [0.45, 6.1, 5.7, 1.3], cap: [3.3, 7.85], capSize: 0.36 },
+    cam: { code: [-2.05, 1.25, 10.6], start: 15, wide: [0, 0, 21.5], door: [1.2, 0.9, 11.8], log: [0, -1.2, 12.6] },
+    log: { c: [0, -1.05], w: 6.6, h: 7.9, title: [0.35, 0.45], tabs: [0.35, 1.05], tabSize: 0.3, rows: [0.3, 1.5, 6.0, 3.5, 7], font: 0.29, hist: [0.45, 5.65, 5.7, 1.15], cap: [3.3, 7.3], capSize: 0.36 },
   },
 };
 
@@ -155,12 +153,12 @@ export async function create({ canvas, THREE, reduced }) {
         p.rr(0.1, 0.1, w, h, 0.12, { stroke: C.ink, fill: 'rgba(11,20,32,0.55)' });
         p.line([[0.1, 0.85], [w + 0.1, 0.85]], { stroke: 'rgba(244,241,232,0.5)', lw: 0.035 });
         [0.45, 0.75, 1.05].forEach((x) => p.circle(x, 0.47, 0.08, { stroke: 'rgba(244,241,232,0.55)', lw: 0.03 }));
-        p.text(P.page, 1.45, 0.48, { size: 0.42, weight: 600 });
+        p.text(P.page, 1.45, 0.46, { size: 0.5, weight: 600 });
       }, root); o.pageAt = [cx, cy];
     }
     // ---- the code card: five lines, two lit (each lit line tinted in its world's colour, dashed for twin) ----
     {
-      const [cx, cy, w, h] = L.code, lines = P.code.slice(0, 6), lh = h / (lines.length + 1), fs = Math.min(0.205, (w - 0.3) / 44 / 0.6);
+      const [cx, cy, w, h] = L.code, lines = P.code.slice(0, 6), lh = h / (lines.length + 1), fs = Math.min(0.24, (w - 0.3) / 42 / 0.6);
       const draw = (litK) => (p) => {
         p.rr(0.03, 0.03, w - 0.06, h - 0.06, 0.12, { stroke: 'rgba(244,241,232,0.4)', fill: C.navy2, lw: 0.03 });
         lines.forEach((ln, i) => {
@@ -174,6 +172,10 @@ export async function create({ canvas, THREE, reduced }) {
           p.text(ln.text, 0.18, y, { mono: true, size: fs, color: lit ? C.ink : (litK ? 'rgba(244,241,232,0.62)' : 'rgba(244,241,232,0.85)'), weight: lit ? 600 : 400 });
         });
       };
+      o.codeBlank = block(w, h, 120, (p) => { // the wide shot keeps the card but drops the words: code is read only in the close-up
+        p.rr(0.03, 0.03, w - 0.06, h - 0.06, 0.12, { stroke: 'rgba(244,241,232,0.4)', fill: C.navy2, lw: 0.03 });
+        lines.forEach((ln, i) => { const y = lh * (i + 1), col = ln.lit === 'twin' ? C.teal : ln.lit ? C.amber : 'rgba(244,241,232,0.45)'; p.line([[0.3, y], [0.3 + ln.text.length * fs * 0.6, y]], { stroke: col, lw: 0.09, dash: ln.lit === 'twin' ? [0.18, 0.12] : null }); });
+      }, root);
       o.code = block(w, h, 330, draw(false), root); o.codeLit = lines.map((ln, i) => (ln.lit ? block(w, h, 330, (p) => {
         const y = lh * (i + 1), col = ln.lit === 'twin' ? C.teal : C.amber;
         p.rr(0.08, y - lh * 0.42, w - 0.16, lh * 0.84, 0.06, { fill: C.navy2 });
@@ -187,35 +189,37 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- the door on the page edge, and the switch beside it ----
     o.door = block(1.0, 1.6, 160, (p) => { p.rr(0.15, 0.1, 0.7, 1.4, 0.08, { stroke: C.ink, fill: C.navy, lw: 0.05 }); p.circle(0.68, 0.82, 0.05, { fill: C.ink }); }, root);
     o.doorLit = block(1.0, 1.6, 160, (p) => { p.rr(0.15, 0.1, 0.7, 1.4, 0.08, { fill: 'rgba(244,241,232,0.16)', stroke: C.ink, lw: 0.07 }); }, root);
-    o.doorLabel = block(3.2, 0.7, 120, (p, w, h) => p.text(P.doorLabel, w / 2, h / 2, { mono: true, size: 0.4, align: 'center', color: 'rgba(244,241,232,0.85)' }), root);
+    o.doorLabel = block(4.4, 0.8, 120, (p, w, h) => p.text(P.doorLabel, w / 2, h / 2, { mono: true, size: 0.5, align: 'center', color: 'rgba(244,241,232,0.85)' }), root);
     o.pivot = block(0.5, 0.5, 160, (p) => p.circle(0.25, 0.25, 0.14, { stroke: C.ink, fill: C.navy, lw: 0.045 }), root);
     const lever = (col, dash) => block(0.8, 0.16, 200, (p) => { p.line([[0.08, 0.08], [0.64, 0.08]], { stroke: col, lw: 0.07, dash }); p.circle(0.68, 0.08, 0.07, { fill: col }); }, root);
     o.leverUp = lever(C.amber); o.leverDn = lever(C.teal, [0.11, 0.09]);
     // ---- the two worlds: real AWS (ink box, live doors amber solid, others frosted) and the glass twin ----
-    const slotOf = (i, twin) => { const [c, r] = L.slotsTarget[i]; return [COLX[c], ROWY[twin ? 2 - r : r]]; };
-    const world = (twin) => block(BOX_W + 0.2, BOX_H + 0.2, 64, (p) => {
+    const N = Math.min(6, P.services.length);
+    const slotOf = (i) => { const [c, r] = L.slotsTarget[(i - P.target + N) % N]; return [COLX[c], ROWY[r]]; };
+    const tSlot = (i) => { const k = (i - P.target + N) % N; return L.twinRight ? BOX_W - 0.9 - k * TDOOR_DX : 0.9 + k * TDOOR_DX; };
+    o.real = block(BOX_W + 0.2, BOX_H + 0.2, 64, (p) => {
       const ox = 0.1, oy = 0.1;
-      if (twin) {
-        p.rr(ox, oy, BOX_W, BOX_H, 0.14, { fill: 'rgba(95,208,197,0.08)' });
-        p.rr(ox, oy, BOX_W, BOX_H, 0.14, { stroke: C.teal, dash: [0.16, 0.12] });
-        p.line([[ox, oy + 0.72], [ox + BOX_W, oy + 0.72]], { stroke: 'rgba(95,208,197,0.6)', lw: 0.03, dash: [0.16, 0.12] });
-        [0.35, 0.62, 0.89].forEach((x) => p.circle(ox + x, oy + 0.37, 0.07, { stroke: 'rgba(95,208,197,0.7)', lw: 0.028 }));
-        p.text(P.twin, ox + 1.2, oy + 0.38, { size: 0.46, weight: 600, color: C.teal });
-      } else {
-        p.rr(ox, oy, BOX_W, BOX_H, 0.14, { stroke: 'rgba(244,241,232,0.7)', fill: 'rgba(14,30,46,0.97)' });
-        p.text(P.real, ox + 0.35, oy + 0.42, { size: 0.46, weight: 600 });
-      }
-      P.services.slice(0, 6).forEach((s, i) => {
-        const [dx, dy] = slotOf(i, twin), x = ox + dx, y = oy + dy + (twin ? 0.3 : 0.2);
-        if (twin) { p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(95,208,197,0.1)' }); p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { stroke: C.teal, dash: [0.09, 0.07], lw: 0.04 }); }
-        else if (s.live) { p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(255,200,87,0.12)', stroke: C.amber, lw: 0.05 }); }
-        else { p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(244,241,232,0.07)', stroke: 'rgba(244,241,232,0.35)', lw: 0.035 }); for (let j = 0; j < 3; j++) p.line([[x - 0.15 + j * 0.12, y + 0.22], [x + 0.03 + j * 0.12, y - 0.22]], { stroke: 'rgba(244,241,232,0.22)', lw: 0.02 }); }
-        p.text(s.name, x + 0.45, y, { size: 0.46, color: !twin && !s.live ? 'rgba(244,241,232,0.55)' : C.ink });
+      p.rr(ox, oy, BOX_W, BOX_H, 0.14, { stroke: 'rgba(244,241,232,0.7)', fill: 'rgba(14,30,46,0.97)' });
+      p.text(P.real, ox + 0.35, oy + 0.45, { size: 0.6, weight: 600 });
+      P.services.slice(0, N).forEach((s, i) => {
+        const [dx, dy] = slotOf(i), x = ox + dx, y = oy + dy + 0.25;
+        if (s.live) p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(255,200,87,0.12)', stroke: C.amber, lw: 0.05 });
+        else { p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(244,241,232,0.07)', stroke: 'rgba(244,241,232,0.4)', lw: 0.035 }); for (let j = 0; j < 3; j++) p.line([[x - 0.15 + j * 0.12, y + 0.22], [x + 0.03 + j * 0.12, y - 0.22]], { stroke: 'rgba(244,241,232,0.25)', lw: 0.02 }); }
+        p.text(s.name, x + 0.45, y, { size: 0.52, color: s.live ? C.ink : 'rgba(244,241,232,0.72)' });
       });
-   }, root);
-    o.real = world(false); o.twin = world(true);
-    const boxPt = (at, i, twin) => { const [dx, dy] = slotOf(i, twin); return [at[0] - BOX_W / 2 + dx, at[1] + BOX_H / 2 - dy - (twin ? 0.3 : 0.2)]; };
-    o.realDoor = boxPt(L.real, P.target, false); o.twinDoor = boxPt(L.twin, P.target, true);
+    }, root);
+    // the glass twin: the same doors, dashed teal, in a browser window; names are left to the real ring above
+    o.twin = block(BOX_W + 0.2, TWIN_H + 0.2, 64, (p) => {
+      const ox = 0.1, oy = 0.1;
+      p.rr(ox, oy, BOX_W, TWIN_H, 0.14, { fill: 'rgba(95,208,197,0.08)' });
+      p.rr(ox, oy, BOX_W, TWIN_H, 0.14, { stroke: C.teal, dash: [0.16, 0.12] });
+      p.line([[ox, oy + 0.85], [ox + BOX_W, oy + 0.85]], { stroke: 'rgba(95,208,197,0.6)', lw: 0.03, dash: [0.16, 0.12] });
+      [0.35, 0.62, 0.89].forEach((x) => p.circle(ox + x, oy + 0.43, 0.07, { stroke: 'rgba(95,208,197,0.7)', lw: 0.028 }));
+      p.text(P.twin, ox + 1.2, oy + 0.44, { size: 0.6, weight: 600, color: C.teal });
+      for (let i = 0; i < N; i++) { const x = ox + tSlot(i), y = oy + TDOOR_Y; p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { fill: 'rgba(95,208,197,0.1)' }); p.rr(x - 0.25, y - 0.36, 0.5, 0.72, 0.06, { stroke: C.teal, dash: [0.09, 0.07], lw: 0.045 }); }
+    }, root);
+    { const [dx, dy] = slotOf(P.target); o.realDoor = [L.real[0] - BOX_W / 2 + dx, L.real[1] + BOX_H / 2 - dy - 0.25]; }
+    o.twinDoor = [L.twin[0] - BOX_W / 2 + tSlot(P.target), L.twin[1] + TWIN_H / 2 - TDOOR_Y];
     o.realPath = L.path(o.realDoor, true); o.twinPath = L.path(o.twinDoor, false);
     // ---- the two paths from the switch: amber solid to AWS, teal dashed to the twin ----
     const pathMesh = (pts, col, dash) => {
@@ -230,16 +234,16 @@ export async function create({ canvas, THREE, reduced }) {
     const cardDraw = (col, dash) => (p, w, h) => {
       p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.1, { fill: C.navy2 });
       p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.1, { fill: col === C.amber ? 'rgba(255,200,87,0.1)' : 'rgba(95,208,197,0.08)', stroke: col, lw: 0.05, dash });
-      p.text(P.answer, 0.25, 0.45, { mono: true, size: 0.46, weight: 600 });
+      p.text(P.answer, 0.25, 0.45, { mono: true, size: 0.54, weight: 600 });
       [0.86, 1.12].forEach((y, i) => p.line([[0.27, y], [0.27 + (i ? 1.2 : 1.7), y]], { stroke: 'rgba(244,241,232,0.45)', lw: 0.05 }));
     };
     o.cardA = block(2.4, 1.45, 130, cardDraw(C.amber), root); o.cardB = block(2.4, 1.45, 130, cardDraw(C.teal, [0.12, 0.09]), root);
     o.eq = block(0.8, 0.8, 120, (p, w, h) => p.text('=', w / 2, h / 2, { size: 0.8, align: 'center', weight: 600 }), root);
     // ---- quirk chips: copied from AWS (amber solid) into the twin (teal dashed) ----
     o.chips = P.quirks.slice(0, 2).map((q) => {
-      const tmp = texOf(1, 1, 100, () => {}), cw = 0.7 + q.length * 0.6 * 0.44;
+      const tmp = texOf(1, 1, 100, () => {}), cw = 0.8 + q.length * 0.6 * 0.5;
       void tmp;
-      const chip = (col, dash, fill) => block(cw, 0.82, 130, (p, w, h) => { p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.36, { fill: C.navy }); p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.36, { fill, stroke: col, lw: 0.045, dash }); p.text(q, w / 2, h / 2 + 0.02, { mono: true, size: 0.44, align: 'center' }); }, root);
+      const chip = (col, dash, fill) => block(cw, 0.92, 130, (p, w, h) => { p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.4, { fill: C.navy }); p.rr(0.05, 0.05, w - 0.1, h - 0.1, 0.4, { fill, stroke: col, lw: 0.045, dash }); p.text(q, w / 2, h / 2 + 0.02, { mono: true, size: 0.5, align: 'center' }); }, root);
       return { a: chip(C.amber, null, 'rgba(255,200,87,0.12)'), b: chip(C.teal, [0.12, 0.09], 'rgba(95,208,197,0.12)') };
     });
     // ---- the guard: an unknown call, a coral bar, 501 ----
@@ -343,14 +347,16 @@ export async function create({ canvas, THREE, reduced }) {
 
     // page, code, door
     show(o.page, o.pageAt[0], o.pageAt[1], dBase);
-    show(o.code, o.codeAt[0], o.codeAt[1], dCode);
-    o.codeLit.forEach((m, i) => { if (!m) return; const lt = P.code[i].lit === 'twin' ? T.lit[0] : T.lit[1]; show(m, o.codeAt[0], o.codeAt[1], (still ? 1 : win(t, lt, 0.35)) * dCode); });
+    const words = still ? 0 : clamp(f.code * 1.3);
+    show(o.codeBlank, o.codeAt[0], o.codeAt[1], dCode * (1 - words));
+    show(o.code, o.codeAt[0], o.codeAt[1], dCode * words);
+    o.codeLit.forEach((m, i) => { if (!m) return; const lt = P.code[i].lit === 'twin' ? T.lit[0] : T.lit[1]; show(m, o.codeAt[0], o.codeAt[1], (still ? 1 : win(t, lt, 0.35)) * dCode * words); });
     const [dx, dy] = L.door, [sx, sy] = L.sw;
     // which world is selected: up (live) until the flip, then down (twin)
     const flip = still ? 1 : win(t, T.flip, 0.2);
     const passing = still ? 0 : Math.max(clamp(1 - Math.abs(t - (T.live + 0.18)) / 0.18), clamp(1 - Math.abs(t - (T.twinRun + 0.18)) / 0.18), clamp(1 - Math.abs(t - (T.live + T.run + T.back * 0.82)) / 0.15), clamp(1 - Math.abs(t - (T.twinRun + T.run + T.back * 0.82)) / 0.15));
     show(o.door, dx, dy, Math.max(dBase, dDoor)); show(o.doorLit, dx, dy, passing * dBase);
-    show(o.doorLabel, dx, dy - 1.2, Math.max(dBase, dDoor) * 0.9);
+    show(o.doorLabel, dx, dy - 1.25, Math.max(dBase, dDoor) * 0.9);
     show(o.pivot, sx, sy, Math.max(dBase, dDoor));
     const ang = mix(0.75, -0.75, flip);
     for (const [m, op] of [[o.leverUp, 1 - flip], [o.leverDn, flip]]) { show(m, sx + Math.cos(ang) * 0.34, sy + Math.sin(ang) * 0.34, op * Math.max(dBase, dDoor)); m.rotation.z = ang; }
@@ -384,8 +390,8 @@ export async function create({ canvas, THREE, reduced }) {
     // quirk chips: from AWS down into the twin, solid amber turning to teal dashed on the way
     o.chips.forEach((c, i) => {
       const k = still ? -1 : (t - T.quirks[i]) / T.quirkDur;
-      if (k < 0 || k > 1.3) { c.a.visible = c.b.visible = false; return; }
-      const y = mix(L.real[1] - 0.2, L.twin[1] + 0.3, cubic(k / 1.0)), x = L.real[0] + (i ? 0.8 : -0.6), op = clamp(k * 5) * clamp((1.3 - k) * 4), turn = cubic((k - 0.35) / 0.35);
+      if (k < 0 || k > 1.25) { c.a.visible = c.b.visible = false; return; }
+      const y = mix(L.chip[1], L.chip[2], cubic(k)), x = L.chip[0], op = clamp(k * 5) * clamp((1.25 - k) * 4), turn = cubic((k - 0.3) / 0.35);
       show(c.a, x, y, op * (1 - turn)); show(c.b, x, y, op * turn);
     });
 

@@ -30,14 +30,14 @@ export const params = {
   labels: { page: 'one web page', noServer: 'no server', real: 'real AWS', twin: 'twin: synthetic', live: 'LIVE', twinOnly: 'TWIN ONLY', strip: 'twin-only doors: synthetic data', synthetic: 'synthetic data' },
   endCard: { title: 'aws.platform.sovereignweb.site', lines: ['unofficial, not made or endorsed by Amazon Web Services', 'voice made by AI'] },
   slices: [{ beat: 1, from: 0, to: 8 }, { beat: 6, from: 8, to: 16 }, { beat: 7, from: 16, to: 22 }],
-  beat1: { payoff: 2.0, fold: 1.4, serverIn: 3.7, serverOut: 5.5 },
-  beat6: { pullOut: 0.8, keys: 0.95, live: 1.35, step: 0.34, twin: 3.65, pulses: 5.9 },
+  beat1: { payoff: 3.0, fold: 1.4, serverIn: 4.55, serverOut: 5.5, direct: 6.35 },
+  beat6: { pushIn: 0.8, keys: 0.95, live: 1.35, step: 0.34, twin: 3.65, pulses: 5.9 },
   beat7: { unfold: 1.4, card: 2.8 },
 };
 
 const NAVY = '#0b1420', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5';
 const SANS = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', MONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
-const SS = 3, DW = 28, DH = 36; // texture supersampling; a service door, in px of the 720-line frame
+const SS = 3, DW = 26, DH = 31; // texture supersampling; a service door, in px of the 720-line frame
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
 const cubic = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const soft = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -45,14 +45,14 @@ const pop = (x) => { x = clamp(x); return x <= 0 ? 0 : 1 + 0.28 * Math.sin(Math.
 
 // Where things stand, in px of the settled frame (1280x720 or 720x1280), origin at the centre, y up.
 const LAND = (() => {
-  const doors = params.services.map((_, i, a) => { const th = (128 + (104 * i) / (a.length - 1)) * Math.PI / 180; return [1170 + 310 * Math.cos(th) - 640, 360 - (345 - 310 * Math.sin(th))]; });
-  return { portrait: false, win: [-340, 46], wdoor: [-160, 46], wdoorOut: [-146, 46], page: [-340, -94], keys: [[-415, -150], [-265, -150]], keyLabelBelow: true,
-    server: [-10, 46], serverLabel: [-10, -22, 0.5, 0], doors, pillSide: 'left', real: [0, 210], twin: [0, -210], ringS: 0.78, wideZ: 0.7, wideC: [-90, -25], push: 1.32 };
+  const doors = params.services.map((_, i, a) => { const th = (157 + (46 * i) / (a.length - 1)) * Math.PI / 180; return [800 + 500 * Math.cos(th), 40 + 500 * Math.sin(th)]; });
+  return { portrait: false, win: [-340, 40], wdoor: [-160, 40], wdoorOut: [-146, 40], page: [-340, -105], keys: [[-300, -125], [-185, -125]], keyLabelBelow: false,
+    server: [60, 40], serverLabel: [60, -24, 0.5, 0], doors, pillSide: 'left', real: [0, 200], twin: [0, -200], ringS: 0.8, wideZ: 0.68, wideC: [-35, -40], set1: [70, -20], six: [200, 11], z6: 1.2 };
 })();
 const PORT = (() => {
-  const n = params.services.length, doors = params.services.map((_, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2); return [262 - 18 * (1 - u * u) - 360, 640 - (492 + i * 52)]; });
+  const n = params.services.length, doors = params.services.map((_, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2); return [262 - 18 * (1 - u * u) - 360, 640 - (470 + i * 48)]; });
   return { portrait: true, win: [0, 425], wdoor: [-160, 310], wdoorOut: [-160, 292], page: [0, 268], keys: [[70, 246], [200, 246]], keyLabelBelow: false,
-    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-120, 60], push: 1.3 };
+    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-120, 75], set1: [0, 0], six: [0, -40], z6: 1.12 };
 })();
 
 export async function create({ canvas, THREE, reduced }) {
@@ -150,21 +150,21 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the camera and how doubled the world is (1: real ring and twin side by side; 0: one ring)
     let dbl, z, cx, cy;
-    if (slice === 1) { const k = cubic((t - b1.payoff) / b1.fold); dbl = 1 - k; z = mix(L.wideZ * (1 + 0.012 * clamp(t / b1.payoff)), 1 + 0.01 * clamp((t - b1.payoff - b1.fold) / 4), k); cx = mix(L.wideC[0], 0, k); cy = mix(L.wideC[1], 0, k); }
-    else if (slice === 6) { const k = cubic(t6 / b6.pullOut); dbl = 0; z = mix(L.push, 1, k) * (1 + 0.008 * clamp((t6 - 1) / 7)); cx = mix(L.win[0], 0, k); cy = mix(L.win[1], 0, k); }
-    else { const k = cubic(t7 / b7.unfold); dbl = k; z = mix(1, L.wideZ, k) * (1 - 0.01 * clamp((t7 - b7.unfold) / 3)); cx = mix(0, L.wideC[0], k); cy = mix(0, L.wideC[1], k); }
+    if (slice === 1) { const k = cubic((t - b1.payoff) / b1.fold); dbl = 1 - k; z = mix(L.wideZ * (1 + 0.015 * clamp(t / b1.payoff)), 1, k); cx = mix(L.wideC[0], L.set1[0], k); cy = mix(L.wideC[1], L.set1[1], k); }
+    else if (slice === 6) { const k = cubic(t6 / b6.pushIn); dbl = 0; z = mix(1, L.z6, k); cx = mix(L.set1[0], L.six[0], k); cy = mix(L.set1[1], L.six[1], k); }
+    else { const k = cubic(t7 / b7.unfold); dbl = k; z = mix(1, L.wideZ, k) * (1 - 0.01 * clamp((t7 - b7.unfold) / 3)); cx = mix(L.set1[0], L.wideC[0], k); cy = mix(L.set1[1], L.wideC[1], k); }
     const hw = vw / 2 / z, hh = vh / 2 / z; cam.left = cx - hw; cam.right = cx + hw; cam.top = cy + hh; cam.bottom = cy - hh; cam.updateProjectionMatrix();
     bgU.uRes.value.set(w, h); bgU.uCam.value.set(cx, cy); bgU.uZ.value = z; bgU.uPx.value = px;
-    const cs = Math.max(1, 1 / z); // must-read labels never drop under the text floor
+    const cs = Math.max(1, 1 / z), ts = 1 / z; // must-read labels never drop under the text floor
 
     // the page
-    place(win, L.win[0], L.win[1]); place(wdoor, L.wdoor[0], L.wdoor[1]);
+    place(win, L.win[0], L.win[1], 1, slice === 6 ? mix(1, 0.25, cubic(t6 / b6.pushIn)) : 1); place(wdoor, L.wdoor[0], L.wdoor[1]);
     place(pageLbl, L.page[0], L.page[1], cs, slice === 6 ? 0 : 1, L.portrait ? 0.5 : 0.5, 0.5);
     const sIn = soft((t - b1.serverIn) / 0.45), sOut = cubic((t - b1.serverOut) / 0.9), sOp = slice === 1 ? sIn * (1 - sOut) : 0;
     place(server, L.server[0], L.server[1], 1 - 0.12 * sOut, sOp); place(serverLbl, L.serverLabel[0], L.serverLabel[1], 1, sOp, L.serverLabel[2], L.serverLabel[3]);
     const kOp = slice === 6 ? soft((t6 - b6.keys) / 0.4) : 0;
     keys.forEach((k, i) => { const [x, y] = L.keys[i], dy = 8 * (1 - kOp); place(k.icon, x, y + dy, 1, kOp);
-      if (L.keyLabelBelow) place(k.lbl, x, y - 34 + dy, 1, kOp, 0.5, 0); else place(k.lbl, x + 24, y + dy, 1, kOp, 0, 0.5); });
+      if (L.keyLabelBelow) place(k.lbl, x, y - 34 + dy, ts, kOp, 0.5, 0); else place(k.lbl, x + 24, y + dy, ts, kOp, 0, 0.5); });
 
     // the rings
     const n = doors.length, anc = L.doors.reduce((a, d) => [a[0] + d[0] / n, a[1] + d[1] / n], [0, 0]), rs = mix(1, L.ringS, dbl);
@@ -177,8 +177,8 @@ export async function create({ canvas, THREE, reduced }) {
       if (slice === 6) { const s0 = live ? b6.live + d.k * b6.step : b6.twin + d.k * b6.step; lineF = cubic((t6 - s0) / 0.32); st = soft((t6 - s0 - 0.3) / 0.3); pillK = clamp((t6 - s0 - 0.28) / 0.3); }
       place(d.ink, x, y, rs, 1 - st); place(d.open, x, y, rs, live ? st : 0); place(d.frost, x, y, rs, live ? 0 : st);
       place(d.wedge, x - DW / 2 * rs, y, rs * (0.6 + 0.4 * st), live ? st : 0, 1, 0.5);
-      place(d.name, x + (DW / 2 + 8) * rs, y, rs, nameOp, 0, 0.5);
-      const ps = pop(pillK); if (L.pillSide === 'left') place(d.pill, x - DW / 2 - 12, y, ps, pillK > 0 ? 1 : 0, 1, 0.5); else place(d.pill, L.pillX, y, ps, pillK > 0 ? 1 : 0, 0, 0.5);
+      place(d.name, x + (DW / 2 + 8) * rs, y, ts, nameOp, 0, 0.5);
+      const ps = pop(pillK) * ts; if (L.pillSide === 'left') place(d.pill, x - DW / 2 - 12, y, ps, pillK > 0 ? 1 : 0, 1, 0.5); else place(d.pill, L.pillX, y, ps, pillK > 0 ? 1 : 0, 0, 0.5);
       // the line from the page's door to this door, and the calls that run along it
       const ex = x - DW / 2 - 1; let pts;
       if (L.portrait) { pts = [[L.trunkX, y], [ex, y]]; } else pts = [[wo[0], wo[1]], [ex, y]];
@@ -193,9 +193,10 @@ export async function create({ canvas, THREE, reduced }) {
     // the payoff: the page's one door joins both worlds
     const mid = Math.floor((n - 1) / 2), entry = (at) => { if (L.portrait) { const p = at(L.doors[0]); return [p[0], p[1] + DH / 2 * rs + 2]; } const a = at(L.doors[mid]), b = at(L.doors[mid + 1]); return [Math.min(a[0], b[0]) - DW / 2 * rs - 4, (a[1] + b[1]) / 2]; };
     const eR = entry(realAt), eT = entry(twinAt), payF = soft(dbl * 1.25);
-    lay(pathReal, wo[0], wo[1], eR[0], eR[1], 2.4, 1, soft((dbl - 0.15) / 0.5)); lay(pathTwin, wo[0], wo[1], eT[0], eT[1], 2.4, payF, payF);
+    const dF = slice === 1 ? cubic((t - b1.direct) / 0.8) : 0; lay(pathReal, wo[0], wo[1], eR[0], eR[1], 2.4, Math.max(dbl > 0.15 ? 1 : 0, dF), Math.max(soft((dbl - 0.15) / 0.5), dF > 0 ? 0.9 : 0)); lay(pathTwin, wo[0], wo[1], eT[0], eT[1], 2.4, payF, payF);
     const pt = (((t - (slice === 7 ? params.slices[2].from + b7.unfold : 0)) * 0.7) % 1 + 1) % 1, pOp = soft((dbl - 0.6) / 0.3) * soft(pt / 0.1) * (1 - soft((pt - 0.85) / 0.15));
-    place(payDots[0], mix(wo[0], eR[0], pt), mix(wo[1], eR[1], pt), 0.8 / z, pOp); place(payDots[1], mix(wo[0], eT[0], pt), mix(wo[1], eT[1], pt), 0.8 / z, pOp);
+    const dp = clamp((t - b1.direct - 0.8) / 0.75), dOp = slice === 1 && dp > 0 && dp < 1 ? soft(dp / 0.1) * (1 - soft((dp - 0.85) / 0.15)) : 0;
+    place(payDots[0], mix(wo[0], eR[0], dOp > 0 ? dp : pt), mix(wo[1], eR[1], dOp > 0 ? dp : pt), 0.9 / z, Math.max(pOp, dOp)); place(payDots[1], mix(wo[0], eT[0], pt), mix(wo[1], eT[1], pt), 0.8 / z, pOp);
     const lOp = soft((dbl - 0.55) / 0.35);
     if (L.portrait) { const a = realAt(L.doors[0]), b = twinAt(L.doors[0]); place(realLbl, a[0] - 24, a[1], cs, lOp, 1, 0.5); place(twinLbl, b[0] - 8, b[1] + 46, cs, lOp, 0, 0.5); }
     else { place(realLbl, eR[0] - 26 * cs, eR[1] + 12 * cs, cs, lOp, 1, 1); place(twinLbl, eT[0] - 26 * cs, eT[1] - 12 * cs, cs, lOp, 1, 0); }

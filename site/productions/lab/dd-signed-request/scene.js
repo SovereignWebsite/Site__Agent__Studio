@@ -9,7 +9,7 @@ export const meta = {
   id: 'dd-signed-request',
   title: 'The page signs its own calls',
   beat: 'The page signs every AWS call itself with Signature Version 4 in WebCrypto, no SDK and no server in between; where a service answers a browser the call is live, the rest are read from the twin.',
-  seconds: 14,
+  seconds: 18,
   sources: [
     { title: 'AWS Signature Version 4 for API requests', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html' },
     { title: 'Fetch standard: the CORS protocol', url: 'https://fetch.spec.whatwg.org/#http-cors-protocol' },
@@ -24,15 +24,17 @@ export const params = {
   stamps: ['date', 'region', 'service', 'aws4_request'],
   seal: 'Authorization',
   caption: 'Signature Version 4 · WebCrypto · no SDK',
+  credLine: 'came from these credentials · not changed',
   services: [
-    { name: 'Cost Explorer', live: true }, { name: 'Route 53', live: false }, { name: 'Budgets', live: true }, { name: 'Lambda', live: false },
-    { name: 'IAM', live: true }, { name: 'CloudFront', live: false }, { name: 'CloudFormation', live: true }, { name: 'CloudTrail', live: false },
+    { name: 'Cost Explorer', live: true }, { name: 'Route 53', live: false }, { name: 'IAM', live: true },
+    { name: 'CloudTrail', live: false }, { name: 'CloudFormation', live: true },
   ],
   enter: 'Cost Explorer',
   liveLabel: 'LIVE', twinLabel: 'TWIN ONLY', synthetic: 'synthetic data', awsLabel: 'AWS',
   teeth: [0.24, 0.15, 0.28, 0.19], // tooth heights cut by each stamp (a drawing, not a key)
-  times: { zoomIn: 0.2, emerge: [0.45, 1.5], toRow: 1.3, stamp: [2.4, 3.4, 4.4, 5.4], seal: 6.4, out: 7.0, fly: [7.0, 8.4],
-    resolve: 8.9, resolveStep: 0.28, enter: [11.8, 12.6], still: 11.6 },
+  // one stamp a second; caption and credLine are screen lines at the text floor, above the bottom 20%
+  times: { emerge: [-0.4, 1.2], toTrack: 1.0, stamp: [2.4, 3.4, 4.4, 5.4], seal: 6.5, toRow: 7.0, caption: [2.0, 6.9], credLine: [7.4, 10.2],
+    out: 10.4, fly: [10.4, 11.8], resolve: 12.2, resolveStep: 0.35, enter: [15.6, 16.4], still: 15.0 },
 };
 
 const INK = 0xf4f1e8, AMBER = 0xffc857, TEAL = 0x5fd0c5, NAVY = 0x0b1420;
@@ -51,18 +53,19 @@ const add = (a, b) => [a[0] + b[0], a[1] + b[1]], mixP = (a, b, k) => [mix(a[0],
 
 // Where things stand. Landscape: window, stamp row, ring, left to right. Portrait: top to bottom, the stamps in a column.
 // head: a stamp's offset from its station on the track; press: how far it strikes; label: where its name sits.
-const doorSlotsL = (n) => Array.from({ length: n }, (_, i) => { const a = Math.PI - (i / n) * Math.PI * 2; return [5.2 * Math.cos(a), 2.7 * Math.sin(a)]; });
-const doorSlotsP = (n) => { const r = Math.ceil(n / 2), y = (k) => (r - 1) - 2 * k, s = [[-1.85, y(0)]];
-  for (let k = 0; k < r; k++) s.push([1.85, y(k)]); for (let k = r - 1; k >= 1; k--) s.push([-1.85, y(k)]); return s.slice(0, n); };
+const doorSlotsL = (n) => Array.from({ length: n }, (_, i) => { const a = Math.PI - (i / n) * Math.PI * 2; return [4.8 * Math.cos(a), 2.3 * Math.sin(a)]; });
+const doorSlotsP = (n) => { const r = Math.ceil(n / 2), y = (k) => (r - 1) - 2 * k, s = [[-1.9, y(0)]];
+  for (let k = 0; k < r; k++) s.push([1.9, y(k)]); for (let k = r - 1; k >= 1; k--) s.push([-1.9, y(k)]); return s.slice(0, n); };
 const LAYOUT = {
-  L: { win: [-11, 0], from: [-11.6, -0.3], exit: [-6.9, 0], st: (i) => [-5.6 + 3.2 * i + (i >= params.stamps.length ? 0.55 : 0), 0], head: [0, 2.27], press: [0, -0.4], rot: 0,
-    label: [0, 3.55], align: 'center', keyOff: [-0.3, 1.12], caption: [0.8, -1.9], ring: [19, 0], slots: doorSlotsL, outline: () => ellipse(0, 0, 5.2, 2.7),
-    door: [3.2, 1.4], hover: [11.0, 0], edge: [12.2, 0], wedge: { o: [12.2, 0], d: [-1, 0], len: 1.3, w0: 0.55, w1: 0.9 }, bump: [0, 0.55], aws: true,
-    shots: { wide: [5.6, 0.4, 41, 8], leave: [-7.4, 0.3, 9.6, 5.4], row: [1.2, 0.75, 17.1, 6.2], ring: [17.85, 0.1, 16.2, 7.2] } },
-  P: { win: [0, 13], from: [0, 12.6], exit: [0, 9.6], st: (i) => [0, 6.9 - 2.3 * i], head: [2.66, 0], press: [-0.32, 0], rot: -Math.PI / 2,
-    label: [3.7, 0], align: 'left', keyOff: [1.6, 0.3], caption: [2.6, -3.75], ring: [0, -11], slots: doorSlotsP, outline: () => rrect(0, 0, 3.7, 6.0, 0.9),
-    door: [3.2, 1.4], hover: [-1.85, -6.3], edge: [-1.85, -7.3], wedge: { o: [-1.85, -7.3], d: [0, 1], len: 1.3, w0: 1.0, w1: 1.4 }, bump: [-0.45, 0], aws: false,
-    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 10.3, 7.6, 6.4], row: [2.65, 2.0, 8.4, 12.7], ring: [0, -10.2, 7.4, 9.6] } },
+  L: { win: [-11, 0], from: [-9.0, -0.2], exit: [-6.9, 0], st: (i) => [-5.6 + 3.2 * i + (i >= params.stamps.length ? 0.55 : 0), 0], head: [0, 2.27], press: [0, -0.4], rot: 0,
+    label: [0, 3.4], align: 'center', keyOff: [-0.3, 1.12], ring: [21, 0], slots: doorSlotsL, outline: () => ellipse(0, 0, 4.8, 2.3), nameEm: 0.42,
+    door: [3.6, 1.6], hover: [12.95, 0], edge: [14.4, 0], wedge: { o: [14.4, 0], d: [-1, 0], len: 1.3, w0: 0.62, w1: 0.98 }, bump: [0, 0.55], aws: true,
+    track: (x) => [x + 0.3, 1.35, 9.4, 5.0], shots: { wide: [5.6, 0.4, 41, 8], leave: [-7.6, 0.4, 9.6, 5.4], row: [1.2, 1.35, 17.1, 5.0], ring: [19.3, 0, 15.2, 6.4] } },
+  P: { win: [0, 13], from: [0, 11.6], exit: [0, 9.6], st: (i) => [0, 6.9 - 2.3 * i], head: [2.66, 0], press: [-0.32, 0], rot: -Math.PI / 2,
+    label: [3.7, 0], align: 'left', keyOff: [1.6, 0.3], ring: [0, -13], slots: doorSlotsP, outline: () => rrect(0, 0, 3.8, 4.0, 0.9), nameEm: 0.4,
+    door: [3.4, 1.6], hover: [-1.9, -9.3], edge: [-1.9, -10.2], wedge: { o: [-1.9, -10.2], d: [0, 1], len: 1.3, w0: 1.05, w1: 1.45 }, bump: [-0.45, 0], aws: false,
+    track: () => [2.65, 2.35, 8.4, 11.6], // portrait is width-bound: the whole column is already as big as it gets
+    shots: { wide: [0, 0.3, 9, 31.2], leave: [0, 9.9, 8.4, 7.4], row: [2.65, 2.35, 8.4, 11.6], ring: [0, -12.2, 7.8, 7.6] } },
 };
 const FOCUS = { wide: { win: 1, env: 1, row: 1, ring: 1, path: 1 }, leave: { win: 1, env: 1 }, row: { env: 1, row: 1 }, ring: { ring: 1, env: 1, path: 1 } };
 const TAGS = ['win', 'env', 'row', 'ring', 'path'];
@@ -140,18 +143,18 @@ export async function create({ canvas, THREE, reduced }) {
   for (const [y, w] of [[1.2, 3.2], [0.85, 2.0], [-1.2, 2.8], [-1.55, 1.6]]) stroke(gWin, [[-2.6, y], [-2.6 + w, y]], { ...winO, closed: false, a: 0.35 });
 
   // The envelope, with a blank key clipped to it and the seal it will carry.
-  const gEnv = group(); const envO = { tag: 'env', layer: 3 }, EW = 2.4, EH = 1.5;
+  const gEnv = group(); const envO = { tag: 'env', layer: 3 }, EW = 2.6, EH = 1.7;
   fill(gEnv, rrect(0, 0, EW, EH, 0.1), { ...envO, color: NAVY }); stroke(gEnv, rrect(0, 0, EW, EH, 0.1), envO);
-  stroke(gEnv, [[-EW / 2 + 0.07, EH / 2 - 0.04], [0, 0.1], [EW / 2 - 0.07, EH / 2 - 0.04]], { ...envO, closed: false });
-  text(gEnv, P.method, 0.4, 0, -0.43, { ...envO, align: 'center', mono: true, weight: 600 });
+  stroke(gEnv, [[-EW / 2 + 0.07, EH / 2 - 0.04], [0, 0.2], [EW / 2 - 0.07, EH / 2 - 0.04]], { ...envO, closed: false });
+  text(gEnv, P.method, 0.42, 0, -0.5, { ...envO, align: 'center', mono: true, weight: 600 });
   const gKey = group(gEnv); const keyO = { tag: 'env', layer: 3 }, TX = P.teeth.map((_, i, a) => -0.3 + (1.05 / Math.max(1, a.length - 1)) * i);
   const keyParts = [fill(gKey, circle(-0.85, 0, 0.24, 32), { ...keyO, color: NAVY }), stroke(gKey, circle(-0.85, 0, 0.24, 32), keyO), stroke(gKey, circle(-0.85, 0, 0.08, 16), keyO),
     fill(gKey, rrect(0.15, 0, 1.52, 0.18, 0.05), { ...keyO, color: NAVY }), stroke(gKey, rrect(0.15, 0, 1.52, 0.18, 0.05), keyO)];
   const teeth = P.teeth.map((h, i) => { const x = TX[i]; return stroke(gKey, [[x - 0.065, 0.09], [x - 0.065, 0.09 + h], [x + 0.065, 0.09 + h], [x + 0.065, 0.09]], { ...keyO, closed: false }); });
   const cuts = P.teeth.map((h, i) => { const x = TX[i]; return stroke(gKey, [[x - 0.065, 0.09], [x - 0.065, 0.09 + h], [x + 0.065, 0.09 + h], [x + 0.065, 0.09]], { ...keyO, closed: false, color: AMBER, k: 1.6 }); });
   const gSeal = group(gEnv); const sealO = { tag: 'env', layer: 4 };
-  const sealParts = [fill(gSeal, circle(0, 0, 0.27, 36), { ...sealO, color: NAVY }), fill(gSeal, circle(0, 0, 0.27, 36), { ...sealO, color: AMBER, a: 0.14 }), stroke(gSeal, circle(0, 0, 0.27, 36), sealO),
-    stroke(gSeal, [[-0.12, 0.0], [-0.03, -0.1], [0.14, 0.11]], { ...sealO, closed: false, k: 1.3 })];
+  const sealParts = [fill(gSeal, circle(0, 0, 0.38, 40), { ...sealO, color: NAVY }), fill(gSeal, circle(0, 0, 0.38, 40), { ...sealO, color: AMBER, a: 0.14 }), stroke(gSeal, circle(0, 0, 0.38, 40), sealO),
+    stroke(gSeal, [[-0.17, 0.0], [-0.04, -0.14], [0.2, 0.15]], { ...sealO, closed: false, k: 1.5 })];
   const GA = { env: { a: 0 } };
   setG(items.filter((it) => it.tag === 'env'), GA.env);
   const keyG = { a: 1 }, sealG = { a: 0 }; for (const it of [...keyParts, ...teeth, ...cuts]) it.g2 = keyG; for (const it of sealParts) it.g2 = sealG;
@@ -163,13 +166,12 @@ export async function create({ canvas, THREE, reduced }) {
         stroke(g, rrect(0, 0.36, 0.26, 0.3, 0.04), { ...ro, layer: 2 }), fill(g, rrect(0, 0.68, 0.75, 0.34, 0.15), { ...ro, color: NAVY, layer: 2 }), stroke(g, rrect(0, 0.68, 0.75, 0.34, 0.15), { ...ro, layer: 2 })];
       const lp = add(s, Lo.label); return { g, hp, parts, label: text(world, name, 0.4, lp[0], lp[1], { ...ro, align: Lo.align, mono: true }) }; });
     const ss = Lo.st(NS), sh = add(ss, Lo.head), slp = add(ss, Lo.label);
-    const die = stroke(world, circle(sh[0], sh[1], 0.33, 40), { ...ro, a: 0.5 }), sealLabel = text(world, P.seal, 0.4, slp[0], slp[1], { ...ro, align: Lo.align, mono: true });
+    const die = stroke(world, circle(sh[0], sh[1], 0.44, 48), { ...ro, a: 0.5 }), sealLabel = text(world, P.seal, 0.4, slp[0], slp[1], { ...ro, align: Lo.align, mono: true });
     const arrows = []; for (let i = 0; i < NS; i++) { const a = add(Lo.st(i), Lo.head), b = add(Lo.st(i + 1), Lo.head), horiz = o === 'L';
       const gap0 = 0.82, gap1 = i === NS - 1 ? 0.48 : 0.82, d = horiz ? [1, 0] : [0, -1], p0 = [a[0] + d[0] * gap0, a[1] + d[1] * gap0], p1 = [b[0] - d[0] * gap1, b[1] - d[1] * gap1];
       const n = [-d[1], d[0]], hb = [p1[0] - d[0] * 0.16, p1[1] - d[1] * 0.16];
       arrows.push([stroke(world, [p0, p1], { ...ro, closed: false, a: 0.8 }), stroke(world, [[hb[0] + n[0] * 0.12, hb[1] + n[1] * 0.12], p1, [hb[0] - n[0] * 0.12, hb[1] - n[1] * 0.12]], { ...ro, closed: false, a: 0.8 })]); }
-    const caption = text(world, P.caption, 0.38, Lo.caption[0], Lo.caption[1], { ...ro, align: 'center', a: 0 });
-    return { stations, die, sealLabel, sealHead: sh, arrows, caption }; };
+    return { stations, die, sealLabel, sealHead: sh, arrows }; };
   const row = { L: makeRow('L'), P: makeRow('P') };
 
   // The ring of doors, one per layout. Each door starts as a plain outline and resolves to LIVE or TWIN ONLY.
@@ -179,10 +181,10 @@ export async function create({ canvas, THREE, reduced }) {
     const doors = P.services.map((svc, i) => { const slot = (i - enterIdx + n) % n, [x, y] = slots[slot], dg = group(g); dg.position.set(x, y, 0); const col = svc.live ? AMBER : TEAL;
       const base = fill(dg, rrect(0, 0, DW, DH, 0.12), { ...rO, color: NAVY, layer: 1 }), tint = fill(dg, rrect(0, 0, DW, DH, 0.12), { ...rO, color: col, a: 0, layer: 1 });
       const plain = stroke(dg, rrect(0, 0, DW, DH, 0.12), { ...rO, layer: 2, a: 0.5 }), lit = stroke(dg, rrect(0, 0, DW, DH, 0.12), { ...rO, layer: 2, color: col, dash: svc.live ? 0 : 0.2, a: 0 });
-      const name = text(dg, svc.name, 0.36, 0, 0.29, { ...rO, align: 'center', layer: 2 });
-      const word = svc.live ? P.liveLabel : P.twinLabel, pw = textWidth(word, 0.35, { weight: 600 }) + 0.34, pg = group(dg); pg.position.set(0, -0.3, 0);
-      const pill = svc.live ? [fill(pg, rrect(0, 0, pw, 0.48, 0.24), { ...rO, color: AMBER, layer: 2 }), text(pg, word, 0.35, 0, 0, { ...rO, align: 'center', weight: 600, color: '#0b1420', layer: 2 })]
-        : [stroke(pg, rrect(0, 0, pw, 0.48, 0.24), { ...rO, color: TEAL, dash: 0.12, layer: 2 }), text(pg, word, 0.35, 0, 0, { ...rO, align: 'center', weight: 600, color: '#5fd0c5', layer: 2 })];
+      const name = text(dg, svc.name, Lo.nameEm, 0, 0.33, { ...rO, align: 'center', layer: 2 });
+      const word = svc.live ? P.liveLabel : P.twinLabel, pw = textWidth(word, 0.38, { weight: 600 }) + 0.38, pg = group(dg); pg.position.set(0, -0.33, 0);
+      const pill = svc.live ? [fill(pg, rrect(0, 0, pw, 0.52, 0.26), { ...rO, color: AMBER, layer: 2 }), text(pg, word, 0.38, 0, 0, { ...rO, align: 'center', weight: 600, color: '#0b1420', layer: 2 })]
+        : [stroke(pg, rrect(0, 0, pw, 0.52, 0.26), { ...rO, color: TEAL, dash: 0.12, layer: 2 }), text(pg, word, 0.38, 0, 0, { ...rO, align: 'center', weight: 600, color: '#5fd0c5', layer: 2 })];
       const pa = { a: 0 }; setG(pill, pa); return { svc, slot, base, tint, plain, lit, name, pg, pa }; });
     const W = Lo.wedge, px = -W.d[1], py = W.d[0], e0 = W.o, e1 = [W.o[0] + W.d[0] * W.len, W.o[1] + W.d[1] * W.len];
     const wedge = fill(world, [[e0[0] + px * W.w0, e0[1] + py * W.w0], [e1[0] + px * W.w1, e1[1] + py * W.w1], [e1[0] - px * W.w1, e1[1] - py * W.w1], [e0[0] - px * W.w0, e0[1] - py * W.w0]], { ...rO, color: AMBER, a: 0, layer: 0 });
@@ -199,10 +201,11 @@ export async function create({ canvas, THREE, reduced }) {
   // The frame: LIVE badge top left; "synthetic data" top right once frosted doors show. Built in pixels at 720p.
   const gUi = group(ui); const uiO = { tag: 'ui', layer: 9 };
   const bw = textWidth(P.badge, 26, { weight: 600 }) + 34; fill(gUi, rrect(bw / 2, -21, bw, 42, 21), { ...uiO, color: AMBER }); text(gUi, P.badge, 26, bw / 2, -21, { ...uiO, align: 'center', weight: 600, color: '#0b1420' });
+  const gCap = group(ui); const cap = text(gCap, P.caption, 26, 0, 0, { ...uiO, align: 'center', a: 0 }), cred = text(gCap, P.credLine, 26, 0, 0, { ...uiO, align: 'center', a: 0 });
   const gSyn = group(ui); const syn = text(gSyn, P.synthetic, 26, 0, -21, { ...uiO, align: 'right', color: '#5fd0c5', a: 0 });
 
-  const fitPPU = (b, w, h) => Math.min((w * 0.9) / b[2], (h * 0.8) / b[3]);
-  const MOVES = [[T.zoomIn, T.zoomIn + 0.8, 'wide', 'leave', 0], [T.toRow, T.toRow + 0.8, 'leave', 'row', 0], [T.out, T.out + 1.3, 'row', 'ring', 0.32]];
+  const fitPPU = (b, w, h) => Math.min((w * 0.9) / b[2], (h * 0.58) / b[3]);
+  const MOVES = [[T.toTrack, T.toTrack + 0.8, 'leave', 'track', 0], [T.toRow, T.toRow + 0.8, 'track', 'row', 0], [T.out, T.out + 1.3, 'row', 'ring', 0.3]];
   // Where the envelope is: knots it rests at, eased between.
   const knots = (Lo) => { const k = [[T.emerge[1], Lo.exit]]; for (let i = 0; i < NS; i++) k.push([T.stamp[i] - 0.25, Lo.st(i)], [T.stamp[i] + 0.35, Lo.st(i)]); k.push([T.seal - 0.25, Lo.st(NS)]); return k; };
   const KN = { L: knots(LAYOUT.L), P: knots(LAYOUT.P) };
@@ -212,18 +215,20 @@ export async function create({ canvas, THREE, reduced }) {
     const t = reduced ? T.still : t0, o = w >= h ? 'L' : 'P', Lo = LAYOUT[o], R = row[o], G = ring[o];
     if (w !== W || h !== H) { W = w; H = h; renderer.setSize(w, h, false); }
     // Camera: one continuous move at a time, cubic ease; the pull back to the ring dips wider on the way.
-    let from = 'wide', to = 'wide', k = 0, dip = 0; for (const [a, b, f, g, d] of MOVES) { if (t >= a) { from = f; to = g; k = ease(span(t, a, b)); dip = d; } }
-    const A = Lo.shots[from], B = Lo.shots[to], pa = fitPPU(A, w, h), pb = fitPPU(B, w, h), ppu = Math.exp(mix(Math.log(pa), Math.log(pb), k)) * (1 - dip * Math.sin(Math.PI * k));
-    const cx = mix(A[0], B[0], k), cy = mix(A[1], B[1], k) - (0.05 * h) / ppu;
+    let from = 'leave', to = 'leave', k = 0, dip = 0; for (const [a, b, f, g, d] of MOVES) { if (t >= a) { from = f; to = g; k = ease(span(t, a, b)); dip = d; } }
+    // the tracking shot pans at an even pace along the row, from the first stamp to the seal
+    const ax = o === 'L' ? 0 : 1, a0 = Lo.st(0)[ax], a1 = Lo.st(NS)[ax], along = mix(a0, a1, span(t, T.stamp[0] - 0.4, T.seal - 0.2)), shot = (nm) => nm === 'track' ? Lo.track(along) : Lo.shots[nm];
+    const A = shot(from), B = shot(to), pa = fitPPU(A, w, h), pb = fitPPU(B, w, h), ppu = Math.exp(mix(Math.log(pa), Math.log(pb), k)) * (1 - dip * Math.sin(Math.PI * k));
+    const cx = mix(A[0], B[0], k), cy = mix(A[1], B[1], k) - (0.11 * h) / ppu;
     cam.left = -w / 2 / ppu; cam.right = w / 2 / ppu; cam.top = h / 2 / ppu; cam.bottom = -h / 2 / ppu; cam.position.set(cx, cy, 10); cam.updateProjectionMatrix();
     UW.value = (Math.max(1.1, 1.25 * Math.min(w, h) / 720)) / ppu;
     const pWide = fitPPU(Lo.shots.wide, w, h); bgU.uRes.value.set(w, h); bgU.uPPU.value = 1.1 * pWide * Math.pow(ppu / pWide, 0.6); bgU.uC.value.set(cx * 0.6 / 1.1, cy * 0.6 / 1.1);
-    const tagA = { ui: 1 }; for (const tg of TAGS) { const wv = mix(FOCUS[from][tg] || 0, FOCUS[to][tg] || 0, k); tagA[tg] = 0.25 + 0.75 * wv; }
+    const tagA = { ui: 1 }; for (const tg of TAGS) { const wv = mix((FOCUS[from] || FOCUS.row)[tg] || 0, (FOCUS[to] || FOCUS.row)[tg] || 0, k); tagA[tg] = 0.25 + 0.75 * wv; }
     gWin.position.set(...Lo.win, 0);
 
     // The envelope: out of the window, station to station, then the flight and the door.
     let pos = Lo.from, sc = 0.4, ea = 0;
-    if (t < T.emerge[1]) { const ke = ease(span(t, T.emerge[0], T.emerge[1])); pos = mixP(Lo.from, Lo.exit, ke); sc = mix(0.4, 1, ke); ea = clamp(span(t, T.emerge[0], T.emerge[1]) * 3); }
+    if (t < T.emerge[1]) { const ke = ease(span(t, T.emerge[0], T.emerge[1])); pos = mixP(Lo.from, Lo.exit, ke); sc = mix(0.75, 1, ke); ea = 1; }
     else { sc = 1; ea = 1; const K = KN[o]; pos = K[K.length - 1][1]; for (let i = 0; i < K.length - 1; i++) { if (t >= K[i][0] && t < K[i + 1][0]) { pos = mixP(K[i][1], K[i + 1][1], ease(span(t, K[i][0], K[i + 1][0]))); break; } } }
     const kf = ease(span(t, T.fly[0], T.fly[1])), kIn = ease(span(t, T.enter[0], T.enter[1]));
     if (t >= T.fly[0]) { pos = flight(Lo, kf); sc = mix(1, 0.8, kf); }
@@ -241,9 +246,8 @@ export async function create({ canvas, THREE, reduced }) {
       const kA = ease(span(t, f + 0.12, f + 0.55)); for (const a of R.arrows[i]) a.draw(kA); R.arrows[i][0].a = 0.8 * (kA > 0 ? 1 : 0); R.arrows[i][1].a = 0.8 * span(t, f + 0.45, f + 0.55); });
     // The seal drops from its die onto the envelope's flap.
     const kS = span(t, T.seal, T.seal + 0.32), rel = [R.sealHead[0] - Lo.st(NS)[0], R.sealHead[1] - Lo.st(NS)[1]];
-    gSeal.position.set(mix(rel[0], 0, ease(kS)), mix(rel[1], 0.1, ease(kS)), 0); gSeal.scale.setScalar(mix(1.5, 1, outBack(kS))); sealG.a = span(t, T.seal, T.seal + 0.08);
+    gSeal.position.set(mix(rel[0], 0, ease(kS)), mix(rel[1], 0.2, ease(kS)), 0); gSeal.scale.setScalar(mix(1.8, 1, outBack(kS))); sealG.a = span(t, T.seal, T.seal + 0.08);
     R.die.a = 0.5 * (1 - 0.5 * span(t, T.seal, T.seal + 0.2)); R.sealLabel.a = 0.6 + 0.4 * span(t, T.seal + 0.2, T.seal + 0.4);
-    R.caption.a = 0.9 * span(t, 2.0, 2.5) * (1 - span(t, T.out - 0.1, T.out + 0.3));
 
     // The path: drawn behind the envelope as it flies, finished as it goes in.
     for (const oo of ['L', 'P']) { const pp = path[oo]; pp.it.draw(t < T.enter[0] ? pp.split * kf : mix(pp.split, 1, kIn)); pp.it.a = kf > 0 ? 1 : 0; }
@@ -258,6 +262,9 @@ export async function create({ canvas, THREE, reduced }) {
     const s = Math.min(w, h) / 720; uiCam.right = w; uiCam.bottom = -h; uiCam.updateProjectionMatrix();
     gUi.position.set(Math.round(0.05 * w), -Math.round(0.05 * h), 0); gUi.scale.setScalar(s);
     gSyn.position.set(w - Math.round(0.05 * w), -Math.round(0.05 * h), 0); gSyn.scale.setScalar(s);
+    gCap.position.set(w / 2, -Math.round(0.75 * h), 0); gCap.scale.setScalar(s);
+    cap.a = 0.9 * span(t, T.caption[0], T.caption[0] + 0.4) * (1 - span(t, T.caption[1], T.caption[1] + 0.3));
+    cred.a = span(t, T.credLine[0], T.credLine[0] + 0.4) * (1 - span(t, T.credLine[1], T.credLine[1] + 0.3));
     const ft = T.resolve + firstTwin * T.resolveStep; syn.a = span(t, ft + 0.1, ft + 0.4);
 
     for (const it of items) { const op = it.orient && it.orient !== o ? 0 : it.a * (it.g ? it.g.a : 1) * (it.g2 ? it.g2.a : 1) * (tagA[it.tag] ?? 1); it.mesh.visible = op > 0.003; it.set(op); }
