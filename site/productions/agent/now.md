@@ -17,7 +17,9 @@ Read this section first; it corrects the hand-over section further down.
 - Brand mark: Dinis keeps it at the bottom ("I quite like it there"); no player change.
 - ABP film: c.productions-abp (session_01Kw9UwCVPXForMuae9ZF1jp) started by conductor.c at Dinis's word; evidence from c.abp (session_01Kw9UwBbdHhsqenPXQsZ2x5). Plan plans/2026-11-29-abp-film-cell.md, brief abp-film/brief.md.
 - Standing word (Dinis via conductor.c, 29 Nov ~10:35): design.c (session_01Kw9UwDW2Fr5V1kErtGd4Te) is briefed into every film cell; told the showreel, social and ABP cells. No git history cleaning for removed names.
-- Open with Dinis: MISTRAL_API_KEY for voicing the debrief and showreel films; showreel beat 6 (SR-02, SR-16 internal infographics).
+- Voice: Dinis Cruz, in this session, 29 Nov ~11:00 UTC: "C Productions and the film cells may use that Mistral key for narration. Absolutely." MISTRAL_API_KEY, narration only, never printed or logged. Default voice: voxtral-mini-tts-3, voice_3150 (James), speed about 1.3. Not yet in CLAUDE.md (the owner's file). Cells told: debriefs, higgsfield, abp.
+- Open with Dinis: showreel beat 6 (SR-02, SR-16 internal infographics); a second player (player2.js) for new films with design.c's player notes 1 to 4.
+- Social film: cover frame and hook (Dinis -> Claude -> agentic cells -> Buffer -> Instagram, LinkedIn, YouTube) and a detailed article with screenshots, asked of c.productions-social 29 Nov ~10:50.
 - accountant.c: near 02:40 UTC 29 Nov, one line naming session_01Kw9UwBkzcCCBcJRqWNhopA (started 28 Nov 02:39:50 UTC) for its +24 h reading.
 
 

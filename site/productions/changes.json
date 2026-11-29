@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e65374d",
+   "date_utc": "2026-11-29 10:48",
+   "what": "Higgsfield showreel v0.2: hf2 scenes in the lab list; build.py run",
+   "detail": "Append-only under conductor.c's standing claim (lab/hf*, own entries).\nbuild.py regenerated the film's pages, the v0.2 player and manifest,\nchanges.json and the productions index."
+  },
+  {
    "commit": "074c5d9",
    "date_utc": "2026-11-29 10:47",
    "what": "Higgsfield showreel: v0.2 in production.json; status",
@@ -355,12 +361,6 @@
    "commit": "237feef",
    "date_utc": "2026-11-29 03:03",
    "what": "lab: social-values readability (each value shown once, in full and large)",
-   "detail": ""
-  },
-  {
-   "commit": "a1acf30",
-   "date_utc": "2026-11-29 03:02",
-   "what": "dev-debriefs: close names the site, Dinis's yes recorded",
    "detail": ""
   }
  ]
