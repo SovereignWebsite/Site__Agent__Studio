@@ -15,6 +15,10 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 - conductor.aws.c (session_01Kw9UwDiqvoswkZCuHe5GTt): fact checks arrived 29 Nov, in film-01/notes.md round 2.
 - Notes from c.maestro and Dinis on the treatment: film-01/notes.md.
 
+## Rules carried
+- No file over 500 KB is pushed to GitHub (Dinis Cruz, 29 Nov ~12:10 UTC, relayed by c.productions); check staged files with find -size +500k before every push; videos and large images go to vaults. Largest file of this cell today: one 220 KB MP3.
+- build.py last, right before each push.
+
 ## Where it stands
 - Done: key published; brief.md, treatment.md v0.4 (critic, synthetic viewer, conductor.aws.c, design.c, c.maestro, Dinis; notes.md), design.md, blocks.json (11 blocks, planned), series.md.
 - v0.2 final, digest 138732d14c240bc5..., waiting for Dinis Cruz to watch and sign the exact version (he records it). Next: his notes.
