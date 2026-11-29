@@ -52,7 +52,7 @@ const LAND = (() => {
 const PORT = (() => {
   const n = params.services.length, doors = params.services.map((_, i) => { const u = (i - (n - 1) / 2) / ((n - 1) / 2); return [262 - 18 * (1 - u * u) - 360, 640 - (492 + i * 52)]; });
   return { portrait: true, win: [0, 425], wdoor: [-160, 310], wdoorOut: [-160, 292], page: [0, 268], keys: [[70, 246], [200, 246]], keyLabelBelow: false,
-    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-150, -60], push: 1.3 };
+    server: [180, 230], serverLabel: [90, 230, 1, 0.5], doors, trunkX: -160, pillX: 164, pillSide: 'right', real: [-150, -30], twin: [175, -30], ringS: 0.9, wideZ: 0.9, wideC: [-120, 60], push: 1.3 };
 })();
 
 export async function create({ canvas, THREE, reduced }) {
@@ -137,7 +137,7 @@ export async function create({ canvas, THREE, reduced }) {
   // Fixed to the frame: the strip label, "synthetic data", and the end card.
   const stripLbl = card(hud, text(params.labels.strip, { color: TEAL }), 10), synthLbl = card(hud, text(params.labels.synthetic, { color: TEAL }), 10);
   const veil = new THREE.Mesh(quad, keep(new THREE.MeshBasicMaterial({ color: NAVY, transparent: true, depthTest: false, depthWrite: false }))); veil.renderOrder = 20; hud.add(veil);
-  const endFor = (maxW, big) => ({ title: card(hud, text(params.endCard.title, { size: big, weight: 600, align: 'center', maxW }), 21),
+  const endFor = (maxW, big) => ({ title: card(hud, text(params.endCard.title, { size: big, weight: 600, align: 'center' }), 21),
     lines: params.endCard.lines.map((l) => card(hud, text(l, { size: 26, align: 'center', color: 'rgba(244,241,232,0.82)', maxW }), 21)) });
   const endL = endFor(1100, 54), endP = endFor(470, 38);
 
@@ -197,7 +197,7 @@ export async function create({ canvas, THREE, reduced }) {
     const pt = (((t - (slice === 7 ? params.slices[2].from + b7.unfold : 0)) * 0.7) % 1 + 1) % 1, pOp = soft((dbl - 0.6) / 0.3) * soft(pt / 0.1) * (1 - soft((pt - 0.85) / 0.15));
     place(payDots[0], mix(wo[0], eR[0], pt), mix(wo[1], eR[1], pt), 0.8 / z, pOp); place(payDots[1], mix(wo[0], eT[0], pt), mix(wo[1], eT[1], pt), 0.8 / z, pOp);
     const lOp = soft((dbl - 0.55) / 0.35);
-    if (L.portrait) { const a = realAt(L.doors[0]), b = twinAt(L.doors[0]); place(realLbl, a[0] - 10, a[1] + 40 * cs, cs, lOp, 0.5, 1); place(twinLbl, b[0] + 10, b[1] + 40 * cs, cs, lOp, 0.5, 1); }
+    if (L.portrait) { const a = realAt(L.doors[0]), b = twinAt(L.doors[0]); place(realLbl, a[0] - 24, a[1], cs, lOp, 1, 0.5); place(twinLbl, b[0] - 8, b[1] + 46, cs, lOp, 0, 0.5); }
     else { place(realLbl, eR[0] - 26 * cs, eR[1] + 12 * cs, cs, lOp, 1, 1); place(twinLbl, eT[0] - 26 * cs, eT[1] - 12 * cs, cs, lOp, 1, 0); }
 
     // fixed to the frame

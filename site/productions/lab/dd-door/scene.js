@@ -78,18 +78,18 @@ const LAYOUT = {
     real: [5.85, 3.45], twin: [5.85, -2.75], slots: [[-9.5, -1.95], [-6.3, -1.95]],
     slotsTarget: [[0, 2], [0, 1], [0, 0], [1, 2], [1, 1], [1, 0]],
     path: (d) => [[-3.4, 0], [-2.0, 0], [-0.3, d[1]], [d[0] - 0.42, d[1]]],
-    guard: [-3.6, 1.35], noLeak: [-3.25, 2.45], unknownDy: 0.55,
+    guard: [-3.6, 1.35], noLeak: [-3.25, 2.45], unknownDy: 0.55, unknownDx: -0.9,
     cam: { code: [-7.9, 0.95, 3.75], start: 5.6, wide: [0, 0, 14], door: [-3.7, 0.4, 7], log: [5.85, -2.6, 6.4] },
-    log: { c: [5.85, -2.75], w: BOX_W, h: BOX_H, title: [0.35, 0.42], tabs: [2.35, 0.42], tabSize: 0.27, rows: [0.35, 0.85, 6.0, 3.05, 7], font: 0.25, hist: [6.75, 0.95, 3.6, 2.15], cap: [8.55, 3.62], capSize: 0.3 },
+    log: { c: [5.85, -2.75], w: BOX_W, h: BOX_H, title: [0.35, 0.42], tabs: [2.35, 0.42], tabSize: 0.27, rows: [0.35, 0.85, 6.0, 3.05, 7], font: 0.25, hist: [6.75, 1.35, 3.6, 1.8], cap: [8.55, 3.62], capSize: 0.3 },
   },
   port: {
     page: [-2.05, 0.7, 6.6, 6.4], code: [-2.05, 1.5, 5.7, 3.0], door: [1.25, 0.6], sw: [2.35, 0.6],
-    real: [0, 6.75], twin: [0, -4.95], slots: [[-3.65, -1.55], [-0.45, -1.55]],
+    real: [0, 6.45], twin: [0, -4.95], slots: [[-3.65, -1.55], [-0.45, -1.55]],
     slotsTarget: [[1, 2], [1, 1], [1, 0], [0, 2], [0, 1], [0, 0]],
     path: (d, up) => [[2.35, 0.6], [3.4, 0.6], [3.4, up ? 4.3 : -2.5], [d[0], up ? 4.3 : -2.5], [d[0], d[1] + (up ? -0.45 : 0.45)]],
-    guard: [2.4, 2.05], noLeak: [2.4, 3.05], unknownDy: 0.55,
-    cam: { code: [-2.05, 1.5, 10.6], start: 15, wide: [0, 0, 21.5], door: [1.7, 0.9, 11.2], log: [0, -3.2, 12.6] },
-    log: { c: [0, -3.3], w: 6.6, h: 8.4, title: [0.35, 0.45], tabs: [0.35, 1.05], tabSize: 0.3, rows: [0.3, 1.5, 6.0, 4.0, 8], font: 0.29, hist: [0.45, 5.7, 5.7, 1.6], cap: [3.3, 7.85], capSize: 0.36 },
+    guard: [2.0, 2.05], noLeak: [2.0, 3.05], unknownDy: 0.55, unknownDx: -0.25,
+    cam: { code: [-2.05, 1.5, 10.6], start: 15, wide: [0, 0, 21.5], door: [1.2, 0.9, 11.8], log: [0, -3.2, 12.6] },
+    log: { c: [0, -3.3], w: 6.6, h: 8.4, title: [0.35, 0.45], tabs: [0.35, 1.05], tabSize: 0.3, rows: [0.3, 1.5, 6.0, 4.0, 8], font: 0.29, hist: [0.45, 6.1, 5.7, 1.3], cap: [3.3, 7.85], capSize: 0.36 },
   },
 };
 
@@ -202,7 +202,7 @@ export async function create({ canvas, THREE, reduced }) {
         [0.35, 0.62, 0.89].forEach((x) => p.circle(ox + x, oy + 0.37, 0.07, { stroke: 'rgba(95,208,197,0.7)', lw: 0.028 }));
         p.text(P.twin, ox + 1.2, oy + 0.38, { size: 0.46, weight: 600, color: C.teal });
       } else {
-        p.rr(ox, oy, BOX_W, BOX_H, 0.14, { stroke: 'rgba(244,241,232,0.7)', fill: 'rgba(11,20,32,0.4)' });
+        p.rr(ox, oy, BOX_W, BOX_H, 0.14, { stroke: 'rgba(244,241,232,0.7)', fill: 'rgba(14,30,46,0.97)' });
         p.text(P.real, ox + 0.35, oy + 0.42, { size: 0.46, weight: 600 });
       }
       P.services.slice(0, 6).forEach((s, i) => {
@@ -257,7 +257,7 @@ export async function create({ canvas, THREE, reduced }) {
       p.rr(0.1, 0.1, G.w, G.h, 0.14, { fill: 'rgba(95,208,197,0.08)', stroke: C.teal, dash: [0.16, 0.12] });
       p.text(P.log, 0.1 + G.title[0], 0.1 + G.title[1], { size: G.tabSize + 0.04, weight: 600, color: C.teal });
       const [hx, hy, hw, hh] = G.hist; p.line([[0.1 + hx, 0.1 + hy + hh], [0.1 + hx + hw, 0.1 + hy + hh]], { stroke: 'rgba(244,241,232,0.5)', lw: 0.03 });
-      p.text('visitors', 0.1 + hx, 0.1 + hy - 0.2, { size: G.tabSize * 0.95, color: 'rgba(244,241,232,0.7)' });
+      p.text('visitors', 0.1 + hx, 0.1 + hy - 0.28, { size: G.tabSize * 0.95, color: 'rgba(244,241,232,0.7)' });
     }, root);
     o.tabs = []; {
       let tx = G.tabs[0];
@@ -274,14 +274,14 @@ export async function create({ canvas, THREE, reduced }) {
       const t0 = T.packs[pi], t1 = pi + 1 < P.packs.length ? T.packs[pi + 1] : T.end + 1;
       let k = 0;
       for (let t = t0 + 0.15; t < t1 - 0.04; t += pk.every, k++) {
-        const jt = pi === 1 ? 0 : (rnd() - 0.5) * pk.every * 0.5, path = pk.paths[Math.floor(rnd() * pk.paths.length)], attack = pi === 1;
+        const jt = 0, path = pk.paths[Math.floor(rnd() * pk.paths.length)], attack = pi === 1;
         const tex = texOf(rw, rowH, 150, (p, w, h) => {
           const f = G.font;
           p.text(pk.label, 0.05, h / 2, { mono: true, size: f, color: attack ? C.ink : 'rgba(244,241,232,0.6)', weight: attack ? 600 : 400 });
           const bx = 0.05 + 6 * f * 0.6; p.hatch(bx, h / 2 - f * 0.32, 1.1, f * 0.62);
           p.text(path, bx + 1.3, h / 2, { mono: true, size: f, color: attack ? C.ink : 'rgba(244,241,232,0.85)' });
         });
-        if (t + jt <= T.end + 0.5) o.rows.push({ t: t + jt, attack, mesh: plane(tex, rw, rowH, root) });
+        if (t + jt <= T.end + 0.5) o.rows.push({ t: t + jt, slide: Math.min(0.12, pk.every * 0.85), attack, mesh: plane(tex, rw, rowH, root) });
       }
     });
     o.rows.sort((a, b) => a.t - b.t); o.rowX = rx + rw / 2; o.rowY0 = ry; o.rowN = rn;
@@ -295,7 +295,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
     // order: things drawn later sit on top
     for (const m of [o.realLine, o.twinLine]) m.renderOrder = -5;
-    for (const m of [o.real, o.twin]) m.renderOrder = -4;
+    o.twin.renderOrder = -4; o.real.renderOrder = -3;
     o.env.renderOrder = 500; o.uEnv.renderOrder = 501; o.uTag.renderOrder = 502; o.bar.renderOrder = 503; o.cross.renderOrder = 504; o.guardLabel.renderOrder = 505; o.noLeak.renderOrder = 506;
     o.chips.forEach((c, i) => { c.a.renderOrder = 520 + i * 2; c.b.renderOrder = 521 + i * 2; });
     o.logPanel.renderOrder = 600; o.tabs.forEach((tb, i) => { tb.off.renderOrder = 601 + i; tb.on.renderOrder = 611 + i; }); o.caps.forEach((c, i) => { c.renderOrder = 620 + i; });
@@ -397,7 +397,7 @@ export async function create({ canvas, THREE, reduced }) {
       else ux = dx - 0.55 - 0.7 * cubic(hitK / 0.35) + Math.sin(hitK * 40) * 0.06 * Math.exp(-hitK * 8);
     }
     const uOp = ux === null ? 0 : clamp(ku * 5) * (1 - win(t, T.logIn - 0.4, 0.4));
-    if (ux !== null) { show(o.uEnv, ux, dy, uOp * mix(1, 0.55, clamp(hitK * 3))); show(o.uTag, ux, dy + L.unknownDy, uOp); } else { o.uEnv.visible = o.uTag.visible = false; }
+    if (ux !== null) { show(o.uEnv, ux, dy, uOp * mix(1, 0.55, clamp(hitK * 3))); show(o.uTag, ux + L.unknownDx, dy + L.unknownDy, uOp); } else { o.uEnv.visible = o.uTag.visible = false; }
     const guardOp = (still ? 1 : win(t, T.hit - 0.12, 0.12)) * (1 - win(t, T.logIn + 0.2, 0.5));
     show(o.bar, dx + 0.02, dy, guardOp, still ? 1 : mix(1.25, 1, win(t, T.hit - 0.12, 0.25)));
     show(o.cross, ux === null ? dx - 0.9 : ux, dy, still ? 0 : win(t, T.hit + 0.25, 0.2) * uOp);
@@ -411,8 +411,8 @@ export async function create({ canvas, THREE, reduced }) {
     const packK = (i) => (t >= T.packs[i] ? win(t, T.packs[i], 0.25) : 0) * (i + 1 < P.packs.length ? 1 - win(t, T.packs[i + 1], 0.25) : 1);
     o.tabs.forEach((tb, i) => { const on = packK(i); show(tb.off, ...tb.at, logOp * (1 - on)); show(tb.on, ...tb.at, logOp * on); });
     o.caps.forEach((c, i) => show(c, ...o.lp(G.cap[0], G.cap[1]), logOp * packK(i)));
-    const [rx, ry] = G.rows, slide = 0.12;
-    const arrivals = o.rows.map((r) => (still ? 0 : cubic((t - r.t) / slide)));
+    const ry = G.rows[1];
+    const arrivals = o.rows.map((r) => (still ? 0 : cubic((t - r.t) / r.slide)));
     let above = 0; // rows pushed up by everything that arrived after them
     for (let i = o.rows.length - 1; i >= 0; i--) {
       const r = o.rows[i], a = arrivals[i];
