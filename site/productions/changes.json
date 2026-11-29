@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "400b6fb",
+   "date_utc": "2026-11-29 02:21",
+   "what": "lab: social-values, the four Agile values acted out by the cell",
+   "detail": "Built by a scene-smith sub-agent of c.productions-social; three rounds."
+  },
+  {
    "commit": "17c5ed2",
    "date_utc": "2026-11-29 02:19",
    "what": "lab: social-lanes, agents in lanes drawn from the agent behaviour policy",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 18:22",
    "what": "Record and send: also send a recording saved earlier",
    "detail": "On his iPad the first recording showed no send box, likely because the browser still held the previous player for\nup to ten minutes. Under the player there is now 'Or send a recording you saved', which opens the same send box for\na file picked from the device."
-  },
-  {
-   "commit": "536ad52",
-   "date_utc": "2026-11-28 18:08",
-   "what": "Record and send: record a film in your own browser and send it with SG/Send",
-   "detail": "Dinis Cruz, 28 Nov 2026: render on his iPad rather than here, because recording is the hand-over and the decision\nmoment, and send the file with SG/Send. On every version page the capture button is now Record and send: the\nplayer records the film in real time in the browser, shows it, then offers to send it. The sender types their own\nSG/Send access token (kept only in the tab's memory, sent only to SG/Send, never saved or sent to this site); the\nfile is encrypted in the browser and the sender gets a short code to give to c.productions. assets/sgsend.js is\naccount F's uploader, credited. _build/fetch_transfer.py fetches and decrypts a transfer from its code and prints\nonly name, size, length and SHA-256. Tested: a 300 kB file sent from the version page and fetched back, hashes equal.\nplayer.js changed: self-check reviews re-signed."
   }
  ]
 }
