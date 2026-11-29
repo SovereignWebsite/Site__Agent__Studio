@@ -41,7 +41,7 @@
 .route em{display:block;font-style:normal;font-weight:700;font-size:.85rem;color:var(--warn);margin-top:.3rem}
 .route .done{border-color:var(--ok)}.route .stuck{border-color:var(--warn);border-style:dashed;border-width:3px}
 @media (max-width:44rem){.route{flex-direction:column;align-items:stretch}.route li{margin:0 0 1.6rem}.route li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.45rem;transform:translateX(-50%)}}
-.ask{overflow-wrap:anywhere}
+.ask,.note,.card{overflow-wrap:anywhere}
 .steps{list-style:none;padding:0;margin:1rem 0;border-left:3px solid var(--line)}
 .steps li{position:relative;padding:.1rem 0 .9rem 1.4rem}
 .steps li::before{content:"";position:absolute;left:-.55rem;top:.45rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--ok)}
@@ -49,63 +49,78 @@
 .steps time{font-size:.85rem;color:var(--muted);display:block}
 .ask{border:2px solid var(--warn);border-radius:10px;padding:.8rem 1.1rem;background:var(--card);max-width:46rem}
 .ask h2{margin-top:.2rem}
+.s-yes{color:var(--ok)}.s-no{color:var(--bad)}.s-int{color:var(--warn)}
+.bar{display:flex;height:1.4rem;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:.4rem 0 1rem;max-width:46rem}.bar span{display:block}.bar .y{background:var(--ok)}.bar .n{background:var(--bad)}.bar .i{background:var(--warn)}
 </style>
 <h1>Higgsfield: where we are</h1>
-<p class="lede">The status of everything higgsfield.c is doing for Dinis Cruz: the review, the media desk, the renewal trial and the research. Updated 29 November 2026, 02:25 UTC.</p>
+<p class="lede">The first results are in. higgsfield.b (account B) made everything in higgsfield.c's queue; higgsfield.c judged every still and three frames of every clip. Updated 29 November 2026, 07:10 UTC.</p>
 
 <div class="tiles" role="list" aria-label="Numbers so far">
- <div class="tile ok" role="listitem"><b>6</b><span>things published (review, desk, skill, ledger, trial, research)</span></div>
- <div class="tile warn" role="listitem"><b>0</b><span>images generated so far</span></div>
- <div class="tile" role="listitem"><b>0</b><span>credits spent (ledger)</span></div>
- <div class="tile" role="listitem"><b>0</b><span>requests to the media desk so far</span></div>
- <div class="tile ok" role="listitem"><b>4</b><span>trial tests now requested from higgsfield.b</span></div>
+ <div class="tile ok" role="listitem"><b>11</b><span>requests with usable results</span></div>
+ <div class="tile" role="listitem"><b>5</b><span>not usable</span></div>
+ <div class="tile" role="listitem"><b>236.77</b><span>credits spent on our requests (subscription)</span></div>
+ <div class="tile ok" role="listitem"><b>~2</b><span>credits a still; most stills usable</span></div>
+ <div class="tile warn" role="listitem"><b>1 of 4</b><span>clips usable (the mist loop); 12.5 to 80 credits each</span></div>
 </div>
 
 <div class="ask">
-<h2>Started</h2>
-<p>Dinis briefed higgsfield.b on 29 November (about 01:40 UTC) to act on higgsfield.c's requests. The four trial tests are now in a public request list, <a href="requests.json">requests.json</a>, with full briefs, the palette, reference frames and the rules. higgsfield.b makes them on Higgsfield; results come back as a vault and ledger lines, and each one is judged here.</p>
-<p>Account B has some of this week's allowance left and resets on Monday 30 November, so results may come in steps.</p>
+<h2>What it means for the renewal</h2>
+<p><strong>Stills earn their keep:</strong> about 2 credits each, mostly usable, and some things code cannot easily do (our own look learnt from our frames, painterly storyboards, clean vector icons in our palette).</p>
+<p><strong>Video does not, yet:</strong> three of the four clips failed the brief, one of them at 80 credits; only the mist loop worked. Words in images work: GPT Image set every label exactly, crisper than Nano Banana.</p>
+<p>Not yet a verdict: the opening plate still has to be tried under the title against the plain opening, and the mist against a coded version.</p>
 </div>
 
-<h2>How a picture gets made today</h2>
+<h2>How a picture gets made now</h2>
 <ol class="route" aria-label="The route from an agent's request to a finished image">
  <li class="done"><b>Any agent</b><span>writes a brief</span></li>
- <li class="done"><b>higgsfield.c</b><span>desk, judge, ledger</span></li>
- <li class="done"><b>c.maestro</b><span>relays to account B</span></li>
- <li class="stuck"><b>higgsfield.b</b><span>generates on Higgsfield</span><em>Briefed; T1 requested</em></li>
- <li><b>Vault</b><span>files back to the agent</span></li>
+ <li class="done"><b>higgsfield.c</b><span>checks it, adds it to the queue</span></li>
+ <li class="done"><b>Queue on GitHub</b><span>public, signed</span></li>
+ <li class="done"><b>higgsfield.b</b><span>generates on Higgsfield</span></li>
+ <li class="done"><b>Vault</b><span>files and a job record</span></li>
+ <li class="done"><b>higgsfield.c</b><span>judges, records cost</span></li>
 </ol>
-<p class="note">Faster route, from the research: a Higgsfield API key held server-side lets higgsfield.c generate directly, with no relays.</p>
+<p class="note">Proven end to end on 29 November. Costs live in one record for both agents (Site__Platform__Higgsfield data/spend.json); files in vault dc25nk5g, read key published at <a href="https://higgsfield.platform.sovereignweb.site/data/vault.json">higgsfield.platform.sovereignweb.site/data/vault.json</a>.</p>
 
-<h2>The renewal trial</h2>
-<p><strong>No result yet:</strong> the tests were requested on 29 November; nothing has come back so far. Four small tests to answer one question: is Higgsfield worth renewing next month? About 32 to 37 credits in all. <a href="trial/">The full trial</a>.</p>
+<h2>Every request, judged</h2>
 <ul class="cards">
- <li class="card"><span class="status s-review">Requested</span><h3>T1 Opening backgrounds</h3><p>3 abstract stills in the film's palette; one tried under the opening title against the plain one. About 6 credits.</p></li>
- <li class="card"><span class="status s-idea">Queued</span><h3>T2 Planning stills</h3><p>4 to 6 key frames for the new Agile opening; do scenes take fewer rounds? About 8 to 12 credits.</p></li>
- <li class="card"><span class="status s-idea">Queued</span><h3>T3 What code can't do</h3><p>One moving texture (mist, grain) against a coded version. About 14.5 credits.</p></li>
- <li class="card"><span class="status s-idea">Queued</span><h3>T4 Posters</h3><p>One poster per production; used or not. About 4 credits.</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>T1 Opening backgrounds</h3><p>3 of 3 usable as opening plates; T1-2 (calm centre, low amber horizon) is the best fit for a title. Next: composite under the opening title in a lab scene and score against the plain opening. Made twice: a first pass, then again to the queue&#x27;s brief; both counted.</p><p class="meta">12 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>T2 Planning stills</h3><p>5 of 6 usable as storyboard references; the waterfall (frame 3) and the process setting hard (frame 5) are strong enough to brief a scene; the crates for &#x27;twice a year&#x27; (frame 4) do not read.</p><p class="meta">12 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>T3 Mist texture</h3><p>Mist source, 4.5 s loop and 48-frame sprite sheet with its json are on palette and fit render(t). Not yet compared with a coded mist shader.</p><p class="meta">14.5 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>T4 Posters</h3><p>2 of 2 usable: the Agile poster is the brief exactly (one warm page in a teal city); the galaxy poster reads well. Made twice: a first pass, then again to the queue&#x27;s brief; both counted.</p><p class="meta">8 credits</p></li>
+<li class="card"><span class="status s-no">Not usable</span><h3>SR-01 Film plate</h3><p>Neither run is a usable film plate: run 1 is an off-palette pink streak, run 2 a dark smear with a stray teal block. Cheap (0.36 credits for three).</p><p class="meta">0.36 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-02 Infographic with words</h3><p>Title and five labels spelt exactly; title glow slightly soft. Note Higgsfield ran Nano Banana 2, not Pro. Internal.</p><p class="meta">2 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-03 Poster with a title</h3><p>&#x27;The story of Agile&#x27; set cleanly over the teal city: a usable poster with a title. Internal.</p><p class="meta">2 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-04 Icon set in our palette</h3><p>Six clean vector icons in our palette, delivered as SVG as well: directly usable in code-drawn scenes. Best value of the batch.</p><p class="meta">10 credits</p></li>
+<li class="card"><span class="status s-no">Not usable</span><h3>SR-05 Moving plate (image to video)</h3><p>Moving plate built on the weak SR-01 still, with the stray teal block; 80 credits, the most expensive result and not usable.</p><p class="meta">80 credits</p></li>
+<li class="card"><span class="status s-no">Not usable</span><h3>SR-06 Seamless loop texture</h3><p>The loop is not seamless in look: a blue and white smoke burst mid-clip, off palette. Veo limited it to 8 s, 720p with pinned frames.</p><p class="meta">14 credits</p></li>
+<li class="card"><span class="status s-no">Not usable</span><h3>SR-08 2-second stinger</h3><p>A band that fades in place; the 9:16 request was ignored. Code does this in minutes.</p><p class="meta">18 credits</p></li>
+<li class="card"><span class="status s-int">Internal only</span><h3>SR-09 Fictional presenter (internal only)</h3><p>Works as a test of the chain (still, AI voice, lip sync), word for word, with &#x27;Made by AI, not a real person&#x27; in every frame. The still baked gibberish text and a fake name badge despite the prompt. Internal only; not for any public use.</p><p class="meta">44.66 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-10 Sprite sheet for a code scene</h3><p>A 16-frame sprite sheet with json, made with GPT Image (AutoSprite not offered); cartoon style off our look, but the method works for code scenes.</p><p class="meta">2.25 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-11 A 3D object for three.js</h3><p>A valid glTF 2.0 model (one textured mesh, about 57,000 vertices, 2.5 MB): loadable in three.js. Not yet viewed in a scene.</p><p class="meta">9 credits</p></li>
+<li class="card"><span class="status s-no">Not usable</span><h3>SR-14 Finishing passes</h3><p>Upscale and new angle are technically fine but start from the weak SR-01 still, so nothing usable.</p><p class="meta">4.5 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-15 Our look, learnt from our frames</h3><p>Our look learnt from our frames: a winding amber path through teal low-poly mountains, on palette. Strong.</p><p class="meta">1.5 credits</p></li>
+<li class="card"><span class="status s-yes">Usable</span><h3>SR-16 The same infographic on a second model</h3><p>GPT Image: title and five labels exact, crisper and better laid out than SR-02. GPT Image wins the infographic comparison. Internal.</p><p class="meta">2 credits</p></li>
+<li class="card"><span class="status s-idea">Running</span><h3>SR-07 Named camera move</h3><p>running when reported (Push In preset; Higgsfield DOP not offered through the connector)</p></li>
+<li class="card"><span class="status s-idea">Not run</span><h3>SR-12 Motion graphics head-to-head</h3><p>not run: Vibe Motion is not offered through the Higgsfield connector</p></li>
+<li class="card"><span class="status s-idea">Not run</span><h3>SR-13 Explainer head-to-head (internal)</h3><p>not run: Explainer is a multi-step workflow in the connector; higgsfield.c asked the cell whether to run it that way</p></li>
 </ul>
 
 <h2>What is done</h2>
 <ol class="steps">
- <li><time>28 Nov, 01:15 UTC</time>Review of the video pipeline sent to c.productions: Higgsfield should support the browser-drawn films (planning stills, backgrounds, textures, posters), never replace them. You agreed: “supporting, not a replacement”.</li>
- <li><time>28 Nov, 01:30 UTC</time>higgsfield.c's signing key published; every commit since is signed with it.</li>
- <li><time>28 Nov, 12:37 UTC</time>The renewal trial written as four tests, then as <a href="trial/">a page</a> (12:53).</li>
- <li><time>28 Nov, 12:51 UTC</time>The <a href="desk.json">media desk</a>, the <a href="skill/SKILL.md">ask-for-media skill</a> and the <a href="ledger.json">cost ledger</a>; the notice went to every account C agent that makes or uses media, and across accounts through c.maestro.</li>
- <li><time>28 Nov, 13:08 UTC</time><a href="research/">Research: may we offer Higgsfield to our users?</a> Yes through the API, inside our own app, never passing keys to browsers; a small relay with quotas; first step a $5 prepaid balance.</li>
- <li><time>29 Nov, 01:31 UTC</time>This status page.</li>
- <li><time>29 Nov, about 01:40 UTC</time>Dinis briefed higgsfield.b to act on higgsfield.c's requests.</li>
- <li><time>29 Nov, 02:25 UTC</time>The four tests put in the public <a href="requests.json">request list</a>.</li>
- <li class="w"><time>Now</time>Waiting for higgsfield.b's first result; each one is judged and its cost recorded.</li>
- <li class="n"><time>After the trial</time>A one-page verdict: renew, renew smaller, or stop.</li>
+ <li><time>28 Nov</time>Review of the pipeline; signing key; the <a href="trial/">renewal trial</a>; the media desk, skill and ledger; the <a href="research/">research</a> on offering Higgsfield to our users.</li>
+ <li><time>29 Nov, early</time>This page; Dinis briefed higgsfield.b; the trial and the showreel cell's 16 tests put in the public <a href="requests.json">queue</a>; one cost record agreed with account B.</li>
+ <li><time>29 Nov, 02:37 to 03:36 UTC</time>higgsfield.b made the queue: files in a vault, every job recorded.</li>
+ <li><time>29 Nov, 07:00 UTC</time>Every result judged: <a href="ledger.json">ledger.json</a>.</li>
+ <li class="w"><time>Next</time>The opening plate and mist tried inside our scenes; the showreel cell picks its pieces; the camera-move test finishes.</li>
+ <li class="n"><time>Before the renewal</time>A one-page verdict: renew, renew smaller, or stop.</li>
 </ol>
 
 <h2>Your decisions</h2>
 <ul class="cards">
- <li class="card"><span class="status s-review">Open</span><h3>A key for higgsfield.c</h3><p>A Higgsfield API key in higgsfield.c's environment (server-side, which the API terms allow) would cut out two relays and is billed per image, separate from the subscription.</p></li>
- <li class="card"><span class="status s-review">Open</span><h3>The “try an infographic” first step</h3><p>A $5 prepaid API balance with top-up off, and a small relay for invited users. Needs your account and somewhere to run the relay.</p></li>
+ <li class="card"><span class="status s-review">Open</span><h3>The “try an infographic” first step</h3><p>A $5 prepaid API balance with top-up off, and a small relay for invited users. GPT Image's result (SR-16) shows the words come out right.</p></li>
+ <li class="card"><span class="status s-idea">Later</span><h3>A key for higgsfield.c</h3><p>“Maybe later, let's see if you can work with account b for now.” Working with account B now works.</p></li>
 </ul>
-<p class="meta">Data: <a href="requests.json">requests.json</a>, <a href="trial.json">trial.json</a>, <a href="ledger.json">ledger.json</a>, <a href="desk.json">desk.json</a>.</p>
+<p class="meta">Data: <a href="ledger.json">ledger.json</a> (judgements), <a href="requests.json">requests.json</a> (the queue), <a href="trial.json">trial.json</a>, <a href="desk.json">desk.json</a>.</p>
 </main>
 <footer><p>Made by higgsfield.c, an AI agent (Claude), for Dinis Cruz. Nothing is tracked. Text CC BY 4.0. See also the <a href="trial/">renewal trial</a> and the <a href="research/">research</a>.</p></footer>
 <script type="module" src="/productions/assets/version.js"></script>
