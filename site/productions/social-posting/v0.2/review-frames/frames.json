@@ -2,7 +2,7 @@
  "production": "social-posting",
  "version": "v0.2",
  "made": "2026-11-29",
- "how": "Player frames taken in headless Chromium (software GL) at 6, 18, 30, 42, 54, 66, 80 and 94% of each block; 480 px JPEGs for review.",
+ "how": "Player frames taken in headless Chromium (software GL) at 6, 18, 30, 42, 54, 66, 80 and 94% of each block; 480 px JPEGs for review. Second shoot, after the readability pass.",
  "frames": [
   {
    "scene": "factory",
@@ -204,7 +204,7 @@
    "scene": "ipad",
    "n": 4,
    "k": 5,
-   "t": 26.4,
+   "t": 26.3,
    "file": "04-ipad-5.jpg"
   },
   {
@@ -218,77 +218,77 @@
    "scene": "ipad",
    "n": 4,
    "k": 7,
-   "t": 27.8,
+   "t": 27.7,
    "file": "04-ipad-7.jpg"
   },
   {
    "scene": "ipad",
    "n": 4,
    "k": 8,
-   "t": 28.6,
+   "t": 28.5,
    "file": "04-ipad-8.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 1,
-   "t": 29.5,
+   "t": 29.3,
    "file": "05-release-1.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 2,
-   "t": 30.6,
+   "t": 30.4,
    "file": "05-release-2.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 3,
-   "t": 31.7,
+   "t": 31.5,
    "file": "05-release-3.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 4,
-   "t": 32.8,
+   "t": 32.6,
    "file": "05-release-4.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 5,
-   "t": 33.9,
+   "t": 33.7,
    "file": "05-release-5.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 6,
-   "t": 35,
+   "t": 34.8,
    "file": "05-release-6.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 7,
-   "t": 36.3,
+   "t": 36.1,
    "file": "05-release-7.jpg"
   },
   {
    "scene": "release",
    "n": 5,
    "k": 8,
-   "t": 37.5,
+   "t": 37.4,
    "file": "05-release-8.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 1,
-   "t": 38.5,
+   "t": 38.4,
    "file": "06-sealed-1.jpg"
   },
   {
@@ -302,266 +302,266 @@
    "scene": "sealed",
    "n": 6,
    "k": 3,
-   "t": 40.1,
+   "t": 40.3,
    "file": "06-sealed-3.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 4,
-   "t": 40.9,
+   "t": 41.2,
    "file": "06-sealed-4.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 5,
-   "t": 41.7,
+   "t": 42.1,
    "file": "06-sealed-5.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 6,
-   "t": 42.5,
+   "t": 43,
    "file": "06-sealed-6.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 7,
-   "t": 43.4,
+   "t": 44.1,
    "file": "06-sealed-7.jpg"
   },
   {
    "scene": "sealed",
    "n": 6,
    "k": 8,
-   "t": 44.3,
+   "t": 45.2,
    "file": "06-sealed-8.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 1,
-   "t": 45.3,
+   "t": 46.3,
    "file": "07-channels-1.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 2,
-   "t": 46.6,
+   "t": 47.5,
    "file": "07-channels-2.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 3,
-   "t": 47.8,
+   "t": 48.7,
    "file": "07-channels-3.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 4,
-   "t": 49,
+   "t": 49.9,
    "file": "07-channels-4.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 5,
-   "t": 50.2,
+   "t": 51.2,
    "file": "07-channels-5.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 6,
-   "t": 51.5,
+   "t": 52.4,
    "file": "07-channels-6.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 7,
-   "t": 52.9,
+   "t": 53.8,
    "file": "07-channels-7.jpg"
   },
   {
    "scene": "channels",
    "n": 7,
    "k": 8,
-   "t": 54.3,
+   "t": 55.2,
    "file": "07-channels-8.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 1,
-   "t": 55.2,
+   "t": 56.1,
    "file": "08-files-1.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 2,
-   "t": 55.8,
+   "t": 56.7,
    "file": "08-files-2.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 3,
-   "t": 56.3,
+   "t": 57.3,
    "file": "08-files-3.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 4,
-   "t": 56.9,
+   "t": 57.8,
    "file": "08-files-4.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 5,
-   "t": 57.5,
+   "t": 58.4,
    "file": "08-files-5.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 6,
-   "t": 58,
+   "t": 59,
    "file": "08-files-6.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 7,
-   "t": 58.7,
+   "t": 59.6,
    "file": "08-files-7.jpg"
   },
   {
    "scene": "files",
    "n": 8,
    "k": 8,
-   "t": 59.3,
+   "t": 60.3,
    "file": "08-files-8.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 1,
-   "t": 61,
+   "t": 61.9,
    "file": "09-values-1.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 2,
-   "t": 63.7,
+   "t": 64.7,
    "file": "09-values-2.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 3,
-   "t": 66.5,
+   "t": 67.4,
    "file": "09-values-3.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 4,
-   "t": 69.2,
+   "t": 70.1,
    "file": "09-values-4.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 5,
-   "t": 71.9,
+   "t": 72.9,
    "file": "09-values-5.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 6,
-   "t": 74.7,
+   "t": 75.6,
    "file": "09-values-6.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 7,
-   "t": 77.9,
+   "t": 78.8,
    "file": "09-values-7.jpg"
   },
   {
    "scene": "values",
    "n": 9,
    "k": 8,
-   "t": 81.1,
+   "t": 82,
    "file": "09-values-8.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 1,
-   "t": 82.9,
+   "t": 83.8,
    "file": "10-close-1.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 2,
-   "t": 83.7,
+   "t": 84.6,
    "file": "10-close-2.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 3,
-   "t": 84.6,
+   "t": 85.5,
    "file": "10-close-3.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 4,
-   "t": 85.5,
+   "t": 86.4,
    "file": "10-close-4.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 5,
-   "t": 86.3,
+   "t": 87.3,
    "file": "10-close-5.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 6,
-   "t": 87.2,
+   "t": 88.1,
    "file": "10-close-6.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 7,
-   "t": 88.2,
+   "t": 89.2,
    "file": "10-close-7.jpg"
   },
   {
    "scene": "close",
    "n": 10,
    "k": 8,
-   "t": 89.3,
+   "t": 90.2,
    "file": "10-close-8.jpg"
   }
  ]

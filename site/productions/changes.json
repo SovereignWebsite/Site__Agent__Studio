@@ -4,6 +4,66 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "237feef",
+   "date_utc": "2026-11-29 03:03",
+   "what": "lab: social-values readability (each value shown once, in full and large)",
+   "detail": ""
+  },
+  {
+   "commit": "a1acf30",
+   "date_utc": "2026-11-29 03:02",
+   "what": "dev-debriefs: close names the site, Dinis's yes recorded",
+   "detail": ""
+  },
+  {
+   "commit": "4b4fffd",
+   "date_utc": "2026-11-29 03:02",
+   "what": "lab: social-factory readability (Voice made by AI, two-line disclaimer, 30 px floor)",
+   "detail": ""
+  },
+  {
+   "commit": "1432a28",
+   "date_utc": "2026-11-29 03:01",
+   "what": "social-posting v0.2: c.maestro's candidate review; block 6 narration matches its gauges (90.6 s)",
+   "detail": ""
+  },
+  {
+   "commit": "ff19fed",
+   "date_utc": "2026-11-29 03:01",
+   "what": "dev-debriefs: treatment v0.4 after c.maestro's review; text floor in design.md",
+   "detail": ""
+  },
+  {
+   "commit": "23e9f4a",
+   "date_utc": "2026-11-29 03:00",
+   "what": "dev-debriefs: record Dinis's answers (site named aloud, one film)",
+   "detail": ""
+  },
+  {
+   "commit": "7f7a145",
+   "date_utc": "2026-11-29 02:59",
+   "what": "social-posting v0.2: the journalist and instagram.c sign off",
+   "detail": ""
+  },
+  {
+   "commit": "925f689",
+   "date_utc": "2026-11-29 02:58",
+   "what": "dev-debriefs: treatment v0.3 (AWS fact checks), design.md from design.c",
+   "detail": ""
+  },
+  {
+   "commit": "cc73325",
+   "date_utc": "2026-11-29 02:58",
+   "what": "social-posting v0.2: the critic's and the viewer's reports",
+   "detail": ""
+  },
+  {
+   "commit": "4d008c4",
+   "date_utc": "2026-11-29 02:58",
+   "what": "social-posting v0.2: brand mark back at the bottom right, at Dinis Cruz's word",
+   "detail": ""
+  },
+  {
    "commit": "09eeb62",
    "date_utc": "2026-11-29 02:57",
    "what": "dev-debriefs: treatment v0.2 after critic and synthetic viewer, notes round 1",
@@ -302,66 +362,6 @@
    "date_utc": "2026-11-29 01:24",
    "what": "build-not-run: v0.4 horizontal recording in the embed player",
    "detail": "Dinis Cruz's re-recording from the v0.4-horizontal page (transfer\nhazel-ivory-1133), fetched from vault 5q2erx8p with its read key,\nSHA-256 79b3b7ea...6e56 checked, 1280x720, 112.5 s. Remuxed with\n-c copy -movflags +faststart -map_metadata -1 (23.0 MB); poster at 2.5 s.\nThe embed's horizontal cut points at it; the v0.3 horizontal files go."
-  },
-  {
-   "commit": "9f1657f",
-   "date_utc": "2026-11-29 01:24",
-   "what": "build-not-run: done; both v0.4 recordings handed over, the cell closed",
-   "detail": ""
-  },
-  {
-   "commit": "385e107",
-   "date_utc": "2026-11-29 01:23",
-   "what": "Rebuild: changes.json",
-   "detail": ""
-  },
-  {
-   "commit": "4bd2b47",
-   "date_utc": "2026-11-29 01:22",
-   "what": "social-posting: treatment v5.1 text (the edit the last commit described)",
-   "detail": ""
-  },
-  {
-   "commit": "0911d08",
-   "date_utc": "2026-11-29 01:22",
-   "what": "social-posting: the journalist signs off v5; treatment v5.1",
-   "detail": ""
-  },
-  {
-   "commit": "ba8b714",
-   "date_utc": "2026-11-29 01:21",
-   "what": "social-posting: instagram.c signs off v5; c.motion's answer recorded",
-   "detail": ""
-  },
-  {
-   "commit": "b242004",
-   "date_utc": "2026-11-29 01:20",
-   "what": "social-posting: Dinis Cruz's direction, the chronicle, treatment v5",
-   "detail": "direction.md records his direction of 29 Nov: agentic cells at work,\nhow we publish now, how this film is made. process.md is the chronicle\nof the cell and its rounds. Treatment v5 is rewritten from it."
-  },
-  {
-   "commit": "1c1042e",
-   "date_utc": "2026-11-29 01:15",
-   "what": "productions: rebuild the change list after the key hand-over",
-   "detail": ""
-  },
-  {
-   "commit": "2a7bdc4",
-   "date_utc": "2026-11-29 01:13",
-   "what": "c.productions: retire this session's key at the hand-over",
-   "detail": "conductor.c is refreshing this session under Dinis Cruz's standing rule (29 Nov 2026). A key can be\npublished only in a commit that adds site/keys/<name>.json alone, so this session moves its own key to\nsite/keys/retired/c.productions.34655095aa324c98.json, marked retired with its date and successor, which\nfrees the name for the successor. Records signed with it (self-check reviews, the lane's inbox) now point\nat the retired file and still verify. This is this session's last commit."
-  },
-  {
-   "commit": "1957e69",
-   "date_utc": "2026-11-29 01:10",
-   "what": "Hand-over notes: open items and every session id, 01:40 UTC 29 Nov",
-   "detail": "learnings.md: LinkedIn shows blurred side bars; no record of it trimming the frame (c.productions-social,\nfrom instagram.c's records)."
-  },
-  {
-   "commit": "8bdb6c8",
-   "date_utc": "2026-11-29 01:09",
-   "what": "social-posting: treatment v4 from Dinis Cruz's answers",
-   "detail": "Title \"How we publish\", third person as a service, beat 8 now the\ncentral frame (Buffer fanning out to the four channels), paid Buffer\nplan named."
   }
  ]
 }

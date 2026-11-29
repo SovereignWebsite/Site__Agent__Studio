@@ -23,7 +23,7 @@ export const STORY = {
     { id: 'ipad', label: "Dinis's iPad", role: 'file', note: 'draws the film from code, frame by frame; no server' },
     { id: 'mp4', label: 'recording.mp4', role: 'file', note: 'the finished film, downloaded' },
     { id: 'sgsend', label: 'SG/Send, encrypted', role: 'file', note: 'our own encrypted transfer' },
-    { id: 'producer', label: 'producer agent', role: 'agent', note: 'checks streams, length, loudness, silences; seals it' },
+    { id: 'producer', label: 'producer agent', role: 'agent', note: 'checks its streams, length, sound and silences; seals it' },
   ],
   links: [
     { from: 'ipad', to: 'mp4', label: 'drawn on the device' },
@@ -32,7 +32,7 @@ export const STORY = {
     { from: 'producer', to: 'mp4', label: 'checked, then sealed in a vault' },
   ],
   carry: 'recording.mp4',
-  checks: ['streams', 'length', 'loudness', 'silences'],
+  checks: ['streams', 'length', 'sound', 'silences'],
   hash: 'sha256 6ae5a3b4...',
   end: 'sealed in the vault, with its hash',
 };
@@ -256,23 +256,26 @@ export async function create({ canvas, THREE, reduced }) {
   const lockIcon = (closed) => (g, x, y, col) => { g.strokeStyle = css(col); g.lineWidth = 3.5; g.beginPath(); g.arc(x + 10, y - 4 - (closed ? 0 : 5), 7, Math.PI, 0); g.lineTo(x + 17, y - 2 - (closed ? 0 : 5)); g.stroke();
     g.fillStyle = css(col); g.beginPath(); g.roundRect(x, y - 3, 20, 15, 3); g.fill(); };
   const lbl = {
-    pad: label(420, 52, 40, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { weight: 500 })),
-    dinis: label(420, 52, 46, (g, w, h, s, c) => pill(g, w, h, s, c)),
-    mp4: label(420, 52, 40, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, weight: 500 })),
-    send: label(520, 52, 40, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true) })),
-    ok: label(520, 52, 40, (g, w, h) => pill(g, w, h, 'download = approval', AMBER)),
-    agent: label(420, 52, 40, (g, w, h) => pill(g, w, h, 'producer agent', TEAL)),
-    vault: label(320, 52, 40, (g, w, h, closed) => pill(g, w, h, closed ? 'sealed' : 'vault', TEAL, { icon: lockIcon(closed) })),
-    hash: label(560, 52, 44, (g, w, h, n) => { if (n <= 0) return; const s = STORY.hash.slice(0, n); g.font = `600 30px ${MONO}`; const tw = g.measureText(STORY.hash + '_').width + 32; g.fillStyle = 'rgba(8,16,26,0.8)'; g.beginPath(); g.roundRect((w - tw) / 2, 4, tw, h - 8, 10); g.fill(); g.fillStyle = css(INK); g.textBaseline = 'middle'; g.fillText(s + (n < STORY.hash.length ? '_' : ''), (w - tw) / 2 + 16, h / 2); }, [0.5, 0.5]),
+    pad: label(420, 52, 54, (g, w, h) => pill(g, w, h, "Dinis's iPad", INK, { weight: 500 })),
+    dinis: label(420, 52, 54, (g, w, h, s, c) => pill(g, w, h, s, c)),
+    mp4: label(420, 52, 54, (g, w, h) => pill(g, w, h, 'recording.mp4', INK, { mono: true, weight: 500 })),
+    send: label(520, 52, 54, (g, w, h) => pill(g, w, h, 'SG/Send, encrypted', INK, { icon: lockIcon(true) })),
+    ok: label(520, 52, 54, (g, w, h) => pill(g, w, h, 'download = approval', AMBER)),
+    agent: label(420, 52, 54, (g, w, h) => pill(g, w, h, 'producer agent', TEAL), [0.5, 1]),
+    vault: label(320, 52, 54, (g, w, h, closed) => pill(g, w, h, closed ? 'sealed' : 'vault', TEAL, { icon: lockIcon(closed) })),
+    hash: label(600, 112, 112, (g, w, h, n, sealed) => { if (n <= 0 && !sealed) return; g.font = `600 30px ${MONO}`; const tw = Math.max(g.measureText(STORY.hash + '_').width, 200) + 36, x0 = (w - tw) / 2;
+      g.fillStyle = 'rgba(8,16,26,0.82)'; g.beginPath(); g.roundRect(x0, 4, tw, h - 8, 14); g.fill(); g.strokeStyle = css(TEAL, sealed ? 0.6 : 0.2); g.lineWidth = 2; g.stroke();
+      g.textBaseline = 'middle'; if (sealed) { lockIcon(true)(g, x0 + 18, 32, TEAL); g.font = `600 30px ${FONT}`; g.fillStyle = css(TEAL); g.fillText('sealed', x0 + 50, 33); }
+      g.font = `600 30px ${MONO}`; g.fillStyle = css(INK); g.fillText(STORY.hash.slice(0, n) + (n > 0 && n < STORY.hash.length ? '_' : ''), x0 + 18, 80); }, [0.5, 0.5]),
   };
-  const gauges = STORY.checks.map((name) => label(150, 156, 150, (g, w, h, p) => {
+  const gauges = STORY.checks.map((name) => label(160, 156, 156, (g, w, h, p) => {
     const cx = w / 2, cy = 58, R = 40; g.lineCap = 'round';
     g.fillStyle = 'rgba(8,16,26,0.75)'; g.beginPath(); g.arc(cx, cy, R + 12, 0, TAU); g.fill();
     g.strokeStyle = 'rgba(244,241,232,0.18)'; g.lineWidth = 7; g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 2.25 * Math.PI); g.stroke();
     g.strokeStyle = css(TEAL); g.beginPath(); g.arc(cx, cy, R, 0.75 * Math.PI, 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1)); g.stroke();
     const na = 0.75 * Math.PI + 1.5 * Math.PI * Math.min(p, 1); if (p < 1) g.strokeStyle = css(INK, 0.8); if (p < 1) { g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(na) * (R - 12), cy + Math.sin(na) * (R - 12)); g.stroke(); }
     if (p >= 1) { g.strokeStyle = css(TEAL); g.lineWidth = 8; g.beginPath(); g.moveTo(cx - 17, cy + 1); g.lineTo(cx - 5, cy + 13); g.lineTo(cx + 18, cy - 12); g.stroke(); }
-    g.font = `600 24px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p >= 1 ? INK : [0.7, 0.72, 0.74]); g.fillText(name, cx, 136);
+    g.font = `600 30px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p >= 1 ? INK : [0.7, 0.72, 0.74]); g.fillText(name, cx, 137);
   }, [0.5, 0]));
 
   // ---- the tablet's screen: code, then the picture it draws; later the viewer's player ----
@@ -323,7 +326,7 @@ export async function create({ canvas, THREE, reduced }) {
     camera.aspect = asp; camera.position.set(cam.p[0] + dist * Math.sin(az) * Math.cos(el), cam.p[1] + dist * Math.sin(el), cam.p[2] + dist * Math.cos(az) * Math.cos(el));
     camera.lookAt(cam.p[0], cam.p[1], cam.p[2]);
     if (h > w) camera.setViewOffset(w, h, 0, h * 0.04, w, h); else camera.clearViewOffset();
-    camera.updateProjectionMatrix(); shared.uCam.value.copy(camera.position);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(); shared.uCam.value.copy(camera.position);
 
     // Dinis: the maker's side, round the back of the tablet to the viewer's side; the glow shifts a little
     const walk = win(t, ...T.walk), ang = 0.75 * Math.PI + 0.9 * Math.PI * walk, look = win(t, T.walk[1], T.walk[1] + 0.6);
@@ -389,12 +392,12 @@ export async function create({ canvas, THREE, reduced }) {
     show(lbl.mp4, win(t, 9.6, 9.9) * (1 - win(t, 10.2, 10.5)) + win(t, 12.5, 12.8) * (1 - win(t, 12.9, 13.1)), [CARD[0], TABLE + 0.2, (t < 11.5 ? cz : CARD[1]) - CD / 2 - 0.05], 1);
     show(lbl.send, win(t, 10.4, 10.8) * (1 - win(t, 12.2, 12.5)), [capP[0], capP[1] + 0.3, capP[2]], 1);
     show(lbl.ok, win(t, 13.0, 13.35) * (1 - win(t, 15.4, 15.8)), [CARD[0], TABLE + 0.85, CARD[1]], 1);
-    const pp = producer.m.position; show(lbl.agent, win(t, 15.0, 15.5) * (1 - win(t, 20.0, 20.5)), [pp.x, pp.y + 0.25, pp.z], 1);
+    const pp = producer.m.position; show(lbl.agent, win(t, 15.0, 15.5) * (1 - win(t, 20.0, 20.5)), [pp.x, pp.y - 0.3, pp.z], 1);
     STORY.checks.forEach((_, i) => { const s = T.gauges[i], p = clamp((t - s) / 0.42), a = win(t, s - 0.3, s) * (1 - 0.35 * win(t, T.vault[0], T.vault[1]));
-      show(gauges[i], a, [CARD[0] - 1.3 + i * 0.86, TABLE + 1.3, CARD[1] - 0.25], Math.round(p * 40), p); });
-    show(lbl.vault, win(t, T.vault[0] + 0.3, T.vault[0] + 0.6), [CARD[0], TABLE + VH + 0.35, CARD[1]], shut >= 1 ? 1 : 0, shut >= 1);
+      show(gauges[i], a, [CARD[0] + (h > w ? -1.6 + i * 1.08 : -2.3 + i * 1.5), TABLE + (h > w ? 1.35 : 0.95), CARD[1] - (h > w ? 0.3 : 0.6)], Math.round(p * 40), p); });
+    lbl.vault.m.visible = false;
     const n = Math.floor(clamp((t - T.hash[0]) / (T.hash[1] - T.hash[0])) * STORY.hash.length);
-    show(lbl.hash, n > 0 ? 1 : 0, [CARD[0] + 0.5, TABLE, CARD[1] + 1.35], n, n);
+    show(lbl.hash, n > 0 || shut >= 1 ? 1 : 0, [CARD[0] + 0.45, TABLE, CARD[1] + 1.45], n * 2 + (shut >= 1 ? 1 : 0), n, shut >= 1);
 
     drawScreen(t);
     renderer.render(scene, camera);

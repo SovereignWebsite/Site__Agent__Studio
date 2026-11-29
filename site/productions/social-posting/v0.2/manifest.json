@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "social-posting",
  "version": "v0.2",
- "digest": "5d90647565ef3cf89c049d0d4f916dd174c7a8580d5d0acdde0d362053daedf0",
+ "digest": "e5d2aad1bcf81681b638de1be59af98ddc8cefb01f07d3f1ed083dc83fab4346",
  "files": [
   {
    "path": "assets/player.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "social-posting/v0.2/scenes.json",
-   "sha256": "3a40406db6433b9be1644295c5f74b7c0efe4eb3cce8af9012bd4064fd571115"
+   "sha256": "21451cb0a137d799c4bc181eadb2bd0be1a67b88cfdda34cc773f81ee8e1734f"
   },
   {
    "path": "social-posting/v0.2/audio/01-factory.mp3",
@@ -26,7 +26,7 @@
   },
   {
    "path": "social-posting/v0.2/audio/04-ipad.mp3",
-   "sha256": "658dfaecf69c52217c63856090d95ac290094460ab3408e86d6976b7acbdb056"
+   "sha256": "5badda497e6155763c0c17615d9bb664db39f8f296068164f3683ba8ff0b5134"
   },
   {
    "path": "social-posting/v0.2/audio/05-release.mp3",
@@ -34,7 +34,7 @@
   },
   {
    "path": "social-posting/v0.2/audio/06-sealed.mp3",
-   "sha256": "46144a85f162f4b00e51323e0ade7996626d4e3101338a97163fea2377b2fa87"
+   "sha256": "23eddd455b0b06cd5385922bf4014a6c68fa5be435e02030658fccbee478e21a"
   },
   {
    "path": "social-posting/v0.2/audio/07-channels.mp3",
@@ -58,23 +58,23 @@
   },
   {
    "path": "lab/social-channels/scene.js",
-   "sha256": "6c108e71acc3428caf8200d74e0c3c3296dbabe386f8ca68f68187ed7f8e10fd"
+   "sha256": "5962bb1e7854093e963e3030c01d371c99e124a62702ddaee1e97cf574601801"
   },
   {
    "path": "lab/social-factory/scene.js",
-   "sha256": "3e041083ac708d1d9d61d2afcbd88977066ac5e04da1c52357eb1346fd2e41c6"
+   "sha256": "b742d00706ce50fd10e398240ede224a6d8256279d91aaf57011d9ec2c260c8a"
   },
   {
    "path": "lab/social-lanes/scene.js",
-   "sha256": "7df8e8a60245264bd7c8727c8a227b8fbbd582a92c24e4444bbd7f0a43b41666"
+   "sha256": "91569ff4e18ea66ea2db261060983cea3d0e147209cdba547facbd772809f0a7"
   },
   {
    "path": "lab/social-release/scene.js",
-   "sha256": "92ed4b75b8a4a04bcd4e7e1e229acb4a675ccf524816e1f49563e0b655f640e3"
+   "sha256": "45fd2941ff58395542b84306f3fb6dffe1ca6ff808e49a4fc59dc1416f2f4a9a"
   },
   {
    "path": "lab/social-values/scene.js",
-   "sha256": "e30daa8930bd0d5f1e369351255612326ddcd3fd35f1dc47d5b7c8f3e285418d"
+   "sha256": "5db9f72ed03e9296f9dd4ed1a7b1f5242b976d190c2b819a1e6883c14a7bc4fe"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

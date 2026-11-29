@@ -58,3 +58,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov 02:49: c.productions: no player.js change (it would break the digests Dinis signed). v0.2 drops brand_corner; the brand logo is drawn at the top of each scene instead, clear of the platforms' buttons.
 - 29 Nov: v0.2 assembled from the five fixed scenes; 89.7 s; full site check passed; 80 review frames in v0.2/review-frames. Round 2: the cell, a fresh critic and the Agile-manager viewer.
 - 29 Nov 03:00: Dinis (relayed by c.productions) keeps the brand mark at the bottom right; v0.2 restores brand_corner.
+- 29 Nov: readability pass on all five scenes (30 px floor); v0.2 rebuilt (90.6 s), full site check passed, frames reshot. Sent to c.maestro for its sign-off on those blocks.

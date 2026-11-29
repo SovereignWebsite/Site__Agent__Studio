@@ -20,10 +20,10 @@ export const STORY = {
     { id: 'records', label: 'film, file, hash, post', role: 'file', note: 'what is left behind at each step (facts.md 1)' },
   ],
   channels: [
-    { mark: 'instagram', name: 'Instagram', setting: 'a Reel', ai: true },
-    { mark: 'linkedin', name: 'LinkedIn', setting: 'Agent RM profile', ai: false },
-    { mark: 'youtube', name: 'YouTube', setting: 'agent channel', ai: true },
-    { mark: 'youtube', name: 'YouTube', setting: 'Dinis Cruz', ai: true },
+    { mark: 'instagram', name: 'Instagram', setting: 'Reel, AI label', ai: true },
+    { mark: 'linkedin', name: 'LinkedIn', setting: 'Agent RM', ai: false },
+    { mark: 'youtube', name: 'YouTube', setting: 'agent, AI label', ai: true },
+    { mark: 'youtube', name: 'YouTube', setting: 'Dinis Cruz, AI label', ai: true },
   ],
   checks: ['hash', 'approval', 'AI disclosure'],
   when: 'now, or at a set time (any channel can go either way)',
@@ -39,25 +39,25 @@ export const STORY = {
 
 const T = { hashIn: [0.3, 1.25], tick: 1.35, badOut: 0.95, okOut: 1.3, refuse: 1.85, okGo: [2.15, 2.7], okPast: [2.7, 3.05], hubIn: [3.05, 3.8],
   phonesUp: 3.25, fan: 3.85, fly: 4.45, flip: 6.0, read: 6.85, clock: [8.0, 8.5], now: 8.7, sweep: [9.25, 10.5], sched: 10.6,
-  checks: [1.35, 2.5, 2.65], back: [12.05, 14.55], rowIn: 12.3, rowAt: [12.9, 13.5, 14.1, 14.7], done: 15.1 };
+  checks: [1.35, 2.5, 1.95], back: [12.05, 14.55], rowIn: 12.3, rowAt: [12.9, 13.5, 14.1, 14.7], done: 15.1 };
 const STILL_T = 15.8, TAU = Math.PI * 2, D2R = Math.PI / 180;
 const AMBER = [1.0, 0.784, 0.341], TEAL = [0.373, 0.816, 0.773], INK = [0.957, 0.945, 0.91], CORAL = [1.0, 0.42, 0.37];
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 // Two layouts of the same objects. Portrait: the cell at the front, Buffer in the middle, the phones standing at the back.
 const LAY = {
-  port: { fov: 38, hexRot: 0, cell: [0, 2.4], r: 1.9, agent: [-1.1, 0.5, 2.0], hash: [-0.8, 2.75, 2.0],
+  port: { fov: 38, hexRot: 0, sw: 1.2, cell: [0, 2.4], r: 1.9, agent: [-1.1, 0.5, 2.0], hash: [-1.0, 2.75, 2.0],
     S: [-0.3, 0.55, 1.95], G: [0.45, 0.55, 0.76], P: [0.55, 0.55, -0.05], hub: [0.55, 0.95, -0.85], clock: [-1.4, 1.0, -0.85], bufSide: 1,
     phones: { z: -3.6, xs: [-1.98, -0.66, 0.66, 1.98], w: 0.95, h: 1.85, yaw: -4 }, row: { z: 3.0, xs: [-1.35, -0.45, 0.45, 1.35] },
     cams: [{ t: 0, l: [-0.3, 0.8, 1.25], d: 8.9, p: 44, y: -18 }, { t: 2.7, l: [-0.1, 0.8, 1.05], d: 9.3, p: 44, y: -14 },
       { t: 4.7, l: [-0.15, 0.4, -1.55], d: 14.3, p: 40, y: -4 }, { t: 8.0, l: [-0.15, 0.4, -1.55], d: 14.0, p: 40, y: -3 },
       { t: 11.8, l: [-0.15, 0.4, -1.5], d: 14.3, p: 41, y: -4 }, { t: 13.8, l: [-0.2, 0.6, -0.4], d: 16.5, p: 46, y: -5 }, { t: 16, l: [-0.2, 0.6, -0.35], d: 16.3, p: 46, y: -6 }] },
   land: { fov: 30, hexRot: 30, cell: [-4.7, 0.7], r: 1.9, agent: [-5.35, 0.5, 0.2], hash: [-5.4, 2.0, 0.3],
-    S: [-4.6, 0.55, 0.45], G: [-3.05, 0.55, 0.35], P: [-2.3, 0.55, 0.15], hub: [-0.6, 1.5, -0.7], clock: [-0.6, 3.0, -0.9], bufSide: -1, labPx: 20, side: -1,
+    S: [-4.6, 0.55, 0.45], G: [-3.05, 0.55, 0.35], P: [-2.3, 0.55, 0.15], hub: [-0.6, 1.5, -0.7], clock: [-0.6, 3.0, -0.9], bufSide: -1, labPx: 20, side: -1, whenLeft: true, listPx: 26,
     phones: { z: -1.3, xs: [1.2, 2.95, 4.7, 6.45], w: 1.0, h: 1.95, yaw: -6 }, row: { z: 1.4, xs: [-6.05, -5.15, -4.25, -3.35] },
     cams: [{ t: 0, l: [-4.1, 0.75, 0.4], d: 9.5, p: 36, y: -16 }, { t: 2.7, l: [-3.6, 0.75, 0.3], d: 9.8, p: 35, y: -13 },
-      { t: 4.7, l: [0.45, 0.9, -0.3], d: 16.4, p: 32, y: -7 }, { t: 8.0, l: [0.45, 0.9, -0.3], d: 16.2, p: 32, y: -6 },
-      { t: 11.8, l: [0.45, 0.9, -0.3], d: 16.4, p: 33, y: -7 }, { t: 13.4, l: [-0.6, 0.9, -0.1], d: 16.5, p: 35, y: -7 }, { t: 16, l: [-4.6, 0.55, 1.0], d: 9.0, p: 40, y: -8 }] },
+      { t: 4.7, l: [0.45, 1.45, -0.3], d: 16.4, p: 32, y: -7 }, { t: 8.0, l: [0.45, 1.45, -0.3], d: 16.2, p: 32, y: -6 },
+      { t: 11.8, l: [0.45, 1.45, -0.3], d: 16.4, p: 33, y: -7 }, { t: 13.4, l: [-0.6, 0.9, -0.1], d: 16.5, p: 35, y: -7 }, { t: 16, l: [-4.6, 0.55, 1.0], d: 9.0, p: 40, y: -8 }] },
 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -256,11 +256,19 @@ export async function create({ canvas, THREE, reduced }) {
   const L = {
     agent: label([{ text: 'posting agent', weight: 600 }]), hash: label([{ text: 'hash matches', weight: 600, color: '#5fd0c5' }]),
     refuse: label([{ text: 'no approval', weight: 700, color: '#ff6b5e' }]),
-    buffer: label([{ text: 'Buffer', weight: 700, size: 1.15 }, { text: 'paid plan', size: 0.85, color: '#b9c3cc' }]),
+    buffer: label([{ text: 'Buffer', weight: 700, size: 1.12 }, { text: 'paid plan', size: 0.98, color: '#c3ccd4' }]),
     when: label([{ text: 'now, or at a set time', weight: 700 }]),
     ch: STORY.channels.map((c) => label([{ text: c.name, weight: 700 }, ...(c.ai ? [{ text: c.setting + ',', size: 0.84, color: '#d7dde2' }, { text: 'AI label on', size: 0.84, weight: 600, color: '#5fd0c5' }] : [{ text: c.setting, size: 0.84, color: '#d7dde2' }])])),
     rec: ['film', 'file', 'hash', 'post'].map((s) => label([{ text: s, weight: 700 }])),
   };
+  const chList = (() => { const S = 64, rowH = S * 1.45, c = document.createElement('canvas'), x = c.getContext('2d'), nameF = `700 ${S}px ${FONT}`, setF = `500 ${Math.round(S * 0.94)}px ${FONT}`;
+    x.font = nameF; const nw = Math.max(...STORY.channels.map((ch) => x.measureText(ch.name).width)); x.font = setF; const sw2 = Math.max(...STORY.channels.map((ch) => x.measureText(ch.setting).width));
+    const mk = S * 1.05, gap = S * 0.4; c.width = Math.ceil(mk + gap + nw + gap * 1.4 + sw2 + 24); c.height = Math.ceil(rowH * 4 + 12);
+    x.shadowColor = 'rgba(5,10,18,0.9)'; x.shadowBlur = 10; x.textBaseline = 'middle';
+    STORY.channels.forEach((ch, i) => { const cy = 6 + rowH * (i + 0.5); x.drawImage(markCanvas(ch.mark), 8, cy - mk / 2, mk, mk);
+      x.font = nameF; x.fillStyle = '#f4f1e8'; x.fillText(ch.name, 8 + mk + gap, cy + 2);
+      x.font = setF; x.fillStyle = ch.ai ? '#5fd0c5' : '#d7dde2'; x.fillText(ch.setting, 8 + mk + gap + nw + gap * 1.4, cy + 2); });
+    const m = add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 60); return { m, ar: c.width / c.height, refH: c.height / S }; })();
   const marks = STORY.channels.map((c) => add(new THREE.Mesh(unitPlane, keep(new THREE.MeshBasicMaterial({ map: tex(markCanvas(c.mark)), transparent: true, depthTest: false, depthWrite: false, opacity: 0 }))), 55));
 
   // layout-dependent objects are (re)built when the frame turns
@@ -322,21 +330,21 @@ export async function create({ canvas, THREE, reduced }) {
     const bob = Math.sin(t * 1.6) * 0.03, mv = seg(t, 12.0, 12.8), rcx = (lay.row.xs[1] + lay.row.xs[2]) / 2; agent.position.set(lerp(A.x, rcx, mv), lerp(A.y, 1.75, mv) + bob, lerp(A.z, lay.row.z - 0.7, mv)); agent.scale.setScalar(0.17); agent.material.uniforms.uA.value = intro;
     setGlow(agentGlow, agent.position, 1.5, intro * (0.55 + 0.5 * agentPulse));
     lights[0].set(A.x, 0.9, A.z); lc[0].set(...TEAL).multiplyScalar(0.10 * intro); sh[0].set(agent.position.x, agent.position.z, 0.25, 0.4 * intro * (1 - 0.6 * mv));
-    place(L.agent, agent.position.clone().addScaledVector(right, -0.3), 20, intro * (1 - seg(t, 3.3, 4.0)), 0.5, 0);
+    place(L.agent, agent.position.clone().addScaledVector(up, -0.24), 28, intro * (1 - seg(t, 3.3, 4.0)), 0, 0.5);
 
     // two hash strips slide together and lock: a teal tick
-    const hk = seg(t, T.hashIn[0], T.hashIn[1]), hOut = 1 - seg(t, 3.0, 3.6), H0 = new V3(...lay.hash), sw = 1.45, shh = sw / 8;
+    const hk = seg(t, T.hashIn[0], T.hashIn[1]), hOut = 1 - seg(t, 3.0, 3.6), H0 = new V3(...lay.hash), sw = lay.sw || 1.45, shh = sw / 8;
     const lock = seg(t, T.hashIn[1] - 0.05, T.hashIn[1] + 0.12), gap = lerp(0.2, 0.085, lock);
     strips.forEach((m, i) => { const sgn = i ? 1 : -1; pv.copy(H0).addScaledVector(right, sgn * (1 - hk) * 1.6).addScaledVector(up, -sgn * gap);
       placeQuad(m, pv, 1, hk * hOut); m.scale.set(sw, shh, 1); });
     const tk = backOut((t - T.tick) / 0.35) * hOut; pv.copy(H0).addScaledVector(right, sw / 2 + 0.28);
     tick.visible = false; L.hash.m.visible = false;
-    { const b0 = H0.clone().addScaledVector(right, sw / 2 + 0.22).addScaledVector(up, shh * 1.2), rowH = wpp(b0) * 36, ap = seg(t, T.checks[1], T.checks[1] + 0.2);
+    { const b0 = H0.clone().addScaledVector(right, sw / 2 + 0.14).addScaledVector(up, shh * 1.2), rowH = wpp(b0) * 42, ap = seg(t, T.checks[1], T.checks[1] + 0.2);
       const at = (k) => b0.clone().addScaledVector(up, -k * rowH);
-      place(checks.hash, at(0), 25, seg(t, T.checks[0], T.checks[0] + 0.25) * hOut, -0.5, 0);
-      place(checks.apNo, at(1), 25, seg(t, T.refuse, T.refuse + 0.15) * (1 - ap) * hOut, -0.5, 0);
-      place(checks.apOk, at(1), 25, ap * hOut, -0.5, 0);
-      place(checks.ai, at(2), 25, seg(t, T.checks[2], T.checks[2] + 0.2) * hOut, -0.5, 0); }
+      place(checks.hash, at(0), 30, seg(t, T.checks[0], T.checks[0] + 0.25) * hOut, -0.5, 0);
+      place(checks.apNo, at(1), 30, seg(t, T.refuse, T.refuse + 0.15) * (1 - ap) * hOut, -0.5, 0);
+      place(checks.apOk, at(1), 30, ap * hOut, -0.5, 0);
+      place(checks.ai, at(2), 30, seg(t, T.checks[2], T.checks[2] + 0.2) * hOut, -0.5, 0); }
 
     // the gate on the cell's edge
     const dir = new V3().subVectors(P, G).setY(0).normalize(), perp = new V3(-dir.z, 0, dir.x), gateA = intro * (1 - 0.6 * seg(t, 4, 5));
@@ -353,7 +361,7 @@ export async function create({ canvas, THREE, reduced }) {
       pv.copy(S).lerp(stop, go).addScaledVector(dir, -recoil).addScaledVector(perp, -aside * 0.85 * (lay.side || 1)); pv.y = 0.58 + bob * 0.5;
       bad.m.position.copy(pv); bad.m.rotation.set(-0.08, Math.atan2(camera.position.x - pv.x, camera.position.z - pv.z), aside * 0.15);
       bad.m.scale.set(0.5 * out, 0.65 * out, 1); bad.u.uA.value = out * (1 - 0.6 * seg(t, 2.9, 3.6)) * (1 - seg(t, 4.2, 5.0)); bad.u.uCoral.value = seg(t, T.refuse, T.refuse + 0.15);
-      if (lay.refuseUp) place(L.refuse, pv.clone().addScaledVector(up, 0.36), 20, refuse, 0, -0.5); else place(L.refuse, pv.clone().setY(0.2), 20, refuse, 0, 0.5); }
+      if (lay.refuseUp) place(L.refuse, pv.clone().addScaledVector(up, 0.36), 30, refuse, 0, -0.5); else place(L.refuse, pv.clone().setY(0.2), 30, refuse, 0, 0.5); }
 
     // the complete card passes and rises into Buffer
     { const out = seg(t, T.okOut, T.okOut + 0.3), a = seg(t, T.okGo[0], T.okGo[1]), b = seg(t, T.okPast[0], T.okPast[1]), c = seg(t, T.hubIn[0], T.hubIn[1]);
@@ -368,10 +376,10 @@ export async function create({ canvas, THREE, reduced }) {
     hubDisc.position.copy(hub).add(new V3(0, -0.01, 0)); hubDisc.rotation.x = -Math.PI / 2; hubDisc.material.uniforms.uA.value = hubA; hubDisc.material.uniforms.uP.value = recv + fanP * 0.6;
     setGlow(hubGlow, hub, 1.2, hubA * (0.18 + 0.6 * recv + 0.35 * fanP));
     lights[1].set(hub.x, 1.6, hub.z); lc[1].set(...INK).multiplyScalar(hubA * (0.05 + 0.08 * recv)); sh[1].set(hub.x, hub.z, 0.6, 0.35 * hubA);
-    place(L.buffer, hub.clone().addScaledVector(up, -0.42), 22, seg(t, 3.5, 4.0) * (1 - seg(t, 12, 12.6)), 0, 0.5);
+    place(L.buffer, hub.clone().addScaledVector(up, -0.42), 27, seg(t, 3.5, 4.0) * (1 - seg(t, 12, 12.6)), 0, 0.5);
     const ck = backOut((t - T.clock[0]) / 0.5), hand = lerp(0, 120 * D2R, seg(t, T.sweep[0], T.sweep[1])), hit = seg(t, T.sched - 0.15, T.sched + 0.1);
     clockU.uHand.value = hand; clockU.uHit.value = hit * (0.6 + 0.4 * Math.exp(-Math.pow((t - T.sched) * 3, 2)));
-    clockU.uA.value = clamp((t - T.clock[0]) * 3) * (1 - 0.4 * seg(t, 12, 13)); placeQuad(clock, new V3(...lay.clock), 0.95 * Math.max(0.001, ck), 1); clock.visible = t > T.clock[0];
+    clockU.uA.value = clamp((t - T.clock[0]) * 3) * (1 - 0.75 * seg(t, 12, 12.8)); placeQuad(clock, new V3(...lay.clock), 0.95 * Math.max(0.001, ck), 1); clock.visible = t > T.clock[0];
 
     // the four phones rise, the lines fan out, the drafts land face down, flip and are read back
     const pts = [];
@@ -395,15 +403,20 @@ export async function create({ canvas, THREE, reduced }) {
       // the mark and the label
       const ta = seg(t, T.phonesUp + 0.5 + i * 0.12, T.phonesUp + 1.0 + i * 0.12);
       const u1 = wpp(p.top), mp = p.top.clone().addScaledVector(up, u1 * 30); p.labAt = mp.clone().addScaledVector(up, u1 * 30); p.u1 = u1;
-      placeQuad(marks[i], mp, u1 * 38, ta); place(L.ch[i], p.labAt, lay.labPx || 24, ta, 0, -0.5);
+      placeQuad(marks[i], mp, u1 * 40, ta); L.ch[i].m.visible = false;
       pts.push(p.top);
     });
-    // one label over all four: any channel can go now or at a set time
+    { const a = seg(t, T.phonesUp + 0.7, T.phonesUp + 1.3) * (1 - seg(t, 12.0, 12.5)), q = phones[1].labAt.clone().lerp(phones[2].labAt, 0.5).addScaledVector(up, phones[1].u1 * 6);
+      place(chList, q, lay.listPx || 30, a, 0, -0.5); }
+    { const k = seg(t, T.clock[0] + 0.1, T.clock[0] + 0.5) * (1 - seg(t, 12.0, 12.5)), cpos = new V3(...lay.clock);
+      if (lay.whenLeft) place(L.when, cpos.clone().addScaledVector(right, -0.6), 30, k, 0.5, 0); else place(L.when, cpos.clone().addScaledVector(up, -0.6), 30, k, 0, 0.5);
+      brackets[0].m.visible = false; }
+    // (the single label over all four is now the line by the clock)
     { const k = seg(t, T.now - 0.1, T.now + 0.3), lift = phones[0].u1 * 4.65 * (lay.labPx || 24);
       const p0 = phones[0].labAt.clone().addScaledVector(right, -0.4).addScaledVector(up, lift), p1 = phones[3].labAt.clone().addScaledVector(right, 0.4).addScaledVector(up, lift);
       const bp = [p0.clone().addScaledVector(up, -0.1), p0]; for (let q = 1; q <= 4; q++) bp.push(p0.clone().lerp(p1, q / 5)); bp.push(p1, p1.clone().addScaledVector(up, -0.1));
       updCamLine(brackets[0], bp, 0.01); brackets[0].u.uA.value = k * 0.6; brackets[0].u.uProg.value = 1;
-      place(L.when, p0.clone().lerp(p1, 0.5).addScaledVector(up, 0.05), 24, k, 0, -0.5); }
+      brackets[0].m.visible = false; }
 
     // every step a file: the links run back to the table and four records link up in one row
     phones.forEach((p, i) => { const k = seg(t, T.back[0] + i * 0.1, T.back[1] - 0.3 + i * 0.1), B = back[i];
@@ -413,7 +426,7 @@ export async function create({ canvas, THREE, reduced }) {
       r.m.position.set(q.x, 0.15 + 0.5 * Math.max(0, k) + hop, q.z); r.m.rotation.set(-0.22, Math.atan2(camera.position.x - q.x, camera.position.z - q.z) * 0.6 + lay.phones.yaw * D2R * 0.4, 0);
       r.m.scale.set(0.72 * Math.max(0.001, k), 0.936 * Math.max(0.001, k), 1); r.u.uA.value = a; r.u.uFill.value = fill;
       r.u.uGlow.value = 0.9 * Math.exp(-Math.pow((t - at - 0.3) * 4, 2)) + done * 0.35;
-      place(L.rec[i], new V3(q.x, 1.25, q.z), 24, seg(t, at + 0.05, at + 0.35) + 0.0 * a, 0, -0.5); });
+      place(L.rec[i], new V3(q.x, 1.25, q.z), 30, seg(t, at + 0.05, at + 0.35) + 0.0 * a, 0, -0.5); });
     links.forEach((Lk, i) => { const k = seg(t, T.rowAt[i + 1] - 0.35, T.rowAt[i + 1]); Lk.u.uProg.value = k; Lk.u.uA.value = 0.9 * k; Lk.u.uHead.value = lerp(-1, 2, seg(t, T.done, T.done + 0.6)); Lk.u.uHeadA.value = done; });
     const rc = recPos(1).lerp(recPos(2), 0.5); setGlow(recGlow, rc.clone().setY(0.4), 3.2, done * 0.22 + seg(t, 12.5, 14) * 0.06);
     lights[3].set(rc.x, 1.4, rc.z); lc[3].set(...TEAL).multiplyScalar(0.05 * seg(t, 12.5, 14) + 0.08 * done);

@@ -259,11 +259,11 @@ export async function create({ canvas, THREE, reduced }) {
       fragmentShader: 'precision highp float; varying vec2 vUv; uniform sampler2D uMap; uniform float uA; void main(){ vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb, c.a * uA); }' })));
     m.scale.set(cv.width / s, cv.height / s, 1); overlay.add(m); const l = { m, u, w: cv.width / s, h: cv.height / s, ...o }; labels.push(l); return l;
   }
-  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', fs: id === 'dinis' ? 30 : 26, weight: id === 'dinis' ? 600 : 500 });
-  const cellLab = { newsroom: label('newsroom', { fs: 24, color: '#9fd8d2' }), instagram: label('posting desk', { fs: 24, color: '#9fd8d2' }) };
-  const polLab = label('agent behaviour policy', { fs: 26, weight: 600, pill: 1 }), polSub = label('written: anything not listed is not allowed', { fs: 20, color: '#d6dde2', pill: 1 }), polSub2 = label('today: logged, reviewed, and the pipeline blocks', { fs: 20, color: '#9fd8d2', pill: 1 });
-  const noteLab = label('logged', { fs: 26, weight: 600, pill: 1 }), revLab = label('reviewed', { fs: 26, weight: 600, color: '#9fd8d2', pill: 1 });
-  const siteLab = label('goes out', { fs: 28, weight: 600, pill: 1 }), badLab = label('check failed', { fs: 24, weight: 600, color: '#ff6b5e', pill: 1 }), goodLab = label('checks pass', { fs: 24, weight: 600, color: '#9fe6dd', pill: 1 });
+  for (const id in actors) actors[id].lab = label(STORY.actors.find((a) => a.id === id).label, { color: id === 'dinis' ? '#ffc857' : '#f4f1e8', fs: id === 'dinis' ? 32 : 30, weight: id === 'dinis' ? 600 : 500 });
+  const cellLab = { newsroom: label('newsroom', { fs: 30, color: '#9fd8d2' }), instagram: label('posting desk', { fs: 30, color: '#9fd8d2' }) };
+  const polLab = label('agent behaviour policy', { fs: 30, weight: 600, pill: 1 }), polSub = label('written: nothing unlisted', { fs: 30, color: '#e6ebee', pill: 1 }), polSub2 = label('today: logged and reviewed', { fs: 30, color: '#9fd8d2', pill: 1 });
+  const noteLab = label('logged', { fs: 30, weight: 600, pill: 1 }), revLab = label('reviewed', { fs: 30, weight: 600, color: '#9fd8d2', pill: 1 });
+  const siteLab = label('goes out', { fs: 32, weight: 600, pill: 1 }), badLab = label('check failed', { fs: 30, weight: 600, color: '#ff6b5e', pill: 1 }), goodLab = label('checks pass', { fs: 30, weight: 600, color: '#9fe6dd', pill: 1 });
 
   const tmp = new THREE.Vector3();
   let PX = 1;
@@ -287,9 +287,11 @@ export async function create({ canvas, THREE, reduced }) {
     // camera: three-quarter, looking down on the floor
     const c = lay.cam, push = still ? 0 : win(t, 5.75, 6.35) * (1 - win(t, 8.0, 8.6));
     const fu = (2 * maQ.u + outP[0] + notePos[0]) / 4 - 0.3, fv = (2 * maQ.v + outP[1] + notePos[1]) / 4;
-    const tgt = W(lerp(c.tu, fu, push), lerp(c.tv, fv, push), 0), az = c.az * D2R, el = c.el * D2R, dist = c.dist * lerp(1, land ? 0.7 : 0.64, push);
+    const pp = land ? push : 0; // landscape moves the camera in; portrait zooms the frame about a point low in it (below)
+    const tgt = W(lerp(c.tu, fu, pp), lerp(c.tv, fv, pp), 0), az = c.az * D2R, el = c.el * D2R, dist = c.dist * lerp(1, 0.7, pp);
     camera.fov = c.fov; camera.aspect = w / h; camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, tgt.z + Math.cos(az) * Math.cos(el) * dist);
-    camera.lookAt(tgt); camera.setViewOffset(w, h, 0, -c.sy * (1 - push) * h, w, h); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    camera.lookAt(tgt); const z = land ? 1 : 1 + 0.4 * push, px = 0.9 * w, py = 0.76 * h; // zooming about (px, py) keeps the table out of the bottom fifth
+    camera.setViewOffset(w, h, px * (1 - 1 / z), -c.sy * h + py * (1 - 1 / z), w / z, h / z); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     ocam.left = 0; ocam.right = w; ocam.top = h; ocam.bottom = 0; ocam.updateProjectionMatrix();
     for (const l of labels) { l.W = w; l.H = h; }
 
@@ -297,7 +299,7 @@ export async function create({ canvas, THREE, reduced }) {
     floorU.uGlowA.value = 0.6 + 0.4 * win(t, 0.2, 1.6); leafMat.uniforms.uOpen.value = win(t, 0.1, 1.3);
     for (const lf of leaves) { const k = win(t, 0.05 + lf.k * 0.08, 0.7 + lf.k * 0.08); lf.grp.quaternion.setFromAxisAngle(lf.axis, (1 - k) * 62 * D2R); }
     leafMat.uniforms.uLit.value = win(t, 1.0, 2.0);
-    const ot = win(t, 0.75, 1.5); setRib(outline, 0.9 * win(t, 0.75, 0.85), ot, ot < 1 ? 2 : 0); setRib(outGlow, 0.22 * Math.max(ot, 0.8 * win(t, 0.0, 0.3)), 1);
+    const ot = win(t, 0.75, 1.5); setRib(outline, 0.9 * win(t, 0.75, 0.85) * (1 - 0.6 * push), ot, ot < 1 ? 2 : 0); setRib(outGlow, 0.22 * Math.max(ot, 0.8 * win(t, 0.0, 0.3)) * (1 - 0.7 * push), 1);
     tablePool.u.uA.value = 0.14 + 0.11 * win(t, 1.0, 2.0); setRib(ring, 0.45 * win(t, 1.6, 2.4), win(t, 1.6, 2.4));
 
     // the other cells, already at work, and the thin lines from them to the table
@@ -305,7 +307,7 @@ export async function create({ canvas, THREE, reduced }) {
       const cc = cells[lay2 + cd.id], on = (lay2 === 'land') === land, a = on ? win(t, 0.0, 0.6) : 0;
       setRib(cc.o, 0.75 * a, 1); cc.pl.u.uA.value = 0.18 * a; cc.pl.m.visible = a > 0;
       cc.members.forEach((m, j) => { m.g.m.visible = a > 0; const ang = m.a + t * 0.35 * (j % 2 ? 1 : -1); m.g.m.position.copy(W(cc.cu + Math.sin(ang) * m.r, cc.cv + Math.cos(ang) * m.r, 0.25)); m.g.u.uA.value = 0.5 * a; });
-      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a * (1 - win(t, 3.8, 4.3) * 0.6) * (1 - push), 0, land ? -46 : 66); // each layout places only its own cells
+      if (on) place(cellLab[cd.id], W(cc.cu, cc.cv, 0), a * (1 - win(t, cd.id === 'newsroom' ? 2.5 : 3.2, cd.id === 'newsroom' ? 2.9 : 3.6)), 0, land ? -46 : 66); // each layout places only its own cells
     }
 
     // seats: Dinis comes down to the head; the three who are here rise from the centre and glide out; two arrive from other cells
@@ -387,7 +389,7 @@ export async function create({ canvas, THREE, reduced }) {
     // spheres and their labels
     for (const id in actors) {
       const a = actors[id]; if (!a.pos) { showSphere(a, 0, 0, 0, 0); a.lab.m.visible = false; continue; }
-      showSphere(a, a.pos[0], a.pos[1], a.pos[2], a.k ?? 1, id === 'producer' && dk > 0.5 ? 1.25 : 1);
+      showSphere(a, a.pos[0], a.pos[1], a.pos[2], a.k ?? 1, id === 'producer' && dk > 0.5 ? 1.25 : id === 'dinis' ? 1 - 0.75 * push : 1);
       const inPlay = (id === 'producer' || id === 'maestro') ? win(t, 5.9, 6.2) * (1 - win(t, 8.3, 8.7)) : 0;
       const la0 = a.from ? win(t, a.at - 1.0, a.at - 0.6) : win(t, a.at - 0.2, a.at + 0.2), la = id === 'dinis' ? la0 * (still ? 1 : 1 - win(t, 3.5, 3.8) * (1 - win(t, 8.6, 9.0))) : still ? 0 : Math.max(la0 * (1 - win(t, 3.6, 4.0)), inPlay), lp = W(a.pos[0], a.pos[1], a.pos[2]);
       const side = { journalist: 'l', conductor: 'l', producer: 'r', posting: 'r' }[id], seated = !lanes[id] || t < 5.6;
@@ -396,9 +398,9 @@ export async function create({ canvas, THREE, reduced }) {
       else if (side && seated) place(a.lab, lp, la * (a.k ?? 1), side === 'l' ? -18 : 18, 0, side); else place(a.lab, lp, la * (a.k ?? 1), 0, 26);
     }
     // file labels
-    const pl1 = win(t, 3.25, 3.6) * (1 - push), pl2 = still ? 1 : win(t, 3.6, 3.9) * (1 - win(t, 5.7, 6.0)), pl3 = still ? 1 : win(t, 4.2, 4.5) * (1 - win(t, 5.7, 6.0));
-    if (land) { place(polLab, policy.m.position, pl1, 0, 108); place(polSub, policy.m.position, pl2, 0, 78); place(polSub2, policy.m.position, pl3, 0, 52); }
-    else { place(polLab, policy.m.position, pl1, 0, -46); place(polSub, policy.m.position, pl2, 0, -76); place(polSub2, policy.m.position, pl3, 0, -102); }
+    const pl1 = win(t, 3.25, 3.6) * (1 - push), pl2 = still ? 1 : win(t, 3.6, 3.8) * (1 - win(t, 4.85, 5.0)), pl3 = still ? 1 : win(t, 4.95, 5.15) * (1 - win(t, 6.15, 6.35)), d3 = still ? 36 : 0;
+    if (land) { place(polLab, policy.m.position, pl1, 0, 116); place(polSub, policy.m.position, pl2, 0, 60 + d3 * 1.4); place(polSub2, policy.m.position, pl3, 0, 60); }
+    else { place(polLab, policy.m.position, pl1, 0, -46); place(polSub, policy.m.position, pl2, 0, -100); place(polSub2, policy.m.position, pl3, 0, -100 - d3 * 1.4); }
     place(noteLab, note.m.position, nk * (still ? 1 : 1 - 0.5 * win(t, 8.4, 8.9)), 0, 36);
     place(revLab, rv[15], still ? 0.85 : win(t, 6.8, 7.0) * (1 - win(t, 8.4, 8.7)), 0, 26);
     place(siteLab, W(GATE_U, GW / 2, 1.6), gateA * (1 - push), 16, 6, 'r');
