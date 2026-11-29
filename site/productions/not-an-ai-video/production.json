@@ -18,6 +18,12 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "First cut from treatment v3: nine beats on paper (design.c's look, the creative director's one-film exception), seven new lab scenes (notai-cover, notai-ask, notai-making, notai-batteries, notai-fix, notai-same, notai-people). The cover's picture is Snowbird's real frame peeled to its own wireframe; the making figures computed from the version files; the pixel count and file hashes computed on the viewer's device. One AI voice, labelled in every frame. Player 2."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "From frames of v0.1 through the real player: five scenes (notai-ask, notai-making, notai-batteries, notai-same, notai-people) re-laid so their words sit above the label and captions; player 2's opt-in paper theme and paper ground (studio-manager, 9145ed9), so the edge shades and caption box are paper, not navy. Same words, same voice, 71 s."
   }
  ],
  "status_note": "v0.1 for review by the cell, the creative director and the audience panel. Not yet seen by Dinis Cruz; nothing is published.",

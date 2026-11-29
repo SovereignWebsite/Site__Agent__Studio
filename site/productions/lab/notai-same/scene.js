@@ -42,14 +42,16 @@ const T = { slide: [0.7, 1.9], scan: [2.1, 3.9], result: 3.9, out: [4.7, 5.0], r
 
 // layouts in design px (720 x 1280 portrait, 1280 x 720 landscape); everything is scaled to the canvas
 const LAYOUT = {
-  P: { W: 720, H: 1280, kick: [360, 184, 'center'], A: [40, 228, 304, 380], B: [376, 228, 304, 380], lab: 652, M: [160, 220, 400, 500],
-    num: [360, 872], numSize: 150, word: [360, 942], wordSize: 46, note: [360, 994],
-    list: { x: 48, y: 236, rowH: 74, two: true, hashX: 72, size: 26, top: 218, bottom: 768, bus: 640 }, head: [48, 196],
-    print: [48, 836], printSize: 30, tag: [[48, 934], [48, 992]], tagSize: 46 },
-  L: { W: 1280, H: 720, kick: [72, 84, 'left'], A: [72, 120, 336, 420], B: [440, 120, 336, 420], lab: 580, M: [168, 112, 384, 480],
+// Everything that matters sits above y 900 in portrait and y 520 in landscape: the player's captions sit below.
+// nameY, hashY, busY: where a row's file name, its hash and its lead sit, below the row's top.
+  P: { W: 720, H: 1280, kick: [360, 160, 'center'], A: [40, 192, 304, 380], B: [376, 192, 304, 380], lab: 616, M: [180, 184, 360, 450],
+    num: [360, 780], numSize: 150, word: [360, 840], wordSize: 46, note: [360, 884],
+    list: { x: 48, y: 184, rowH: 66, two: true, hashX: 72, size: 26, top: 172, bottom: 664, bus: 640, nameY: 26, hashY: 54, busY: 46 }, head: [48, 168],
+    print: [48, 716], printSize: 30, tag: [[48, 800], [48, 856]], tagSize: 46 },
+  L: { W: 1280, H: 720, kick: [72, 60, 'left'], A: [72, 80, 304, 380], B: [416, 80, 304, 380], lab: 504, M: [168, 76, 344, 430],
     num: [1010, 352], numSize: 150, word: [1010, 424], wordSize: 46, note: [1010, 474],
-    list: { x: 72, y: 116, rowH: 52, two: false, hashX: 600, size: 26, top: 96, bottom: 486, bus: 900 }, head: [72, 76],
-    print: [72, 560], printSize: 32, tag: [[72, 648]], tagSize: 48 },
+    list: { x: 72, y: 68, rowH: 46, two: false, hashX: 600, size: 26, top: 60, bottom: 392, bus: 900, nameY: 28, hashY: 28, busY: 20 }, head: [72, 56],
+    print: [72, 436], printSize: 32, tag: [[72, 500]], tagSize: 48 },
 };
 
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -178,8 +180,8 @@ export async function create({ canvas, THREE, reduced }) {
       files.forEach((f, i) => {
         const t0 = T.rows + i * T.rowGap, k = ease(win(tq, t0, t0 + T.rowIn)); if (k <= 0) return;
         const y = Ls.y + i * Ls.rowH + (1 - k) * 40;
-        say(f.name, Ls.x, y + 28, { size: Ls.size, w: 600, mono: true, a: k });
-        const hx = Ls.two ? Ls.x + Ls.hashX - Ls.x + 0 : Ls.hashX, hy = Ls.two ? y + 60 : y + 28;
+        say(f.name, Ls.x, y + Ls.nameY, { size: Ls.size, w: 600, mono: true, a: k });
+        const hx = Ls.two ? Ls.x + Ls.hashX - Ls.x + 0 : Ls.hashX, hy = y + Ls.hashY;
         if (f.hash) { const nc = Math.floor(clamp((tq - t0 - 0.2) * 36, 0, 12)); say(`${Ls.two ? 'sha256 ' : ''}${f.hash.slice(0, nc)}`, Ls.two ? Ls.x + 24 : hx, hy, { size: 24, w: 500, mono: true, color: C.slate }); }
         else say('could not be read: no hash', Ls.two ? Ls.x + 24 : hx, hy, { size: 24, w: 500, mono: true, color: C.coral, a: win(tq, t0 + 0.2, t0 + 0.3) });
         x.globalAlpha = 0.9; x.fillStyle = C.grid; x.fillRect(Ls.x, y + Ls.rowH - 8, L.W - Ls.x * 2, 1.5); x.globalAlpha = 1;
@@ -191,7 +193,7 @@ export async function create({ canvas, THREE, reduced }) {
       const fy = L.print[1] - L.printSize * 0.3; let lastY = null, firstY = null;
       files.forEach((f, i) => {
         if (!f.hash) return; const t0 = T.rows + i * T.rowGap + 0.55, k = win(tq, t0, t0 + 0.17); if (k <= 0) return;
-        const y = Ls.y + i * Ls.rowH + (Ls.two ? 52 : 20); x.beginPath(); x.moveTo(hx0, y); x.lineTo(lerp(hx0, Ls.bus, k), y); x.stroke();
+        const y = Ls.y + i * Ls.rowH + Ls.busY; x.beginPath(); x.moveTo(hx0, y); x.lineTo(lerp(hx0, Ls.bus, k), y); x.stroke();
         if (k >= 1) { lastY = y; if (firstY === null) firstY = y; x.beginPath(); x.arc(Ls.bus, y, 5, 0, Math.PI * 2); x.fill(); }
       });
       if (firstY !== null) { x.beginPath(); x.moveTo(Ls.bus, firstY); x.lineTo(Ls.bus, lastY); x.stroke(); }

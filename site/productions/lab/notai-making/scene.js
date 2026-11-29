@@ -40,14 +40,14 @@ const CUM = []; VERSIONS.reduce((a, v, i) => (CUM[i] = a + v.seconds), 0);
 function layout(w, h) {
   const P = h >= w;
   if (P) {
-    const s = w / 720, gx = 24 * s, gw = 672 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 150 * s, rg = 12 * s, gy = 300 * s;
-    return { P, s, gx, gy, cw, ch, gap, rg, lift: 96 * s, clock: { x: w / 2, y: 262 * s, align: 'center' }, line: { x: w / 2, y: 830 * s },
-      meter: { x: 24 * s, y: 864 * s, w: 672 * s, h: 44 * s }, label: { x: 24 * s, y: 946 * s, lines: ['If a video model made these:'], gap: 0 },
+    const s = w / 720, gx = 24 * s, gw = 672 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 140 * s, rg = 10 * s, gy = 244 * s; // everything above y 900: the player's captions sit below
+    return { P, s, gx, gy, cw, ch, gap, rg, lift: 96 * s, clock: { x: w / 2, y: 224 * s, align: 'center' }, line: { x: w / 2, y: 722 * s },
+      meter: { x: 24 * s, y: 744 * s, w: 672 * s, h: 44 * s }, label: { x: 24 * s, y: 818 * s, lines: ['If a video model made these:'], gap: 0, est: 46 * s },
       box: { x: gx - 8 * s, y: gy - 8 * s, w: gw + 16 * s, h: 3 * ch + 2 * rg + 16 * s, size: 76 * s, lines: ['Not counted yet:', 'the AI that', 'wrote the code.'] } };
   }
-  const s = h / 720, gx = 504 * s, gw = w - gx - 40 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 140 * s, rg = 12 * s, gy = 96 * s;
-  return { P, s, gx, gy, cw, ch, gap, rg, lift: 0, clock: { x: 48 * s, y: 206 * s, align: 'left' }, line: { x: gx + gw / 2, y: 612 * s },
-    meter: { x: 48 * s, y: 340 * s, w: 400 * s, h: 44 * s }, label: { x: 48 * s, y: 426 * s, lines: ['If a video model', 'made these:'], gap: 40 * s },
+  const s = h / 720, gx = 504 * s, gw = w - gx - 40 * s, gap = 6 * s, cw = (gw - gap * (COLS - 1)) / COLS, ch = 128 * s, rg = 10 * s, gy = 64 * s; // everything above y 520
+  return { P, s, gx, gy, cw, ch, gap, rg, lift: 0, clock: { x: 48 * s, y: 176 * s, align: 'left' }, line: { x: gx + gw / 2, y: 508 * s },
+    meter: { x: 48 * s, y: 288 * s, w: 400 * s, h: 44 * s }, label: { x: 48 * s, y: 368 * s, lines: ['If a video model', 'made these:'], gap: 36 * s, est: 40 * s },
     box: { x: gx - 8 * s, y: gy - 8 * s, w: gw + 16 * s, h: 3 * ch + 2 * rg + 16 * s, size: 76 * s, lines: ['Not counted yet:', 'the AI that', 'wrote the code.'] } };
 }
 
@@ -160,7 +160,7 @@ export async function create({ canvas, THREE, reduced }) {
       if (tq >= SEG_END + 0.2) {
         x.font = font(32 * s, 500); x.fillStyle = C.slate;
         if (L.P) { x.font = font(56 * s, 800); const nw = x.measureText(numStr).width; x.font = font(32 * s, 500); x.fillText('(an estimate)', L.label.x + nw + 16 * s, ny); }
-        else x.fillText('(an estimate)', L.label.x, ny + 46 * s);
+        else x.fillText('(an estimate)', L.label.x, ny + L.label.est);
       }
     }
 

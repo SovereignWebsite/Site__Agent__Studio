@@ -46,8 +46,10 @@ const gapW = (s) => (s < 1.5 ? 0 : Math.max(1, Math.round(s * 0.5)));   // at tr
 const LAY = {
 // keep: the labels' zone (x0, y0, x1, y1); the block is never drawn inside it, so the words and the pile never overlap.
 // rule: in portrait an ink rule under the labels, the edge of the block's zone.
-  port: { block: [49, 394], hero: [0, 53], start: [230, 780], top: [49, 128], tag: 'below', small: [49, 312], smallLines: 2, keep: [0, 0, 720, 382], rule: 374 },
-  land: { block: [64, 136], hero: [54, 49], start: [880, 450], top: [760, 136], tag: 'right', small: [64, 650], smallLines: 1, keep: [748, 0, 1280, 330] },
+// Everything that matters sits above y 900 in portrait and y 520 in landscape: the player's captions sit below.
+// half: the "½" marker's type size; tagEnd: the marker's top relative to the half battery's centre at rest.
+  port: { block: [49, 356], hero: [0, 53], start: [230, 640], top: [49, 121], lab: [102, 138], tag: 'below', small: [49, 292], smallLines: 2, keep: [0, 0, 720, 352], rule: 350, half: 76, tagEnd: [42, -24.5] },
+  land: { block: [64, 40], hero: [54, 49], start: [880, 380], top: [760, 40], lab: [108, 146], tag: 'right', small: [760, 252], smallLines: 2, keep: [748, 0, 1280, 330], half: 96, tagEnd: [0, -84] },
 };
 
 const T_DRAW = [-0.45, 0.9], T_NUB = 1.0, T_FILL = [1.05, 1.45], T_HALF = 1.45;   // the outline is a third drawn at t = 0
@@ -133,10 +135,10 @@ export async function create({ canvas, THREE, reduced }) {
     g.fillStyle = color; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y);
     return g.measureText(s).width;
   }
-  // "½" in ink on an amber marker, 96 px; returns the marker's width.
-  function halfTag(x, y, a = 1) {
-    if (a <= 0) return 0; g.font = `700 96px ${FONT}`; const tw = g.measureText('½').width, bw = Math.round(tw + 28), bh = 104;
-    g.fillStyle = C.amber; g.fillRect(x, y, bw, Math.round(bh * a)); if (a >= 1) text('½', x + 14, y + 6, { size: 96, weight: 700 });
+  // "½" in ink on an amber marker (96 px landscape, 76 px portrait); returns the marker's width.
+  function halfTag(x, y, a = 1, px = 96) {
+    if (a <= 0) return 0; g.font = `700 ${px}px ${FONT}`; const k = px / 96, tw = g.measureText('½').width, bw = Math.round(tw + 28 * k), bh = 104 * k;
+    g.fillStyle = C.amber; g.fillRect(x, y, bw, Math.round(bh * a)); if (a >= 1) text('½', x + Math.round(14 * k), y + Math.round(6 * k), { size: px, weight: 700 });
     return bw;
   }
 
@@ -196,13 +198,14 @@ export async function create({ canvas, THREE, reduced }) {
     // "½" rides with its battery: from beside the close-up to its place beside the ring.
     const heroPx = 10 * s, tagIn = tq >= T_HALF ? 1 : 0;
     // The tag hugs its battery at every scale: a fixed gap past the battery's edge (room for the ring at the end).
-    const off = L.tag === 'below' ? [-52 + 47 * e, 3.5 * s + 28.5] : [heroPx / 2 + 39, -52];
+    // In portrait it starts below the close-up and ends beside the tiny cell, just under the block.
+    const off = L.tag === 'below' ? [-52 + (L.tagEnd[0] + 52) * e, (3.5 * s + 28.5) * (1 - e) + L.tagEnd[1] * e] : [heroPx / 2 + 39, L.tagEnd[1]];
     const tagX = Math.round(hc[0] + off[0]), tagY = Math.round(hc[1] + off[1]);
-    const tagW = halfTag(tagX, tagY, tagIn);
+    const tagW = halfTag(tagX, tagY, tagIn, L.half), kt = L.half / 96;
     if (tagIn && t >= T_HOLD) { // the drawn line beside the "½"
       const dl = Math.min(2, Math.floor((tq - T_HOLD) * 6) + 1), x = tagX + tagW + 20;
       const lines = ['Drawn by code:', 'about half a charge'];
-      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + 12 + i * 42, { size: 32, weight: i ? 700 : 400 });
+      for (let i = 0; i < dl; i++) text(lines[i], x, tagY + Math.round(12 * kt) - (kt < 1 ? 6 : 0) + i * (kt < 1 ? 38 : 42), { size: 32, weight: i ? 700 : 400 });
     }
 
     // The generated pile's count, top: it counts while the block fills, then rests on "~2,600".
@@ -210,8 +213,8 @@ export async function create({ canvas, THREE, reduced }) {
       const [lx, ly] = L.top, bg = e < 1;
       const done = n >= CHARGES && t >= T_RING[0];
       text(done ? `~${fmt(CHARGES)}` : fmt(n), lx, ly, { size: 96, weight: 700, color: C.coral, bg });
-      text('Same films, generated:', lx, ly + 108, { size: 32, bg });
-      text(`about ${fmt(CHARGES)} iPad charges`, lx, ly + 146, { size: 32, weight: 700, bg });
+      text('Same films, generated:', lx, ly + L.lab[0], { size: 32, bg });
+      text(`about ${fmt(CHARGES)} iPad charges`, lx, ly + L.lab[1], { size: 32, weight: 700, bg });
     }
     if (L.rule && n > 0) { g.fillStyle = C.ink; g.fillRect(L.top[0], L.rule, w - 2 * L.top[0], 2); }
     if (t >= T_HOLD) { const [sx, sy] = L.small, o = { size: 24, color: C.slate };

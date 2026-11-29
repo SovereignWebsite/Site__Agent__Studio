@@ -34,9 +34,10 @@ const OWNER_AT = 0.0, AGENT_AT = (i) => 0.62 + i * 0.17, CHORD_AT = 1.75, CHORD_
 const P_OPEN = [3.0, 3.9, 4.8], DRIFT = 0.9, E_OPEN = 6.5, E_DRAW = 6.95, LINE_AT = 6.6;
 const P_SEAT = P_OPEN.map((a) => a + DRIFT);
 
+// Everything that matters sits above y 900 in portrait and y 520 in landscape: the player's captions sit below.
 function layout(w, h) {
-  if (h >= w) { const s = w / 720; return { P: true, s, cx: 360 * s, cy: 524 * s, R0: 165 * s, dR: 20 * s, text: { x: 360 * s, y: 914 * s, align: 'center', size: 58 * s, lh: 72 * s, max: 640 * s } }; }
-  const s = h / 720; return { P: false, s, cx: 384 * s, cy: 380 * s, R0: 136 * s, dR: 16 * s, text: { x: 724 * s, y: 352 * s, align: 'left', size: 58 * s, lh: 72 * s, max: 1232 * s - 724 * s } };
+  if (h >= w) { const s = w / 720; return { P: true, s, cx: 360 * s, cy: 452 * s, R0: 165 * s, dR: 20 * s, text: { x: 360 * s, y: 786 * s, align: 'center', size: 58 * s, lh: 72 * s, max: 640 * s } }; }
+  const s = h / 720; return { P: false, s, cx: 384 * s, cy: 300 * s, R0: 120 * s, dR: 14 * s, text: { x: 724 * s, y: 296 * s, align: 'left', size: 58 * s, lh: 72 * s, max: 1232 * s - 724 * s } };
 }
 
 // Where every seat is at time t: weights open room in the ring, the radius grows with the room.

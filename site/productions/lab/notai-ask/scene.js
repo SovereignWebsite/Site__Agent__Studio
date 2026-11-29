@@ -37,15 +37,15 @@ function layout(w, h) {
     const s = w / 720;
     return { P: true, s,
       tab0: { x: 60, y: 300, w: 600, h: 424, r: 46 }, tab1: { x: 40, y: 144, w: 136, h: 96, r: 16 },
-      wall: { x: 40, y: 296, w: 496, h: 344, gap: 16, head: 24, foot: 0 }, meter: { x: 592, y: 296, w: 72, h: 344 },
-      floor: { x0: 24, x1: 696, y: 640 }, cards: { x: 40, y: 672, w: 640, gap: 8, rg: 10, ch: 36 },
-      l1: { x: 40, y: 916, size: 48, max: 640 }, l2: { x: 40, y: 996, size: 66, max: 640 } };
+      wall: { x: 40, y: 272, w: 496, h: 280, gap: 16, head: 24, foot: 0 }, meter: { x: 592, y: 272, w: 72, h: 280 },
+      floor: { x0: 24, x1: 696, y: 552 }, cards: { x: 40, y: 576, w: 640, gap: 8, rg: 8, ch: 32 },
+      l1: { x: 40, y: 792, size: 48, max: 640 }, l2: { x: 40, y: 868, size: 66, max: 640 } }; // all above y 900: the player's captions sit below
   }
   const s = h / 720;
   return { P: false, s,
-    tab0: { x: 280, y: 120, w: 720, h: 480, r: 46 }, tab1: { x: 1096, y: 560, w: 144, h: 100, r: 16 },
-    wall: { x: 56, y: 128, w: 432, h: 312, gap: 16, head: 24, foot: 0 }, meter: { x: 528, y: 128, w: 56, h: 312 },
-    floor: { x0: 40, x1: 616, y: 440 }, cards: { x: 56, y: 472, w: 528, gap: 8, rg: 8, ch: 29 },
+    tab0: { x: 280, y: 120, w: 720, h: 480, r: 46 }, tab1: { x: 1096, y: 48, w: 144, h: 100, r: 16 },
+    wall: { x: 56, y: 96, w: 432, h: 256, gap: 16, head: 24, foot: 0 }, meter: { x: 528, y: 96, w: 56, h: 256 },
+    floor: { x0: 40, x1: 616, y: 352 }, cards: { x: 56, y: 380, w: 528, gap: 8, rg: 8, ch: 28 }, // all above y 520
     l1: { x: 656, y: 336, size: 52, max: 584 }, l2: { x: 656, y: 424, size: 72, max: 584 } };
 }
 
