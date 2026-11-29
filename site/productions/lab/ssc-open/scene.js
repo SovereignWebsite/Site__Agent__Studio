@@ -10,54 +10,58 @@ export const meta = {
   id: 'ssc-open',
   title: 'One string, many fields: the frame',
   beat: 'The cover, then the frame closes: seven lights lift off the one string and gather at Guwahati, the string becomes the line to the address, and the credits rest between string and fields.',
-  seconds: 30,
+  seconds: 29,
   sources: [
     { claim: 'The second Seven Sisters International Music Workshop, Guwahati, Monday 31 May to Saturday 5 June 2027; both 2027 events subject to suitable sponsorship; ways to help',
       url: 'https://sevensistersconservatoire.org/get-involved/', title: '2027 Events & Collaboration', publisher: 'Seven Sisters Conservatoire' },
   ],
 };
 
-const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
-const C = { ink: '#f6efe0', amber: '#ffc857', green: '#8fcf7a', silver: '#cfd8e3', rose: '#f2a07b' };
-const V = { amber: [1.0, 0.784, 0.341], rose: [0.949, 0.627, 0.482], silver: [0.812, 0.847, 0.89], green: [0.561, 0.812, 0.478], ink: [0.965, 0.937, 0.878] };
+// Inter, from the newsreel desk's fonts (not copied); system sans if it cannot load.
+const FONT = '"SSC Inter", Inter, system-ui, sans-serif';
+// The designer's palette (29 Nov 2026): one indigo base, amber string, silver river, pale green song thread, paper words.
+const C = { ink: '#f3ead8', dim: '#9aa3b8' };
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const V = { amber: hex('#f2b45a'), silver: hex('#c9d3d9'), green: hex('#b9d9a8'), ink: hex('#f3ead8'), base: hex('#12142e') };
 
 // The words, exactly, in one place. A run is [text, colour, weight]; a paragraph is a list of runs.
 const W = {
-  head: [[['One ', C.ink], ['string,', C.amber]], [['many ', C.ink], ['fields', C.green]]],
-  sub: 'Two folk traditions of Assam',
+  head: [[['One string,', C.ink]], [['many fields', C.ink]]],
+  sub: 'Two folk traditions from Assam',
   title: ['Seven Sisters', 'International Music Workshop'],
   date: 'Guwahati · 31 May to 5 June 2027',
   place: 'Guwahati',
   spons: 'Subject to suitable sponsorship',
   addr: ['sevensistersconservatoire.org', '/get-involved'],
-  roles: ['Sponsors', 'Venues', 'Artists', 'Broadcasters', 'Educators', 'Volunteers'],
+  roles: ['Ideas', 'Sponsors', 'Venues', 'Artists', 'Broadcasters', 'Educators', 'Volunteers'],
   credits: [
-    [['Kushan Gaan:', C.amber, 700], [' Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam)', C.ink, 500]],
-    [['Oi Nitom:', C.green, 700], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 500]],
-    [['Sources:', C.silver, 700], [' Wikipedia · A. Barua (2015) · The Sentinel (2024) · sevensistersconservatoire.org', C.ink, 500]],
-    [['Drawn in code · Voice made by AI · Not an official conservatoire film', 'rgba(246, 239, 224, 0.82)', 500]],
+    [['Kushan Gaan:', C.ink, 600], [' Koch-Rajbongshi community, Goalpara and Dhubri (lower Assam)', C.ink, 400]],
+    [['Oi Nitom:', C.ink, 600], [' Mising community, Dhemaji, Lakhimpur, Majuli (Assam)', C.ink, 400]],
+    [['Sources:', C.ink, 600], [' Wikipedia · A. Barua (2015) · The Sentinel (2024) · sevensistersconservatoire.org', C.ink, 400]],
+    [['A draft for review; not yet approved by the Seven Sisters Conservatoire', C.dim, 400]],
+    [['Drawn in code · Voice made by AI', C.dim, 400]],
   ],
 };
 
 // When things happen (seconds from the scene's start).
-const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, involve: 16, credits: 24, end: 30 };
+const T = { cover: 6, rise: [6.3, 8.2], meet: [10.2, 13.2], workshopEnd: 16, involve: 16, credits: 24, end: 29 };
 
 // Layouts in pixels. port keeps the bottom 26% clear of words and action until the credits; land keeps the bottom 20%.
 const LAY = {
   port: { W: 720, H: 1280, hor: 742, f: 600, cx: 360,
     str: { y: 318, x0: -20, x1: 740 }, head: [[360, 476], [360, 560], 74], sub: [360, 640, 34],
     thread: [[34, 905], [360, 700], [690, 878]], threadB: [[700, 930], [560, 800], [360, 640]],
-    title: [[360, 150, 56], [360, 210, 38]], date: [360, 268, 34], strW: 352, gw: [360, 640], place: [360, 698, 34], spons: [360, 828, 36],
-    arc: { x0: 92, x1: 628, y: 492, lift: 92 },
+    title: [[360, 150, 54], [360, 208, 38]], date: [360, 270, 34], strW: 382, gw: [360, 670], place: [360, 728, 34], spons: [360, 316, 34],
+    arc: { x0: 92, x1: 628, y: 530, lift: 92 },
     line: { y: 532, x0: 70, x1: 650 }, addr: [[360, 612], [360, 670], 46, 640], roles: [[360, 770], [360, 812], 30, 640],
-    cred: { top: 300, w: 616, px: 30, gap: 34 }, credStr: 150 },
+    cred: { top: 300, w: 616, px: 29, gap: 30 }, credStr: 150 },
   land: { W: 1280, H: 720, hor: 412, f: 640, cx: 640,
     str: { y: 112, x0: -20, x1: 1300 }, head: [[640, 214], [640, 292], 70], sub: [640, 360, 32],
     thread: [[70, 548], [640, 408], [1210, 536]], threadB: [[1220, 560], [1000, 470], [640, 392]],
-    title: [[640, 64, 46], null], date: [640, 118, 32], strW: 186, gw: [640, 392], place: [640, 442, 34], spons: [640, 516, 36],
-    arc: { x0: 250, x1: 1030, y: 300, lift: 70 },
-    line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 30, 1120],
-    cred: { top: 132, w: 1080, px: 29, gap: 26 }, credStr: 70 },
+    title: [[640, 88, 46], null], date: [640, 144, 32], strW: 236, gw: [640, 420], place: [640, 470, 32], spons: [640, 186, 32],
+    arc: { x0: 250, x1: 1030, y: 340, lift: 70 },
+    line: { y: 262, x0: 120, x1: 1160 }, addr: [[640, 340], null, 50, 1120], roles: [[640, 420], null, 28, 1120],
+    cred: { top: 112, w: 1080, px: 28, gap: 22 }, credStr: 70 },
 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -70,9 +74,10 @@ function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; 
 const bez = (a, c, b, u) => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * c[0] + u * u * b[0], v * v * a[1] + 2 * v * u * c[1] + u * u * b[1]]; };
 
 export async function create({ canvas, THREE, reduced }) {
+  try { await Promise.all([400, 600].map(async (wt) => { const f = new FontFace('SSC Inter', `url(${new URL(`../newsreel-desk/fonts/inter-latin-${wt}.woff2`, import.meta.url)}) format("woff2")`, { weight: String(wt) }); await f.load(); document.fonts.add(f); })); } catch (e) { /* system sans */ }
   const rnd = prng(31052027);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(1); renderer.setClearColor(0x0e1030, 1);
+  renderer.setPixelRatio(1); renderer.setClearColor(0x12142e, 1);
   const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(0, 720, 0, -1280, -10, 10);
   const disposables = [], keep = (x) => { disposables.push(x); return x; };
   const unit = keep(new THREE.PlaneGeometry(1, 1));
@@ -86,18 +91,18 @@ export async function create({ canvas, THREE, reduced }) {
       float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float riverX(float z){ return 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05; }
       void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-        vec3 ind0 = vec3(0.055, 0.063, 0.188), ind1 = vec3(0.102, 0.122, 0.29), rose = vec3(0.949, 0.627, 0.482);
+        vec3 ind0 = vec3(0.071, 0.078, 0.18) * 0.82, ind1 = vec3(0.071, 0.078, 0.18) * 1.45, rose = vec3(0.949, 0.706, 0.353);
         float k = clamp(p.y / uHor, 0.0, 1.0);
         vec3 col = mix(ind0, ind1, pow(k, 1.6));
         float gl = exp(-pow((uHor - p.y) / (uRes.y * 0.075), 2.0));
-        col += rose * gl * 0.20 * uGlow + vec3(0.30, 0.25, 0.42) * pow(k, 6.0) * 0.12;
+        col += rose * gl * 0.13 * uGlow;
         float dy = p.y - uHor;
         if (dy > 0.0) {
           float z = uF / dy, wx = (p.x - uCx) * z / uF;
           // fields: plots in rows, each its own green, crop rows across or along, dark bunds between
           vec2 g = vec2(wx / 0.95, z / 0.62); g.x += floor(g.y) * 0.37;
           vec2 id = floor(g), f = fract(g); float hsh = h21(id);
-          vec3 green = vec3(0.561, 0.812, 0.478) * (0.42 + 0.42 * hsh) + vec3(0.06, 0.05, 0.0) * step(0.8, h21(id + 7.0));
+          vec3 green = mix(vec3(0.33, 0.52, 0.30), vec3(0.725, 0.851, 0.659), 0.35 * hsh) * (0.48 + 0.34 * hsh);
           float rowsA = sin(z * 26.0) * 0.5 + 0.5, rowsB = sin(wx * 34.0) * 0.5 + 0.5;
           float rows = mix(rowsA, rowsB, step(0.55, h21(id + 3.0)));
           float fw = fwidth(z * 26.0) + fwidth(wx * 34.0);
@@ -110,12 +115,12 @@ export async function create({ canvas, THREE, reduced }) {
           float rx = riverX(z), dr = abs(wx - rx) - 0.21, aw = fwidth(dr) * 1.2 + 1e-4;
           float water = smoothstep(aw, -aw, dr), bank = smoothstep(aw + 0.05, 0.0, abs(dr)) * (1.0 - water);
           float rip = pow(0.5 + 0.5 * sin(z * 15.0 + (wx - rx) * 5.0 - uT * 0.9), 6.0) * (1.0 - clamp(fwidth(z * 15.0), 0.0, 1.0));
-          vec3 silver = vec3(0.812, 0.847, 0.89) * (0.62 + 0.25 * rip) + rose * 0.10 * exp(-z * 0.08);
+          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.62 + 0.25 * rip) + rose * 0.06 * exp(-z * 0.08);
           vec3 ground = mix(green, silver, water);
           ground = mix(ground, vec3(0.04, 0.06, 0.09), bank * 0.6);
           // haze toward the horizon, a little darkness close by
           float haze = 1.0 - exp(-z * 0.075);
-          vec3 hz = mix(ind1, rose * 0.55 + ind1 * 0.5, 0.45 * uGlow);
+          vec3 hz = mix(ind1, rose * 0.4 + ind1 * 0.6, 0.3 * uGlow);
           ground = mix(ground, hz, haze);
           ground *= mix(0.78, 1.0, smoothstep(1.0, 3.0, z));
           col = mix(col, mix(ind1 * 0.9, ground, uPlain), smoothstep(0.0, 1.5, dy));
@@ -152,7 +157,7 @@ export async function create({ canvas, THREE, reduced }) {
       u.uL.value = len; geo.attributes.position.needsUpdate = true; } };
   };
   const NS = 140, NT = 72;
-  const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.rose, 2), thrB = ribbon(NT, V.rose, 2);
+  const str = ribbon(NS, V.amber, 3), thrA = ribbon(NT, V.green, 2), thrB = ribbon(NT, V.green, 2);
 
   // ---- points: stars, the seven lights, Guwahati, the ends of the threads ----
   const NSTAR = 150, NP = NSTAR + 7 + 1 + 4;
@@ -172,7 +177,7 @@ export async function create({ canvas, THREE, reduced }) {
   pts.frustumCulled = false; pts.renderOrder = 4; scene.add(pts);
   const setP = (i, x, y, size, core, col, I) => { pPos[i * 3] = x; pPos[i * 3 + 1] = -y; pSize[i] = size; pCore[i] = core; pCol[i * 3] = col[0]; pCol[i * 3 + 1] = col[1]; pCol[i * 3 + 2] = col[2]; pI[i] = I; };
   const stars = []; for (let i = 0; i < NSTAR; i++) stars.push({ u: rnd(), v: Math.pow(rnd(), 1.3), s: 0.6 + rnd() * 1.1, ph: rnd() * 6.28, sp: 0.4 + rnd() * 0.9, b: 0.25 + rnd() * 0.5 });
-  const SEVEN_T = [V.ink, V.amber, V.silver, V.rose, V.ink, V.green, V.amber].map((c) => c.map((v, i) => lerp(v, V.ink[i], 0.45)));
+  const SEVEN_T = [V.ink, V.amber, V.silver, V.ink, V.green, V.silver, V.amber].map((c) => c.map((v, i) => lerp(v, V.ink[i], 0.45)));
   const seven = []; for (let i = 0; i < 7; i++) seven.push({ jx: (rnd() - 0.5) * 34, jy: (rnd() - 0.5) * 40, ph: rnd() * 6.28, delay: rnd() * 0.5 });
 
   // ---- words: canvas textures on planes, drawn at twice the size ----
@@ -183,7 +188,7 @@ export async function create({ canvas, THREE, reduced }) {
     m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };
   const font = (px, wt) => `${wt} ${px * 2}px ${FONT}`;
   // lines: [[ [text, colour, weight?], ... ], ...]; drawn centred, with a soft dark shadow for contrast
-  const block = (lines, px, wt = 600, lh = 1.28, align = 'center', pill = null) => {
+  const block = (lines, px, wt = 400, lh = 1.28, align = 'center', pill = null) => {
     const widths = lines.map((runs) => runs.reduce((s, r) => { meas.font = font(px, r[2] || wt); return s + meas.measureText(r[0]).width; }, 0));
     const padX = pill ? px * 0.9 : px * 0.6, padY = pill ? px * 0.42 : px * 0.5;
     const cw = Math.ceil(Math.max(...widths) + padX * 4), ch = Math.ceil(lines.length * px * 2 * lh + padY * 4);
@@ -196,7 +201,7 @@ export async function create({ canvas, THREE, reduced }) {
     m.scale.set(cw / 2, ch / 2, 1); m.userData = { w: cw / 2, h: ch / 2 }; return m;
   };
   // wrap a paragraph of runs into lines no wider than maxW (pixels at 1x)
-  const wrap = (runs, px, maxW, wt = 500) => {
+  const wrap = (runs, px, maxW, wt = 400) => {
     const words = []; for (const r of runs) r[0].split(/(?<= )/).forEach((s) => s && words.push([s, r[1], r[2] || wt]));
     const lines = []; let cur = [], cw = 0;
     for (const wd of words) { meas.font = font(px, wd[2]); const ww = meas.measureText(wd[0]).width / 2, wtrim = meas.measureText(wd[0].trimEnd()).width / 2;
@@ -211,20 +216,20 @@ export async function create({ canvas, THREE, reduced }) {
   const words = {};
   for (const k of ['port', 'land']) {
     const L = LAY[k], o = {};
-    o.head = W.head.map((runs) => block([runs.map((r) => [r[0], r[1], 700])], L.head[2], 700, 1.15));
-    o.sub = block([[[W.sub, 'rgba(246, 239, 224, 0.9)']]], L.sub[2], 500);
-    o.title = L.title[1] ? [block([[[W.title[0], C.ink]]], L.title[0][2], 700, 1.15), block([[[W.title[1], C.ink]]], L.title[1][2], 600, 1.15)]
-      : [block([[[W.title.join(' '), C.ink]]], L.title[0][2], 700, 1.15)];
-    o.date = block([[[W.date.split(' · ')[0], C.amber, 700], [' · ' + W.date.split(' · ')[1], C.ink, 600]]], L.date[2], 600);
-    o.place = block([[[W.place, C.amber]]], L.place[2], 700);
-    o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600, 1.2, 'center', 'rgba(242, 160, 123, 0.9)');
-    if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 700, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 700, 1.1), block([[[W.addr[1], C.amber]]], px, 700, 1.1)]; }
-    else { const s = W.addr.join(''), px = fit(s, L.addr[2], 700, L.addr[3]); o.addr = [block([[[W.addr[0], C.ink, 700], [W.addr[1], C.amber, 700]]], px, 700, 1.1)]; }
-    const sep = ['  ·  ', 'rgba(242, 160, 123, 0.95)', 500];
-    const rolesRuns = (list) => list.flatMap((r, i) => (i ? [sep, [r, C.ink, 500]] : [[r, C.ink, 500]]));
-    o.roles = L.roles[1] ? [block([rolesRuns(W.roles.slice(0, 3))], L.roles[2], 500), block([rolesRuns(W.roles.slice(3))], L.roles[2], 500)]
-      : [block([rolesRuns(W.roles)], L.roles[2], 500)];
-    o.cred = W.credits.map((runs) => { const lines = wrap(runs, L.cred.px, L.cred.w); const m = block(lines, L.cred.px, 500, 1.3); m.userData.lines = lines.length; return m; });
+    o.head = W.head.map((runs) => block([runs.map((r) => [r[0], r[1], 600])], L.head[2], 600, 1.15));
+    o.sub = block([[[W.sub, C.ink]]], L.sub[2], 400);
+    o.title = L.title[1] ? [block([[[W.title[0], C.ink]]], L.title[0][2], 600, 1.15), block([[[W.title[1], C.ink]]], L.title[1][2], 400, 1.15)]
+      : [block([[[W.title.join(' '), C.ink]]], L.title[0][2], 600, 1.15)];
+    o.date = block([[[W.date, C.ink, 600]]], L.date[2], 600);
+    o.place = block([[[W.place, C.ink]]], L.place[2], 600);
+    o.spons = block([[[W.spons, C.ink]]], L.spons[2], 600);
+    if (L.addr[1]) { const px = Math.min(fit(W.addr[0], L.addr[2], 700, L.addr[3]), L.addr[2]); o.addr = [block([[[W.addr[0], C.ink]]], px, 600, 1.1), block([[[W.addr[1], C.ink]]], px, 600, 1.1)]; }
+    else { const s = W.addr.join(''), px = fit(s, L.addr[2], 600, L.addr[3]); o.addr = [block([[[s, C.ink, 600]]], px, 600, 1.1)]; }
+    const rolesRuns = (list) => [[list.join(' · '), C.dim, 400]];
+    const rpx = L.roles[1] ? L.roles[2] : fit(W.roles.join(' · '), L.roles[2], 400, L.roles[3]);
+    o.roles = L.roles[1] ? [block([rolesRuns(W.roles.slice(0, 4))], rpx, 400), block([rolesRuns(W.roles.slice(4))], rpx, 400)]
+      : [block([rolesRuns(W.roles)], rpx, 400)];
+    o.cred = W.credits.map((runs) => { const lines = wrap(runs, L.cred.px, L.cred.w, 400); const m = block(lines, L.cred.px, 400, 1.3); m.userData.lines = lines.length; return m; });
     words[k] = o;
   }
   const allWords = (o) => [...o.head, o.sub, ...o.title, o.date, o.place, o.spons, ...o.addr, ...o.roles, ...o.cred];
@@ -302,7 +307,7 @@ export async function create({ canvas, THREE, reduced }) {
     setP(pi++, gw[0], gw[1], lerp(54, 150, flare) * gpulse * Math.min(sx, sy) * 1.0, lerp(5, 11, flare), lerp(0, 1, flare) > 0 ? L2(V.amber, V.ink, 0.3 + 0.2 * flare) .concat([lerp(V.amber[2], V.ink[2], 0.3 + 0.2 * flare)]) : V.amber, gOn * lerp(0.9, 1.3, flare));
     // the ends of the threads glow where they touch the fields
     const endA = thrI * (t < 7.5 ? 1 : 1 - rise), ends = [[ta[0], thrI + toCred * 0.3], [aEnd, endA + toCred * 0.6], [tb[0], rise], [ta[2], 0]];
-    for (const [p, I] of ends) setP(pi++, p[0], p[1], 34, 3.2, V.rose, clamp(I) * 0.9);
+    for (const [p, I] of ends) setP(pi++, p[0], p[1], 34, 3.2, V.green, clamp(I) * 0.9);
     for (const a of ['position', 'aSize', 'aCol', 'aI', 'aCore']) pGeo.attributes[a].needsUpdate = true;
 
     // words
@@ -323,7 +328,7 @@ export async function create({ canvas, THREE, reduced }) {
     const heights = O.cred.map((m) => m.userData.lines * L.cred.px * 1.3);
     const total = heights.reduce((s, v) => s + v, 0) + L.cred.gap * (O.cred.length - 1);
     if (port) y = (L.H * 0.5 - total / 2 + 30) * sy;
-    O.cred.forEach((m, i) => { show(m, w / 2, y + heights[i] / 2, sstep((t - 24.5 - i * 0.7) / 0.9), 12); y += (heights[i] + L.cred.gap) * sy; });
+    O.cred.forEach((m, i) => { show(m, w / 2, y + heights[i] / 2, sstep((t - 24.4 - i * 0.45) / 0.8), 12); y += (heights[i] + L.cred.gap) * sy; });
 
     renderer.render(scene, camera);
   }
