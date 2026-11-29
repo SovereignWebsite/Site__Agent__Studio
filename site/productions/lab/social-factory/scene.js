@@ -24,7 +24,7 @@ const STORY = {
   members: ['producer agent', 'maestro', 'conductor', 'journalist', 'posting agent'], // the publishing cell's agents (not drawn as text)
   files: ['the film', 'the checks', 'the posts'], // the publishing cell's three stacks
   growth: { forming: [0.4, 1.6, 3.0, 4.2], folding: [0.8, 2.4, 3.6], formingLate: [11.4, 12.3, 13.2] }, // cells that form and fold while we watch (start times)
-  words: { voice: 'voice made by AI', title: 'How we publish', end: 'How we publish \u00b7 Agile Cells', disclaimer: 'not affiliated with or endorsed by Instagram, LinkedIn or YouTube' },
+  words: { voice: 'Voice made by AI', title: 'How we publish', end: 'How we publish \u00b7 Agile Cells', disclaimer: ['Not affiliated with or endorsed by', 'Instagram, LinkedIn or YouTube'] },
   timing: { voice: [0, 4], title: [6.4, 10.9], end: [14.5, 17] },
   sprint: { label: 'one sprint', film: [6.2, 7.0], ring: [6.6, 9.4], marks: ['instagram', 'linkedin', 'youtube'], out: [8.7, 9.0, 9.3] },
   close: { pullBack: [11.0, 14.4], calmFrom: 14.0 },
@@ -201,7 +201,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.fillStyle = `rgba(244, 241, 232, ${alpha})`; g.fillText(text, w / 2, hh / 2 + px * 0.08); });
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1, 1)), keep(new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, opacity: 0 })));
     m.scale.set(cw / 2, ch / 2, 1); m.frustumCulled = false; hud.add(m); return m; };
-  const W = STORY.words, voiceP = plate(W.voice, 18, 500, 0.7), titleP = plate(W.title, 40, 600, 1), endP = plate(W.end, 40, 600, 1), discP = plate(W.disclaimer, 16, 400, 0.85);
+  const W = STORY.words, voiceP = plate(W.voice, 30, 500, 0.75), titleP = plate(W.title, 44, 600, 1), endP = plate(W.end, 44, 600, 1), discP = W.disclaimer.map((l) => plate(l, 26, 400, 0.88));
   const place = (m, w, h, yk, op) => { m.position.set(Math.round(w / 2), -Math.round(h * yk), 0); m.material.opacity = op; m.visible = op > 0.004; };
 
   // a final soft overlay: vignette, and in the vertical cut a darker band under the captions
@@ -332,7 +332,7 @@ export async function create({ canvas, THREE, reduced }) {
     ring.m.position.set(HERO.x, 0.01, HERO.z); ring.u.uProg.value = rp; ring.u.uI.value = 0.55 * ringA + (rp >= 1 ? 0.5 * Math.exp(-(t - r1) * 3) : 0); ring.u.uHead.value = rp < 1 ? 1 : 0; ring.u.uCol.value.copy(cInk);
     ring.m.visible = ringA > 0.01;
     // label: on the far side of the ring, on a small dark pill so it reads over anything
-    const lab = new THREE.Vector3(HERO.x - 1.0, 0.4, HERO.z - 1.12); label.position.copy(lab); label.scale.set(1.3, 0.325, 1);
+    const lab = new THREE.Vector3(HERO.x - 1.0, 0.4, HERO.z - 1.12); label.position.copy(lab); const lh = (84 * camera.position.distanceTo(lab)) / hU.uScale.value; label.scale.set(lh * 4, lh, 1); // about 30 px text
     label.material.opacity = sstep((t - 7.4) / 0.6) * (1 - sstep((t - 11.4) / 1.2));
 
     // three pulses out to the marks, then the marks light up at the cell's edge, on the side facing us
@@ -362,9 +362,9 @@ export async function create({ canvas, THREE, reduced }) {
     // words: the AI voice note at the start, the title over the close shot, the end card over a dimmed floor
     const TM = STORY.timing, endK = sstep((t - TM.end[0]) / 0.6), titleK = sstep((t - TM.title[0]) / 0.5) * (1 - sstep((t - TM.title[1] + 0.5) / 0.5));
     const voiceK = 1 - sstep((t - TM.voice[1] + 0.5) / 0.5);
-    place(voiceP, w, h, port ? 0.045 : 0.05, voiceK); place(titleP, w, h, port ? 0.115 : 0.085, titleK);
-    place(endP, w, h, 0.3, endK); place(discP, w, h, 0.3 + 46 / h, endK);
-    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.3 - 20 / h;
+    place(voiceP, w, h, port ? 0.05 : 0.07, voiceK); place(titleP, w, h, port ? 0.115 : 0.085, titleK);
+    place(endP, w, h, 0.28, endK); discP.forEach((m, j) => place(m, w, h, 0.28 + (54 + j * 36) / h, endK));
+    ovU.uTop.value = Math.max(titleK, voiceK * 0.5); ovU.uDim.value = endK; ovU.uCardY.value = 1 - 0.28 - 45 / h;
     hudCam.right = w; hudCam.bottom = -h; hudCam.updateProjectionMatrix();
     renderer.autoClear = true; renderer.render(scene, camera); renderer.autoClear = false; renderer.render(hud, hudCam); renderer.autoClear = true;
   }
