@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0d1aa19",
+   "date_utc": "2026-11-29 00:48",
+   "what": "Rebuild: changes.json after the rebase",
+   "detail": ""
+  },
+  {
    "commit": "201c399",
    "date_utc": "2026-11-29 00:48",
    "what": "build-not-run v0.4 and v0.4-horizontal: Dinis Cruz's fixes and a frame-by-frame pass",
@@ -356,12 +362,6 @@
    "date_utc": "2026-11-28 16:18",
    "what": "Agile Cells film: lab/cells-verticals, work in progress",
    "detail": "A scene-smith's first draft, saved so nothing lives only in the session. Not yet\nlooked at by the lead and not registered in lab/scenes.json."
-  },
-  {
-   "commit": "9f6c2cb",
-   "date_utc": "2026-11-28 16:18",
-   "what": "Agile Cells film: no agilecells.org on screen until the site answers",
-   "detail": "Source lines name the AgileCells and AgentiCCells repositories instead; the end\ncard carries no web address (conductor.c, 28 Nov: the site waits on a merge)."
   }
  ]
 }
