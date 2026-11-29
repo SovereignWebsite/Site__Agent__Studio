@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5031329",
+   "date_utc": "2026-11-29 02:24",
+   "what": "social-posting v0.1: the fifth scene (social-channels); on the timeline",
+   "detail": "Five lab scenes built by scene-smith sub-agents and checked by the film\nlead; v0.1 assembled from treatment v6.2, voiced at 88 s, vertical with\nthe safe area. Status: building, not reviewed, nothing published."
+  },
+  {
+   "commit": "a0190af",
+   "date_utc": "2026-11-29 02:23",
+   "what": "productions: briefing for the Higgsfield agents; plan for the Higgsfield showreel cell",
+   "detail": "At Dinis Cruz's word in c.productions's session, 29 Nov: a briefing on how\nthe Higgsfield agents work, how we work and how they contribute, and a\nnew agile cell to map Higgsfield's features one by one into a showreel\nand a renewal verdict. The cell's film lead is to be started by conductor.c."
+  },
+  {
+   "commit": "533e096",
+   "date_utc": "2026-11-29 02:22",
+   "what": "Productions: the request list for higgsfield.b, and the status page updated",
+   "detail": "Dinis Cruz, 29 Nov 2026, in higgsfield.c's session: he briefed higgsfield.b \"to go to town and to\nbasically act on your request\", requests sent via GitHub. requests.json holds the four trial tests\nwith full briefs, palette, reference frames, rules and the ledger line to return. The status page\nnow shows the trial requested, with no result yet. Paths claimed by conductor.c (9c1e260)."
+  },
+  {
    "commit": "400b6fb",
    "date_utc": "2026-11-29 02:21",
    "what": "lab: social-values, the four Agile values acted out by the cell",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-28 22:41",
    "what": "Start prompt for a new agile cell: a film on using AI to build, not to run",
    "detail": "Dinis Cruz, 28 Nov 2026, in c.productions's session: start a new agile cell to make a video explaining that\nwe use AI to write the software, not to be the software, as a more effective use of technology, using real\nfootage of our films. conductor.c starts the session; this is the prompt it is asked to use."
-  },
-  {
-   "commit": "d0dea64",
-   "date_utc": "2026-11-28 21:43",
-   "what": "Player: under the safe area, a scene's foot line sits above the words on screen",
-   "detail": "Dinis Cruz's recording of agile-history v0.6-vertical (28 Nov 2026) showed the closing scene's foot line\n('One author says the page will endure') faintly behind the two-line words band. With captions_in_frame the\ntext block now ends 19 units above the band's baseline, leaving room for the foot line. Checked on that\nscene at three moments. Dinis posted the recording as it was; this is for the next film.\nplayer.js changed: self-check reviews re-signed."
-  },
-  {
-   "commit": "5f534a3",
-   "date_utc": "2026-11-28 19:45",
-   "what": "A safe area for social media, and the Agile film's vertical v0.6 ready for Instagram and LinkedIn",
-   "detail": "Dinis Cruz, 28 Nov 2026, on the first refresh film posted: the platforms cover the bottom of the frame and LinkedIn\ntrims the sides, so the words were cut. The player's safe_area draws the picture a little smaller from the top,\nputs the words on screen at 76% of the height, leaves the source line out of the frame and the label above the\nwords (on credits, where the words would be). agile-history v0.6-vertical uses it with words on screen and the\nlogo in the corner; same scenes, words and voice as v0.5-vertical. learnings.md records the lesson.\nplayer.js changed: self-check reviews re-signed."
-  },
-  {
-   "commit": "96d95d5",
-   "date_utc": "2026-11-28 18:22",
-   "what": "Record and send: also send a recording saved earlier",
-   "detail": "On his iPad the first recording showed no send box, likely because the browser still held the previous player for\nup to ten minutes. Under the player there is now 'Or send a recording you saved', which opens the same send box for\na file picked from the device."
   }
  ]
 }
