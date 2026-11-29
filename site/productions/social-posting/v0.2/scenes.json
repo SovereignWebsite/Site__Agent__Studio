@@ -1,0 +1,291 @@
+{
+ "id": "social-posting",
+ "version": "v0.2",
+ "title": "How we publish",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI · no presenter · sources on the page",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.3
+ },
+ "from": {
+  "what": "Treatment v6.2, signed off by the cell, and Dinis Cruz's direction",
+  "page": "https://studio.agents.sovereignweb.site/productions/social-posting/treatment.md",
+  "data": "https://studio.agents.sovereignweb.site/productions/social-posting/direction.md"
+ },
+ "brand": "Sovereign Website",
+ "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
+ "brand_corner": true,
+ "captions_in_frame": true,
+ "safe_area": {
+  "scale": 0.82,
+  "top": 0.04,
+  "captions": 0.76
+ },
+ "scenes": [
+  {
+   "id": "factory",
+   "kind": "component",
+   "component": "social-factory",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 7.25,
+   "title": "The factory",
+   "narration": "This is how our films reach your feed: Agile Cells. Small teams of agents, and one person thinking across them.",
+   "sources": [
+    {
+     "claim": "The treatment of this film, signed off by the cell.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/treatment.md",
+     "title": "How we publish: treatment",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Agile Cells: small teams of agents, one person thinking across them.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/01-factory.mp3"
+  },
+  {
+   "id": "cell",
+   "kind": "component",
+   "component": "social-factory",
+   "span": [
+    6,
+    11
+   ],
+   "seconds": 5.91,
+   "title": "One cell, one sprint",
+   "narration": "This cell publishes our films to Instagram, LinkedIn and YouTube. Each film is one sprint.",
+   "sources": [
+    {
+     "claim": "The treatment of this film, signed off by the cell.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/treatment.md",
+     "title": "How we publish: treatment",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "The publishing cell, with the Instagram, LinkedIn and YouTube marks. One sprint.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/02-cell.mp3"
+  },
+  {
+   "id": "lanes",
+   "kind": "component",
+   "component": "social-lanes",
+   "span": [
+    0,
+    10
+   ],
+   "seconds": 10.22,
+   "title": "Lanes",
+   "narration": "Some agents are new, some come from other projects. Each works in a lane written in our agent behaviour policies: anything outside it is logged and reviewed, and only checked work goes out.",
+   "sources": [
+    {
+     "claim": "The agent behaviour policy: written rules, and what is enforced today.",
+     "url": "https://studio.agents.sovereignweb.site/policy/",
+     "title": "Agent Behaviour Policy for Studio",
+     "publisher": "studio.agents.sovereignweb.site"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Agent behaviour policy. Written: anything not listed is not allowed. Today: logged, reviewed, and the pipeline blocks.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/03-lanes.mp3"
+  },
+  {
+   "id": "ipad",
+   "kind": "component",
+   "component": "social-release",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 5.55,
+   "title": "Drawn on the iPad",
+   "narration": "It is drawn on Dinis's iPad, the way your phone draws it. No server draws it.",
+   "sources": [
+    {
+     "claim": "Dinis records the film on his iPad with Record and send.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/facts.md",
+     "title": "How we publish: facts from the posting agent (instagram.c)",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Drawn on the iPad. No server.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/04-ipad.mp3"
+  },
+  {
+   "id": "release",
+   "kind": "component",
+   "component": "social-release",
+   "span": [
+    6,
+    15
+   ],
+   "seconds": 9.15,
+   "title": "The release",
+   "narration": "Then he changes hats and watches as a viewer. If he is happy, he downloads it and sends it, encrypted, through SG/Send. That download is the approval.",
+   "sources": [
+    {
+     "claim": "Dinis Cruz, 29 November 2026: the download, sent through SG/Send, is the approval.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/direction.md",
+     "title": "How we publish: Dinis Cruz's direction",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "recording.mp4 through SG/Send, encrypted. Download = approval.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/05-release.mp3"
+  },
+  {
+   "id": "sealed",
+   "kind": "component",
+   "component": "social-release",
+   "span": [
+    15,
+    21
+   ],
+   "seconds": 6.64,
+   "title": "Checked and sealed",
+   "narration": "The producer agent checks its length, sound and silences, and seals it in a vault with its hash.",
+   "sources": [
+    {
+     "claim": "The studio checks the file and gives its SHA-256; the hash of the Agile v0.6 vertical recording.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/facts.md",
+     "title": "How we publish: facts from the posting agent (instagram.c)",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Streams, length, loudness, silences. Vault. sha256 6ae5a3b4...",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/06-sealed.mp3"
+  },
+  {
+   "id": "channels",
+   "kind": "component",
+   "component": "social-channels",
+   "span": [
+    0,
+    12
+   ],
+   "seconds": 10.22,
+   "title": "Four channels",
+   "narration": "The posting agent checks hash, approval and AI disclosure. No approval, no post. Then a paid Buffer plan sends it to four channels, now or at a set time.",
+   "sources": [
+    {
+     "claim": "The posting agent's checks, its tool's refusals, the four Buffer channels and their settings, the paid Buffer plan.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/facts.md",
+     "title": "How we publish: facts from the posting agent (instagram.c)",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Hash matches. Buffer, paid plan: Instagram, LinkedIn, YouTube, YouTube. Now or scheduled.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/07-channels.mp3"
+  },
+  {
+   "id": "files",
+   "kind": "component",
+   "component": "social-channels",
+   "span": [
+    12,
+    16
+   ],
+   "seconds": 4.69,
+   "title": "Every step a file",
+   "narration": "The links come back: film, file, hash, post.",
+   "sources": [
+    {
+     "claim": "Each post's link is read back and recorded with the film's hash.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/facts.md",
+     "title": "How we publish: facts from the posting agent (instagram.c)",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "film, file, hash, post",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/08-files.mp3"
+  },
+  {
+   "id": "values",
+   "kind": "component",
+   "component": "social-values",
+   "span": [
+    0,
+    18
+   ],
+   "seconds": 22.79,
+   "title": "The four values",
+   "narration": "This film was one sprint, and the four values of the Agile Manifesto are in it. Individuals and interactions over processes and tools: the files serve the conversation. Working software over comprehensive documentation: every round reviewed the film itself. Customer collaboration: Dinis, in every round. Responding to change: at version five the story changed, and the cell rewrote it in minutes.",
+   "sources": [
+    {
+     "claim": "The four values.",
+     "url": "https://agilemanifesto.org/",
+     "title": "Manifesto for Agile Software Development (2001)",
+     "publisher": "agilemanifesto.org"
+    },
+    {
+     "claim": "This film's own rounds and their times.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/process.md",
+     "title": "How we publish: how this film is made",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "The Agile Manifesto (2001): individuals and interactions, working software, customer collaboration, responding to change.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/09-values.mp3"
+  },
+  {
+   "id": "close",
+   "kind": "component",
+   "component": "social-factory",
+   "span": [
+    11,
+    17
+   ],
+   "seconds": 7.27,
+   "title": "The line",
+   "narration": "That is how we publish. Agile Cells: agents in lanes, every step a file, and one person who releases.",
+   "sources": [
+    {
+     "claim": "The treatment of this film, signed off by the cell.",
+     "url": "https://studio.agents.sovereignweb.site/productions/social-posting/treatment.md",
+     "title": "How we publish: treatment",
+     "publisher": "studio.agents.sovereignweb.site (the social-posting cell)"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "How we publish. Agile Cells. Not affiliated with or endorsed by Instagram, LinkedIn or YouTube.",
+   "lead": 0.25,
+   "tail": 0.7,
+   "audio": "audio/10-close.mp3"
+  }
+ ]
+}

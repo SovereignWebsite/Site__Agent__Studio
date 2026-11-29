@@ -51,3 +51,8 @@ How we will make most films from now on, and the film should describe it:
 ## 9. The SG/Send hand-over is the yes (29 Nov 2026, later)
 - "Yes, the SG send kind of replaces [the separate yes] ... we don't want the video to be rendered by the agent themselves, it's not efficient ... So it's also a practical element, but the most important one is that it acts as the yes approval, which is the download, which basically means is the SG send token, which basically is the encrypted file."
 - "So now can you build it?" Build of v0.1 started on this word, from treatment v6.2.
+
+## 10. Answers on v0.1 (29 Nov 2026)
+1. The values block: "agree rework it" (as real moments from this film).
+2. Length: "up to 90 secs is perfect".
+3. Account names on screen: "yes use those account names (all this is based on data that is already on public GitHub repos)". So "Agent RM profile" and "Dinis Cruz" stay on the channel labels.
