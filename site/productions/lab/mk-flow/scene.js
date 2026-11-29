@@ -80,7 +80,7 @@ const LAY = {
 
 // When things happen (seconds from the scene's start).
 const T = { drop: [[2.0, 3.0], [2.6, 3.6]], c3: { go: 3.8, hit: 4.4, rest: [4.9, 5.9] }, chip: 6.1, lock: [6.4, 7.3], out1: [8.4, 9.0],
-  write: 10.2, wdur: 2.4, img: 12.7, idur: 1.6, tags: [13.9, 14.5, 15.1, 15.7], out2: [16.4, 17.0],
+  write: 9.9, wstep: 1.0, wdur: 1.2, img: 1.1, idur: 1.4, tags: [13.9, 14.5, 15.1, 15.7], out2: [16.4, 17.0],
   wall: 17.0, round: [[18.0, 20.3], [21.9, 23.3]], flip: [20.5, 23.5], sign: 25.0 };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -120,6 +120,8 @@ export async function create({ canvas, THREE, reduced }) {
     vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float; uniform vec2 uRes; uniform float uCy, uDark, uWarm, uHor, uT;
       float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
       void main(){ vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), p = px / uRes; float asp = uRes.x / uRes.y;
         vec3 base = vec3(0.071, 0.078, 0.180);
         vec2 q = (p - vec2(0.5, uCy)) * vec2(asp, 1.0) / max(asp, 1.0);
@@ -142,17 +144,19 @@ export async function create({ canvas, THREE, reduced }) {
           float row = floor(z / 0.46), rh = h21(vec2(row, 3.1)), pw = 0.55 + 0.8 * rh;
           vec2 gg = vec2(wx / pw + rh * 7.0, z / 0.46), id = floor(gg), ff = fract(gg); float hs = h21(id);
           vec3 green = mix(vec3(0.20, 0.33, 0.22), vec3(0.42, 0.55, 0.38), hs * hs) * (0.6 + 0.3 * h21(id + 5.0));
+          float ori = step(0.7, h21(id + 3.0)), rows = mix(sin(wx * 38.0), sin(z * 30.0), ori) * 0.5 + 0.5, rfw = mix(fwidth(wx * 38.0), fwidth(z * 30.0), ori);
+          green *= 0.86 + 0.22 * mix(rows, 0.5, clamp(rfw * 0.7, 0.0, 1.0));
           vec2 e = min(ff, 1.0 - ff), bw = vec2(fwidth(gg.x), fwidth(gg.y));
           float bund = max(smoothstep(bw.x * 1.2 + 0.01, 0.01, e.x), smoothstep(bw.y * 1.2 + 0.015, 0.015, e.y));
-          green = mix(green, vec3(0.05, 0.07, 0.09), bund * 0.7 * (1.0 - clamp((bw.x + bw.y) * 1.6, 0.0, 1.0)));
-          float rx = 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05, rw = 0.22 + 0.08 * sin(0.47 * z + 2.0) + (h21(vec2(floor(z * 6.0), 2.0)) - 0.5) * 0.01;
+          green = mix(green, vec3(0.05, 0.07, 0.09), bund * 0.45 * (1.0 - clamp((bw.x + bw.y) * 1.6, 0.0, 1.0)));
+          float rx = 0.55 * sin(0.33 * z + 1.25) + 0.16 * sin(0.95 * z + 0.4) - 0.05, rw = 0.22 + 0.08 * sin(0.47 * z + 2.0) + (vn(vec2(z * 1.7, 3.0)) - 0.5) * 0.05;
           float dr = abs(wx - rx) - rw, aw = fwidth(dr) * 1.2 + 1e-4, water = smoothstep(aw, -aw, dr);
-          float streak = pow(h21(vec2(floor(wx * 8.0), floor(z * 20.0 - uT * 1.2))), 6.0);
-          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.42 + 0.25 * streak);
+          float fd = clamp(fwidth(z * 16.0) * 0.8, 0.0, 1.0), streak = mix(pow(vn(vec2(wx * 2.6 + 1.7, z * 16.0 - uT * 1.1)), 3.0) * 0.8, 0.15, fd);
+          vec3 silver = vec3(0.788, 0.827, 0.851) * (0.36 + 0.3 * streak + 0.1 * vn(vec2(wx * 1.2, z * 1.4)));
           vec3 ground = mix(green, silver, water);
           float haze = 1.0 - exp(-z * 0.09);
           ground = mix(ground, base * 1.3, haze);
-          ground *= 0.5;
+          ground *= 0.42;
           col = mix(col, ground, smoothstep(0.0, 2.0, dy));
         }
         col *= mix(1.0, 0.8, smoothstep(uDark - 0.06, uDark + 0.02, p.y));
@@ -353,11 +357,11 @@ export async function create({ canvas, THREE, reduced }) {
       L.pics.forEach(([x, y], i) => text(port ? W.pics[i] : W.pics.join(' '), x, y, L.tpx, 600, C.paper, ss(9.2 + 0.3 * i, 9.8 + 0.3 * i, t) * o2));
       L.cols.forEach((cx, c) => {
         const tt = W.tokens[c], ty = 9.6 + 0.3 * c, n = Math.floor(tt.length * clamp((t - ty) / 0.7));
-        text(tt.slice(0, n), cx, L.tok, LBL, 600, t > T.write + 0.25 * c - 0.3 && t < T.write + 0.25 * c + T.wdur ? C.amber : C.paper, o2);
+        text(tt.slice(0, n), cx, L.tok, LBL, 600, t > T.write + T.wstep * c - 0.3 && t < T.write + T.wstep * c + (c < 2 ? T.wstep - 0.3 : T.wdur) ? C.amber : C.paper, o2);
         const r = pics[c], fy = F.y - F.h / 2;
         placeRect(r, cx, F.y, F.w, F.h); r.u.uHasTex.value = 1; r.u.uA.value = tx('v0.3', PICS[c]); r.u.uB.value = r.u.uA.value; r.u.uWhich.value = 0;
         r.u.uEdge.value.set(...AG[c]); r.u.uLines.value = 0; r.u.uScan.value = -1; r.u.uDim.value = 1; r.u.uRad.value = 8;
-        const w0 = T.write + 0.25 * c, cp = clamp((t - w0) / T.wdur), im = clamp((t - T.img - 0.25 * c) / T.idur);
+        const w0 = T.write + T.wstep * c, cp = clamp((t - w0) / T.wdur), im = clamp((t - w0 - T.img) / T.idur);
         r.u.uCode.value = t > w0 ? Math.max(cp, 0.0001) : 0; r.u.uImg.value = im; r.u.uFillA.value = 0.55 * ss(9.6, 10.2, t);
         const tagHit = c === 0 ? [0] : c === 1 ? [1] : [2, 3], fl = tagHit.reduce((s, j) => s + Math.exp(-(((t - T.tags[j] - 0.2) / 0.3) ** 2)), 0);
         r.u.uEdgeI.value = (0.35 + 0.5 * ss(9.6, 10.2, t)) + 0.6 * fl; r.u.uFlash.value = 0.5 * fl; r.u.uOp.value = o2;
