@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "bc20d38",
+   "date_utc": "2026-11-29 22:00",
+   "what": "productions: not-an-ai-video; player2: ground paper and shade false, opt-in",
+   "detail": "Defaults unchanged, so no existing digest moves. A film on a paper ground sets \"ground\": \"paper\" (shades and caption box in paper, box at 90%) and/or \"shade\": false."
+  },
+  {
    "commit": "d39f3b7",
    "date_utc": "2026-11-29 21:59",
    "what": "not-an-ai-video: v0.1 assembled (nine beats, seven lab scenes, player 2, AI voice 71 s); not yet listed in productions.json (entry sent to the studio manager)",
@@ -355,12 +361,6 @@
    "commit": "afe1f8b",
    "date_utc": "2026-11-29 21:27",
    "what": "crm-for-cells: treatment v0.2, the journalist's notes (no overclaim on email and twins) and the shared scenes",
-   "detail": ""
-  },
-  {
-   "commit": "d18b015",
-   "date_utc": "2026-11-29 21:27",
-   "what": "not-an-ai-video: treatment follows the brand note (no studio line, end card layout)",
    "detail": ""
   }
  ]

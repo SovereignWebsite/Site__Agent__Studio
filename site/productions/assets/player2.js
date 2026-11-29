@@ -11,6 +11,7 @@ const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const THEMES = {
   ink: { bg1: '#0b1420', bg2: '#12263a', ink: '#f4f1e8', dim: '#b9c3cc', accent: '#ffc857', pA: '#ffb347', pB: '#5fd0c5' },
+  paper: { bg1: '#f4f1e8', bg2: '#ece7da', ink: '#0b1420', dim: '#5b6472', accent: '#8f5c00', pA: '#ffc857', pB: '#5fd0c5' }, // design.c's tokens, for a film on paper (with "ground": "paper")
   space: { bg1: '#07060f', bg2: '#151033', ink: '#f6f3ff', dim: '#bdb8d9', accent: '#ffd166', pA: '#ffb03a', pB: '#7fb7ff' },
 };
 function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
