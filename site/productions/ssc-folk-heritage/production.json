@@ -47,6 +47,18 @@
    "date": "2026-11-29",
    "status": "building",
    "notes": "The landscape cut of v0.4."
+  },
+  {
+   "version": "v0.5",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "v0.4 re-voiced with the requester's checked pronunciations (film/pronunciation.md, PR #3) in the voice-only say fields; captions unchanged. 89.7 s."
+  },
+  {
+   "version": "v0.5-horizontal",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "The landscape cut of v0.5."
   }
  ],
  "rules": "Cards 1 and 2 only; card 3 is sacred and out. 'Subject to suitable sponsorship' with every workshop mention. No photos, no logos, no people drawn, no AI music. Every Rajbongshi and Mising name checked before anything is shown outside. Nothing is posted.",
@@ -77,5 +89,5 @@
  "owner_feedback": [],
  "pages": [],
  "storyboard": "treatment.md, the script and the storyboard",
- "status_note": "v0.4 being built (venue correction) for Dinis Cruz to watch in place of v0.3. A draft: names not yet checked. Not approved; nothing published."
+ "status_note": "v0.5: names re-voiced as the requester checked them; for Dinis Cruz to watch. Not approved; nothing published."
 }
