@@ -1,6 +1,6 @@
-# Treatment v5: How we publish
+# Treatment v5.1: How we publish
 
-Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is rewritten from Dinis Cruz's direction of 29 Nov (direction.md): the film is about **agentic cells at work**, it shows **how we publish now** (not how we got here), and it shows **how this film itself is made**. Facts from instagram.c (facts.md); the brief (brief.md); earlier notes (notes.md); v1 to v4 are in the git history. This is the big brief: each agent signs it off or sends notes, then Dinis. Nothing is built yet.
+Film lead: c.productions-social, 29 Nov 2026. Working id: social-posting. v5 is rewritten from Dinis Cruz's direction of 29 Nov (direction.md): the film is about **agentic cells at work**, it shows **how we publish now** (not how we got here), and it shows **how this film itself is made**. Facts from instagram.c (facts.md); the brief (brief.md); earlier notes (notes.md); v1 to v4 are in the git history. This is the big brief: each agent signs it off or sends notes, then Dinis. v5.1 applies the journalist's and instagram.c's sign-off notes (notes.md). Nothing is built yet.
 
 ## 1. The line and the shape
 
@@ -34,8 +34,8 @@ What went from v4: the opening on the platforms covering our words, and the limi
 BLOCK 1 · "The factory" · 7 s
 
 VOICE (made by AI)
-    This is our studio at work. Small cells of agents,
-    each set up for one job, each with a person in it.
+    This is our studio at work: small agentic cells, each set up for one job,
+    and one person thinking across them.
 
 PICTURE
     A wide field of small glowing cells on shelves, like a quiet factory
@@ -78,7 +78,7 @@ VOICE
 PICTURE
     The cell opens like a round table. Lights take their places, each with
     a small label: Dinis (amber, at the head), the producer agent, the
-    posting agent, the maestro, the conductor. Two lights arrive from
+    maestro, the conductor. Two lights arrive from
     outside the cell, along thin lines from other cells: the journalist
     from the newsroom, the posting agent from the Instagram site.
     Each light leaves a small file on the table as it sits: its role.
@@ -145,9 +145,8 @@ SOURCES
 BLOCK 7 · "Four channels" · 10 s
 
 VOICE
-    Then it fans out, through a paid Buffer plan, to our four channels:
-    Instagram, LinkedIn, and two YouTube channels.
-    One draft each, each with its own settings, each read back.
+    Then a paid Buffer plan fans it out to our four channels:
+    Instagram, LinkedIn, and two on YouTube. One draft each, each read back.
 
 PICTURE
     The post rises into a hub labelled Buffer. Four lines fan out to four
@@ -173,7 +172,7 @@ BLOCK 8 · "On his yes" · 8 s
 
 VOICE
     Then it waits. A live post cannot be paused, only deleted,
-    so the yes comes first. The tool will not post without it.
+    so the yes comes first.
 
 PICTURE
     The cell dims and holds a full second. The amber light brightens and
@@ -203,12 +202,15 @@ SOURCES
 BLOCK 10 · "This film, too" · 15 s
 
 VOICE
-    This film was made the same way. A journalist wrote the brief.
-    The posting agent checked the facts. Everyone signed off one big brief,
-    and a production team built it, block by block. Then rounds:
-    the cell reviews screenshots of every block, a designer, critics,
-    synthetic viewers. And Dinis, thinking in the loop:
-    he reviews, art directs, and goes deep where it matters.
+    This film was made the same way. Agents came to the table, some from
+    other projects, and all of them signed off one big brief.
+    A production team built it, block by block. Then the loop: every agent
+    reviews screenshots of each block, then a designer, critics and
+    synthetic viewers, round after round. And Dinis, thinking in the loop:
+    reviewing, art directing, going deep where it matters.
+
+    (Honesty rule: before Dinis approves, the voice names only the steps
+    that really happened on this film; process.md is the record.)
 
 PICTURE
     The cell around this film. A brief file passes round the table and
@@ -217,7 +219,9 @@ PICTURE
     each block to the lights round the table; little notes fly back; the
     blocks change; the loop turns again, faster. Viewer lights from outside
     watch a frame and send back marks. The amber light leans in on one
-    block, then another.
+    block, then another. Beside the table, for two seconds, one light keeps
+    writing on a long scroll: the chronicle (process.md), every step a file,
+    applied to the making.
 
 ON SCREEN
     brief -> signed -> built -> reviewed -> again
@@ -243,7 +247,7 @@ ON SCREEN
     small print: not affiliated with or endorsed by Instagram, LinkedIn or YouTube
 ```
 
-Narration: about 230 words, about 85 s.
+Narration: about 210 words, about 82 s, with the full second of stillness in block 8.
 
 ## 3. The storyboard, in text pictures (vertical, safe area on)
 
@@ -255,7 +259,7 @@ BLOCK 1 FACTORY         BLOCK 2 ONE CELL        BLOCK 3 THE TABLE
 | (o) (o)  (o) (o) |    |                  |    |   from newsroom  |
 |  ::   ::   ::    |    |    (IG)          |    |        \         |
 | (o) (o)* (o) (o) |    |   .------.  (in) |    |   .---(*)---.    |
-|  ::   ::   ::    |    |  ( o  o  )       |    |  ( P   o   I )   |
+|  ::   ::   ::    |    |  ( o  o  )       |    |  ( P   M   C )   |
 | (o) (o)  (o) (o) |    |   '------'  (YT) |    |   '--o---o--'    |
 |  ::   ::   ::    |    |                  |    |   [f][f][f][f]   |
 |                  |    |                  |    |       /          |
@@ -263,7 +267,7 @@ BLOCK 1 FACTORY         BLOCK 2 ONE CELL        BLOCK 3 THE TABLE
 | one amber light  |    |                  |    | one person ·     |
 |                  |    |                  |    | agents · files   |
 +------------------+    +------------------+    +------------------+
- (o) a cell, :: files    zoom in on one cell     P producer, I posting
+ (o) a cell, :: files    zoom in on one cell     P producer, M maestro, C conductor
 
 BLOCK 4-6               BLOCK 7 FOUR CHANNELS   BLOCK 8 ON HIS YES
 +------------------+    +------------------+    +------------------+
