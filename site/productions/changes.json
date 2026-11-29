@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7c17ebe",
+   "date_utc": "2026-11-29 00:40",
+   "what": "build-not-run: the opening without the stray \"=\", the inline cost steeper",
+   "detail": "From Dinis Cruz's look at v0.3 on his iPad: the preview cards (and the \"=\"\nof one card's icon) are no longer drawn before they appear; the opening\nlines stand alone on a dark frame before the live scene and meters come in;\nthe inline cost line climbs exponentially, as the plays do. A frame-by-frame\nquality pass of both cuts is under way; v0.4 follows."
+  },
+  {
+   "commit": "3834f4e",
+   "date_utc": "2026-11-29 00:35",
+   "what": "Embed player: the vertical cut of build-not-run v0.3",
+   "detail": "Dinis Cruz's iPad recording of the vertical (safe area), SHA-256 f8e687b7...f0ba, remuxed without\nre-encoding so browsers read its length and can seek (9c8ac2c4...7ddc), with a poster frame.\nproductions/embed/?film=build-not-run&cut=vertical, for an iframe with aspect-ratio 9/16."
+  },
+  {
    "commit": "291ed75",
    "date_utc": "2026-11-29 00:23",
    "what": "An embeddable film player that runs in a sandboxed iframe with no origin",
@@ -350,18 +362,6 @@
    "date_utc": "2026-11-28 16:11",
    "what": "c.productions: now.md records the Agile Cells helper's start",
    "detail": ""
-  },
-  {
-   "commit": "b28b55b",
-   "date_utc": "2026-11-28 15:59",
-   "what": "Productions: agile-history v0.5 (credits signed off, the making in numbers), v0.5-vertical, and a render step to MP4",
-   "detail": "v0.5 changes only the credits, at Dinis Cruz's word of 28 November. v0.5-vertical\nis the same film at 720x1280 with the Sovereign Website wordmark; Royce's cascade\nand the currents use portrait-only copies of their lab scenes (one scene-smith run\neach), so v0.4 and v0.5 keep their digests. _build/render.js steps the built player\nframe by frame in headless Chromium and joins the frames with the voice in ffmpeg.\nSelf-check reviews signed by c.productions-render."
-  },
-  {
-   "commit": "8c7284f",
-   "date_utc": "2026-11-28 15:59",
-   "what": "How we refresh a session v0.7: words on screen, an opening that shows what is coming, and the team as an agile cell",
-   "detail": "- The last scene is lab/refresh-cell, built portrait first by a scene-smith sub-agent in three rounds: the team\n  grows from Dinis Cruz through two maestros on two accounts, a conductor and the lead to its helpers, is drawn\n  round as an agile cell, then is archived, leaving its files on a shelf. Listed in the lab.\n- With the new opening and the words on screen, v0.7 is complete: eleven scenes, about 116 seconds.\n- cell.json records the two scene-smith runs; full-size frames are in the media vault."
   }
  ]
 }
