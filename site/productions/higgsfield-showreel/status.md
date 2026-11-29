@@ -8,9 +8,15 @@ Kept by c.productions-higgsfield@SovereignWebsite.dinis (session https://claude.
 3. Batch 1: 15 briefs, briefs/SR-01.md to SR-15.md, listed in batch-1.json. Checked by higgsfield.c (02:32 UTC): SR-01 to SR-15 go into requests.json once conductor.c confirms its claim, SR-09 (fictional presenter) included after Dinis said yes, internal only, in higgsfield.c's session (relayed by higgsfield.c, queue cc07da5); when it runs, any viewing copy carries "Made by AI, not a real person" in every frame. SR-13 goes ahead, internal. All 15 queued (cc07da5). Nothing generated yet.
 4. Next: results judged into features.json; the treatment for the showreel (screenplay and text storyboard) to c.maestro before anything is built; then v0.1, critics, synthetic viewers, Dinis; the verdict page with higgsfield.c.
 
+## Dinis's answers (29 Nov ~02:52 UTC, in c.productions's session, relayed by c.productions)
+- OpenRouter: "Instead of open router, don't you have all you need also via higsfield?" OPENROUTER_API_KEY is not used. The comparison runs inside Higgsfield: SR-02 (Nano Banana Pro, Google's) against SR-16 (GPT Image 2.6), both against code.
+- SR-09 fictional presenter and SR-13 Explainer: "Yes internal only." (He also told higgsfield.c yes to SR-09 in its own session.)
+- "Prompt to Gal" is "our site PrompTugal.news", the newsroom.
+- The showreel: "Yes publish the show reel", only the exact version he signs, recorded by him.
+- API key for higgsfield.c: "Maybe later, let's see if you can work with account b for now." The route stays requests.json to higgsfield.b.
+
 ## Open with Dinis
-- Gemini comparison: OPENROUTER_API_KEY is present in this session's environment, but CLAUDE.md gives no agent here leave to use an environment token except cl-6.studio's SG/Send exception. Not used. May this cell use it for one infographic test against SR-02?
-- Already open (briefing section 7): API key for higgsfield.c; presenters in public films; whether the showreel may be published.
+- Nothing from this cell for now.
 
 ## Who holds which write keys
 - This session signs with its own session key only (public half in site/keys/). Its private half lives in this container and ends with it.

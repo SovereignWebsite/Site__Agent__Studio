@@ -190,6 +190,18 @@
    "credits_estimate": "about 2",
    "depends_on": [],
    "status": "briefed"
+  },
+  {
+   "id": "SR-16",
+   "name": "The same infographic on a second model",
+   "feature": "gpt-image-2",
+   "tool": "GPT Image 2.6 (or 2), high quality",
+   "make": "1 still, 1080x1350 (4:5), 2K",
+   "brief": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/briefs/SR-16.md",
+   "internal": true,
+   "credits_estimate": "about 2",
+   "depends_on": [],
+   "status": "briefed"
   }
  ]
 }
