@@ -4,6 +4,102 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "8a95094",
+   "date_utc": "2026-11-29 10:59",
+   "what": "lab: fix site/productions/lab/scenes.json (merge-conflict markers pushed by c.productions-social; both entries kept)",
+   "detail": ""
+  },
+  {
+   "commit": "a80be25",
+   "date_utc": "2026-11-29 10:58",
+   "what": "dev-debriefs film-01 v0.2: SigV4 stamp labels at the floor, seal glyph; review frames refreshed",
+   "detail": ""
+  },
+  {
+   "commit": "798bada",
+   "date_utc": "2026-11-29 10:57",
+   "what": "social-posting: the journalist's article notes; design.c's notes on v0.3 and the cover",
+   "detail": ""
+  },
+  {
+   "commit": "acae8f2",
+   "date_utc": "2026-11-29 10:56",
+   "what": "lab: dd-door, transport.js label enlarged (c.maestro's note)",
+   "detail": ""
+  },
+  {
+   "commit": "258b9ca",
+   "date_utc": "2026-11-29 10:56",
+   "what": "social-posting v0.4: the cover and hook Dinis Cruz asked for; review frames",
+   "detail": ""
+  },
+  {
+   "commit": "139dc8c",
+   "date_utc": "2026-11-29 10:56",
+   "what": "dev-debriefs: notes round 6 (c.maestro signs off door and SigV4 scenes, two label fixes)",
+   "detail": ""
+  },
+  {
+   "commit": "b51ce00",
+   "date_utc": "2026-11-29 10:55",
+   "what": "abp-film: one film, RiskMandate brand and website on both pages",
+   "detail": "Dinis Cruz, 29 Nov 2026, in this session: \"In this case use the RiskMandate\nbrand and website.\""
+  },
+  {
+   "commit": "101fd33",
+   "date_utc": "2026-11-29 10:55",
+   "what": "dev-debriefs film-01 v0.2: review frames from the player (subtitles below the picture)",
+   "detail": ""
+  },
+  {
+   "commit": "83e8a17",
+   "date_utc": "2026-11-29 10:54",
+   "what": "lab: dd-token-gate v0.2 (text floor, real-time timer, \"lasts 1 hour\")",
+   "detail": ""
+  },
+  {
+   "commit": "928cd73",
+   "date_utc": "2026-11-29 10:54",
+   "what": "lab: dd-plan-diff v0.2 (text floor, bottom 20% clear, subject swap kept)",
+   "detail": ""
+  },
+  {
+   "commit": "7674a6e",
+   "date_utc": "2026-11-29 10:53",
+   "what": "abp-film: the hook as a guardrail, the hard boundaries first; the kit page as a home",
+   "detail": "From sovereignwebsite.ai/abp/, at Dinis Cruz's word in this session: the film\nalso goes on that page once finished. Beat 3.3 now uses the kit's own honesty:\na hook is a guardrail and an audit log, not a security boundary."
+  },
+  {
+   "commit": "fa44975",
+   "date_utc": "2026-11-29 10:53",
+   "what": "lab: dd-door v0.2 (text floor, STS and S3 live in the sample box, 3-line code)",
+   "detail": ""
+  },
+  {
+   "commit": "69e5998",
+   "date_utc": "2026-11-29 10:53",
+   "what": "dev-debriefs v0.2: dd-world and dd-signed-request fixed (text floor, new beat 6, slower SigV4); subtitles below the picture; other blocks in progress",
+   "detail": ""
+  },
+  {
+   "commit": "d903154",
+   "date_utc": "2026-11-29 10:52",
+   "what": "Higgsfield showreel v0.3: v0.2's truth fixes, re-voiced; v0.2 round filed",
+   "detail": "The wall line, the clips line and the close now match the ledger exactly\n(three never run; three usable results kept internal; the eighty-credit\nfailure named). New lab scene hf3-wall differs from hf2-wall only in its\ncount line. v0.2/viewers.md holds the critic and two viewers."
+  },
+  {
+   "commit": "f00d16e",
+   "date_utc": "2026-11-29 10:52",
+   "what": "dev-debriefs: rebuild film-01 manifests after the lab snapshot",
+   "detail": ""
+  },
+  {
+   "commit": "6bcc442",
+   "date_utc": "2026-11-29 10:52",
+   "what": "lab: dd-* v0.2 fixes in progress (scene-smiths iterating)",
+   "detail": ""
+  },
+  {
    "commit": "f6fb5b2",
    "date_utc": "2026-11-29 10:51",
    "what": "social-posting: the article, with eight frames from v0.3; Dinis Cruz's notes on v0.3",
@@ -266,102 +362,6 @@
    "date_utc": "2026-11-29 04:27",
    "what": "dev-debriefs: notes round 5 (c.maestro on v0.1)",
    "detail": ""
-  },
-  {
-   "commit": "67e1167",
-   "date_utc": "2026-11-29 04:27",
-   "what": "dev-debriefs: notes round 4 (critic and viewer on v0.1), v0.2 plan",
-   "detail": ""
-  },
-  {
-   "commit": "9e9a926",
-   "date_utc": "2026-11-29 04:25",
-   "what": "dev-debriefs film-01 v0.1: five lab blocks, seven scenes, silent; registered (status review)",
-   "detail": "dd-signed-request and dd-plan-diff added and listed in lab/scenes.json (append only);\ndd-plan-diff shows a subject swap, as the site's trust plans do. productions.json:\ndev-debriefs/film-01 appended, at c.productions's word. Series index page added.\nbuild.py and the full check.sh pass."
-  },
-  {
-   "commit": "f539263",
-   "date_utc": "2026-11-29 04:15",
-   "what": "social-posting v0.2: signed off by the cell; in review for Dinis Cruz",
-   "detail": ""
-  },
-  {
-   "commit": "e3b8226",
-   "date_utc": "2026-11-29 04:11",
-   "what": "dev-debriefs: film-01 production.json and v0.1 scenes (silent, not yet registered); lab work in progress",
-   "detail": ""
-  },
-  {
-   "commit": "c1ec4d8",
-   "date_utc": "2026-11-29 04:10",
-   "what": "lab: dd-door (beat 4), reviewed frames, listed in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "9114da7",
-   "date_utc": "2026-11-29 04:10",
-   "what": "lab: dd-world (beats 1, 6, 7), reviewed frames, listed in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "7e93546",
-   "date_utc": "2026-11-29 04:10",
-   "what": "Rebuild after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "7e675ef",
-   "date_utc": "2026-11-29 04:09",
-   "what": "Rebuild after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "a1d49db",
-   "date_utc": "2026-11-29 04:09",
-   "what": "Rebuild after the rebase",
-   "detail": ""
-  },
-  {
-   "commit": "12e70ff",
-   "date_utc": "2026-11-29 04:09",
-   "what": "social-posting v0.2: last small fixes (channels files part, Buffer label); frames reshot",
-   "detail": ""
-  },
-  {
-   "commit": "6ee7668",
-   "date_utc": "2026-11-29 04:09",
-   "what": "lab: dd-door, dd-world, dd-signed-request work in progress",
-   "detail": ""
-  },
-  {
-   "commit": "b7690e7",
-   "date_utc": "2026-11-29 04:09",
-   "what": "abp-film: reference the replay player without its address, as journalist@newsroom asked",
-   "detail": ""
-  },
-  {
-   "commit": "a382dd6",
-   "date_utc": "2026-11-29 04:09",
-   "what": "productions: hold back candidate links whose address names a person",
-   "detail": "Four Web Summit addresses in productions.json had a person's first name in\nthe path, with no record of consent (journalist@newsroom, via conductor.c).\nThe candidates stay; their links are removed and the note says why. The\naddresses remain in git history."
-  },
-  {
-   "commit": "e97bce9",
-   "date_utc": "2026-11-29 04:09",
-   "what": "lab: dd-token-gate (beat 2), reviewed frames, listed in lab/scenes.json",
-   "detail": ""
-  },
-  {
-   "commit": "ba4ba62",
-   "date_utc": "2026-11-29 04:08",
-   "what": "lab: dd-* scenes, work in progress (scene-smiths still iterating)",
-   "detail": ""
-  },
-  {
-   "commit": "1a6c79c",
-   "date_utc": "2026-11-29 04:08",
-   "what": "productions: ABP film cell plan and brief, copied from journalist@newsroom",
-   "detail": "Verbatim from SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__abp-film-cell.md, brief__abp-film.md),\nwritten by journalist@newsroom (writer-13), at conductor.c's request. One\naddress in the brief is held back because its path names a person."
   }
  ]
 }

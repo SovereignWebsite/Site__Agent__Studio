@@ -380,7 +380,7 @@ export async function create({ canvas, THREE, reduced }) {
     const voiceK = 1 - sstep((t - TM.voice[1] + 0.5) / 0.5);
     placeAt(voiceP, 40 + voiceP.userData.w / 2, h * (port ? 0.07 : 0.09), voiceK); place(titleP, w, h, port ? 0.115 : 0.09, titleK);
     // "one sprint": a teal-outlined pill on the far right of the ring, clear of the amber sphere waiting on the left
-    const sp = toScreen(HERO.x + 0.75, 0.5, HERO.z - 1.45, w, h), spK = sstep((t - 7.4) / 0.6) * (1 - sstep((t - 10.6) / 0.6));
+    const sp = toScreen(HERO.x + 0.75, 0.5, HERO.z - 1.45, w, h), spK = sstep((t - 8.5) / 0.3) * (1 - sstep((t - 10.6) / 0.4)); // only once the camera has settled and its spot is clear
     placeAt(sprintP, clamp(sp[0], sprintP.userData.w / 2 + 24, w - sprintP.userData.w / 2 - 24), Math.max(sp[1], h * (port ? 0.2 : 0.2)), spK);
     // the named marks: a row just under the cell's front edge, each mark lighting as its pulse arrives
     const fr = toScreen(HERO.x + Math.sin(0.72) * 1.45, 0, HERO.z + Math.cos(0.72) * 1.45, w, h), gap = 210, cx = clamp(fr[0], gap + 105, w - gap - 105), ry = fr[1] + 62;

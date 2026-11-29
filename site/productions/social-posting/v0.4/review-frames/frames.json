@@ -2,7 +2,7 @@
  "production": "social-posting",
  "version": "v0.4",
  "made": "2026-11-29",
- "how": "Player frames in headless Chromium (software GL) at 6, 18, 30, 42, 54, 66, 80 and 94% of each block; 480 px JPEGs.",
+ "how": "Player frames in headless Chromium (software GL) at 6, 18, 30, 42, 54, 66, 80 and 94% of each block; 480 px JPEGs. Second shoot.",
  "frames": [
   {
    "scene": "cover",

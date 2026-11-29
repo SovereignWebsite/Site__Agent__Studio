@@ -20,7 +20,7 @@ export const meta = {
 // The story, in one place.
 const STORY = {
   headline: 'How we publish',
-  sub: ['one yes, three platforms,', 'automatically'], // two lines in the vertical cut, one in the horizontal
+  sub: ['One yes, then three platforms,', 'automatically'], // the yes comes first, as it does in the flow // two lines in the vertical cut, one in the horizontal
   stations: [
     { id: 'dinis', label: 'Dinis', who: 'amber' },
     { id: 'claude', label: 'Claude', who: 'teal' },
@@ -45,12 +45,14 @@ function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; 
 
 // Layouts in pixels: station centres, where each pill sits, the marks, the headline band.
 const LAY = {
-  port: { W: 720, H: 1280, band: [0, 250], head: [360, 92, 62], sub: [[360, 160], [360, 206], 38],
-    st: [[360, 322], [360, 460], [360, 600], [360, 746]], pill: [[420, 322, 'l'], [420, 460, 'l'], [470, 600, 'l'], [420, 746, 'l']],
-    marks: [[140, 874], [360, 874], [580, 874]], names: 954, glyph: 58 },
-  land: { W: 1280, H: 720, band: [0, 150], head: [640, 58, 56], sub: [[640, 116]], subFs: 36,
-    st: [[140, 372], [355, 372], [585, 372], [805, 372]], pill: [[140, 444, 'c'], [355, 444, 'c'], [585, 466, 'c'], [805, 444, 'c']],
-    marks: [[1010, 236], [1010, 372], [1010, 508]], names: null, glyph: 56 },
+  // the vertical cut keeps headline, path and marks inside the centre square (y 280 to 1000), so a square crop or a
+  // small thumbnail still shows the whole idea
+  port: { W: 720, H: 1280, band: [180, 352], head: [360, 316, 72], sub: [[360, 214], [360, 252]], // the subline sits above, outside the square
+    st: [[300, 424], [300, 540], [300, 668], [300, 792]], pill: [[358, 424, 'l'], [358, 540, 'l'], [380, 668, 'l'], [358, 792, 'l']],
+    marks: [[140, 892], [360, 892], [580, 892]], names: 968, glyph: 54 },
+  land: { W: 1280, H: 720, band: [0, 160], head: [640, 62, 64], sub: [[640, 124]],
+    st: [[140, 400], [355, 400], [585, 400], [805, 400]], pill: [[140, 478, 'c'], [355, 478, 'c'], [585, 498, 'c'], [805, 478, 'c']],
+    marks: [[1010, 254], [1010, 400], [1010, 546]], names: null, glyph: 54 },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -98,10 +100,10 @@ export async function create({ canvas, THREE, reduced }) {
   // a link: a thin line from A to B, lit behind the light, with a bright head
   const linkFrag = `precision highp float; varying vec2 vUv; uniform float uProg, uBase, uL; uniform vec3 uCol;
     void main(){ float across = abs(vUv.y - 0.5) * 22.0, along = vUv.x * uL, lit = step(vUv.x, uProg);
-      float core = exp(-across / 1.1), glow = exp(-across / 4.5) * 0.28, head = exp(-abs(along - uProg * uL) / 18.0) * step(0.001, uProg) * step(uProg, 0.999);
+      float core = smoothstep(3.9, 2.9, across), glow = exp(-max(across - 4.0, 0.0) / 2.5) * 0.15, head = exp(-abs(along - uProg * uL) / 18.0) * step(0.001, uProg) * step(uProg, 0.999);
       float i = uBase + lit * (1.0 - uBase);
       gl_FragColor = vec4(uCol * (core + glow) * i + vec3(1.0) * core * head * 1.2, 1.0); }`;
-  const link = () => { const u = { uProg: { value: 0 }, uBase: { value: 0.62 }, uL: { value: 100 }, uCol: { value: new THREE.Vector3(...TEAL).lerp(new THREE.Vector3(...INK), 0.45) } };
+  const link = (col) => { const u = { uProg: { value: 0 }, uBase: { value: 0.7 }, uL: { value: 100 }, uCol: { value: new THREE.Vector3(...col) } };
     const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: linkFrag })));
     m.frustumCulled = false; m.renderOrder = 1; scene.add(m);
@@ -133,17 +135,18 @@ export async function create({ canvas, THREE, reduced }) {
     m.scale.set(cw / 2, ch / 2, 1); return m; };
   const band = new THREE.Mesh(unit, keep(new THREE.MeshBasicMaterial({ color: 0x0b1420, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false })));
   band.frustumCulled = false; band.renderOrder = 8; scene.add(band);
-  const headP = { port: line(STORY.headline, 62, 700, 1), land: line(STORY.headline, 56, 700, 1) };
-  const subP = { port: STORY.sub.map((s) => line(s, 38, 500, 0.88)), land: [line(STORY.sub.join(' '), 36, 500, 0.88)] };
+  const headP = { port: line(STORY.headline, 72, 600, 1), land: line(STORY.headline, 64, 600, 1) };
+  const subP = { port: STORY.sub.map((s) => line(s, 36, 500, 0.88)), land: [line(STORY.sub.join(' '), 36, 500, 0.88)] };
 
   // the stations
-  const dinis = shape(0, 26, 0, AMBER, 3), claude = shape(0, 21, 0, TEAL, 3), hub = shape(1, 36, 2.6, INK, 3), hubCore = shape(0, 7, 0, INK, 3);
-  const CELL_R = 36, cellOff = [[0, -40], [-36, 22], [36, 22]], cells = cellOff.map(() => shape(2, CELL_R, 1.6, TEAL.map((v, i) => lerp(v, INK[i], 0.35)), 2));
-  const agents = []; cellOff.forEach((_, c) => { for (let j = 0; j < 3; j++) agents.push({ c, ph: rnd() * 6.28, sp: 0.7 + rnd() * 0.6, r: 10 + rnd() * 9, m: shape(0, 4.2, 0, TEAL, 4) }); });
-  const pulse = shape(0, 8, 0, INK, 6), forks = [0, 1, 2].map(() => shape(0, 7, 0, INK, 6));
-  const pills = STORY.stations.map((s) => pill(s.label, 32, OUT[s.who]));
-  const links = [0, 1, 2].map(() => link()), forkLinks = [0, 1, 2].map(() => link());
-  const marks = STORY.marks.map((k) => ({ disc: flat(discTex, 5), glyph: flat(markTex[k.id], 6), glow: shape(1, 58, 2.2, INK, 4), name: pill(k.label, 30, OUT.ink) }));
+  const dinis = shape(0, 37, 0, AMBER, 3), claude = shape(0, 36, 0, TEAL, 3), hub = shape(1, 34, 4.5, INK, 3), hubCore = shape(0, 9, 0, INK, 3);
+  const CELL_R = 28, cellOff = [[0, -31], [-28, 17], [28, 17]], cells = cellOff.map(() => shape(2, CELL_R, 2.6, TEAL.map((v, i) => lerp(v, INK[i], 0.35)), 2));
+  const agents = []; cellOff.forEach((_, c) => { for (let j = 0; j < 3; j++) agents.push({ c, ph: rnd() * 6.28, sp: 0.7 + rnd() * 0.6, r: 8 + rnd() * 7, m: shape(0, 4.6, 0, TEAL, 4) }); });
+  const pulse = shape(0, 11, 0, INK, 6), forks = [0, 1, 2].map(() => shape(0, 10, 0, INK, 6));
+  const pills = STORY.stations.map((s) => pill(s.label, 30, OUT[s.who]));
+  // the path's colour reads down it: amber from Dinis to Claude (his yes), teal after
+  const links = [AMBER, TEAL, TEAL].map((c) => link(c)), forkLinks = [0, 1, 2].map(() => link(TEAL));
+  const marks = STORY.marks.map((k) => ({ disc: flat(discTex, 5), glyph: flat(markTex[k.id], 6), glow: shape(1, 58, 3.6, INK, 4), name: pill(k.label, 28, OUT.ink) }));
 
   // the light's place on the path at time t: [x, y] or null
   const pathAt = (L, t) => { const P = STORY.pass, S = L.st;
@@ -164,34 +167,34 @@ export async function create({ canvas, THREE, reduced }) {
     // how lit each station is: calm and complete at t = 0, a lift as the light passes, a little brighter after
     const lift = (tp) => 0.7 + 0.3 * sstep((t - tp) / 0.3) + 0.9 * Math.exp(-Math.pow((t - tp) / 0.35, 2));
     const breathe = (k) => 1 + 0.04 * Math.sin(t * 1.6 + k);
-    dinis.at(...S[0], breathe(0)); dinis.u.uI.value = lift(P[0] - 0.1); dinis.u.uHalo.value = 0.42;
-    claude.at(...S[1], breathe(1)); claude.u.uI.value = lift(P[1]); claude.u.uHalo.value = 0.38;
+    dinis.at(...S[0], breathe(0)); dinis.u.uI.value = lift(P[0] - 0.1); dinis.u.uHalo.value = 0.16;
+    claude.at(...S[1], breathe(1)); claude.u.uI.value = lift(P[1]); claude.u.uHalo.value = 0.14;
     const cellI = 0.7 + 0.3 * sstep((t - P[2]) / 0.3) + 0.8 * clamp(Math.min((t - P[2] + 0.2) / 0.2, (STORY.cellsLeave + 0.3 - t) / 0.3));
-    cells.forEach((c, i) => { c.at(S[2][0] + cellOff[i][0] * sx, S[2][1] + cellOff[i][1] * sy); c.u.uI.value = cellI; c.u.uHalo.value = 0.22; });
+    cells.forEach((c, i) => { c.at(S[2][0] + cellOff[i][0] * sx, S[2][1] + cellOff[i][1] * sy); c.u.uI.value = cellI; c.u.uHalo.value = 0.08; });
     // agents move inside their cells; faster while the light rests there
     const busy = 1 + 1.2 * clamp(Math.min((t - P[2]) / 0.3, (STORY.cellsLeave + 0.4 - t) / 0.4));
     agents.forEach((a) => { const ang = a.ph + t * a.sp * busy * 1.4, cx = S[2][0] + cellOff[a.c][0] * sx, cy = S[2][1] + cellOff[a.c][1] * sy;
-      a.m.at(cx + Math.cos(ang) * a.r * 0.9, cy + Math.sin(ang * 1.3) * a.r * 0.7); a.m.u.uI.value = cellI; a.m.u.uHalo.value = 0.5; });
-    hub.at(...S[3]); hub.u.uI.value = lift(P[3]); hub.u.uHalo.value = 0.3; hubCore.at(...S[3]); hubCore.u.uI.value = lift(P[3]);
+      a.m.at(cx + Math.cos(ang) * a.r * 0.9, cy + Math.sin(ang * 1.3) * a.r * 0.7); a.m.u.uI.value = cellI; a.m.u.uHalo.value = 0.25; });
+    hub.at(...S[3]); hub.u.uI.value = lift(P[3]); hub.u.uHalo.value = 0.1; hubCore.at(...S[3]); hubCore.u.uI.value = lift(P[3]);
     // links between stations, lit behind the light
     const edge = (a, b, ra, rb) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy); return [[a[0] + dx / d * ra, a[1] + dy / d * ra], [b[0] - dx / d * rb, b[1] - dy / d * rb]]; };
-    const R = [34, 30, 70 * Math.min(sx, sy) + 4, 44];
-    [[0, 1, P[0], P[1]], [1, 2, P[1], P[2] - 0.25], [2, 3, STORY.cellsLeave, P[3]]].forEach(([i, j, a, b], k) => { const [A, B] = edge(S[i], S[j], R[i], R[j]); links[k].set(A, B); links[k].u.uProg.value = s5(segProg(t, a, b)); });
+    const R = [42, 41, 62, 42];
+    [[0, 1, P[0], P[1], 42, 41], [1, 2, P[1], P[2] - 0.25, 41, 62], [2, 3, STORY.cellsLeave, P[3], 50, 42]].forEach(([i, j, a, b, ra, rb], k) => { const [A, B] = edge(S[i], S[j], ra, rb); links[k].set(A, B); links[k].u.uProg.value = s5(segProg(t, a, b)); });
     // the marks and the three-way fork from Buffer
     const M = L.marks.map(X), land = STORY.land, fk = s5(segProg(t, P[3] + 0.05, land)), gpx = L.glyph, rDisc = gpx * 0.92;
-    marks.forEach((m, j) => { const [x, y] = M[j], on = sstep((t - land) / 0.25), pop = 1 + 0.07 * Math.sin(clamp((t - land) / 0.5) * Math.PI);
+    marks.forEach((m, j) => { const [x, y] = M[j], pop = 1 + 0.05 * Math.sin(clamp((t - land) / 0.5) * Math.PI);
       m.disc.position.set(x, -y, 0); m.disc.scale.set(rDisc * 2 * pop, rDisc * 2 * pop, 1);
       m.glyph.position.set(x, -y, 0); m.glyph.scale.set(gpx * ASPECT[STORY.marks[j].id] * pop, gpx * pop, 1);
-      m.glow.u.uR.value = rDisc + 3; m.glow.u.uSize.value = (rDisc + 3) * 4 + 40; m.glow.at(x, y, pop); m.glow.u.uI.value = 0.3 + 0.75 * on + 0.8 * Math.exp(-Math.pow((t - land - 0.15) / 0.35, 2)); m.glow.u.uHalo.value = 0.35;
-      const [A, B] = edge(S[3], [x, y], 44, rDisc + 6); forkLinks[j].set(A, B); forkLinks[j].u.uProg.value = fk;
-      const f = forks[j]; if (fk > 0.001 && fk < 0.999) { f.m.visible = true; f.at(lerp(A[0], B[0], fk), lerp(A[1], B[1], fk)); f.u.uI.value = 1.2; f.u.uHalo.value = 0.5; } else f.m.visible = false;
+      m.glow.u.uR.value = rDisc + 3; m.glow.u.uSize.value = (rDisc + 3) * 4 + 40; m.glow.at(x, y, pop); m.glow.u.uI.value = 1.0 + 0.45 * Math.exp(-Math.pow((t - land - 0.15) / 0.35, 2)); m.glow.u.uHalo.value = 0.12;
+      const [A, B] = edge(S[3], [x, y], 42, rDisc + 6); forkLinks[j].set(A, B); forkLinks[j].u.uProg.value = fk;
+      const f = forks[j]; if (fk > 0.001 && fk < 0.999) { f.m.visible = true; f.at(lerp(A[0], B[0], fk), lerp(A[1], B[1], fk)); f.u.uI.value = 1.2; f.u.uHalo.value = 0.3; } else f.m.visible = false;
       if (port) m.name.position.set(x, -L.names * sy, 0); else m.name.position.set(x + rDisc + 22 + m.name.userData.w / 2, -y, 0); });
     // the light itself
-    const pp = pathAt({ st: S }, t); if (pp) { pulse.m.visible = true; pulse.at(pp[0], pp[1]); pulse.u.uI.value = 1.2; pulse.u.uHalo.value = 0.55; } else pulse.m.visible = false;
+    const pp = pathAt({ st: S }, t); if (pp) { pulse.m.visible = true; pulse.at(pp[0], pp[1]); pulse.u.uI.value = 1.2; pulse.u.uHalo.value = 0.3; } else pulse.m.visible = false;
     // pills beside (vertical cut) or under (horizontal cut) the stations
     pills.forEach((p, i) => { const [px, py, al] = L.pill[i], x = px * sx, y = py * sy; p.position.set(al === 'l' ? x + p.userData.w / 2 : x, -y, 0); });
     // the headline on its band
-    band.position.set(w / 2, -(L.band[1] * sy) / 2, 0); band.scale.set(w, L.band[1] * sy, 1);
+    band.position.set(w / 2, -((L.band[0] + L.band[1]) / 2) * sy, 0); band.scale.set(w, (L.band[1] - L.band[0]) * sy, 1);
     for (const k of ['port', 'land']) { const on = (k === 'port') === port; headP[k].visible = on; subP[k].forEach((m) => (m.visible = on)); }
     const hd = port ? headP.port : headP.land; hd.position.set(L.head[0] * sx, -L.head[1] * sy, 0);
     (port ? subP.port : subP.land).forEach((m, i) => m.position.set(L.sub[i][0] * sx, -L.sub[i][1] * sy, 0));
