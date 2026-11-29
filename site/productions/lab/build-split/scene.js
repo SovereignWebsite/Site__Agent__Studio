@@ -74,8 +74,11 @@ export async function create({ canvas, reduced }) {
     x.stroke(); x.restore();
     if (v > 0) { // inline, for contrast: a model on every play, its cost rising with the plays
       const k = win(v, 0.6, 7.6); x.save(); x.globalAlpha = ga * win(v, 0.3, 1); x.strokeStyle = 'rgba(255,107,94,0.9)'; x.setLineDash([U * 0.8, U * 0.6]); x.lineWidth = U * 0.4; x.beginPath();
-      const y0 = gy - gh * 0.9 * cost(OUT[1]); x.moveTo(mid, y0); x.lineTo(mid + (gx + gw - mid) * k, y0 - (y0 - (gy - gh * 1.6)) * k); x.stroke(); x.restore();
-      text(x, 'inline: a model on every play', gx + gw, gy - gh * 1.6 - U * 1.2, { size: U * 2.1, align: 'right', color: '#ff6b5e', a: win(v, 2, 3), weight: 700 }); }
+      // the plays grow exponentially (1 to 1,000), so a cost paid on every play climbs the same way
+      const y0 = gy - gh * 0.9 * cost(OUT[1]), top = gy - gh * (P ? 1.75 : 2.3), E = Math.exp(4) - 1;
+      for (let i = 0; i <= 48; i++) { const q = (i / 48) * k, px = mid + (gx + gw - mid) * q, py = y0 - (y0 - top) * (Math.exp(4 * q) - 1) / E; i ? x.lineTo(px, py) : x.moveTo(px, py); }
+      x.stroke(); x.restore();
+      text(x, 'inline: a model on every play', gx + gw - U * 3, top + U * 2, { size: U * (P ? 1.8 : 2.1), align: 'right', color: '#ff6b5e', a: win(v, 2, 3), weight: 700 }); }
     if (v > 0) text(x, 'built once: tokens per play 0', gx + gw, gy - gh * 0.9 + U * 4.2, { size: U * 2.3, align: 'right', color: TEAL, a: win(v, 1, 2), weight: 700 });
   }
   return { render, dispose() {} };
