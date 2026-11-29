@@ -6,8 +6,9 @@
 //   key    = PBKDF2-SHA256(token, salt "sgraph-send-v1", 600,000 rounds) -> AES-256-GCM
 //   body   = SGMETA envelope { filename } + the file, encrypted; the 12-byte IV goes first
 // The token is all the receiver needs: they open https://<service>/en-gb/download/#<token>.
-// Uploading needs the sender's own SG/Send access token. It is typed by the person sending, kept only in this tab's
-// memory, sent only to the SG/Send service in the x-sgraph-access-token header, and never stored or sent anywhere else.
+// Uploading needs the sender's own SG/Send access token. It is typed by the person sending and sent only to the SG/Send
+// service in the x-sgraph-access-token header. This file never stores it; record-send.js may keep it in this device's
+// localStorage (key sws.sgsend.access) if the person chooses, and its Forget button removes it.
 
 const WORDS = ["amber", "anchor", "arrow", "aspen", "birch", "bloom", "brook", "cedar", "chalk", "cliff", "cloud", "clover",
   "coast", "coral", "crane", "creek", "crest", "delta", "drift", "dune", "ember", "fern", "field", "flint", "frost", "glade",
