@@ -122,8 +122,8 @@
    "sha256_original": "ba1045de1e27926bce2508f08c68d872460bce6679386a739f7177a5cac89f78",
    "request": "T3",
    "model": "image to video (ledger.json)",
-   "kind": "sprite-sheet",
-   "label": "Image made by AI",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
    "frames": 24,
    "cols": 6,
    "rows": 4,
@@ -147,7 +147,147 @@
    "kind": "model",
    "label": "Image made by AI",
    "triangles": 19136
+  },
+  {
+   "file": "t2-waterfall.webp",
+   "bytes": 23872,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t2-3-waterfall.png"
+   },
+   "sha256_original": "7144c7c3fcc7eb0c255252668887a55e76de0f99061c93b32e9377da65b5cc2f",
+   "request": "T2",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t4-poster.webp",
+   "bytes": 21204,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/T4/T4-a.png"
+   },
+   "sha256_original": "bf7cea42ce2982e836c08d769871ec89a2db39800dbc0540f3ba2d982fd73b40",
+   "request": "T4",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr01-plate.webp",
+   "bytes": 13370,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-01/run1-16x9-with-reference.png"
+   },
+   "sha256_original": "f7b3ba4e265a4345a78b1bc2ed97056bf8c68bbe0f12d42742478fb5f0a40403",
+   "request": "SR-01",
+   "model": "Soul Cinema (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "sr14-angle.webp",
+   "bytes": 4298,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-14/SR-14-angle.png"
+   },
+   "sha256_original": "5d3d434733030a83b1c713e0ca2de1b340456d03cdcab1ed58e0caf648c058e5",
+   "request": "SR-14",
+   "model": "Angles 2.0 (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI"
+  },
+  {
+   "file": "t3-mist-sheet-480.webp",
+   "bytes": 100088,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "originals/t3-mist-clip.mp4"
+   },
+   "sha256_original": "ba1045de1e27926bce2508f08c68d872460bce6679386a739f7177a5cac89f78",
+   "request": "T3",
+   "model": "image to video (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 5.2,
+   "frame_at_t": "floor((t mod 5.2) / 5.2 * 24)"
+  },
+  {
+   "file": "sr05-sheet-480.webp",
+   "bytes": 42856,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-05/SR-05-moving-plate.mp4"
+   },
+   "sha256_original": "47213bddedadb9386316f8a8da2a4044c09c896bd42c72f04518127b015e532d",
+   "request": "SR-05",
+   "model": "Seedance (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 5.04,
+   "frame_at_t": "floor((t mod 5.04) / 5.04 * 24)"
+  },
+  {
+   "file": "sr06-sheet-480.webp",
+   "bytes": 117012,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-06/SR-06-veo-loop.mp4"
+   },
+   "sha256_original": "c001f24175a3b005c0315dfe860b6328dae781f1a0f32d6e40c934e147c94700",
+   "request": "SR-06",
+   "model": "Veo 3.1 Lite (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 8.0,
+   "frame_at_t": "floor((t mod 8.0) / 8.0 * 24)"
+  },
+  {
+   "file": "sr08-sheet-480.webp",
+   "bytes": 22764,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/SR-08/SR-08-16x9.mp4"
+   },
+   "sha256_original": "788882881155eb95d7ab1010819626c1558bfb3f24e0a4e5d0b1b1df20d36198",
+   "request": "SR-08",
+   "model": "Grok Imagine (ledger.json)",
+   "kind": "clip-sheet",
+   "label": "Video made by AI",
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "frame_px": [
+    480,
+    270
+   ],
+   "clip_seconds": 2.04,
+   "frame_at_t": "floor((t mod 2.04) / 2.04 * 24)"
   }
  ],
- "total_bytes": 1036963
+ "total_bytes": 1382427
 }
