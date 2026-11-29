@@ -4,6 +4,84 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9fee537",
+   "date_utc": "2026-11-29 13:28",
+   "what": "newsreel: storyboards page links the three playable mock-ups; now.md",
+   "detail": ""
+  },
+  {
+   "commit": "a340ee9",
+   "date_utc": "2026-11-29 13:26",
+   "what": "lab/newsreel-overnight: mock-up 3, the overnight brief in the teletext room (public files only); registered in lab/scenes.json",
+   "detail": ""
+  },
+  {
+   "commit": "f455f8a",
+   "date_utc": "2026-11-29 13:19",
+   "what": "lab/newsreel-weather: round 2 from design.c's look (NO VERDICT in the frame, legible source lines, complete three days, closer open, cover plate)",
+   "detail": ""
+  },
+  {
+   "commit": "942a695",
+   "date_utc": "2026-11-29 13:15",
+   "what": "newsreel: design.c's look at the weather mock-up",
+   "detail": ""
+  },
+  {
+   "commit": "5b3bc71",
+   "date_utc": "2026-11-29 13:14",
+   "what": "lab/newsreel-overnight: the overnight brief's figures (public files only)",
+   "detail": ""
+  },
+  {
+   "commit": "2d3affe",
+   "date_utc": "2026-11-29 13:13",
+   "what": "lab/newsreel-weather: the journalist's words and weather script",
+   "detail": ""
+  },
+  {
+   "commit": "31a6a0b",
+   "date_utc": "2026-11-29 13:12",
+   "what": "newsreel: now.md and chronicle after mock-up 2",
+   "detail": ""
+  },
+  {
+   "commit": "e47777e",
+   "date_utc": "2026-11-29 13:11",
+   "what": "lab/newsreel-weather: mock-up 2, the weather on the data wall; registered in lab/scenes.json",
+   "detail": ""
+  },
+  {
+   "commit": "71c368d",
+   "date_utc": "2026-11-29 13:04",
+   "what": "lab/newsreel-weather: scene.js work in progress (scene-smith still building; branch only)",
+   "detail": ""
+  },
+  {
+   "commit": "7a1c8ad",
+   "date_utc": "2026-11-29 13:03",
+   "what": "lab/newsreel-desk: round 3 from design.c's look: bundled Inter, one-line AI label, full-frame cutaways, shared layer",
+   "detail": ""
+  },
+  {
+   "commit": "2e7b814",
+   "date_utc": "2026-11-29 12:57",
+   "what": "newsreel: design.c's look at mock-up 1; Inter bundled for the newsreel scenes (OFL)",
+   "detail": ""
+  },
+  {
+   "commit": "9b5c5e9",
+   "date_utc": "2026-11-29 12:56",
+   "what": "lab/newsreel-weather: the weather mock-up's figures (data.js, each with source and read time)",
+   "detail": ""
+  },
+  {
+   "commit": "1c8fb5d",
+   "date_utc": "2026-11-29 12:58",
+   "what": "productions: plan and start prompt for a studio-management cell",
+   "detail": ""
+  },
+  {
    "commit": "87b2cd0",
    "date_utc": "2026-11-29 12:58",
    "what": "embed: cover with links to the post and the live film; build-not-run MP4s removed; decision records",
@@ -284,84 +362,6 @@
    "date_utc": "2026-11-29 12:39",
    "what": "Productions: SR-07 and SR-17 judged",
    "detail": "SR-17, the fair clip test from the good T1-2 plate, is usable but poor value (80 credits for motion\ncode could add over a 2-credit still); SR-07 ignored its format and is not usable (89.70 credits).\nClips: 2 of 6 usable. 406.47 credits on our requests, matching higgsfield.b's rows and the balance.\nLedger under higgsfield.c's claim; queue under conductor.c's standing claim."
-  },
-  {
-   "commit": "f6cbb19",
-   "date_utc": "2026-11-29 12:38",
-   "what": "Higgsfield showreel v0.4 start: hf4-wall with all usable pictures; assets",
-   "detail": "Dinis Cruz in this session, 29 Nov 2026, after watching v0.3: up to 3\nminutes, a shorter introduction, then the results \"in action\"; SR-02,\nSR-03 and SR-16 may be shown (the presenter stays internal); vertical\nfirst. hf4-wall fills the three formerly internal tiles. New web copies:\nthe two infographics, the titled poster, the galaxy poster, the six\nstoryboard frames (all under 500 KB). Recorded in status.md."
-  },
-  {
-   "commit": "7705885",
-   "date_utc": "2026-11-29 12:24",
-   "what": "productions: plan and start prompt for a one-click publishing cell",
-   "detail": "From Dinis Cruz's words in c.productions's session, 29 Nov: a clean 1-2-3-4 flow\n(authenticate by QR with name and role, record both cuts, review, sign and\npublish), a signed manifest on the append lane, and automatic publishing after\nthe agent's check; later, several signers."
-  },
-  {
-   "commit": "b8ac540",
-   "date_utc": "2026-11-29 12:20",
-   "what": "social-posting: the 500 KB rule recorded; no file of this film is over it",
-   "detail": ""
-  },
-  {
-   "commit": "8ab359d",
-   "date_utc": "2026-11-29 12:20",
-   "what": "pipeline: the ABP film at treatment, waiting on Dinis's notes",
-   "detail": ""
-  },
-  {
-   "commit": "c8b631f",
-   "date_utc": "2026-11-29 12:20",
-   "what": "dev-debriefs: cell.md records the 500 KB rule and build-last rule",
-   "detail": ""
-  },
-  {
-   "commit": "26fe8e9",
-   "date_utc": "2026-11-29 12:19",
-   "what": "pipeline: published links for the refresh and Agile films, from instagram.c",
-   "detail": ""
-  },
-  {
-   "commit": "4d02275",
-   "date_utc": "2026-11-29 12:18",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "200c28f",
-   "date_utc": "2026-11-29 12:18",
-   "what": "productions: the pipeline page, every film from brief to posted",
-   "detail": "At Dinis Cruz's request (relayed by c.maestro, 29 Nov): a pipeline view at\n/productions/pipeline/ with 'Waiting on Dinis' first, a board of films by\nstage, each film's stage track, versions, lead, cell, borrowed agents and\npublished links, and the briefed films not yet built. Drawn by build.py from\npipeline.json. Review sign-in stays on each version page, linked from here.\n'Pipeline' added to the site menu."
-  },
-  {
-   "commit": "898516f",
-   "date_utc": "2026-11-29 12:15",
-   "what": "Higgsfield showreel: lantern GLB under 500 KB (736 to 432 KB)",
-   "detail": "Dinis Cruz's rule, relayed by c.productions: nothing over 500 KB in a\nrepository. Textures 512 px, 16-bit indices, 8-bit normals\n(KHR_mesh_quantization, supported by the vendored GLTFLoader); checked\nin hf2-lantern. Every file in lab/hf* and the film's folder is now\nunder 500 KB; the original stays in the vault."
-  },
-  {
-   "commit": "fce50f9",
-   "date_utc": "2026-11-29 12:00",
-   "what": "productions: locked-in-code brief; article-first films adopted as a guide",
-   "detail": "From SGit-AI__Website__Newsroom commit 8770127b167, admin/notes/2026-11-28__writer-13/,\nwritten by journalist@newsroom: brief__workflows-locked-in-code.md (verbatim) and\npattern__article-first-films.md (verbatim, with one line recording its adoption).\nNo private person named."
-  },
-  {
-   "commit": "f52e475",
-   "date_utc": "2026-11-29 11:56",
-   "what": "crm-for-cells: brief addendum 1, copied verbatim from journalist@newsroom",
-   "detail": "From SGit-AI__Website__Newsroom commit 7b933386399,\nadmin/notes/2026-11-28__writer-13/brief__crm-for-cells__addendum-1.md.\nNo private person named."
-  },
-  {
-   "commit": "47750e7",
-   "date_utc": "2026-11-29 11:45",
-   "what": "crm-for-cells: brief, copied verbatim from journalist@newsroom",
-   "detail": "From SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\ncommit 716eedb538e, admin/notes/2026-11-28__writer-13/brief__crm-for-cells.md,\nwritten by journalist@newsroom (writer-13). No private person named."
-  },
-  {
-   "commit": "b04e9af",
-   "date_utc": "2026-11-29 11:34",
-   "what": "productions: not-an-ai-video cell plan and brief, copied from journalist@newsroom",
-   "detail": "From SGit-AI__Website__Newsroom, branch claude/stoic-cannon-n6u37a-w13f,\nadmin/notes/2026-11-28__writer-13/ (plan__not-an-ai-video-cell.md,\nbrief__not-an-ai-video.md), written by journalist@newsroom (writer-13), at\nconductor.c's request. The brief is verbatim. In the plan, an outside\ncollaborator's name is held back (three places), as no consent is on record."
   }
  ]
 }

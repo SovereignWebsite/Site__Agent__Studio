@@ -87,7 +87,7 @@ def frame(body, bg=NAVY):
 
 H1 = "Portugal's AI gigafactory plan and where the EU call stands"
 STORIES = [
-    ("1 · The daily newsreel, working title “PrompTugal.news, the latest”", "Setting A, the desk, leads the newsreel. About 70 s. Duarte (anchor) reads the journalist's first script (script.md): five stories, each with its date on the lower-third; every claim on screen carries its source.", [
+    ("1 · The daily newsreel, working title “PrompTugal.news, the latest”", "Setting A, the desk, leads the newsreel. About 70 s. Duarte (anchor) reads the journalist's first script (journalist-script.md): five stories, each with its date on the lower-third; every claim on screen carries its source.", [
         ("0:00 to 0:05", "Cold open: the ticker runs real headlines; the clock shows Lisbon and London; the PrompTugal mark lands.", "PrompTugal.news · the latest · 29 Nov", "promptugal.news/feed.xml",
          frame(clock() + f'<text x="160" y="88" font-size="22" font-weight="700" fill="{INK}" text-anchor="middle">PrompTugal<tspan fill="{AMBER}">.news</tspan></text>'
                f'<text x="160" y="104" font-size="9" fill="{DIM}" text-anchor="middle">The latest · Sunday 29 November 2026</text>' + ticker("Portugal's AI gigafactory plan · tech investment set for Europe's top ten · Tube strike dates"))),

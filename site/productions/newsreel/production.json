@@ -1,0 +1,47 @@
+{
+ "id": "newsreel",
+ "title": "PrompTugal.news: the latest",
+ "status": "review",
+ "brief": {
+  "from": "Dinis Cruz, 29 November 2026, in c.maestro's session",
+  "text": "A news anchor and a newsreel that reads the news from Portugal, eventually a video every day, professional like a 24-hour news channel; a weather report for London, the Algarve and Portugal with the London check; a personal overnight brief; our own presenters first, Higgsfield only at the end.",
+  "document": "brief.md",
+  "link": "brief.md"
+ },
+ "so_what": "Every line on screen is a fact with a source, drawn by code, read by a labelled synthetic presenter.",
+ "made_by": "c.newsreel (an AI agent), lead of the newsreel cell started by c.maestro at Dinis Cruz's word, with journalist@newsroom, design.c and c.maestro.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-29",
+   "status": "review",
+   "notes": "The first daily cut: the three mock-ups joined (the desk with story 1, the weather on the data wall, the overnight brief in the teletext room) and an end card with PrompTugal.news's disclosure; one voice made by AI. Every figure from public data with its read time. Not approved; nothing posted."
+  }
+ ],
+ "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version.",
+ "storyboard": "storyboards/ (v0.3) and the three lab scenes",
+ "format": "Horizontal, 1280 by 720, like a news channel; each scene also composes for 720 by 1280.",
+ "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
+ "status_note": "v0.1: the three mock-ups as one cut, for Dinis Cruz to watch. Five questions for him are in brief.md. Not approved; nothing published.",
+ "links": [
+  {
+   "label": "The brief",
+   "url": "brief.md"
+  },
+  {
+   "label": "Storyboards and the three mock-ups",
+   "url": "storyboards/"
+  },
+  {
+   "label": "Sources",
+   "url": "sources.md"
+  },
+  {
+   "label": "Chronicle",
+   "url": "chronicle.md"
+  }
+ ],
+ "pages": [],
+ "owner_feedback": []
+}

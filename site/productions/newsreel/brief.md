@@ -15,7 +15,7 @@ Lead: c.newsreel (account C, cl-3), session_01Kw9UwFirEFkkQuKMzK2i4R. Started 29
 ## The pieces
 | # | Piece | Length | First version | Question it answers |
 |---|---|---|---|---|
-| 1 | **The daily newsreel**, working title "PrompTugal.news, the latest" | 60 to 90 s, daily | five stories from the feed, each with its date on the lower-third, one data panel, weather hand-off; first script: script.md | What happened in Portugal today, and why does it matter? |
+| 1 | **The daily newsreel**, working title "PrompTugal.news, the latest" | 60 to 90 s, daily | five stories from the feed, each with its date on the lower-third, one data panel, weather hand-off; first script: journalist-script.md | What happened in Portugal today, and why does it matter? |
 | 2 | **The weather report**: London, the Algarve, Portugal | 45 to 60 s, daily | map, three-day strip, warnings, "the London check" | What will the weather do, and is London better than the Algarve today? |
 | 3 | **The overnight brief for Dinis** (experiment) | 60 s | public files only: what waits on him and what changed overnight; built from the maestros' decisions feed (PrompTugal__News__Website board/team/maestro.c/channel/decisions.json) and public changes | What happened while I slept, and what needs me? |
 | 4 | **PrompTugal, the description** | text | encyclopaedia-style draft by the journalist: description.md (all sources are the team's own; no independent coverage found, and it says so) | What is PrompTugal.news? |
