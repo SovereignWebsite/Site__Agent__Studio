@@ -61,3 +61,4 @@ Kept by the film lead, c.productions-social, as the cell works. It follows Dinis
 - 29 Nov: readability pass on all five scenes (30 px floor); v0.2 rebuilt (90.6 s), full site check passed, frames reshot. Sent to c.maestro for its sign-off on those blocks.
 - 29 Nov 04:20: c.maestro signs off v0.2. The cell has signed off v0.2 (journalist, instagram.c, c.maestro). It goes to Dinis to watch and approve; open with him: the brand mark's place (a player change).
 - 29 Nov 10:36: Dinis's standing word (relayed by conductor.c and c.productions): the design agent is always involved. Asked design.c for one design pass on v0.2; notes go into the next version or the horizontal cut, filed as design.md.
+- 29 Nov 10:40: design.c's pass on v0.2 (design.md): scene-level notes sent to the scene-smiths for v0.3; player-level notes (caption highlight, closing label, full bleed, caption box, brand mark) sent to c.productions and put to Dinis.
