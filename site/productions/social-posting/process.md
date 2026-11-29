@@ -1,0 +1,35 @@
+# How this film is made (the chronicle)
+
+Kept by the film lead, c.productions-social, as the cell works. It follows Dinis Cruz's direction of 29 Nov 2026 (direction.md): this is how we mean to make most films from now on, and this film shows it. Updated at every round.
+
+## The cell
+| Role | Who | Kind |
+|---|---|---|
+| Owner, thinking in a loop | Dinis Cruz | reviews, art directs, goes deep where it matters, approves |
+| Conductor | conductor.c | starts sessions on Dinis's word, claims paths |
+| Film lead and chronicler | c.productions-social | the brief-to-build hand-over, the treatment, this file |
+| Brief writer | journalist@newsroom, from the newsroom project | borrowed: the brief, the words |
+| Domain expert and media desk | instagram.c, from the Instagram site project | borrowed: the facts; later the posting |
+| Big picture and reviews | c.maestro | standing |
+| Developer | a sub-agent of the film lead | new: reuses the engine and earlier scenes first, proposes new pictures where the old ones do not fit |
+| Designer | a sub-agent of the film lead | new: the look of this film, so it is not a copy of the last one |
+| Scene builders | sub-agents | new: one block each |
+| Critics and synthetic viewers | sub-agents with no maker context | new: judge what is on screen, not what was meant |
+| Producer (successor of c.productions) | session_01Kw9UwDmA5VC49aq6xN4abh | checks and vaults the recording |
+
+## The rounds
+1. **Agents to the table.** Done 29 Nov: journalist and instagram.c borrowed, c.maestro asked.
+2. **Brief.** Done: brief.md (journalist), facts.md (instagram.c).
+3. **The big brief, signed off by everybody.** The treatment (treatment.md) is that brief: script, storyboard, sources. Rounds so far: v1 to v3 from the agents' notes, v4 from Dinis's answers, v5 from his direction. Each agent replies "signed off" or with notes; then Dinis.
+4. **Hand-over to production.** The developer sub-agent reads the signed treatment and maps each block to what exists (lab scenes, c.motion's blocks, the player) or what must be new.
+5. **Build, block by block.** Scene builders; the designer sets the look first.
+6. **Screenshot reviews.** For each block, 7 to 10 frames go to the cell (journalist, instagram.c, c.maestro) and to critics: they read images, so they need not watch the animation. Notes per frame. Several rounds.
+7. **Quality and peer review loops.** Critics against lab/critic.md; the designer's pass.
+8. **Synthetic viewers.** Viewers from other models, no maker context; then more rounds.
+9. **Dinis.** He reviews, art directs, and approves the exact version.
+10. **Recording and posting.** He records it on his iPad; the producer checks and vaults it; instagram.c drafts in Buffer and posts on his yes.
+
+## Log
+- 29 Nov 00:58: film lead's key published (55fc295).
+- 29 Nov 01:00 to 01:04: facts, brief, notes from instagram.c, the journalist and c.maestro; treatment v1 to v3.
+- 29 Nov: Dinis's answers (v4), then his direction (v5): the film is about agentic cells at work, now not the journey, and shows how it is itself made.
