@@ -13,7 +13,7 @@ This is PrompTugal.news, with the latest from Portugal, for Sunday the twenty-ni
 [1 · 29 NOV]
 Portugal's bid for an EU AI gigafactory. In June, the government said Portugal would join an Iberian bid.
   (source: https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html)
-The EU's call closed on the twelfth of November, and a decision is expected in early 2027.
+The EuroHPC call closed on the twelfth of November, and a decision is expected in early 2027.
   (source: same)
 
 [2 · 26 NOV]
