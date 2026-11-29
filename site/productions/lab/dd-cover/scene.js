@@ -22,7 +22,7 @@ export const params = {
     landscape: [[['Real AWS', 'amber'], [' or its ', 'ink'], ['twin', 'teal'], ['.', 'ink']], [['One page. Same code.', 'ink']]],
     portrait: [[['Real AWS', 'amber']], [['or its ', 'ink'], ['twin', 'teal'], ['.', 'ink']], [['One page.', 'ink']], [['Same code.', 'ink']]],
   },
-  labels: { real: 'real AWS', twin: 'twin', synthetic: 'synthetic', noServer: 'no server', noLeak: 'nothing leaks' },
+  labels: { real: 'real AWS', twin: 'twin: break it safely', synthetic: 'synthetic', noServer: 'no server', noLeak: 'nothing leaks' },
   doors: 6, // service doors drawn in each world (no names: they would not read at phone size)
   times: { go: 0.6, run: 1.0, dwell: 0.3, third: 3.0, thirdRun: 0.6, rise: 0.4, stop: 4.0 },
 };
@@ -39,11 +39,11 @@ const COL = { ink: INK, amber: AMBER, teal: TEAL };
 // Layout in frame px (y down). Text sizes are on the canvas: headline >= 64 px, every other word >= 40 px.
 const LAYOUTS = {
   landscape: { w: 1280, h: 720, head: { x: 64, y: 30, size: 72, lh: 84 },
-    win: [64, 226, 392, 336], door: [456, 394], real: [752, 204, 464, 148], twin: [752, 426, 464, 148],
-    label: 50, sub: 42, small: 42, doorW: 42, doorH: 54, doorsPerRow: 6, cross: [1154, 389], noLeakRight: 1122, twinSubInline: true, winBody: 'row' },
+    win: [64, 226, 392, 336], door: [456, 394], real: [690, 204, 526, 148], twin: [690, 426, 526, 148],
+    label: 50, sub: 42, small: 42, doorW: 36, doorH: 50, doorsPerRow: 6, doorGap: 10, cross: [1154, 389], noLeakRight: 1122, synth: 'besideDoors', twinWrap: false, winBody: 'row' },
   portrait: { w: 720, h: 1280, head: { x: 40, y: 34, size: 84, lh: 96 },
-    win: [36, 540, 270, 300], door: [306, 690], real: [372, 440, 312, 150], twin: [372, 770, 312, 204],
-    label: 50, sub: 42, small: 42, doorW: 34, doorH: 46, doorsPerRow: 6, cross: [652, 706], noLeakRight: 622, twinSubInline: false, winBody: 'stack' },
+    win: [36, 520, 200, 290], door: [236, 665], real: [300, 436, 388, 150], twin: [300, 740, 388, 262],
+    label: 50, sub: 42, small: 42, doorW: 34, doorH: 46, doorsPerRow: 6, cross: [654, 668], noLeakRight: 622, synth: 'line', twinWrap: true, winBody: 'stack' },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -99,11 +99,13 @@ export async function create({ canvas, THREE, reduced }) {
       if (live) { x.fillStyle = 'rgba(255,200,87,0.08)'; x.fill(); x.strokeStyle = AMBER; x.lineWidth = 3.5; x.stroke(); }
       else { x.fillStyle = 'rgba(95,208,197,0.08)'; x.fill(); x.setLineDash([14, 10]); x.strokeStyle = TEAL; x.lineWidth = 3.5; x.stroke(); x.setLineDash([]); }
       x.font = font(L.label, 600); x.textBaseline = 'alphabetic'; x.fillStyle = live ? AMBER : TEAL; const ly = Y + 18 + L.label * 0.9;
-      x.fillText(live ? params.labels.real : params.labels.twin, X + 22, ly);
-      let top = ly + 18;
-      if (!live && L.twinSubInline) { x.font = font(L.sub); x.textAlign = 'right'; x.fillText(params.labels.synthetic, X + W - 22, ly); x.textAlign = 'left'; }
-      else if (!live) { x.font = font(L.sub); x.fillText(params.labels.synthetic, X + 22, ly + L.sub * 1.2); top += L.sub * 1.2; }
-      const n = params.doors, per = L.doorsPerRow, rows = Math.ceil(n / per), gap = per === 6 && L.doorW < 40 ? 10 : 14;
+      const lab = live ? params.labels.real : params.labels.twin, ci = lab.indexOf(': ');
+      const lines = !live && L.twinWrap && ci > 0 ? [lab.slice(0, ci + 1), lab.slice(ci + 2)] : [lab];
+      lines.forEach((s, i) => { x.fillText(s, X + 22, ly + i * L.label * 1.12); if (X + 22 + x.measureText(s).width > X + W - 16) console.warn('dd-cover: panel label too wide', s); });
+      let top = ly + (lines.length - 1) * L.label * 1.12 + 18;
+      if (!live && L.synth === 'besideDoors') { x.font = font(L.sub); x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(params.labels.synthetic, X + W - 22, top + L.doorH / 2 + 2); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; }
+      else if (!live) { x.font = font(L.sub); x.fillText(params.labels.synthetic, X + 22, top + L.sub * 0.8); top += L.sub * 1.2; }
+      const n = params.doors, per = L.doorsPerRow, rows = Math.ceil(n / per), gap = L.doorGap || (per === 6 && L.doorW < 40 ? 10 : 14);
       for (let i = 0; i < n; i++) { const c = i % per, rw = Math.floor(i / per); doorShape(x, X + 22 + c * (L.doorW + gap), top + rw * (L.doorH + 12), L.doorW, L.doorH, live ? 'live' : 'twin'); }
       return rows; };
     world(L.real, true); world(L.twin, false);
