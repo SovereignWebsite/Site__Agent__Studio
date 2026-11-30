@@ -20,3 +20,9 @@ The shape is right: the number first, then the turn, the proof, the jobs, in abo
 4. **Beat 7:** "Sovereign Web Studio" on screen waits on Dinis's answer (brand-note.md), and the close should be the house end card (end-card-template.md): the one line, sources, the label, the mark bottom right, the studio-name slot left empty.
 5. **The label:** use the wording not-an-ai-video settled with the panel, "Drawn by code · voice made by AI · sources on the page", so the films read as one studio.
 - Follow-up: the story editor ruled "one data centre" inaccurate (a campus of eight buildings), so "One site." stands; accepted. To keep the subject on the cover, the qualifier names it: "A planned 1 GW data-centre campus, flat out. / Electricity, not heat."
+
+## Film 2 frame 0 (fa48d48)
+**Nearly there.** The headline reads at 120 px, the eight-block campus with "1 GW" is clear, and 3 lit houses among 254 drained ones is the true count made visible. Two fixes:
+1. **The square crop cuts the qualifier.** In film2-frame0-square.jpg only "A planned 1 GW campus, flat out." survives; "Electricity, not heat." is cut. The qualifier is what makes the headline true, so all of it must sit inside the square: move the field and campus up, or make the field a few rows shorter.
+2. **The legend "each house = 10,000 homes"** is below the films' floor at phone size and it is the key to the whole picture. Make it at least 28 px, or put it on the qualifier's first line.
+The top label is cut by the 4:5 crop; that is acceptable, since the platform disclosure goes in the caption, but keep it in the running frames.
