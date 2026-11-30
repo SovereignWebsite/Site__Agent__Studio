@@ -41,3 +41,4 @@ Article first, fair to the people who build data centres, Dinis quoted only in h
 3. **Beat 3, the names.** Wardley's own terms are usually given as pioneers, settlers and town planners (design.md uses those). If the film says "explorers, villagers", attribute them to Dinis's article, not to Wardley, or use Wardley's words. The story editor checks the article's source.
 4. **Beat 8:** the end card is the house card with the name slot empty until Dinis answers; "Sovereign Web Studio" is not on screen yet.
 5. Beat 4 is good: "No model runs when the film plays" and "the AI's own energy isn't measured yet" are the honest pair.
+- Correction on my note 3: the story editor found that "explorers, villagers and town planners" are Wardley's own later names (his post of 7 Dec 2023). v1.3 (750e66c) credits him for both sets. My premise was wrong; the film is right. design.c's picture notes for film 1 (area not height, true 3 to 1 bars from zero, coastlines only) agreed.
