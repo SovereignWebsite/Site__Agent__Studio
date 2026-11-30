@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "cc712cb",
+   "date_utc": "2026-11-30 10:43",
+   "what": "newsreel No. 1: cover fix from the creative director (no second wordmark, slots a third larger); phone still updated",
+   "detail": ""
+  },
+  {
+   "commit": "ffe03e6",
+   "date_utc": "2026-11-30 10:42",
+   "what": "creative-director: newsreel No. 1 cover passes, one fix",
+   "detail": ""
+  },
+  {
    "commit": "aa7bebb",
    "date_utc": "2026-11-30 10:42",
    "what": "newsreel No. 1: the cover at phone size, for the audience panel",
@@ -349,18 +361,6 @@
    "commit": "0b8bd16",
    "date_utc": "2026-11-29 22:12",
    "what": "not-an-ai-video v0.2: the storyboard (27 player frames, 480 px) for review",
-   "detail": ""
-  },
-  {
-   "commit": "01df9d2",
-   "date_utc": "2026-11-29 22:12",
-   "what": "not-an-ai-video v0.2: every scene's words above the label and captions through the real player (scene y 830); beat 4's last line in time with the voice; pages rebuilt",
-   "detail": ""
-  },
-  {
-   "commit": "65f2f47",
-   "date_utc": "2026-11-29 22:08",
-   "what": "not-an-ai-video v0.2: the wordmark for light grounds on paper (brand note); its pages rebuilt",
    "detail": ""
   }
  ]
