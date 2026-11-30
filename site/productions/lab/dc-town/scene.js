@@ -1,17 +1,20 @@
-// Beat 5 of the data-centres film 2, "Share it" (6 s). It picks up where the path left off: one solid ink path, the
-// small code card at its end and three plain devices, each lit teal. The camera pulls back and the devices become the
-// first three houses of a small town drawn as a grid of windows around the card. Then other lights come in from the
-// edges along several roads, one by one at first, then many: each one that arrives lights a home's window amber, and a
-// copy of the same card flies out to it and lights its second window teal (the code, running there). The card is never
-// rebuilt; it only sends copies. By 6 s the town is a warm, full grid. End state: every window lit, the card at the heart.
-// render(t) is a pure function of t; randomness is a fixed-seed PRNG run once in create(). WebGL through the THREE passed
+// Beat 5 of the data-centres film 2, "Share it" (6 s). It picks up exactly where the path left off (dc-path at 17 s,
+// portrait): the solid ink path from where the trails met, the code card at its end and three plain devices under it,
+// each lit teal. The camera eases back a little: the card is now at the heart of a small town of low buildings (two to
+// four floors, a few large windows each, flat, pitched, stepped and saw-tooth roofs). The devices' three teal lights
+// settle into three of the buildings. Then small lights come in from the edges along the town's two streets, one at a
+// time at first, then more; each one that reaches a door lights an amber window (people's places), and as each building
+// joins, the card sends it a copy of itself, which lights its teal window and a teal glow at its door (the code, running
+// there). The card never moves and is never rebuilt; it only sends copies. End state: a warm town, mostly amber, a teal
+// light in every building, the card at its heart. No legend, no number. Nothing is drawn in y 880 to 1100 (captions).
+// render(t) is a pure function of t; randomness is a fixed-seed PRNG run once at load. WebGL through the THREE passed
 // in: one full-frame shader draws the ground and the town's warmth as it fills; a 2D canvas on a second quad carries the
 // drawing and the type. A lab scene component (see ../harness.js). Apache-2.0. By the studio's scene-smith for
 // c.productions-datacentres.
 export const meta = {
   id: 'dc-town',
   title: 'Share it',
-  beat: 'Beat 5 of film 2. Share the code openly, so nobody has to build it again: the path ends in a small town, and lights arrive from every side; each home that joins gets a copy of the same code, never rebuilt.',
+  beat: 'Beat 5 of film 2. Share the code openly, so nobody has to build it again: the path ends in a small town; people arrive from every side, and the one card sends a copy of itself to every building, never rebuilt.',
   seconds: 6,
   sources: [
     { title: 'Dinis Cruz\'s brief for this film: site/productions/plans/2026-11-30-data-centres-cell.md', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/plans/2026-11-30-data-centres-cell.md' },
@@ -20,7 +23,7 @@ export const meta = {
 };
 
 // ---- Colours and type (the house look, as the cover) ----
-const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5', SLATE = '#33496a';
+const NAVY0 = '#0b1420', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5', SLATE = '#33496a';
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const MONO = 'ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace';
 const LABEL = 'Drawn by code · voice made by AI · sources on the page';
@@ -39,72 +42,68 @@ const easeOut = (v) => 1 - Math.pow(1 - clamp(v), 3);
 const mulberry = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 // ---- Timing (s) ----
-const T = { pull: [0.25, 1.7], words: [0.45, 1.05], morph: [0.8, 1.55], first: 1.75, solo: 7, soloEnd: 3.05, flood: [3.05, 5.0],
-  copyDelay: 0.08, copyDur: 0.42, end: 6 };
+const T = { pull: [0.2, 1.6], words: [0.45, 1.05], morph: [0.7, 1.5], joins: [1.6, 2.2, 2.75, 3.25, 3.7, 4.05], fill: 5.2,
+  copyLead: 0.15, copyDur: 0.5, end: 6 };
 
-// ---- The picture, in picture units (P: 1 unit = 1 px in portrait). The previous scene's end (world) maps into P by
-// the final camera: P = SF + (world - FW) * Z. ----
-const Z = 0.42, FW = [360, 870], SF = [360, 700];
+// ---- The previous scene's end (world = dc-path's portrait frame at 17 s) ----
+const CARD_W = [130, 562, 460, 152], MEET = [360, 500];                 // its card and where its trails met
+const DEV_W = { y: 834, xs: [214, 360, 500], s: 0.6 };                   // its three devices
+// ---- The picture, in picture units (P: 1 unit = 1 px in portrait). World maps into P by the final camera:
+// P = SF + (world - FW) * Z. The card ends a little smaller than on the path, large enough for its code to show. ----
+const Z = 0.62, FW = [360, 638], SF = [360, 680];
 const toP = (x, y) => [SF[0] + (x - FW[0]) * Z, SF[1] + (y - FW[1]) * Z];
-const CARD_W = [130, 800, 460, 140];                                   // the card, where the path left it (world)
 const CARD = [...toP(CARD_W[0], CARD_W[1]), CARD_W[2] * Z, CARD_W[3] * Z];
 const CC = [CARD[0] + CARD[2] / 2, CARD[1] + CARD[3] / 2];
-const DEV_W = { y: 1036, xs: [150, 370, 570] };                         // the three devices (world)
-const PATH_TOP = 452;                                                  // the ink path, from under the words to the card
+const PATH_TOP = 452, CLIP_Y = 878;
 
-// the town: a grid of house cells (pitch 40 by 42), inside an uneven round outline, with a square cleared for the card
-// and a lane for the path. Each house: (x, top y). House shape 30 by 30, two windows: amber (home), teal (the code).
-const HP = 40, VP = 42, HW = 15, HH = 30, ROW0 = 752;
-const houses = [], rnd = mulberry(20261130);
-for (let r = -7; r <= 6; r++) for (let c = -8; c <= 8; c++) {
-  const x = 360 + c * HP, y = ROW0 + r * VP, n = rnd();
-  const ex = (x - 360) / 318, ey = (y + HH / 2 - 728) / 262;
-  if (ex * ex + ey * ey > 1 + (n - 0.5) * 0.34) continue;
-  if (x + HW > CARD[0] - 16 && x - HW < CARD[0] + CARD[2] + 16 && y + HH > CARD[1] - 14 && y < CARD[1] + CARD[3] + 8) continue;
-  if (c === 0 && y < CARD[1]) continue;
-  houses.push({ x, y, r, c, n });
-}
-// the three devices become the three houses just under the card
-const DEV_H = [-2, 0, 2].map((c) => houses.find((h) => h.c === c && h.r === 0));
-
-// roads in from the edges (off-screen starts, so both framings see them begin at the edge): each a gentle curve to a gate
-// on the town's edge, on a street line (the gap under a row of houses)
-const street = (r) => ROW0 + r * VP + HH + 6;
-const ROADS = [
-  { a: [-140, 470], b: [60, 520], gate: [70, street(-5)] },
-  { a: [-140, 1000], b: [40, 900], gate: [50, street(2)] },
-  { a: [860, 560], b: [680, 610], gate: [664, street(-3)] },
-  { a: [860, 1060], b: [700, 930], gate: [668, street(3)] },
-  { a: [150, 1260], b: [170, 1060], gate: [210, street(5)] },
-  { a: [560, 1260], b: [560, 1070], gate: [520, street(5)] },
+// ---- The town: nine low buildings in two rows around the card, the back street at y 600, the front at y 858.
+// x0, x1, ground, floors, roof (flat, pitch, step, saw); a few large windows per floor. ----
+const FLOOR = 30, rnd = mulberry(20261130);
+const SPEC = [
+  [30, 150, 600, 3, 'flat', 3], [168, 322, 600, 2, 'saw', 4], [398, 492, 600, 4, 'step', 2], [512, 690, 600, 2, 'pitch', 4],
+  [26, 136, 858, 2, 'flat', 3], [154, 292, 858, 3, 'flat', 4], [312, 410, 858, 2, 'step', 2], [430, 580, 858, 3, 'flat', 4], [598, 694, 858, 2, 'flat', 2],
 ];
-const bez = (a, b, c, k) => [(1 - k) * (1 - k) * a[0] + 2 * (1 - k) * k * b[0] + k * k * c[0], (1 - k) * (1 - k) * a[1] + 2 * (1 - k) * k * b[1] + k * k * c[1]];
-for (const R of ROADS) { R.pts = []; for (let i = 0; i <= 24; i++) R.pts.push(bez(R.a, R.b, R.gate, i / 24)); }
-
-// each other house: the nearest gate's road, then along its street to the house, then up its door. Arrival order: near
-// the card first, a little shuffled; seven one by one, then the rest faster and faster.
-const others = houses.filter((h) => !DEV_H.includes(h));
-for (const h of others) h.d = Math.hypot(h.x - CC[0], (h.y - CC[1]) * 1.15) + h.n * 90;
-others.sort((a, b) => a.d - b.d);
-// the solo seven come from different roads, so the roads draw in one by one
-const soloRoads = [0, 2, 4, 1, 3, 5, 2];
-others.forEach((h, i) => {
-  let ri; if (i < T.solo) ri = soloRoads[i];
-  else { let best = 1e9; ROADS.forEach((R, j) => { const d = Math.hypot(R.gate[0] - h.x, R.gate[1] - h.y); if (d < best) { best = d; ri = j; } }); }
-  const R = ROADS[ri], sy = street(h.r);
-  const pts = [...R.pts, [R.gate[0], sy], [h.x, sy], [h.x, h.y + HH]];
-  let len = 0; const cum = [0]; for (let j = 1; j < pts.length; j++) { len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); cum.push(len); }
-  const ta = i < T.solo ? lerp(T.first, T.soloEnd, i / (T.solo - 1)) : lerp(T.flood[0], T.flood[1], Math.pow((i - T.solo + 1) / (others.length - T.solo), 0.72));
-  const dur = clamp(len / 620, 0.75, 1.5);
-  Object.assign(h, { i, ri, pts, cum, len, ta, t0: ta - dur, amber: true });
+const buildings = SPEC.map(([x0, x1, gy, floors, roof, nw], i) => {
+  const top = gy - floors * FLOOR, cx = (x0 + x1) / 2, wins = [], door = { x: cx - 7, y: gy - 22, w: 14, h: 22 };
+  for (let f = 0; f < floors; f++) {
+    const wy = gy - (f + 1) * FLOOR + 8, ww = 16, wh = 15, span = x1 - x0 - 24 - ww;
+    for (let c = 0; c < nw; c++) {
+      const wx = x0 + 12 + (nw === 1 ? span / 2 : span * c / (nw - 1));
+      if (f === 0 && Math.abs(wx + ww / 2 - cx) < 17) continue;          // the door's place
+      wins.push({ x: wx, y: wy, w: ww, h: wh, r: rnd() });
+    }
+  }
+  if (roof === 'step') { const i0 = (x1 - x0) * 0.22; wins.push({ x: cx - 8, y: top - 26 + 6, w: 16, h: 14, r: rnd() }); return { i, x0, x1, gy, top, cx, roof, wins, door, step: [x0 + i0, x1 - i0, top - 26] }; }
+  return { i, x0, x1, gy, top, cx, roof, wins, door };
 });
-for (const h of DEV_H) Object.assign(h, { ta: -1, dev: true });
-export const numbers = { HOUSES: houses.length };
+// teal: one window per building, with a glow at its door (the code, running there); the rest amber (people). A few stay dark.
+for (const b of buildings) { const order = b.wins.map((w, j) => j).sort((a, c) => b.wins[a].r - b.wins[c].r);
+  const nT = 1; order.forEach((j, k) => { b.wins[j].teal = k < nT; b.wins[j].off = !b.wins[j].teal && b.wins[j].r > 0.9; }); }
+
+// the three devices settle into the front-row buildings nearest them; the other six join one by one from the edges
+const DEV_B = [5, 6, 7].map((i) => buildings[i]);
+const others = [3, 1, 4, 8, 0, 2].map((i) => buildings[i]);
+DEV_B.forEach((b) => Object.assign(b, { dev: true, tj: T.morph[1] }));
+others.forEach((b, k) => Object.assign(b, { tj: T.joins[k] }));
+// each amber window is lit by one small light walking in along its street from the nearer edge to the door; the first
+// light into each building is the one that makes it join
+const sparks = [];
+for (const b of buildings) {
+  const amber = b.wins.filter((w) => !w.teal && !w.off).sort((a, c) => a.r - c.r);
+  amber.forEach((w, k) => {
+    const ta = k === 0 && !b.dev ? b.tj : lerp(b.tj + 0.25, T.fill, Math.pow((k + rnd() * 0.6) / amber.length, 0.9));
+    w.ta = ta; const fromLeft = b.cx < 360 ? true : b.cx > 360 ? false : rnd() < 0.5, ex = fromLeft ? -30 : 750;
+    const len = Math.abs(b.cx - ex), dur = clamp(len / 380, 0.7, 1.4);
+    sparks.push({ b, ta, t0: ta - dur, ex, first: k === 0 && !b.dev });
+  });
+  b.tc = b.dev ? -1 : b.tj + T.copyLead + T.copyDur;                     // the copy lands: teal window and door
+}
+if (Math.max(...sparks.map((s) => s.ta)) > 5.4) throw new Error('the town fills too late');
 
 // ---- Layouts: B maps picture units to the layout's screen; type in layout px ----
 const LAY = {
-  P: { W: 720, H: 1280, B: [1, 0, 0], label: [18, 200, 26, 24], words: { x: 360, base: 392, size: 96, align: 'center' } },
-  L: { W: 1280, H: 720, B: [0.9, 880 - 360 * 0.9, 392 - 728 * 0.9], label: [40, 26, 22, 22], words: { x: 92, base: 404, size: 104, align: 'left' } },
+  P: { W: 720, H: 1280, B: [1, 0, 0], clip: CLIP_Y, label: [18, 200, 26, 24], words: { x: 360, base: 392, size: 96, align: 'center' } },
+  L: { W: 1280, H: 720, B: [1, 520, -280], clip: 720, label: [40, 26, 22, 22], words: { x: 92, base: 404, size: 104, align: 'left' } },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -112,8 +111,8 @@ export async function create({ canvas, THREE, reduced }) {
   renderer.setPixelRatio(1); renderer.setClearColor(NAVY0, 1);
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), scene = new THREE.Scene(), quad = new THREE.PlaneGeometry(2, 2);
   const v3 = (hex) => new THREE.Vector3(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
-  const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uC: { value: new THREE.Vector2(360, 728) }, uR: { value: new THREE.Vector2(320, 270) },
-    uWarm: { value: 0 }, uTeal: { value: 0 }, uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3(NAVY1) }, uAmber: { value: v3(AMBER) }, uTealC: { value: v3(TEAL) } };
+  const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uC: { value: new THREE.Vector2(360, 700) }, uR: { value: new THREE.Vector2(340, 200) },
+    uWarm: { value: 0 }, uTeal: { value: 0 }, uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3('#12263a') }, uAmber: { value: v3(AMBER) }, uTealC: { value: v3(TEAL) } };
   const mat = new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
     vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float;
@@ -122,12 +121,11 @@ void main() {
   vec2 fp = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec3 col = mix(uNavy0, uNavy1, smoothstep(0.0, 1.0, fp.y / uRes.y));
   float vig = length((fp / uRes - 0.5) * vec2(1.0, 0.8)); col *= 1.0 - 0.25 * smoothstep(0.35, 0.85, vig);
-  // the town's warmth: an uneven pool that grows with the lit windows
+  // the town's warmth on the night, growing as windows light; a cooler core round the card
   vec2 d = (fp - uC) / uR; float e = length(d);
-  col += uAmber * uWarm * (0.16 * exp(-e * e * 1.6) + 0.05 * exp(-e * 1.1));
-  // the code at its heart: a cooler core round the card
-  vec2 dc = (fp - (uC - vec2(0.0, uR.y * 0.1))) / (uR * 0.45);
-  col += uTealC * uTeal * 0.07 * exp(-dot(dc, dc));
+  col += uAmber * uWarm * (0.13 * exp(-e * e * 1.5) + 0.04 * exp(-e * 1.1));
+  vec2 dc = (fp - uC) / (uR * vec2(0.5, 0.45));
+  col += uTealC * uTeal * 0.06 * exp(-dot(dc, dc));
   gl_FragColor = vec4(col, 1.0);
 }` });
   const bg = new THREE.Mesh(quad, mat); bg.frustumCulled = false; scene.add(bg);
@@ -140,23 +138,31 @@ void main() {
   const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
   const glow = (x, y, r, hex, a) => { if (a <= 0.003) return; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(hex, a)); gr.addColorStop(1, rgba(hex, 0)); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
 
-  // the camera: from the previous scene's frame (world) back to the town (P). Screen-in-P = S + (p - SF) * k.
+  // the camera: from the path's last frame (world) back to the town (P). Screen-in-P = S + (p - SF) * k.
   const cam = (t) => { const p = ease(win(t, T.pull[0], T.pull[1])); const k = Math.exp(lerp(Math.log(1 / Z), 0, p)); return { p, k, sx: lerp(FW[0], SF[0], p), sy: lerp(FW[1], SF[1], p) }; };
-
-  const housePath = (x, y) => { g.beginPath(); g.moveTo(x - HW, y + HH); g.lineTo(x + HW, y + HH); g.lineTo(x + HW, y + 13); g.lineTo(x, y); g.lineTo(x - HW, y + 13); g.closePath(); };
   // the devices, as the path drew them, in world units around (cx, bottom)
-  const device = (kind, cx, by) => {
-    if (kind === 0) return { scr: [cx - 82, by - 112, 164, 98], light: [cx, by - 106], base: true };
-    if (kind === 1) return { scr: [cx - 50, by - 136, 100, 136], light: [cx, by - 128], r: 12 };
-    return { scr: [cx - 30, by - 116, 60, 116], light: [cx, by - 108], r: 12 };
+  const device = (kind, cx, by, s) => {
+    if (kind === 0) return { scr: [cx - 82 * s, by - 112 * s, 164 * s, 98 * s], light: [cx, by - 106 * s], base: true };
+    if (kind === 1) return { scr: [cx - 50 * s, by - 136 * s, 100 * s, 136 * s], light: [cx, by - 128 * s], r: 12 * s };
+    return { scr: [cx - 30 * s, by - 116 * s, 60 * s, 116 * s], light: [cx, by - 108 * s], r: 12 * s };
   };
   const drawCard = (x, y, w, h, s, lw, flash) => {
-    g.fillStyle = 'rgba(11,20,32,0.96)'; g.strokeStyle = flash > 0 ? `rgba(${Math.round(lerp(244, 95, flash))},${Math.round(lerp(241, 208, flash))},${Math.round(lerp(232, 197, flash))},1)` : INK;
+    g.fillStyle = 'rgba(11,20,32,0.97)'; g.strokeStyle = `rgb(${Math.round(lerp(244, 95, flash))},${Math.round(lerp(241, 208, flash))},${Math.round(lerp(232, 197, flash))})`;
     g.lineWidth = lw; g.beginPath(); g.roundRect(x, y, w, h, 10 * s); g.fill(); g.stroke();
-    const size = 24 * s, lh = size * 1.22, pad = 22 * s; g.font = `500 ${size}px ${MONO}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    const size = 24 * s, lh = size * 1.18, pad = 22 * s; g.font = `500 ${size}px ${MONO}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     CODE.forEach((line, i) => { let cx = x + pad; const by = y + 20 * s + size * 0.95 + i * lh;
       for (const [str, k] of line) { g.fillStyle = k ? TEAL : INK; g.fillText(str, cx, by); cx += g.measureText(str).width; } });
   };
+  const outline = (b) => {
+    const { x0, x1, top, gy } = b; g.beginPath(); g.moveTo(x0, gy); g.lineTo(x0, top);
+    if (b.roof === 'pitch') { g.lineTo(x0 + (x1 - x0) * 0.62, top - 20); g.lineTo(x1, top); }
+    else if (b.roof === 'saw') { const n = 3, wd = (x1 - x0) / n; for (let i = 0; i < n; i++) { g.lineTo(x0 + i * wd, top - 14); g.lineTo(x0 + (i + 1) * wd, top); } }
+    else if (b.roof === 'step') { const [s0, s1, sy] = b.step; g.lineTo(s0, top); g.lineTo(s0, sy); g.lineTo(s1, sy); g.lineTo(s1, top); g.lineTo(x1, top); }
+    else { g.lineTo(x0 - 3, top); g.lineTo(x0 - 3, top - 5); g.lineTo(x1 + 3, top - 5); g.lineTo(x1 + 3, top); g.lineTo(x1, top); }
+    g.lineTo(x1, gy); g.closePath();
+  };
+  const winOn = (w, b, t) => w.off ? 0 : w.teal ? (b.dev ? ease(win(t, T.morph[1] - 0.15, T.morph[1] + 0.2)) : ease(win(t, b.tc, b.tc + 0.2))) : ease(win(t, w.ta, w.ta + 0.22));
+  const winFlash = (w, b, t) => { const t0 = w.teal ? (b.dev ? -9 : b.tc) : w.ta; return Math.max(0, 1 - Math.abs(t - t0 - 0.06) / 0.3); };
 
   let size = '';
   function render(time, w, h) {
@@ -164,132 +170,112 @@ void main() {
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; renderer.setSize(w, h, false); hud.width = w; hud.height = h; }
     const sc = w / L.W, [bs, bx, by] = L.B, C = cam(t), k = C.k;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
-    // picture transform: P -> layout screen -> pixels
+    g.save(); g.beginPath(); g.rect(0, 0, w, L.clip * sc); g.clip();          // nothing in the caption band
     const m = sc * bs * k;
     g.setTransform(m, 0, 0, m, sc * (bx + bs * (C.sx - SF[0] * k)), sc * (by + bs * (C.sy - SF[1] * k)));
     const toS = (x, y) => [sc * (bx + bs * (C.sx + (x - SF[0]) * k)), sc * (by + bs * (C.sy + (y - SF[1]) * k))];
-    const px = 1 / (sc * bs * k);                              // one screen pixel in P units, now
+    const px = 1 / m;
 
-    // how many windows are lit: drives the warmth
-    let litA = 0, litT = 0;
-    for (const hs of houses) { litA += hs.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.4)) : ease(win(t, hs.ta, hs.ta + 0.25)); litT += hs.dev ? 1 : ease(win(t, hs.ta + T.copyDelay + T.copyDur - 0.05, hs.ta + T.copyDelay + T.copyDur + 0.2)); }
-    const fill = (litA + litT) / (2 * houses.length);
-    const [cxs, cys] = toS(360, 728);
-    U.uRes.value.set(w, h); U.uC.value.set(cxs, cys); U.uR.value.set(330 * sc * bs * k, 290 * sc * bs * k);
-    U.uWarm.value = 0.12 + 1.5 * fill; U.uTeal.value = lerp(0.6, 1, fill) * ease(win(t, 0, 0.4) + 1);
+    // how lit the town is: drives the warmth
+    let am = 0, na = 0, te = 0; for (const b of buildings) for (const wn of b.wins) { if (wn.off) continue; if (wn.teal) te += winOn(wn, b, t) / 13; else { am += winOn(wn, b, t); na++; } }
+    const [cxs, cys] = toS(360, 720);
+    U.uRes.value.set(w, h); U.uC.value.set(cxs, cys); U.uR.value.set(360 * m, 230 * m);
+    U.uWarm.value = 0.1 + 1.4 * am / na; U.uTeal.value = 0.6 + 0.6 * te;
 
-    const townA = ease(win(C.p, 0.5, 0.95));                     // the town's cells come up as the camera pulls back
-    // the roads: each draws in with its first light, then stays as a faint line
+    // the town appears as the camera eases back (the front row only once it sits above the caption band)
+    const backA = ease(win(C.p, 0.35, 0.8)), frontA = ease(win(C.p, 0.62, 0.95));
     g.lineCap = 'round'; g.lineJoin = 'round';
-    ROADS.forEach((R, j) => {
-      const first = others.find((hs) => hs.ri === j); if (!first) return;
-      const roadLen = first.cum[R.pts.length - 1], p = clamp((t - first.t0) / (first.ta - first.t0) * first.len / roadLen);
-      if (p <= 0) return;
-      const n = p * (R.pts.length - 1), mI = Math.floor(n);
-      g.strokeStyle = rgba(INK, 0.30); g.lineWidth = 2.2 * px; g.beginPath(); g.moveTo(R.pts[0][0], R.pts[0][1]);
-      for (let i = 1; i <= mI; i++) g.lineTo(R.pts[i][0], R.pts[i][1]);
-      if (mI < R.pts.length - 1) { const a = R.pts[mI], b = R.pts[mI + 1], f = n - mI; g.lineTo(lerp(a[0], b[0], f), lerp(a[1], b[1], f)); }
-      g.stroke();
-      // once people have come along it, the road keeps a warm trace: more traffic, warmer
-      const used = others.filter((hs) => hs.ri === j && t > hs.ta).length / Math.max(1, others.filter((hs) => hs.ri === j).length);
-      if (used > 0) { g.strokeStyle = rgba(AMBER, 0.32 * used); g.lineWidth = 3 * px; g.beginPath(); g.moveTo(R.pts[0][0], R.pts[0][1]); for (let i = 1; i <= mI && i < R.pts.length; i++) g.lineTo(R.pts[i][0], R.pts[i][1]); g.stroke(); }
-    });
-    // the streets: faint lines under each row, once the town is there
-    if (townA > 0) {
-      g.strokeStyle = rgba(INK, 0.07 * townA); g.lineWidth = 1.2 * px;
-      for (let r = -7; r <= 6; r++) { const row = houses.filter((hs) => hs.r === r); if (!row.length) continue;
-        const x0 = Math.min(...row.map((hs) => hs.x)) - 22, x1 = Math.max(...row.map((hs) => hs.x)) + 22, y = street(r);
-        g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
-    }
-    // the ink path: from where the trails met down to the card, reaching up to the words as the camera pulls back
-    { const top = lerp(toP(360, 726)[1], PATH_TOP, ease(win(t, 0.4, 1.5)));
-      g.strokeStyle = INK; g.lineWidth = lerp(7 * Z, 5, C.p); g.beginPath(); g.moveTo(360, top); g.lineTo(360, CARD[1]); g.stroke(); }
+    // the two streets, running out to both edges: the roads the lights come in on
+    for (const [gy, a] of [[600, backA], [858, frontA]]) if (a > 0) {
+      g.strokeStyle = rgba(INK, 0.32 * a); g.lineWidth = 2 * px; g.beginPath(); g.moveTo(L === LAY.P ? -200 : -10, gy); g.lineTo(920, gy); g.stroke(); }
+    // the ink path: from where the trails met down to the card, reaching up to the words as the camera eases back
+    { const meet = toP(...MEET)[1], top = lerp(meet, PATH_TOP, ease(win(t, 0.4, 1.5)));
+      g.strokeStyle = INK; g.lineWidth = 7 * Z; g.beginPath(); g.moveTo(360, top); g.lineTo(360, CARD[1]); g.stroke();
+      const dot = 1 - ease(win(t, 0.4, 1.0)); if (dot > 0) { g.fillStyle = rgba(INK, dot); g.beginPath(); g.arc(360, meet, 8 * Z, 0, 7); g.fill(); } }
 
-    // the houses
-    const morph = ease(win(t, T.morph[0], T.morph[1]));
-    g.globalCompositeOperation = 'source-over';
-    for (const hs of houses) {
-      const a = hs.dev ? morph : townA; if (a <= 0) continue;
-      const am = hs.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.4)) : ease(win(t, hs.ta, hs.ta + 0.25));
-      const tc = hs.ta + T.copyDelay + T.copyDur, te = hs.dev ? 1 : ease(win(t, tc - 0.05, tc + 0.2));
-      const flash = hs.dev ? 0 : Math.max(0, 1 - Math.abs(t - hs.ta - 0.05) / 0.25);
-      g.globalAlpha = a;
-      housePath(hs.x, hs.y); g.fillStyle = rgba(NAVY0, 0.9); g.fill();
-      g.fillStyle = rgba(AMBER, 0.06 * am); g.fill();
-      g.lineWidth = lerp(1.4, 2, am) * Math.max(px, 0.5);
-      g.strokeStyle = am > 0 ? rgba(AMBER, lerp(0.22, 0.9, am)) : rgba(INK, 0.24);
-      g.stroke();
-      // windows: dark slate when empty
-      const wy = hs.y + 15, ww = 8, wh = 9;
-      g.fillStyle = rgba(SLATE, 0.55); g.fillRect(hs.x - 11, wy, ww, wh); g.fillRect(hs.x + 3, wy, ww, wh);
-      if (am > 0) { g.fillStyle = `rgba(255,${Math.round(lerp(200, 236, flash))},${Math.round(lerp(120, 200, flash))},${am})`; g.fillRect(hs.x - 11, wy, ww, wh); }
-      if (te > 0) { g.fillStyle = rgba('#8ff0e6', te); g.fillRect(hs.x + 3, wy, ww, wh); }
+    // the buildings
+    for (const b of buildings) {
+      const a = b.gy > 700 ? frontA : backA; if (a <= 0) continue;
+      const joined = b.dev ? ease(win(t, T.morph[0], T.morph[1])) : ease(win(t, b.tj, b.tj + 0.3));
+      g.globalAlpha = a; outline(b); g.fillStyle = '#14263a'; g.fill();
+      g.fillStyle = rgba(AMBER, 0.05 * joined); g.fill();
+      g.strokeStyle = rgba(INK, lerp(0.3, 0.7, joined)); g.lineWidth = 2 * px; g.stroke();
+      // the door: dark, then a teal glow once the copy has landed
+      const tdoor = b.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.3)) : ease(win(t, b.tc, b.tc + 0.25)), d = b.door;
+      g.fillStyle = rgba(SLATE, 0.7); g.fillRect(d.x, d.y, d.w, d.h);
+      if (tdoor > 0) { g.fillStyle = rgba(TEAL, 0.85 * tdoor); g.fillRect(d.x, d.y, d.w, d.h); }
+      for (const wn of b.wins) {
+        g.fillStyle = rgba(SLATE, 0.6); g.fillRect(wn.x, wn.y, wn.w, wn.h);
+        const on = winOn(wn, b, t), fl = winFlash(wn, b, t); if (on <= 0) continue;
+        g.fillStyle = wn.teal ? `rgba(${Math.round(lerp(143, 225, fl))},240,${Math.round(lerp(230, 250, fl))},${on})` : `rgba(255,${Math.round(lerp(204, 238, fl))},${Math.round(lerp(110, 200, fl))},${on})`;
+        g.fillRect(wn.x, wn.y, wn.w, wn.h);
+        g.fillStyle = rgba(NAVY0, 0.35 * on); g.fillRect(wn.x + wn.w / 2 - 0.75, wn.y, 1.5, wn.h);   // a glazing bar
+      }
+      g.globalAlpha = 1;
     }
-    g.globalAlpha = 1;
-    // window glow, added
+    // window and door light, added
     g.globalCompositeOperation = 'lighter';
-    for (const hs of houses) {
-      const a = hs.dev ? morph : townA; if (a <= 0) continue;
-      const am = hs.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.4)) : ease(win(t, hs.ta, hs.ta + 0.25));
-      const tc = hs.ta + T.copyDelay + T.copyDur, te = hs.dev ? 1 : ease(win(t, tc - 0.05, tc + 0.2));
-      const flash = hs.dev ? 0 : Math.max(0, 1 - Math.abs(t - hs.ta - 0.05) / 0.3);
-      glow(hs.x - 7, hs.y + 19, 16 + 18 * flash, AMBER, a * am * (0.22 + 0.4 * flash));
-      glow(hs.x + 7, hs.y + 19, 13, TEAL, a * te * 0.22);
-      // a ring opening as each of the first few homes joins
-      if (!hs.dev && hs.i < T.solo) { const rp = win(t, hs.ta, hs.ta + 0.8); if (rp > 0 && rp < 1) {
-        g.strokeStyle = rgba(AMBER, 0.55 * (1 - rp)); g.lineWidth = 1.5 * px; g.beginPath(); g.arc(hs.x, hs.y + 17, 10 + rp * (hs.i < T.solo ? 46 : 20), 0, 7); g.stroke(); } }
+    for (const b of buildings) {
+      const a = b.gy > 700 ? frontA : backA; if (a <= 0) continue;
+      for (const wn of b.wins) { const on = winOn(wn, b, t); if (on <= 0) continue; const fl = winFlash(wn, b, t);
+        glow(wn.x + wn.w / 2, wn.y + wn.h / 2, 22 + 14 * fl, wn.teal ? TEAL : AMBER, a * on * (0.16 + 0.3 * fl)); }
+      const tdoor = b.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.3)) : ease(win(t, b.tc, b.tc + 0.25));
+      glow(b.cx, b.gy - 4, 30, TEAL, a * tdoor * 0.3);
     }
     g.globalCompositeOperation = 'source-over';
 
-    // the devices, fading into their houses; their teal lights travel to the houses' teal windows
+    // the devices, fading out; their teal lights settle into the teal windows of the three front buildings
+    const morph = ease(win(t, T.morph[0], T.morph[1]));
     DEV_W.xs.forEach((cx, i) => {
-      const d = device(i, cx, DEV_W.y), hsd = DEV_H[i], fade = 1 - morph;
-      const [lx, ly] = toP(...d.light), tx = hsd.x + 7, ty = hsd.y + 19.5, mv = ease(win(t, T.morph[0] - 0.1, T.morph[1]));
-      const lpx = lerp(lx, tx, mv), lpy = lerp(ly, ty, mv);
+      const d = device(i, cx, DEV_W.y, DEV_W.s), fade = 1 - morph, b = DEV_B[i], tw = b.wins.find((wn) => wn.teal);
+      const [lx, ly] = toP(...d.light), mv = ease(win(t, T.morph[0] - 0.1, T.morph[1]));
+      const lpx = lerp(lx, tw.x + tw.w / 2, mv), lpy = lerp(ly, tw.y + tw.h / 2, mv);
       if (fade > 0) {
         g.save(); g.globalAlpha = fade; g.strokeStyle = INK; g.lineWidth = 3 * Z; g.lineJoin = 'round'; g.fillStyle = 'rgba(11,20,32,0.9)';
-        const [x, y] = toP(d.scr[0], d.scr[1]), sw = d.scr[2] * Z, sh = d.scr[3] * Z, s = Z;
-        if (d.base) { g.beginPath(); g.roundRect(x, y, sw, sh, 6 * s); g.fill(); g.stroke();
+        const [x, y] = toP(d.scr[0], d.scr[1]), sw = d.scr[2] * Z, sh = d.scr[3] * Z, s = DEV_W.s * Z;
+        if (d.base) { g.beginPath(); g.roundRect(x, y, sw, sh, 6 * Z); g.fill(); g.stroke();
           const yb = toP(0, DEV_W.y)[1]; g.beginPath(); g.moveTo(x - 16 * s, y + sh + 4 * s); g.lineTo(x + sw + 16 * s, y + sh + 4 * s); g.lineTo(x + sw + 8 * s, yb); g.lineTo(x - 8 * s, yb); g.closePath(); g.fill(); g.stroke(); }
-        else { g.beginPath(); g.roundRect(x, y, sw, sh, d.r * s); g.fill(); g.stroke(); }
+        else { g.beginPath(); g.roundRect(x, y, sw, sh, d.r * Z); g.fill(); g.stroke(); }
         const ix = x + (d.base ? 14 : 12) * s, iy = y + (d.base ? 20 : 26) * s, iw = sw - (d.base ? 28 : 24) * s;
         [0.85, 0.7, 0.5, 0.12].forEach((f, j) => { g.fillStyle = rgba(j < 2 ? TEAL : INK, 0.75); g.fillRect(ix + (j === 1 || j === 2 ? 8 * s : 0), iy + j * 12 * s, iw * f * (j === 1 || j === 2 ? 0.88 : 1), 5 * s); });
         g.restore();
+        g.globalCompositeOperation = 'lighter'; glow(lpx, lpy, 72 * Z * lerp(1, 0.4, mv), TEAL, 0.45 * fade); g.globalCompositeOperation = 'source-over';
+        g.fillStyle = rgba(TEAL, fade); g.beginPath(); g.arc(lpx, lpy, (5.5 * DEV_W.s + 2) * Z, 0, 7); g.fill();
+        g.fillStyle = rgba('#e6fffb', fade); g.beginPath(); g.arc(lpx, lpy, 2 * DEV_W.s * Z, 0, 7); g.fill();
       }
-      if (fade > 0.02) { g.globalCompositeOperation = 'lighter'; glow(lpx, lpy, 50 * Z * lerp(1, 0.4, mv), TEAL, 0.5 * fade); g.globalCompositeOperation = 'source-over';
-        g.fillStyle = rgba(TEAL, fade); g.beginPath(); g.arc(lpx, lpy, lerp(6 * Z, 3, mv), 0, 7); g.fill();
-        g.fillStyle = rgba('#e6fffb', fade); g.beginPath(); g.arc(lpx, lpy, lerp(2 * Z, 1.5, mv), 0, 7); g.fill(); }
     });
 
-    // the lights coming in: an amber spark with a short tail, along its road, its street and up to its door
+    // the lights coming in along the streets: a small warm spark with a short tail, from the edge to the door
     g.globalCompositeOperation = 'lighter';
-    for (const hs of others) {
-      const p = (t - hs.t0) / (hs.ta - hs.t0); if (p <= 0 || p >= 1.02) continue;
-      const pos = (q) => { const dist = easeOut(q) * 0.25 + q * 0.75; const s = clamp(dist) * hs.len; let j = 1; while (j < hs.cum.length - 1 && hs.cum[j] < s) j++;
-        const a = hs.pts[j - 1], b = hs.pts[j], f = (s - hs.cum[j - 1]) / Math.max(1e-6, hs.cum[j] - hs.cum[j - 1]); return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; };
-      const [x, y] = pos(Math.min(1, p));
-      const fadeIn = clamp(p * 6);
-      for (let j = 1; j <= 5; j++) { const [tx, ty] = pos(Math.max(0, p - j * 0.022)); g.fillStyle = rgba(TEAL, 0.26 * fadeIn * (1 - j / 6)); g.beginPath(); g.arc(tx, ty, (2.8 - j * 0.3) * px, 0, 7); g.fill(); }
-      const big = hs.i < T.solo ? 1.7 : 1; glow(x, y, 14 * px * big, TEAL, 0.42 * fadeIn * (big > 1 ? 1.3 : 1)); g.fillStyle = rgba('#e6fffb', fadeIn); g.beginPath(); g.arc(x, y, 2.6 * px * big, 0, 7); g.fill();
+    for (const s of sparks) {
+      const p = (t - s.t0) / (s.ta - s.t0); if (p <= 0 || p >= 1.02) continue;
+      const pos = (q) => lerp(s.ex, s.b.cx, clamp(easeOut(q) * 0.3 + q * 0.7)), y = s.b.gy - 5, big = s.first ? 1.6 : 1, fi = clamp(p * 6);
+      for (let j = 1; j <= 5; j++) { g.fillStyle = rgba(AMBER, 0.3 * fi * (1 - j / 6)); g.beginPath(); g.arc(pos(Math.max(0, p - j * 0.025)), y, (2.6 - j * 0.3) * big * px * 1.2, 0, 7); g.fill(); }
+      const x = pos(Math.min(1, p)); glow(x, y, 15 * big * px, AMBER, 0.5 * fi); g.fillStyle = rgba('#fff3d6', fi); g.beginPath(); g.arc(x, y, 2.6 * big * px, 0, 7); g.fill();
     }
+    // a soft ring as each building joins
+    for (const b of others) { const rp = win(t, b.tj, b.tj + 0.8); if (rp <= 0 || rp >= 1) continue;
+      g.strokeStyle = rgba(AMBER, 0.5 * (1 - rp)); g.lineWidth = 1.5 * px; g.beginPath(); g.arc(b.cx, b.gy, 12 + rp * 50, Math.PI, 2 * Math.PI); g.stroke(); }
     g.globalCompositeOperation = 'source-over';
-    // the copies: the same card, small, dashed teal, flying out from the card to each home that joined
-    g.setLineDash([4 * px, 3 * px]);
-    for (const hs of others) {
-      const p = win(t, hs.ta + T.copyDelay, hs.ta + T.copyDelay + T.copyDur); if (p <= 0 || p >= 1) continue;
-      const e = ease(p), tx = hs.x + 7, ty = hs.y + 19.5, fx = clamp(tx, CARD[0] + 20, CARD[0] + CARD[2] - 20), fy = ty < CC[1] ? CARD[1] : CARD[1] + CARD[3];
-      const mx = lerp(fx, tx, 0.5), my = Math.min(fy, ty) - 18 - 0.2 * Math.abs(tx - fx);
+
+    // the copies: the same card, small, dashed teal, flying out from the card to each building as it joins
+    g.setLineDash([4 * px, 3 * px]); let flash = 0;
+    for (const b of others) {
+      const t0 = b.tj + T.copyLead, p = win(t, t0, t0 + T.copyDur), dd = t - t0; if (dd > -0.02 && dd < 0.35) flash = Math.max(flash, 1 - dd / 0.35);
+      if (p <= 0 || p >= 1) continue;
+      const e = ease(p), tw = b.wins.find((wn) => wn.teal), tx = tw.x + tw.w / 2, ty = tw.y + tw.h / 2;
+      const fx = clamp(tx, CARD[0] + 30, CARD[0] + CARD[2] - 30), fy = ty < CC[1] ? CARD[1] : CARD[1] + CARD[3];
+      const mx = lerp(fx, tx, 0.5), my = Math.min(fy, ty) - 30 - 0.1 * Math.abs(tx - fx);
       const qx = (1 - e) * (1 - e) * fx + 2 * (1 - e) * e * mx + e * e * tx, qy = (1 - e) * (1 - e) * fy + 2 * (1 - e) * e * my + e * e * ty;
-      const cw = lerp(26, 9, e), ch = lerp(11, 9, e);
-      g.strokeStyle = rgba(TEAL, 0.95); g.lineWidth = 1.6 * px; g.beginPath(); g.roundRect(qx - cw / 2, qy - ch / 2, cw, ch, 3); g.stroke();
-      g.fillStyle = rgba(TEAL, 0.6); g.fillRect(qx - cw / 2 + 3, qy - 1.5, Math.max(0, cw - 6) * 0.8, 1.6 * px);
+      const cw = lerp(CARD[2] * 0.3, 16, e), ch = lerp(CARD[3] * 0.3, 15, e);
+      g.strokeStyle = rgba(TEAL, 0.95); g.lineWidth = 2 * px; g.beginPath(); g.roundRect(qx - cw / 2, qy - ch / 2, cw, ch, 3); g.stroke();
+      for (let j = 0; j < 3; j++) { g.fillStyle = rgba(j < 2 ? TEAL : INK, 0.7 * (1 - e)); g.fillRect(qx - cw / 2 + 5, qy - ch / 2 + 5 + j * (ch - 10) / 2.5, (cw - 10) * [0.8, 0.6, 0.4][j], 1.6 * px); }
     }
     g.setLineDash([]);
-
-    // the card: one, never rebuilt; its outline flashes teal each time a copy leaves
-    let flash = 0; for (const hs of others) { const d = t - (hs.ta + T.copyDelay); if (d > -0.02 && d < 0.3) flash = Math.max(flash, 1 - d / 0.3); }
-    g.globalCompositeOperation = 'lighter'; glow(CC[0], CC[1], 150, TEAL, 0.10 + 0.08 * flash); g.globalCompositeOperation = 'source-over';
-    drawCard(CARD[0], CARD[1], CARD[2], CARD[3], Z, Math.max(2.4 * px, 3 * Z), Math.min(1, flash));
+    // the card: one, never rebuilt, never moving; its outline flashes teal as each copy leaves
+    g.globalCompositeOperation = 'lighter'; glow(CC[0], CC[1], 170, TEAL, 0.09 + 0.08 * flash); g.globalCompositeOperation = 'source-over';
+    drawCard(CARD[0], CARD[1], CARD[2], CARD[3], Z, 3 * Z, Math.min(1, flash));
+    g.restore();
 
     // ---- type, in layout px ----
     g.setTransform(sc, 0, 0, sc, 0, 0);
