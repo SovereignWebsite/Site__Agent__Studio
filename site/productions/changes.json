@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0079aae",
+   "date_utc": "2026-11-30 20:35",
+   "what": "Ident B portrait legibility (creative director): tagline at 24 px or more; disclosure lifted above the 80% line",
+   "detail": ""
+  },
+  {
+   "commit": "adaa623",
+   "date_utc": "2026-11-30 20:34",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "65d6b06",
+   "date_utc": "2026-11-30 20:34",
+   "what": "data-centres/film2 v0.5 (portrait) and v0.6 (landscape): Dinis Cruz's choices of 30 Nov, closing line (c2) 'Electricity for everyone. Not mainly for data centres.'; beat 2 'The race assumes: AI needs more power.' and its narration; beat 6 'Here, AI makes options. A person chooses, and answers for it.'; two clips re-voiced; changed scenes as new -3 ids",
+   "detail": ""
+  },
+  {
    "commit": "c7a97c1",
    "date_utc": "2026-11-30 20:34",
    "what": "creative-director: ident B, two portrait legibility points",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-30 12:47",
    "what": "creative-director: data-centres film 2 v0.3 ready for Dinis",
    "detail": ""
-  },
-  {
-   "commit": "584e8f6",
-   "date_utc": "2026-11-30 12:46",
-   "what": "data-centres film 2 v0.3: rebuilt on player 3 with no caption before the first voice (frame 0 clean); known issue removed",
-   "detail": ""
-  },
-  {
-   "commit": "b6a68eb",
-   "date_utc": "2026-11-30 12:45",
-   "what": "creative-director: brand note, new films on player3 (clean frame 0)",
-   "detail": ""
-  },
-  {
-   "commit": "8cd6c8f",
-   "date_utc": "2026-11-30 12:45",
-   "what": "player3.js: no in-frame caption before the scene's lead, so frame 0 is clean",
-   "detail": "At the creative director's request. Only player3.js (no version uses it yet, so no digest moves); player.js and player2.js are untouched. Checked on not-an-ai-video v0.3 with player3.js served in place of player2.js: frame 0 loses the caption that player2.js draws under the cover."
   }
  ]
 }

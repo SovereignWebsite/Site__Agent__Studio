@@ -193,9 +193,14 @@ export async function create({ canvas, THREE, reduced }) {
     // a rule under the wordmark, drawn by the blade, and the line
     if (swept) { const rx = t >= HIT ? mx + mW : Math.min(bx, mx + mW); if (rx > mx) { g.fillStyle = AMBER; g.globalAlpha = 0.9; g.fillRect(mx, my + mS * 0.24, rx - mx, Math.max(2, 3 * u)); g.globalAlpha = 1; } }
     const lk = sstep(prog(t, T_LINE[0], T_LINE[1]));
-    if (lk > 0) { g.globalAlpha = lk; txt(LINE, W / 2, my + mS * 0.24 + Math.max(mS * 0.5, 36 * u) + (1 - lk) * 14 * u, Math.round(Math.max(mS * 0.3, 24 * u)), 400, INK, 'center', mS * 0.012); g.globalAlpha = 1; }
-    /* the disclosure: in portrait, above the 80% line, clear of Instagram's buttons (creative director, 30 Nov) */
-    txt(LABEL, W - 22 * u, port ? H * 0.78 : H - 20 * u, Math.round(15 * u), 500, 'rgba(184,198,212,0.8)', 'right', 0.3);
+    /* the line: 28 px at 720 wide in portrait, about 30 px in landscape, ink at 90% (design.c and the creative director, 30 Nov) */
+    const lS = Math.round(Math.max(mS * 0.3, (port ? 28 : 30) * u)), lY = my + mS * 0.24 + Math.max(mS * 0.5, 40 * u);
+    if (lk > 0) { g.globalAlpha = 0.9 * lk; txt(LINE, W / 2, lY + (1 - lk) * 14 * u, lS, 400, INK, 'center', mS * 0.012); g.globalAlpha = 1; }
+    /* the disclosure, 24 px, ink at 75%: in portrait under the line, clear of Instagram's buttons; in landscape bottom right */
+    g.globalAlpha = 0.75;
+    if (port) txt(LABEL, W / 2, lY + 16 * u + 24 * u, Math.round(24 * u), 500, INK, 'center', 0.3);
+    else txt(LABEL, W - 24 * u, H - 22 * u, Math.round(24 * u), 500, INK, 'right', 0.3);
+    g.globalAlpha = 1;
     hudTex.needsUpdate = true;
 
     renderer.autoClear = true; renderer.render(scene, cam);
