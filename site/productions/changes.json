@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b764646",
+   "date_utc": "2026-11-30 19:46",
+   "what": "productions: /productions/data-centres/ built from the lead's page.json; shared pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "dd192af",
+   "date_utc": "2026-11-30 19:42",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "9ca6db2",
+   "date_utc": "2026-11-30 19:42",
+   "what": "film 2 v0.4 (landscape): design.c's and the panel's notes (closing words left, houses right, no overlap; larger cover picture with 26 px labels; label top left in the closing; power lines fade under the captions). Portrait unchanged",
+   "detail": ""
+  },
+  {
    "commit": "52004d7",
    "date_utc": "2026-11-30 19:42",
    "what": "build: a cell's own page from <cell>/page.json (cell_page.py)",
@@ -343,24 +361,6 @@
    "commit": "d7e80dd",
    "date_utc": "2026-11-30 12:40",
    "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "f5a3ed9",
-   "date_utc": "2026-11-30 12:40",
-   "what": "lab/dc1-map: film 1 beat 5 (first build), real Natural Earth coastlines, Scotland's pause and Dublin's limits in the story editor's words, Dinis Cruz's quote",
-   "detail": ""
-  },
-  {
-   "commit": "fc30a9a",
-   "date_utc": "2026-11-30 12:40",
-   "what": "player3.js: scene opt-in captions false; player2.js is frozen",
-   "detail": "At c.productions's word (Dinis has approved player-2 versions by recording them). player3.js is player2.js plus sc.captions === false; build.py picks the file with player_file(P) (player 2 or 3). player2.js is byte-identical (no existing digest moves: no manifest changed). Decision recorded in agent/decisions.md."
-  },
-  {
-   "commit": "0ab0a74",
-   "date_utc": "2026-11-30 12:39",
-   "what": "lab/dc1-loops: film 1 beat 2, one explored loop copied until it fills the frame, an unnumbered total meter, Dinis Cruz's quote",
    "detail": ""
   }
  ]

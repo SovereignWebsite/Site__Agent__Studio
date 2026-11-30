@@ -1,5 +1,6 @@
 # A cell's own page (/productions/<cell>/), drawn from <cell>/page.json through page(), so it gets the link-preview tags.
-# page.json: {"title", "standfirst", "sections": [{"heading", "paragraphs": [str], "list": [str | {"label","url"}], "links": [{"label","url"}]}]}
+# page.json: {"title", "standfirst", "sections": [{"heading", "paragraphs": [str], "lists": [[str | {"label","url"}]], "links": [{"label","url"}]}]}
+# ("list": [..] is a short form of one entry in "lists"). Order drawn: heading, paragraphs, lists (a <ul> each), links (one <ul>). An unknown key stops the build, so nothing is dropped.
 # Every text is escaped. A link is https://, a root path (/...) or a relative path; anything else (javascript:, data:, http:) stops the build.
 # A cell folder with no page.json is left alone (dev-debriefs/index.html is hand-written).
 import html, json, os, re
@@ -26,8 +27,11 @@ def build(ROOT, page, write):
             assert s.get("heading"), f"{where}: every section needs a heading"
             body += f'<h2>{e(s["heading"])}</h2>\n'
             for p in s.get("paragraphs", []): body += f"<p>{e(p)}</p>\n"
-            if s.get("list"):
-                body += "<ul>" + "".join(f"<li>{link(i, where) if isinstance(i, dict) else e(i)}</li>" for i in s["list"]) + "</ul>\n"
+            # order: heading, paragraphs, lists (each a <ul>), links (one <ul>); "list" (one list) is kept as a short form of "lists"
+            for lst in ([s["list"]] if s.get("list") else []) + list(s.get("lists", [])):
+                body += "<ul>" + "".join(f"<li>{link(i, where) if isinstance(i, dict) else e(i)}</li>" for i in lst) + "</ul>\n"
             if s.get("links"):
-                body += '<p class="links">' + " ".join(link(i, where) for i in s["links"]) + "</p>\n"
+                body += "<ul>" + "".join(f"<li>{link(i, where)}</li>" for i in s["links"]) + "</ul>\n"
+            unknown = set(s) - {"heading", "paragraphs", "list", "lists", "links"}
+            assert not unknown, f"{where}: section keys not understood (they would be dropped): {sorted(unknown)}"
         write(f"{cell}/index.html", page(f"{cell}/", P["title"], P["standfirst"], body))
