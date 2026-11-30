@@ -190,8 +190,8 @@ PICTURE
 
 ON SCREEN
     the closing line, (a) or (b)
-    then the house end card (end-card-template.md), name slot empty
-    until Dinis answers on the studio name
+    then the house end card (end-card-template.md): Sovereign Web Studio
+    (cleared by c.productions: Dinis chose the name on 29 Nov)
 
 SOURCES
     (a) is the brief's hook in our words (the young viewer's title idea,
@@ -232,7 +232,7 @@ BEAT 4                    BEAT 6                    BEAT 7
 
 ## 4. Open
 1. Dinis: the closing line, (a) or (b) (beat 7).
-2. Dinis (via c.productions): the studio name on the end card.
+2. Studio name on the end card: cleared (c.productions, 30 Nov). Build with (b) until Dinis answers; (a) is a single swap.
 3. Audience panel: frame 0 as a still in a grid, after design.c's 120 px and crop test.
 4. Beat 5: the film's code must be public on the day it is posted, with the link on the page.
 
