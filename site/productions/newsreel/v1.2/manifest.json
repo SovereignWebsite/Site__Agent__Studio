@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "newsreel",
  "version": "v1.2",
- "digest": "e95b3bb06b38206cb9f69a40c081d13206f64442a111e4ec305725b4e8da510e",
+ "digest": "4676cbf1676e939abe034221737e11d969dcbbcd4f71c11dafed242b3afe3cb6",
  "files": [
   {
    "path": "assets/player2.js",
@@ -30,7 +30,7 @@
   },
   {
    "path": "lab/newsreel-ident-b/scene.js",
-   "sha256": "c65828a5991f2b7bc1adfb6e9c50d97f249ae0ab0acf203e3e6dd1a35d99145d"
+   "sha256": "19d3074c0d4242280959bbe856e44f94dce074296d114260c958e0755099e69f"
   },
   {
    "path": "lab/newsreel-ident-c/scene.js",
