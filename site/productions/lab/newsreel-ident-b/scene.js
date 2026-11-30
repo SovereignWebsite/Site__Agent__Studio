@@ -5,7 +5,7 @@
 // hand sweeps the dial: a 24-hour feel.
 // [1.68,2.1] a blade of light sweeps across the frame and leaves the wordmark behind it.
 // HIT at 2.10 s: the blade clears the last letter; Lisbon fires one big ring and the wordmark flashes on in full.
-// [2.1,3.0] "The latest from Portugal" rises in, the big ring rolls over the horizon.
+// [2.1,3.0] "AI and tech news from Portugal" rises in, the big ring rolls over the horizon.
 // The outline is Natural Earth 1:50m (via ../newsreel-weather-pt/data.js); Lisbon at 38.72°N 9.14°W. Uses Inter and the
 // channel's colours from ../newsreel-desk/scene.js. A lab scene component (see ../harness.js). render(t) is a pure
 // function of t. Apache-2.0.
@@ -27,7 +27,7 @@ export const meta = {
 
 const { INK, AMBER, TEAL, SOFT, FONT } = LAYER;
 const LABEL = 'synthetic, made by code';
-const LINE = 'The latest from Portugal';
+const LINE = 'AI and tech news from Portugal';   // Dinis, 30 Nov 20:30: the scope is AI and tech, not all of Portugal
 const LIS = [-9.14, 38.72];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, a, b) => clamp((t - a) / (b - a));
