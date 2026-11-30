@@ -4,6 +4,54 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "6957213",
+   "date_utc": "2026-11-30 10:53",
+   "what": "pipeline: newsreel No. 1 (v1.0 portrait, v1.1 landscape) to watch and record",
+   "detail": "Replaces the newsreel v0.5 ask; source c.newsreel, 1b9aa16, via c.productions."
+  },
+  {
+   "commit": "71c9e33",
+   "date_utc": "2026-11-30 10:52",
+   "what": "data-centres: audience panel's film 2 cover test filed; treatment v2.1 (headline with a verb, a way out in the first line)",
+   "detail": ""
+  },
+  {
+   "commit": "d60d8a3",
+   "date_utc": "2026-11-30 10:52",
+   "what": "creative-director: data-centres film 2 headline, name the electricity",
+   "detail": ""
+  },
+  {
+   "commit": "f606790",
+   "date_utc": "2026-11-30 10:51",
+   "what": "audience-panel: cover test of data-centres film 2: 3 of 6 panel, 3 of 4 Gen Z, one change",
+   "detail": ""
+  },
+  {
+   "commit": "f0474f4",
+   "date_utc": "2026-11-30 10:51",
+   "what": "creative-director: data-centres film 2 frame 0, two fixes",
+   "detail": ""
+  },
+  {
+   "commit": "2689757",
+   "date_utc": "2026-11-30 10:50",
+   "what": "data-centres restart note: frame 0 out for review; waiting on Dinis's two answers",
+   "detail": ""
+  },
+  {
+   "commit": "a4cb7ed",
+   "date_utc": "2026-11-30 10:50",
+   "what": "creative-director: newsreel No. 1 cover passes (9 words, truth first)",
+   "detail": ""
+  },
+  {
+   "commit": "70c9bee",
+   "date_utc": "2026-11-30 10:50",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "80f9459",
    "date_utc": "2026-11-30 10:50",
    "what": "productions: rebuild",
@@ -314,54 +362,6 @@
    "date_utc": "2026-11-29 23:04",
    "what": "newsreel v0.4: the voice in sync with the pictures (one scene per spoken line, at the picture's own cue), slower voice (1.15), player 2",
    "detail": ""
-  },
-  {
-   "commit": "304bfcc",
-   "date_utc": "2026-11-29 23:00",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "a41f031",
-   "date_utc": "2026-11-29 23:00",
-   "what": "newsreel v0.3: v0.2 on player 2 (the iPhone sound fix), for Dinis to try; v0.2 unchanged",
-   "detail": ""
-  },
-  {
-   "commit": "c722297",
-   "date_utc": "2026-11-29 22:59",
-   "what": "player2: sound on iPhone (audio session playback, context made and resumed inside the tap)",
-   "detail": "Reported by c.newsreel from the owner's iPhone. player.js is untouched; films that need the fix opt in with player 2."
-  },
-  {
-   "commit": "8c514a0",
-   "date_utc": "2026-11-29 22:33",
-   "what": "creative-director: not-an-ai-video v0.5 ready from the creative side",
-   "detail": ""
-  },
-  {
-   "commit": "5ee9b2b",
-   "date_utc": "2026-11-29 22:33",
-   "what": "not-an-ai-video: now.md, where the film stands",
-   "detail": ""
-  },
-  {
-   "commit": "4d91883",
-   "date_utc": "2026-11-29 22:33",
-   "what": "not-an-ai-video v0.5: the navy wordmark on the end card (player2 'logo': 'navy', studio-manager 4b73038); frames and pages rebuilt",
-   "detail": ""
-  },
-  {
-   "commit": "52efb65",
-   "date_utc": "2026-11-29 22:32",
-   "what": "not-an-ai-video v0.5: round 3 taken (beat 5 shows only what the voice says; one disclosure on the end card; the label leads with 'Drawn by code'); storyboard frames",
-   "detail": ""
-  },
-  {
-   "commit": "4b73038",
-   "date_utc": "2026-11-29 22:31",
-   "what": "player2: a scene can use the navy wordmark (logo navy) and hide the label (no_label)",
-   "detail": "For the navy end card. New films only; the manifest includes the navy wordmark when a scene asks for it."
   }
  ]
 }
