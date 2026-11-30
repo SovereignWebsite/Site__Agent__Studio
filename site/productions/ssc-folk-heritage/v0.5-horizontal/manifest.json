@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "ssc-folk-heritage",
  "version": "v0.5-horizontal",
- "digest": "cc60e8e491ce99f9cf5aa6510f0c95d39f8a46242104f573fdde6dff96bcd7f5",
+ "digest": "ede216a6024fabbf9b553eb0dc9cad1de7f8557705b6be329e57f63a0747e76f",
  "files": [
   {
    "path": "assets/player2.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/scenes.json",
-   "sha256": "d0068e3f94c2153a48cbc6071a8fd45ef3a25886062f74ff3b75eef41f46ae0b"
+   "sha256": "bf459144a4a2d08fd553c146058415182c22040f050050cc32b286ec8af3cf61"
   },
   {
    "path": "ssc-folk-heritage/v0.5-horizontal/audio/01-cover.mp3",
