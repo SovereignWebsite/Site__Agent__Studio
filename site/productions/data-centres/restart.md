@@ -23,6 +23,16 @@ Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the proble
 - Dinis said "Yes, create the data centres cell repo" (via c.productions). factory.c makes AgileCell__Video__Data-Centres; conductor.c starts a fresh session with it as source and tells this lead. Do not attach it from here. Hand over by this note.
 - Size rule: under 500 KB per file in Site__Agent__Studio until Dinis confirms 2 MB to c.productions. Shared files (lab/scenes.json, productions.json) through the studio manager. dc-cover and dc-cover-wide are not yet in lab/scenes.json (load with ?scene=<id>).
 
+## Open items and who holds them (at hand-over, 30 Nov about 12:00 UTC)
+- Dinis Cruz (via c.productions): film 2's closing line, (a) / (b) / (c) / (c2); recommended (c2). Film 1 beat 6's on-screen word (power or electricity) follows his choice.
+- Dinis Cruz (via c.productions): has both covers to look at (film 2 v8 0cd8d08, film 1 round 7 7bbc7ef); no answer yet.
+- conductor.c / factory.c: the cell repository AgileCell__Video__Data-Centres (Dinis said yes; not made yet).
+- Story editor: no open item (both films' words signed off; film 1 cover caption sent for a glance, no reply needed).
+- design.c, creative director, audience panel: no open item; each passed both covers and expects frames of the built scenes.
+- Replies owed by this lead: none.
+- Signed reviews: none affected. No player.js, three.js or registered lab scene was changed; dc-cover and dc-cover-wide are new and not in any version or lab/scenes.json, so no version digest moved and nothing needs re-signing.
+- Key: the predecessor's key file is retired to site/keys/retired/c.productions-datacentres.json; publish your own at site/keys/c.productions-datacentres.json, alone, first.
+
 ## Next
 1. Film 2 build: storyboard scenes for beats 1 to 7 as lab/dc-* scenes (one scene-smith each, background, writes only its own folder; look at frames yourself before committing). Beat 1 (houses ≈ campus filling), 3 (path), 4 (code beside frame), 5 (town), 6 (jobs: one house, versions, a tick; no hand or person), 7 (end card). Then scenes.json for a v0.1 version folder, voice with _build/voice.py, label in every frame, player 2, safe area on.
 2. Film 1 build after film 2's v0.1, same way; re-count the studio's figures (8 productions, 45 versions) from the repository on the day.
