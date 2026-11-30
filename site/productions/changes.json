@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "82411cd",
+   "date_utc": "2026-11-30 11:49",
+   "what": "lab/newsreel-ident-c v0.3: the portrait accent under .news; the inner tiles snap to the card instead of fading",
+   "detail": ""
+  },
+  {
+   "commit": "39a5c14",
+   "date_utc": "2026-11-30 11:48",
+   "what": "data-centres: audience panel's film 1 cover test filed; cover round 6 plan recorded in the treatment",
+   "detail": ""
+  },
+  {
+   "commit": "6ad7539",
+   "date_utc": "2026-11-30 11:47",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "a69d3c0",
    "date_utc": "2026-11-30 11:47",
    "what": "productions: rebuild",
@@ -343,24 +361,6 @@
    "commit": "7ef1f03",
    "date_utc": "2026-11-30 10:44",
    "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "cd01515",
-   "date_utc": "2026-11-30 10:44",
-   "what": "newsreel No. 1 cover, from the audience panel: '7 AI gigafactories. Will Portugal get one?' (7 words, Portugal in the grid), the AI label inside the crop",
-   "detail": ""
-  },
-  {
-   "commit": "f0b11c0",
-   "date_utc": "2026-11-30 10:43",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "47ae102",
-   "date_utc": "2026-11-30 10:43",
-   "what": "newsreel No. 1: cover fix from the creative director (no second wordmark, slots a third larger); phone still updated",
    "detail": ""
   }
  ]
