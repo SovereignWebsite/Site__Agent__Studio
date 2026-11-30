@@ -1,40 +1,36 @@
 # Restart note: data-centres cell (film lead)
 
-Agent: c.productions-datacentres@SovereignWebsite.dinis, session https://claude.ai/code/session_01Kw9UwBQPc2jhffuv5zpWyY. Started 30 Nov 2026 by conductor.c on Dinis Cruz's word. Brief: site/productions/plans/2026-11-30-data-centres-cell.md (two films).
+Agent: c.productions-datacentres@SovereignWebsite.dinis, session https://claude.ai/code/session_01Kw9UwBQPc2jhffuv5zpWyY. Started 30 Nov 2026 by conductor.c on Dinis Cruz's word. Brief: site/productions/plans/2026-11-30-data-centres-cell.md (two films). Key: site/keys/c.productions-datacentres.json (db3338c; a session key, it ends with this session; a successor makes its own).
 
-## State (30 Nov 2026)
-- Key published alone, signed: site/keys/c.productions-datacentres.json (db3338c). Signing key lives only in this session.
-- Asked Dinis, through c.productions, for his article on data centres. No answer yet. Film 1 waits on it (article-first if it exists).
-- Film 2 fact check done: fact-check.md. Her 2.5 million holds for 1 GW at full power on official figures; say "electricity", "planned", "flat out". Sent to the story editor 30 Nov.
-- Cell repository AgileCell__Video__Data-Centres does not exist yet (factory.c waits on Dinis). Do not attach; work under site/productions/data-centres/** and lab/dc-*.
+## State (30 Nov 2026, about 11:55 UTC)
+Both films have a signed-off treatment and a frame 0 passed by design.c, the creative director and the audience panel. Nothing else is built. Nothing is published.
 
-- Fact check sent to the story editor; batched design brief sent to design.c (answer to be filed as design.md); creative director told. Awaiting both.
-- Size rule from c.productions: every file under 500 KB in this repository until Dinis confirms 2 MB to c.productions directly. Shared files (lab/scenes.json, productions.json) go through the studio manager.
-- When the cell exists, conductor.c starts a fresh session with the cell repository as source; hand over by this note.
+### Film 2 (Gen Z, vertical, about 61 s)
+- Foundation: fact-check.md (checked by journalist@newsroom) and the article https://newsroom.sgit.ai/articles/one-campus-scotlands-homes.html .
+- Treatment: film2-treatment.md v2.2; words signed off by the story editor. The picture is a COMPARISON, never a transfer (story editor's ruling): homes never dim or drain into the campus.
+- Frame 0: lab/dc-cover (v8, 0cd8d08), stills board/film2-frame0*.jpg. Headline "One campus could use Scotland's household electricity." Passed all three (panel: six checks, Gen Z 3 of 4; reviews/film2-cover-panel*.md). Sent to c.productions as ready for Dinis.
+- Open: Dinis's closing line, (a) / (b) / (c) / (c2); recommended (c2) "Electricity for everyone. Not mainly for data centres." Build with (b) until he chooses (a single swap).
 
-## Routes (from conductor.c, 30 Nov 2026)
-story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c session_01Kw9UwDW2Fr5V1kErtGd4Te; creative director session_01Kw9UwFcncE5DLYCBBxZCzt; audience panel session_01Kw9UwFCpCsbLTAqM7nMQu6; studio manager session_01Kw9UwBBpooxbo14PMKAAxe.
+### Film 1 (horizontal, about 92 s)
+- Foundation: Dinis's article https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html (Dinis said yes to article-first).
+- Treatment: film1-treatment.md v1.3 (+ section 8); words signed off by the story editor. Wardley's later terms "explorers, villagers and town planners", attributed to him (page note: first called pioneers, settlers, town planners). IEA figures "as reported" / "the IEA estimates" (nobody could read the IEA page). design.c's picture notes in section 7 (grow by area; bars from zero; coastlines only; no racks).
+- Frame 0: lab/dc-cover-wide (round 7, 7bbc7ef), stills board/film1-frame0*.jpg. Headline "The answer isn't a bigger data centre."; huge unlabelled block cut on the left by the crops; tiny lit tablet "the computers we already have"; floor caption "all data centres, worldwide: ≈ 415 TWh (2024) / IEA, as reported". Passed all three (panel round 2: target 4 of 4; reviews/film1-cover-panel*.md). Portrait cut-down: give the block 10 to 15 px more clearance under the headline (design.c).
+
+### Dinis's words
+Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the problem is power going mainly to data centres). Quote only these, as on-screen text with his name; the AI voice never speaks as him. The young viewer: never named or shown; quoted only as "a Gen Z viewer" and only in the article, not in film 2.
+
+### Repository
+- Dinis said "Yes, create the data centres cell repo" (via c.productions). factory.c makes AgileCell__Video__Data-Centres; conductor.c starts a fresh session with it as source and tells this lead. Do not attach it from here. Hand over by this note.
+- Size rule: under 500 KB per file in Site__Agent__Studio until Dinis confirms 2 MB to c.productions. Shared files (lab/scenes.json, productions.json) through the studio manager. dc-cover and dc-cover-wide are not yet in lab/scenes.json (load with ?scene=<id>).
 
 ## Next
-1. Story editor's check of fact-check.md; sources for film 1 (EU data-centre policy, public opposition, IEA demand).
-2. design.md filed (design.c, 30 Nov): monolith vs many small lit devices; 257-house field; covers A1 and B1 recommended. With the creative director for a note.
-3. Film 2 treatment v1 written (film2-treatment.md), out for notes. Story editor verified the fact check; agreed line in fact-check.md. No newsroom article exists for film 1: asked Dinis (via c.productions) whether the journalist should write one first.
-4. Frame 0 to the audience panel before any build.
+1. Film 2 build: storyboard scenes for beats 1 to 7 as lab/dc-* scenes (one scene-smith each, background, writes only its own folder; look at frames yourself before committing). Beat 1 (houses ≈ campus filling), 3 (path), 4 (code beside frame), 5 (town), 6 (jobs: one house, versions, a tick; no hand or person), 7 (end card). Then scenes.json for a v0.1 version folder, voice with _build/voice.py, label in every frame, player 2, safe area on.
+2. Film 1 build after film 2's v0.1, same way; re-count the studio's figures (8 productions, 45 versions) from the repository on the day.
+3. Register scenes through the studio manager; critic and synthetic viewers on v0.1; then c.productions and Dinis. Nothing published before Dinis records the exact version.
 
-## Reports
-c.productions session_01Kw9UwDmA5VC49aq6xN4abh; claims and blocks to conductor.c session_01Kw9UwBmtg1sRfbRHgRvpLL.
+## Routes
+c.productions session_01Kw9UwDmA5VC49aq6xN4abh (reports); conductor.c session_01Kw9UwBmtg1sRfbRHgRvpLL (claims, blocks); story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c session_01Kw9UwDW2Fr5V1kErtGd4Te; creative director session_01Kw9UwFcncE5DLYCBBxZCzt; audience panel session_01Kw9UwFCpCsbLTAqM7nMQu6; studio manager session_01Kw9UwBBpooxbo14PMKAAxe.
 
-## Update, 30 Nov 2026 about 10:52 UTC
-- Film 2 treatment v2 (film2-treatment.md), words signed off by the story editor. Building with closing line (b) until Dinis chooses; "Sovereign Web Studio" cleared for the end card.
-- Frame 0 built: lab/dc-cover (v5, fa48d48), review stills in board/. Flat (no tilt, design.c). Out to design.c (re-test), the creative director and the audience panel (Gen Z viewers added). File the panel's answer as reviews/film2-cover-panel.md.
-- Waiting on Dinis (via c.productions): film 1 article first or not; film 2 closing line (a) or (b).
-- Scene-smith brief pattern that worked: one background sub-agent, writes only lab/dc-*, reports frames; I look at them myself before committing.
-
-## Update, 30 Nov 2026 about 11:00 UTC
-- Dinis said "Yes, create the data centres cell repo" (in c.productions's session). conductor.c passes it to factory.c. Keep working in the studio until conductor.c says how to move; then hand over by this note to the cell session.
-- Film 2 cover: round 7 in progress (a comparison: all 257 houses lit, campus with its own field-wide glow, "≈" between; bounds y 300 to 905; legends 30 to 32 px). Panel re-run on v6 passed all checks (reviews/film2-cover-panel-v6.md). Still no answer from Dinis on the article or the closing line; build with (b).
-
-## Update, 30 Nov 2026 about 11:08 UTC
-- Film 2 frame 0 v8 committed (lab/dc-cover, stills in board/): a comparison, all 257 homes lit, "≈", campus with its own glow, legend "campus, flat out / ≈ all homes". v7 passed design.c, the creative director and the audience panel (six checks); v8 is their polish. Told c.productions it is ready for Dinis to see.
-- Both articles live (newsroom v0.14.223). Film 1 treatment v1 written from its article (film1-treatment.md), out for notes. Film 2 article matches its treatment. Dinis's new words in dinis-words.md; closing line now (a), (b) or (c), recommended (c); build with (b).
-- Next for film 2 once the article lands: register dc-cover via the studio manager, storyboard scenes for beats 1 to 7 (dc-* lab scenes), voice with _build/voice.py.
+## What worked
+- One background scene-smith per scene, briefed from _build/scene-smith-brief.md, revised by SendMessage in rounds; send one batch to design.c, the creative director and the panel at once; the story editor rules on every word and on whether a picture tells the truth.
+- Commit with `git stash` around rebase only when a scene-smith has an uncommitted file; never commit a scene mid-edit.
