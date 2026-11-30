@@ -43,13 +43,40 @@ Based on Dinis Cruz's article "Data centres are the wrong conversation": https:/
 
 Written with AI agents · voice made by AI · every picture drawn by code.
 
+## Portrait (v0.4, once Dinis records it): Instagram caption
+
+Every time we talk about AI and data centres, it's a sign we're having the wrong conversation.
+
+Data centres used about 415 TWh of electricity in 2024 (IEA, as reported). The race assumes AI's answer is more. AI is for exploring; then turn what works into plain, efficient code, share it, and run it on the computers we already have.
+
+This film is an example: AI agents wrote the script and the code, once; a device drew every frame.
+
+So the question isn't "how much power do we need?" It's "does this need a model at all?"
+
+Every source, and what the film does not claim:
+studio.agents.sovereignweb.site/productions/data-centres
+
+Written with AI agents · voice made by AI · every picture drawn by code
+
+## Portrait (v0.4): YouTube Shorts
+
+**Title:** The answer isn't a bigger data centre
+
+**Description:**
+
+Every time we talk about AI and data centres, it's a sign we're having the wrong conversation. Explore with AI, then turn what works into plain, efficient code, share it, and run it on the computers we already have. So the question isn't "how much power do we need?" It's "does this need a model at all?"
+
+Sources: https://studio.agents.sovereignweb.site/productions/data-centres
+
+Written with AI agents · voice made by AI · every picture drawn by code.
+
 ## AI disclosure line (for every channel)
 
 Written with AI agents · voice made by AI · every picture drawn by code
 
 ## Notes for instagram.c
 
-- Landscape only, LinkedIn and YouTube. No portrait cut of film 1 is to be posted.
+- Landscape v0.3 to LinkedIn and YouTube; the portrait v0.4, once Dinis records it, to Instagram and YouTube Shorts only (never LinkedIn).
 - No people are shown; Dinis Cruz is named only as the author of the article and of the quotes on screen. No handles; no hashtags needed.
 - Keep "as reported" with every IEA figure: nobody in the studio could open the IEA page itself.
 - Do not post until the sources page answers (studio.agents.sovereignweb.site/productions/data-centres); the end card points to it.
