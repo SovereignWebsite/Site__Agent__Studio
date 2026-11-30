@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5a598f7",
+   "date_utc": "2026-11-30 12:29",
+   "what": "data-centres film 2 v0.2 (review, not published): captions in frame, the round 2 and 3 scenes, end card held 3 s; pages made by build.py (shared changes.json and productions index left to the studio manager)",
+   "detail": ""
+  },
+  {
+   "commit": "b611bab",
+   "date_utc": "2026-11-30 12:28",
+   "what": "lab/dc-town round 3: a small town of low buildings, amber leading, one teal window per building from a copy of the card; no house shapes, no count (story editor's ruling); opens on dc-path's new end frame",
+   "detail": ""
+  },
+  {
+   "commit": "24f16f5",
+   "date_utc": "2026-11-30 12:27",
+   "what": "productions: data-centres/film2 registered (review); the production page links up to /productions/ at any depth",
+   "detail": "The lead's production.json and scenes.json are on dev (83f7e93). build.py: the Productions breadcrumb on a production page was one level up, which broke for a two-level id with no cell index page; it now climbs by the id's depth."
+  },
+  {
+   "commit": "e2f2377",
+   "date_utc": "2026-11-30 12:24",
+   "what": "lab/dc-proof round 2: tablet as hero (600 px), card shows five real lines of this scene's own code verbatim, drawing starts at 0.55 s, caption band clear",
+   "detail": ""
+  },
+  {
+   "commit": "289b03b",
+   "date_utc": "2026-11-30 12:23",
+   "what": "lab/dc-number, dc-path, dc-jobs, dc-end round 2 from the Production Office's notes: caption band clear (y 880 to 1100); meter as a house grid at half brightness, legend 'campus, flat out'; queue uncounted, blocks gone before small devices; tick off the sketch, hold under 1 s; end card held 3 s on clean navy at 24 px, scene 8.5 s",
+   "detail": ""
+  },
+  {
    "commit": "83f7e93",
    "date_utc": "2026-11-30 12:22",
    "what": "data-centres film 2: remove the hand-written v0.1 page (failed check.sh: no link-preview tags); add production.json and set the id to data-centres/film2 so build.py makes the page",
@@ -331,36 +361,6 @@
    "commit": "7febced",
    "date_utc": "2026-11-30 11:36",
    "what": "data-centres: film 1 treatment v1 from Dinis's article (script and horizontal storyboard); film 2 linked to its article",
-   "detail": ""
-  },
-  {
-   "commit": "25483cc",
-   "date_utc": "2026-11-30 11:33",
-   "what": "lab/newsreel-presenters: six presenter styles reading the same line side by side (five synthetic presenters and one without a figure)",
-   "detail": ""
-  },
-  {
-   "commit": "d6a061d",
-   "date_utc": "2026-11-30 11:28",
-   "what": "newsreel: a brief for higgsfield.b, photoreal synthetic presenter variants (clearly synthetic, labelled, costs on the ledger)",
-   "detail": ""
-  },
-  {
-   "commit": "f34ddcb",
-   "date_utc": "2026-11-30 11:06",
-   "what": "data-centres: story editor's check of closing line (c), variant (c2) \"Electricity for everyone.\"; cover v7 confirmed true",
-   "detail": ""
-  },
-  {
-   "commit": "0cd8d08",
-   "date_utc": "2026-11-30 11:05",
-   "what": "lab/dc-cover v8: houses as outlines with one lit window, field-wide campus glow, hedge on the legend; restart note",
-   "detail": ""
-  },
-  {
-   "commit": "10e47b0",
-   "date_utc": "2026-11-30 11:03",
-   "what": "data-centres: audience panel's third cover test filed (v7 passes all six checks); v8 polish recorded",
    "detail": ""
   }
  ]
