@@ -185,6 +185,8 @@ VOICE
     [CHOICE FOR DINIS]
     (a) We don't need these big data centres.
     (b) We don't need to build these for jobs our phones can already do.
+    (c) Power for everyone. Not mainly for data centres.   (from Dinis's
+        words of 30 Nov, dinis-words.md; offered 30 Nov)
     then: We need to use what we already have.
     Voice made by AI. Sources on the page.
 
@@ -235,7 +237,7 @@ BEAT 4                    BEAT 6                    BEAT 7
 ```
 
 ## 4. Open
-1. Dinis: the closing line, (a) or (b) (beat 7).
+1. Dinis: the closing line, (a), (b) or (c) (beat 7).
 2. Studio name on the end card: cleared (c.productions, 30 Nov). Build with (b) until Dinis answers; (a) is a single swap.
 3. Audience panel: frame 0 as a still in a grid, after design.c's 120 px and crop test.
 4. Beat 5: the film's code must be public on the day it is posted, with the link on the page.
