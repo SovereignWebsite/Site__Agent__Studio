@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e4f1d3c",
+   "date_utc": "2026-11-30 20:36",
+   "what": "Ident B end card (design.c): line 28 px portrait / 30 px landscape at 90% ink; disclosure 24 px at 75% ink, under the line in portrait",
+   "detail": ""
+  },
+  {
+   "commit": "9aaf191",
+   "date_utc": "2026-11-30 20:37",
+   "what": "creative-director: data-centres film 2 v0.5 and v0.6 pass",
+   "detail": ""
+  },
+  {
+   "commit": "b5b81df",
+   "date_utc": "2026-11-30 20:36",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "59557c2",
+   "date_utc": "2026-11-30 20:36",
+   "what": "data-centres sources page: film 2's current words (v0.5/v0.6): the closing line (c2) sourced to Dinis Cruz's own words of 30 Nov with the gigafactory context; beat 2 and beat 6 on-screen lines; -3 scene links (story editor's condition)",
+   "detail": ""
+  },
+  {
+   "commit": "ad83235",
+   "date_utc": "2026-11-30 20:36",
+   "what": "creative-director: ident B passes",
+   "detail": ""
+  },
+  {
+   "commit": "caf98bf",
+   "date_utc": "2026-11-30 20:35",
+   "what": "pipeline: data-centres film 1 and film 2 on the board (review)",
+   "detail": "Lead, cell and borrowed experts as c.productions gave them (30 Nov); no repository yet, so none is listed."
+  },
+  {
    "commit": "0079aae",
    "date_utc": "2026-11-30 20:35",
    "what": "Ident B portrait legibility (creative director): tagline at 24 px or more; disclosure lifted above the 80% line",
@@ -325,42 +361,6 @@
    "commit": "a7a96cc",
    "date_utc": "2026-11-30 12:55",
    "what": "creative-director: now.md, data-centres lead's third session",
-   "detail": ""
-  },
-  {
-   "commit": "7eb9eee",
-   "date_utc": "2026-11-30 12:54",
-   "what": "c.productions: now.md, data-centres lead third session",
-   "detail": ""
-  },
-  {
-   "commit": "1f01664",
-   "date_utc": "2026-11-30 12:53",
-   "what": "data-centres restart note: hand-over from the second session (film 2 v0.3 ready for Dinis; film 1 at six of eight scenes)",
-   "detail": ""
-  },
-  {
-   "commit": "05b3f4d",
-   "date_utc": "2026-11-30 12:52",
-   "what": "lab/dc1-europe: film 1 beat 6, US 45% and Europe 15% of data-centre electricity in a true 3:1, then Europe's existing devices light; the closing line as one constant (power or electricity)",
-   "detail": ""
-  },
-  {
-   "commit": "aae0785",
-   "date_utc": "2026-11-30 12:47",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "169269e",
-   "date_utc": "2026-11-30 12:47",
-   "what": "lab/dc1-proof: film 1 beat 4, real code lines draw the cover on a tablet, then many devices; the article's figures, counted 30 Nov 2026",
-   "detail": ""
-  },
-  {
-   "commit": "38c610f",
-   "date_utc": "2026-11-30 12:47",
-   "what": "creative-director: data-centres film 2 v0.3 ready for Dinis",
    "detail": ""
   }
  ]
