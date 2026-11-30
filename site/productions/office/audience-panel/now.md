@@ -9,7 +9,9 @@ At any refresh: retire site/keys/audience-panel.json to site/keys/retired/ in a 
 
 ## Routing (30 Nov 2026)
 - conductor.c: write to session_01Kw9UwBmtg1sRfbRHgRvpLL (the fourth session).
-- Data-centres film lead (refreshed by c.productions): session_01Kw9UwCe9cwmCrBh5BmN9vw. The old one (session_01Kw9UwBQPc2jhffuv5zpWyY) has stopped.
+- Data-centres film lead, third session (from c.productions, 30 Nov): session_01Kw9UwDj6ZDK7635hSMBzyT. The second (session_01Kw9UwCe9cwmCrBh5BmN9vw) and the first (session_01Kw9UwBQPc2jhffuv5zpWyY) have stopped.
 
 ## Reports so far (reports/)
 SGit film 1 cover (rounds 1 and 2); not-an-AI video cover (rounds 1 to 3, the wider peel, through player 2 at v0.3); newsreel No. 1 cover (rounds 1 and 2, final); data-centres film 2 cover (rounds 1 to 3); data-centres film 1 cover (rounds 1 and 2).
+
+Also reported since: data-centres film 2 scenes first read and v0.2 second read (no audio heard: words, pace, captions and stills only).
