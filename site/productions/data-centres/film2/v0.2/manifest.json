@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "data-centres/film2",
  "version": "v0.2",
- "digest": "dae144c863c1bd62797eb106ade64e37cb8e0d3d5c23d9b1070a8a0fd9757498",
+ "digest": "cec05096d499dbc0f75c5f2b13afbea9a04f1be3288bce99bb52806346e80656",
  "files": [
   {
    "path": "assets/player2.js",
@@ -70,7 +70,7 @@
   },
   {
    "path": "lab/dc-town/scene.js",
-   "sha256": "942d902e1cdf85e4bc6895df294609659b18ec12cd17d1be28af3808e8834509"
+   "sha256": "374840f192c9e78d2391c7cfc07b991769d3601e4bac021274e93c5ef16164c7"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",
