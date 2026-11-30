@@ -1,0 +1,100 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "data-centres/film1",
+ "version": "v0.2",
+ "digest": "039965a7f7ebf9bda18ce82640787102c228a8ef7c98b5e9d8443132d1974226",
+ "files": [
+  {
+   "path": "assets/player3.js",
+   "sha256": "863ac7f55fbebcd69d6497a6da1c08ce117046b5dd002cf8b97b2f2129598445"
+  },
+  {
+   "path": "data-centres/film1/v0.2/scenes.json",
+   "sha256": "866e0639faa71bba0810fc49e7fc779abe9c79941bf40988a680e3f8ae7a55d6"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/01-hook.mp3",
+   "sha256": "ee3f7d7ab26e886b155aae4e2072c0fa85d9f85b3e366090f5f766e3564f8d14"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/02-assumption.mp3",
+   "sha256": "f0f90e2d9988b537d0c5478e9f5cde878728e5ac871220c6a8b60dc9e86724a6"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/03-explore.mp3",
+   "sha256": "55d2f51b7c922f1386120563d4b25d32d86013a886af4bb33a2b1915c6c19761"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/04-path.mp3",
+   "sha256": "247ed2b9e4e7f7ef677ad56fe6e7f2812bfcbd7199f2c92b40200a7cc6777eb6"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/05-proof.mp3",
+   "sha256": "6694b15610d392f4d9580f2669a7308af4dad65e0475b22f56b08753684b3d24"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/06-pushback.mp3",
+   "sha256": "c023ce31fe5565563fd8a24533d414337756ddcd05291f83e428a66ff4d58e72"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/07-europe.mp3",
+   "sha256": "473d9c05861a994ee31ce97218375c1f44c7d5d9c5a4d204f899d4628aa38e74"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/08-share.mp3",
+   "sha256": "fac7f405c00eea7f6db4c8d359d725f5f87e3689c962f6c6724627f3d4f40f80"
+  },
+  {
+   "path": "data-centres/film1/v0.2/audio/09-end.mp3",
+   "sha256": "d3af3821b9441bb844663c2c081362879892b193cd055b90550c46ae612de3a7"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/dc-cover-wide/scene.js",
+   "sha256": "52e5926993dd3aee83092b5b75f0cb18448fa334d4c9499084ff973cc9de2ffa"
+  },
+  {
+   "path": "lab/dc1-demand/scene.js",
+   "sha256": "3b648ee1fdb918fc1d93a129e8bee0a5e91511ad4c8f4da2c7630a565d4bfaa6"
+  },
+  {
+   "path": "lab/dc1-end/scene.js",
+   "sha256": "86fd20a2a490356250b4f9d981bcc57c04040739fa0793b074d75713664b7fb4"
+  },
+  {
+   "path": "lab/dc1-europe/scene.js",
+   "sha256": "27d79647398081c0bd51dc2dea3a501d5da87666f90e600fb19d559de4345885"
+  },
+  {
+   "path": "lab/dc1-loops/scene.js",
+   "sha256": "b644cb59ebf0cd47aa6b4d50fb65f8b99eb1ff47507d0b6fdb165337aff5dd0e"
+  },
+  {
+   "path": "lab/dc1-map/scene.js",
+   "sha256": "c083f713784b92a890c18af7a4bea3dae343a49deb78ffc61c5eac89259f5c17"
+  },
+  {
+   "path": "lab/dc1-path/scene.js",
+   "sha256": "0bd8a02497e38c96419ef2ae4228740e972c6f6ca49feb712014487cd0a1f2c9"
+  },
+  {
+   "path": "lab/dc1-proof/scene.js",
+   "sha256": "efb5db22679191edd15801e43bf6663e2e86ea1c5c362093d2107a4e43f3605b"
+  },
+  {
+   "path": "lab/dc1-share/scene.js",
+   "sha256": "91e4b2b7ddb9f56316e7b89f835545df9eeefcb7d6f83455e795b45ac4726708"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

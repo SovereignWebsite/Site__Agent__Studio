@@ -4,9 +4,11 @@ const LINE = 'power for everyone, not mainly for data centres';   // Dinis may c
 // what they are a share of is said under them. Then the race is dropped: the track and the US bar fade, Europe's bar
 // shrinks to one point, which turns teal and lands on a coastline map of Europe (real data: Natural Earth 1:50m land,
 // public domain, simplified; no borders, no cities). It is the first of many small devices already on the land, shown
-// as faint specks, that wake one after another as teal lights in spreading waves, generic dots, not places. Dinis Cruz's
-// line comes in at 6 s; at 11 s homes light amber among the teal lights, everywhere, and the closing line takes the
-// quote's place. The map grows out from the first light as it lands, so the land itself wakes from it.
+// as faint specks, that wake one after another as teal lights in one front spreading from it: generic dots, not
+// places, spread evenly over the land (a jittered grid, not population; tagged "illustrative" on screen). v0.2: timed
+// to the voice. The bars run from 3.2 s and END at a true 3:1 with both labels, held from 6.7 s to 8.15 s; then one
+// held map: Dinis Cruz's line comes in at 8.6 s, and at 11.6 s homes light amber among the teal lights, everywhere,
+// and the closing line takes the quote's place. The map grows out from the first light as it lands.
 // render(t) is a pure function of t; randomness is a fixed-seed PRNG run once in create(). WebGL through the THREE passed
 // in: a ground shader, the land as a fill, the coast as screen-space ribbons that draw on, the devices as one points
 // draw; a 2D canvas laid over carries the track, the bars and the type. A lab scene component (see ../harness.js).
@@ -34,13 +36,14 @@ const LABEL = 'Drawn by code · voice made by AI · sources on the page';
 const US = 'US 45%', EU = 'Europe 15%', SHARE = 'share of data-centre electricity, 2024 · IEA, as reported';
 const QUOTE = '“You don\'t compete playing the same game. You change the rules of the game.”', WHO = 'Dinis Cruz';
 const ALT = LINE.replace(/^power/, 'electricity');
+const TAG = 'illustrative';
 
 // ---- The race: shares (IEA 2024, as reported) and their bars, which must stand in a true 3:1 ----
 const SHARES = { us: 45, eu: 15 };
 const barLen = (share, L) => share * L.track.unit;
 
 // ---- Timing (s) ----
-const T = { go: 2.5, speed: 22.5, drop: 5.5, fly: [5.55, 6.1], land: 6.15, reveal: 1.1, quote: 6.0, wakeEnd: 10.6, line: 11.0 };
+const T = { go: 3.2, speed: 30, copy: 6.0, cap: 3.9, drop: 8.15, fly: [8.2, 8.7], land: 8.75, reveal: 1.1, quote: 8.6, wakeEnd: 11.4, line: 11.6 };
 
 const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', TEAL = '#5fd0c5', SLATE = '#33496a';
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
@@ -50,11 +53,11 @@ const LAY = {
   L: { label: { y: 16, size: 24 },
     track: { x0: 372, unit: 12, lanes: [92, 260, 428], bar: 84, lab: 44, cap: { y: 482, size: 26, maxW: 600 } },
     cam: { lon: 12.5, lat: 53.2, ax: 505, ay: 300, s: 15.5, grow: 0.06 },
-    quote: { x: 790, y: 150, size: 36, who: 32, maxW: 440 }, line: { size: 42 } },
+    quote: { x: 790, y: 150, size: 36, who: 32, maxW: 440 }, line: { size: 42 }, tag: { x: 790, y: 500, size: 26 } },
   P: { label: { y: 18, size: 24 },
     track: { x0: 50, unit: 13, lanes: [290, 470, 650], bar: 90, lab: 44, cap: { y: 790, size: 26, maxW: 640 } },
     cam: { lon: 12.5, lat: 53.0, ax: 360, ay: 590, s: 16.8, grow: 0.05 },
-    quote: { x: 40, y: 66, size: 34, who: 32, maxW: 640 }, line: { size: 40 } },
+    quote: { x: 40, y: 66, size: 34, who: 32, maxW: 640 }, line: { size: 40 }, tag: { x: 40, y: 860, size: 26 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -79,19 +82,20 @@ export async function create({ canvas, THREE, reduced }) {
   const inside = (x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const europe = (lon, lat) => !(lat < 36.2 && lon < -5) && !(lat < 36.4 && lon < -2) && !(lat < 37.4 && lon >= -2 && lon < 12) && !(lat < 34.6)
     && !(lat < 42 && lon > 28.5) && !(lat < 40.5 && lon > 26.3) && !(lat < 45 && lon > 36) && lon < 37 && lat < 70.5;
-  const sample = (n) => { const out = []; for (let k = 0; out.length < n && k < 80000; k++) {
-    const lon = lerp(-24, 40, rnd()), lat = lerp(35, 70.5, rnd()), x = lon * KX;
-    if (europe(lon, lat) && rnd() > clamp((lon - 27) / 11, 0, 1) && inside(x, lat)) out.push([x, lat]); } return out; };
-  const DEV = sample(1500), HOME = sample(900);
+  // spread evenly over the land: a staggered grid of step d (map units), each point nudged a little; no population data
+  const grid = (d, oy) => { const out = []; let row = 0; for (let lat = 35 + oy; lat < 70.5; lat += d * 0.87, row++) for (let x = -24 * KX + (row % 2) * d / 2; x < 40 * KX; x += d) {
+    const xx = x + (rnd() - 0.5) * d * 0.5, yy = lat + (rnd() - 0.5) * d * 0.4, lon = xx / KX;
+    if (europe(lon, yy) && lon < 27 + 11 * (1 - Math.abs(Math.sin(row * 12.9898 + x * 78.233)) ) && inside(xx, yy)) out.push([xx, yy]); } return out; };
+  const DEV = grid(0.62, 0), HOME = grid(0.82, 0.31);
   // the first light: a point in the middle of the land (picked at random, not a place), where Europe's bar lands
   const mid = DEV.map((p, i) => [i, Math.hypot(p[0] - 10 * KX, p[1] - 49.5)]).filter(([, d]) => d < 2.2);
   const first = mid[Math.floor(rnd() * mid.length)][0];
   // waves: from the first light, then from more seeds, each spreading; scaled so the last wakes by T.wakeEnd
-  const seeds = [[first, 0]]; for (let i = 1; i < 7; i++) seeds.push([Math.floor(rnd() * DEV.length), 0.35 + 0.42 * i + 0.2 * rnd()]);
-  const wake = DEV.map((p, i) => i === first ? 0 : Math.min(...seeds.map(([s, t0]) => t0 + 0.1 + Math.hypot(p[0] - DEV[s][0], p[1] - DEV[s][1]) / 5.5)) + 0.45 * rnd());
+  // one front from the first light (no seeded clusters, which read as cities)
+  const wake = DEV.map((p, i) => i === first ? 0 : 0.1 + Math.hypot(p[0] - DEV[first][0], p[1] - DEV[first][1]) / 5.5 + 0.6 * rnd());
   const wmax = Math.max(...wake); const WAKE = wake.map((w) => T.land + w / wmax * (T.wakeEnd - T.land));
   // at the end, homes light amber among them, everywhere at once: power for everyone
-  const HWAKE = HOME.map(() => T.line + 0.1 + 1.3 * Math.pow(rnd(), 0.8));
+  const HWAKE = HOME.map(() => T.line + 0.1 + 1.15 * Math.pow(rnd(), 0.8));
 
   const camU = { uBand: { value: new THREE.Vector2(530, 660) }, uCam: { value: new THREE.Vector3() }, uA: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1280, 720) }, uT: { value: 0 }, uRev: { value: new THREE.Vector3() } };
   const PROJ = `uniform vec3 uCam, uRev; uniform vec2 uA, uRes; uniform float uT;
@@ -223,7 +227,7 @@ void main() {
           g.strokeStyle = ink(0.85 * a); g.lineWidth = 2; g.strokeRect(x0 + 1, yy + 1, Math.max(0, bl - 2), bh - 2);
           // once the US stops, Europe's bar is copied up into the US lane, three times end to end: a true 3:1
           if (!isEu && done) { const el = barLen(SHARES.eu, L), dy = K.lanes[1] - K.lanes[0];
-            for (let j = 0; j < 3; j++) { const k = ease((t - 4.68 - 0.2 * j) / 0.34); if (k <= 0) continue;
+            for (let j = 0; j < 3; j++) { const k = ease((t - T.copy - 0.2 * j) / 0.34); if (k <= 0) continue;
               const gx = x0 + el * j * k, gy = yy + dy * (1 - k);
               g.strokeStyle = ink(0.9 * fade * Math.min(1, k * 3)); g.lineWidth = 2.5; g.setLineDash([7, 5]); g.strokeRect(gx + 5, gy + 5, el - 10, bh - 10); g.setLineDash([]); } }
         }
@@ -231,7 +235,7 @@ void main() {
         g.font = `700 ${K.lab}px ${FONT}`; g.textAlign = 'left'; text(lab, x0, by - 14, la, 10);
       });
       // what both are a share of
-      const ca = smooth((t - 2.7) / 0.6) * fade; g.font = `400 ${K.cap.size}px ${FONT}`;
+      const ca = smooth((t - T.cap) / 0.6) * fade; g.font = `400 ${K.cap.size}px ${FONT}`;
       const cl = g.measureText(SHARE).width > K.cap.maxW ? SHARE.split(' · ').map((x, i) => i === 0 ? x + ' ·' : x) : [SHARE];
       cl.forEach((ln, i) => text(ln, x0, K.cap.y + i * K.cap.size * 1.3, 0.85 * ca));
       boxes.cap = { size: K.cap.size, lines: cl.length };
@@ -253,6 +257,8 @@ void main() {
       ls.forEach((ln, i) => text(ln, Q.x, Q.y + Q.size + i * lh, qa * smooth((t - T.quote - 0.12 * i) / 0.6), 14));
       g.font = `400 ${Q.who}px ${FONT}`; text(WHO, Q.x, Q.y + Q.size + ls.length * lh + 12, 0.85 * qa * smooth((t - T.quote - 0.5) / 0.5), 8);
       boxes.quote = { x0: Q.x, y0: Q.y, x1: Q.x + Math.max(...ls.map((l) => (g.font = `700 ${Q.size}px ${FONT}`, g.measureText(l).width))), y1: Q.y + Q.size + ls.length * lh + 12, lines: ls.length }; }
+    // the lights are an illustration, said so on screen from the moment they land
+    { const ia = smooth((t - T.land - 0.3) / 0.5); g.font = `600 ${L.tag.size}px ${FONT}`; g.textAlign = 'left'; text(TAG, L.tag.x, L.tag.y, 0.9 * ia, 6); g.textAlign = 'left'; }
     // the closing line, in the quote's place; its first word ("power" or "electricity") in amber
     { const S = L.line.size; g.font = `700 ${S}px ${FONT}`; const ls = lineWrap(LINE, Q.maxW), lh = S * 1.22, first = LINE.split(' ')[0];
       ls.forEach((ln, i) => { const a = smooth((t - T.line - 0.12 * i) / 0.6), y = Q.y + S + i * lh;

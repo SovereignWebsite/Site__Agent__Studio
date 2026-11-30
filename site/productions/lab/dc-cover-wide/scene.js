@@ -4,7 +4,9 @@
 // left face, and one sourced figure as a caption on the floor under it (all data centres, worldwide); on the right one tiny generic tablet, lit teal,
 // drawing a small frame, named "the computers we already have". The contrast is the argument. Headline: "The answer isn't a bigger data centre.", "bigger" in amber.
 // From 0.5 s the tablet wipes its screen and draws the frame again, stroke by stroke, its light pulsing as each stroke
-// lands; the power line hums faintly the whole time. By 6 s the frame is back to its cover.
+// lands; the power line hums faintly the whole time. By 6 s the frame is back to its cover, except the floor caption:
+// in a film the hook's spoken captions sit where the floor caption is, so from 0.5 s (frame 0 and its hold unchanged)
+// the floor caption fades out, gone by 0.75 s, before the voice starts (film 1 v0.2; the lead's note 1).
 // render(t) is a pure function of t. WebGL through the THREE passed in: one full-frame shader draws the ground, the
 // monolith, the power line, the tablet and its strokes (as distance fields, so they stay sharp at any size); a 2D canvas
 // on a second quad carries the type, as in dc-cover. A lab scene component (see ../harness.js).
@@ -55,6 +57,7 @@ function tip(s, f) {
 
 // ---- Timing ----
 const WIPE = [0.7, 1.1];                         // the screen clears, top to bottom, for the next frame
+const CAP_OUT = [0.5, 0.75];                     // the floor caption fades out over this, after the cover's hold
 const DRAW0 = 1.25, STEP = 0.66, DUR = 0.52;     // stroke i draws over [DRAW0 + i STEP, + DUR]; the last lands at 4.41 s
 
 // ---- Colours and type ----
@@ -199,6 +202,7 @@ void main() {
 
   let size = '';
   const boxes = {};
+  let capA = 1;
   function drawHud(w, h, L) {
     hud.width = w; hud.height = h; g.clearRect(0, 0, w, h);
     // headline: one block, its widest line fitted to maxW, the block centred, lines set left inside it
@@ -217,6 +221,7 @@ void main() {
     boxes.label = { x0: Lb.cx - lw / 2, x1: Lb.cx + lw / 2, top: Lb.top, bottom: Lb.top + (Lb.lines.length - 1) * Lb.lead + Lb.size * 1.0, size: Lb.size };
     // one sourced figure as a caption on the floor under the block, no box; the small tablet named above it, in teal
     const P = L.pic, S = L.side, gy = P.y + GROUND * P.s + S.capGap;
+    g.save(); g.globalAlpha = capA;
     g.textAlign = 'left'; g.textBaseline = 'top';
     g.font = `400 ${S.cap}px ${FONT}`; const hw = g.measureText(FIGURE_HEAD + ' ').width;
     g.fillStyle = 'rgba(244,241,232,0.85)'; g.fillText(FIGURE_HEAD + ' ', S.x, gy);
@@ -226,6 +231,7 @@ void main() {
     // the source: under the caption, or (split) beside the figure on its line, smaller
     const sx = split ? fx + fw + 14 : S.x, sy = split ? fy + 3 : fy + S.cap * 1.3;
     g.font = `400 20px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.fillText(FIGURE_SRC, sx, sy); const sw = g.measureText(FIGURE_SRC).width;
+    g.restore();
     boxes.caption = { x0: S.x, x1: Math.max(S.x + hw, sx + sw), top: gy, bottom: Math.max(fy + S.cap, sy + 20) };
     g.font = `600 ${S.size}px ${FONT}`; g.fillStyle = TEAL; g.textAlign = 'center';
     const tw = Math.max(...TAB_LABEL.map((s) => g.measureText(s).width)), tcx = Math.min(P.x + TAB.cx * P.s, S.tabRight - tw / 2);
@@ -239,7 +245,8 @@ void main() {
 
   function render(time, w, h) {
     const t = reduced ? 0 : clamp(time, 0, meta.seconds), L = h > w ? LAY.P : LAY.L;
-    if (`${w}x${h}` !== size) { size = `${w}x${h}`; renderer.setSize(w, h, false); drawHud(w, h, L); }
+    const ca = Math.round((1 - smooth((t - CAP_OUT[0]) / (CAP_OUT[1] - CAP_OUT[0]))) * 32) / 32;
+    if (`${w}x${h}` !== size || ca !== capA) { if (`${w}x${h}` !== size) renderer.setSize(w, h, false); size = `${w}x${h}`; capA = ca; drawHud(w, h, L); }
     U.uRes.value.set(w, h); U.uO.value.set(L.pic.x, L.pic.y); U.uS.value = L.pic.s; U.uT.value = t;
     // the hum: in from 0.5 s, out by 5.8 s, so the last frame is the cover again
     U.uHum.value = smooth((t - 0.5) / 0.5) * (1 - smooth((t - 5.0) / 0.8));

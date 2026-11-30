@@ -1,12 +1,14 @@
 // Film 1, beat 4, "Our own example" (13 s, horizontal). Code beside frame. Left, a code card: the ten lines on it are
 // this scene's own drawing lines, copied verbatim from the block in render() below (only the indentation is dropped).
-// 0 to 3.1 s the card types them in, once, its lit line following the typing; the tablet on the right waits, dark.
-// 3.6 to 7.8 s the card's lit line steps down one line at a time and a teal thread runs from it to the pen on a generic
-// tablet, which draws this film's cover in miniature, stroke by stroke: the ground, the calm slate monolith, its power
-// line, the small tablet, its lit screen and frame, its light. At 6.5 s "No model runs when the film plays." comes up.
+// 0 to 3.1 s the card types them in, once, its lit line following the typing; meanwhile, from 0.3 s, the generic tablet
+// on the right (screen on from the start: no empty tablet, v0.2) draws this film's cover in miniature, stroke by
+// stroke: the ground, the calm slate monolith, its power line; from 3.6 to 5.55 s the card's lit line steps down one
+// line at a time and a teal thread runs from it to the pen as it draws the small tablet, its lit screen and frame, its
+// light. At 6.0 s "No model runs when the film plays." comes up.
 // From 8.5 s the card has done its work and fades; the tablet glides to the centre and shrinks, and from behind it a row
-// of small devices slides out, each drawing a tiny frame and lighting a small teal light: the studio's other films, an
-// illustration, not a count (some sit behind the tablet). The counts and their date come up above. 11 to 12.4 s a light
+// field of many small devices slides out, loosely, in staggered rows that run off the frame, each drawing a tiny frame
+// and lighting a small teal light: devices in general, not a count (v0.2: never eight, never countable at a glance;
+// some sit behind the tablet). The counts and their date come up above. 11 to 12.4 s a light
 // runs along the row; the end state holds from 12.4 s. Nothing suggests a model runs at play time: only code draws.
 // render(t) is a pure function of t; nothing random. WebGL through the THREE passed in: a full-frame shader draws the
 // ground and the halos; a 2D canvas on a second quad carries the strokes, the code and the type. Landscape keeps y 530
@@ -19,7 +21,7 @@ const PRODUCTIONS = 8, VERSIONS = 45, COUNTED = '30 Nov 2026';
 export const meta = {
   id: 'dc1-proof',
   title: 'Our own example: written once, drawn on a device',
-  beat: 'Beat 4 of film 1, "Our own example". AI agents wrote the script and the code once; the code card\'s lines (this scene\'s own code) light one by one as a tablet draws the film\'s cover, stroke by stroke; then the studio\'s other films, each drawn on a device. No model runs when the film plays.',
+  beat: 'Beat 4 of film 1, "Our own example". AI agents wrote the script and the code once; the code card\'s lines (this scene\'s own code) light one by one as a device (a tablet) draws the film\'s cover, stroke by stroke; then the studio\'s other films, each drawn on a device. No model runs when the film plays.',
   seconds: 13,
   sources: [
     { title: `Dinis Cruz, "Data centres are the wrong conversation", section "Our own example" (${PRODUCTIONS} productions, ${VERSIONS} versions, counted ${COUNTED}, leaving out the one production that uses generated media)`, url: 'https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html' },
@@ -38,20 +40,20 @@ const COUNTED_LINE = `studio repository, counted ${COUNTED}`;
 
 // ---- The card: the drawing block in render(), verbatim (keep the two in step; the card's timing is read from it) ----
 const CODE = [
-  'ground(g, M, (t - 3.6) / 0.4);',
-  'face(g, M, (t - 4.0) / 0.8);',
-  'roof(g, M, (t - 4.8) / 0.35);',
-  'side(g, M, (t - 5.15) / 0.35);',
-  'power(g, M, (t - 5.5) / 0.5);',
-  'tablet(g, T, (t - 6.0) / 0.45);',
-  'screen(g, T, (t - 6.45) / 0.3);',
-  'house(g, T, (t - 6.75) / 0.4);',
-  'sun(g, T, (t - 7.15) / 0.35);',
-  'light(g, T, (t - 7.5) / 0.3);',
+  'ground(g, M, (t - 0.3) / 0.4);',
+  'face(g, M, (t - 0.75) / 0.8);',
+  'roof(g, M, (t - 1.6) / 0.35);',
+  'side(g, M, (t - 2.0) / 0.35);',
+  'power(g, M, (t - 2.4) / 0.5);',
+  'tablet(g, T, (t - 3.6) / 0.45);',
+  'screen(g, T, (t - 4.05) / 0.3);',
+  'house(g, T, (t - 4.4) / 0.4);',
+  'sun(g, T, (t - 4.85) / 0.35);',
+  'light(g, T, (t - 5.25) / 0.3);',
 ];
 const tokens = (s) => s.match(/[A-Za-z_]\w*|\d+(\.\d+)?|\s+|./g);
 const STEP = CODE.map((s) => s.match(/\(t - ([\d.]+)\) \/ ([\d.]+)/).slice(1).map(Number));   // [start, length] of each
-const DONE = Math.max(...STEP.map(([a, d]) => a + d));                                        // 7.8 s: the frame is complete
+const DONE = Math.max(...STEP.map(([a, d]) => a + d));                                        // 5.55 s: the frame is complete
 
 // ---- Timing (s) ----
 const TYPE0 = 0.35, TYPE1 = 3.1, BACK = 3.25, MOVE = 8.5, MOVED = 9.4, WAVE = 11.0, END = 12.4;
@@ -59,7 +61,8 @@ const TOTAL = CODE.join('').length;
 // the card's events: [time, lit line (-1 none), typing?]; the view keeps the lit line in the middle
 const EV = [];
 { let n = 0; CODE.forEach((s, i) => { EV.push([TYPE0 + n / TOTAL * (TYPE1 - TYPE0), i, true]); n += s.length; }); }
-EV.push([BACK, -1, false]); STEP.forEach(([a], i) => EV.push([a, i, false])); EV.push([DONE + 0.1, -1, false]);
+// strokes drawn while the card is still typing are lit by the typing, so only the later ones get their own step
+EV.push([BACK, -1, false]); STEP.forEach(([a], i) => { if (a > BACK) EV.push([a, i, false]); }); EV.push([DONE + 0.1, -1, false]);
 
 // ---- The cover in miniature, in picture units (260 x 152, origin at the screen's top-left) ----
 const PW = 260, PH = 152, GY = 134;
@@ -74,7 +77,15 @@ const HOUSE = [[0.12, 0.88], [0.12, 0.52], [0.42, 0.3], [0.72, 0.52], [0.72, 0.8
 const SUN = Array.from({ length: 13 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 6; return [sx(0.74 + 0.15 * Math.cos(a)), sy(0.2 + 0.11 * Math.sin(a))]; });
 
 // ---- The row of small devices (an illustration of the studio's other films) and their tiny frames, in a unit box ----
-const TILES = 13;
+// a loose field, not a countable row: staggered rows that run off the frame, a fixed-seed jitter, the ones behind the
+// tablet hidden; built per layout, at most TILES
+const TILES = 48;
+function field(rows, step, x0, x1, jit, seed, hide) {
+  let q = seed; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, out = [];
+  rows.forEach((y, k) => { for (let x = x0 + (k % 2) * step / 2; x <= x1; x += step) out.push([x + (r() - 0.5) * jit, y + (r() - 0.5) * jit * 0.6]); });
+  const keep = out.filter(([x, y]) => !(Math.abs(x) < hide[0] && Math.abs(y) < hide[1]));
+  if (keep.length > TILES) throw new Error('too many tiles'); return keep;
+}
 const wv = (y, a, ph) => Array.from({ length: 13 }, (_, i) => [0.1 + 0.8 * i / 12, y + a * Math.sin(i / 12 * Math.PI * 2 + ph)]);
 const MOTIFS = [
   [[[0.1, 0.85], [0.9, 0.85]], [[0.2, 0.85], [0.2, 0.55], [0.42, 0.35], [0.64, 0.55], [0.64, 0.85]], Array.from({ length: 9 }, (_, i) => [0.8 + 0.1 * Math.cos(i * Math.PI / 4), 0.25 + 0.1 * Math.sin(i * Math.PI / 4)])],
@@ -89,11 +100,11 @@ const KIND = ['tab', 'phone', 'laptop'];
 // ---- Layouts (screen px). L: 1280 x 720, captions y 530 to 660. P: 720 x 1280, captions y 880 to 1100. ----
 const LAY = {
   L: { label: [640, 20, 24, 900], head: { cx: 640, nm: [NOMODEL], nmSize: 40, nmBase: 120, cl: [COUNTS], clSize: 36, clBase: 104, dt: 144, dtSize: 24 },
-    card: [44, 202, 556, 204], code: 24, lh: 34, tab: [636, 166, 600, 356], bez: 22, endC: [640, 362], endS: 0.74, tileS: 1.3,
-    pos: Array.from({ length: TILES }, (_, i) => [(i - 6) * 114, 0]) },
+    card: [44, 202, 556, 204], code: 24, lh: 34, tab: [636, 166, 600, 356], bez: 22, endC: [640, 362], endS: 0.74, tileS: 0.85,
+    pos: field([-104, 0, 104], 94, -660, 660, 22, 7, [230, 140]) },
   P: { label: [360, 44, 24, 680], head: { cx: 360, nm: ['No model runs', 'when the film plays.'], nmSize: 50, nmBase: 220, cl: ['8 productions · 45 versions ·', 'all drawn on a device'], clSize: 38, clBase: 196, dt: 300, dtSize: 26 },
-    card: [24, 360, 672, 204], code: 24, lh: 34, tab: [40, 588, 640, 284], bez: 20, endC: [360, 628], endS: 0.6, tileS: 1.05,
-    pos: [[0, 0], ...[-2, -1, 0, 1, 2].flatMap((j) => [[j * 136, -222], [j * 136, 222]]), [-272, 0], [272, 0]] },
+    card: [24, 360, 672, 204], code: 24, lh: 34, tab: [40, 588, 640, 284], bez: 20, endC: [360, 628], endS: 0.6, tileS: 0.8,
+    pos: field([-252, -168, 0, 168, 250], 112, -400, 400, 16, 11, [200, 100]) },
 };
 // the portrait counts are the one line, broken at a space
 if (LAY.P.head.cl.join(' ') !== COUNTS) LAY.P.head.cl = [COUNTS];
@@ -249,9 +260,8 @@ void main() {
     const order = L.pos.map(([px, py]) => Math.hypot(px, py * 0.8)).map((d, i, a) => a.filter((e) => e < d).length);
     for (const i of [...L.pos.keys()].sort((a, b) => order[b] - order[a])) {
       const [px, py] = L.pos[i], dist = Math.hypot(px, py) / 128; tiles[i].set(-99, -99, 0);
-      if (dist < 0.5) continue;                                                 // the middle one stays hidden behind the tablet
-      const a0 = MOVE + 0.25 + (order[i] - 1) * 0.09, out = ease((t - a0) / 0.6); if (out <= 0) continue;
-      const kind = KIND[(i * 2 + 1) % 3], sc = L.tileS * (1 - 0.04 * dist), x = L.endC[0] + px * out, y = L.endC[1] + py * out + (kind === 'laptop' ? -4 : 0);
+      const a0 = MOVE + 0.25 + order[i] * 0.035, out = ease((t - a0) / 0.6); if (out <= 0) continue;
+      const kind = KIND[(i * 7 + (i >> 2)) % 3], sc = L.tileS * (1 - 0.04 * dist), x = L.endC[0] + px * out, y = L.endC[1] + py * out + (kind === 'laptop' ? -4 : 0);
       const q = clamp((t - a0 - 0.4) / 0.55, 0, 1), on = win(t, a0 + 0.9, a0 + 1.1);
       const xn = (x / w), wave = Math.exp(-Math.pow((t - WAVE - xn * 1.1) / 0.16, 2));
       const fade = Math.min(1, out * 2) * (1 - 0.05 * dist);
@@ -297,7 +307,7 @@ void main() {
 
     // ---- the tablet: a generic outline, no brand; it glides to the centre and shrinks once the frame is drawn ----
     g.save(); g.translate(ocx, ocy); g.scale(s, s); g.translate(-tcx, -tcy);
-    const tabIn = reduced ? 1 : win(t, 0.05, 0.6), scrOn = reduced ? 1 : win(t, 3.3, 3.7);
+    const tabIn = reduced ? 1 : win(t, 0, 0.25), scrOn = reduced ? 1 : win(t, 0.05, 0.3);
     g.fillStyle = '#0e1c2a'; g.globalAlpha = tabIn; g.beginPath(); g.roundRect(tx, ty, tw, th, 28); g.fill(); g.globalAlpha = 1;
     g.strokeStyle = `rgba(244,241,232,${(0.45 + 0.55 * scrOn).toFixed(3)})`; g.lineWidth = 3;
     if (tabIn < 1) partial(g, rrPts(tx, ty, tw, th, 28), tabIn); else { g.beginPath(); g.roundRect(tx, ty, tw, th, 28); g.stroke(); }
@@ -314,16 +324,16 @@ void main() {
     const k = Math.min(sw / PW, sh / PH);
     g.save(); g.beginPath(); g.rect(sx0, sy0, sw, sh); g.clip();
     g.translate(sx0 + (sw - PW * k) / 2, sy0 + (sh - PH * k) / 2); g.scale(k, k);
-    ground(g, M, (t - 3.6) / 0.4);
-    face(g, M, (t - 4.0) / 0.8);
-    roof(g, M, (t - 4.8) / 0.35);
-    side(g, M, (t - 5.15) / 0.35);
-    power(g, M, (t - 5.5) / 0.5);
-    tablet(g, T, (t - 6.0) / 0.45);
-    screen(g, T, (t - 6.45) / 0.3);
-    house(g, T, (t - 6.75) / 0.4);
-    sun(g, T, (t - 7.15) / 0.35);
-    light(g, T, (t - 7.5) / 0.3);
+    ground(g, M, (t - 0.3) / 0.4);
+    face(g, M, (t - 0.75) / 0.8);
+    roof(g, M, (t - 1.6) / 0.35);
+    side(g, M, (t - 2.0) / 0.35);
+    power(g, M, (t - 2.4) / 0.5);
+    tablet(g, T, (t - 3.6) / 0.45);
+    screen(g, T, (t - 4.05) / 0.3);
+    house(g, T, (t - 4.4) / 0.4);
+    sun(g, T, (t - 4.85) / 0.35);
+    light(g, T, (t - 5.25) / 0.3);
     g.restore();
     const done = win(t, DONE, DONE + 0.3), rowWave = Math.exp(-Math.pow((t - WAVE - (ocx / w) * 1.1) / 0.16, 2));
     if (done > 0) { g.fillStyle = TEAL; g.globalAlpha = done; g.beginPath(); g.arc(LX, LY, 4, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
@@ -346,7 +356,7 @@ void main() {
 
     // ---- the words: "No model runs ..." with the voice, then the counts and their date ----
     const H = L.head; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    const nmA = reduced ? 0 : win(t, 6.5, 6.9) * (1 - win(t, 8.35, 8.65)), clA = reduced ? 1 : win(t, 8.8, 9.2), dtA = reduced ? 1 : win(t, 9.25, 9.6);
+    const nmA = reduced ? 0 : win(t, 6.0, 6.4) * (1 - win(t, 8.35, 8.65)), clA = reduced ? 1 : win(t, 8.8, 9.2), dtA = reduced ? 1 : win(t, 9.25, 9.6);
     const fitFont = (lines, size, weight, maxW) => { g.font = `${weight} ${size}px ${FONT}`; const m = Math.max(...lines.map((s0) => g.measureText(s0).width));
       if (m > maxW) { size = Math.max(24, Math.floor(size * maxW / m)); g.font = `${weight} ${size}px ${FONT}`; } return size; };
     if (nmA > 0) { const fs = fitFont(H.nm, H.nmSize, 700, w - 48); g.globalAlpha = nmA; g.fillStyle = INK;

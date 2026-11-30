@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "data-centres/film1",
  "version": "v0.1",
- "digest": "bd64e9ae5521a2bec58f510fb9cdbae93f61c8256a6278062c4831e05f3a25fc",
+ "digest": "d5df0922d096366a52ab614c70c5b367ddefbcb55c583a160f44473b5226ec90",
  "files": [
   {
    "path": "assets/player3.js",
@@ -58,39 +58,39 @@
   },
   {
    "path": "lab/dc-cover-wide/scene.js",
-   "sha256": "377b5c1777589bb307667478a645f4fe56319e36f90aefdd1b85e017ce2de3ee"
+   "sha256": "52e5926993dd3aee83092b5b75f0cb18448fa334d4c9499084ff973cc9de2ffa"
   },
   {
    "path": "lab/dc1-demand/scene.js",
-   "sha256": "40b43a42998fa4dc67b69e4d79e8bedcda0aa9a5e97835ce331024521779a3e6"
+   "sha256": "3b648ee1fdb918fc1d93a129e8bee0a5e91511ad4c8f4da2c7630a565d4bfaa6"
   },
   {
    "path": "lab/dc1-end/scene.js",
-   "sha256": "e18e886f904b071d00882866b0e7fbe860bd633a82deb34d205aaf05fec71308"
+   "sha256": "86fd20a2a490356250b4f9d981bcc57c04040739fa0793b074d75713664b7fb4"
   },
   {
    "path": "lab/dc1-europe/scene.js",
-   "sha256": "239036ff508e31b6a75b9e2d6d267e784b1ef37c554b5a1158fb23906239a99c"
+   "sha256": "27d79647398081c0bd51dc2dea3a501d5da87666f90e600fb19d559de4345885"
   },
   {
    "path": "lab/dc1-loops/scene.js",
-   "sha256": "281894428f7d802fbde01232b5105849f615f790eb5182f791aedd640f858502"
+   "sha256": "b644cb59ebf0cd47aa6b4d50fb65f8b99eb1ff47507d0b6fdb165337aff5dd0e"
   },
   {
    "path": "lab/dc1-map/scene.js",
-   "sha256": "4bd8ca2fa52c84ad43c7b44376354ffbd22971a9df93d48c3b97f1684ec1c714"
+   "sha256": "c083f713784b92a890c18af7a4bea3dae343a49deb78ffc61c5eac89259f5c17"
   },
   {
    "path": "lab/dc1-path/scene.js",
-   "sha256": "80e5fcdb0f890bc1112df730f75edf9202dee937c212a8c4e666f63e589cd8e7"
+   "sha256": "0bd8a02497e38c96419ef2ae4228740e972c6f6ca49feb712014487cd0a1f2c9"
   },
   {
    "path": "lab/dc1-proof/scene.js",
-   "sha256": "15c3955dda971279292bb8dd1089e3ba3ec4aed9b10af0cb2dc4c4697934fa0a"
+   "sha256": "efb5db22679191edd15801e43bf6663e2e86ea1c5c362093d2107a4e43f3605b"
   },
   {
    "path": "lab/dc1-share/scene.js",
-   "sha256": "c3fc54582524186d235d858d95d831639b98c183c3b4d8165f4b89c27ceb0b29"
+   "sha256": "91e4b2b7ddb9f56316e7b89f835545df9eeefcb7d6f83455e795b45ac4726708"
   },
   {
    "path": "assets/vendor/three-0.187.0/three.module.min.js",

@@ -1,12 +1,13 @@
 // Beat 1 of the data-centres film 1, "The assumption", 10 s. It picks up from the cover (dc-cover-wide): the same huge,
 // calm slate monolith with its power line, the same small lit tablet, the headline gone. 0 to 2.3 s: the camera pulls
-// back and lifts, the power line hums harder ("more power"). 2.5 to 4.3 s: a meter plate lands on the block's face and
-// counts from zero to about 415 TWh while the face fills from the floor up, a level from zero. 4.6 to 6.4 s: a faint
-// dashed outline draws in beside and above it, the size the IEA's 2030 base case would need. 6.5 to 9 s: the block
-// grows into that outline BY AREA (945/415 = 2.28 times the area, about 1.51 times each side; asserted below), its
-// corner fixed on the floor, while a second reading lifts off the first and counts on to about 945; the 2024 block stays
-// drawn inside as an ink outline with its own reading, so both areas sit from the same corner. End state, 9 to 10 s:
-// two nested areas, two readings, the tiny tablet still lit beside them. Ink and slate throughout, never coral.
+// back and lifts, the power line hums harder ("more power"). 1.8 to 2.9 s: the face fills from the floor up, a level
+// from zero; only when it is full does "≈ 415 TWh (2024)" appear, set straight on the face in ink (no plate, and no
+// interim numbers: v0.2, the audience panel and the creative director). 3.1 to 4.8 s: a faint dashed outline draws in
+// beside and above it, the size the IEA's 2030 base case would need. 5.0 to 7.0 s: the block grows into that outline BY
+// AREA (945/415 = 2.28 times the area, about 1.51 times each side; asserted below), its corner fixed on the floor; the
+// 2024 block stays drawn inside as an ink outline with its reading. On landing "≈ 945 TWh (2030, base case)" appears on
+// the outer block's face. End state, 7 to 9 s: two nested areas, two readings, the tiny tablet still lit beside them.
+// Only the two settled figures are ever shown. Ink and slate throughout, never coral.
 // Landscape keeps y 530 to 660 free of words (after the pull-back); portrait keeps y 880 to 1100 free.
 // render(t) is a pure function of t. WebGL through the THREE passed in: one full-frame shader draws the ground, the
 // monolith, the outlines, the power line and the tablet as distance fields; a 2D canvas on a second quad carries the
@@ -16,7 +17,7 @@ export const meta = {
   id: 'dc1-demand',
   title: 'The assumption: about 415 TWh, maybe about 945',
   beat: 'Beat 1 of film 1. The race assumes AI\'s answer is more power. All data centres used about 415 TWh in 2024, about 1.5% of the world\'s electricity, and could reach about 945 TWh by 2030 (IEA base case, as reported). The block grows by area, 2.28 times, from the same corner.',
-  seconds: 10,
+  seconds: 9,
   sources: [
     { title: 'IEA, Energy and AI (2025): data centres about 415 TWh in 2024, about 945 TWh by 2030 in the base case (figures as reported in the article)', url: 'https://www.iea.org/reports/energy-and-ai' },
     { title: 'Dinis Cruz, "Data centres are the wrong conversation"', url: 'https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html' },
@@ -30,7 +31,7 @@ if (Math.abs(AREA - 2.28) > 0.005 || Math.abs(SIDE - 1.51) > 0.005) throw new Er
 const sideAt = (twh) => Math.sqrt(twh / TWH_2024);                             // the block's side scale for a reading
 
 // ---- Timing ----
-const PULL = [0.3, 2.3], COUNT = [2.5, 4.0], DASH = [4.3, 6.3], GROW = [6.5, 9.0], LAND = 9.0;
+const PULL = [0.2, 1.8], COUNT = [1.8, 2.9], DASH = [3.1, 4.8], GROW = [5.0, 7.0], LAND = 7.0;
 
 // ---- Colours and type (the house look, as the cover) ----
 const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', SLATE = '#33496a', TEAL = '#5fd0c5';
@@ -44,9 +45,9 @@ const reading = (n) => `≈ ${n} TWh`;                                          
 // whose corner (x0, floor) stays fixed while it grows. Tablets: centre x, floor, scale against the cover's.
 const LAY = {
   L: { start: { x0: 150, top: 227, x1: 612, g: 560, tab: [804, 560, 1] }, end: { x0: 352, w: 360, h: 268, g: 500, tab: [1010, 500, 0.8] },
-    label: { y: 18, size: 24, maxW: 1200 }, source: { y: 672 }, floorGap: 8, meter: 44, year: 30 },
+    label: { y: 18, size: 24, maxW: 1200 }, source: { y: 672 }, floorGap: 8, meter: 64, year: 28 },
   P: { start: { x0: -89, top: 487, x1: 373, g: 820, tab: [565, 820, 1] }, end: { x0: 24, w: 370, h: 276, g: 820, tab: [672, 820, 0.7] },
-    label: { y: 44, size: 24, maxW: 672 }, source: { y: 1130 }, floorGap: 10, meter: 46, year: 30 },
+    label: { y: 44, size: 24, maxW: 672 }, source: { y: 1130 }, floorGap: 10, meter: 64, year: 28 },
 };
 // the drawn areas must keep the ratio too, in both layouts
 for (const k in LAY) { const e = LAY[k].end, r = (e.w * SIDE) * (e.h * SIDE) / (e.w * e.h); if (Math.abs(r - AREA) > 1e-9) throw new Error('drawn area ratio'); }
@@ -188,17 +189,14 @@ void main() {
   try { await Promise.all([document.fonts.load('700 60px Inter'), document.fonts.load('400 24px Inter')]); } catch (e) { /* the fallback sans */ }
 
   const ink = (a) => `rgba(244,241,232,${a.toFixed(3)})`;
-  // a meter plate: the reading in Bold with tabular figures, the year under it, on a near-opaque plate (so a lifting
-  // plate covers the one under it cleanly)
-  function meter(x, y, num, year, yearA, a, Lt) {
+  // a reading set straight on a block's face, in ink, no plate: the figure in Bold at about 64 px, the year under it.
+  // Only the settled figures (415 and 945) are ever drawn.
+  function reading2(x, y, num, year, a, Lt) {
     if (a <= 0.001) return;
     g.save(); g.globalAlpha = a; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fontVariantNumeric = 'tabular-nums';
-    g.font = `500 ${Lt.year}px ${FONT}`; const wy = g.measureText(Y30).width;
-    g.font = `700 ${Lt.meter}px ${FONT}`; const wn = g.measureText(reading(888)).width, w = Math.max(wn, wy) + 28, h = 12 + Lt.meter + 6 + Lt.year + 10;
-    g.fillStyle = 'rgb(16,30,46)'; g.strokeStyle = ink(0.8); g.lineWidth = 2;
-    g.beginPath(); g.roundRect(x, y, w, h, 8); g.fill(); g.stroke();
-    g.fillStyle = INK; g.fillText(reading(num), x + 14, y + 12 + Lt.meter * 0.82);
-    if (year && yearA > 0) { g.globalAlpha = a * yearA; g.font = `500 ${Lt.year}px ${FONT}`; g.fillStyle = ink(0.88); g.fillText(year, x + 14, y + 12 + Lt.meter + 6 + Lt.year * 0.8); }
+    g.shadowColor = 'rgba(11,20,32,0.55)'; g.shadowBlur = 6;
+    g.font = `700 ${Lt.meter}px ${FONT}`; g.fillStyle = INK; g.fillText(reading(num), x, y + Lt.meter * 0.78);
+    g.font = `500 ${Lt.year}px ${FONT}`; g.fillStyle = ink(0.92); g.fillText(year, x + 3, y + Lt.meter * 0.78 + 10 + Lt.year * 0.9);
     g.restore();
   }
 
@@ -207,7 +205,7 @@ void main() {
     const t = reduced ? meta.seconds : clamp(time, 0, meta.seconds), Lt = h > w ? LAY.P : LAY.L;
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; renderer.setSize(w, h, false); hud.width = w; hud.height = h; }
     const S = Lt.start, E = Lt.end, kp = ease((t - PULL[0]) / (PULL[1] - PULL[0]));
-    // the reading: 0 to 415 as the plate lands, then 415 to 945 as the block grows; the side follows sqrt(reading)
+    // the level fills to the 2024 block, then the block grows from 415 to 945 by area; the side follows sqrt(value)
     const kc = ease((t - COUNT[0]) / (COUNT[1] - COUNT[0])), kg = ease((t - GROW[0]) / (GROW[1] - GROW[0]));
     const twh = TWH_2024 + (TWH_2030 - TWH_2024) * kg, sc = sideAt(twh);
     // the block: the cover's, pulled back to the 2024 size, then grown from its floor corner
@@ -231,13 +229,12 @@ void main() {
     const fa = smooth((t - 1.7) / 0.5);
     g.textAlign = 'left'; g.font = `400 24px ${FONT}`; g.fillStyle = ink(0.85 * fa); g.fillText(FLOOR, x0, g0 + Lt.floorGap);
     g.textAlign = 'center'; g.fillStyle = ink(0.75 * smooth((t - 2.8) / 0.5)); g.fillText(SOURCE, w / 2, Lt.source.y);
-    // meter A: lands on the face and counts from zero; stays with the 2024 block
-    const mx = x0 + 14, inA = smooth((t - COUNT[0]) / 0.3), yA = g0 - h0 + 12;
-    meter(mx, yA - 10 * (1 - inA), Math.round(TWH_2024 * kc), Y24, smooth((t - COUNT[1] + 0.1) / 0.35), inA, Lt);
-    // meter B: lifts off A as the block grows, rides its top edge, counts on to 945
-    if (t > GROW[0]) {
-      meter(mx, g0 - bh + 12, Math.round(twh), Y30, smooth((t - LAND) / 0.35), 1, Lt);
-    }
+    // the 2024 reading: appears once the face is full, stays with the 2024 block
+    const mx = x0 + 20, inA = smooth((t - COUNT[1]) / 0.3);
+    reading2(mx, g0 - h0 + 18 - 8 * (1 - inA), TWH_2024, Y24, inA, Lt);
+    // the 2030 reading: appears on the outer face once the block has landed
+    const inB = smooth((t - LAND) / 0.35);
+    reading2(mx, g0 - bh + 18 - 8 * (1 - inB), TWH_2030, Y30, inB, Lt);
     tex.needsUpdate = true;
     renderer.render(scene, camera);
   }

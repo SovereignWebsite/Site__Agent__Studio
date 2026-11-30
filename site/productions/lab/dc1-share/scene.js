@@ -1,6 +1,7 @@
 // Film 1, beat 7, "Open source is energy policy" (8 s). Eight identical code cards are built side by side, line by
 // line, each with its own small meter filling amber as it is built: every team paying again for the same thing. The
-// count is the number of cards drawn, shown as "8 copies" and labelled an illustration (not a real-world figure). Then
+// count is the number of cards drawn, shown as "8 copies" and labelled an illustration (not a real-world figure; the
+// tag is on screen from the first frame, 28 px, v0.2). Then
 // the cards slide together into one teal shared card; the meters go dark but one. From the shared card teal lines run
 // out to many small devices, which light as each line arrives. The words: "open source: built once, used everywhere".
 // render(t) is a pure function of t; nothing random. WebGL through the THREE passed in: a ground shader (navy, vignette,
@@ -201,12 +202,13 @@ void main() { vec2 fp = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
     // ---- the count: the cards drawn, labelled an illustration ----
     { const Cn = L.count, ca = smooth((t - T.count) / 0.4), cb = smooth((t - T.merge[1] + 0.25) / 0.4);
       g.font = `700 ${Cn.size}px ${FONT}`; const wa = g.measureText(COUNT_A).width, wb = g.measureText(COUNT_B).width;
-      g.font = `400 24px ${FONT}`; const wi = g.measureText(ILLUS).width;
+      g.font = `600 28px ${FONT}`; const wi = g.measureText(ILLUS).width;
       const total = wa + wb + 16 + wi, x0 = Cn.cx - lerp(wa + 16 + wi, total, cb) / 2;
       g.textAlign = 'left'; g.font = `700 ${Cn.size}px ${FONT}`;
       g.fillStyle = ink(0.95 * ca); g.fillText(COUNT_A, x0, Cn.y);
       g.fillStyle = teal(cb); g.fillText(COUNT_B, x0 + wa, Cn.y);
-      g.font = `400 24px ${FONT}`; g.fillStyle = ink(0.7 * ca); g.fillText(ILLUS, x0 + wa + lerp(0, wb, cb) + 16, Cn.y);
+      // v0.2 (audience panel): the tag is legible (28 px, near-full ink) and on screen from the cards' first frame, in its place
+      g.font = `600 28px ${FONT}`; g.fillStyle = ink(0.95 * appear); g.fillText(ILLUS, x0 + wa + lerp(0, wb, cb) + 16, Cn.y);
       boxes.count = { x0, x1: x0 + total, top: Cn.y - Cn.size * 0.75, bottom: Cn.y + Cn.size * 0.25 }; }
 
     // ---- type: the label line, then the on-screen line ----

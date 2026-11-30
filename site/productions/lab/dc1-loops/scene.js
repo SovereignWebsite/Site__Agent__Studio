@@ -4,7 +4,8 @@
 // copied: 1, 2, 4, 8 ... each copy sliding out from under the one it copies, every card running the same loop in step,
 // until the frame is full; one big total meter climbs beside them (no number: the doubling is an illustration, not a
 // figure). Dinis Cruz's words arrive as a quote with his name. End state: a full wall of identical loops, the meter
-// pegged, the quote over it.
+// pegged, the quote over it. v0.2 (the creative director): the copies lie loose, like papers, not shelving: each card
+// keeps its own small fixed offset and tilt (fixed-seed), so the wall never reads as a tight grid or as racks.
 // render(t) is a pure function of t; randomness is a fixed-seed PRNG run once in create(). WebGL through the THREE passed
 // in: one full-frame shader draws the ground, the map's contours and the amber glow of the meter; a 2D canvas on a second
 // quad carries the trails, cards and type (one card drawn per frame, then copied, as the cards are identical).
@@ -91,6 +92,8 @@ export async function create({ canvas, THREE, reduced }) {
     const tr = makeTrail(rnd); tr.t0 = 0.05 + rnd() * 2.3; tr.dur = 1.6 + rnd() * 1.2; tr.stop = 0.35 + rnd() * 0.45; tr.a = 0.3 + rnd() * 0.25; return tr; });
   others.sort((a, b) => a.t0 - b.t0); others[0].t0 = -1.3; others[1].t0 = -0.7; others[2].t0 = -0.2;
   const WALL = { L: wallPositions(LAY.L.dir), P: wallPositions(LAY.P.dir) };
+  // each card's own looseness (card units and radians); card 0, the one lifted from the trail, sits square
+  const jr = prng(4242), JIT = Array.from({ length: 1 << STAGES }, (_, i) => i ? [(jr() - 0.5) * 0.34, (jr() - 0.5) * 0.3, (jr() - 0.5) * 0.16] : [0, 0, 0]);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setClearColor(NAVY0, 1);
@@ -207,8 +210,9 @@ void main() {
     const cf = (k) => (k >= L.cFrom ? L.c1 : L.c0), c0 = cf(Math.max(0, K - 1)), c1 = cf(K);
     const cx = lerp(c0[0], c1[0], p), cy = lerp(c0[1], c1[1], p), n = 1 << K, half = n >> 1, cards = [];
     for (let i = 0; i < n; i++) {
-      const to = W[K][i], from = K ? W[K - 1][i % Math.max(1, half)] : to, isNew = K > 0 && i >= half;
-      cards.push({ x: cx + lerp(from[0], to[0], p) * S, y: cy + lerp(from[1], to[1], p) * S, isNew, p });
+      const to = W[K][i], fi = K ? i % Math.max(1, half) : i, from = K ? W[K - 1][fi] : to, isNew = K > 0 && i >= half;
+      const ja = JIT[fi], jb = JIT[i], j = [0, 1, 2].map((q) => lerp(ja[q], jb[q], p));
+      cards.push({ x: cx + (lerp(from[0], to[0], p) + j[0]) * S, y: cy + (lerp(from[1], to[1], p) + j[1]) * S, r: j[2], isNew, p });
     }
     return { K, p, S, cards };
   }
@@ -275,10 +279,12 @@ void main() {
       card(sg, pad, pad, cw, { outline: 1, oa: lerp(0.24, 0.42, clamp((cw - 30) / 90)), fill: 1, icons: 1, head, base: lerp(0.6, 0.32, clamp((cw - 30) / 120)), meter: head });
       const order = WL.cards.filter((c) => c.isNew).concat(WL.cards.filter((c) => !c.isNew));   // copies slide out from under
       for (const c of order) {
-        const x = c.x - cw / 2 - pad, y = c.y - chh / 2 - pad;
-        if (x > w || y > h || x + sw < 0 || y + sh < 0) continue;
+        const x = -cw / 2 - pad, y = -chh / 2 - pad;
+        if (c.x - sw > w || c.y - sh > h || c.x + sw < 0 || c.y + sh < 0) continue;
+        g.save(); g.translate(c.x, c.y); g.rotate(c.r);
         g.globalAlpha = c.isNew ? 0.35 + 0.65 * c.p : 1; g.drawImage(sprite, x, y); g.globalAlpha = 1;
         if (c.isNew && c.p < 1) { g.strokeStyle = rgba(INK, 0.7 * (1 - c.p)); g.lineWidth = Math.max(1, cw * 0.02); rrect(g, x + pad, y + pad, cw, chh, cw * 0.08); g.stroke(); }
+        g.restore();
       }
       // keep the caption band and the label quiet: the wall runs behind them, faded out of the layer
       const [b0, b1] = L.band, gr = g.createLinearGradient(0, b0 - 30, 0, b1 + 30), f = 30 / (b1 - b0 + 60);

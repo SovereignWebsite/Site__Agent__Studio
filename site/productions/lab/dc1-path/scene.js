@@ -7,7 +7,9 @@
 // (villagers turn it into code). 9 to 13 s: the path runs on into the town, a street of low plain buildings with their
 // windows already lit; the card sends a copy of itself to every building and each lands as a small device screen in a
 // window, glowing teal (town planners: share it, everyone can use it). End state: the card on its path, every
-// building with its small teal screen, all three words lit. Nothing is drawn in the caption band (y 530 to 660; y 880 to
+// building with its small teal screen, all three words lit. v0.2: the devices (laptop, tablet, phone) are about 30%
+// larger, in a larger lit window, and each building's amber windows dim as its device lands, so the end reads as
+// people's own devices lighting up (the computers we already have), not only a town of buildings. Nothing is drawn in the caption band (y 530 to 660; y 880 to
 // 1100 in portrait). render(t) is a pure function of t; randomness is a fixed-seed PRNG run once in create(). WebGL
 // through the THREE passed in: one full-frame shader draws the ground, the map's contours and the town's warmth; a 2D
 // canvas on a second quad carries the drawing and the type. A lab scene component (see ../harness.js). Apache-2.0. By
@@ -82,7 +84,7 @@ function townFor(L, r) {
     const bl = { row, x0, x1, gy, top, cx, roof, wins, door: { x: cx - FLOOR * 0.2, y: gy - FLOOR * 0.67, w: FLOOR * 0.4, h: FLOOR * 0.67 }, ds: FLOOR / 30 };
     if (roof === 'step') bl.step = [x0 + (x1 - x0) * 0.24, x1 - (x1 - x0) * 0.24, top - FLOOR * 0.7];
     const order = wins.map((w, j) => j).sort((p, q) => wins[p].r - wins[q].r);
-    order.forEach((j, k) => { const w = wins[j]; w.slot = k === 0; w.off = k > 0 && w.r > 0.88; if (w.slot) { w.x -= WS * 0.35; w.y -= WS * 0.3; w.w = WS * 1.7; w.h = WS * 1.5; } });
+    order.forEach((j, k) => { const w = wins[j]; w.slot = k === 0; w.off = k > 0 && w.r > 0.88; if (w.slot) { w.x -= WS * 0.62; w.y -= WS * 0.55; w.w = WS * 2.24; w.h = WS * 2.0; } });
     out.push(bl);
   }));
   // the copies land left to right, the rows interleaved
@@ -244,12 +246,13 @@ void main() {
       g.globalAlpha = townA; outline(b); g.fillStyle = '#14263a'; g.fill(); g.strokeStyle = rgba(INK, 0.6); g.lineWidth = 2; g.stroke();
       g.fillStyle = rgba(SLATE, 0.8); g.fillRect(b.door.x, b.door.y, b.door.w, b.door.h);
       for (const w of b.wins) { const land = w.slot ? ease(win(t, b.tc + T.copyDur - 0.05, b.tc + T.copyDur + 0.2)) : 0;
-        g.fillStyle = w.off ? rgba(SLATE, 0.6) : '#ffcc6e'; g.fillRect(w.x, w.y, w.w, w.h);
+        const dim = 1 - 0.55 * ease(win(t, b.tc + T.copyDur, b.tc + T.copyDur + 0.6));   // the windows step back as the device lights
+        g.fillStyle = w.off ? rgba(SLATE, 0.6) : (w.slot ? '#ffcc6e' : rgba('#ffcc6e', dim)); g.fillRect(w.x, w.y, w.w, w.h);
         if (land > 0) { g.fillStyle = rgba('#203a52', land); g.fillRect(w.x, w.y, w.w, w.h); } }
       g.globalAlpha = 1;
     }
     g.globalCompositeOperation = 'lighter';
-    for (const b of town) for (const w of b.wins) if (!w.off) glow(w.x + w.w / 2, w.y + w.h / 2, 20 * b.ds, AMBER, 0.15 * townA);
+    for (const b of town) for (const w of b.wins) if (!w.off) glow(w.x + w.w / 2, w.y + w.h / 2, 20 * b.ds, AMBER, 0.15 * townA * (1 - 0.55 * ease(win(t, b.tc + T.copyDur, b.tc + T.copyDur + 0.6))));
     g.globalCompositeOperation = 'source-over';
   };
   const drawCopies = (t, L, town) => {
@@ -260,7 +263,7 @@ void main() {
       const land = ease(win(t, t0 + T.copyDur - 0.05, t0 + T.copyDur + 0.2)), pop = Math.max(0, 1 - Math.abs(t - t0 - T.copyDur - 0.05) / 0.35, 0.8 * Math.exp(-Math.abs(t - T.sync) / 0.22));
       landed += land;
       if (land > 0) { g.globalCompositeOperation = 'lighter'; glow(tx, ty, 18 + 26 * pop, TEAL, 0.35 + 0.45 * pop); g.globalCompositeOperation = 'source-over';
-        drawDevice(b.kind, tx, sl.y + sl.h - 2, b.ds * lerp(0.5, 1, easeOut(land)) * (1 + 0.2 * pop), land); }
+        drawDevice(b.kind, tx, sl.y + sl.h - 3, 1.3 * b.ds * lerp(0.5, 1, easeOut(land)) * (1 + 0.2 * pop), land); }
       if (p <= 0 || p >= 1) continue;
       const e = ease(p), fx = clamp(tx, x + 30, x + w - 30), fy = L === LAY.L ? y + h / 2 : y + h;
       const fx2 = L === LAY.L ? x + w : fx, mx = lerp(fx2, tx, 0.5), my = Math.min(fy, ty) - 40 - 0.12 * Math.abs(tx - fx2);

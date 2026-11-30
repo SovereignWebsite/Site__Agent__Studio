@@ -46,7 +46,7 @@ const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-s
 // ---- Layouts. Camera: map point (cx, cy) in degrees lands at the anchor (ax, ay), s px per degree of latitude. ----
 const LAY = {
   L: { W: 1280, H: 720, a: [500, 296], cams: { full: [-3.6, 55.3, 42], scot: [-2.2, 56.75, 80], dub: [-3.95, 53.5, 86] },
-    label: { y: 22, size: 24 }, source: { y: 676, size: 28, min: 24, maxW: 1200 },
+    label: { y: 22, size: 24 }, source: { y: 676, x: 40, size: 24, min: 24, maxW: 960 },   // left, clear of the player's brand mark (bottom right)
     scot: { dx: 10, dy: -24, size: 28, name: 34, lines: ['decisions paused until guidance', '(vote, 16 Sep 2026)'] },
     dub: { dx: -14, dy: -60, size: 28, lines: ['Dublin: limits on new', 'data-centre grid', 'connections', '(2022 to 2025)'] },
     quote: { x: 732, y: 318, size: 36, maxW: 500, who: 28 } },
@@ -256,10 +256,11 @@ void main() {
     // the label line, as the cover, top
     g.font = `400 ${L.label.size}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = ink(0.7); g.fillText(LABEL, w / 2, L.label.y + L.label.size * 0.8);
     // Scotland: the name and its line, beside the coast, following the camera
-    { const S = L.scot, [nx, ny] = px(SCOT_NOTE), away = smooth((t - 4.9) / 0.35) * (1 - smooth((t - 7.0) / 0.5)), a = smooth((t - 2.75) / 0.5) * (1 - away), y = ny + S.dy;
+    { const S = L.scot, [nx, ny] = px(SCOT_NOTE), away = smooth((t - 4.9) / 0.35) * (1 - smooth((t - 6.6) / 0.45)), a = smooth((t - 2.75) / 0.5) * (1 - away), y = ny + S.dy;
+      const full = 0.92 + 0.08 * smooth((t - 7.1) / 0.4);   // the lines settle to full ink with the name (v0.2)
       g.font = `400 ${S.size}px ${FONT}`; const nw = Math.max(...S.lines.map((l) => g.measureText(l).width)), x = Math.min(nx + S.dx, w - 20 - nw);
       g.textAlign = 'left'; g.font = `700 ${S.name}px ${FONT}`; text(SCOT, x, y, a, 10);
-      g.font = `400 ${S.size}px ${FONT}`; const ls = S.lines; ls.forEach((ln, i) => text(ln, x, y + S.size * 1.25 * (i + 1) + 4, smooth((t - 2.95 - 0.08 * i) / 0.5) * 0.92 * (1 - away), 10));
+      g.font = `400 ${S.size}px ${FONT}`; const ls = S.lines; ls.forEach((ln, i) => text(ln, x, y + S.size * 1.25 * (i + 1) + 4, smooth((t - 2.95 - 0.08 * i) / 0.5) * full * (1 - away), 10));
       boxes.scot = { x0: x, y0: y - S.name, x1: x + Math.max(...ls.map((l) => g.measureText(l).width)), y1: y + S.size * 1.25 * ls.length + 8 }; }
     // Dublin: its one line, beside it (landscape, right-aligned to the west of Ireland) or under the map (portrait), with a leader
     { const D = L.dub, a = smooth((t - 6.1) / 0.5); g.font = `400 ${D.size}px ${FONT}`;
@@ -283,9 +284,10 @@ void main() {
       boxes.quote = { x0: Q.x, y0: Q.y, x1: Q.x + Q.maxW, y1: Q.y + fs + ls.length * lh + 8 + Q.who * 0.3 }; }
     // the source line
     { const S = L.source; let fs = S.size; g.font = `400 ${fs}px ${FONT}`; const m = g.measureText(SOURCE).width; if (m > S.maxW) { fs = Math.max(S.min, Math.floor(fs * S.maxW / m)); g.font = `400 ${fs}px ${FONT}`; }
-      g.textAlign = 'center'; const a = 0.7 * smooth((t - 2.6) / 0.6);
-      if (g.measureText(SOURCE).width > S.maxW) { const [p1, p2] = SOURCE.split(' · '); text(p1 + ' ·', w / 2, S.y + fs * 0.8, a); text(p2, w / 2, S.y + fs * 2.0, a); }
-      else text(SOURCE, w / 2, S.y + fs * 0.8, a);
+      const sx = S.x != null ? S.x : w / 2; g.textAlign = S.x != null ? 'left' : 'center'; const a = 0.7 * smooth((t - 2.6) / 0.6);
+      if (g.measureText(SOURCE).width > S.maxW) { const [p1, p2] = SOURCE.split(' · '); const y0 = S.x != null ? S.y - fs * 1.2 : S.y; text(p1 + ' ·', sx, y0 + fs * 0.8, a); text(p2, sx, y0 + fs * 2.0, a); }
+      else text(SOURCE, sx, S.y + fs * 0.8, a);
+      boxes.sourceRight = S.x != null ? sx + Math.min(S.maxW, g.measureText(SOURCE).width) : null;
       boxes.source = { size: fs }; }
     tex.needsUpdate = true;
     renderer.render(scene, camera);

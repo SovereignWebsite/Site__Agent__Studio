@@ -75,7 +75,7 @@ const DISCLOSE = 'Voice made by AI';
 // ---- Layouts (screen px). Landscape: everything that matters above the captions' band (y 530 to 660); the split
 // inside x 352 to 928. Portrait: nothing that matters in y 880 to 1100. card: the end card, as dc-end. ----
 const LAY = {
-  L: { label: { y: 16, size: 24 }, ask: { cx: 640, base: 112, size: 50, lead: 58, maxW: 900 }, pic: { x: 352, y: 246, s: 1 },
+  L: { label: { y: 16, size: 24 }, ask: { cx: 640, base: 96, size: 50, lead: 58, maxW: 900 }, pic: { x: 352, y: 270, s: 1 },   // v0.2: 40 px more air between the question and the block
     card: { top: 130, line: 43 } },
   P: { label: { y: 18, size: 24 }, ask: { cx: 360, base: 330, size: 62, lead: 72, maxW: 640 }, pic: { x: 113, y: 558, s: 1 },
     card: { top: 347, line: 43 } },
