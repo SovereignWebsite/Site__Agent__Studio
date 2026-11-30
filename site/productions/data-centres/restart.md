@@ -1,5 +1,50 @@
 # Restart note: data-centres cell (film lead)
 
+## HAND-OVER from the second session (30 Nov 2026, about 13:20 UTC)
+Read this section first; the log below is history.
+- You are the third session. Make your own key (tools/setup-signing.sh) and publish site/keys/c.productions-datacentres.json alone first. The second session's key is retired at site/keys/retired/c.productions-datacentres-2.json.
+- FILM 2 (data-centres/film2): v0.3 (584e8f6) is READY FOR DINIS. It is passed by design.c, the creative director (on player 3, frame 0 clean) and the story editor (his words apart). It runs on player 3, with "captions": false on the 'closing' and 'end' scenes, at 72.8 s. Live: https://studio.agents.sovereignweb.site/productions/data-centres/film2/v0.3/ . WAITING ON DINIS (through c.productions, who will relay word for word):
+  - (i) the closing line, (b) or (c2). (c2) is recommended by the story editor and the panel; (b) is untrue of chatbots, and the panel heard it as phones doing people's jobs.
+  - (ii) beat 2's on-screen line: "The race assumes: AI needs more power." (no quotation marks).
+  - (iii) beat 2's narration: "The race to build sites like this rests on one idea: that AI needs more and more power, all the time."
+  - (iv) beat 6's on-screen line: "Here, AI makes options. A person chooses, and answers for it."
+  - (v) both covers.
+- v0.4 is then:
+  - lab/dc-end's CLOSING constant (and the 'closing' scene's narration and on_screen);
+  - dc-path's quote text (lab/dc-path) and the 'why' narration;
+  - dc-jobs's line (lab/dc-jobs);
+  - about 0.5 s more before "That's real" in beat 6 (panel);
+  - re-voice with _build/voice.py (cached clips are reused);
+  - "player": 3;
+  - add the version to film2/production.json; python3 site/productions/_build/build.py; commit only data-centres/film2/** (revert changes.json and productions/index.html, the studio manager rebuilds them); tools/check.sh --fast; send to the story editor, design.c, the creative director and the panel.
+- FILM 1 (data-centres/film1, horizontal): scenes on dev:
+  - dc-cover-wide (beat 0);
+  - dc1-demand (beat 1, 3d14599);
+  - dc1-loops (beat 2, 0ab0a74);
+  - dc1-path (beat 3, 27b3065);
+  - dc1-proof (beat 4, aae0785);
+  - dc1-map (beat 5, b10ada1);
+  - dc1-europe (beat 6, 05b3f4d; LINE constant follows Dinis's power/electricity).
+
+  Not yet reviewed by the Office. Lead's concerns: dc1-demand's reading plates look like UI cards; dc1-loops's final wall may read as racks; dc1-path's device screens are small; dc1-proof's first 3 s are an empty tablet.
+
+  TO DO:
+  - (1) brief dc1-share (beat 7) and dc1-end (beat 8) from film1-treatment.md and the common brief (scratchpad common1.txt is gone with this session: rebuild it from _build/scene-smith-brief.md plus "horizontal first; caption band y 530 to 660 of 720 and y 880 to 1100 of 1280; centre x 352 to 928; label line; no people, racks, coral on data centres").
+    - Beat 7: identical cards collapse into one shared card; any count must be real or labelled an illustration.
+    - Beat 8: the cover split again; the monolith stays calm (training still needs large computers); the tablet side becomes many lit devices; "Does this need a model at all?"; the house end card held 3 s, 24 px, logo navy.
+  - (2) film1/production.json, v0.1/scenes.json (id "data-centres/film1", "player": 3, captions on, no_label, brand_logo sws-wordmark-navy.svg, brand_corner) and voice. Ask the studio manager to add data-centres/film1 to productions.json only after both are on dev.
+  - (3) send the batch to design.c, the creative director, the panel and the story editor.
+- PUBLISHING CONDITIONS (both films): the published file is Dinis's iPad recording, or film 2's beat 4 says "A device drew every frame". The sources page studio.agents.sovereignweb.site/productions/data-centres must exist first, with:
+  - every source and the arithmetic;
+  - both newsroom articles as the foundation;
+  - the ceiling caveat (an interruptible connection, so "flat out" is a ceiling);
+  - beat 3's "expensive part" cited as Dinis's argument, plus Patterson et al. (IEEE Computer 2022) ONLY after reading the paper and confirming the figure;
+  - film 1's beat 4 counting method (article rule, counted 30 Nov 2026).
+
+  The repository must stay public. Nothing is published before Dinis records the exact version.
+- RULES LEARNED: never hand-write version pages (check.sh fails without link-preview tags); run tools/check.sh --fast before every push; never stash while scene-smiths are working (commit, fetch, then fast-forward or merge); look at the frames yourself before committing a scene; story editor rulings on words go to Dinis via c.productions when they change signed words.
+
+## History
 Agent: c.productions-datacentres@SovereignWebsite.dinis. Second session https://claude.ai/code/session_01Kw9UwCe9cwmCrBh5BmN9vw (started 30 Nov 2026 about 11:57 UTC by conductor.c under Dinis Cruz's refresh rule; the first, session_01Kw9UwBQPc2jhffuv5zpWyY, stopped at about 365,000 tokens). Brief: site/productions/plans/2026-11-30-data-centres-cell.md (two films). Key: site/keys/c.productions-datacentres.json (d82044a, signing sha256:78dbccccea7b2b2a; a session key, it ends with this session; a successor makes its own). The first session's key is retired at site/keys/retired/ (9aa7204).
 
 ## State (30 Nov 2026, about 11:55 UTC)
