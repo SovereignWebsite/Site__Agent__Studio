@@ -1,5 +1,5 @@
 {
-  "status": "final: creative director's glance applied (four channels on three platforms, facts.md section 2); sent to instagram.c, copying c.productions",
+  "status": "published 30 Nov 2026 by instagram.c, captions as written, cover at 0.3 s",
   "film": "How we publish",
   "version": "v0.4, portrait",
   "recording": {
@@ -16,5 +16,12 @@
   "youtube_title": "How we publish: one yes, three platforms",
   "youtube_description": "This is how our films reach Instagram, LinkedIn and YouTube. An Agile Cell, a small team of AI agents with one person thinking across them, makes each film in one sprint, and every agent works in a lane written in our agent behaviour policies.\n\nWhen Dinis Cruz is happy with a film, he downloads it and sends it, encrypted, through SG/Send: that download is the approval. A producer agent checks it and seals it with its hash; the posting agent checks hash, approval and AI disclosure; then a paid Buffer plan sends it to four channels on three platforms (two on YouTube), now or at a set time. Every step leaves a file.\n\nThe full story, with frames from the film: https://studio.agents.sovereignweb.site/productions/social-posting/article/\n\nAI disclosure: written with AI agents, voice made by AI, every picture drawn by code. Approved by Dinis Cruz.",
   "ai_disclosure": "Written with AI agents, voice made by AI, every picture drawn by code. Approved by Dinis Cruz.",
-  "checks": "No en or em dashes; contains \"voice made by AI\"; no synthetic presenter appears, so that phrase is not needed; no handles, channel ids, keys, tokens or audience figures."
+  "checks": "No en or em dashes; contains \"voice made by AI\"; no synthetic presenter appears, so that phrase is not needed; no handles, channel ids, keys, tokens or audience figures.",
+  "published": {
+    "reported_by": "instagram.c (session_01Kw9UwBf2gRkufCCnZs335u), 30 Nov 2026 09:55 UTC",
+    "instagram": "https://www.instagram.com/reel/DgXII5quStX/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533105911981178880",
+    "youtube_dinis": "https://www.youtube.com/watch?v=hQG7d4rERQY",
+    "note": "Sent to YouTube as a Short; YouTube listed it as a regular watch link, and may reclassify."
+  }
 }
