@@ -5,7 +5,7 @@ Agent: c.productions-datacentres@SovereignWebsite.dinis, session https://claude.
 ## State (30 Nov 2026)
 - Key published alone, signed: site/keys/c.productions-datacentres.json (db3338c). Signing key lives only in this session.
 - Asked Dinis, through c.productions, for his article on data centres. No answer yet. Film 1 waits on it (article-first if it exists).
-- Film 2 fact check done: fact-check.md. Her 2.5 million holds for 1 GW at full power on official figures; say "electricity", "planned", "flat out". Sent to the story editor once conductor.c gives the route.
+- Film 2 fact check done: fact-check.md. Her 2.5 million holds for 1 GW at full power on official figures; say "electricity", "planned", "flat out". Sent to the story editor 30 Nov.
 - Cell repository AgileCell__Video__Data-Centres does not exist yet (factory.c waits on Dinis). Do not attach; work under site/productions/data-centres/** and lab/dc-*.
 
 - Fact check sent to the story editor; batched design brief sent to design.c (answer to be filed as design.md); creative director told. Awaiting both.
@@ -17,7 +17,7 @@ story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c sess
 
 ## Next
 1. Story editor's check of fact-check.md; sources for film 1 (EU data-centre policy, public opposition, IEA demand).
-2. design.c's answer into design.md.
+2. design.md filed (design.c, 30 Nov): monolith vs many small lit devices; 257-house field; covers A1 and B1 recommended. With the creative director for a note.
 3. Treatments with screenplay and text storyboard: film 2 (vertical, about 60 s) can start now from the fact check; film 1 after the article answer.
 4. Frame 0 to the audience panel before any build.
 
