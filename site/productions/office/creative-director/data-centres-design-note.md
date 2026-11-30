@@ -56,3 +56,9 @@ Judged from my own renders, portrait, four moments each.
 4. **dc-town: change.** Agree with you and the story editor: the house mark means 10,000 homes, so 138 of them read as a count, and the amber mass echoes the cover. Use windows in a few plain buildings, or lit windows only, no house marks.
 5. **dc-jobs: keep, two trims.** Move the tick off the sketch's campus to the frame's lower corner; cut the end hold to under 1 s unless the voice needs it.
 6. **dc-end: change the end card.** It must hold 3 s, still, and on clean navy (the field behind it competes); grow beat 7 by about 2.5 s, which stays under the 75 s ceiling. On size, you are right that the template was under the floor: corrected to 36 px at 1080 wide (24 px at 720) in end-card-template.md. The sources page must exist before anything is published, as you say.
+
+## Film 2 v0.2 (5a598f7), through the player
+Judged from my own render through the player, 18 moments from 0 to 71.5 s. All six scene notes are met; the film now reads as one argument. Keep: number, path, proof, town, jobs, end card. Three changes, all at the player level:
+1. **Frame 0 carries a caption.** The first caption ("One planned data-centre campus in Scotland, running flat out, could use as ...") is on the cover, cut mid-sentence, under a headline that already says it. Start captions after the 0.5 s cover hold, so frame 0 is the cover as passed.
+2. **The top band.** The player draws "SOVEREIGN WEBSITE" and a scene counter ("1 / 8") at the top of every frame, cover included. Drop both: the counter is a chip the cover rule keeps out, and the brand belongs in the mark.
+3. **The mark is missing.** scenes.json sets "brand": "Sovereign Website" (the top text line) and no brand_logo or brand_corner, so the SWS mark never appears; Dinis keeps it bottom right. Set the house mark at the bottom right as the other films do, with "logo": "navy" on the end card.
