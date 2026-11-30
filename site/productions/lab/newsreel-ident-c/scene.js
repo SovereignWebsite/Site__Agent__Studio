@@ -1,12 +1,14 @@
-// PrompTugal.news ident C, "The tiles": 3 seconds. v0.1.
+// PrompTugal.news ident C, "The tiles": 3 seconds. v0.2.
 // A wall of tiles in the spirit of Portuguese azulejos, with our own geometric motif (quarter rings that join into
 // circles across the joints, an eight-point star, half-discs at the edges): not a copy of any real tile design.
-// [0,0.1] the cover: a navy tile wall, the motif in teal, the first tiles on the left already turning amber and teal.
-// [0,1.3] wave one: the tiles flip from navy to amber and teal in a wave that rolls from the left across the wall.
-// [1.15,1.95] wave two closes in from the edges: each tile turns again and shows its piece of the wordmark.
-// HIT at 1.95 s: the last tiles, in the centre, land; the wordmark is whole (a flash and a sheen).
-// [1.95,3.0] the outer ring of tiles (in portrait, two bands at the top and bottom) stays amber and teal as the panel's
-// border; the joints close so the word reads clean, "The latest from Portugal" rises in, a slow push.
+// [0] the cover: a whole navy tile wall, the motif in teal, the tiles at Lisbon's place already starting to turn.
+// [0,1.3] the wave: each tile flips once, smoothly, from navy to amber or teal, in a single wave outwards from where
+// Lisbon would sit on a map of Portugal filling the frame. A navy backing means a turning tile never shows black.
+// [1.2,1.95] the settle (no second flip): closing in from the edges, the inner tiles press back a touch and their
+// glaze turns into their piece of the wordmark. HIT at 1.95 s: the last tiles, in the centre, settle; one soft warm
+// flash. [1.95,3.0] the outer ring of tiles (in portrait, two bands at the top and bottom) stays amber and teal as the
+// panel's border; the joints close, a slow sheen, "The latest from Portugal" rises in, a slow push.
+// Flashing (WCAG 2.3.1): every area changes at most twice (navy to colour, colour to navy) in 3 s; no strobing.
 // Uses Inter and the channel's colours from ../newsreel-desk/scene.js. A lab scene component (see ../harness.js).
 // render(t) is a pure function of t (each tile's timing comes from a fixed hash of its position). Apache-2.0.
 
@@ -16,7 +18,7 @@ export const HIT = 1.95;   // seconds: the instant the wordmark resolves (for th
 export const meta = {
   id: 'newsreel-ident-c',
   title: 'PrompTugal.news ident C: the tiles',
-  beat: 'A wall of azulejo-style tiles, in our own geometric pattern, flips from navy to amber and teal in a wave, then turns again to settle into the PrompTugal.news wordmark.',
+  beat: 'A wall of azulejo-style tiles, in our own geometric pattern, flips from navy to amber and teal in one wave out from Lisbon, then settles into the PrompTugal.news wordmark inside a tiled border.',
   seconds: 3,
   hit: HIT,
   sources: [],
@@ -66,42 +68,9 @@ export async function create({ canvas, THREE, reduced }) {
   const geo = keep(new THREE.InstancedBufferGeometry()); const base = keep(new THREE.PlaneGeometry(1, 1, 1, 1));
   geo.index = base.index; geo.setAttribute('position', base.getAttribute('position')); geo.setAttribute('uv', base.getAttribute('uv'));
   geo.setAttribute('aCell', new THREE.InstancedBufferAttribute(cells, 2)); geo.setAttribute('aRnd', new THREE.InstancedBufferAttribute(rnd, 1));
-  const U = { uT: { value: 0 }, uGrid: { value: new THREE.Vector2(16, 9) }, uTile: { value: 80 }, uGap: { value: 4 }, uRes: { value: new THREE.Vector2(1280, 720) }, uWM: { value: wmTex }, uSheen: { value: -1 }, uPort: { value: 0 } };
-  const mat = keep(new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide,
-    vertexShader: `uniform float uT; uniform vec2 uGrid; uniform float uTile; uniform float uGap; uniform vec2 uRes; uniform float uPort;
-      attribute vec2 aCell; attribute float aRnd;
-      varying vec2 vUv; varying vec2 vScr; varying float vAng; varying float vRnd; varying float vHide;
-      #define PI 3.14159265
-      float outBack(float x){ x = clamp(x, 0.0, 1.0); float c = 1.6, y = x - 1.0; return 1.0 + (c + 1.0) * y * y * y + c * y * y; }
-      void main(){
-        vHide = step(uGrid.x, aCell.x) + step(uGrid.y, aCell.y);
-        vec2 g = (aCell + 0.5) / uGrid;                       // 0..1 across the wall, y down
-        // wave one rolls from the left edge (a little below the middle); wave two closes in from the edges to the centre
-        float d1 = length((g - vec2(-0.05, 0.62)) * vec2(uPort > 0.5 ? 0.6 : 1.0, uPort > 0.5 ? 1.0 : 0.6));
-        float s1 = -0.22 + d1 * 1.05 + aRnd * 0.10;
-        vec2 cq = (g - 0.5) * (uPort > 0.5 ? vec2(1.0, 1.25) : vec2(1.6, 1.0));
-        float d2 = 1.0 - clamp(max(abs(cq.x), abs(cq.y)) * 1.6 + length(cq) * 0.4, 0.0, 1.2) / 1.2;
-        float s2 = 1.15 + d2 * 0.55 + aRnd * 0.04;
-        // the outermost ring of tiles keeps its colours: a border round the panel
-        // (in portrait, two rows at the top and two at the bottom, so the wordmark keeps the full width)
-        float border = uPort > 0.5 ? step(aCell.y, 1.5) + step(uGrid.y - 2.5, aCell.y) : step(aCell.x, 0.5) + step(uGrid.x - 1.5, aCell.x) + step(aCell.y, 0.5) + step(uGrid.y - 1.5, aCell.y);
-        float a1 = outBack((uT - s1) / 0.42), a2 = border > 0.5 ? 0.0 : outBack((uT - s2) / 0.34);
-        float ang = PI * (a1 + a2);
-        float lift = (sin(PI * clamp((uT - s1) / 0.42, 0.0, 1.0)) + sin(PI * clamp((uT - s2) / 0.34, 0.0, 1.0)) * (1.0 - step(0.5, border))) * uTile * 0.45;
-        float sz = uTile - uGap;
-        vec3 p = vec3(position.xy * sz, 0.0);
-        p = vec3(p.x * cos(ang), p.y, -p.x * sin(ang) + lift);
-        vec2 c = vec2((aCell.x + 0.5) * uTile - uRes.x * 0.5, uRes.y * 0.5 - (aCell.y + 0.5) * uTile);
-        p.xy += c;
-        vUv = uv; vAng = ang; vRnd = aRnd;
-        vScr = vec2((aCell.x + 0.5) * uTile + position.x * sz, (aCell.y + 0.5) * uTile - position.y * sz) / uRes;   // where this point lands on screen, flat
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-      }`,
-    fragmentShader: `uniform float uT; uniform sampler2D uWM; uniform float uSheen; uniform vec2 uRes; uniform float uTile;
-      varying vec2 vUv; varying vec2 vScr; varying float vAng; varying float vRnd; varying float vHide;
-      #define PI 3.14159265
-      float aa(float d, float w){ return 1.0 - smoothstep(-w, w, d); }
-      // our motif in p (-1..1): quarter rings at the corners (whole circles across four tiles), a star, edge half-discs
+  const U = { uT: { value: 0 }, uGrid: { value: new THREE.Vector2(16, 9) }, uTile: { value: 80 }, uGap: { value: 4 }, uRes: { value: new THREE.Vector2(1280, 720) }, uWM: { value: wmTex }, uSheen: { value: -1 }, uPort: { value: 0 }, uAcc: { value: new THREE.Vector2() }, uAccR: { value: 0 } };
+  // our motif in p (-1..1): quarter rings at the corners (whole circles across four tiles), a star, edge half-discs
+  const MOTIF = `float aa(float d, float w){ return 1.0 - smoothstep(-w, w, d); }
       float motif(vec2 p, float w){
         vec2 a = abs(p);
         float ring = aa(abs(length(a - 1.0) - 0.52) - 0.05, w);
@@ -112,29 +81,84 @@ export async function create({ canvas, THREE, reduced }) {
         float mid = aa(min(min(length(p - vec2(1.0, 0.0)), length(p + vec2(1.0, 0.0))), min(length(p - vec2(0.0, 1.0)), length(p + vec2(0.0, 1.0)))) - 0.17, w);
         return clamp(ring + ring2 * 0.8 + star * (1.0 - hole) + starRim + mid, 0.0, 1.0);
       }
+      vec3 tealFace(vec2 p, float m, float k){ vec3 b = vec3(0.373, 0.816, 0.773) * k; return mix(b, vec3(0.043, 0.078, 0.125), m * 0.85) * (0.92 + 0.1 * (1.0 - length(p) * 0.4)); }`;
+  // the backing: the teal wall itself, drawn flat in screen space behind the tiles, so a tile that turns or lifts
+  // only ever uncovers the teal tile it was (never black)
+  const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.9999, 1.0); }',
+    fragmentShader: `uniform vec2 uRes; uniform float uTile; uniform float uGap;
+      ${MOTIF}
+      void main(){
+        vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), cell = px / uTile, f = fract(cell);
+        vec2 p = f * 2.0 - 1.0; float w = 2.5 / uTile;
+        vec3 c = tealFace(p, motif(p, w), 0.9);
+        float gl = uGap / uTile; float grout = step(1.0 - gl * 0.5, max(abs(p.x), abs(p.y)) * 0.5 + 0.5);
+        gl_FragColor = vec4(mix(c * 0.92, vec3(0.03, 0.055, 0.085), grout), 1.0);
+      }` })));
+  back.frustumCulled = false; back.renderOrder = -1; scene.add(back);
+  const mat = keep(new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide,
+    vertexShader: `uniform float uT; uniform vec2 uGrid; uniform float uTile; uniform float uGap; uniform vec2 uRes; uniform float uPort; uniform vec2 uAcc; uniform float uAccR;
+      attribute vec2 aCell; attribute float aRnd;
+      varying vec2 vUv; varying vec2 vScr; varying float vAng; varying float vRnd; varying float vHide; varying float vK2; varying float vBorder; varying float vAcc;
+      #define PI 3.14159265
+      float ss(float x){ x = clamp(x, 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
+      void main(){
+        vHide = step(uGrid.x, aCell.x) + step(uGrid.y, aCell.y);
+        vec2 g = (aCell + 0.5) / uGrid;                       // 0..1 across the wall, y down
+        // the one flip: a travelling diagonal front, about a fifth of the screen wide, out from Lisbon's place on the
+        // field (left of centre); each tile turns once, smoothly, no overshoot. Behind Lisbon a second front runs back.
+        vec2 o = vec2(0.22, 0.6), asp = vec2(uRes.x / uRes.y, 1.0), dir = normalize(vec2(1.0, -0.6));
+        float dmax = max(max(abs(dot(-o * asp, dir)), abs(dot((vec2(1.0, 0.0) - o) * asp, dir))), max(abs(dot((vec2(0.0, 1.0) - o) * asp, dir)), abs(dot((vec2(1.0) - o) * asp, dir))));
+        float d1 = abs(dot((g - o) * asp, dir)) / dmax;
+        float s1 = -0.05 + d1 * 1.2 + aRnd * 0.03, k1 = ss((uT - s1) / 0.3);
+        // the settle (no second flip): the inner tiles press back a touch while their glaze turns into the wordmark,
+        // closing in from the edges; the last, in the centre, are done at the hit (1.95 s)
+        vec2 cq = (g - 0.5) * (uPort > 0.5 ? vec2(1.0, 1.25) : vec2(1.6, 1.0));
+        float d2 = 1.0 - clamp(max(abs(cq.x), abs(cq.y)) * 1.6 + length(cq) * 0.4, 0.0, 1.2) / 1.2;
+        float s2 = 1.2 + d2 * 0.5 + aRnd * 0.03;
+        // the outermost ring of tiles keeps its colours: a border round the panel
+        // (in portrait, two rows at the top and two at the bottom, so the wordmark keeps the full width)
+        float border = uPort > 0.5 ? step(aCell.y, 1.5) + step(uGrid.y - 2.5, aCell.y) : step(aCell.x, 0.5) + step(uGrid.x - 1.5, aCell.x) + step(aCell.y, 0.5) + step(uGrid.y - 1.5, aCell.y);
+        float k2 = border > 0.5 ? 0.0 : ss((uT - s2) / 0.22);
+        float ang = PI * k1;
+        float z = sin(PI * k1) * uTile * 0.35 - sin(PI * k2) * uTile * 0.12;
+        float sz = uTile - uGap;
+        vec3 p = vec3(position.xy * sz, 0.0);
+        p = vec3(p.x * cos(ang), p.y, -p.x * sin(ang) + z);
+        vec2 c = vec2((aCell.x + 0.5) * uTile - uRes.x * 0.5, uRes.y * 0.5 - (aCell.y + 0.5) * uTile);
+        p.xy += c;
+        vUv = uv; vAng = ang; vRnd = aRnd; vK2 = k2; vBorder = step(0.5, border);
+        vAcc = step(length(vec2((aCell.x + 0.5) * uTile, (aCell.y + 0.5) * uTile) - uAcc), uAccR);
+        vScr = vec2((aCell.x + 0.5) * uTile - position.x * sz, (aCell.y + 0.5) * uTile - position.y * sz) / uRes;   // where this point lands on screen once turned over (the back face, so x is mirrored)
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }`,
+    fragmentShader: `uniform float uT; uniform sampler2D uWM; uniform float uSheen; uniform vec2 uRes; uniform float uTile;
+      varying vec2 vUv; varying vec2 vScr; varying float vAng; varying float vRnd; varying float vHide; varying float vK2; varying float vBorder; varying float vAcc;
+      #define PI 3.14159265
+      ${MOTIF}
       void main(){
         if (vHide > 0.5) discard;
         vec2 p = vUv * 2.0 - 1.0; float w = 2.5 / uTile;
         float m = motif(p, w);
-        bool front = gl_FrontFacing;
-        float shade = 0.62 + 0.38 * abs(cos(vAng));
-        vec3 navy = vec3(0.055, 0.105, 0.16), teal = vec3(0.373, 0.816, 0.773), amber = vec3(1.0, 0.784, 0.341), ink = vec3(0.957, 0.945, 0.91);
+        float shade = 0.72 + 0.28 * abs(cos(vAng));   // one gentle dip while a tile is side-on, no flicker
+        vec3 teal = vec3(0.373, 0.816, 0.773), amber = vec3(1.0, 0.784, 0.341);
         vec3 c;
-        if (front && vAng < PI) {                // face one: navy, the motif in teal
-          c = navy + teal * m * 0.34 + vec3(0.02, 0.04, 0.05) * (1.0 - length(p) * 0.5);
-        } else if (!front) {                     // face two: amber or teal, the motif in navy with an ink star
-          vec3 b = vRnd < 0.58 ? amber : teal;
-          float st = aa(min(max(abs(p.x), abs(p.y)), (abs(p.x) + abs(p.y)) * 0.7071) - 0.30, w);
-          c = mix(b, vec3(0.043, 0.078, 0.125), m * 0.9);
-          c = mix(c, ink, st * 0.0);
-          c *= 0.92 + 0.12 * (1.0 - length(p) * 0.4);
-        } else {                                 // face three: its piece of the wordmark, the motif a whisper
-          vec3 wm = texture2D(uWM, vec2(vScr.x, 1.0 - vScr.y)).rgb;
-          c = wm + teal * m * 0.045 * (1.0 - smoothstep(0.0, 1.0, (uT - 2.2) * 2.0) * 0.6);
+        if (gl_FrontFacing) c = tealFace(p, m, 0.9);   // face one: the teal field, the motif in navy
+        else {                                    // face two: amber or deep navy, the motif inverted; the inner ones then settle into the wordmark
+          vec3 navyB = vec3(0.09, 0.17, 0.26);
+          vec3 col = vRnd < 0.42 ? mix(amber, vec3(0.043, 0.078, 0.125), m * 0.85) : mix(navyB, teal, m * 0.7);
+          col *= 0.92 + 0.12 * (1.0 - length(p) * 0.4);
+          // the end card: in the last second the border settles to teal at about 60 %, amber kept only on the few
+          // border tiles nearest the amber rule under ".news"
+          float k3 = smoothstep(2.0, 2.45, uT) * vBorder;
+          vec3 endB = vAcc > 0.5 ? mix(amber, vec3(0.043, 0.078, 0.125), m * 0.85) : tealFace(p, m, 0.6);
+          col = mix(col, endB, k3);
+          vec3 wm = texture2D(uWM, vec2(vScr.x, 1.0 - vScr.y)).rgb + teal * m * 0.045 * (1.0 - smoothstep(0.0, 1.0, (uT - 2.2) * 2.0) * 0.6);
+          c = mix(col, wm, vK2);
         }
         // the glaze: a soft highlight at the top left of each tile, and the sheen after the hit
-        c += vec3(1.0) * 0.05 * smoothstep(1.4, 0.0, length(p - vec2(-0.7, 0.7))) * (front && vAng > PI ? 0.3 : 1.0);
-        float sh = exp(-pow((vScr.x + vScr.y * 0.4 - uSheen) * 18.0, 2.0)); c += vec3(1.0, 0.9, 0.7) * sh * 0.11;
+        c += vec3(1.0) * 0.05 * smoothstep(1.4, 0.0, length(p - vec2(-0.7, 0.7))) * (1.0 - 0.7 * vK2);
+        float sh = exp(-pow((vScr.x + vScr.y * 0.4 - uSheen) * 18.0, 2.0)); c += vec3(1.0, 0.9, 0.7) * sh * 0.08;
         gl_FragColor = vec4(c * shade, 1.0);
       }` }));
   const tiles = new THREE.Mesh(geo, mat); tiles.frustumCulled = false; geo.instanceCount = MAXC * MAXR; scene.add(tiles);
@@ -153,18 +177,27 @@ export async function create({ canvas, THREE, reduced }) {
     U.uT.value = t; U.uGrid.value.set(cols, rows); U.uTile.value = tile; U.uRes.value.set(W, H); U.uPort.value = port ? 1 : 0;
     U.uGap.value = lerp(tile * 0.05, 0, ease(prog(t, T_GROUT[0], T_GROUT[1])));
     U.uSheen.value = lerp(-0.4, 1.8, prog(t, HIT + 0.05, HIT + 0.85));
+    { const bx = markBox(W, H), ax = bx.mx + bx.mW, ay = bx.my + bx.mS * 0.16; let dmin = 1e9;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const border = port ? r < 2 || r > rows - 3 : c === 0 || c === cols - 1 || r === 0 || r === rows - 1;
+        if (border) dmin = Math.min(dmin, Math.hypot((c + 0.5) * tile - ax, (r + 0.5) * tile - ay));
+      }
+      U.uAcc.value.set(ax, ay); U.uAccR.value = dmin + tile * 0.75; }
     // the camera: the wall exactly fills the frame at z=0, then a slow push after the hit
     const push = 1 - 0.035 * ease(prog(t, HIT, 3)), fov = 30;
     cam.fov = fov; cam.aspect = W / H; cam.position.set(0, 0, (H / 2) / Math.tan(fov * Math.PI / 360) * push); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
 
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.globalAlpha = 1;
     // the hit: a flash from the centre
-    const fl = t >= HIT ? Math.exp(-(t - HIT) / 0.14) : 0;
-    if (fl > 0.01) { const rg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.55); rg.addColorStop(0, `rgba(255,214,120,${0.26 * fl})`); rg.addColorStop(1, 'rgba(255,200,87,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
+    const fl = Math.exp(-Math.pow((t - HIT - 0.04) / 0.14, 2));   // one soft warm swell round the hit, no hard edge
+    if (fl > 0.01) { const rg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.55); rg.addColorStop(0, `rgba(255,214,120,${0.2 * fl})`); rg.addColorStop(1, 'rgba(255,200,87,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
     const b = markBox(W, H), lk = sstep(prog(t, T_LINE[0], T_LINE[1]));
     if (lk > 0) {
       const ps = 1 / push, ly = H / 2 + (b.my + b.mS * 0.62 - H / 2) * ps + (1 - lk) * 14 * u;
-      g.globalAlpha = lk; g.fillStyle = AMBER; const rw = b.mW * 0.16 * ps; g.fillRect(W / 2 - rw / 2, ly - b.mS * 0.36 * ps - 3 * u, rw, 3 * u);
+      // the amber rule sits under ".news", drawing in from the left of it
+      const rx0 = W / 2 + (b.mx + b.w1 + b.mS * 0.08 - W / 2) * ps, rx1 = W / 2 + (b.mx + b.mW - W / 2) * ps, ry = H / 2 + (b.my + b.mS * 0.16 - H / 2) * ps;
+      g.globalAlpha = 1; g.fillStyle = AMBER; g.fillRect(rx0, ry, (rx1 - rx0) * ease(lk), Math.max(3, 4 * u));
+      g.globalAlpha = lk;
       txt(g, LINE, W / 2, ly + b.mS * 0.1, Math.round(b.mS * 0.3 * ps), 400, INK, 'center', b.mS * 0.012); g.globalAlpha = 1;
     }
     // the label, small, on a dark chip so it reads over amber tiles too
