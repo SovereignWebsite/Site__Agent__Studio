@@ -77,7 +77,7 @@ const LAY = {
   // headline 14 px higher, for more air above the block (design.c); the picture 13 px to the left and the tablet's name
   // kept left of x 630, clear of the platform buttons; the floor caption and its source at 26 px, all above y 900
   P: { head: { cx: 360, base: 346, size: 62, lead: 72, maxW: 640 }, pic: { x: 100, y: 558, s: 1 },
-    side: { x: 24, capGap: 10, cap: 26, src: 26, tabRight: 630, size: 30 },
+    side: { x: 24, capGap: 10, cap: 26, fig: 32, figLead: 1.3, split: true, src: 26, tabRight: 630, size: 30 },   // the figure a step larger, on its own line with the source beside it, to read at feed size and stay left of x 630 (audience panel)
     label: { cx: 360, top: 40, size: 26, lead: 30, maxW: 680, lines: [LABEL.join(' · ')] } },
 };
 
@@ -230,10 +230,11 @@ void main() {
     g.font = `400 ${S.cap}px ${FONT}`; const hw = g.measureText(FIGURE_HEAD + ' ').width;
     g.fillStyle = 'rgba(244,241,232,0.85)'; g.fillText(FIGURE_HEAD + ' ', S.x, gy);
     // split after the colon where one line would run on past the block, under the tablet
-    const split = S.split, fx = split ? S.x : S.x + hw, fy = split ? gy + S.cap * 1.2 : gy;
-    g.font = `700 ${S.cap}px ${FONT}`; const fw = g.measureText(FIGURE).width; g.fillText(FIGURE, fx, fy);
+    const split = S.split, fx = split ? S.x : S.x + hw, fy = split ? gy + S.cap * (S.figLead || 1.2) : gy, ff = S.fig || S.cap;
+    // a larger figure keeps the head's baseline
+    g.font = `700 ${ff}px ${FONT}`; const fw = g.measureText(FIGURE).width; g.fillText(FIGURE, fx, fy - (ff - S.cap) * 0.97);
     // the source: under the caption, or (split) beside the figure on its line, smaller
-    const sx = split ? fx + fw + 14 : S.x, sy = split ? fy + 3 : fy + S.cap * 1.3;
+    const sx = split ? fx + fw + 14 : S.x, sy = split ? fy + (S.src ? 0 : 3) : fy + S.cap * 1.3;
     const sfs = S.src || 20; g.font = `400 ${sfs}px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.fillText(FIGURE_SRC, sx, sy); const sw = g.measureText(FIGURE_SRC).width;
     g.restore();
     boxes.caption = { x0: S.x, x1: Math.max(S.x + hw, sx + sw), top: gy, bottom: Math.max(fy + S.cap, sy + sfs) };

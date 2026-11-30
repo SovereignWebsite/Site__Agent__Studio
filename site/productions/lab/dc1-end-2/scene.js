@@ -78,7 +78,7 @@ const LAY = {
   L: { label: { y: 16, size: 24 }, ask: { cx: 640, base: 96, size: 50, lead: 58, maxW: 900 }, pic: { x: 352, y: 270, s: 1 },   // v0.2: 40 px more air between the question and the block
     card: { top: 130, line: 43 } },
   P: { label: { y: 18, size: 26 }, ask: { cx: 360, base: 330, size: 62, lead: 72, maxW: 640 }, pic: { x: 113, y: 558, s: 1 },
-    card: { top: 347, line: 43, small: 26 } },   // v0.4: the card's small lines at 26 px in portrait
+    card: { top: 347, line: 43, small: 26, studio: 28 } },   // v0.4: the card's small lines at 26 px in portrait; the studio line at 28 (design.c)
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -235,8 +235,8 @@ void main() {
     // the rest of the house end card, as dc-end, each part fading in its turn, then held still
     const r = clamp((t - T.rest) / 0.3, 0, 1);
     if (r > 0) {
-      let y = C.top + C.line + C.line * 1.2 + 80 + 27;
-      g.globalAlpha = smooth(r * 3); g.font = `400 27px ${FONT}`; g.fillStyle = '#ffffff'; g.fillText(STUDIO, w / 2, y);
+      const st = C.studio || 27; let y = C.top + C.line + C.line * 1.2 + 80 + st;
+      g.globalAlpha = smooth(r * 3); g.font = `400 ${st}px ${FONT}`; g.fillStyle = '#ffffff'; g.fillText(STUDIO, w / 2, y);
       const sz = C.small || 24; y += 43 + sz; g.font = `400 ${sz}px ${FONT}`; g.fillStyle = 'rgba(255,255,255,0.75)'; g.globalAlpha = smooth(r * 3 - 0.8);
       for (const s of SOURCE) { g.fillText(s, w / 2, y); y += sz * 1.3; }
       y += 11 - sz * 0.3; g.globalAlpha = smooth(r * 3 - 1.4); g.fillText(DISCLOSE, w / 2, y);

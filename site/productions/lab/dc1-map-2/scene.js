@@ -50,13 +50,14 @@ const LAY = {
     scot: { dx: 10, dy: -24, size: 28, name: 34, lines: ['decisions paused until guidance', '(vote, 16 Sep 2026)'] },
     dub: { dx: -14, dy: -60, size: 28, lines: ['Dublin: limits on new', 'data-centre grid', 'connections', '(2022 to 2025)'] },
     quote: { x: 732, y: 318, size: 36, maxW: 500, who: 28 } },
-  // portrait (v0.4): the top 120 px for the label line only, the sources under it; the whole map a little smaller so
-  // Dublin's line and the quote sit under it, above the words band (y 900 on) and left of x 630 (platform buttons)
-  P: { W: 720, H: 1280, a: [360, 455], top: 215, shade: 250, cams: { full: [-2.6, 55.3, 40], scot: [-2.35, 56.75, 92], dub: [-3.75, 53.25, 104] },
-    label: { y: 20, size: 26 }, source: { y: 128, size: 26, min: 26, maxW: 672 },
-    scot: { dx: 10, dy: -26, size: 28, name: 34, lines: ['decisions paused', 'until guidance', '(vote, 16 Sep 2026)'] },
-    dub: { fixed: [36, 712], size: 28, lines: ['Dublin: limits on new data-centre', 'grid connections (2022 to 2025)'] },
-    quote: { x: 36, y: 766, size: 28, maxW: 594, who: 26 } },
+  // portrait (v0.4): the label line, the sources, then Scotland's words in a band above the map and Dublin's in a band
+  // under it, each with a short leader to its mark (creative director: the narrow frame had pushed them onto the land);
+  // the whole map smaller between them; the quote under Dublin, 40 px clear of the words band (y 880 on), left of x 630
+  P: { W: 720, H: 1280, a: [360, 456], shade: [252, 264], low: [648], cams: { full: [-2.6, 55.3, 35], scot: [-2.35, 56.75, 92], dub: [-3.75, 53.25, 104] },
+    label: { y: 20, size: 26 }, source: { y: 54, size: 28, min: 28, maxW: 672 },
+    scot: { fixed: [36, 164], size: 30, name: 36, lines: ['decisions paused until guidance', '(vote, 16 Sep 2026)'] },
+    dub: { fixed: [36, 676], size: 30, lines: ['Dublin: limits on new data-centre', 'grid connections (2022 to 2025)'] },
+    quote: { x: 36, y: 728, size: 28, maxW: 594, who: 26 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -253,17 +254,26 @@ void main() {
     // --- type ---
     // a quiet navy band under the top lines (and the landscape source line), so the moving map never runs under words
     const band = (y0, y1, up) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(up ? 1 : 0, 'rgba(11,20,32,0.95)'); gr.addColorStop(up ? 0.3 : 0.7, 'rgba(11,20,32,0.88)'); gr.addColorStop(up ? 0 : 1, 'rgba(11,20,32,0)'); g.fillStyle = gr; g.fillRect(0, y0, w, y1 - y0); };
-    if (h > w) band(0, L.shade || 150, false); else { band(0, 78, false); band(632, h, true); }
+    if (h > w) { // portrait: navy over the two bands of words, deeper while the camera is in close so the land never runs under them
+      // (the lower one only while the camera is in: in the whole view no land reaches below the map)
+      const zk = smooth((s - L.cams.full[2]) / 25), nv = (o) => `rgba(11,20,32,${o.toFixed(3)})`;
+      const fade = (y0, y1, o0, o1) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, nv(o0)); gr.addColorStop(1, nv(o1)); g.fillStyle = gr; g.fillRect(0, y0, w, y1 - y0); };
+      const ty = lerp(L.shade[0], L.shade[1], zk); g.fillStyle = nv(0.94); g.fillRect(0, 0, w, ty); fade(ty, ty + lerp(10, 64, zk), 0.94, 0);
+      if (zk > 0) { const o = 0.94 * zk, by = L.low[0]; fade(by - 64, by, 0, o); g.fillStyle = nv(o); g.fillRect(0, by, w, 880 - by); fade(880, 920, o, 0); }
+    } else { band(0, 78, false); band(632, h, true); }
     g.textBaseline = 'alphabetic';
     // the label line, as the cover, top
     g.font = `400 ${L.label.size}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = ink(0.7); g.fillText(LABEL, w / 2, L.label.y + L.label.size * 0.8);
     // Scotland: the name and its line, beside the coast, following the camera
     { const S = L.scot, [nx, ny] = px(SCOT_NOTE), away = smooth((t - 4.9) / 0.35) * (1 - smooth((t - 6.6) / 0.45)), a = smooth((t - 2.75) / 0.5) * (1 - away),
-      y = Math.max(ny + S.dy, (L.top || L.label.y + L.label.size + 18) + S.name);   // never above the label line, inside the frame (creative director, v0.2)
+      y = S.fixed ? S.fixed[1] : Math.max(ny + S.dy, (L.top || L.label.y + L.label.size + 18) + S.name);   // never above the label line, inside the frame (creative director, v0.2)
       const full = 0.92 + 0.08 * smooth((t - 7.1) / 0.4);   // the lines settle to full ink with the name (v0.2)
-      g.font = `400 ${S.size}px ${FONT}`; const nw = Math.max(...S.lines.map((l) => g.measureText(l).width)), x = Math.min(nx + S.dx, w - 20 - nw);
+      g.font = `400 ${S.size}px ${FONT}`; const nw = Math.max(...S.lines.map((l) => g.measureText(l).width)), x = S.fixed ? S.fixed[0] : Math.min(nx + S.dx, w - 20 - nw);
       g.textAlign = 'left'; g.font = `700 ${S.name}px ${FONT}`; text(SCOT, x, y, a, 10);
       g.font = `400 ${S.size}px ${FONT}`; const ls = S.lines; ls.forEach((ln, i) => text(ln, x, y + S.size * 1.25 * (i + 1) + 4, smooth((t - 2.95 - 0.08 * i) / 0.5) * full * (1 - away), 10));
+      if (S.fixed) { // portrait: a short leader from under the words down to the top of the pause mark
+        const [qx, qy] = px(PAUSE), lx = clamp(qx, x + 20, x + nw - 20), y0 = y + S.size * 1.25 * ls.length + 14, y1 = qy - 21 * k - 8, al = a * smooth((t - 3.1) / 0.5);
+        if (al > 0 && y1 > y0) { g.strokeStyle = ink(0.45 * al); g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, y0); g.lineTo(lerp(lx, qx, al), lerp(y0, y1, al)); g.stroke(); } }
       boxes.scot = { x0: x, y0: y - S.name, x1: x + Math.max(...ls.map((l) => g.measureText(l).width)), y1: y + S.size * 1.25 * ls.length + 8 }; }
     // Dublin: its one line, beside it (landscape, right-aligned to the west of Ireland) or under the map (portrait), with a leader
     { const D = L.dub, a = smooth((t - 6.1) / 0.5); g.font = `400 ${D.size}px ${FONT}`;
@@ -277,7 +287,7 @@ void main() {
         } else text(ln, x, y + i * lh, ai * 0.92, 8); });
       const wmax = Math.max(...ls.map((l) => g.measureText(l).width)) + 10;
       // the leader from the text to the Dublin mark
-      if (a > 0) { const lx = D.fixed ? x + 30 : x + 8, lyy = D.fixed ? y - D.size - 4 : y - D.size * 0.35;
+      if (a > 0) { const lx = D.fixed ? clamp(dx, x + 20, x + wmax - 30) : x + 8, lyy = D.fixed ? y - D.size - 4 : y - D.size * 0.35;
         g.strokeStyle = ink(0.45 * a); g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, lyy); g.lineTo(lerp(lx, dx - (D.fixed ? 0 : 12), a), lerp(lyy, dy + (D.fixed ? 12 : 0), a)); g.stroke(); }
       boxes.dub = D.fixed ? { x0: x, y0: y - D.size, x1: x + wmax, y1: y + lh * (ls.length - 1) + 8 } : { x0: x - wmax, y0: y - D.size, x1: x, y1: y + lh * (ls.length - 1) + 8 }; }
     // the quote, in from 6.8 s, and his name

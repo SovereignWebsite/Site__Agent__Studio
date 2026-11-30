@@ -58,7 +58,7 @@ const LAY = {
     track: { x0: 50, unit: 13, lanes: [290, 470, 650], bar: 90, lab: 44, cap: { y: 790, size: 26, maxW: 640 } },
     // v0.4: the quote and the closing line below the top 120 px (the label line's); the map a touch smaller and lower to make room
     cam: { lon: 12.5, lat: 53.0, ax: 360, ay: 620, s: 15.6, grow: 0.05 },
-    quote: { x: 40, y: 132, size: 34, who: 32, maxW: 640 }, line: { size: 40 }, tag: { x: 40, y: 860, size: 26 } },
+    quote: { x: 40, y: 132, size: 34, who: 32, maxW: 640 }, line: { size: 40 }, tag: { x: 40, y: 524, size: 28 } },   // the tag in the open sea between Iceland and Ireland, touching no light (audience panel, v0.4)
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
