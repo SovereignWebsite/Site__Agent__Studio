@@ -286,3 +286,7 @@ BEAT 6                                       BEAT 8
 - Beat 5: coastlines only, from real boundary data, no borders; pause mark (two bars) over Scotland, a simple barrier at Dublin, in ink, never coral; source line at 24 px.
 - Beat 6: say what each percentage is of, on screen; bars from zero in a true 3 to 1 ratio; lights as generic dots on a coastline map, not on real cities.
 - Beat 7: identical code cards side by side slide into one teal shared card, with a real count ("N copies → 1 shared"; the number to be chosen from a real case or shown as an illustration, labelled so). Teal only.
+
+## 8. Cover, after the first round (30 Nov)
+- design.c and the creative director: much bigger scale contrast. The block fills from just under the headline to the floor and is very wide, cut on the left by the 4:5 and square crops ("too big to fit"), never behind the type and never cut at the top. The tablet is about a sixth of the block's height.
+- Audience panel (reviews/film1-cover-panel.md; target viewers 3 of 4 tap): make the picture state the answer. Labels "bigger data centres" and "the computers we already have"; one sourced figure on the block ("≈ 415 TWh a year, IEA, 2024", as reported); headline one step smaller for the 4:5 margins. Kept A1 over "Does this need a model at all?" ("model" is jargon for this audience; "this" has no referent).
