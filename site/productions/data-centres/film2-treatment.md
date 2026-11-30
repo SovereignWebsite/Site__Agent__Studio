@@ -1,13 +1,13 @@
 # Film 2 treatment: "We don't need these big data centres" (for Gen Z)
 
-By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1. For notes from the story editor (journalist@newsroom), design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Facts: fact-check.md (checked by the story editor). Look: design.md.
+By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v2 (v1 plus the story editor's and the creative director's notes, section 5). For notes from the story editor (journalist@newsroom), design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Facts: fact-check.md (checked by the story editor). Look: design.md.
 
 ## 1. The line and the shape
 - **The point:** we don't need giant data centres; explore with AI, then run what works as plain code on the computers we already have, and share it so nobody builds it twice.
 - **Audience:** Gen Z, starting work or study, worried about jobs and the planet; sceptical of AI hype and of being lectured. Not for: data-centre engineers looking for a technical debate.
 - **Format:** vertical first (Instagram, Shorts), about 60 s, at most 75. Safe area on (scale 0.82, words at 76% of the height). Player 2.
 - **The young viewer whose words started this is never named, shown or quoted on screen.** Her concerns shape the order (data centres first, jobs second, shorter).
-- **Where AI is used, said plainly:** a label in every frame, "Voice made by AI · drawn by code", and the last line of the script.
+- **Where AI is used, said plainly:** a label in every frame, "Drawn by code · voice made by AI · sources on the page" (as not-an-ai-video), and the last line of the script.
 
 | # | Beat | Seconds |
 |---|---|---|
@@ -26,7 +26,7 @@ By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1. For
 BEAT 0 · Cover and hook · 5 s
 
 ON SCREEN (complete at t = 0, held 0.5 s, the cover)
-    One site. Every home in Scotland.        ("One" in amber)
+    One data-centre campus. Every home in Scotland.   ("One" in amber)
     A planned 1 GW campus, flat out.        (32 px or more)
     Electricity, not heat.
 
@@ -48,7 +48,7 @@ BEAT 1 · The number · 8 s
 
 VOICE
     One gigawatt. Flat out, that's the electricity of about
-    two and a half million homes. Scotland has two and a half million.
+    two and a half million homes. Scotland has just over two and a half million.
 
 PICTURE
     Rewind to all 257 houses lit amber ("each house = 10,000 homes").
@@ -92,7 +92,7 @@ BEAT 3 · The turn · 10 s
 
 VOICE
     But the expensive part isn't trying things with AI.
-    It's running AI forever, for jobs plain code could do.
+    It's running AI on every use, for tasks plain code could do.
     So use AI to explore. Then turn what works into code
     that runs on the laptops and phones we already have.
 
@@ -106,14 +106,16 @@ ON SCREEN
     explore with AI → turn it into code → run it on what we have
 
 SOURCES
-    Dinis Cruz's brief (his argument). No figure is claimed.
+    Dinis Cruz's brief (his argument). No figure is claimed. On the page:
+    newsroom article "We use LLMs to write software, not to be software"
+    (29 Nov 2026), the same argument.
 ```
 
 ```
 BEAT 4 · Our proof · 7 s
 
 VOICE
-    That's how this film was made. AI wrote the code once.
+    That's how this film was made. AI wrote the code and the words, once.
     A tablet drew every frame.
 
 PICTURE
@@ -152,10 +154,10 @@ SOURCES
 BEAT 6 · Jobs · 12 s
 
 VOICE
-    And the jobs? AI can now do a lot of entry-level design work.
-    That's real, and we won't pretend it isn't.
-    What it can't do is decide what's good, or sign its name to it.
-    In our studio, people choose and sign off every film.
+    And the jobs? AI can now do some of the work junior designers
+    used to do. That's real, and we won't pretend it isn't.
+    What it can't do is answer for the work.
+    In our studio, a person chooses and signs off every film.
 
 PICTURE
     One lit house from the field, close up. Inside it, a row of
@@ -163,11 +165,11 @@ PICTURE
     style tick mark (no hand, no person) settles on it: "signed".
 
 ON SCREEN
-    AI makes options. People decide.
+    AI makes options. A person answers for it.
 
 SOURCES
-    "a lot of entry-level design work": an honest framing, not a figure;
-    the story editor to confirm or soften. The studio's sign-off rule:
+    "some of the work junior designers used to do": honest framing, no
+    figure (story editor's wording). The studio's sign-off rule:
     Dinis Cruz signs the exact version of every film (CLAUDE.md;
     how-to-brief-a-film.md, the rounds). No promise of jobs.
 ```
@@ -176,8 +178,10 @@ SOURCES
 BEAT 7 · End · 6 s
 
 VOICE
-    We don't need these big data centres.
-    We need to use what we already have.
+    [CHOICE FOR DINIS]
+    (a) We don't need these big data centres.
+    (b) We don't need to build these for jobs our phones can already do.
+    then: We need to use what we already have.
     Voice made by AI. Sources on the page.
 
 PICTURE
@@ -185,11 +189,15 @@ PICTURE
     is gone; a few small teal device lights sit among the houses.
 
 ON SCREEN
-    We don't need these big data centres.
-    Sovereign Web Studio · sources on the page
+    the closing line, (a) or (b)
+    then the house end card (end-card-template.md), name slot empty
+    until Dinis answers on the studio name
 
 SOURCES
-    Closing line: the brief's hook, our wording.
+    (a) is the brief's hook in our words (the young viewer's title idea,
+    unattributed: within the rule, c.productions). The story editor warns
+    it is sweeping (training large models does need big sites) and offers
+    (b). Dinis decides.
 ```
 
 ## 3. Storyboard (vertical, text pictures)
@@ -217,13 +225,22 @@ BEAT 4                    BEAT 6                    BEAT 7
 |   line 3  /__\     |    |        signed      |    | ⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂⌂  |
 |                    |    |                    |    | (all lit, no block)|
 |--------------------|    |--------------------|    |--------------------|
-| Written by AI.     |    | AI makes options.  |    | We don't need these|
-| Drawn by code.     |    | People decide.     |    | big data centres.  |
+| AI wrote code and  |    | AI makes options.  |    | We don't need these|
+| words. Code drew it|    | A person answers.  |    | big data centres.  |
 +--------------------+    +--------------------+    +--------------------+
 ```
 
-## 4. Questions for the cell
-1. Story editor: beat 3 ("running AI forever, for jobs plain code could do") and beat 6 ("a lot of entry-level design work"): keep, soften or source?
-2. Creative director and design.c: the cover headline changed from B1's "One building." to "One site." for accuracy (eight buildings). Does it still work?
-3. Audience panel: frame 0 as a still in a grid, once design.c's frame is built.
-4. c.productions: the closing line repeats the young viewer's suggested title idea in our words, without quoting her. Is that within the rule?
+## 4. Open
+1. Dinis: the closing line, (a) or (b) (beat 7).
+2. Dinis (via c.productions): the studio name on the end card.
+3. Audience panel: frame 0 as a still in a grid, after design.c's 120 px and crop test.
+4. Beat 5: the film's code must be public on the day it is posted, with the link on the page.
+
+## 5. What changed from v1, and why
+- Cover headline: "One data-centre campus. Every home in Scotland." (7 words). The creative director: "One site." loses the subject; the story editor: it is a campus, not one data centre. This says what it is and stays true.
+- Beat 1: "just over two and a half million" (story editor: 2.57 million is not rounded down).
+- Beat 3: "on every use" not "forever" (story editor: hyperbole); "tasks" not "jobs" (creative director: this audience hears "jobs" as people's work).
+- Beat 4: "AI wrote the code and the words, once" (story editor: match the not-an-ai-video fix).
+- Beat 6: "some of the work junior designers used to do"; "answer for the work"; "a person chooses and signs off" (story editor: no unsourced quantity, accountability is checkable; creative director: one person signs).
+- Beat 7: a choice for Dinis between the brief's line and the story editor's narrower one; the house end card with the name slot empty.
+- Label: the not-an-ai-video wording, so the films read as one studio.
