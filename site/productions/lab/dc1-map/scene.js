@@ -256,7 +256,8 @@ void main() {
     // the label line, as the cover, top
     g.font = `400 ${L.label.size}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = ink(0.7); g.fillText(LABEL, w / 2, L.label.y + L.label.size * 0.8);
     // Scotland: the name and its line, beside the coast, following the camera
-    { const S = L.scot, [nx, ny] = px(SCOT_NOTE), away = smooth((t - 4.9) / 0.35) * (1 - smooth((t - 6.6) / 0.45)), a = smooth((t - 2.75) / 0.5) * (1 - away), y = ny + S.dy;
+    { const S = L.scot, [nx, ny] = px(SCOT_NOTE), away = smooth((t - 4.9) / 0.35) * (1 - smooth((t - 6.6) / 0.45)), a = smooth((t - 2.75) / 0.5) * (1 - away),
+      y = Math.max(ny + S.dy, L.label.y + L.label.size + 18 + S.name);   // never above the label line, inside the frame (creative director, v0.2)
       const full = 0.92 + 0.08 * smooth((t - 7.1) / 0.4);   // the lines settle to full ink with the name (v0.2)
       g.font = `400 ${S.size}px ${FONT}`; const nw = Math.max(...S.lines.map((l) => g.measureText(l).width)), x = Math.min(nx + S.dx, w - 20 - nw);
       g.textAlign = 'left'; g.font = `700 ${S.name}px ${FONT}`; text(SCOT, x, y, a, 10);
