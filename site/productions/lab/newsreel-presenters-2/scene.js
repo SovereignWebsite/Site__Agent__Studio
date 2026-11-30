@@ -45,9 +45,9 @@ const SAY = [
 // The six panels, in reading order. base: the library character; id: this variant's own copy; bg: the panel's backdrop;
 // suit: Duarte's jacket colour, if changed; shell, motes, light: Tejo's glow shell, particles ('fine' or none), projector light.
 const PANELS = [
-  { base: 'anchor', id: 'anchor-light', name: 'Duarte', style: 'light studio', bg: '#c9ced6' },
+  { base: 'anchor', id: 'anchor-light', name: 'Duarte', style: 'light studio', bg: '#c9ced6', deskEdge: true },
   { base: 'anchor', id: 'anchor-steel', name: 'Duarte', style: 'steel-blue backdrop', bg: '#4f7391' },
-  { base: 'anchor', id: 'anchor-grey', name: 'Duarte', style: 'navy backdrop, grey suit', bg: '#16304a', suit: '#5b6270', trousers: '#4a505c' },
+  { base: 'anchor', id: 'anchor-grey', name: 'Duarte', style: 'navy backdrop, grey suit', bg: '#16304a', suit: '#6b7383', trousers: '#5a6270' },
   { base: 'holo', id: 'holo-fine', name: 'Tejo', style: 'no shell, fine particles', bg: '#081226', shell: false, motes: 'fine', light: true },
   { base: 'holo', id: 'holo-plain', name: 'Tejo', style: 'no shell, no floor glow', bg: '#081226', shell: false, motes: 'fine', light: false },
   { base: 'holo', id: 'holo-clear', name: 'Tejo', style: 'no shell, no particles', bg: '#081226', shell: false, motes: false, light: true },
@@ -133,10 +133,22 @@ export async function create({ canvas, reduced }) {
 
   // Tejo's variants: hide the glow shell (the additive copy of the body, pushed out along its normals); make the motes
   // fine sparks or remove them; switch off the projector's cone and its floor ring. The library is not changed.
+  // design.c, round 2: the translucent half of "scuba gear" is see-through skin, so the body is near-solid (nothing behind
+  // shows through the torso) and the scanlines are thinner and quieter; the hologram feel stays in the edge glow and the cone.
+  const SOLID = new Map(), solid = (m) => {
+    if (!SOLID.has(m)) {
+      const fs = m.fragmentShader.replace('float scan = 0.72 + 0.28 * step(0.45, fract(vW.y * 46.0 - uTime * 0.9));', 'float scan = 0.92 + 0.08 * step(0.7, fract(vW.y * 46.0 - uTime * 0.9));')
+        .replace('a = (0.42 + 0.58 * f) * scan * flick;', 'a = (0.9 + 0.1 * f) * scan * flick;');
+      if (fs === m.fragmentShader) throw new Error('hologram shader changed: update newsreel-presenters-2');
+      SOLID.set(m, new T3.ShaderMaterial({ vertexShader: m.vertexShader, fragmentShader: fs, vertexColors: true, transparent: true, side: m.side, uniforms: m.uniforms }));   // the same uniforms, so time and effects still drive it
+    }
+    return SOLID.get(m);
+  };
   PANELS.forEach((pn) => {
     if (pn.base !== 'holo') return; const c = stage.byId[pn.id];
     c.object.traverse((o) => {
       const u = o.material && o.material.uniforms;
+      if (o.isMesh && u && u.uShell && u.uShell.value === 0 && o.material.fragmentShader) o.material = solid(o.material);
       if (pn.shell === false && o.isMesh && u && u.uShell && u.uShell.value > 0) o.visible = false;
       if (o.isPoints && u && u.uSize) {
         if (!pn.motes) o.visible = false;
@@ -149,8 +161,11 @@ export async function create({ canvas, reduced }) {
   // a mini desk in front of each: navy body, an amber lip, a pale top
   const DH = 1.12, deskGeo = keep(new T3.BoxGeometry(1.5, DH, 0.24)), topGeo = keep(new T3.BoxGeometry(1.58, 0.03, 0.3)), lipGeo = keep(new T3.BoxGeometry(1.58, 0.035, 0.02));
   const deskMat = keep(new T3.MeshStandardMaterial({ color: '#16304a', roughness: 0.6 })), topMat = keep(new T3.MeshStandardMaterial({ color: '#d9dde2', roughness: 0.4 })), lipMat = keep(new T3.MeshBasicMaterial({ color: AMBER }));
-  specs.forEach((s) => {
+  const edgeMat = keep(new T3.MeshBasicMaterial({ color: '#16304a' }));
+  specs.forEach((s, i) => {
     const x = s.slot[0], z = s.slot[1] + 0.48;   // its back clears the open palms
+    // on the light backdrop, a navy line along the desk top's back edge, so the pale top keeps its edge (design.c)
+    if (PANELS[i].deskEdge) { const e = new T3.Mesh(lipGeo, edgeMat); e.position.set(x, DH + 0.032, z - 0.15); scene.add(e); }
     const d = new T3.Mesh(deskGeo, deskMat); d.position.set(x, DH / 2, z); scene.add(d);
     const tp = new T3.Mesh(topGeo, topMat); tp.position.set(x, DH + 0.015, z); scene.add(tp);
     const lp = new T3.Mesh(lipGeo, lipMat); lp.position.set(x, DH - 0.06, z + 0.13); scene.add(lp);
