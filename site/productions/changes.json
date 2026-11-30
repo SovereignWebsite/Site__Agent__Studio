@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c2ecc60",
+   "date_utc": "2026-11-30 22:40",
+   "what": "not-an-ai-video: the summary says the film's own claim, 'Not one frame of it is an AI image' (the old line overclaimed); pages rebuilt, v0.5's manifest unchanged",
+   "detail": ""
+  },
+  {
+   "commit": "ea4bdfd",
+   "date_utc": "2026-11-30 22:39",
+   "what": "pipeline: the stale not-an-ai-video brief entry leaves 'Briefed, not yet built'",
+   "detail": "The film is posted and on the board; its old brief title was the overclaim the creative director corrected."
+  },
+  {
    "commit": "03cd5e2",
    "date_utc": "2026-11-30 22:34",
    "what": "published: ledger refreshed (a431680); recording share ids are withheld from the public copy",
@@ -349,18 +361,6 @@
    "commit": "5948e63",
    "date_utc": "2026-11-30 19:34",
    "what": "lab: film 2 scenes as new -2 ids for a native landscape cut (dc-cover-2 with a 16:9 layout; text texture rebuilt on resize, so nothing stretches; proof, town, jobs, number re-set clear of the captions). Originals untouched: film 2 v0.3 is recorded",
-   "detail": ""
-  },
-  {
-   "commit": "2c0cda2",
-   "date_utc": "2026-11-30 19:34",
-   "what": "data-centres/film1 posting copy: the story editor's fix ('a device drew every frame') and the article link on LinkedIn; signed off",
-   "detail": ""
-  },
-  {
-   "commit": "0e4d16f",
-   "date_utc": "2026-11-30 19:33",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
    "detail": ""
   }
  ]
