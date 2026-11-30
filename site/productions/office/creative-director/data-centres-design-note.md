@@ -30,3 +30,6 @@ The top label is cut by the 4:5 crop; that is acceptable, since the platform dis
 
 ## Film 2 frame 0, round 6 (b901dfe)
 **Passes.** True, readable at 120 px, everything that matters inside the square, the legend explains both the outlines and the three lit houses, the subject is named. One optional touch: in the square crop the headline sits right against the top edge; there is room below the qualifier, so move the whole group down about 20 px.
+
+## Film 2 frame 0, round 7 (e59ddb7)
+**Passes.** Now an honest comparison: the whole field lit, "≈", the small campus with its own glow. The small block against the wide amber field is the point and reads at 120 px. Headline clear of the top edge in the square; everything that matters inside the crops. Ready for Dinis from my side, with the panel's verdict.
