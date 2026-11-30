@@ -7,7 +7,7 @@ const CLOSING = 'We don’t need to build these for jobs our phones can already 
 // the cover, while the closing line is read; 3 to 3.7 s it fades away and its place stays empty and quiet. From 1.3 s
 // small teal lights (the devices we already have) wake one by one among the houses. 3.15 s: "We need to use what we
 // already have."; the teal lights and the windows breathe together. 5 to 5.5 s: the field fades out, the line settles
-// into the house end card (end-card-template.md, corrected 30 Nov) on clean brand navy, with "Sovereign Web Studio",
+// into the house end card (end-card-template.md, corrected 30 Nov) on clean brand navy, with "A Sovereign Web Studio film",
 // the source line and "Voice made by AI"; held still from 5.5 s to 8.5 s. In portrait nothing that matters sits in
 // y 880 to 1100 before the card (the captions' band).
 // render(t) is a pure function of t; nothing random. WebGL through the THREE passed in: one full-frame shader draws the
@@ -52,7 +52,7 @@ const NAVY0 = '#0b1420', NAVY1 = '#12263a', BRAND = '#0f1e3d', INK = '#f4f1e8', 
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const LABEL = 'Drawn by code · voice made by AI · sources on the page';
 const LINE2 = [[['We need to use what we', INK]], [['already', AMBER], [' have.', INK]]];      // "already" the accent, as the cover's "One"
-const STUDIO = 'Sovereign Web Studio';
+const STUDIO = 'A Sovereign Web Studio film';
 const SOURCE = ['Sources: studio.agents.sovereignweb.site/', 'productions/data-centres'];
 const DISCLOSE = 'Voice made by AI';
 

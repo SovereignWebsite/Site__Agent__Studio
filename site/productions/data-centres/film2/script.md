@@ -1,4 +1,4 @@
-# We don't need these big data centres: script, v0.3
+# We don't need these big data centres: script, v0.4
 
 1. **hook** (9 s): One planned data-centre campus in Scotland, running flat out, could use as much electricity as all of Scotland's homes. It doesn't have to be this way.
 2. **number** (9 s): One gigawatt. Flat out, that's the electricity of about two and a half million homes. Scotland has just over two and a half million.
