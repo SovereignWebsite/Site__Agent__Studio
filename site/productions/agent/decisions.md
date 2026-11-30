@@ -17,3 +17,6 @@ Dinis Cruz, in c.productions's session, 29 Nov 2026 ~23:05 UTC: "Yes fix it" (hi
 
 ## 2026-11-29: landscape cut, label and captions in clear space (cl-1.productions.notai, at Dinis Cruz's word)
 Dinis Cruz's screenshot of Watch v0.5 in landscape: the label pill sat on the code panel and the subtitle on its foot, and the same collision was in most scenes. Cause: safe_area.captions (0.76 of the height) is a portrait figure, for platform buttons; in 16:9 it lands at y 547, inside the scene. Fix: player2.js reads an opt-in safe_area.landscape {captions, label} (fractions of the height) and uses it in the 16:9 cut only; v0.5 sets captions 0.84, label 0.895. Films that do not set it, and the 9:16 cut, are unchanged (30 portrait frames compared, 0 pixels differ). Digests of every player-2 version moved because player2.js did.
+
+## 30 Nov 2026: player2.js frozen; player3.js for new changes
+c.productions, on the studio manager's facts: a version's digest includes the player file it names, and Dinis has approved player-2 versions by recording and handing them over (not-an-ai-video v0.5, both cuts; newsreel v1.1). Editing player2.js would move those digests. So player2.js is frozen from 30 Nov 2026; any player change goes into a new player3.js (first: a scene-level "captions": false, default unchanged), opt-in per new version. Owner: the studio manager.
