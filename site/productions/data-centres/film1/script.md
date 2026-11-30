@@ -1,4 +1,4 @@
-# Data centres are the wrong conversation: script, v0.3
+# Data centres are the wrong conversation: script, v0.4
 
 1. **hook** (6 s): Every time we talk about AI and data centres, it's a sign we're having the wrong conversation.
 2. **assumption** (13 s): The race assumes AI's answer is more power. Data centres used about 415 terawatt-hours in 2024, about one and a half per cent of the world's electricity, and could reach about 945 by 2030, the IEA estimates.

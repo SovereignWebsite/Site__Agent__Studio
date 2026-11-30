@@ -29,13 +29,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "From Dinis Cruz's note on v0.2 (30 Nov, via c.productions): the voice now lands the punchline, 'Open source means it's built once, and used everywhere.' Only that line re-voiced; pictures and other words as v0.2."
+  },
+  {
+   "version": "v0.4",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "The native portrait cut (720 by 1280) of v0.3 for Instagram Reels and YouTube Shorts, at Dinis Cruz's request (30 Nov). Same words, voice and timings as v0.3 (recorded); scenes as new -2 ids; end card 'A Sovereign Web Studio film'."
   }
  ],
  "rules": "Every number and claim cited on the page; IEA figures as reported. Never mocks people who build or work in data centres. No people, faces or logos. Dinis Cruz's words only as on-screen text with his name; the AI voice never speaks as him. One AI voice, labelled. About 92 s, at most 2 min. Nothing is published before Dinis Cruz signs the exact version; he records it.",
  "storyboard": "film1-treatment.md, sections 2 and 3",
- "format": "Horizontal, 1280 by 720.",
+ "format": "Horizontal, 1280 by 720 (v0.1 to v0.3); v0.4 is the native portrait cut, 720 by 1280, for Instagram Reels and YouTube Shorts.",
  "summary": "Data centres, film 1: the race for bigger data centres is the wrong conversation; explore with AI, turn what works into code, run it on what we have and share it. Drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "v0.3 is with Dinis Cruz: his note on v0.2 applied, the share scene's last line now voiced as 'Open source means it's built once, and used everywhere.' (only that clip re-voiced; pictures and other words as v0.2). 107.6 s. Not approved; nothing published.",
+ "status_note": "v0.3 (horizontal) is with Dinis Cruz, who recorded it: his note on v0.2 applied, the share scene's last line now voiced as 'Open source means it's built once, and used everywhere.' 107.6 s. v0.4, the portrait cut of v0.3 for Instagram Reels and YouTube Shorts, is in review. Not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",
