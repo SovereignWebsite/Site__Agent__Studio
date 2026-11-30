@@ -81,3 +81,4 @@ Judged from my own renders (portrait, four moments each), without the sound. **M
 2. **The opening.** At about 0.3 s the wall has black gaps and torn columns, which reads as a glitch. Start from a whole wall, or from plain navy.
 3. Optional: start the wave from Lisbon's place on the wall, so the ident says where the news is from.
 Dinis chooses.
+- **Ident C v0.3 (82411cd).** Clean now: a whole teal wall at frame 0, one wave from the left with no black, a clean cut to the navy card. One trim: in portrait the amber run under ".news" is three tiles that reach the frame's right edge and outweigh the word. Make it two tiles, ending under the "s", clear of the edge. Then it is ready for Dinis from my side.
