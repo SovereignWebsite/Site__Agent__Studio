@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f6f9714",
+   "date_utc": "2026-11-30 10:40",
+   "what": "newsreel No. 1 (v1.0, portrait): this week's stories and the weather from IPMA, no London, no personal section; lab scenes newsreel-desk-no1, newsreel-headlines, newsreel-weather-pt",
+   "detail": ""
+  },
+  {
+   "commit": "7de8ce1",
+   "date_utc": "2026-11-30 10:40",
+   "what": "data-centres: end card name cleared; build with closing line (b) until Dinis answers; story editor's sign-off of v2 recorded",
+   "detail": ""
+  },
+  {
    "commit": "260c13d",
    "date_utc": "2026-11-30 10:38",
    "what": "data-centres: film 2 treatment v2 (story editor's and creative director's notes; closing line put to Dinis as a choice)",
@@ -349,18 +361,6 @@
    "commit": "9145ed9",
    "date_utc": "2026-11-29 22:01",
    "what": "player2: a paper theme (design.c's tokens), opt-in",
-   "detail": ""
-  },
-  {
-   "commit": "bc20d38",
-   "date_utc": "2026-11-29 22:00",
-   "what": "productions: not-an-ai-video; player2: ground paper and shade false, opt-in",
-   "detail": "Defaults unchanged, so no existing digest moves. A film on a paper ground sets \"ground\": \"paper\" (shades and caption box in paper, box at 90%) and/or \"shade\": false."
-  },
-  {
-   "commit": "d39f3b7",
-   "date_utc": "2026-11-29 21:59",
-   "what": "not-an-ai-video: v0.1 assembled (nine beats, seven lab scenes, player 2, AI voice 71 s); not yet listed in productions.json (entry sent to the studio manager)",
    "detail": ""
   }
  ]
