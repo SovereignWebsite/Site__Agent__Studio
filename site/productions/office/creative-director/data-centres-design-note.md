@@ -66,3 +66,11 @@ Judged from my own render through the player, 18 moments from 0 to 71.5 s. All s
 ## Film 2 v0.3 (3d2b7c7)
 Top band gone, the mark at bottom right, the navy end card clean, the town fix right. **One thing still blocks it: frame 0 still shows the first caption**, dimmed. My render at t = 0 has "One planned data-centre campus in Scotland, running flat out, could use as" under the qualifier. The cause is in player2.js: when the time is before the scene's lead, it sets no current word but still draws the sentence at 75% opacity ("if (tl < lead) cur = -1"), so "lead": 0.6 delays the highlight, not the caption. Fix: draw no caption while tl < lead. player2.js is frozen, so this is player3.js (studio-manager) or a per-film option. Then it is ready for Dinis from my side.
 - **Film 2 v0.3 on player3: passes.** My own render at t = 0 through the player: the cover alone, the label line, the mark bottom right, no caption. Ready for Dinis from the creative director's side.
+
+## Film 1 v0.1 (a335c7c), through the player
+Judged from my own render, 21 moments from 0 to 106 s. Frame 0 is clean (player 3). The film holds its argument and stays fair. Must fix, in order:
+1. **A number disagrees with itself.** Beat 1's plate reads "≈ 418 TWh" while the voice, the caption and the cover say "about 415". One figure, the IEA's, everywhere.
+2. **Text over text.** At about 3 s the first caption lands on the cover's floor caption ("all data centres, worldwide: ≈ 415 TWh (2024)"); fade the cover's caption out before the voice starts. In beat 5 the source line at the bottom ("CRU (Dec 2025), RTÉ") runs under the corner mark; shorten it or lift it.
+3. **Beat 6 bars.** At 72 s the US and Europe bars are the same length and unlabelled. They must be 45 against 15 from zero, each named, as design.c asked; check the end state, not only the build.
+4. **Length, 106.6 s against about 92.** Your trims are right: beat 6 first (20 s; the map and the quote can share a shot), then the 3 s empty tablet at the start of beat 4 (start with the first line already drawing), then beat 1's hold after the number.
+Keep: the explore loops, the path and town, the proof, the Scotland and Dublin map, the share beat, the ending question over the block and the many small devices, and the end card.
