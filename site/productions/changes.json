@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "ec117c0",
+   "date_utc": "2026-11-30 11:47",
+   "what": "lab/newsreel-ident-c v0.2: the creative director's and design.c's notes (one diagonal wave from Lisbon, no flicker, a whole teal wall from frame 0, a quiet end card)",
+   "detail": ""
+  },
+  {
+   "commit": "8998496",
+   "date_utc": "2026-11-30 11:46",
+   "what": "creative-director: data-centres film 1 frame 0, the scale contrast",
+   "detail": ""
+  },
+  {
+   "commit": "5aa598c",
+   "date_utc": "2026-11-30 11:46",
+   "what": "lab: the three newsreel ident scenes in lab/scenes.json",
+   "detail": "At c.newsreel's request; the scene files were already on dev (9deac56)."
+  },
+  {
+   "commit": "c76584f",
+   "date_utc": "2026-11-30 11:45",
+   "what": "lab/dc-cover-wide: film 1 frame 0 (\"The answer isn't a bigger data centre.\", monolith against one lit tablet, crop-safe); review stills",
+   "detail": ""
+  },
+  {
+   "commit": "698e7d0",
+   "date_utc": "2026-11-30 11:43",
+   "what": "creative-director: note on the PrompTugal.news idents (pick C)",
+   "detail": ""
+  },
+  {
    "commit": "9deac56",
    "date_utc": "2026-11-30 11:41",
    "what": "productions: rebuild",
@@ -331,36 +361,6 @@
    "commit": "076141e",
    "date_utc": "2026-11-30 10:43",
    "what": "audience-panel: cover test of newsreel No. 1: not ready, 2 of 6 tap",
-   "detail": ""
-  },
-  {
-   "commit": "ffe03e6",
-   "date_utc": "2026-11-30 10:42",
-   "what": "creative-director: newsreel No. 1 cover passes, one fix",
-   "detail": ""
-  },
-  {
-   "commit": "aa7bebb",
-   "date_utc": "2026-11-30 10:42",
-   "what": "newsreel No. 1: the cover at phone size, for the audience panel",
-   "detail": ""
-  },
-  {
-   "commit": "fe2b7e3",
-   "date_utc": "2026-11-30 10:40",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "f6f9714",
-   "date_utc": "2026-11-30 10:40",
-   "what": "newsreel No. 1 (v1.0, portrait): this week's stories and the weather from IPMA, no London, no personal section; lab scenes newsreel-desk-no1, newsreel-headlines, newsreel-weather-pt",
-   "detail": ""
-  },
-  {
-   "commit": "7de8ce1",
-   "date_utc": "2026-11-30 10:40",
-   "what": "data-centres: end card name cleared; build with closing line (b) until Dinis answers; story editor's sign-off of v2 recorded",
    "detail": ""
   }
  ]
