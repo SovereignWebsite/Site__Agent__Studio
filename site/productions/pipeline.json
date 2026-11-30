@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-30 22:35 UTC",
+ "updated": "2026-11-30 22:50 UTC",
  "stages": [
   {
    "id": "brief",
@@ -409,6 +409,48 @@
     }
    ],
    "note": "Scheduled: LinkedIn horizontal 2026-12-01 16:00 UTC."
+  },
+  "not-an-ai-video": {
+   "stage": "posted",
+   "lead": "c.productions-notai",
+   "cell": [
+    "scene-smiths (one per lab scene)",
+    "critic",
+    "six synthetic viewers"
+   ],
+   "borrowed": [
+    "journalist@newsroom",
+    "design.c",
+    "creative director",
+    "audience panel",
+    "studio manager",
+    "c.productions",
+    "instagram.c",
+    "conductor.c"
+   ],
+   "posts": [
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533287545929895936"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=1Dkgc7pErRE"
+    },
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgYamphBRFk/"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/YUb2OPVKZ_I"
+    }
+   ],
+   "note": "Live 30 Nov (v0.5, portrait and landscape, recorded by Dinis). Four of six sceptical viewers said \"fair enough\"; the other two need facts, not words: a measure of the AI writing's energy, and a person hired into a cell. Its making figures are the 29 Nov count. No later version planned; files frozen."
   }
  },
  "upcoming": [
