@@ -92,10 +92,10 @@ SOURCES
 BEAT 3 · Explorers, villagers, town planners · 13 s
 
 VOICE
-    There's a better path.
-    Explorers find what works. Villagers turn it into a product.
-    Town planners industrialise it: plain, efficient code
-    that everyone can use.
+    There's a better path. Simon Wardley calls it pioneers,
+    settlers and town planners. Pioneers find what works.
+    Settlers turn it into a product. Town planners industrialise it:
+    plain, efficient code that everyone can use.
 
 PICTURE
     The trails converge into one ink path (design.md, the path),
@@ -103,7 +103,7 @@ PICTURE
     "turn it into code", "share it". No Wardley axes on screen.
 
 ON SCREEN
-    explorers → villagers → town planners
+    pioneers → settlers → town planners
 
 SOURCES
     Article, "Explorers, villagers, town planners" (Simon Wardley's
@@ -220,7 +220,8 @@ PICTURE
 
 ON SCREEN
     Does this need a model at all?
-    then the house end card: Sovereign Web Studio
+    then the house end card: Sovereign Web Studio (name cleared by
+    c.productions, 30 Nov: Dinis chose it on 29 Nov)
 
 SOURCES
     Article, "What local models and open source change", and "What this
@@ -247,7 +248,7 @@ BEAT 3                                       BEAT 4
 |  ~~ ~ ~~ ~ \______________ [▦▦▦] town    | |  ▸ line 3       |     /\  *  *          |
 | explore    turn it into code   share it  | |  [v1][v2][v3][v4][v5] ... (versions)     |
 |------------------------------------------| |------------------------------------------|
-| explorers → villagers → town planners    | | 8 productions · 45 versions · on device  |
+| pioneers → settlers → town planners      | | 8 productions · 45 versions · on device  |
 +------------------------------------------+ +------------------------------------------+
 
 BEAT 6                                       BEAT 8
@@ -271,3 +272,9 @@ BEAT 6                                       BEAT 8
 - Beat 3: Wardley stated exactly: villagers turn it into a product, town planners industrialise it.
 - Beat 5: "Dublin limited new grid connections for data centres for years" (past tense; replaced by a case-by-case policy in Dec 2025).
 - Beat 6: "In 2024, the US used forty-five per cent..."; the on-screen line uses the same word Dinis picks for film 2 (power or electricity).
+
+## 6. v1.2: the creative director's notes (office/creative-director/data-centres-design-note.md)
+- Cover: A1, "The answer isn't a bigger data centre." is the pick ("this" in "Does this need a model at all?" has no referent on a still; it stays the last line). The audience panel tests both.
+- The horizontal cover's split (monolith left, tablet right) is drawn close, inside the centre 576 px (x 352 to 928), so it survives the 4:5 and square crops.
+- Beat 3 uses Wardley's own terms, pioneers, settlers and town planners, attributed to him (the article's "explorers, villagers" are Dinis's words; the story editor to confirm).
+- End card name: cleared (c.productions, 30 Nov).
