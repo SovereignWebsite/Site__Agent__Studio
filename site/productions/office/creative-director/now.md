@@ -5,4 +5,7 @@
 - Exceptions by session: none.
 - Done: brand-note.md, covers-pass-2026-11-29.md.
 - Routes: conductor.c is now session_01Kw9UwBmtg1sRfbRHgRvpLL. Social lead: session_01Kw9UwCvfJEF6uk9BgfPgWV.
-- Pending: design.c's higgsfield-showreel cover redo and end-card template; higgsfield v0.5 frame 0 (lead builds the layout if Dinis does not choose otherwise: T1-2, 2 credits, beside SR-05, 80 credits); dev-debriefs trims recorded for the next version (63f308a); social-posting note sent; newsreel frame 0 when a public cut exists; Dinis's answer on the end-card name (the mark stays bottom right, his word). Film leads are messaged directly; c.productions copied only on decisions.
+- Done since: covers passed or settled for higgsfield-showreel v0.5, not-an-ai-video v0.5 (sent by Dinis), newsreel No. 1, data-centres film 2 (v8); notes on SGit film 1, data-centres film 1 and 2 treatments, posting copy for dev-debriefs, social-posting, not-an-ai-video.
+- End-card name settled 30 Nov ("Sovereign Web Studio", cleared by c.productions from the production office plan); the mark stays bottom right (Dinis's word); no running-frame studio line.
+- Pending: data-centres film 1 cover (panel testing A1 against the question); social-posting next version's frame 0; SGit film 1 built; seat repository from factory.c.
+- Films leads are messaged directly; c.productions copied only on decisions.

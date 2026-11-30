@@ -6,7 +6,7 @@ Specified by design.c (art director) on 29 November 2026, adopted by creative-di
 - From y 520, in order:
   1. The film's one line: 64 px Bold, white, at most 2 lines of about 24 characters; one accent word in amber `#ffc857` if the cover used one.
   2. 120 px gap.
-  3. A reserved empty slot, 40 px tall, for "Sovereign Web Studio" (40 px Regular, white): no words until Dinis Cruz answers; if he says no, the slot closes, nothing replaces it.
+  3. "Sovereign Web Studio": 40 px Regular, white (cleared by c.productions on 30 Nov, from the production office plan).
   4. 64 px gap.
   5. Source line: 30 px Regular, white at 75%, at most 2 lines.
   6. 16 px gap.

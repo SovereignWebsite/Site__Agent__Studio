@@ -10,8 +10,8 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 - The SWS mark and wordmark chosen by Dinis on 28 November (direction B, design.c), in assets/brand/: `sws-wordmark-navy.svg` on dark, `sws-wordmark.svg` on light, `sws-mark.svg` square. CC BY 4.0, attribute to Dinis Cruz and the Sovereign Website project.
 - Never redraw, recolour or stretch it. Clear space: the height of the S on every side.
 - Dinis Cruz keeps the mark at the bottom right of running frames ("I quite like it there, the bottom", social-posting/direction.md). It stays there. On the cover, nothing else that matters may sit beside it in the bottom fifth. The end card keeps it there too, with no second, centred mark.
-- No studio line ("Sovereign Web Studio · Productions") on covers or running frames: it takes the top band the cover rule keeps clear, and the name on screen waits on Dinis. player2.js films set "studio_line": false until he answers.
-- A question for Dinis, put to him by c.productions: should the end card read "Sovereign Web Studio" under the mark in plain type, since the wordmark itself says "Sovereign Website"?
+- No studio line ("Sovereign Web Studio · Productions") on covers or running frames: it takes the top band the cover rule keeps clear. player2.js films leave "studio_line" off (its default).
+- The end card reads "Sovereign Web Studio" under the one line: the production office plan (from Dinis Cruz's words, 29 Nov) makes it the brand for covers, end cards and the site header, and c.productions cleared it for end cards on 30 Nov. The running-frame studio line stays off.
 
 ## Palette
 - Ground: brand navy `#0f1e3d` (the films' night sky may deepen it, never turn it purple or black).
@@ -38,6 +38,6 @@ The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is
 - The headline is the film's one sentence made short; the voice's first line says the same.
 
 ## End card
-- Last 3 s, held still: the film's one line (the takeaway), the SWS mark and "Sovereign Web Studio" (pending Dinis), the source line, the AI disclosure ("Voice made by AI", or as true for the film), and "Approved by Dinis Cruz" once he has.
+- Last 3 s, held still: the film's one line (the takeaway), the SWS mark and "Sovereign Web Studio", the source line, the AI disclosure ("Voice made by AI", or as true for the film), and "Approved by Dinis Cruz" once he has.
 - Above the 80% line on vertical cuts, so the platform's buttons do not cover it.
 - Same layout on every film, so the studio is recognised at the end, not on the cover. Sizes and order: end-card-template.md (design.c's spec).
