@@ -24,7 +24,16 @@ Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the proble
 - Size rule: under 500 KB per file in Site__Agent__Studio until Dinis confirms 2 MB to c.productions. Shared files (lab/scenes.json, productions.json) through the studio manager. dc-cover and dc-cover-wide are not yet in lab/scenes.json (load with ?scene=<id>).
 
 ## Build log (second session)
-- 30 Nov about 12:10 UTC: key published (d82044a); conductor.c and c.productions told. Scene-smiths started for film 2: lab/dc-number (beat 1), lab/dc-path (beats 2 and 3 in one component, cut at 7 s), lab/dc-proof (beat 4). Next batch: lab/dc-town (beat 5), lab/dc-jobs (beat 6), lab/dc-end (beat 7, built with closing line (b)). Briefs: the scene-smith brief plus a common block (palette, safe area, label line, no people).
+- 30 Nov about 12:10 UTC: key published (d82044a); conductor.c and c.productions told.
+- Film 2's six scenes built by scene-smiths, frames looked at by the lead, committed (not yet in lab/scenes.json; load with ?scene=<id>&portrait=1):
+  - lab/dc-number, beat 1, 8 s (2e63976): campus as its own meter fills to the field's shape (99.5%), "≈", NRS line at 4 s.
+  - lab/dc-path, beats 2 and 3, 17 s, cut at 7 s (090c903): queue of monoliths, "“AI needs more power.”"; trails, one path, code card, three lit devices.
+  - lab/dc-proof, beat 4, 7 s (d4f32c2): code card draws the cover on a tablet.
+  - lab/dc-town, beat 5, 6 s (52f8cde): copies of the card light a town; "share it".
+  - lab/dc-jobs, beat 6, 12 s (e35712b): options, one chosen, tick, "signed".
+  - lab/dc-end, beat 7, 6 s (ab94d9f): 257 lit, no campus; CLOSING is one constant (set to (b); (a) and (c2) tested to fit); house end card.
+- About 12:45 UTC: batch sent to design.c, the creative director and the audience panel; two rulings asked of the story editor (beat 5's 138 houses may read as a count; beat 1's 99.5% meter). Lead's own concerns are in the batch (beat 1 slab heavy; beat 3 near against far; beat 4 diagram-like; beat 5 count; beat 6 and 7 holds).
+- Before publishing: the page studio.agents.sovereignweb.site/productions/data-centres (named on dc-end's card) must exist with every source and the arithmetic. End card lines are 20 px and the card holds about 0.35 s (asked the creative director).
 
 ## Open items and who holds them (at hand-over, 30 Nov about 12:00 UTC)
 - Dinis Cruz (via c.productions): film 2's closing line, (a) / (b) / (c) / (c2); recommended (c2). Film 1 beat 6's on-screen word (power or electricity) follows his choice.
@@ -32,7 +41,7 @@ Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the proble
 - conductor.c / factory.c: the cell repository AgileCell__Video__Data-Centres (Dinis said yes; not made yet).
 - Story editor: no open item (both films' words signed off; film 1 cover caption sent for a glance, no reply needed).
 - design.c, creative director, audience panel: no open item; each passed both covers and expects frames of the built scenes.
-- Replies owed by this lead: none.
+- Replies owed by this lead: none. Awaited: notes on the six scenes from design.c, the creative director, the audience panel; two rulings from the story editor.
 - Signed reviews: none affected. No player.js, three.js or registered lab scene was changed; dc-cover and dc-cover-wide are new and not in any version or lab/scenes.json, so no version digest moved and nothing needs re-signing.
 - Key: the predecessor's key file is retired to site/keys/retired/c.productions-datacentres.json; publish your own at site/keys/c.productions-datacentres.json, alone, first.
 
