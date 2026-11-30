@@ -35,6 +35,7 @@ const LIT = 3;
 // down; only the top cell of the aisle holds a house. Rows 0 to 11 are full on both sides (10 + 10), the last row is
 // 8 + 8 hugging the aisle, so the field tapers into the line: 21 + 11 x 20 + 16 = 257.
 const PX = 32, PY = 31, COLS = 21, ROWS = 13, HALF = 10;
+const FS = 26 / 32;                                    // the field is drawn at this scale: a 26 px pitch, houses about 21 px
 const LIT_AT = [[2, -7], [6, 6], [10, -3]];            // (row, column) of the three still lit
 const houses = [];
 for (let r = 0; r < ROWS; r++) for (let c = -HALF; c <= HALF; c++) {
@@ -47,9 +48,9 @@ const nLit = houses.filter((h) => h.lit).length, nDim = houses.length - nLit;
 if (houses.length !== 257 || TOTAL !== 257 || nLit !== LIT || nDim !== 254 || DIM !== nDim) throw new Error(`count: ${houses.length} drawn (${nDim} dim, ${nLit} lit), figure ${TOTAL}`);
 export const numbers = { TOTAL, DRAWN: houses.length, DIM: nDim, LIT: nLit, SHARE: FLAT_OUT_TWH / HOMES_TWH, DIM_BY_SHARE: DIM };
 
-// The campus: eight blocks 64 x 36 touching in two rows of four, inside one site boundary; the line meets its top.
+// The campus (unscaled): eight blocks 64 x 42 touching in two rows of four, inside one site boundary; the line meets its top.
 const FIELD_H = (ROWS - 1) * PY + 27;                   // 399
-const CB = { x0: -128, x1: 128, y0: FIELD_H + 26, bw: 64, bh: 42, roof: 10 }; CB.y1 = CB.y0 + 2 * CB.bh;
+const CB = { x0: -128, x1: 128, y0: FIELD_H * FS + 22, bw: 64, bh: 42, roof: 10 }; CB.y1 = CB.y0 + 2 * CB.bh;
 const SITE = { x0: CB.x0 - 12, x1: CB.x1 + 12, y0: CB.y0 - 12, y1: CB.y1 + 12 };
 
 // ---- Colours ----
@@ -62,10 +63,10 @@ const LABEL = 'Drawn by code · voice made by AI · sources on the page';
 
 // ---- Layouts (screen px). pic: where the picture origin lands and its scale. ----
 const LAY = {
-  P: { label: [24, 140, 24], head: { x: 24, base: 264, size: 68, lead: 68, maxW: 672 }, pic: { x: 360, y: 418, s: 1 },
-    legend: { x: 516, y: 860, size: 24 }, qual: { x: 360, base: [981, 1016], size: 32 } },
-  L: { label: [352, 80, 20], head: { x: 352, base: 146, size: 46, lead: 50, maxW: 576 }, pic: { x: 640, y: 212, s: 0.55 },
-    legend: { x: 732, y: 448, size: 20 }, qual: { x: 640, base: [536, 566], size: 26 } },
+  P: { label: [18, 132, 26, 24], head: { x: 24, base: 334, size: 60, lead: 64, maxW: 672 }, pic: { x: 360, y: 490, s: 1 },
+    legend: { x: 516, size: 24 }, qual: { x: 360, base: [981, 1016], size: 32 } },
+  L: { label: [352, 78, 20], head: { x: 352, base: 142, size: 46, lead: 50, maxW: 576 }, pic: { x: 640, y: 206, s: 0.64 },
+    legend: { x: 748, size: 20 }, qual: { x: 640, base: [536, 566], size: 26 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -87,7 +88,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uO: { value: new THREE.Vector2(360, 432) }, uS: { value: 1 },
     uCells: { value: cellTex }, uPulse: { value: -1 }, uAmp: { value: 0 }, uFlick: { value: new THREE.Vector3(1, 1, 1) },
-    uLit: { value: houses.filter((h) => h.lit).map((h) => new THREE.Vector2(h.c * PX, h.r * PY + 17)) },
+    uLit: { value: houses.filter((h) => h.lit).map((h) => new THREE.Vector2(h.c * PX * FS, (h.r * PY + 17) * FS)) },
     uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3(NAVY1) }, uInk: { value: v3(INK) }, uAmber: { value: v3(AMBER) }, uSlate: { value: v3(SLATE) } };
   const f = (n) => n.toFixed(1);
   const mat = new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
@@ -95,7 +96,7 @@ export async function create({ canvas, THREE, reduced }) {
     fragmentShader: `precision highp float;
 uniform vec2 uRes, uO; uniform float uS, uPulse, uAmp; uniform sampler2D uCells; uniform vec3 uFlick; uniform vec2 uLit[3];
 uniform vec3 uNavy0, uNavy1, uInk, uAmber, uSlate;
-const float PX = ${f(PX)}, PY = ${f(PY)}, FH = ${f(FIELD_H)};
+const float PX = ${f(PX)}, PY = ${f(PY)}, FH = ${f(FIELD_H)}, FS = ${FS.toFixed(5)};
 const vec4 CB = vec4(${f(CB.x0)}, ${f(CB.y0)}, ${f(CB.x1)}, ${f(CB.y1)});
 const vec4 SITE = vec4(${f(SITE.x0)}, ${f(SITE.y0)}, ${f(SITE.x1)}, ${f(SITE.y1)});
 float cross2(vec2 a, vec2 b) { return a.x * b.y - a.y * b.x; }
@@ -110,16 +111,18 @@ float sdHouse(vec2 p) {
 }
 float sdBox(vec2 p, vec4 r) { vec2 c = (r.xy + r.zw) * 0.5, h = (r.zw - r.xy) * 0.5, d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
 float px(float d) { return d * uS; } // picture units to screen px
+float pxF(float d) { return d * uS * FS; } // field units to screen px
 float line(float dpx, float w) { return clamp(w * 0.5 + 0.5 - abs(dpx), 0.0, 1.0); }
 void main() {
   vec2 fp = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 p = (fp - uO) / uS;                      // picture units
+  vec2 q = p / FS;                              // field units
   float gy = clamp(fp.y / uRes.y, 0.0, 1.0);
   vec3 col = mix(uNavy0, uNavy1, smoothstep(0.0, 1.0, gy));
   float vig = length((fp / uRes - 0.5) * vec2(1.0, 0.8)); col *= 1.0 - 0.25 * smoothstep(0.35, 0.85, vig);
 
   // the power line: from under the top house of the aisle down to the campus roof, brighter as it gathers
-  float ly0 = 27.0, ly1 = CB.y + ${f(CB.bh)};
+  float ly0 = 27.0 * FS, ly1 = CB.y + ${f(CB.bh)};
   float u = clamp((p.y - ly0) / (ly1 - ly0), 0.0, 1.0);
   float dl = length(vec2(p.x, p.y - clamp(p.y, ly0, ly1)));
   float gather = 0.55 + 0.45 * u;
@@ -128,13 +131,13 @@ void main() {
 
   // the feeders: one in every gap between rows, from the field's edge to the line, brighter towards the line
   float glowF = 0.0;
-  if (p.y > 26.0 && p.y < FH + 2.0) {
-    float k = floor((p.y - 27.0) / PY), yy = 27.0 + 2.0 + k * PY;
+  if (q.y > 26.0 && q.y < FH + 2.0) {
+    float k = floor((q.y - 27.0) / PY), yy = 27.0 + 2.0 + k * PY;
     float reach = (k >= ${ROWS - 2}.0) ? 8.0 * PX + 13.0 : 10.0 * PX + 13.0;
-    float ax = abs(p.x);
-    if (ax < reach) { float near = 1.0 - ax / reach, dy = px(abs(p.y - yy));
+    float ax = abs(q.x);
+    if (ax < reach) { float near = 1.0 - ax / reach, dy = pxF(abs(q.y - yy));
       float a = (0.05 + 0.8 * near * near * near) * (0.75 + 0.25 * k / ${ROWS - 1}.0);
-      float ru = (yy - ly0) / (ly1 - ly0), dist = (ru - uPulse) * 700.0;
+      float ru = (yy * FS - ly0) / (ly1 - ly0), dist = (ru - uPulse) * 700.0;
       float glint = uAmp * step(0.0, dist) * exp(-pow((ax - dist) / 22.0, 2.0)) * exp(-dist / 260.0) * 1.6;
       glowF = (a + glint) * (line(dy, 1.2) * 0.6 + 0.4 * exp(-dy / 3.0)); }
   }
@@ -142,7 +145,7 @@ void main() {
   // the campus: halo, slate blocks with ink outlines, a lighter roof edge, a warm seam where the line feeds it
   float dc = sdBox(p, CB);
   float arrive = uAmp * exp(-pow((uPulse - 1.08) / 0.09, 2.0));
-  glow += (0.10 + 0.22 * arrive) * exp(-max(px(dc), 0.0) / 34.0);
+  glow += (0.20 + 0.25 * arrive) * exp(-max(px(dc), 0.0) / 30.0) + 0.08 * exp(-max(px(dc), 0.0) / 110.0);
   col += uAmber * (glow + glowF);
   col += uAmber * line(px(abs(p.x)), 6.0 * uS + 1.0) * step(ly0, p.y) * step(p.y, ly1) * (0.75 + 0.25 * u + 0.6 * pulse);  // the core
   col = mix(col, uInk, 0.55 * line(px(sdBox(p, SITE)), 1.0));
@@ -150,7 +153,12 @@ void main() {
     float ly = mod(p.y - CB.y, ${f(CB.bh)});
     float face = ly / ${f(CB.bh)};
     col = (ly < ${f(CB.roof)}) ? mix(uSlate * 1.55, uSlate * 1.35, ly / ${f(CB.roof)}) : mix(uSlate * 1.08, uSlate * 0.92, face);
+    col = mix(col, uAmber, 0.16 + 0.10 * arrive);   // the slate warmed by what has pooled here
     col = mix(col, uInk, 0.5 * line(px(ly - ${f(CB.roof)}), 1.0));
+    float bx = mod(p.x - CB.x, ${f(CB.bw)}), wk = floor((bx - 8.0) / 10.0), wx = bx - 8.0 - wk * 10.0;
+    float wrow = (ly > 16.0 && ly < 23.0) || (ly > 29.0 && ly < 36.0) ? 1.0 : 0.0;
+    float lit = wrow * step(0.0, wk) * step(wk, 4.0) * step(wx, 6.0);
+    col = mix(col, mix(uAmber, vec3(1.0, 0.94, 0.78), 0.25 + 0.5 * arrive), lit * 0.95);
 
   }
   // ink outlines of all eight blocks (2 px)
@@ -166,12 +174,12 @@ void main() {
   col = mix(col, uAmber, line(px(abs(p.x)), 6.0 * uS + 1.0) * step(CB.y - 1.0, p.y) * step(p.y, ly1));   // the core, down the join
 
   // the houses: the one in this fragment's grid cell
-  float c = floor(p.x / PX + 0.5), r = floor(p.y / PY);
+  float c = floor(q.x / PX + 0.5), r = floor(q.y / PY);
   if (r >= 0.0 && r < ${ROWS}.0 && abs(c) <= ${HALF}.0) {
     float kind = texture2D(uCells, vec2((c + ${HALF}.0 + 0.5) / ${COLS}.0, (r + 0.5) / ${ROWS}.0)).r;
-    vec2 lp = p - vec2(c * PX, r * PY);
-    float d = sdHouse(lp), dpx = px(d);
-    if (kind > 0.3 && kind < 0.75) { col = mix(col, uInk, 0.34 * line(dpx, 1.2)); }
+    vec2 lp = q - vec2(c * PX, r * PY);
+    float d = sdHouse(lp), dpx = pxF(d);
+    if (kind > 0.3 && kind < 0.75) { col = mix(col, uAmber, 0.27 * line(dpx, 1.3)); }   // dimmed: an amber outline at about a quarter
     else if (kind > 0.75) {
       float fl = (c < -5.0) ? uFlick.x : (c > 0.0 ? uFlick.y : uFlick.z);
       float inside = clamp(0.5 - dpx, 0.0, 1.0);
@@ -180,12 +188,12 @@ void main() {
       float win = max(step(sdBox(lp, vec4(-8.0, 14.0, -3.0, 19.0)), 0.0), step(sdBox(lp, vec4(3.0, 14.0, 8.0, 19.0)), 0.0));
       win = max(win, step(sdBox(lp, vec4(-2.0, 20.0, 2.0, 27.0)), 0.0) * 0.6);
       col = mix(col, vec3(1.0, 0.93, 0.74) * fl, win * inside);
-      col = mix(col, uAmber, line(dpx, 2.0));
+      col = mix(col, uAmber, line(dpx, 1.8));
     }
   }
   // halos of the three still lit
   for (int i = 0; i < 3; i++) { float dd = px(length(p - uLit[i])); float fl = i == 0 ? uFlick.x : (i == 1 ? uFlick.y : uFlick.z);
-    col += uAmber * 0.20 * fl * exp(-dd / 22.0); }
+    col += uAmber * 0.20 * fl * exp(-dd / 18.0); }
   gl_FragColor = vec4(col, 1.0);
 }` });
   const bg = new THREE.Mesh(quad, mat); bg.frustumCulled = false; bg.renderOrder = 0; scene.add(bg);
@@ -203,7 +211,9 @@ void main() {
     hud.width = w; hud.height = h; g.clearRect(0, 0, w, h); g.textBaseline = 'alphabetic';
     const P = L.pic, X = (x) => P.x + x * P.s, Y = (y) => P.y + y * P.s;
     // label
-    g.font = `500 ${L.label[2]}px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(LABEL, L.label[0], L.label[1]);
+    let lfs = L.label[2]; g.font = `400 ${lfs}px ${FONT}`; const lw = g.measureText(LABEL).width, room = (h >= w ? w : 576) - 2 * (h >= w ? L.label[0] : 0);
+    if (lw > room) { lfs = Math.max(L.label[3] || 0, Math.floor(lfs * room / lw * 10) / 10); g.font = `400 ${lfs}px ${FONT}`; }
+    g.fillStyle = 'rgba(244,241,232,0.7)'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(LABEL, L.label[0], L.label[1]);
     // headline, fitted to its width
     const H = L.head, lines = h >= w ? HEAD.P : HEAD.L; g.textBaseline = 'alphabetic';
     let fs = H.size; g.font = `700 ${fs}px ${FONT}`;
@@ -218,9 +228,9 @@ void main() {
     g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + gr * 0.95 * Math.cos(-0.12), gy - gr * 0.95 * Math.sin(0.12)); g.strokeStyle = AMBER; g.lineWidth = Math.max(1.5, 2.5 * P.s); g.stroke();
     g.font = `700 ${Math.round(24 * P.s)}px ${FONT}`; g.fillStyle = AMBER; g.textAlign = 'left'; g.fillText('1 GW', mx + 38 * P.s, my + 22.5 * P.s);
     // legend: one house shape = 10,000 homes
-    const lg = L.legend, hs = P.s * 0.9, hx = lg.x + 13 * hs, hy = lg.y - 4;
+    const lg = { ...L.legend, y: Y(CB.y0) + 4 }, hs = P.s * FS, hx = lg.x + 13 * hs, hy = lg.y - 2;
     g.beginPath(); [[-13, 27], [13, 27], [13, 12], [0, 0], [-13, 12]].forEach(([a, b], i) => (i ? g.lineTo(hx + a * hs, hy + b * hs) : g.moveTo(hx + a * hs, hy + b * hs))); g.closePath();
-    g.strokeStyle = 'rgba(244,241,232,0.75)'; g.lineWidth = 1.5; g.stroke();
+    g.strokeStyle = 'rgba(255,200,87,0.8)'; g.lineWidth = 1.5; g.stroke();
     g.font = `400 ${lg.size}px ${FONT}`; g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'top';
     g.fillText('each house', lg.x + 26 * hs + 8, lg.y - 4); g.fillText('= 10,000 homes', lg.x, lg.y - 4 + lg.size * 1.25);
     // qualifier
