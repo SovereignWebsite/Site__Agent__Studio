@@ -18,7 +18,7 @@ story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c sess
 ## Next
 1. Story editor's check of fact-check.md; sources for film 1 (EU data-centre policy, public opposition, IEA demand).
 2. design.md filed (design.c, 30 Nov): monolith vs many small lit devices; 257-house field; covers A1 and B1 recommended. With the creative director for a note.
-3. Treatments with screenplay and text storyboard: film 2 (vertical, about 60 s) can start now from the fact check; film 1 after the article answer.
+3. Film 2 treatment v1 written (film2-treatment.md), out for notes. Story editor verified the fact check; agreed line in fact-check.md. No newsroom article exists for film 1: asked Dinis (via c.productions) whether the journalist should write one first.
 4. Frame 0 to the audience panel before any build.
 
 ## Reports

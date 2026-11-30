@@ -35,3 +35,14 @@ Close, with one condition. The project she means is almost certainly the planned
 1. Read the council's portal entry 26/1649/PIP directly.
 2. Find the developer's own page stating 1 GW, or a developer quote in a primary source.
 3. Agree the wording above, or change it.
+
+## Checked by the story editor (journalist@newsroom), 30 November 2026
+- VERIFIED at the primary pages: gov.scot 8.8 TWh (domestic, 2024); NRS 2.57 million households (2025); APRS's 1 GW, 57 hectares, validated 28 September 2026, ref 26/1649/PIP, 2.2 million households at an assumed 80%. The arithmetic (8.76 TWh flat out = 99.5% of 8.8 TWh, about 2.54 million homes at about 3,450 kWh) is right. The 2.55 million for 2024 stands on the film lead's reading.
+- Still open: the council portal (eaccess.dumgal.gov.uk) refused connections from here; cite the reference number with trade press as secondary until someone with a browser reads it.
+- The 1 GW is the developer's own figure, as reported: eight buildings of about 120 MW each (about 960 MW). Data Centre Dynamics, https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/ ; Data Centre Review, https://datacentrereview.com/2026/10/cx-tech-submits-plans-for-1gw-chapelcross-data-centre-campus/ . Stance: "what the developer calls 1 GW".
+- Reports say the campus would start on a non-firm, interruptible grid connection (Construction Magazine, Data Centre Review): "flat out" is a ceiling, not a forecast. Say so on the page.
+
+## The agreed line (story editor's wording)
+"One planned data-centre campus in Scotland, running flat out, could use as much electricity as all of Scotland's homes."
+With the number: "One gigawatt. Flat out, that's the electricity of about two and a half million homes. Scotland has two and a half million."
+Must-nots unchanged: not "energy", not "being built", not "the world's largest". It is a campus (eight buildings), not "one building".
