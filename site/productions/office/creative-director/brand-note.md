@@ -33,6 +33,7 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 
 ## Cover rules (frame 0)
 The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is the cover, complete at t = 0 and held for 0.5 s; the payoff as a picture; a headline of 7 words or fewer with one accent word; everything inside the centre 4:5 and square crop; nothing that matters in the top 10% or the bottom fifth; one clear picture, not a stack or a blur; different from the tiles beside it. The audience panel tests it as a still in a grid before Dinis sees the film. Added by this note:
+- New films use player3.js ("player": 3, studio-manager, 8cd6c8f): it draws no caption before a scene's lead, so frame 0 carries only the cover.
 - No date chips or kickers on covers ("AGENT NEWS", "23 NOV 2026"): they used up the top of half the grid.
 - No mascots on covers (the owl, robot and suit read as stock).
 - The headline is the film's one sentence made short; the voice's first line says the same.
