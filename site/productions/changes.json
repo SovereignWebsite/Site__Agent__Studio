@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "0e4d16f",
+   "date_utc": "2026-11-30 19:33",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "4e6c008",
+   "date_utc": "2026-11-30 19:33",
+   "what": "data-centres/film1: posting copy draft for LinkedIn and YouTube (landscape only), for the story editor's check",
+   "detail": ""
+  },
+  {
+   "commit": "07bda1e",
+   "date_utc": "2026-11-30 19:32",
+   "what": "productions: rebuild shared pages",
+   "detail": ""
+  },
+  {
    "commit": "1f19858",
    "date_utc": "2026-11-30 19:28",
    "what": "decisions: recorded versions never change (new scene ids); LinkedIn gets landscape only",
@@ -343,24 +361,6 @@
    "commit": "3d2b7c7",
    "date_utc": "2026-11-30 12:35",
    "what": "data-centres film 2 v0.3 (review, not published): the Office's v0.2 notes (no caption on the cover, no top strip, navy studio mark at the corner, end split for a caption switch), beat 5's truth fix; pages by build.py",
-   "detail": ""
-  },
-  {
-   "commit": "3906fd2",
-   "date_utc": "2026-11-30 12:35",
-   "what": "decisions: freeze player2.js; new player changes go to player3.js",
-   "detail": ""
-  },
-  {
-   "commit": "460c9d2",
-   "date_utc": "2026-11-30 12:34",
-   "what": "audience-panel: second read of data-centres film 2 v0.2 (words, pace, captions and stills; no audio)",
-   "detail": ""
-  },
-  {
-   "commit": "3468b88",
-   "date_utc": "2026-11-30 12:34",
-   "what": "lab: data-centres beats for dc-town and dc-end corrected by the lead; shared pages rebuilt",
    "detail": ""
   }
  ]

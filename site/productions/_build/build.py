@@ -480,6 +480,8 @@ def main():
     pipeline.build(ROOT, prods, page, write)
     import published
     published.build(ROOT, prods, page, write)
+    import cell_page
+    cell_page.build(ROOT, page, write)
     changes_json()
 
 if __name__ == "__main__": main()
