@@ -4,10 +4,112 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
-   "commit": "6957213",
+   "commit": "25483cc",
+   "date_utc": "2026-11-30 11:33",
+   "what": "lab/newsreel-presenters: six presenter styles reading the same line side by side (five synthetic presenters and one without a figure)",
+   "detail": ""
+  },
+  {
+   "commit": "d6a061d",
+   "date_utc": "2026-11-30 11:28",
+   "what": "newsreel: a brief for higgsfield.b, photoreal synthetic presenter variants (clearly synthetic, labelled, costs on the ledger)",
+   "detail": ""
+  },
+  {
+   "commit": "f34ddcb",
+   "date_utc": "2026-11-30 11:06",
+   "what": "data-centres: story editor's check of closing line (c), variant (c2) \"Electricity for everyone.\"; cover v7 confirmed true",
+   "detail": ""
+  },
+  {
+   "commit": "0cd8d08",
+   "date_utc": "2026-11-30 11:05",
+   "what": "lab/dc-cover v8: houses as outlines with one lit window, field-wide campus glow, hedge on the legend; restart note",
+   "detail": ""
+  },
+  {
+   "commit": "10e47b0",
+   "date_utc": "2026-11-30 11:03",
+   "what": "data-centres: audience panel's third cover test filed (v7 passes all six checks); v8 polish recorded",
+   "detail": ""
+  },
+  {
+   "commit": "a948f6d",
+   "date_utc": "2026-11-30 11:03",
+   "what": "audience-panel: cover test round 3 of data-centres film 2 (v7): no check fails, 3 of 6, Gen Z 3 of 4",
+   "detail": ""
+  },
+  {
+   "commit": "4d61036",
+   "date_utc": "2026-11-30 11:02",
+   "what": "data-centres: Dinis's words of 30 Nov (power for everybody vs mainly for data centres); closing line (c) offered",
+   "detail": ""
+  },
+  {
+   "commit": "67e04e2",
+   "date_utc": "2026-11-30 11:02",
+   "what": "creative-director: data-centres film 2 frame 0, round 7 passes",
+   "detail": ""
+  },
+  {
+   "commit": "e59ddb7",
+   "date_utc": "2026-11-30 11:02",
+   "what": "lab/dc-cover v7: a comparison, not a transfer (all 257 homes lit, campus with its own field-wide glow, \"≈\"), inside y 300 to 905",
+   "detail": ""
+  },
+  {
+   "commit": "aeff003",
+   "date_utc": "2026-11-30 10:59",
+   "what": "data-centres restart note: Dinis's yes to the cell repository; round 7 in progress",
+   "detail": ""
+  },
+  {
+   "commit": "25a9cb2",
+   "date_utc": "2026-11-30 10:57",
+   "what": "data-centres: audience panel's v6 re-run filed; design notes (field-wide pool for the comparison, cover bounds)",
+   "detail": ""
+  },
+  {
+   "commit": "c694672",
+   "date_utc": "2026-11-30 10:57",
+   "what": "data-centres film 2: picture becomes a comparison, not a transfer (story editor's ruling); treatment v2.2 and design notes",
+   "detail": ""
+  },
+  {
+   "commit": "07054d3",
+   "date_utc": "2026-11-30 10:56",
+   "what": "audience-panel: cover test round 2 of data-centres film 2 (v6): 3 of 6, Gen Z 3 of 4, no check fails",
+   "detail": ""
+  },
+  {
+   "commit": "6257c53",
+   "date_utc": "2026-11-30 10:56",
+   "what": "creative-director: data-centres film 2 frame 0 passes",
+   "detail": ""
+  },
+  {
+   "commit": "b901dfe",
+   "date_utc": "2026-11-30 10:55",
+   "what": "lab/dc-cover v6: headline with a verb (\"One campus could use Scotland's household electricity.\"), all inside the square, legend 28 px",
+   "detail": ""
+  },
+  {
+   "commit": "87aeb50",
+   "date_utc": "2026-11-30 10:54",
+   "what": "productions: rebuild after rebase",
+   "detail": ""
+  },
+  {
+   "commit": "8c0034a",
    "date_utc": "2026-11-30 10:53",
    "what": "pipeline: newsreel No. 1 (v1.0 portrait, v1.1 landscape) to watch and record",
    "detail": "Replaces the newsreel v0.5 ask; source c.newsreel, 1b9aa16, via c.productions."
+  },
+  {
+   "commit": "5a6d66a",
+   "date_utc": "2026-11-30 10:53",
+   "what": "data-centres film 2: cover headline \"One campus could use Scotland's household electricity.\" (story editor's wording)",
+   "detail": ""
   },
   {
    "commit": "71c9e33",
@@ -259,108 +361,6 @@
    "commit": "5bbf47b",
    "date_utc": "2026-11-30 10:08",
    "what": "not-an-ai-video posting.md: 'Not one frame of it is an AI image.' (the creative director's honesty fix); sent to instagram.c",
-   "detail": ""
-  },
-  {
-   "commit": "5db91fa",
-   "date_utc": "2026-11-30 10:08",
-   "what": "not-an-ai-video: Dinis recorded v0.5 portrait (his send is the approval); posting copy; chronicle and now.md, including the making figures' count date",
-   "detail": ""
-  },
-  {
-   "commit": "d7e782d",
-   "date_utc": "2026-11-30 10:07",
-   "what": "plans: data-centres cell film 2, for Gen Z, from a young viewer's own words",
-   "detail": ""
-  },
-  {
-   "commit": "f90c2bb",
-   "date_utc": "2026-11-30 10:05",
-   "what": "published: the ledger now names film, cut and version; my mapping is gone",
-   "detail": "Ledger copy refreshed from Site__Platform__Instagram dev (2951935). refresh_ledger.py reads the dev branch first, because the deployed site lagged behind it."
-  },
-  {
-   "commit": "a1aa72c",
-   "date_utc": "2026-11-30 10:00",
-   "what": "published: the page reads instagram.c's ledger; AWS debrief and How we publish are posted",
-   "detail": "ledger.json is a committed copy of Site__Platform__Instagram's site/data/ledger.json (21b273d), refreshed with _build/refresh_ledger.py so builds need no network. published.json now only says which film and cut each post is. To record comes from the ledger. pipeline.json: dev-debriefs and social-posting to posted with their links; the hosting item dropped."
-  },
-  {
-   "commit": "c568e3c",
-   "date_utc": "2026-11-30 09:56",
-   "what": "plans: a film cell on why data centres are the wrong conversation",
-   "detail": "From Dinis Cruz's words in c.productions's session, 30 Nov: use AI to explore,\nthen run what works as efficient code, locally, and share it as open source."
-  },
-  {
-   "commit": "c835764",
-   "date_utc": "2026-11-30 09:56",
-   "what": "social-posting: v0.4 portrait is live; links in posting.json and the chronicle",
-   "detail": ""
-  },
-  {
-   "commit": "3d6d0c2",
-   "date_utc": "2026-11-30 09:53",
-   "what": "productions: a Published page (film x cut x channel) and the waiting list refreshed",
-   "detail": "/productions/published/ from published.json (taken from pipeline.json until instagram.c's ledger arrives; nothing invented, unknown cells say so). Linked from the pipeline, the productions page and the menu. pipeline.json: waiting list refreshed at c.productions's word of 30 Nov; AWS debrief and How we publish are recorded."
-  },
-  {
-   "commit": "3ace7da",
-   "date_utc": "2026-11-29 23:58",
-   "what": "social-posting: posting copy final, the creative director's fix applied",
-   "detail": "\"four channels on three platforms (two on YouTube)\", as facts.md section 2."
-  },
-  {
-   "commit": "2c1f5ad",
-   "date_utc": "2026-11-29 23:58",
-   "what": "social-posting: draft posting copy for the approved v0.4 portrait recording",
-   "detail": "Caption, YouTube title and description, AI disclosure line, from the film's\nnarration, facts.md and article.json only. Draft until the creative director's\nglance; then it goes to instagram.c."
-  },
-  {
-   "commit": "f3d01ac",
-   "date_utc": "2026-11-29 23:56",
-   "what": "now.md: the social film's successor session",
-   "detail": ""
-  },
-  {
-   "commit": "3d7ddd7",
-   "date_utc": "2026-11-29 23:45",
-   "what": "not-an-ai-video v0.5: landscape label and captions in clear space (player2 safe_area.landscape, opt-in)",
-   "detail": ""
-  },
-  {
-   "commit": "33bded3",
-   "date_utc": "2026-11-29 23:30",
-   "what": "reviews: re-sign c.productions's four self-check reviews after the player.js iOS audio fix",
-   "detail": "Same comments and decisions, new digests (2df3061 moved every version's).\nThe three reviews signed with retired keys (c.productions-agile,\nc.productions-render) stay as they are and are noted as stale by build.py."
-  },
-  {
-   "commit": "2df3061",
-   "date_utc": "2026-11-29 23:29",
-   "what": "player.js: sound on iPhone, at Dinis's word (every version digest moves)",
-   "detail": "Dinis Cruz, 29 Nov 2026: \"Yes fix it\". Audio session set to playback; the AudioContext made and resumed inside the tap. Nothing else changed in player.js. Decision recorded in agent/decisions.md. Not tested on an iPhone."
-  },
-  {
-   "commit": "75930ea",
-   "date_utc": "2026-11-29 23:14",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "8d1f35d",
-   "date_utc": "2026-11-29 23:14",
-   "what": "newsreel v0.5: the portrait cut of v0.4 (720 by 1280), same voice and timing, player 2",
-   "detail": ""
-  },
-  {
-   "commit": "0feb234",
-   "date_utc": "2026-11-29 23:04",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "c2f6b98",
-   "date_utc": "2026-11-29 23:04",
-   "what": "newsreel v0.4: the voice in sync with the pictures (one scene per spoken line, at the picture's own cue), slower voice (1.15), player 2",
    "detail": ""
   }
  ]

@@ -300,6 +300,26 @@
    "id": "hf5-cover",
    "title": "Higgsfield: the cover",
    "beat": "The payoff at t = 0: the verdict over one usable still and one failed clip (design.c spec via creative-director)."
+  },
+  {
+   "id": "newsreel-desk-no1",
+   "title": "Newsreel No. 1: the desk",
+   "beat": "The edition copy of the desk scene, 30 Nov 2026."
+  },
+  {
+   "id": "newsreel-headlines",
+   "title": "Newsreel No. 1: also this week",
+   "beat": "Stories 2 to 4 at the desk, each with a data cutaway and its source."
+  },
+  {
+   "id": "newsreel-weather-pt",
+   "title": "Newsreel No. 1: the weather",
+   "beat": "Portugal from IPMA, no London: the mainland, Madeira and the Azores warnings."
+  },
+  {
+   "id": "newsreel-presenters",
+   "title": "Newsreel: six presenter styles",
+   "beat": "Five synthetic presenters and one without a figure, made by code, read the same line side by side."
   }
  ]
 }
