@@ -1,0 +1,343 @@
+{
+ "id": "data-centres-film2",
+ "version": "v0.1",
+ "player": 2,
+ "title": "We don't need these big data centres",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Drawn by code · voice made by AI · sources on the page",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25
+ },
+ "from": {
+  "what": "Film 2 treatment v2.2, words signed off by the story editor; brief from Dinis Cruz, 30 November 2026",
+  "page": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/film2-treatment.md"
+ },
+ "open": "Closing line: Dinis Cruz chooses (a), (b), (c) or (c2); built with (b). Not published.",
+ "brand": "Sovereign Website",
+ "captions_in_frame": false,
+ "studio_line": false,
+ "safe_area": {
+  "scale": 0.82,
+  "top": 0.04,
+  "captions": 0.76,
+  "landscape": {
+   "captions": 0.84,
+   "label": 0.895
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "kind": "component",
+   "component": "dc-cover",
+   "span": [
+    0,
+    5
+   ],
+   "seconds": 8.73,
+   "title": "Cover and hook",
+   "narration": "One planned data-centre campus in Scotland, running flat out, could use as much electricity as all of Scotland's homes. It doesn't have to be this way.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-cover/scene.js",
+     "title": "lab/dc-cover/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Scotland's homes used 8.8 TWh of electricity in 2024.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/",
+     "title": "Energy Statistics for Scotland Q3 2025",
+     "publisher": "Scottish Government"
+    },
+    {
+     "claim": "Scotland had 2.57 million households in 2025.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/",
+     "title": "Households and Dwellings in Scotland 2025",
+     "publisher": "National Records of Scotland"
+    },
+    {
+     "claim": "A planned 1 GW data-centre campus at Chapelcross, as reported.",
+     "url": "https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/",
+     "title": "Plans filed for 1GW data center campus at former nuclear plant in Scotland",
+     "publisher": "Data Centre Dynamics"
+    },
+    {
+     "claim": "Our arithmetic: 1 GW for a year is 8.76 TWh, 99.5% of 8.8 TWh; about 2.54 million average homes.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/fact-check.md",
+     "title": "data-centres/fact-check.md",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "One campus could use Scotland's household electricity. A planned 1 GW data-centre campus, flat out. 257 lit houses, each 10,000 homes, about equal to one campus of eight buildings.",
+   "audio": "audio/01-hook.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "number",
+   "kind": "component",
+   "component": "dc-number",
+   "span": [
+    0,
+    8
+   ],
+   "seconds": 8.53,
+   "title": "The number",
+   "narration": "One gigawatt. Flat out, that's the electricity of about two and a half million homes. Scotland has just over two and a half million.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-number/scene.js",
+     "title": "lab/dc-number/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Scotland's homes used 8.8 TWh of electricity in 2024.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/",
+     "title": "Energy Statistics for Scotland Q3 2025",
+     "publisher": "Scottish Government"
+    },
+    {
+     "claim": "Scotland had 2.57 million households in 2025.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/",
+     "title": "Households and Dwellings in Scotland 2025",
+     "publisher": "National Records of Scotland"
+    },
+    {
+     "claim": "A planned 1 GW data-centre campus at Chapelcross, as reported.",
+     "url": "https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/",
+     "title": "Plans filed for 1GW data center campus at former nuclear plant in Scotland",
+     "publisher": "Data Centre Dynamics"
+    },
+    {
+     "claim": "Our arithmetic: 1 GW for a year is 8.76 TWh, 99.5% of 8.8 TWh; about 2.54 million average homes.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/fact-check.md",
+     "title": "data-centres/fact-check.md",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "1 GW. Flat out ≈ 2.5 million homes’ electricity. Scotland: 2.57 million households (NRS, 2025). The campus's own meter fills to the size of the field of homes: campus ≈ all homes.",
+   "say": "One gigawatt. Flat out, that's the electricity of about two and a half million homes. Scotland has just over two and a half million.",
+   "audio": "audio/02-number.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "why",
+   "kind": "component",
+   "component": "dc-path",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 6.44,
+   "title": "Why it is built",
+   "narration": "Sites like this are built on one idea: that AI needs more and more power, all the time.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-path/scene.js",
+     "title": "lab/dc-path/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "The argument is Dinis Cruz's, from his brief.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md",
+     "title": "The data-centres brief",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Context: the IEA's report on energy and AI.",
+     "url": "https://www.iea.org/reports/energy-and-ai",
+     "title": "Energy and AI (2025)",
+     "publisher": "IEA"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "“AI needs more power.” A queue of data-centre blocks, each with its own power line.",
+   "audio": "audio/03-why.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "turn",
+   "kind": "component",
+   "component": "dc-path",
+   "span": [
+    7,
+    17
+   ],
+   "seconds": 13.15,
+   "title": "The turn",
+   "narration": "But the expensive part isn't trying things with AI. It's running AI on every use, for tasks plain code could do. So use AI to explore. Then turn what works into code that runs on the laptops and phones we already have.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-path/scene.js",
+     "title": "lab/dc-path/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "The argument is Dinis Cruz's, from his brief.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md",
+     "title": "The data-centres brief",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Explore with AI, turn it into code, run it on what we have. Wandering trails join one path; a code card copies itself to a laptop, a tablet and a phone, each lit.",
+   "audio": "audio/04-turn.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "proof",
+   "kind": "component",
+   "component": "dc-proof",
+   "span": [
+    0,
+    7
+   ],
+   "seconds": 9.31,
+   "title": "Our proof",
+   "narration": "That's how this film was made. AI wrote the code and the words, once. A tablet drew every frame.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-proof/scene.js",
+     "title": "lab/dc-proof/scene.js",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Written by AI. Drawn by code. Lines of code draw this film's cover on a tablet.",
+   "audio": "audio/05-proof.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "share",
+   "kind": "component",
+   "component": "dc-town",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 3.98,
+   "title": "Share it",
+   "narration": "And share the code openly, so nobody has to build it again.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-town/scene.js",
+     "title": "lab/dc-town/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "The argument is Dinis Cruz's, from his brief.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md",
+     "title": "The data-centres brief",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "This film's code is public.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio",
+     "title": "Site__Agent__Studio",
+     "publisher": "GitHub"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "Share it. Copies of one code card light a town.",
+   "audio": "audio/06-share.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "jobs",
+   "kind": "component",
+   "component": "dc-jobs",
+   "span": [
+    0,
+    12
+   ],
+   "seconds": 12.91,
+   "title": "Jobs",
+   "narration": "And the jobs? AI can now do some of the work junior designers used to do. That's real, and we won't pretend it isn't. What it can't do is answer for the work. In our studio, a person chooses and signs off every film.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-jobs/scene.js",
+     "title": "lab/dc-jobs/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Dinis Cruz signs the exact version of every film before it is published.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/guides/how-to-brief-a-film.md",
+     "title": "How to brief a film",
+     "publisher": "Site__Agent__Studio"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "AI makes options. A person answers for it. Many rough options; one is chosen, ticked and signed.",
+   "audio": "audio/07-jobs.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  },
+  {
+   "id": "end",
+   "kind": "component",
+   "component": "dc-end",
+   "span": [
+    0,
+    6
+   ],
+   "seconds": 8.71,
+   "title": "End",
+   "narration": "We don't need to build these for jobs our phones can already do. We need to use what we already have. Voice made by AI. Sources on the page.",
+   "sources": [
+    {
+     "claim": "This scene's own code: it draws every frame shown.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-end/scene.js",
+     "title": "lab/dc-end/scene.js",
+     "publisher": "Site__Agent__Studio"
+    },
+    {
+     "claim": "Scotland's homes used 8.8 TWh of electricity in 2024.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/",
+     "title": "Energy Statistics for Scotland Q3 2025",
+     "publisher": "Scottish Government"
+    },
+    {
+     "claim": "Scotland had 2.57 million households in 2025.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/",
+     "title": "Households and Dwellings in Scotland 2025",
+     "publisher": "National Records of Scotland"
+    }
+   ],
+   "source_line": "studio.agents.sovereignweb.site",
+   "on_screen": "We don’t need to build these for jobs our phones can already do. We need to use what we already have. Sovereign Web Studio. Voice made by AI.",
+   "audio": "audio/08-end.mp3",
+   "lead": 0.25,
+   "tail": 0.7,
+   "no_label": true
+  }
+ ]
+}
