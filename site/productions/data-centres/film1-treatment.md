@@ -1,6 +1,6 @@
 # Film 1 treatment: "Data centres are the wrong conversation"
 
-By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1. Article first: built from Dinis Cruz's article, https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html (newsroom v0.14.223, written by journalist@newsroom in his voice from his dictated words). For notes from the story editor, design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Look: design.md (film 1 parts).
+By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1.1 (v1 plus the story editor's notes, section 5). Article first: built from Dinis Cruz's article, https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html (newsroom v0.14.223, written by journalist@newsroom in his voice from his dictated words). For notes from the story editor, design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Look: design.md (film 1 parts).
 
 ## 1. The line and the shape
 - **The point:** big data centres are a sign of the wrong question; use AI to explore, turn what works into plain code, run it on the compute we already have, and share it as open source.
@@ -49,7 +49,7 @@ VOICE
     The race assumes AI's answer is more power.
     Data centres used about 415 terawatt-hours in 2024,
     about one and a half per cent of the world's electricity,
-    and could reach about 945 by 2030.
+    and could reach about 945 by 2030, the IEA estimates.
 
 PICTURE
     The monolith grows; a meter on its face counts 415 → 945 TWh.
@@ -57,7 +57,7 @@ PICTURE
 
 ON SCREEN
     ≈ 415 TWh (2024) → ≈ 945 TWh (2030, base case)
-    IEA, Energy and AI (2025)
+    IEA, Energy and AI (2025), as reported
 
 SOURCES
     IEA, Energy and AI (April 2025), as quoted in the article. Limit
@@ -93,9 +93,9 @@ BEAT 3 · Explorers, villagers, town planners · 13 s
 
 VOICE
     There's a better path.
-    Explorers find what works. Villagers make it reliable.
-    Town planners turn it into something everyone can use:
-    plain, efficient code.
+    Explorers find what works. Villagers turn it into a product.
+    Town planners industrialise it: plain, efficient code
+    that everyone can use.
 
 PICTURE
     The trails converge into one ink path (design.md, the path),
@@ -140,7 +140,8 @@ BEAT 5 · People are pushing back · 9 s
 VOICE
     And people are pushing back.
     Scotland's Parliament voted to pause decisions on hyperscale
-    data centres. Dublin rationed new grid connections for years.
+    data centres. Dublin limited new grid
+    connections for data centres for years.
 
 PICTURE
     A map outline of Scotland and Ireland, generic and unlabelled
@@ -162,8 +163,8 @@ BEAT 6 · Europe: change the rules · 13 s
 
 VOICE
     In Europe we keep hearing we must race the US on data centres.
-    The US uses forty-five per cent of data-centre electricity.
-    Europe, fifteen.
+    In 2024, the US used forty-five per cent of data-centre
+    electricity. Europe, fifteen.
     You don't win that race by running it. You change the rules:
     local models, sovereignty, the compute we already have.
     And ask who the power goes to.
@@ -264,3 +265,9 @@ BEAT 6                                       BEAT 8
 2. Re-count the studio's figures (beat 4) from the repository on the day of v0.1.
 3. Cover: A1 "The answer isn't a bigger data centre." (design.c's recommendation) or the article's question, "Does this need a model at all?" (7 words). design.c and the creative director to choose; audience panel to test.
 4. Dinis's gigafactory words: beat 6 puts the idea on screen in our words ("power for everyone, not mainly for data centres"), matching film 2's closing line once he chooses it.
+
+## 5. v1.1: the story editor's notes (signed off with these)
+- Beat 1: "the IEA estimates" in the voice; "as reported" on screen and page (nobody in the chain could read the IEA page; drop it if someone does).
+- Beat 3: Wardley stated exactly: villagers turn it into a product, town planners industrialise it.
+- Beat 5: "Dublin limited new grid connections for data centres for years" (past tense; replaced by a case-by-case policy in Dec 2025).
+- Beat 6: "In 2024, the US used forty-five per cent..."; the on-screen line uses the same word Dinis picks for film 2 (power or electricity).
