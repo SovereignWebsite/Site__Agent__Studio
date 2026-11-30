@@ -1,7 +1,7 @@
 // PrompTugal.news ident B, "The signal": 3 seconds. v0.1.
 // [0,0.2] the cover: a dark dotted globe from low orbit, mainland Portugal lit on it, Lisbon an amber point already
 // sending its first ring, a 24-tick dial turning round it.
-// [0,1.8] broadcast rings roll out from Lisbon across the globe, one every 0.42 s, the camera drifting in; a radar
+// [0,1.8] broadcast rings roll out from Lisbon across the globe and on into the sky as wide arcs, one every 0.42 s, the camera drifting in; a radar
 // hand sweeps the dial: a 24-hour feel.
 // [1.68,2.1] a blade of light sweeps across the frame and leaves the wordmark behind it.
 // HIT at 2.10 s: the blade clears the last letter; Lisbon fires one big ring and the wordmark flashes on in full.
@@ -70,7 +70,7 @@ export async function create({ canvas, THREE, reduced }) {
     g.beginPath(); DATA.outline.ring.forEach((p, i) => { const [x, y] = P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
     g.fillStyle = 'rgba(95,208,197,0.35)'; g.fill();
     g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,200,87,0.35)'; g.lineWidth = 14; g.stroke(); g.strokeStyle = '#ffd98a'; g.lineWidth = 4; g.stroke(); }
-  const ptTex = keep(new THREE.CanvasTexture(pc)); ptTex.colorSpace = THREE.SRGBColorSpace;
+  const ptTex = keep(new THREE.CanvasTexture(pc));   // sampled raw: the shader works in sRGB values
 
   const vec = (lon, lat) => new THREE.Vector3(Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R), Math.cos(lat * D2R) * Math.cos(lon * D2R));
   const L = vec(...LIS);
@@ -122,9 +122,9 @@ export async function create({ canvas, THREE, reduced }) {
   globeMat.extensions = { derivatives: true };
   const globe = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 160, 120)), globeMat);
   // a thin glow shell round the globe
-  const shell = new THREE.Mesh(keep(new THREE.SphereGeometry(1.06, 96, 64)), keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+  const shell = new THREE.Mesh(keep(new THREE.SphereGeometry(1.03, 96, 64)), keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: 'varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(1.0 + dot(vN, vV) * 1.0, 0.0, 1.0), 6.0); gl_FragColor = vec4(vec3(0.3, 0.8, 0.78) * f * 0.3, 1.0); }' })));
+    fragmentShader: 'varying vec3 vN; varying vec3 vV; void main(){ float f = pow(clamp(1.0 + dot(vN, vV) * 1.0, 0.0, 1.0), 6.0); gl_FragColor = vec4(vec3(0.3, 0.8, 0.78) * f * 0.12, 1.0); }' })));
   const spin = new THREE.Group(), tilt = new THREE.Group(); spin.add(globe); tilt.add(spin); tilt.add(shell); scene.add(tilt);
 
   const hudCv = document.createElement('canvas'), g = hudCv.getContext('2d');
@@ -144,7 +144,7 @@ export async function create({ canvas, THREE, reduced }) {
     const lon = LIS[0] + lerp(6, -2, t / 3), elev = port ? 46 : 60;
     spin.rotation.set(0, -lon * D2R, 0); tilt.rotation.set((LIS[1] - elev) * D2R, 0, 0);
     const k = ease(t / 3), dist = lerp(port ? 1.75 : 1.55, port ? 1.6 : 1.42, k);
-    cam.aspect = W / H; cam.fov = port ? 62 : 40; cam.position.set(0, port ? 1.3 : 1.22, dist); cam.lookAt(0, port ? 0.86 : 1.07, 0); cam.updateProjectionMatrix();
+    cam.aspect = W / H; cam.fov = port ? 62 : 40; cam.position.set(0, port ? 1.3 : 1.22, dist); cam.lookAt(0, port ? 0.74 : 1.07, 0); cam.updateProjectionMatrix();
     gU.uT.value = t; gU.uHit.value = t >= HIT ? Math.exp(-(t - HIT) / 0.25) : 0;
     // the horizon's height on screen, for the sky's haze
     tmp.set(0, 1, 0).project(cam); skyU.uRes.value.set(W, H); skyU.uHz.value = clamp(tmp.y * 0.5 + 0.5, 0, 1); skyU.uT.value = t;
@@ -153,13 +153,23 @@ export async function create({ canvas, THREE, reduced }) {
 
     // ---- HUD ----
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    // the signal leaving the globe: the same rings, continued into the sky as wide arcs centred on Lisbon
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < RINGS.length; i++) {
+      const age = t - RINGS[i]; if (age <= 0) continue;
+      const big = i === RINGS.length - 1, r = (big ? 900 : 620) * u * age * (1 - 0.12 * age), a = (big ? 0.9 : 0.7) * Math.exp(-age * (big ? 1.1 : 1.0)) * clamp(age / 0.15);
+      if (a < 0.01) continue;
+      g.globalAlpha = a; g.strokeStyle = big ? AMBER : TEAL; g.lineWidth = (big ? 3 : 2) * u;
+      g.beginPath(); g.arc(lx, ly, r, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
     // the coordinates of the source, while the rings run
-    const ca = sstep(prog(t, 0, 0.0001)) * (1 - sstep(prog(t, 1.6, 1.9)));
+    const ca = 1 - sstep(prog(t, 1.6, 1.9));
     if (ca > 0) { g.globalAlpha = ca; g.strokeStyle = 'rgba(244,241,232,0.5)'; g.lineWidth = 1.2 * u; const ox = lx + 105 * u, oy = ly - 64 * u; g.beginPath(); g.moveTo(lx + 8 * u, ly - 6 * u); g.lineTo(ox - 8 * u, oy + 6 * u); g.lineTo(ox + 150 * u, oy + 6 * u); g.stroke();
       txt('LISBOA', ox, oy, 15 * u, 800, INK, 'left', 2.5); txt('38.72°N  9.14°W', ox, oy + 22 * u, 13 * u, 600, TEAL, 'left', 1); g.globalAlpha = 1; }
     // the wordmark: revealed behind a blade of light that crosses the frame
     const mS = Math.min(port ? 84 : 104, (W * (port ? 0.86 : 0.7)) / (tw('PrompTugal.news', 100, 800, -2) / 100)), sp = -mS * 0.02;
-    const w1 = tw('PrompTugal', mS, 800, sp), mW = w1 + tw('.news', mS, 800, sp), mx = W / 2 - mW / 2, my = port ? H * 0.3 : H * 0.36;
+    const w1 = tw('PrompTugal', mS, 800, sp), mW = w1 + tw('.news', mS, 800, sp), mx = W / 2 - mW / 2, my = port ? H * 0.25 : H * 0.36;
     const bx = lerp(mx - 40 * u, mx + mW + 40 * u, ease(prog(t, T_SWEEP[0], T_SWEEP[1]))), swept = t >= T_SWEEP[0];
     if (swept) {
       const sc = 1 + 0.02 * prog(t, HIT, 3);

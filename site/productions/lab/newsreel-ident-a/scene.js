@@ -84,7 +84,7 @@ export async function create({ canvas, THREE, reduced }) {
         c += vec3(0.07, 0.16, 0.18) * exp(-r * r * 4.0) * 0.55;                                       // teal pool
         c += vec3(1.0, 0.78, 0.34) * exp(-pow((vU.y - 0.0) * 2.2, 2.0)) * 0.05 * smoothstep(0.2, 1.5, uT);   // amber dawn
         c += vec3(1.0, 0.85, 0.55) * uFlash * exp(-r * r * 3.0) * 0.22;                               // the hit
-        c += (h(floor(px) + floor(uT * 24.0)) - 0.5) * 0.022;                                         // grain
+        c += (h(floor(px) + floor(uT * 24.0)) - 0.5) * 0.03;                                          // grain
         gl_FragColor = vec4(c, 1.0);
       }` })));
   bg.frustumCulled = false; scene.add(bg);
@@ -103,7 +103,7 @@ export async function create({ canvas, THREE, reduced }) {
     if (hudCv.width !== W || hudCv.height !== H) { hudCv.width = W; hudCv.height = H; }
     const port = H > W, u = Math.min(W, H) / 720;
     // the map's box
-    const mapH = port ? H * 0.62 : H * 0.78, s = mapH / (BB[3] - BB[1]), mcx = W / 2, mcy = port ? H * 0.45 : H * 0.5;
+    const mapH = port ? H * 0.64 : H * 0.84, s = mapH / (BB[3] - BB[1]), mcx = W / 2, mcy = port ? H * 0.45 : H * 0.5;
     const P = ([x, y]) => [mcx + (x - (BB[0] + BB[2]) / 2) * s, mcy - (y - (BB[1] + BB[3]) / 2) * s];
     // the wordmark's box
     const mS = Math.min(port ? 84 : 104, (W * (port ? 0.86 : 0.7)) / (tw('PrompTugal.news', 100, 800, -2) / 100)), sp = -mS * 0.02;
@@ -169,7 +169,7 @@ export async function create({ canvas, THREE, reduced }) {
     });
     // Lisbon's name, while the map is whole
     const lis = TOWNS.find((c) => c.name === 'Lisboa'), la = sstep(prog(pd, lis.lit + 0.03, lis.lit + 0.12)) * (1 - sstep(prog(t, 1.45, 1.6)));
-    if (la > 0) { const [x, y] = P([lis.x, lis.y]); g.globalCompositeOperation = 'source-over'; g.globalAlpha = la; txt('LISBOA', x - 24 * u, y + 5 * u, 15 * u, 700, INK, 'right', 2); }
+    if (la > 0) { const [x, y] = P([lis.x, lis.y]); g.globalCompositeOperation = 'source-over'; g.globalAlpha = la; txt('LISBOA', x + 14 * u, y + 5 * u, 15 * u, 700, INK, 'left', 2); }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
 
     // HIT: the wordmark snaps on, a flash and a ring from the full stop
