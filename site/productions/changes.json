@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "aa7bebb",
+   "date_utc": "2026-11-30 10:42",
+   "what": "newsreel No. 1: the cover at phone size, for the audience panel",
+   "detail": ""
+  },
+  {
+   "commit": "fe2b7e3",
+   "date_utc": "2026-11-30 10:40",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "f6f9714",
    "date_utc": "2026-11-30 10:40",
    "what": "newsreel No. 1 (v1.0, portrait): this week's stories and the weather from IPMA, no London, no personal section; lab scenes newsreel-desk-no1, newsreel-headlines, newsreel-weather-pt",
@@ -349,18 +361,6 @@
    "commit": "65f2f47",
    "date_utc": "2026-11-29 22:08",
    "what": "not-an-ai-video v0.2: the wordmark for light grounds on paper (brand note); its pages rebuilt",
-   "detail": ""
-  },
-  {
-   "commit": "e201ffd",
-   "date_utc": "2026-11-29 22:07",
-   "what": "not-an-ai-video: v0.2 (paper theme and ground on player 2); five lab scenes re-laid above the label and captions",
-   "detail": ""
-  },
-  {
-   "commit": "9145ed9",
-   "date_utc": "2026-11-29 22:01",
-   "what": "player2: a paper theme (design.c's tokens), opt-in",
    "detail": ""
   }
  ]

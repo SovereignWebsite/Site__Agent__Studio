@@ -337,7 +337,7 @@ export async function create({ canvas, THREE, reduced }) {
     const g = hud.createRadialGradient(W / 2, C.y + C.h * 0.55, 20, W / 2, C.y + C.h * 0.55, C.w * 0.8); g.addColorStop(0, 'rgba(255,200,87,0.08)'); g.addColorStop(1, 'rgba(255,200,87,0)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
     let y = C.y + C.headS; for (const l of wrap(COVER, C.headS, 800, C.w)) { txt(l, W / 2, y, C.headS, 800, INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; }
     const sy = y + C.gap - C.headS * 0.5; slots(C.x, sy, C.w, C.slotH, 7, 1, 'Iberian bid', C.chipS, sy + C.slotH + 26);
-    const my = C.y + C.h, mw = L.markW(C.markS); L.mark(W / 2 - mw / 2, my, C.markS);
+    // no second wordmark: the top bar already names PrompTugal.news (creative director, 30 Nov, cover rule 6)
   }
 
   function ident(t, W, H, P) {
@@ -408,10 +408,10 @@ export async function create({ canvas, THREE, reduced }) {
 
   const LAYOUT = {
     land: { ...LAYER.land, markS: 92, markY: 330, lineS: 30,
-      cover: { x: 352, y: 150, w: 576, h: 420, headS: 52, slotH: 80, chipS: 30, gap: 30, markS: 30 },
+      cover: { x: 352, y: 150, w: 576, h: 420, headS: 52, slotH: 107, chipS: 30, gap: 30, markS: 30 },
       cut: { x: 64, w: 1152, headY: 182, headS: 32, slotH: 116, chipS: 28, bodyS: 28, noteS: 26, srcS: 26, srcY: 596, g: [24, 22, 16, 10], lineY: 380, dot: 14, selBelow: false } },
     port: { ...LAYER.port, markS: 70, markY: 820, lineS: 28,
-      cover: { x: 48, y: 300, w: 624, h: 680, headS: 64, slotH: 150, chipS: 34, gap: 70, markS: 34 },
+      cover: { x: 48, y: 300, w: 624, h: 680, headS: 64, slotH: 200, chipS: 34, gap: 70, markS: 34 },
       cut: { x: 32, w: 656, headY: 300, headS: 32, slotH: 230, chipS: 28, bodyS: 28, noteS: 26, srcY: 1050, srcS: 26, g: [34, 30, 34, 20], lineY: 600, dot: 16, selBelow: true } },
   };
 
