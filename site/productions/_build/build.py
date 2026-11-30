@@ -73,9 +73,13 @@ def valid(rec):
         k.verify(encode_dss_signature(int.from_bytes(sig[:n], "big"), int.from_bytes(sig[n:], "big")), rec["payload"].encode(), ec.ECDSA(hashes.SHA256())); return True
     except Exception: return False
 
+def player_file(P):
+    # which player a version loads: player.js (the first), "player": 2 (frozen 30 Nov 2026) or "player": 3 (new versions)
+    return {2: "assets/player2.js", 3: "assets/player3.js"}.get(P.get("player"), "assets/player.js")
+
 def manifest(pid, ver, P):
     comps = sorted({s["component"] for s in P["scenes"] if s.get("component")})
-    files = [("assets/player2.js" if P.get("player") == 2 else "assets/player.js"), f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
+    files = [player_file(P), f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
     files += [u.removeprefix("/productions/") for u in [P.get("brand_logo")] + [x.get("mark") for x in P["scenes"]] if u]
     if any(x.get("logo") == "navy" for x in P["scenes"]): files.append("assets/brand/sws-wordmark-navy.svg")
     files += [f"lab/{c}/scene.js" for c in comps] + (["assets/vendor/three-0.187.0/three.module.min.js"] if comps else [])
@@ -194,7 +198,7 @@ def version_page(prod, ver, P, m, recs, approved):
 </form>
 </div>
 """
-    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, [("/productions/assets/player2.js" if P.get("player") == 2 else "/productions/assets/player.js"), "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"])
+    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, ["/productions/" + player_file(P), "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"])
 
 def production_page(prod, versions):
     pid = prod["id"]; ver, P, m, recs, approved = versions[-1]
@@ -391,7 +395,7 @@ def board_page(prod, ver, P, vhtml):
 </div>
 </div>
 """
-    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, [("/productions/assets/player2.js" if P.get("player") == 2 else "/productions/assets/player.js"), "/productions/assets/board.js"])); return True
+    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, ["/productions/" + player_file(P), "/productions/assets/board.js"])); return True
 
 def refresh_chart(M):
     # tokens re-read against work done, for one session and for the same work cut into fresh sessions (a model)
