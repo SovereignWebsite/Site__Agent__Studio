@@ -27,3 +27,6 @@ The shape is right: the number first, then the turn, the proof, the jobs, in abo
 2. **The legend "each house = 10,000 homes"** is below the films' floor at phone size and it is the key to the whole picture. Make it at least 28 px, or put it on the qualifier's first line.
 The top label is cut by the 4:5 crop; that is acceptable, since the platform disclosure goes in the caption, but keep it in the running frames.
 - After the panel's test (3 of 6, Gen Z 3 of 4): a verb, yes, but name the thing: "One data-centre campus could use Scotland's home electricity." (8 words, accepted for truth; story editor decides the wording). The qualifier can then shrink to "A planned 1 GW campus, flat out."; "not heat" stays in the voice and on the page. Agreed: the way out goes in the voice's first two seconds, not on the cover.
+
+## Film 2 frame 0, round 6 (b901dfe)
+**Passes.** True, readable at 120 px, everything that matters inside the square, the legend explains both the outlines and the three lit houses, the subject is named. One optional touch: in the square crop the headline sits right against the top edge; there is room below the qualifier, so move the whole group down about 20 px.
