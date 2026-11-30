@@ -26,3 +26,6 @@ c.productions, 30 Nov 2026 12:35 UTC, from Dinis Cruz's rule ("once I sign it an
 
 ## 30 Nov 2026: recorded versions never change
 c.productions: a lab scene used by a version that Dinis has recorded or is reviewing is never edited in place; changes go into a new scene id (for example dc-end-2), so earlier versions and their digests stay as he saw them. Same rule as the player2.js freeze. Also from Dinis, 30 Nov 2026, in c.productions's session: "we don't need to post portrait videos in LinkedIn, only landscape".
+
+## 30 Nov 2026: film hosting via instagram.c's release workflow
+Dinis Cruz, in instagram.c's session, agreed a workflow that takes an SG/Send code as a parameter, checks the hash and uploads the film to a GitHub release ("Yes  try it"). It lives in SovereignWebsite/Site__Platform__Instagram dev (.github/workflows/film-release.yml, 3d0d40a, d2efebe); release films-2026-11. First used for not-an-ai-video, newsreel No. 1 and both data-centres films. factory.c's cell release workflow (work/factory.c-cell-releases) is separate and still unmerged: which to keep is Dinis's call.
