@@ -65,3 +65,4 @@ Judged from my own render through the player, 18 moments from 0 to 71.5 s. All s
 
 ## Film 2 v0.3 (3d2b7c7)
 Top band gone, the mark at bottom right, the navy end card clean, the town fix right. **One thing still blocks it: frame 0 still shows the first caption**, dimmed. My render at t = 0 has "One planned data-centre campus in Scotland, running flat out, could use as" under the qualifier. The cause is in player2.js: when the time is before the scene's lead, it sets no current word but still draws the sentence at 75% opacity ("if (tl < lead) cur = -1"), so "lead": 0.6 delays the highlight, not the caption. Fix: draw no caption while tl < lead. player2.js is frozen, so this is player3.js (studio-manager) or a per-film option. Then it is ready for Dinis from my side.
+- **Film 2 v0.3 on player3: passes.** My own render at t = 0 through the player: the cover alone, the label line, the mark bottom right, no caption. Ready for Dinis from the creative director's side.
