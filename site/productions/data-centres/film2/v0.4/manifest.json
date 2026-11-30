@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "data-centres/film2",
  "version": "v0.4",
- "digest": "c3999beeb97a126da5aa8516adf87a58ccaea36f4040ce85cd9f15aee9c13e09",
+ "digest": "f9a1754edb6dcb17a74f97f121d40ae35e1d6b5205e0c684807b0c31f6b6317d",
  "files": [
   {
    "path": "assets/player3.js",
@@ -58,11 +58,11 @@
   },
   {
    "path": "lab/dc-cover-2/scene.js",
-   "sha256": "fede4f2de9d19baf0a34f12137d8242cb714e0211e883d90655645f10b03cf10"
+   "sha256": "c81b2ba6caff81565ff063f8a7f8010991316ffb2f631046b551ed84ba3f47d5"
   },
   {
    "path": "lab/dc-end-2/scene.js",
-   "sha256": "327c4f0dc4f0c2635ebd851d83f4e9a07aae0b553374aba8f5392ebe44cce94c"
+   "sha256": "5b743ed44a84201af8ce2fecb5dac301dedafe55eaff388a13edf1740e04f49c"
   },
   {
    "path": "lab/dc-jobs-2/scene.js",
@@ -74,7 +74,7 @@
   },
   {
    "path": "lab/dc-path-2/scene.js",
-   "sha256": "c29d5f0fcca7e9d653890c7c787f2830490f9482ebba2807eb506dc5fcf91748"
+   "sha256": "4fc22fe83fb8d7258a010d3d5c2979b08c0b5498882638242779e47b7dd7b676"
   },
   {
    "path": "lab/dc-proof-2/scene.js",

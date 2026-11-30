@@ -66,9 +66,10 @@ const LAY = {
   P: { label: [18, 200, 26, 24], head: { x: 24, base: 344, size: 60, lead: 64, maxW: 672 }, pic: { x: 360, y: 500, s: 1 },
     approx: 84, legend: { size: 30, gap: 12 }, qual: { x: 360, base: 896, size: 32, maxW: 680 } },
   // 16:9: the headline on the left, the picture on the right, the qualifier under the picture; the label line at the top,
-  // as in the other landscape scenes; everything above y 480, so the words band (about y 530 to 660) stays clear
-  L: { label: [40, 26, 22, 22], head: { x: 64, base: 224, size: 56, lead: 64, maxW: 568 }, pic: { x: 950, y: 96, s: 0.84 },
-    approx: 70, legend: { size: 22, gap: 10, right: 1256 }, qual: { x: 950, base: 470, size: 24, maxW: 600 } },
+  // as in the other landscape scenes; the picture as large as the right half's width allows (x 650 to 1268), its labels and the qualifier at 26 px,, centred
+  // in y 112 to 460 with the qualifier under it, everything above y 510, so the words band (about y 530 to 660) stays clear
+  L: { label: [40, 26, 22, 22], head: { x: 64, base: 224, size: 56, lead: 64, maxW: 568 }, pic: { x: 952, y: 112, s: 0.95 },
+    approx: 80, legend: { size: 26, gap: 9, right: 1268 }, qual: { x: 952, base: 506, size: 26, maxW: 600 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

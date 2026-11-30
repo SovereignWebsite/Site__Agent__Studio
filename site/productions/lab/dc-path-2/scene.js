@@ -53,7 +53,7 @@ const LAY = {
     explore: [36, 298, 'left', 34], code: [384, 546, 'left', 34],
     card: [130, 562, 460, 0], codeSize: 24, devices: { y: 834, xs: [214, 360, 500], s: 0.6 }, run: [360, 870, 'center', 34] },
   L: { W: 1280, H: 720, label: [40, 26, 22, 22], quote: { x: 64, base: [262, 344], size: 76, maxW: 520 },
-    clipY: 720, b2: { ox: 920, oy: 440, k: 0.72 }, b3: { ox: 920, oy: 410, k: 0.4 },
+    clipY: 720, band: [505, 545], b2: { ox: 920, oy: 440, k: 0.72 }, b3: { ox: 920, oy: 410, k: 0.4 },
     trails: { box: [40, 520, 132, 610], starts: 'left', c: [540, 302] }, e: [640, 302], dir: 'right',
     explore: [44, 108, 'left', 32], code: [640, 212, 'left', 32],
     card: [640, 230, 460, 0], codeSize: 24, devices: { y: 566, xs: [770, 870, 960], s: 0.6 }, run: [870, 440, 'center', 32] },
@@ -352,7 +352,11 @@ void main() {
     U.uMap.value = lerp(win(t, 0.2, 1.6) * 0.6 + 0.4, 0.18, ease(win(t, 7.6, 10)));
 
     g.save(); g.beginPath(); g.rect(0, 0, L.W, L.clipY); g.clip();
-    drawQueue(t, L, C); g.restore();
+    drawQueue(t, L, C);
+    // landscape: the power lines and blocks fade out above the captions' band (about y 530 to 660) and stay faint below it
+    if (L.band) { const [b0, b1] = L.band, gr = g.createLinearGradient(0, b0, 0, b1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.88)');
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr; g.fillRect(0, b0, L.W, L.H - b0); g.globalCompositeOperation = 'source-over'; }
+    g.restore();
     // the label line, as the cover
     { const [lx, ly, ls, lmin] = L.label; let fs = ls; g.font = `400 ${fs}px ${FONT}`; const lw = g.measureText(LABEL).width, room = L.W - 2 * lx;
       if (lw > room) fs = Math.max(lmin, Math.floor(fs * room / lw * 10) / 10);

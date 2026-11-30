@@ -63,8 +63,8 @@ const LAY = {
   // portrait: words and picture end by y 860, so the captions' band (y 880 to 1100) stays free until the card
   P: { label: [360, 196, 26, 24], text: { cx: 360, bottom: 446, maxW: 648, max: 64, min: 48, lines: 3 },
     field: { x: 360, y: 494, s: 1 }, fieldEnd: { x: 360, y: 524, s: 1 }, card: { top: 347, k: 1, line: 43 } },
-  L: { label: [640, 34, 20, 18], text: { cx: 340, bottom: 420, maxW: 520, max: 52, min: 36, lines: 4 },
-    field: { x: 940, y: 230, s: 0.88 }, fieldEnd: { x: 940, y: 250, s: 0.88 }, card: { top: 130, k: 1, line: 43 } },
+  L: { label: [40, 26, 22, 22, 'left'], text: { cx: 340, bottom: 420, maxW: 520, max: 52, min: 36, lines: 4 },
+    clipX: 624, field: { x: 940, y: 230, s: 0.88 }, fieldEnd: { x: 940, y: 250, s: 0.88 }, card: { top: 130, k: 1, line: 43 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -93,7 +93,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   const N = DEV.length;
   const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uO: { value: new THREE.Vector2(360, 548) }, uS: { value: 1 },
-    uCells: { value: cellTex }, uT: { value: 0 }, uBand: { value: 0 }, uGhost: { value: 0 }, uCard: { value: 0 }, uBreath: { value: 0 }, uWarm: { value: 0 },
+    uCells: { value: cellTex }, uT: { value: 0 }, uBand: { value: 0 }, uClipX: { value: -1e5 }, uGhost: { value: 0 }, uCard: { value: 0 }, uBreath: { value: 0 }, uWarm: { value: 0 },
     uDev: { value: DEV.map(([c, r]) => new THREE.Vector4(c * PX, r * PY + 19.5, 0, 0)) },
     uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3(NAVY1) }, uBrand: { value: v3(BRAND) }, uInk: { value: v3(INK) },
     uAmber: { value: v3(AMBER) }, uTeal: { value: v3(TEAL) }, uSlate: { value: v3(SLATE) } };
@@ -101,7 +101,7 @@ export async function create({ canvas, THREE, reduced }) {
   const mat = new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
     vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float;
-uniform vec2 uRes, uO; uniform float uS, uT, uGhost, uCard, uBreath, uWarm, uBand; uniform sampler2D uCells; uniform vec4 uDev[${N}];
+uniform vec2 uRes, uO; uniform float uS, uT, uGhost, uCard, uBreath, uWarm, uBand, uClipX; uniform sampler2D uCells; uniform vec4 uDev[${N}];
 uniform vec3 uNavy0, uNavy1, uBrand, uInk, uAmber, uTeal, uSlate;
 const float PX = ${f(PX)}, PY = ${f(PY)}, FS = ${FS.toFixed(5)}, FH = ${f(FIELD_H)};
 const vec4 CB = vec4(${f(CB.x0)}, ${f(CB.y0)}, ${f(CB.x1)}, ${f(CB.y1)});
@@ -127,6 +127,9 @@ void main() {
 
   // portrait: the close-up's lower houses fade out above the captions' band (y 880 to 1100), which stays clear
   float keep = 1.0 - uBand * smoothstep(800.0, 870.0, fp.y);
+  // landscape: the field lives in the right half only, so the pull-back never runs under the words (x 60 to 600);
+  // in portrait uClipX is far off-screen and this is exactly 1
+  keep *= smoothstep(uClipX, uClipX + 24.0, fp.x);
   // the warm haze over the field: 257 lit homes read as one lit place; warmer as the film closes
   float dfield = sdBox(p, vec4(-${f(FIELD_W)}, 0.0, ${f(FIELD_W)}, FH));
   col += keep * uAmber * (0.07 + 0.05 * uWarm + 0.03 * uBreath) * exp(-max(px(dfield), 0.0) / (40.0 + 30.0 * uWarm));
@@ -195,7 +198,7 @@ void main() {
     // the label line, as the cover, fitted to the width, never under its floor
     let lfs = L.label[2]; g.font = `400 ${lfs}px ${FONT}`; const room = Math.min(w, 1000) - 36, lw = g.measureText(LABEL).width;
     if (lw > room) { lfs = Math.max(L.label[3], Math.floor(lfs * room / lw * 10) / 10); g.font = `400 ${lfs}px ${FONT}`; }
-    g.globalAlpha = 1; g.fillStyle = 'rgba(244,241,232,0.7)'; g.textBaseline = 'top'; g.fillText(LABEL, L.label[0], L.label[1]);
+    g.globalAlpha = 1; g.fillStyle = 'rgba(244,241,232,0.7)'; g.textBaseline = 'top'; g.textAlign = L.label[4] || 'center'; g.fillText(LABEL, L.label[0], L.label[1]); g.textAlign = 'center';
     g.textBaseline = 'alphabetic';
     const X = L.text, lead = 1.12;
     // the closing line, centred, bottom-anchored over the field; it rises in and leaves upwards
@@ -242,7 +245,7 @@ void main() {
   function render(time, w, h) {
     const t = reduced ? meta.seconds : clamp(time, 0, meta.seconds), L = h >= w ? LAY.P : LAY.L, T = timeline(t);
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; layout(w, h, L); }
-    U.uRes.value.set(w, h); U.uBand.value = h > w ? 1 : 0;
+    U.uRes.value.set(w, h); U.uBand.value = h > w ? 1 : 0; U.uClipX.value = L.clipX ?? -1e5;
     // the field: zoomed on the anchor house at first, the house held where it will land; then, from 4.5 s, down under the card
     const F = L.field, E = L.fieldEnd, s1 = lerp(F.s, E.s, T.card), ox = lerp(F.x, E.x, T.card), oy = lerp(F.y, E.y, T.card);
     const ax = ox + ANCHOR.c * PX * FS * s1, ay = oy + (ANCHOR.r * PY + 15) * FS * s1, z = T.zoom;
