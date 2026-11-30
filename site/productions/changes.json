@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9deac56",
+   "date_utc": "2026-11-30 11:41",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "d251505",
    "date_utc": "2026-11-30 11:41",
    "what": "newsreel v1.2: the three idents with their music made by code, for Dinis to choose",
@@ -355,12 +361,6 @@
    "commit": "7de8ce1",
    "date_utc": "2026-11-30 10:40",
    "what": "data-centres: end card name cleared; build with closing line (b) until Dinis answers; story editor's sign-off of v2 recorded",
-   "detail": ""
-  },
-  {
-   "commit": "260c13d",
-   "date_utc": "2026-11-30 10:38",
-   "what": "data-centres: film 2 treatment v2 (story editor's and creative director's notes; closing line put to Dinis as a choice)",
    "detail": ""
   }
  ]

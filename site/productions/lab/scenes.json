@@ -320,6 +320,21 @@
    "id": "newsreel-presenters",
    "title": "Newsreel: six presenter styles",
    "beat": "Five synthetic presenters and one without a figure, made by code, read the same line side by side."
+  },
+  {
+   "id": "newsreel-ident-a",
+   "title": "Newsreel ident A: the map",
+   "beat": "3 s: the real outline of Portugal draws itself in light and folds into the PrompTugal.news wordmark."
+  },
+  {
+   "id": "newsreel-ident-b",
+   "title": "Newsreel ident B: the signal",
+   "beat": "3 s: broadcast rings from Lisbon over a dark globe, then a sweep of light reveals the wordmark."
+  },
+  {
+   "id": "newsreel-ident-c",
+   "title": "Newsreel ident C: the tiles",
+   "beat": "3 s: our own azulejo-style tile wall flips in a wave and settles into the wordmark."
   }
  ]
 }
