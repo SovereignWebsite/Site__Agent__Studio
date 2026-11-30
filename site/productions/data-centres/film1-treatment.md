@@ -92,9 +92,9 @@ SOURCES
 BEAT 3 · Explorers, villagers, town planners · 13 s
 
 VOICE
-    There's a better path. Simon Wardley calls it pioneers,
-    settlers and town planners. Pioneers find what works.
-    Settlers turn it into a product. Town planners industrialise it:
+    There's a better path. Simon Wardley calls them explorers,
+    villagers and town planners. Explorers find what works.
+    Villagers turn it into a product. Town planners industrialise it:
     plain, efficient code that everyone can use.
 
 PICTURE
@@ -103,7 +103,7 @@ PICTURE
     "turn it into code", "share it". No Wardley axes on screen.
 
 ON SCREEN
-    pioneers → settlers → town planners
+    explorers → villagers → town planners
 
 SOURCES
     Article, "Explorers, villagers, town planners" (Simon Wardley's
@@ -248,7 +248,7 @@ BEAT 3                                       BEAT 4
 |  ~~ ~ ~~ ~ \______________ [▦▦▦] town    | |  ▸ line 3       |     /\  *  *          |
 | explore    turn it into code   share it  | |  [v1][v2][v3][v4][v5] ... (versions)     |
 |------------------------------------------| |------------------------------------------|
-| pioneers → settlers → town planners      | | 8 productions · 45 versions · on device  |
+| explorers → villagers → town planners    | | 8 productions · 45 versions · on device  |
 +------------------------------------------+ +------------------------------------------+
 
 BEAT 6                                       BEAT 8
@@ -276,5 +276,13 @@ BEAT 6                                       BEAT 8
 ## 6. v1.2: the creative director's notes (office/creative-director/data-centres-design-note.md)
 - Cover: A1, "The answer isn't a bigger data centre." is the pick ("this" in "Does this need a model at all?" has no referent on a still; it stays the last line). The audience panel tests both.
 - The horizontal cover's split (monolith left, tablet right) is drawn close, inside the centre 576 px (x 352 to 928), so it survives the 4:5 and square crops.
-- Beat 3 uses Wardley's own terms, pioneers, settlers and town planners, attributed to him (the article's "explorers, villagers" are Dinis's words; the story editor to confirm).
+- Beat 3: the story editor corrected the premise: both sets of terms are Wardley's. Explorers, villagers and town planners are his later names ("How to organise yourself: the dangerous path to Explorer, Villager and Town Planners", blog.gardeviance.org, 7 Dec 2023), which the article and Dinis use; the film uses them, attributed to Wardley. Page note: "he first called them pioneers, settlers and town planners".
 - End card name: cleared (c.productions, 30 Nov).
+
+## 7. design.c's notes on film 1's pictures (30 Nov)
+- Cover A1, the monolith against one lit tablet; "Does this need a model at all?" works as a line in beat 2 or 3 or as the end, not as a thumbnail.
+- Beat 1: grow the monolith by area, not height: 945/415 = 2.28 times the area, about 1.51 times each side.
+- Beat 2: identical small cards with the same loop arrow and a small meter, doubling (1, 2, 4 ...) until the frame fills, with one big total meter. No rack-like stacks or blinking lights.
+- Beat 5: coastlines only, from real boundary data, no borders; pause mark (two bars) over Scotland, a simple barrier at Dublin, in ink, never coral; source line at 24 px.
+- Beat 6: say what each percentage is of, on screen; bars from zero in a true 3 to 1 ratio; lights as generic dots on a coastline map, not on real cities.
+- Beat 7: identical code cards side by side slide into one teal shared card, with a real count ("N copies → 1 shared"; the number to be chosen from a real case or shown as an illustration, labelled so). Teal only.
