@@ -33,3 +33,10 @@ Layout, vertical: headline y 240 to 400, 64 px Bold ink; picture y 440 to 960; q
 - build-two-ways: the two-ways split for A1, rebuilt with the monolith and the tablet.
 
 No people, faces, logos or company marks; the young viewer never appears. Frames go back to design.c when built.
+
+## Notes and decisions, 30 November 2026
+- Creative director (office/creative-director/data-centres-design-note.md, 0283f03): the look is a yes. (1) The monolith's dark fill vanishes on the navy at grid size: use a lighter slate fill and test at 120 px wide. (2) Count houses as homes: 1 GW flat out is about 2.54 million average homes against 2.57 million households, so 254 of 257 dim (one arithmetic). A1 yes if the dim block against the lit tablet reads in 2 s. B1 "One building" is untrue; the qualifier must be at least 32 px inside the centre crop: "A planned 1 GW site, flat out. Electricity, not heat."
+- design.c, after the story editor's ruling: draw the campus as eight low blocks touching in two rows of four, inside one thin site outline, sharing one power line.
+- Film lead's decision on the film 2 cover headline: "One site. Every home in Scotland." ("One" in amber). The creative director proposed "One data centre."; the story editor ruled it is a campus, not one data centre, and design.c agrees "One site." holds. Qualifier at 32 px or more: "A planned 1 GW campus, flat out. / Electricity, not heat."
+- c.productions: closing on "We don't need these big data centres" is within the rule (the young viewer's title idea, in our words, unattributed, never implied to be a quote).
+- Cover still briefed to a scene-smith as lab/dc-cover; design.c does the 120 px and crop test before the audience panel.

@@ -27,7 +27,8 @@ BEAT 0 · Cover and hook · 5 s
 
 ON SCREEN (complete at t = 0, held 0.5 s, the cover)
     One site. Every home in Scotland.        ("One" in amber)
-    a planned 1 GW campus, flat out · electricity
+    A planned 1 GW campus, flat out.        (32 px or more)
+    Electricity, not heat.
 
 VOICE (made by AI)
     One planned data-centre campus in Scotland, running flat out,
@@ -35,8 +36,8 @@ VOICE (made by AI)
 
 PICTURE
     The field of 257 houses, mostly dimmed to outline; the ink monolith
-    at its foot, its power line glowing. (design.md, B1, with the
-    headline corrected: it is a campus of eight buildings, not one.)
+    at its foot (eight low blocks in two rows of four, one site outline,
+    one power line). (design.md, B1, headline corrected: a campus.)
 
 SOURCES
     fact-check.md rows 1 to 6; the story editor's agreed line.
@@ -202,8 +203,8 @@ BEAT 0 (cover)            BEAT 1                    BEAT 3
 | ⌂ ⌂ ⌂ ⌂ ⌂ ⌂ ⌂ ⌂    |    |   ░░ dimming ░░    |    |    /  |   \       |
 | ⌂ ⌂ ⌂ (outlines)   |    |      █████ 1 GW    |    |  [▭]  [▯]  [▢]    |
 |      █████ ←━━     |    |      █████         |    |   •    •    •     |
-| planned 1 GW, flat |    |   1 GW             |    |  (teal, lit)      |
-| out · electricity  |    |   ≈ 2.5 m homes    |    |--------------------|
+| planned 1 GW camp-|    |   1 GW             |    |  (teal, lit)      |
+| us, flat out.      |    |   ≈ 2.5 m homes    |    |--------------------|
 |--------------------|    |--------------------|    | run it on what we  |
 | (bottom fifth      |    | Scotland: 2.57 m   |    | have               |
 |  clear)            |    |                    |    |                    |
