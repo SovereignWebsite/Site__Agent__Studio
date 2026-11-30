@@ -30,3 +30,10 @@ The Europe bars: the US bar is now cut into three Europe-sized segments, so the 
 - "The computers we already have" arriving late. The path-beat windows would help only if the devices are recognisable.
 
 Real results (views, retention) outrank this panel when the film is out.
+
+## Addendum: the two follow-up fixes (dev ca270bd)
+Stills of the path and share beats again (reports/datacentres-film1-v02/dc1-path-ca270bd.jpg and dc1-share-ca270bd.jpg). No audio.
+- **Share beat: fixed.** "8 copies" and "illustration" now fade in together with the cards, at the same weight, and read at LinkedIn width. The lone-label oddity is gone.
+- **Path beat: fixed.** The zoom into one window lands a tablet and a laptop with code, each recognisable at its size, and the pull-back leaves small screens with bezels in the windows. All four viewers now read the code as arriving on devices inside buildings, which is people's own devices. This was the missing half of the turn's second clause.
+- **One small thing:** during the zoom (about 10 to 12 s into the beat) the "explorers → villagers → town planners" line sits over the close-up windows, and "villagers" crosses a building edge. Legible, but busy. The "turn it into code" and "share it" labels are off screen for those 2 to 3 seconds; the voice is carrying them. A darker band behind the heading, or keeping it clear of the close-up, would tidy it.
+- **Verdict:** nothing from this round is blocking.
