@@ -375,6 +375,46 @@
    "id": "dc-end",
    "title": "Data centres film 2: the end",
    "beat": "Back to the cover's field, the campus fading, then the house end card held 3 s on clean navy (beat 7, 8.5 s)."
+  },
+  {
+   "id": "dc1-demand",
+   "title": "Data centres film 1: the assumption",
+   "beat": "From the cover: the monolith and its power line pull back, a meter plate lands on its face as the 'more power' assumption is voiced (beat 1, 10 s)."
+  },
+  {
+   "id": "dc1-loops",
+   "title": "Data centres film 1: explore, don't run it forever",
+   "beat": "Faint trails wander a dark map from small amber specks; most stop, one closes its loop and is lifted into a small card (beat 2, 12 s)."
+  },
+  {
+   "id": "dc1-path",
+   "title": "Data centres film 1: explorers, villagers, town planners",
+   "beat": "Left to right on a dark map: exploring with AI, then sharing, then the town (beat 3, 13 s)."
+  },
+  {
+   "id": "dc1-proof",
+   "title": "Data centres film 1: our own example",
+   "beat": "A code card typed in line by line beside the tablet it draws on; the lines are the scene's own drawing code (beat 4, 13 s)."
+  },
+  {
+   "id": "dc1-map",
+   "title": "Data centres film 1: people are pushing back",
+   "beat": "Great Britain and Ireland stroked in from public-domain Natural Earth data; three blocks start to rise over Scotland and stop half-built (beat 5, 9 s)."
+  },
+  {
+   "id": "dc1-europe",
+   "title": "Data centres film 1: Europe, change the rules",
+   "beat": "A two-lane race track: Europe stops at 15%, the US runs on to 45%, a true 3:1 (beat 6, 13 s)."
+  },
+  {
+   "id": "dc1-share",
+   "title": "Data centres film 1: open source is energy policy",
+   "beat": "Eight identical code cards built side by side, each with its own meter: an illustration of teams paying again for the same thing (beat 7, 8 s)."
+  },
+  {
+   "id": "dc1-end",
+   "title": "Data centres film 1: the better question",
+   "beat": "The closing question, then the house end card held 3 s (beat 8, 9 s)."
   }
  ]
 }

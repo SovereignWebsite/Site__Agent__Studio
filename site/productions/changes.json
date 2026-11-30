@@ -4,6 +4,108 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "b4738b0",
+   "date_utc": "2026-11-30 13:33",
+   "what": "data-centres restart note: key published, film 1 v0.1 sent for notes",
+   "detail": ""
+  },
+  {
+   "commit": "a335c7c",
+   "date_utc": "2026-11-30 13:32",
+   "what": "data-centres/film1: production.json and v0.1 (nine scenes from treatment v1.3, voiced by AI, 106.6 s; for the Office's notes, not approved); restart note updated",
+   "detail": ""
+  },
+  {
+   "commit": "f976436",
+   "date_utc": "2026-11-30 13:32",
+   "what": "lab/dc1-share, lab/dc1-end: film 1 beats 7 and 8 (eight cards into one teal shared card, labelled illustration; the cover split again, calm block, many lit devices, \"Does this need a model at all?\", house end card held 3 s)",
+   "detail": ""
+  },
+  {
+   "commit": "4678831",
+   "date_utc": "2026-11-30 12:55",
+   "what": "audience-panel: now.md records the data-centres lead's third session",
+   "detail": ""
+  },
+  {
+   "commit": "a7a96cc",
+   "date_utc": "2026-11-30 12:55",
+   "what": "creative-director: now.md, data-centres lead's third session",
+   "detail": ""
+  },
+  {
+   "commit": "7eb9eee",
+   "date_utc": "2026-11-30 12:54",
+   "what": "c.productions: now.md, data-centres lead third session",
+   "detail": ""
+  },
+  {
+   "commit": "1f01664",
+   "date_utc": "2026-11-30 12:53",
+   "what": "data-centres restart note: hand-over from the second session (film 2 v0.3 ready for Dinis; film 1 at six of eight scenes)",
+   "detail": ""
+  },
+  {
+   "commit": "05b3f4d",
+   "date_utc": "2026-11-30 12:52",
+   "what": "lab/dc1-europe: film 1 beat 6, US 45% and Europe 15% of data-centre electricity in a true 3:1, then Europe's existing devices light; the closing line as one constant (power or electricity)",
+   "detail": ""
+  },
+  {
+   "commit": "aae0785",
+   "date_utc": "2026-11-30 12:47",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "169269e",
+   "date_utc": "2026-11-30 12:47",
+   "what": "lab/dc1-proof: film 1 beat 4, real code lines draw the cover on a tablet, then many devices; the article's figures, counted 30 Nov 2026",
+   "detail": ""
+  },
+  {
+   "commit": "38c610f",
+   "date_utc": "2026-11-30 12:47",
+   "what": "creative-director: data-centres film 2 v0.3 ready for Dinis",
+   "detail": ""
+  },
+  {
+   "commit": "584e8f6",
+   "date_utc": "2026-11-30 12:46",
+   "what": "data-centres film 2 v0.3: rebuilt on player 3 with no caption before the first voice (frame 0 clean); known issue removed",
+   "detail": ""
+  },
+  {
+   "commit": "b6a68eb",
+   "date_utc": "2026-11-30 12:45",
+   "what": "creative-director: brand note, new films on player3 (clean frame 0)",
+   "detail": ""
+  },
+  {
+   "commit": "8cd6c8f",
+   "date_utc": "2026-11-30 12:45",
+   "what": "player3.js: no in-frame caption before the scene's lead, so frame 0 is clean",
+   "detail": "At the creative director's request. Only player3.js (no version uses it yet, so no digest moves); player.js and player2.js are untouched. Checked on not-an-ai-video v0.3 with player3.js served in place of player2.js: frame 0 loses the caption that player2.js draws under the cover."
+  },
+  {
+   "commit": "27b3065",
+   "date_utc": "2026-11-30 12:45",
+   "what": "lab/dc1-path: film 1 beat 3, explorers, villagers, town planners: trails to one path to a card whose copies land as screens in a lit town",
+   "detail": ""
+  },
+  {
+   "commit": "b10ada1",
+   "date_utc": "2026-11-30 12:42",
+   "what": "lab/dc1-map round 2: Dublin's blocks beside Dublin with the grid lines into them gated (the limit was in the Dublin area); map dimmed in the caption band",
+   "detail": ""
+  },
+  {
+   "commit": "441ff43",
+   "date_utc": "2026-11-30 12:42",
+   "what": "data-centres film 2 v0.3 on player 3: no captions on the closing line and the end card (their words are on screen), as design.c and the creative director asked",
+   "detail": ""
+  },
+  {
    "commit": "42d621e",
    "date_utc": "2026-11-30 12:40",
    "what": "not-an-ai-video now.md: v0.5's files frozen (player 2 and every lab scene it plays)",
@@ -259,108 +361,6 @@
    "commit": "090c903",
    "date_utc": "2026-11-30 12:07",
    "what": "lab/dc-path: film 2 beats 2 and 3, the queue of monoliths, then explore, one path, code on the devices we have",
-   "detail": ""
-  },
-  {
-   "commit": "2e63976",
-   "date_utc": "2026-11-30 12:05",
-   "what": "lab/dc-number: film 2 beat 1, the campus as its own meter fills to the size of the house field (a comparison, 257 lit)",
-   "detail": ""
-  },
-  {
-   "commit": "d4f32c2",
-   "date_utc": "2026-11-30 12:03",
-   "what": "lab/dc-proof: film 2 beat 4, code beside frame (the card's lines draw the cover on a tablet)",
-   "detail": ""
-  },
-  {
-   "commit": "4e09230",
-   "date_utc": "2026-11-30 11:58",
-   "what": "data-centres restart note: second session, key and the film 2 scene build started",
-   "detail": ""
-  },
-  {
-   "commit": "75b7ffd",
-   "date_utc": "2026-11-30 11:57",
-   "what": "audience-panel: now.md records the new routing and the reports so far",
-   "detail": ""
-  },
-  {
-   "commit": "72edbc6",
-   "date_utc": "2026-11-30 11:57",
-   "what": "creative-director: now.md routes",
-   "detail": ""
-  },
-  {
-   "commit": "5324dee",
-   "date_utc": "2026-11-30 11:56",
-   "what": "c.productions: now.md, data-centres lead refreshed (new session id)",
-   "detail": ""
-  },
-  {
-   "commit": "67e9577",
-   "date_utc": "2026-11-30 11:56",
-   "what": "data-centres restart note: open items, holders, replies owed and review status at hand-over",
-   "detail": ""
-  },
-  {
-   "commit": "2329854",
-   "date_utc": "2026-11-30 11:54",
-   "what": "data-centres restart note: both films' treatments signed off and frame 0s passed; next steps for the build",
-   "detail": ""
-  },
-  {
-   "commit": "7713bad",
-   "date_utc": "2026-11-30 11:54",
-   "what": "creative-director: data-centres film 1 frame 0 passes",
-   "detail": ""
-  },
-  {
-   "commit": "7bbc7ef",
-   "date_utc": "2026-11-30 11:53",
-   "what": "lab/dc-cover-wide round 7: no block label, the figure as a floor caption (\"all data centres, worldwide\"), taller block; panel re-run filed",
-   "detail": ""
-  },
-  {
-   "commit": "382ab54",
-   "date_utc": "2026-11-30 11:51",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "25afab7",
-   "date_utc": "2026-11-30 11:51",
-   "what": "lab/newsreel-ident-c v0.3.1: the portrait amber cut to two tiles ending under the 's' (creative director)",
-   "detail": ""
-  },
-  {
-   "commit": "2d4bb3c",
-   "date_utc": "2026-11-30 11:51",
-   "what": "audience-panel: cover test round 2 of data-centres film 1: ready, 4 of 6 and 4 of 4",
-   "detail": ""
-  },
-  {
-   "commit": "469ef59",
-   "date_utc": "2026-11-30 11:51",
-   "what": "creative-director: data-centres film 1 frame 0 round 6, two notes",
-   "detail": ""
-  },
-  {
-   "commit": "c05e876",
-   "date_utc": "2026-11-30 11:50",
-   "what": "creative-director: ident C v0.3, one trim",
-   "detail": ""
-  },
-  {
-   "commit": "3a405b8",
-   "date_utc": "2026-11-30 11:50",
-   "what": "lab/dc-cover-wide round 6: huge block cut by the crops, tiny lit tablet, both sides labelled, IEA figure on the block",
-   "detail": ""
-  },
-  {
-   "commit": "e796016",
-   "date_utc": "2026-11-30 11:49",
-   "what": "productions: rebuild",
    "detail": ""
   }
  ]
