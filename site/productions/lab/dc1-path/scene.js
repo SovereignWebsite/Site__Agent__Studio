@@ -9,7 +9,10 @@
 // window, glowing teal (town planners: share it, everyone can use it). End state: the card on its path, every
 // building with its small teal screen, all three words lit. v0.2: the devices (laptop, tablet, phone) are about 30%
 // larger, in a larger lit window, and each building's amber windows dim as its device lands, so the end reads as
-// people's own devices lighting up (the computers we already have), not only a town of buildings. Nothing is drawn in the caption band (y 530 to 660; y 880 to
+// people's own devices lighting up (the computers we already have), not only a town of buildings. v0.2b (audience
+// panel): as the copies land the camera zooms briefly into one window (10 to 12.4 s) so its laptop is seen large, a
+// screen with code on it on a desk, then pulls back as the rest light; the devices have a bezel, a base and code lines
+// on their screens so they read as devices at any size. Nothing that matters is drawn in the caption band (y 530 to 660; y 880 to
 // 1100 in portrait). render(t) is a pure function of t; randomness is a fixed-seed PRNG run once in create(). WebGL
 // through the THREE passed in: one full-frame shader draws the ground, the map's contours and the town's warmth; a 2D
 // canvas on a second quad carries the drawing and the type. A lab scene component (see ../harness.js). Apache-2.0. By
@@ -40,7 +43,8 @@ const CODE_LEN = CODE.reduce((a, l) => a + l.reduce((b, [s]) => b + s.length, 0)
 // ---- Timing (s) ----
 const T = { words: [1.7, 2.4, 3.0], active: [4.0, 6.5, 9.0], allLit: 12.3, conv: [4.5, 5.5], meet: [4.9, 5.8],
   lExplore: 4.2, lCode: 6.9, lShare: 9.5, path1: [6.2, 6.9], card: [6.8, 7.3], type: [7.3, 8.5], path2: [8.9, 9.7],
-  copy0: 9.75, copyGap: 0.24, copyDur: 0.55, town: [8.8, 9.8], sync: 12.6, end: 13 };
+  copy0: 9.75, copyGap: 0.24, copyDur: 0.55, town: [8.8, 9.8], sync: 12.6, end: 13,
+  zoom: { in: [9.95, 10.7], out: [11.75, 12.35], k: 3, Z: 4.2 } };   // the close look: which copy (by landing order), how close
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
 const win = (t, a, b) => clamp((t - a) / (b - a)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -54,14 +58,14 @@ const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.s
 // card to the town and on as its back street. town: rows of [ground y, [x0, x1, floors, roof, windows] ...] from tx.
 // words: the stage labels [x, y, align]. ----
 const LAY = {
-  L: { W: 1280, H: 720, clipY: 720, label: [640, 14, 24], line: { cx: 640, base: 94, size: 42, maxW: 1000, lead: 0 },
+  L: { W: 1280, H: 720, clipY: 720, focus: [640, 340], label: [640, 14, 24], line: { cx: 640, base: 94, size: 42, maxW: 1000, lead: 0 },
     trails: { box: [40, 560, 140, 484], starts: 'left', c: [600, 340] },
     card: [690, 265, 300, 150], path1: [[600, 340], [690, 340]], path2: [[990, 340], [1050, 340], [1620, 340]], floor: 40,
     tx: 1050, rows: [[340, [[0, 96, 3, 'flat', 2], [110, 206, 2, 'saw', 3], [220, 300, 3, 'step', 2], [314, 410, 2, 'flat', 3], [424, 500, 3, 'flat', 2]]],
       [482, [[-20, 90, 2, 'flat', 3], [104, 200, 3, 'flat', 3], [214, 310, 2, 'step', 2], [324, 410, 2, 'flat', 2], [424, 520, 2, 'flat', 3]]]],
     words: { explore: [300, 512, 'center'], code: [840, 512, 'center'], share: [1300, 518, 'center'], size: 28 },
     cam: (t) => [lerp(lerp(-10, 200, ease(win(t, 5.9, 7.5))), 635, ease(win(t, 8.7, 10.5))), 0], warm: [1300, 370, 330, 190] },
-  P: { W: 720, H: 1280, clipY: 878, label: [360, 22, 24], line: { cx: 360, base: 98, size: 40, maxW: 672, lead: 48 },
+  P: { W: 720, H: 1280, clipY: 878, focus: [360, 560], label: [360, 22, 24], line: { cx: 360, base: 98, size: 40, maxW: 672, lead: 48 },
     trails: { box: [30, 690, 226, 424], starts: 'top', c: [360, 446] },
     card: [210, 515, 300, 150], path1: [[360, 446], [360, 515]], path2: [[360, 665], [360, 790], [760, 790], [-40, 790]], floor: 36,
     tx: 30, rows: [[790, [[0, 110, 3, 'flat', 3], [124, 236, 2, 'saw', 3], [384, 470, 2, 'flat', 2], [484, 660, 3, 'flat', 4]]],
@@ -234,12 +238,21 @@ void main() {
     else if (b.roof === 'step') { const [s0, s1, sy] = b.step; g.lineTo(s0, top); g.lineTo(s0, sy); g.lineTo(s1, sy); g.lineTo(s1, top); }
     else { g.lineTo(x0 - 3, top); g.lineTo(x0 - 3, top - 5); g.lineTo(x1 + 3, top - 5); g.lineTo(x1 + 3, top); }
     g.lineTo(x1, top); g.lineTo(x1, gy); g.closePath(); };
-  // a tiny generic device standing in a window: laptop, tablet or phone, its screen lit teal
+  // a small generic device standing in a window: laptop, tablet or phone, a dark body with a bezel, its screen lit
+  // teal with a few lines of code on it (the copy that landed); drawn so it still reads as a device when seen large
   const drawDevice = (kind, cx, by, s, a) => {
-    g.save(); g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 1.3; g.lineJoin = 'round'; g.fillStyle = rgba('#8ff0e6', 0.95);
-    if (kind === 0) { g.beginPath(); g.roundRect(cx - 7 * s, by - 11 * s, 14 * s, 9 * s, 1); g.fill(); g.stroke(); g.beginPath(); g.moveTo(cx - 9 * s, by - 1); g.lineTo(cx + 9 * s, by - 1); g.stroke(); }
-    else if (kind === 1) { g.beginPath(); g.roundRect(cx - 5 * s, by - 14 * s, 10 * s, 13 * s, 1.5); g.fill(); g.stroke(); }
-    else { g.beginPath(); g.roundRect(cx - 3.2 * s, by - 13 * s, 6.4 * s, 12 * s, 1.5); g.fill(); g.stroke(); }
+    g.save(); g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = 1.3; g.lineJoin = 'round';
+    const body = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = '#16263a'; g.fill(); g.stroke(); };
+    const screen = (x, y, w, h) => { g.fillStyle = rgba('#8ff0e6', 0.95); g.fillRect(x, y, w, h);
+      const lh = h / 5; [[0, 0.55], [0.15, 0.75], [0.15, 0.4], [0, 0.3]].forEach(([ind, len], j) => {
+        g.fillStyle = j === 0 ? rgba('#0f5a55', 0.85) : rgba(NAVY0, 0.5); g.fillRect(x + w * (0.1 + ind * 0.8), y + lh * (0.7 + j), w * 0.8 * len, lh * 0.38); }); };
+    if (kind === 0) { // laptop: the lid with its screen, then the base seen from the front
+      body(cx - 7 * s, by - 12 * s, 14 * s, 10 * s, 0.8 * s); screen(cx - 6 * s, by - 11 * s, 12 * s, 8 * s);
+      g.beginPath(); g.moveTo(cx - 7.4 * s, by - 2 * s); g.lineTo(cx + 7.4 * s, by - 2 * s); g.lineTo(cx + 9 * s, by); g.lineTo(cx - 9 * s, by); g.closePath();
+      g.fillStyle = '#2a3f58'; g.fill(); g.stroke(); }
+    else if (kind === 1) { body(cx - 5 * s, by - 14 * s, 10 * s, 13 * s, 1.2 * s); screen(cx - 4 * s, by - 13 * s, 8 * s, 11 * s); }
+    else { body(cx - 3.2 * s, by - 13 * s, 6.4 * s, 12 * s, 1.1 * s); screen(cx - 2.6 * s, by - 11.8 * s, 5.2 * s, 9.6 * s);
+      g.fillStyle = rgba(INK, 0.7); g.fillRect(cx - 0.9 * s, by - 12.6 * s, 1.8 * s, 0.35 * s); }
     g.restore(); };
   const drawTown = (t, town, townA) => {
     for (const b of town) {
@@ -255,7 +268,7 @@ void main() {
     for (const b of town) for (const w of b.wins) if (!w.off) glow(w.x + w.w / 2, w.y + w.h / 2, 20 * b.ds, AMBER, 0.15 * townA * (1 - 0.55 * ease(win(t, b.tc + T.copyDur, b.tc + T.copyDur + 0.6))));
     g.globalCompositeOperation = 'source-over';
   };
-  const drawCopies = (t, L, town) => {
+  const drawCopies = (t, L, town, focus, z) => {
     const [x, y, w, h] = L.card; let flash = 0, landed = 0;
     for (const b of town) {
       const sl = b.wins.find((q) => q.slot), tx = sl.x + sl.w / 2, ty = sl.y + sl.h / 2, t0 = b.tc, p = win(t, t0, t0 + T.copyDur), dd = t - t0;
@@ -265,12 +278,15 @@ void main() {
       if (land > 0) { g.globalCompositeOperation = 'lighter'; glow(tx, ty, 18 + 26 * pop, TEAL, 0.35 + 0.45 * pop); g.globalCompositeOperation = 'source-over';
         drawDevice(b.kind, tx, sl.y + sl.h - 3, 1.3 * b.ds * lerp(0.5, 1, easeOut(land)) * (1 + 0.2 * pop), land); }
       if (p <= 0 || p >= 1) continue;
+      const fa = b === focus ? 1 : 1 - 0.85 * z;   // in the close look, only the copy for the window in view is clear
+      if (fa <= 0.02) continue; g.save(); g.globalAlpha = fa;
       const e = ease(p), fx = clamp(tx, x + 30, x + w - 30), fy = L === LAY.L ? y + h / 2 : y + h;
       const fx2 = L === LAY.L ? x + w : fx, mx = lerp(fx2, tx, 0.5), my = Math.min(fy, ty) - 40 - 0.12 * Math.abs(tx - fx2);
       const qx = (1 - e) ** 2 * fx2 + 2 * (1 - e) * e * mx + e * e * tx, qy = (1 - e) ** 2 * fy + 2 * (1 - e) * e * my + e * e * ty;
       const cw = lerp(w * 0.28, sl.w * 0.8, e), ch = lerp(h * 0.28, sl.h * 0.75, e);
       g.save(); g.setLineDash([4, 3]); g.strokeStyle = rgba(TEAL, 0.95); g.lineWidth = 2; g.beginPath(); g.roundRect(qx - cw / 2, qy - ch / 2, cw, ch, 3); g.stroke(); g.restore();
       for (let j = 0; j < 3; j++) { g.fillStyle = rgba(j < 1 ? TEAL : INK, 0.75 * (1 - e)); g.fillRect(qx - cw / 2 + 5, qy - ch / 2 + 5 + j * (ch - 10) / 2.5, (cw - 10) * [0.5, 0.75, 0.3][j], 1.6); }
+      g.restore();
     }
     flash = Math.max(flash, 0.8 * Math.exp(-Math.abs(t - T.sync) / 0.22));   // all together at the end: one code, everywhere
     return { flash, landed: landed / town.length };
@@ -304,18 +320,24 @@ void main() {
   function render(time, w, h) {
     const t = reduced ? T.end : clamp(time, 0, T.end), key = h > w ? 'P' : 'L', L = LAY[key], { trails, town } = W[key];
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; renderer.setSize(w, h, false); hud.width = w; hud.height = h; }
-    const sc = w / L.W, [camX, camY] = L.cam(t);
+    const sc0 = w / L.W, [camX0, camY0] = L.cam(t);
+    // the close look: a brief zoom into one building's window as its device lands, then back out as the rest light
+    const Zm = T.zoom, z = ease(win(t, Zm.in[0], Zm.in[1])) * (1 - ease(win(t, Zm.out[0], Zm.out[1])));
+    const fb = town.find((b) => b.k === Zm.k), fw = fb.wins.find((q) => q.slot), fx = fw.x + fw.w / 2, fy = fw.y + fw.h / 2;
+    const Zk = lerp(1, Zm.Z, z), sc = sc0 * Zk;
+    const px = lerp((fx - camX0) * sc0, L.focus[0] * sc0, z), py = lerp((fy - camY0) * sc0, L.focus[1] * sc0, z);
+    const camX = fx - px / sc, camY = fy - py / sc;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
     U.uRes.value.set(w, h); U.uCam.value.set(camX, camY); U.uK.value = sc; U.uMap.value = lerp(lerp(0.35, 1, win(t, 0, 1.2)), 0.55, ease(win(t, 6, 9)));
     U.uWarm.value.set(...L.warm);
 
-    g.save(); g.beginPath(); g.rect(0, 0, w, L.clipY * sc); g.clip();
+    g.save(); g.beginPath(); g.rect(0, 0, w, L.clipY * sc0); g.clip();
     g.setTransform(sc, 0, 0, sc, -camX * sc, -camY * sc);
     const townA = lerp(0.78, 1, ease(win(t, T.town[0], T.town[1])));
     drawTown(t, town, townA);
     drawTrails(t, L, trails);
     drawPath(t, L);
-    const cp = drawCopies(t, L, town);
+    const cp = drawCopies(t, L, town, fb, z);
     U.uWarmA.value = townA; U.uTealA.value = cp.landed;
     // the card: drawn stroke by stroke on the path, then typed; it never moves; it flashes teal as each copy leaves
     const op = ease(win(t, T.card[0], T.card[1]));
@@ -329,7 +351,7 @@ void main() {
     g.restore();
 
     // ---- type fixed to the frame ----
-    g.setTransform(sc, 0, 0, sc, 0, 0);
+    g.setTransform(sc0, 0, 0, sc0, 0, 0);
     { const [lx, ly, ls] = L.label; g.font = `400 ${ls}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top';
       g.save(); g.shadowColor = rgba(NAVY0, 0.9); g.shadowBlur = 10; g.fillStyle = rgba(INK, 0.7); g.fillText(LABEL, lx, ly); g.restore(); }
     drawLine(t, L);
