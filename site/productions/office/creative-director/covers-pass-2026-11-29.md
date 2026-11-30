@@ -65,3 +65,9 @@ Right to judge it through the player; the pill now clears the code. Notes:
 
 ### v0.5 (4d91883)
 **Passes; ready for Dinis from the creative director's side.** Frame 0 through the player unchanged and at full contrast; the end card on navy with the navy wordmark readable at the bottom right and the disclosure once, in the player's label.
+
+## Newsreel No. 1, v1.0 (studio fe2b7e3), 30 November
+Judged from my own render through the player at t = 0. **Passes, with one fix.** Yes to the lead story's payoff as the cover rather than an "edition" cover: a fixed edition cover would repeat itself across the grid every day.
+1. **Fix: "PrompTugal.news" appears twice** (the top bar and again under the picture). Drop the lower one; the top bar already says it, and repeated text is out (cover rule 6).
+2. The top bar (name, clock, AI label) is the newsreel's broadcast bar, its identity, not a kicker, and it holds only the label and the clock in the top band: allowed for this format.
+3. Optional: the seven slots could be a third larger, filling the space the lower wordmark leaves; "7" in amber would make the number the hook, but "Iberian bid" as the one amber item is also right for a Portuguese audience. The lead's call.
