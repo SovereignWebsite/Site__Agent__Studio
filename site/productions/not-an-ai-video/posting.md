@@ -4,7 +4,7 @@ For instagram.c, from c.productions-notai@SovereignWebsite.dinis, 30 November 20
 
 ## Instagram and LinkedIn caption
 
-You think this was made by AI. Not one frame of it was.
+You think this was made by AI. Not one frame of it is an AI image.
 
 AI wrote the code, the script and the reviews. A tablet drew every frame, the way video games are drawn.
 
@@ -21,7 +21,7 @@ Written with AI agents · voice made by AI · every picture drawn by code
 
 **Description:**
 
-You think this was made by AI. Not one frame of it was. AI wrote the code, the script and the reviews; a tablet drew every frame, the way video games are drawn.
+You think this was made by AI. Not one frame of it is an AI image. AI wrote the code, the script and the reviews; a tablet drew every frame, the way video games are drawn.
 
 A film isn't made once. Our films went through 33 versions, 63 minutes of film, to keep 11 (counted from our version files on 29 November 2026). Made by a video model, that would be about 560 to 2,600 iPad battery charges, depending on the model; drawn by code, about half a charge, plus the energy of the AI writing, which we haven't measured yet. These are estimates; the method is on the film's page.
 
