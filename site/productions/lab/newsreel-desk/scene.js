@@ -124,7 +124,7 @@ const TICK_OPEN = [['29 Nov', H1], ['26 Nov', H2], ['26 Nov', H3]];
 const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the story is saying
 const COVER = 'Europe to back up to 7 AI gigafactories';
 const STAKES = {
-  head: 'Up to 7 AI gigafactories for the EU', bid: 'Iberian bid: Portugal and Spain',
+  head: 'Up to 7 AI gigafactories for the EU', bid: 'Portugal: part of an Iberian bid',
   money: 'Portugal: up to €200 million (first stage), matched by EuroHPC',
   c1: "The government's figures, not checked", c2: 'Not confirmed: whether the bid was submitted',
 };

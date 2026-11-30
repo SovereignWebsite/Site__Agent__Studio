@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7ef1f03",
+   "date_utc": "2026-11-30 10:44",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "cd01515",
    "date_utc": "2026-11-30 10:44",
    "what": "newsreel No. 1 cover, from the audience panel: '7 AI gigafactories. Will Portugal get one?' (7 words, Portugal in the grid), the AI label inside the crop",
@@ -355,12 +361,6 @@
    "commit": "c78b826",
    "date_utc": "2026-11-29 22:20",
    "what": "lab/notai-*: v0.3 work in progress (cover clear of the label; making and batteries still in their rounds)",
-   "detail": ""
-  },
-  {
-   "commit": "a523abe",
-   "date_utc": "2026-11-29 22:17",
-   "what": "lab/notai-cover, notai-making, notai-batteries: v0.3 work in progress (builders still in their rounds; not reviewed)",
    "detail": ""
   }
  ]
