@@ -31,12 +31,12 @@ const DIM = Math.round(HOMES_FLAT_OUT / PER_HOUSE);    // 254 of the 257 go dark
 const LIT = 3;
 
 // ---- The field, in picture units (1 unit = 1 px in portrait). Origin: the aisle's centre at the field's top. ----
-// A uniform grid of 21 columns (c = -10..10, pitch 32) and 13 rows (pitch 31). Column 0 is the aisle the power line runs
-// down; only the top cell of the aisle holds a house. Rows 0 to 11 are full on both sides (10 + 10), the last row is
-// 8 + 8 hugging the aisle, so the field tapers into the line: 21 + 11 x 20 + 16 = 257.
-const PX = 32, PY = 31, COLS = 21, ROWS = 13, HALF = 10;
+// A uniform grid of 25 columns (c = -12..12, pitch 32) and 11 rows (pitch 31), drawn at FS. Column 0 is the aisle the
+// power line runs down; only the top cell of the aisle holds a house. Rows 0 to 9 are full on both sides (12 + 12), the
+// last row is 8 + 8 hugging the aisle, so the field tapers into the line: 25 + 9 x 24 + 16 = 257.
+const PX = 32, PY = 31, COLS = 25, ROWS = 11, HALF = 12;
 const FS = 26 / 32;                                    // the field is drawn at this scale: a 26 px pitch, houses about 21 px
-const LIT_AT = [[2, -7], [6, 6], [10, -3]];            // (row, column) of the three still lit
+const LIT_AT = [[2, -9], [4, 8], [7, -4]];            // (row, column) of the three still lit
 const houses = [];
 for (let r = 0; r < ROWS; r++) for (let c = -HALF; c <= HALF; c++) {
   const inAisle = c === 0, last = r === ROWS - 1;
@@ -50,23 +50,22 @@ export const numbers = { TOTAL, DRAWN: houses.length, DIM: nDim, LIT: nLit, SHAR
 
 // The campus (unscaled): eight blocks 64 x 42 touching in two rows of four, inside one site boundary; the line meets its top.
 const FIELD_H = (ROWS - 1) * PY + 27;                   // 399
-const CB = { x0: -128, x1: 128, y0: FIELD_H * FS + 22, bw: 64, bh: 42, roof: 10 }; CB.y1 = CB.y0 + 2 * CB.bh;
+const CB = { x0: -128, x1: 128, y0: FIELD_H * FS + 20, bw: 64, bh: 40, roof: 9 }; CB.y1 = CB.y0 + 2 * CB.bh;
 const SITE = { x0: CB.x0 - 12, x1: CB.x1 + 12, y0: CB.y0 - 12, y1: CB.y1 + 12 };
 
 // ---- Colours ----
 const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', SLATE = '#33496a';
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-const HEAD = { P: [[['One', AMBER], [' data-centre', INK]], [['campus. Every home', INK]], [['in Scotland.', INK]]],
-  L: [[['One', AMBER], [' data-centre campus.', INK]], [['Every home in Scotland.', INK]]] };
-const QUAL = ['A planned 1 GW campus, flat out.', 'Electricity, not heat.'];
+const HEAD = [[['One', AMBER], [' campus could', INK]], [['use Scotland\u2019s', INK]], [['household electricity.', INK]]]; // both sizes
+const QUAL = 'A planned 1 GW data-centre campus, flat out.';   // one line; "electricity, not heat" is in the voice and on the page
 const LABEL = 'Drawn by code · voice made by AI · sources on the page';
 
 // ---- Layouts (screen px). pic: where the picture origin lands and its scale. ----
 const LAY = {
-  P: { label: [18, 132, 26, 24], head: { x: 24, base: 334, size: 60, lead: 64, maxW: 672 }, pic: { x: 360, y: 490, s: 1 },
-    legend: { x: 516, size: 24 }, qual: { x: 360, base: [981, 1016], size: 32 } },
-  L: { label: [352, 78, 20], head: { x: 352, base: 142, size: 46, lead: 50, maxW: 576 }, pic: { x: 640, y: 206, s: 0.64 },
-    legend: { x: 748, size: 20 }, qual: { x: 640, base: [536, 566], size: 26 } },
+  P: { label: [18, 200, 26, 24], head: { x: 24, base: 334, size: 60, lead: 64, maxW: 672 }, pic: { x: 360, y: 480, s: 1 },
+    legend: { size: 28, gap: 14 }, qual: { x: 360, base: 944, size: 32, maxW: 680 } },
+  L: { label: [352, 78, 20], head: { x: 352, base: 140, size: 44, lead: 47, maxW: 576 }, pic: { x: 640, y: 254, s: 0.56 },
+    legend: { size: 20, gap: 10 }, qual: { x: 640, base: 516, size: 26, maxW: 576 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -133,7 +132,7 @@ void main() {
   float glowF = 0.0;
   if (q.y > 26.0 && q.y < FH + 2.0) {
     float k = floor((q.y - 27.0) / PY), yy = 27.0 + 2.0 + k * PY;
-    float reach = (k >= ${ROWS - 2}.0) ? 8.0 * PX + 13.0 : 10.0 * PX + 13.0;
+    float reach = (k >= ${ROWS - 2}.0) ? 8.0 * PX + 13.0 : ${HALF}.0 * PX + 13.0;
     float ax = abs(q.x);
     if (ax < reach) { float near = 1.0 - ax / reach, dy = pxF(abs(q.y - yy));
       float a = (0.05 + 0.8 * near * near * near) * (0.75 + 0.25 * k / ${ROWS - 1}.0);
@@ -156,7 +155,7 @@ void main() {
     col = mix(col, uAmber, 0.16 + 0.10 * arrive);   // the slate warmed by what has pooled here
     col = mix(col, uInk, 0.5 * line(px(ly - ${f(CB.roof)}), 1.0));
     float bx = mod(p.x - CB.x, ${f(CB.bw)}), wk = floor((bx - 8.0) / 10.0), wx = bx - 8.0 - wk * 10.0;
-    float wrow = (ly > 16.0 && ly < 23.0) || (ly > 29.0 && ly < 36.0) ? 1.0 : 0.0;
+    float wrow = (ly > 15.0 && ly < 21.0) || (ly > 28.0 && ly < 34.0) ? 1.0 : 0.0;
     float lit = wrow * step(0.0, wk) * step(wk, 4.0) * step(wx, 6.0);
     col = mix(col, mix(uAmber, vec3(1.0, 0.94, 0.78), 0.25 + 0.5 * arrive), lit * 0.95);
 
@@ -179,7 +178,7 @@ void main() {
     float kind = texture2D(uCells, vec2((c + ${HALF}.0 + 0.5) / ${COLS}.0, (r + 0.5) / ${ROWS}.0)).r;
     vec2 lp = q - vec2(c * PX, r * PY);
     float d = sdHouse(lp), dpx = pxF(d);
-    if (kind > 0.3 && kind < 0.75) { col = mix(col, uAmber, 0.27 * line(dpx, 1.3)); }   // dimmed: an amber outline at about a quarter
+    if (kind > 0.3 && kind < 0.75) { col = mix(col, uAmber, 0.40 * line(dpx, 1.3)); }   // dimmed: an amber outline at about 40%
     else if (kind > 0.75) {
       float fl = (c < -5.0) ? uFlick.x : (c > 0.0 ? uFlick.y : uFlick.z);
       float inside = clamp(0.5 - dpx, 0.0, 1.0);
@@ -215,7 +214,7 @@ void main() {
     if (lw > room) { lfs = Math.max(L.label[3] || 0, Math.floor(lfs * room / lw * 10) / 10); g.font = `400 ${lfs}px ${FONT}`; }
     g.fillStyle = 'rgba(244,241,232,0.7)'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(LABEL, L.label[0], L.label[1]);
     // headline, fitted to its width
-    const H = L.head, lines = h >= w ? HEAD.P : HEAD.L; g.textBaseline = 'alphabetic';
+    const H = L.head, lines = HEAD; g.textBaseline = 'alphabetic';
     let fs = H.size; g.font = `700 ${fs}px ${FONT}`;
     const widest = Math.max(...lines.map((ln) => ln.reduce((a, [s]) => a + g.measureText(s).width, 0)));
     if (widest > H.maxW) fs = Math.floor(fs * H.maxW / widest); g.font = `700 ${fs}px ${FONT}`;
@@ -227,16 +226,29 @@ void main() {
     g.beginPath(); g.arc(gx, gy, gr, Math.PI, 2 * Math.PI); g.strokeStyle = 'rgba(244,241,232,0.8)'; g.lineWidth = Math.max(1, 1.5 * P.s); g.stroke();
     g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + gr * 0.95 * Math.cos(-0.12), gy - gr * 0.95 * Math.sin(0.12)); g.strokeStyle = AMBER; g.lineWidth = Math.max(1.5, 2.5 * P.s); g.stroke();
     g.font = `700 ${Math.round(24 * P.s)}px ${FONT}`; g.fillStyle = AMBER; g.textAlign = 'left'; g.fillText('1 GW', mx + 38 * P.s, my + 22.5 * P.s);
-    // legend: one house shape = 10,000 homes
-    const lg = { ...L.legend, y: Y(CB.y0) + 4 }, hs = P.s * FS, hx = lg.x + 13 * hs, hy = lg.y - 2;
-    g.beginPath(); [[-13, 27], [13, 27], [13, 12], [0, 0], [-13, 12]].forEach(([a, b], i) => (i ? g.lineTo(hx + a * hs, hy + b * hs) : g.moveTo(hx + a * hs, hy + b * hs))); g.closePath();
-    g.strokeStyle = 'rgba(255,200,87,0.8)'; g.lineWidth = 1.5; g.stroke();
-    g.font = `400 ${lg.size}px ${FONT}`; g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'top';
-    g.fillText('each house', lg.x + 26 * hs + 8, lg.y - 4); g.fillText('= 10,000 homes', lg.x, lg.y - 4 + lg.size * 1.25);
+    // legend, two short lines each side of the campus: "each [house] = 10,000 homes" and "lit [house] = what's left".
+    // The house shapes are drawn (an amber outline; a filled amber one), not a font glyph.
+    const lg = L.legend, sz = lg.size, hs = sz * 0.78 / 27, iw = 26 * hs, sp = sz * 0.28;
+    g.font = `400 ${sz}px ${FONT}`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    const runW = (runs) => runs.reduce((a, r) => a + (typeof r === 'string' ? g.measureText(r).width : iw + 2 * sp), 0);
+    const runs = (items, x, base, right) => {
+      let cx = right ? x - runW(items) : x;
+      for (const r of items) {
+        if (typeof r === 'string') { g.fillStyle = INK; g.fillText(r, cx, base); cx += g.measureText(r).width; continue; }
+        const hx = cx + sp + iw / 2, hy = base - 27 * hs; g.beginPath();
+        [[-13, 27], [13, 27], [13, 12], [0, 0], [-13, 12]].forEach(([a, b], i) => (i ? g.lineTo(hx + a * hs, hy + b * hs) : g.moveTo(hx + a * hs, hy + b * hs))); g.closePath();
+        if (r.lit) { g.fillStyle = AMBER; g.fill(); } else { g.strokeStyle = AMBER; g.lineWidth = Math.max(1.5, sz / 14); g.stroke(); }
+        cx += iw + 2 * sp;
+      }
+    };
+    const cy = Y((SITE.y0 + SITE.y1) / 2), b1 = cy - 0.12 * sz, b2 = b1 + 1.25 * sz;
+    runs(['each', { lit: false }, '='], X(SITE.x0) - lg.gap, b1, true); runs(['10,000 homes'], X(SITE.x0) - lg.gap, b2, true);
+    runs(['lit', { lit: true }, '='], X(SITE.x1) + lg.gap, b1, false); runs(['what\u2019s left'], X(SITE.x1) + lg.gap, b2, false);
     // qualifier
     const Q = L.qual; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.font = `600 ${Q.size}px ${FONT}`; g.fillStyle = INK; g.fillText(QUAL[0], Q.x, Q.base[0]);
-    g.font = `400 ${Q.size}px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.85)'; g.fillText(QUAL[1], Q.x, Q.base[1]);
+    g.font = `600 ${Q.size}px ${FONT}`; g.fillStyle = INK; g.letterSpacing = '0px';
+    const qw = g.measureText(QUAL).width; if (qw > Q.maxW) g.letterSpacing = `${-Math.min(0.6, (qw - Q.maxW) / QUAL.length).toFixed(2)}px`; // tighten a touch, never shrink
+    g.fillText(QUAL, Q.x, Q.base); g.letterSpacing = '0px';
     tex.needsUpdate = true;
   }
 
