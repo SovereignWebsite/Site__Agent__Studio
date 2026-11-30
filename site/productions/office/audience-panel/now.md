@@ -6,3 +6,10 @@
 
 ## Restart note
 At any refresh: retire site/keys/audience-panel.json to site/keys/retired/ in a signed commit, make a new key with tools/setup-signing.sh, read personas.md and protocol.md, and carry on from the last report in reports/. The personas do not change on a restart.
+
+## Routing (30 Nov 2026)
+- conductor.c: write to session_01Kw9UwBmtg1sRfbRHgRvpLL (the fourth session).
+- Data-centres film lead (refreshed by c.productions): session_01Kw9UwCe9cwmCrBh5BmN9vw. The old one (session_01Kw9UwBQPc2jhffuv5zpWyY) has stopped.
+
+## Reports so far (reports/)
+SGit film 1 cover (rounds 1 and 2); not-an-AI video cover (rounds 1 to 3, the wider peel, through player 2 at v0.3); newsreel No. 1 cover (rounds 1 and 2, final); data-centres film 2 cover (rounds 1 to 3); data-centres film 1 cover (rounds 1 and 2).
