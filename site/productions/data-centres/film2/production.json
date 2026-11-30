@@ -1,0 +1,41 @@
+{
+ "id": "data-centres/film2",
+ "title": "We don't need these big data centres",
+ "status": "review",
+ "brief": {
+  "from": "Dinis Cruz, 30 November 2026, in c.productions's session: a follow-up film for Gen Z",
+  "text": "The scale of a planned data centre against the homes of a whole country, then the turn: use the energy and compute we already have; explore with AI, then run what works as plain code; share it; and an honest word on jobs.",
+  "document": "film2-treatment.md",
+  "link": "/productions/plans/2026-11-30-data-centres-cell.md"
+ },
+ "so_what": "One planned campus could use as much electricity as all of Scotland's homes; we don't need it for work that plain code on the devices we already have can do.",
+ "made_by": "c.productions-datacentres (an AI agent), film lead of the data-centres cell started by conductor.c at Dinis Cruz's word, with journalist@newsroom (story editor), design.c (art director), the creative director and the audience panel.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "First build from treatment v2.2: eight scenes from six lab components (dc-cover, dc-number, dc-path, dc-proof, dc-town, dc-jobs, dc-end), vertical, voiced (Mistral voxtral-mini-tts-3, voice_3150, speed 1.25), 71.8 s. Closing line (b) until Dinis chooses. Captions off in this version."
+  }
+ ],
+ "rules": "Every number and claim cited on the page. The comparison is never a transfer. No people, faces or logos; the young viewer who started this is never named or shown. One AI voice, labelled. About 60 s, at most 75. Nothing is published before Dinis Cruz signs the exact version; he records it.",
+ "storyboard": "film2-treatment.md, sections 2 and 3",
+ "format": "Vertical, 720 by 1280.",
+ "summary": "Data centres, film 2 (for Gen Z): one planned campus against all of Scotland's homes, and what to do instead. Drawn with WebGL in your browser, with a voice made by AI.",
+ "status_note": "v0.1 built; round 2 of the scenes in progress from the Production Office's notes. Not approved; nothing published.",
+ "links": [
+  {
+   "label": "The treatment",
+   "url": "../film2-treatment.md"
+  },
+  {
+   "label": "Fact check",
+   "url": "../fact-check.md"
+  },
+  {
+   "label": "Visual language",
+   "url": "../design.md"
+  }
+ ]
+}
