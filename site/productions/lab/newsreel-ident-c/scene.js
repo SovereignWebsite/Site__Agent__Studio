@@ -3,16 +3,16 @@
 // circles across the joints, an eight-point star, half-discs at the edges): not a copy of any real tile design.
 // [0,0.1] the cover: a navy tile wall, the motif in teal, the first tiles on the left already turning amber and teal.
 // [0,1.3] wave one: the tiles flip from navy to amber and teal in a wave that rolls from the left across the wall.
-// [1.1,2.05] wave two closes in from the edges: each tile turns again and shows its piece of the wordmark.
-// HIT at 2.05 s: the last tiles, in the centre, land; the wordmark is whole (a flash and a sheen).
-// [2.05,3.0] the outer ring of tiles (in portrait, two bands at the top and bottom) stays amber and teal as the panel's
+// [1.15,1.95] wave two closes in from the edges: each tile turns again and shows its piece of the wordmark.
+// HIT at 1.95 s: the last tiles, in the centre, land; the wordmark is whole (a flash and a sheen).
+// [1.95,3.0] the outer ring of tiles (in portrait, two bands at the top and bottom) stays amber and teal as the panel's
 // border; the joints close so the word reads clean, "The latest from Portugal" rises in, a slow push.
 // Uses Inter and the channel's colours from ../newsreel-desk/scene.js. A lab scene component (see ../harness.js).
 // render(t) is a pure function of t (each tile's timing comes from a fixed hash of its position). Apache-2.0.
 
 import { LAYER, loadInter } from '../newsreel-desk/scene.js';
 
-export const HIT = 2.05;   // seconds: the instant the wordmark resolves (for the music)
+export const HIT = 1.95;   // seconds: the instant the wordmark resolves (for the music)
 export const meta = {
   id: 'newsreel-ident-c',
   title: 'PrompTugal.news ident C: the tiles',
@@ -160,7 +160,7 @@ export async function create({ canvas, THREE, reduced }) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.globalAlpha = 1;
     // the hit: a flash from the centre
     const fl = t >= HIT ? Math.exp(-(t - HIT) / 0.14) : 0;
-    if (fl > 0.01) { const rg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.55); rg.addColorStop(0, `rgba(255,236,190,${0.45 * fl})`); rg.addColorStop(1, 'rgba(255,200,87,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
+    if (fl > 0.01) { const rg = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.55); rg.addColorStop(0, `rgba(255,214,120,${0.26 * fl})`); rg.addColorStop(1, 'rgba(255,200,87,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
     const b = markBox(W, H), lk = sstep(prog(t, T_LINE[0], T_LINE[1]));
     if (lk > 0) {
       const ps = 1 / push, ly = H / 2 + (b.my + b.mS * 0.62 - H / 2) * ps + (1 - lk) * 14 * u;

@@ -144,12 +144,12 @@ export async function create({ canvas, THREE, reduced }) {
     const lon = LIS[0] + lerp(6, -2, t / 3), elev = port ? 46 : 60;
     spin.rotation.set(0, -lon * D2R, 0); tilt.rotation.set((LIS[1] - elev) * D2R, 0, 0);
     const k = ease(t / 3), dist = lerp(port ? 1.75 : 1.55, port ? 1.6 : 1.42, k);
-    cam.aspect = W / H; cam.fov = port ? 62 : 40; cam.position.set(0, port ? 1.3 : 1.22, dist); cam.lookAt(0, port ? 0.74 : 1.07, 0); cam.updateProjectionMatrix();
+    cam.aspect = W / H; cam.fov = port ? 62 : 40; cam.position.set(0, port ? 1.3 : 1.22, dist); cam.lookAt(0, port ? 0.74 : 1.07, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);   // so project() below uses this frame's camera
     gU.uT.value = t; gU.uHit.value = t >= HIT ? Math.exp(-(t - HIT) / 0.25) : 0;
     // the horizon's height on screen, for the sky's haze
     tmp.set(0, 1, 0).project(cam); skyU.uRes.value.set(W, H); skyU.uHz.value = clamp(tmp.y * 0.5 + 0.5, 0, 1); skyU.uT.value = t;
     // Lisbon on screen
-    globe.updateMatrixWorld(true); tmp.copy(L).applyMatrix4(globe.matrixWorld).project(cam); const lx = (tmp.x * 0.5 + 0.5) * W, ly = (0.5 - tmp.y * 0.5) * H;
+    tilt.updateMatrixWorld(true); tmp.copy(L).applyMatrix4(globe.matrixWorld).project(cam); const lx = (tmp.x * 0.5 + 0.5) * W, ly = (0.5 - tmp.y * 0.5) * H;
 
     // ---- HUD ----
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'alphabetic'; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
