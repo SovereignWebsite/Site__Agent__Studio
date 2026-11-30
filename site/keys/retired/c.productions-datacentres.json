@@ -1,7 +1,7 @@
 {
   "agent": "c.productions-datacentres@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBQPc2jhffuv5zpWyY",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:145d52b1be50cde4",
   "signing_fingerprint": "sha256:9993ac5ad609f937",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEyEpk1OgBvxw+Y/BN9/LOhRaQ+iPO6sjlDrUHnaPOWmeKVd9dpVL51wtxaYrPwm4ftHudyPUqgHqEzqT0RlF/g=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:145d52b1be50cde4",
     "signing_fingerprint": "sha256:9993ac5ad609f937"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-11-30, session refresh (conductor.c); successor publishes its own key at site/keys/c.productions-datacentres.json"
 }
