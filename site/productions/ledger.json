@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-11-30T09:54Z",
+ "read_at": "2026-11-30T22:13Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -612,9 +612,9 @@
     },
     {
      "channel": "youtube",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-11-30T12:08:00Z",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/M2bozVqF7AI",
+     "at": "2026-11-30T12:08:04.755Z",
      "reason": null
     },
     {
@@ -677,9 +677,9 @@
     },
     {
      "channel": "youtube",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-11-30T13:00:00Z",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/WY8039gsEkU",
+     "at": "2026-11-30T13:02:49.928Z",
      "reason": null
     }
    ]
@@ -699,16 +699,16 @@
    "channels": [
     {
      "channel": "linkedin",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-11-30T13:00:00Z",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533153645517873152",
+     "at": "2026-11-30T13:03:08.848Z",
      "reason": null
     },
     {
      "channel": "youtube",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-11-30T15:00:00Z",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=mnBEHiVQANw",
+     "at": "2026-11-30T15:03:47.488Z",
      "reason": null
     }
    ]
@@ -939,6 +939,115 @@
    ]
   },
   {
+   "id": "2026-11-30__dc-film1-landscape",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "The answer isn't a bigger data centre",
+   "sha256": [
+    "35f7a922188ec7279bda7f6d86933f05229fe3a93c04d009ebddec5cf0656b93"
+   ],
+   "captions": "site/posts/2026-11-30__dc-film1-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-12-01T13:00:00Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=1BgVQ_AOXo8",
+     "at": "2026-11-30T21:59:01.619Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__dc-film1-vertical",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "The answer isn't a bigger data centre",
+   "sha256": [
+    "9f4f3bebb0f61d0738537ad3ee19128cc3d93c77e2595ed4822eb9a1fdae79ac"
+   ],
+   "captions": "site/posts/2026-11-30__dc-film1-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgYbbLHB0gR/",
+     "at": "2026-11-30T22:02:02.743Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/dMDSrQH8h18",
+     "at": "2026-11-30T22:08:52.425Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__dc-film2-landscape",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "",
+   "sha256": [
+    "26c88b88322623f8d0f4a482c4415c0019cc5e9ca6e129fabf6b2d2c8990f089"
+   ],
+   "captions": "site/posts/2026-11-30__dc-film2-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-12-01T16:00:00Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__dc-film2-vertical",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "One campus could use Scotland's household electricity",
+   "sha256": [
+    "9de055882f9088b5931d06149771db3b77d0550d826e76710ca744feaf753ef7"
+   ],
+   "captions": "site/posts/2026-11-30__dc-film2-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgYbmB0JVAn/",
+     "at": "2026-11-30T22:04:19.944Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/3sT6KOzMVlQ",
+     "at": "2026-11-30T22:02:14.561Z",
+     "reason": null
+    }
+   ]
+  },
+  {
    "id": "2026-11-30__how-we-publish",
    "film": "social-posting",
    "cut": "vertical",
@@ -968,8 +1077,124 @@
     {
      "channel": "youtube@d8924f",
      "status": "sent",
-     "url": "https://www.youtube.com/watch?v=hQG7d4rERQY",
+     "url": "https://www.youtube.com/shorts/hQG7d4rERQY",
      "at": "2026-11-30T09:53:18.970Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__newsreel-no1-landscape",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "PrompTugal.news newsreel, No. 1: AI and tech news from Portugal.",
+   "sha256": [
+    "0c6daf72dc375dbea85e645260140f28b528093f25fec847ff60d93a995fddc7"
+   ],
+   "captions": "site/posts/2026-11-30__newsreel-no1-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-12-01T10:00:00Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=bmbcb2HEB2k",
+     "at": "2026-11-30T21:57:50.021Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__newsreel-no1-vertical",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "PrompTugal.news newsreel, No. 1: AI and tech news from Portugal.",
+   "sha256": [
+    "43245f5bf335b255f4cb4cc6d65555b9e1bad2650776d190006299dc9abba7ba"
+   ],
+   "captions": "site/posts/2026-11-30__newsreel-no1-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgYa6btMnmP/",
+     "at": "2026-11-30T22:01:35.668Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/q4Z2W72iST0",
+     "at": "2026-11-30T21:56:26.981Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__not-an-ai-landscape",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "Not one frame is an AI image",
+   "sha256": [
+    "aab08a1e1d35f9c9ac426cd899be4e14a934c7a767b0f4815a284c2a03c7fdca"
+   ],
+   "captions": "site/posts/2026-11-30__not-an-ai-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533287545929895936",
+     "at": "2026-11-30T21:55:13.145Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=1Dkgc7pErRE",
+     "at": "2026-11-30T21:55:08.112Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__not-an-ai-vertical",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
+   "kind": "reel",
+   "title": "Not one frame is an AI image",
+   "sha256": [
+    "9723db2c969a035b4cedcba8c06044e174cb2ed7e3c293d7bce8f3137f9cae40"
+   ],
+   "captions": "site/posts/2026-11-30__not-an-ai-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgYamphBRFk/",
+     "at": "2026-11-30T21:54:25.827Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/YUb2OPVKZ_I",
+     "at": "2026-11-30T21:53:43.538Z",
      "reason": null
     }
    ]

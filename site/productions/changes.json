@@ -4,6 +4,84 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9d48522",
+   "date_utc": "2026-11-30 22:14",
+   "what": "not-an-ai-video: live on Instagram, YouTube and LinkedIn (links in chronicle.md)",
+   "detail": ""
+  },
+  {
+   "commit": "0f5309b",
+   "date_utc": "2026-11-30 22:14",
+   "what": "data-centres restart note: both films posted on Instagram and YouTube; LinkedIn booked for 1 Dec",
+   "detail": ""
+  },
+  {
+   "commit": "70bcbe6",
+   "date_utc": "2026-11-30 21:36",
+   "what": "data-centres restart note: all four recordings in, all copy signed off",
+   "detail": ""
+  },
+  {
+   "commit": "0f92e64",
+   "date_utc": "2026-11-30 21:34",
+   "what": "data-centres/film1 posting copy: portrait copy signed off by the story editor ('more power'; article link on Shorts)",
+   "detail": ""
+  },
+  {
+   "commit": "965ec7b",
+   "date_utc": "2026-11-30 21:34",
+   "what": "data-centres/film1 posting copy: draft Instagram and Shorts copy for the portrait v0.4, for the story editor",
+   "detail": ""
+  },
+  {
+   "commit": "110472a",
+   "date_utc": "2026-11-30 21:33",
+   "what": "data-centres restart note: three of four recordings in; film 1 portrait remains",
+   "detail": ""
+  },
+  {
+   "commit": "375bc51",
+   "date_utc": "2026-11-30 21:31",
+   "what": "data-centres/film2 posting copy: signed off by the story editor; article links on LinkedIn; note on Instagram links",
+   "detail": ""
+  },
+  {
+   "commit": "fe6532b",
+   "date_utc": "2026-11-30 21:31",
+   "what": "data-centres/film2: posting copy draft (Instagram and Shorts from the v0.5 recording; LinkedIn from v0.6), for the story editor's check",
+   "detail": ""
+  },
+  {
+   "commit": "df07605",
+   "date_utc": "2026-11-30 20:51",
+   "what": "data-centres restart note: film 1 v0.4 portrait passed; waiting on Dinis",
+   "detail": ""
+  },
+  {
+   "commit": "d7d6a96",
+   "date_utc": "2026-11-30 20:51",
+   "what": "creative-director: data-centres film 1 v0.4 portrait passes",
+   "detail": ""
+  },
+  {
+   "commit": "04e22fa",
+   "date_utc": "2026-11-30 20:50",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "3389056",
+   "date_utc": "2026-11-30 20:50",
+   "what": "film 1 v0.4 (portrait): the Office's notes (beat 5 labels in bands clear of the land, larger callouts and sources; 'illustrative' in open sea; the cover's 415 TWh line larger; end card studio line 28 px). Landscape pixel-identical",
+   "detail": ""
+  },
+  {
+   "commit": "bb0e1e5",
+   "date_utc": "2026-11-30 20:44",
+   "what": "Presenters round 2 (design.c): Tejo near-solid with quieter scanlines; navy desk edge on the light studio; Duarte's grey suit a step lighter",
+   "detail": ""
+  },
+  {
    "commit": "7b37bc6",
    "date_utc": "2026-11-30 20:42",
    "what": "audience-panel: portrait cover and frames check of data-centres film 1 v0.4",
@@ -284,84 +362,6 @@
    "date_utc": "2026-11-30 19:27",
    "what": "productions.css: keep the player's 16:9 shape on short landscape screens (no sideways stretch)",
    "detail": "The landscape canvas had width:100% with max-height:82vh, so on a short screen (a phone on its side) it was squeezed in height only. Now width:auto with max-width:100%, as the portrait rule already does. Checked in Chromium at 844x390, 1280x800 and 390x844: 1.778 each. No manifest digest includes this file. At Dinis's word in c.productions's session, 30 Nov 2026."
-  },
-  {
-   "commit": "e0de3da",
-   "date_utc": "2026-11-30 19:25",
-   "what": "creative-director: end card reads 'A Sovereign Web Studio film', so it is not mistaken for the mark",
-   "detail": ""
-  },
-  {
-   "commit": "c7e4db3",
-   "date_utc": "2026-11-30 19:21",
-   "what": "data-centres/film1 v0.3: Dinis Cruz's note on v0.2, the voice lands the punchline ('Open source means it's built once, and used everywhere.'); only that line re-voiced",
-   "detail": ""
-  },
-  {
-   "commit": "f766bfa",
-   "date_utc": "2026-11-30 13:56",
-   "what": "lab/dc1-path: dim the band behind the title to about 40% during the close look (design.c)",
-   "detail": ""
-  },
-  {
-   "commit": "f81de32",
-   "date_utc": "2026-11-30 13:55",
-   "what": "audience-panel: film 1 path and share fixes confirmed (ca270bd)",
-   "detail": ""
-  },
-  {
-   "commit": "8d1279f",
-   "date_utc": "2026-11-30 13:55",
-   "what": "data-centres restart note: film 1 v0.2 passed by the Office, live for Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "ca270bd",
-   "date_utc": "2026-11-30 13:54",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "bc7dacf",
-   "date_utc": "2026-11-30 13:54",
-   "what": "lab/dc1-path, lab/dc1-share: the panel's v0.2 notes (a close look at one window's laptop so the turn reads as people's own devices; '8 copies' arrives with its 'illustration' tag)",
-   "detail": ""
-  },
-  {
-   "commit": "facaeb7",
-   "date_utc": "2026-11-30 13:51",
-   "what": "creative-director: data-centres film 1 v0.2 passes",
-   "detail": ""
-  },
-  {
-   "commit": "fb2ff07",
-   "date_utc": "2026-11-30 13:50",
-   "what": "lab/dc1-map: the Scotland label never rises above the label line (creative director's note on film 1 v0.2); restart note",
-   "detail": ""
-  },
-  {
-   "commit": "0a9ef5f",
-   "date_utc": "2026-11-30 13:50",
-   "what": "audience-panel: re-look at data-centres film 1 v0.2: three of four picture notes fixed, path-beat devices too small",
-   "detail": ""
-  },
-  {
-   "commit": "ce75291",
-   "date_utc": "2026-11-30 13:49",
-   "what": "creative-director: data-centres film 1 v0.2, one fix",
-   "detail": ""
-  },
-  {
-   "commit": "4794053",
-   "date_utc": "2026-11-30 13:49",
-   "what": "data-centres restart note: film 1 v0.2 sent for notes",
-   "detail": ""
-  },
-  {
-   "commit": "0c77e5c",
-   "date_utc": "2026-11-30 13:48",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
   }
  ]
 }
