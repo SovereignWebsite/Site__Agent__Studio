@@ -1,7 +1,7 @@
 {
  "id": "data-centres/film2",
  "version": "v0.3",
- "player": 2,
+ "player": 3,
  "title": "We don't need these big data centres",
  "theme": "ink",
  "format": {
@@ -343,7 +343,8 @@
    "lead": 0.25,
    "tail": 0.7,
    "no_label": true,
-   "audio": "audio/08-closing.mp3"
+   "audio": "audio/08-closing.mp3",
+   "captions": false
   },
   {
    "id": "end",
@@ -382,7 +383,8 @@
    "tail": 0.7,
    "no_label": true,
    "logo": "navy",
-   "audio": "audio/09-end.mp3"
+   "audio": "audio/09-end.mp3",
+   "captions": false
   }
  ],
  "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
