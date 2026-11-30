@@ -1,0 +1,134 @@
+import math, random
+random.seed(7)
+NAVY = "#12182a"; INK = "#f3ead8"; INK70 = "rgba(243,234,216,.7)"; AMBER = "#f2b45a"; TEAL = "#5fc0b4"; SLATE = "#3b4660"
+
+def monolith(x, y, w, h, d=40):
+    return (f'<polygon points="{x},{y} {x+w},{y} {x+w+d},{y-d} {x+d},{y-d}" fill="#4a5670"/>'
+            f'<polygon points="{x+w},{y} {x+w+d},{y-d} {x+w+d},{y+h-d} {x+w},{y+h}" fill="#2c3549"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{SLATE}"/>')
+
+def tablet(cx, cy, s=1.0, glow=True):
+    w, h = 70*s, 96*s
+    g = f'<circle cx="{cx}" cy="{cy}" r="{90*s}" fill="{TEAL}" opacity=".12"/>' if glow else ''
+    return (g + f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="{10*s}" fill="#0d2a2a" stroke="{TEAL}" stroke-width="{5*s}"/>'
+            f'<rect x="{cx-w/2+10*s}" y="{cy-h/2+12*s}" width="{w-20*s}" height="{h-34*s}" fill="{TEAL}" opacity=".35"/>'
+            f'<circle cx="{cx}" cy="{cy+h/2-11*s}" r="{4*s}" fill="{TEAL}"/>')
+
+def trail(x0, y0, n, length, spread, color, op, sw=4):
+    pts = [(x0, y0)]
+    x, y = x0, y0
+    for i in range(n):
+        x += length/n; y += random.uniform(-spread, spread)
+        pts.append((x, y))
+    d = "M" + " L".join(f"{a:.0f},{b:.0f}" for a, b in pts)
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" opacity="{op}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+def svg(inner, h=560):
+    return f'<svg width="920" height="{h}" viewBox="0 0 920 {h}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial">{inner}</svg>'
+
+def label(x, y, t, c=INK70, size=36, anchor="middle", w=600):
+    return f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="{w}" text-anchor="{anchor}">{t}</text>'
+
+V = {}
+# 1 cover: monolith vs tablet
+V[1] = svg(monolith(100, 110, 300, 410) + label(700, 200, "the computers", TEAL, 40, w=700) + label(700, 250, "we already have", TEAL, 40, w=700) + tablet(700, 420, 1.1))
+# 2 question over monolith
+V[2] = svg(label(300, 60, "more power?", AMBER, 48, w=700) + label(300, 120, "more data?", AMBER, 48, w=700)
+           + monolith(140, 170, 300, 370) + tablet(700, 470, .8))
+# 3 explore vs run it all the time
+left = "".join(trail(40, 240 + random.uniform(-60, 60), 7, 300, 40, TEAL, .55) for _ in range(4))
+right = ""
+for r in range(5):
+    for c in range(4):
+        x, y = 520 + c*95, 90 + r*76
+        right += f'<rect x="{x}" y="{y}" width="80" height="56" rx="8" fill="{SLATE}" stroke="#7d88a0" stroke-width="3"/>'
+        right += f'<path d="M{x+12},{y+28} q14,-16 28,0 q14,16 28,0" fill="none" stroke="#7d88a0" stroke-width="3"/>'
+        right += f'<rect x="{x+10}" y="{y+42}" width="{20+((r*4+c)*7)%45}" height="6" fill="{INK}" opacity=".8"/>'
+V[3] = svg(left + right + label(190, 500, "explore", TEAL) + label(700, 520, "run it all the time", INK70))
+# 4 path: trails converge to a path to a town
+conv = ""
+for i in range(6):
+    y0 = 120 + i*60
+    conv += f'<path d="M30,{y0} C150,{y0+random.uniform(-40,40)} 220,{280+random.uniform(-30,30)} 330,280" fill="none" stroke="{TEAL}" stroke-width="3" opacity=".45"/>'
+conv += f'<path d="M330,280 L640,280" stroke="{TEAL}" stroke-width="16" stroke-linecap="round"/>'
+for r in range(4):
+    for c in range(4):
+        conv += f'<rect x="{680+c*55}" y="{190+r*50}" width="40" height="34" rx="4" fill="{AMBER}" opacity="{.55+.1*((r+c)%3)}"/>'
+V[4] = svg(conv + label(170, 470, "explorers") + label(485, 470, "villagers") + label(780, 470, "town planners"))
+# 5 our films: tablet drawing, code card, model box off
+code = f'<rect x="60" y="120" width="300" height="330" rx="14" fill="#0e1424" stroke="{TEAL}" stroke-width="3"/>'
+for i, wdt in enumerate([200, 240, 150, 220, 180, 120, 230, 160]):
+    code += f'<rect x="90" y="{160+i*34}" width="{wdt}" height="12" rx="6" fill="{TEAL}" opacity=".7"/>'
+draw = tablet(480, 290, 1.9, glow=False)
+draw += f'<path d="M436,300 l26,-36 l26,26 l22,-18" fill="none" stroke="{INK}" stroke-width="5"/>'
+box = (f'<rect x="680" y="190" width="170" height="170" rx="14" fill="none" stroke="#8e98aa" stroke-width="3" stroke-dasharray="8 8"/>'
+       f'<circle cx="765" cy="250" r="14" fill="#4a5266"/>' + label(765, 320, "model", "#a9b2c2", 36) + label(765, 415, "no model running", "#a9b2c2", 36))
+V[5] = svg(code + draw + box)
+# 6 squares by area
+s1 = 220; s2 = s1*math.sqrt(945/415)
+base = 520
+V[6] = svg(f'<rect x="90" y="{base-s1}" width="{s1}" height="{s1}" fill="{AMBER}" opacity=".85"/>'
+           f'<rect x="{90+s1+80}" y="{base-s2}" width="{s2:.0f}" height="{s2:.0f}" fill="{AMBER}" opacity=".45" stroke="{AMBER}" stroke-width="3"/>'
+           + label(90+s1/2, base-s1/2+14, "415", NAVY, 64, w=800) + label(90+s1+80+s2/2, base-s2/2+14, "945", NAVY, 72, w=800)
+           + label(90+s1/2, base+50, "TWh, 2024", INK70, 36) + label(90+s1+80+s2/2, base+50, "TWh, 2030", INK70, 36), 600)
+# 7 pushback: two place cards with a pause mark and a gate
+def card(x, name, icon):
+    return (f'<rect x="{x}" y="90" width="360" height="380" rx="24" fill="none" stroke="{INK}" stroke-width="4"/>' + icon
+            + label(x+180, 430, name, INK, 44, w=700))
+pause = f'<rect x="190" y="150" width="56" height="200" rx="10" fill="{INK}"/><rect x="274" y="150" width="56" height="200" rx="10" fill="{INK}"/>'
+gate = (f'<rect x="555" y="170" width="16" height="170" fill="{INK}"/><rect x="760" y="170" width="16" height="170" fill="{INK}"/>'
+        + "".join(f'<rect x="{585+i*36}" y="230" width="20" height="110" rx="4" fill="{INK}" opacity=".85"/>' for i in range(5))
+        + f'<rect x="571" y="210" width="189" height="12" fill="{INK}"/>')
+V[7] = svg(card(80, "Scotland", pause) + card(480, "Dublin", gate))
+# 8 race track (ink), share bars, many small lights, chips
+track = f'<ellipse cx="200" cy="150" rx="200" ry="110" fill="none" stroke="{INK}" stroke-width="3"/>' + f'<ellipse cx="200" cy="150" rx="170" ry="70" fill="none" stroke="{INK}" stroke-width="3" opacity=".6"/>'
+track += label(200, 163, "the same race", INK, 36)
+bars = (f'<rect x="20" y="300" width="{45*6}" height="40" rx="6" fill="#8e98aa"/>' + label(310, 334, "US 45%", INK, 36, "start")
+        + f'<rect x="20" y="360" width="{15*6}" height="40" rx="6" fill="#8e98aa"/>' + label(130, 394, "Europe 15%", INK, 36, "start")
+        + label(20, 446, "data-centre electricity, 2024", INK70, 36, "start", 500))
+dots = "".join(f'<circle cx="{560+random.uniform(0,330):.0f}" cy="{60+random.uniform(0,360):.0f}" r="{random.choice([5,6,7])}" fill="{AMBER}" opacity="{random.uniform(.6,1):.2f}"/>' for _ in range(60))
+chips = ""; cx, cy = 0, 490
+for t in ["local models", "sovereignty", "sustainability", "the compute we already have"]:
+    w = int(len(t)*17.5) + 56
+    if cx + w > 920: cx, cy = 0, cy + 76
+    chips += f'<rect x="{cx+2}" y="{cy}" width="{w}" height="62" rx="31" fill="none" stroke="{TEAL}" stroke-width="3"/>' + label(cx+2+w/2, cy+42, t, TEAL, 32)
+    cx += w + 20
+V[8] = svg(track + bars + dots + chips, 720)
+# 9 cards merge into one shared card + tablet
+cards = "".join(f'<rect x="{60+i*28}" y="{120+i*22}" width="200" height="140" rx="12" fill="none" stroke="{TEAL}" stroke-width="3" opacity="{.25+i*.08}"/>' for i in range(6))
+cards += f'<path d="M420,250 L520,250" stroke="{TEAL}" stroke-width="6" marker-end="url(#ar)"/>'
+cards += f'<rect x="560" y="150" width="220" height="200" rx="16" fill="{TEAL}" opacity=".9"/>' + label(670, 265, "shared", NAVY, 40, w=800)
+cards += tablet(850, 380, .7)
+V[9] = svg(f'<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{TEAL}"/></marker></defs>' + cards, 460)
+
+S = [
+    (1, "Cover", "Data centres are the <a>wrong</a> conversation.", "", "Dinis Cruz · newsroom.sgit.ai"),
+    (2, "The question", "The race assumes AI needs <a>more power</a>.", "Talking about data centres means we still think the answer to AI is power and data capacity.", "newsroom.sgit.ai"),
+    (3, "Explore", "AI is for <a>exploring</a>.", "Rough and inefficient is fine when it is small. The waste is running the exploration all the time.", "newsroom.sgit.ai"),
+    (4, "The path", "Explore. Then <a>industrialise</a>.", "Turn what works into plain, efficient code.", "Simon Wardley's terms"),
+    (5, "Our films", "AI wrote the code <a>once</a>.", "A tablet draws every frame. 8 productions, 45 versions. The AI writing used energy we have not measured yet.", "Studio repository, counted 30 Nov 2026"),
+    (6, "The demand", "Data centres' electricity could more than <a>double</a>.", "All data centres, worldwide: about 1.5% of the world's electricity in 2024.", "IEA (2025), base case, as reported"),
+    (7, "The pushback", "People are <a>pushing back</a>.", "Scotland paused decisions on hyperscale data centres. Dublin limited new grid connections for data centres for years.", "APRS, Euronews; CRU, RTÉ"),
+    (8, "Europe", "Change the <a>rules</a>. Don't race.", "", "IEA (2025), as reported"),
+    (9, "Open source", "Build once. <a>Share.</a>", "Open source is energy policy. Read “Data centres are the wrong conversation” at newsroom.sgit.ai", "Dinis Cruz"),
+]
+css = f'''@page{{size:1080px 1350px;margin:0}}body{{margin:0;font-family:Inter,"Helvetica Neue",Arial,sans-serif}}
+.s{{width:1080px;height:1350px;box-sizing:border-box;padding:80px;background:{NAVY};color:{INK};position:relative;page-break-after:always;overflow:hidden}}
+.top{{font-size:36px;color:{INK70};font-weight:600}}
+h1{{font-size:84px;line-height:1.05;font-weight:800;margin:36px 0 0;max-width:920px}} h1 a{{color:{AMBER}}}
+.cover h1{{font-size:96px}} .end h1{{font-size:110px}}
+.vis{{position:absolute;left:80px;top:{'{'}t{'}'}px}}
+.body{{position:absolute;left:80px;right:80px;bottom:150px;font-size:40px;line-height:1.3;color:{INK}}}
+.src{{position:absolute;left:80px;bottom:66px;font-size:36px;color:{INK70};max-width:820px}}
+.swipe{{position:absolute;right:80px;bottom:62px;font-size:56px;color:{AMBER};font-weight:800}}'''
+out = []
+for n, sec, h, body, src in S:
+    cls = "cover" if n == 1 else ("end" if n == 9 else "")
+    top = {1: 520, 6: 420, 9: 400}.get(n, 380)
+    sw = '' if n == 9 else '<div class=swipe>→</div>'
+    head = h.replace("<a>", "<a>").replace("</a>", "</a>")
+    out.append(f'<section class="s {cls}"><div class=top>{n}/9 · {sec}</div><h1>{head}</h1>'
+               f'<div class=vis style="top:{top}px">{V[n]}</div>'
+               + (f'<div class=body>{body}</div>' if body else '') + f'<div class=src>{src}</div>{sw}</section>')
+open('car3.html', 'w').write(f'<!doctype html><html><head><meta charset=utf-8><style>{css}</style></head><body>{"".join(out)}</body></html>')
+print("ok")
