@@ -123,7 +123,7 @@ const H2 = "Portugal's tech investment is set to enter Europe's top ten";
 const H3 = 'Cost holds back Portuguese firms from AI more than EU peers';
 const TICK_OPEN = [['29 Nov', H1], ['26 Nov', H2], ['26 Nov', H3]];
 const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the story is saying
-const COVER = 'Europe to back up to 7 AI gigafactories';
+const COVER = ['7 AI gigafactories.', 'Will Portugal get one?'];   // audience panel, 30 Nov: Portugal in the headline, 7 words; a question, as the sources do not say Portugal will host one
 const STAKES = {
   head: 'Up to 7 AI gigafactories for the EU', bid: 'Iberian bid: Portugal and Spain',
   money: 'Portugal: up to €200 million (first stage), matched by EuroHPC',
@@ -335,9 +335,11 @@ export async function create({ canvas, THREE, reduced }) {
   function cover(W, H, C) {   // a clean plate: opaque navy, nothing of the studio behind it
     plate(W, H);
     const g = hud.createRadialGradient(W / 2, C.y + C.h * 0.55, 20, W / 2, C.y + C.h * 0.55, C.w * 0.8); g.addColorStop(0, 'rgba(255,200,87,0.08)'); g.addColorStop(1, 'rgba(255,200,87,0)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
-    let y = C.y + C.headS; for (const l of wrap(COVER, C.headS, 800, C.w)) { txt(l, W / 2, y, C.headS, 800, INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; }
+    let y = C.y + C.headS; COVER.forEach((line, i) => { for (const l of wrap(line, C.headS, 800, C.w)) { txt(l, W / 2, y, C.headS, 800, i ? AMBER : INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; } });
     const sy = y + C.gap - C.headS * 0.5; slots(C.x, sy, C.w, C.slotH, 7, 1, 'Iberian bid', C.chipS, sy + C.slotH + 26);
     // no second wordmark: the top bar already names PrompTugal.news (creative director, 30 Nov, cover rule 6)
+    // the grid crops the top bar away, so the tile carries its own small label (audience panel, 30 Nov)
+    txt('PrompTugal.news · synthetic presenter · voice made by AI', W / 2, sy + C.slotH + 26 + C.chipS * 2.6, Math.round(C.chipS * 0.62), 600, SOFT, 'center');
   }
 
   function ident(t, W, H, P) {
@@ -411,7 +413,7 @@ export async function create({ canvas, THREE, reduced }) {
       cover: { x: 352, y: 150, w: 576, h: 420, headS: 52, slotH: 107, chipS: 30, gap: 30, markS: 30 },
       cut: { x: 64, w: 1152, headY: 182, headS: 32, slotH: 116, chipS: 28, bodyS: 28, noteS: 26, srcS: 26, srcY: 596, g: [24, 22, 16, 10], lineY: 380, dot: 14, selBelow: false } },
     port: { ...LAYER.port, markS: 70, markY: 820, lineS: 28,
-      cover: { x: 48, y: 300, w: 624, h: 680, headS: 64, slotH: 200, chipS: 34, gap: 70, markS: 34 },
+      cover: { x: 48, y: 300, w: 624, h: 680, headS: 56, slotH: 200, chipS: 34, gap: 70, markS: 34 },
       cut: { x: 32, w: 656, headY: 300, headS: 32, slotH: 230, chipS: 28, bodyS: 28, noteS: 26, srcY: 1050, srcS: 26, g: [34, 30, 34, 20], lineY: 600, dot: 16, selBelow: true } },
   };
 
