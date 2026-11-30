@@ -1,5 +1,5 @@
 # The Published page: every post in instagram.c's ledger (ledger.json, copied by refresh_ledger.py) by channel: live, scheduled,
-# held, refused or not sent, and what Dinis Cruz still has to record. published.json says which film and cut a post belongs to.
+# held, refused or not sent, and what Dinis Cruz still has to record. The ledger says which film, cut and version each post is.
 # Static, no script needed.
 import datetime, html, json, os
 
@@ -16,7 +16,7 @@ def build(ROOT, prods, page, write):
     D = json.load(open(os.path.join(ROOT, "published.json"), encoding="utf-8"))
     L = json.load(open(os.path.join(ROOT, "ledger.json"), encoding="utf-8"))
     title = {p["id"]: p["title"] for p, v in prods}
-    chans = D["channels"]; mapped = D["posts"]
+    chans = D["channels"]
     def cell(post, ch):
         c = next((x for x in post["channels"] if x["channel"] == ch["id"]), None)
         if not c: return '<td><span class="meta">Not sent</span></td>'
@@ -32,9 +32,8 @@ def build(ROOT, prods, page, write):
         return f'<tr><th scope="row">{name}{note}</th>{"".join(cell(post, c) for c in chans)}</tr>'
     films = ""; other = ""
     for post in L["posts"]:
-        m = mapped.get(post["id"])
-        if m:
-            nm = f'<a href="../{e(m["film"])}/">{e(title.get(m["film"], m["film"]))}</a>{" " + e(m["version"]) if m["version"] else ""}, {e(m["cut"])}'
+        if post.get("film") in title:   # the ledger names the production, cut and version; anything else is shown under Other posts
+            nm = f'<a href="../{e(post["film"])}/">{e(title[post["film"]])}</a>{" " + e(post["version"]) if post.get("version") else ""}, {e(post.get("cut") or "")}'
             films += row(post, nm)
         else:
             other += row(post, e(post["title"]) + f' <span class="meta">({e(post["kind"])})</span>')
@@ -53,6 +52,6 @@ def build(ROOT, prods, page, write):
 {table(other, "Other posts by channel", "Post")}
 {f'<h2>Not for posting</h2><ul>{nfp}</ul>' if nfp else ''}
 <p class="note">{e(L["about"])} A channel a post was never sent to says "Not sent". Instagram and LinkedIn posts are on the agent's own accounts; YouTube has two channels, the agent's (unverified, so its daily uploads are limited) and Dinis's.</p>
-<p class="meta">Data: <a href="../ledger.json">ledger.json</a> (copied from instagram.c's ledger by studio-manager), <a href="../published.json">published.json</a> (which film each post is). See also <a href="../pipeline/">the pipeline</a>.</p>
+<p class="meta">Data: <a href="../ledger.json">ledger.json</a> (copied from instagram.c's ledger by studio-manager), <a href="../published.json">published.json</a> (the channel names). See also <a href="../pipeline/">the pipeline</a>.</p>
 """
     write("published/index.html", page("published/", "Where every film is published", "Every post against Instagram, LinkedIn and YouTube: live, scheduled, held or refused, and what still needs recording.", out))

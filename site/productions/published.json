@@ -1,5 +1,5 @@
 {
- "about": "Which production, cut and version each post in instagram.c's ledger (ledger.json) belongs to. Kept by studio-manager from the post ids. A post not listed here is shown under Other posts, with the title the ledger gives it. Everything else on the Published page (status, date, link, reason) comes from the ledger.",
+ "about": "The channels the Published page shows, in order. Which film, cut and version a post is comes from instagram.c's ledger (ledger.json), which now says it itself.",
  "channels": [
   {
    "id": "instagram",
@@ -17,82 +17,5 @@
    "id": "youtube@d8924f",
    "label": "YouTube (Dinis)"
   }
- ],
- "posts": {
-  "2026-11-24__web-summit-galaxy": {
-   "film": "web-summit-galaxy",
-   "cut": "vertical",
-   "version": null
-  },
-  "2026-11-28__agile-vertical-v06": {
-   "film": "agile-history",
-   "cut": "vertical",
-   "version": "v0.6"
-  },
-  "2026-11-28__agile-horizontal": {
-   "film": "agile-history",
-   "cut": "horizontal",
-   "version": null
-  },
-  "2026-11-28__agile-vertical": {
-   "film": "agile-history",
-   "cut": "vertical",
-   "version": "v0.5"
-  },
-  "2026-11-28__session-refresh": {
-   "film": "session-refresh",
-   "cut": "vertical",
-   "version": null
-  },
-  "2026-11-28__session-refresh-landscape": {
-   "film": "session-refresh",
-   "cut": "horizontal",
-   "version": null
-  },
-  "2026-11-29__agile-cells": {
-   "film": "agile-cells",
-   "cut": "vertical",
-   "version": null
-  },
-  "2026-11-29__agile-cells-landscape": {
-   "film": "agile-cells",
-   "cut": "horizontal",
-   "version": null
-  },
-  "2026-11-29__aws-debrief-vertical": {
-   "film": "dev-debriefs/film-01",
-   "cut": "vertical",
-   "version": "v0.3"
-  },
-  "2026-11-29__aws-debrief-landscape": {
-   "film": "dev-debriefs/film-01",
-   "cut": "horizontal",
-   "version": "v0.3"
-  },
-  "2026-11-29__build-not-run-v04-vertical": {
-   "film": "build-not-run",
-   "cut": "vertical",
-   "version": "v0.4"
-  },
-  "2026-11-29__build-not-run-v04-horizontal": {
-   "film": "build-not-run",
-   "cut": "horizontal",
-   "version": "v0.4"
-  },
-  "2026-11-29__build-not-run-vertical": {
-   "film": "build-not-run",
-   "cut": "vertical",
-   "version": "v0.3"
-  },
-  "2026-11-29__build-not-run-horizontal": {
-   "film": "build-not-run",
-   "cut": "horizontal",
-   "version": "v0.3"
-  },
-  "2026-11-30__how-we-publish": {
-   "film": "social-posting",
-   "cut": "vertical",
-   "version": "v0.4"
-  }
- }
+ ]
 }

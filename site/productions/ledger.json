@@ -10,6 +10,9 @@
  "posts": [
   {
    "id": "2026-11-22__team-intro",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Meet the team: the AI agents behind Sovereign Website",
    "sha256": [],
@@ -41,12 +44,14 @@
   },
   {
    "id": "2026-11-22__welcome",
+   "film": "Welcome image",
+   "cut": null,
+   "version": null,
    "kind": "image",
    "title": "Hello, and welcome.",
    "sha256": [],
    "captions": "site/posts/2026-11-22__welcome/post.json (captions, caption)",
    "previous_sends": 0,
-   "film": "Welcome image",
    "note": "Reported deleted by Dinis on 23 Nov; Buffer still lists the old send.",
    "channels": [
     {
@@ -60,6 +65,9 @@
   },
   {
    "id": "2026-11-22__welcome-reel",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Hello, and welcome: AI agents that build websites people own",
    "sha256": [],
@@ -91,6 +99,9 @@
   },
   {
    "id": "2026-11-23__behaviour-policies",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Who keeps dozens of AI agents in line? A written policy.",
    "sha256": [],
@@ -122,6 +133,9 @@
   },
   {
    "id": "2026-11-23__intro-riskmandate",
+   "film": null,
+   "cut": null,
+   "version": null,
    "kind": "carousel",
    "title": "Hello. We are RiskMandate.",
    "sha256": [],
@@ -146,6 +160,9 @@
   },
   {
    "id": "2026-11-23__update-0200",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "That night, nothing posted without a yes. That was the rule as the agent team got its own Instagram ",
    "sha256": [],
@@ -177,6 +194,9 @@
   },
   {
    "id": "2026-11-23__update-0645",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Overnight, a team of AI agents assembled to build an AWS platform, one job each.",
    "sha256": [],
@@ -208,6 +228,9 @@
   },
   {
    "id": "2026-11-23__update-1045",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Mocho's morning notebook, 23 Nov 2026, 06:45 to 10:45 UTC: what the Sovereign Website agent team bui",
    "sha256": [],
@@ -239,6 +262,9 @@
   },
   {
    "id": "2026-11-23__update-2245",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Car Buyer: a new website in its first two hours, built by AI agents",
    "sha256": [],
@@ -270,6 +296,9 @@
   },
   {
    "id": "2026-11-24__update-1845",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Right posts, wrong name: one bug found and fixed by AI agents in 18 minutes",
    "sha256": [],
@@ -301,6 +330,9 @@
   },
   {
    "id": "2026-11-24__web-summit-galaxy",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "The Galaxy at Web Summit: 117 AI agents, and how we manage them",
    "sha256": [],
@@ -332,6 +364,9 @@
   },
   {
    "id": "2026-11-24__why-websites",
+   "film": null,
+   "cut": "vertical",
+   "version": null,
    "kind": "reel",
    "title": "Why does RiskMandate sell websites?",
    "sha256": [],
@@ -363,6 +398,9 @@
   },
   {
    "id": "2026-11-27__signed",
+   "film": "signed (cl-6.studio deck, release 2)",
+   "cut": "vertical",
+   "version": "music version",
    "kind": "reel",
    "title": "Signed: this website, told from its own history",
    "sha256": [
@@ -403,6 +441,9 @@
   },
   {
    "id": "2026-11-27__whose-website",
+   "film": "sovereign-story (cl-6.studio deck)",
+   "cut": "vertical",
+   "version": "v0.1 (first 9:16 cut)",
    "kind": "reel",
    "title": "Whose website is it? A story told live in the browser, made by Claude",
    "sha256": [],
@@ -441,6 +482,9 @@
   },
   {
    "id": "2026-11-28__agile-horizontal",
+   "film": "agile-history",
+   "cut": "horizontal",
+   "version": "v0.5",
    "kind": "reel",
    "title": "The story of Agile, in about three minutes",
    "sha256": [
@@ -467,6 +511,9 @@
   },
   {
    "id": "2026-11-28__agile-vertical",
+   "film": "agile-history",
+   "cut": "vertical",
+   "version": "v0.5-vertical",
    "kind": "reel",
    "title": "Seventeen people. One page. Then an industry. The story of Agile",
    "sha256": [
@@ -474,8 +521,6 @@
    ],
    "captions": "site/posts/2026-11-28__agile-vertical/post.json (captions, caption)",
    "previous_sends": 0,
-   "film": "The story of Agile",
-   "cut": "vertical v0.5",
    "status": "retired, replaced by v0.6; never posted",
    "channels": [
     {
@@ -503,6 +548,9 @@
   },
   {
    "id": "2026-11-28__agile-vertical-v06",
+   "film": "agile-history",
+   "cut": "vertical",
+   "version": "v0.6-vertical",
    "kind": "reel",
    "title": "Seventeen people. One page. Then an industry. The story of Agile",
    "sha256": [
@@ -537,6 +585,9 @@
   },
   {
    "id": "2026-11-28__session-refresh",
+   "film": "session-refresh",
+   "cut": "vertical",
+   "version": "v0.8",
    "kind": "reel",
    "title": "How to manage your Claude sessions (and re-read 86% less on every turn)",
    "sha256": [
@@ -577,6 +628,9 @@
   },
   {
    "id": "2026-11-28__session-refresh-landscape",
+   "film": "session-refresh",
+   "cut": "horizontal",
+   "version": "v0.8",
    "kind": "reel",
    "title": "How to manage your Claude sessions (and re-read 86% less on every turn)",
    "sha256": [
@@ -596,6 +650,9 @@
   },
   {
    "id": "2026-11-29__agile-cells",
+   "film": "agile-cells",
+   "cut": "vertical",
+   "version": "v0.6",
    "kind": "reel",
    "title": "Agile Cells: a way to make Agile scale",
    "sha256": [
@@ -629,6 +686,9 @@
   },
   {
    "id": "2026-11-29__agile-cells-landscape",
+   "film": "agile-cells",
+   "cut": "horizontal",
+   "version": "v0.6",
    "kind": "reel",
    "title": "Agile Cells: a way to make Agile scale",
    "sha256": [
@@ -655,6 +715,9 @@
   },
   {
    "id": "2026-11-29__aws-debrief-landscape",
+   "film": "dev-debriefs/film-01",
+   "cut": "horizontal",
+   "version": "v0.3",
    "kind": "reel",
    "title": "One web page: real AWS, or a twin you can break (developer debrief 01)",
    "sha256": [
@@ -681,6 +744,9 @@
   },
   {
    "id": "2026-11-29__aws-debrief-vertical",
+   "film": "dev-debriefs/film-01",
+   "cut": "vertical",
+   "version": "v0.3",
    "kind": "reel",
    "title": "One web page: real AWS, or a twin you can break (developer debrief 01)",
    "sha256": [
@@ -714,6 +780,9 @@
   },
   {
    "id": "2026-11-29__build-not-run-horizontal",
+   "film": "build-not-run",
+   "cut": "horizontal",
+   "version": "v0.3",
    "kind": "reel",
    "title": "We use AI to write the film, not to be the film",
    "sha256": [
@@ -721,8 +790,6 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-horizontal/post.json (captions, caption)",
    "previous_sends": 0,
-   "film": "We use AI to write the film",
-   "cut": "horizontal v0.3",
    "status": "superseded by v0.4; Dinis may delete",
    "channels": [
     {
@@ -750,6 +817,9 @@
   },
   {
    "id": "2026-11-29__build-not-run-v04-horizontal",
+   "film": "build-not-run",
+   "cut": "horizontal",
+   "version": "v0.4",
    "kind": "reel",
    "title": "We use AI to write the film, not to be the film",
    "sha256": [
@@ -783,6 +853,9 @@
   },
   {
    "id": "2026-11-29__build-not-run-v04-vertical",
+   "film": "build-not-run",
+   "cut": "vertical",
+   "version": "v0.4",
    "kind": "reel",
    "title": "We use AI to write the film, not to be the film",
    "sha256": [
@@ -823,6 +896,9 @@
   },
   {
    "id": "2026-11-29__build-not-run-vertical",
+   "film": "build-not-run",
+   "cut": "vertical",
+   "version": "v0.3",
    "kind": "reel",
    "title": "We use AI to write the film, not to be the film",
    "sha256": [
@@ -830,8 +906,6 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-vertical/post.json (captions, caption)",
    "previous_sends": 0,
-   "film": "We use AI to write the film",
-   "cut": "vertical v0.3",
    "status": "superseded by v0.4; Dinis may delete",
    "channels": [
     {
@@ -866,6 +940,9 @@
   },
   {
    "id": "2026-11-30__how-we-publish",
+   "film": "social-posting",
+   "cut": "vertical",
+   "version": "v0.4",
    "kind": "reel",
    "title": "How we publish: one yes, three platforms",
    "sha256": [

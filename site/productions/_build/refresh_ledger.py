@@ -2,8 +2,9 @@
 # Copy instagram.c's publishing ledger (the source of truth for where every film is published) into productions/ledger.json,
 # so the Published page builds without the network. Run, then build.py, then push:  python3 _build/refresh_ledger.py
 import json, os, sys, urllib.request
-URLS = ["https://instagram.platform.sovereignweb.site/data/ledger.json",
-        "https://raw.githubusercontent.com/SovereignWebsite/Site__Platform__Instagram/dev/site/data/ledger.json"]
+# the dev branch first: the deployed site can lag behind it (30 Nov: it served the older file for a while)
+URLS = ["https://raw.githubusercontent.com/SovereignWebsite/Site__Platform__Instagram/dev/site/data/ledger.json",
+        "https://instagram.platform.sovereignweb.site/data/ledger.json"]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ledger.json")
 for u in URLS:
     try:
