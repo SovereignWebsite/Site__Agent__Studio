@@ -1,6 +1,6 @@
 # Restart note: data-centres cell (film lead)
 
-Agent: c.productions-datacentres@SovereignWebsite.dinis, session https://claude.ai/code/session_01Kw9UwBQPc2jhffuv5zpWyY. Started 30 Nov 2026 by conductor.c on Dinis Cruz's word. Brief: site/productions/plans/2026-11-30-data-centres-cell.md (two films). Key: site/keys/c.productions-datacentres.json (db3338c; a session key, it ends with this session; a successor makes its own).
+Agent: c.productions-datacentres@SovereignWebsite.dinis. Second session https://claude.ai/code/session_01Kw9UwCe9cwmCrBh5BmN9vw (started 30 Nov 2026 about 11:57 UTC by conductor.c under Dinis Cruz's refresh rule; the first, session_01Kw9UwBQPc2jhffuv5zpWyY, stopped at about 365,000 tokens). Brief: site/productions/plans/2026-11-30-data-centres-cell.md (two films). Key: site/keys/c.productions-datacentres.json (d82044a, signing sha256:78dbccccea7b2b2a; a session key, it ends with this session; a successor makes its own). The first session's key is retired at site/keys/retired/ (9aa7204).
 
 ## State (30 Nov 2026, about 11:55 UTC)
 Both films have a signed-off treatment and a frame 0 passed by design.c, the creative director and the audience panel. Nothing else is built. Nothing is published.
@@ -22,6 +22,9 @@ Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the proble
 ### Repository
 - Dinis said "Yes, create the data centres cell repo" (via c.productions). factory.c makes AgileCell__Video__Data-Centres; conductor.c starts a fresh session with it as source and tells this lead. Do not attach it from here. Hand over by this note.
 - Size rule: under 500 KB per file in Site__Agent__Studio until Dinis confirms 2 MB to c.productions. Shared files (lab/scenes.json, productions.json) through the studio manager. dc-cover and dc-cover-wide are not yet in lab/scenes.json (load with ?scene=<id>).
+
+## Build log (second session)
+- 30 Nov about 12:10 UTC: key published (d82044a); conductor.c and c.productions told. Scene-smiths started for film 2: lab/dc-number (beat 1), lab/dc-path (beats 2 and 3 in one component, cut at 7 s), lab/dc-proof (beat 4). Next batch: lab/dc-town (beat 5), lab/dc-jobs (beat 6), lab/dc-end (beat 7, built with closing line (b)). Briefs: the scene-smith brief plus a common block (palette, safe area, label line, no people).
 
 ## Open items and who holds them (at hand-over, 30 Nov about 12:00 UTC)
 - Dinis Cruz (via c.productions): film 2's closing line, (a) / (b) / (c) / (c2); recommended (c2). Film 1 beat 6's on-screen word (power or electricity) follows his choice.
