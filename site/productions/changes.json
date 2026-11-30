@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "c568e3c",
+   "date_utc": "2026-11-30 09:56",
+   "what": "plans: a film cell on why data centres are the wrong conversation",
+   "detail": "From Dinis Cruz's words in c.productions's session, 30 Nov: use AI to explore,\nthen run what works as efficient code, locally, and share it as open source."
+  },
+  {
+   "commit": "c835764",
+   "date_utc": "2026-11-30 09:56",
+   "what": "social-posting: v0.4 portrait is live; links in posting.json and the chronicle",
+   "detail": ""
+  },
+  {
+   "commit": "3d6d0c2",
+   "date_utc": "2026-11-30 09:53",
+   "what": "productions: a Published page (film x cut x channel) and the waiting list refreshed",
+   "detail": "/productions/published/ from published.json (taken from pipeline.json until instagram.c's ledger arrives; nothing invented, unknown cells say so). Linked from the pipeline, the productions page and the menu. pipeline.json: waiting list refreshed at c.productions's word of 30 Nov; AWS debrief and How we publish are recorded."
+  },
+  {
    "commit": "3ace7da",
    "date_utc": "2026-11-29 23:58",
    "what": "social-posting: posting copy final, the creative director's fix applied",
@@ -343,24 +361,6 @@
    "commit": "7fb9e81",
    "date_utc": "2026-11-29 21:38",
    "what": "audience-panel: cover test round 2 of SGit film 1: ready, 5 of 6 tap",
-   "detail": ""
-  },
-  {
-   "commit": "63e49f5",
-   "date_utc": "2026-11-29 21:38",
-   "what": "sgit: film 1 cover v2.1, design.c's notes",
-   "detail": "Vertical group lower (inside the square crop), lock 1.5 times larger,\nhorizontal labels larger."
-  },
-  {
-   "commit": "b7c9f41",
-   "date_utc": "2026-11-29 21:37",
-   "what": "lab/notai-batteries: work in progress (scene-smith rounds continue; not reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "ea320d4",
-   "date_utc": "2026-11-29 21:37",
-   "what": "audience-panel: cover test of the not-an-AI video, three headlines: h1 leads, one change",
    "detail": ""
   }
  ]

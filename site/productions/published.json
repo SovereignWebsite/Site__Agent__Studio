@@ -1,7 +1,5 @@
 {
- "about": "Where every film is published, by cut and channel. Kept by studio-manager. Until instagram.c's ledger arrives this is taken from pipeline.json and the notes in it: a cell marked 'not on record' is not known to be live, not a statement that it is not. Dates are not on record yet.",
- "updated": "2026-11-30 10:20 UTC",
- "source": "pipeline.json, until instagram.c's ledger (a JSON file, asked for by c.productions on 30 Nov 2026)",
+ "about": "Which production, cut and version each post in instagram.c's ledger (ledger.json) belongs to. Kept by studio-manager from the post ids. A post not listed here is shown under Other posts, with the title the ledger gives it. Everything else on the Published page (status, date, link, reason) comes from the ledger.",
  "channels": [
   {
    "id": "instagram",
@@ -12,184 +10,89 @@
    "label": "LinkedIn"
   },
   {
-   "id": "youtube_agent",
+   "id": "youtube",
    "label": "YouTube (agent channel)"
   },
   {
-   "id": "youtube_dinis",
+   "id": "youtube@d8924f",
    "label": "YouTube (Dinis)"
   }
  ],
- "to_record": [],
- "to_record_note": "No approved version is known to need recording: the AWS debrief v0.3 (both cuts) and How we publish v0.4 (portrait) are recorded and approved. This list fills from instagram.c's ledger.",
- "rows": [
-  {
-   "film": "session-refresh",
+ "posts": {
+  "2026-11-24__web-summit-galaxy": {
+   "film": "web-summit-galaxy",
    "cut": "vertical",
-   "version": null,
-   "cells": {
-    "instagram": {
-     "state": "live",
-     "url": "https://www.instagram.com/reel/DgS6qLTBBdK/"
-    },
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532513562468986880"
-    },
-    "youtube_agent": {
-     "state": "scheduled",
-     "detail": "30 Nov 2026, 12:08 UTC"
-    },
-    "youtube_dinis": {
-     "state": "live",
-     "url": "https://www.youtube.com/shorts/_tfL_6lubgw"
-    }
-   }
+   "version": null
   },
-  {
-   "film": "session-refresh",
-   "cut": "horizontal",
-   "version": null,
-   "cells": {
-    "youtube_dinis": {
-     "state": "live",
-     "url": "https://www.youtube.com/watch?v=0i40_fgOHcg"
-    }
-   }
-  },
-  {
+  "2026-11-28__agile-vertical-v06": {
    "film": "agile-history",
    "cut": "vertical",
-   "version": null,
-   "cells": {
-    "instagram": {
-     "state": "live",
-     "url": "https://www.instagram.com/reel/DgTW9LJBzQg/"
-    },
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532575791360950272"
-    },
-    "youtube_agent": {
-     "state": "live",
-     "url": "https://www.youtube.com/watch?v=oDsXv1Dz4hE"
-    }
-   }
+   "version": "v0.6"
   },
-  {
+  "2026-11-28__agile-horizontal": {
    "film": "agile-history",
    "cut": "horizontal",
-   "version": null,
-   "cells": {
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532551198063640576"
-    },
-    "youtube_agent": {
-     "state": "live",
-     "url": "https://www.youtube.com/watch?v=CIUig7u4pWg"
-    }
-   }
+   "version": null
   },
-  {
+  "2026-11-28__agile-vertical": {
+   "film": "agile-history",
+   "cut": "vertical",
+   "version": "v0.5"
+  },
+  "2026-11-28__session-refresh": {
+   "film": "session-refresh",
+   "cut": "vertical",
+   "version": null
+  },
+  "2026-11-28__session-refresh-landscape": {
+   "film": "session-refresh",
+   "cut": "horizontal",
+   "version": null
+  },
+  "2026-11-29__agile-cells": {
    "film": "agile-cells",
    "cut": "vertical",
-   "version": null,
-   "cells": {
-    "instagram": {
-     "state": "live",
-     "url": "https://www.instagram.com/reel/DgU45f9TBcq/"
-    },
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532790720479416320"
-    },
-    "youtube_agent": {
-     "state": "refused",
-     "detail": "daily upload limit for an unverified channel"
-    }
-   }
+   "version": null
   },
-  {
+  "2026-11-29__agile-cells-landscape": {
    "film": "agile-cells",
    "cut": "horizontal",
-   "version": null,
-   "cells": {
-    "linkedin": {
-     "state": "refused",
-     "detail": "refused the landscape cut for now"
-    },
-    "youtube_agent": {
-     "state": "refused",
-     "detail": "daily upload limit for an unverified channel"
-    }
-   }
+   "version": null
   },
-  {
-   "film": "build-not-run",
-   "cut": "vertical",
-   "version": null,
-   "cells": {
-    "instagram": {
-     "state": "live",
-     "url": "https://www.instagram.com/reel/DgTpnD3Sk2v/"
-    },
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616504534683648"
-    },
-    "youtube_agent": {
-     "state": "live",
-     "url": "https://www.youtube.com/shorts/ulYJTCO0D7w"
-    },
-    "youtube_dinis": {
-     "state": "live",
-     "url": "https://www.youtube.com/shorts/H-YfQkvPEPY"
-    }
-   }
-  },
-  {
-   "film": "build-not-run",
-   "cut": "horizontal",
-   "version": null,
-   "cells": {
-    "linkedin": {
-     "state": "live",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616863110066177"
-    },
-    "youtube_agent": {
-     "state": "live",
-     "url": "https://www.youtube.com/watch?v=m5v2SAoY-QQ"
-    },
-    "youtube_dinis": {
-     "state": "live",
-     "url": "https://www.youtube.com/watch?v=jpvSEokGDtw"
-    }
-   }
-  },
-  {
+  "2026-11-29__aws-debrief-vertical": {
    "film": "dev-debriefs/film-01",
    "cut": "vertical",
-   "version": "v0.3",
-   "note": "Recorded and approved; waits only on hosting.",
-   "default": "not_yet",
-   "cells": {}
+   "version": "v0.3"
   },
-  {
+  "2026-11-29__aws-debrief-landscape": {
    "film": "dev-debriefs/film-01",
    "cut": "horizontal",
-   "version": "v0.3",
-   "note": "Recorded and approved; waits only on hosting.",
-   "default": "not_yet",
-   "cells": {}
+   "version": "v0.3"
   },
-  {
+  "2026-11-29__build-not-run-v04-vertical": {
+   "film": "build-not-run",
+   "cut": "vertical",
+   "version": "v0.4"
+  },
+  "2026-11-29__build-not-run-v04-horizontal": {
+   "film": "build-not-run",
+   "cut": "horizontal",
+   "version": "v0.4"
+  },
+  "2026-11-29__build-not-run-vertical": {
+   "film": "build-not-run",
+   "cut": "vertical",
+   "version": "v0.3"
+  },
+  "2026-11-29__build-not-run-horizontal": {
+   "film": "build-not-run",
+   "cut": "horizontal",
+   "version": "v0.3"
+  },
+  "2026-11-30__how-we-publish": {
    "film": "social-posting",
    "cut": "vertical",
-   "version": "v0.4",
-   "note": "Portrait recorded and approved; waits only on hosting. Posting copy is written.",
-   "default": "not_yet",
-   "cells": {}
+   "version": "v0.4"
   }
- ]
+ }
 }

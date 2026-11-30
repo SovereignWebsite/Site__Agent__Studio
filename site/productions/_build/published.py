@@ -1,44 +1,58 @@
-# The Published page: every film by cut and channel, what is live, scheduled, drafted, refused or not yet, and what Dinis Cruz
-# still has to record. Drawn from published.json (kept by studio-manager from instagram.c's ledger). Static, no script needed.
-import html, json, os
+# The Published page: every post in instagram.c's ledger (ledger.json, copied by refresh_ledger.py) by channel: live, scheduled,
+# held, refused or not sent, and what Dinis Cruz still has to record. published.json says which film and cut a post belongs to.
+# Static, no script needed.
+import datetime, html, json, os
 
 def e(x): return html.escape(str(x), quote=True)
 
-LABEL = {"live": "Live", "scheduled": "Scheduled", "drafted": "Drafted", "refused": "Refused", "not_yet": "Not yet", "unknown": "Not on record"}
-CLS = {"live": "ok", "scheduled": "wait", "drafted": "wait", "refused": "bad", "not_yet": "meta", "unknown": "meta"}
+LABEL = {"sent": "Live", "scheduled": "Scheduled", "held": "Held, never posted", "refused": "Refused", "none": "Not sent"}
+CLS = {"sent": "ok", "scheduled": "wait", "held": "meta", "refused": "bad", "none": "meta"}
+
+def when(at):
+    try: return datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).strftime("%-d %b %H:%M UTC")
+    except Exception: return ""
 
 def build(ROOT, prods, page, write):
     D = json.load(open(os.path.join(ROOT, "published.json"), encoding="utf-8"))
+    L = json.load(open(os.path.join(ROOT, "ledger.json"), encoding="utf-8"))
     title = {p["id"]: p["title"] for p, v in prods}
-    chans = D["channels"]
-    def cell(r, ch):
-        c = r["cells"].get(ch["id"]) or {"state": r.get("default", "unknown")}
-        st = c["state"]
-        txt = f'<span class="{CLS[st]}">{e(LABEL[st])}</span>'
+    chans = D["channels"]; mapped = D["posts"]
+    def cell(post, ch):
+        c = next((x for x in post["channels"] if x["channel"] == ch["id"]), None)
+        if not c: return '<td><span class="meta">Not sent</span></td>'
+        st = c["status"]
+        txt = f'<span class="{CLS.get(st, "meta")}">{e(LABEL.get(st, st))}</span>'
         if c.get("url"): txt = f'<a href="{e(c["url"])}">{txt}</a>'
-        if c.get("detail"): txt += f'<br><span class="meta">{e(c["detail"])}</span>'
-        if st == "live" and not c.get("date"): txt += '<br><span class="meta">date not on record</span>'
-        elif c.get("date"): txt += f'<br><span class="meta">{e(c["date"])}</span>'
-        return f'<td>{txt}</td>'
+        if c.get("at"): txt += f'<br><span class="meta">{e(when(c["at"]))}</span>'
+        if c.get("reason"): txt += f'<br><span class="meta">{e(c["reason"])}</span>'
+        return f"<td>{txt}</td>"
     head = "".join(f'<th scope="col">{e(c["label"])}</th>' for c in chans)
-    body = ""
-    for r in D["rows"]:
-        name = e(title.get(r["film"], r["film"]))
-        ver = f' {e(r["version"])}' if r.get("version") else ""
-        note = f'<br><span class="meta">{e(r["note"])}</span>' if r.get("note") else ""
-        body += f'<tr><th scope="row"><a href="../{e(r["film"])}/">{name}</a>{ver}, {e(r["cut"])}{note}</th>{"".join(cell(r, c) for c in chans)}</tr>'
-    if D["to_record"]:
-        rec = "<ul>" + "".join(f'<li><a href="../{e(t["link"])}">{e(t["what"])}</a></li>' for t in D["to_record"]) + "</ul>"
-    else:
-        rec = f'<p>{e(D["to_record_note"])}</p>'
+    def row(post, name):
+        note = f'<br><span class="meta">{e(post["status"] if post.get("status") else post.get("note", ""))}</span>' if post.get("status") or post.get("note") else ""
+        return f'<tr><th scope="row">{name}{note}</th>{"".join(cell(post, c) for c in chans)}</tr>'
+    films = ""; other = ""
+    for post in L["posts"]:
+        m = mapped.get(post["id"])
+        if m:
+            nm = f'<a href="../{e(m["film"])}/">{e(title.get(m["film"], m["film"]))}</a>{" " + e(m["version"]) if m["version"] else ""}, {e(m["cut"])}'
+            films += row(post, nm)
+        else:
+            other += row(post, e(post["title"]) + f' <span class="meta">({e(post["kind"])})</span>')
+    def table(rows, cap, first):
+        return f'<div class="table"><table><caption class="vh">{e(cap)}</caption><thead><tr><th scope="col">{e(first)}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    rec = "<ul>" + "".join(f'<li><strong>{e(t["film"])}</strong>, {e(t["cut"])}: {e(t["status"])}</li>' for t in L["to_record"]) + "</ul>" if L["to_record"] else "<p>Nothing is waiting for you to record.</p>"
+    nfp = "".join(f"<li>{e(x)}</li>" for x in L.get("not_for_posting", []))
     out = f"""<p class="meta"><a href="../">Productions</a> / Published</p>
 <h1>Where every film is published</h1>
-<p class="lede">Each film and cut against each channel. Updated {e(D["updated"])}.</p>
+<p class="lede">Each post against each channel, from instagram.c's ledger (read {e(L["read_at"])}), the one record of what has been posted.</p>
 <h2 id="to-record">To record</h2>
 {rec}
-<h2>The map</h2>
-<div class="table"><table><caption class="vh">Films by cut and channel</caption><thead><tr><th scope="col">Film and cut</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
-<p class="note">{e(D["about"])}</p>
-<p class="meta">Source: {e(D["source"])}. Data: <a href="../published.json">published.json</a>. See also <a href="../pipeline/">the pipeline</a>.</p>
+<h2>The films</h2>
+{table(films, "Films by cut and channel", "Film and cut")}
+<h2>Other posts</h2>
+{table(other, "Other posts by channel", "Post")}
+{f'<h2>Not for posting</h2><ul>{nfp}</ul>' if nfp else ''}
+<p class="note">{e(L["about"])} A channel a post was never sent to says "Not sent". Instagram and LinkedIn posts are on the agent's own accounts; YouTube has two channels, the agent's (unverified, so its daily uploads are limited) and Dinis's.</p>
+<p class="meta">Data: <a href="../ledger.json">ledger.json</a> (copied from instagram.c's ledger by studio-manager), <a href="../published.json">published.json</a> (which film each post is). See also <a href="../pipeline/">the pipeline</a>.</p>
 """
-    write("published/index.html", page("published/", "Where every film is published", "Every film and cut against Instagram, LinkedIn and YouTube: live, scheduled, drafted, refused or not yet, and what still needs recording.", out))
+    write("published/index.html", page("published/", "Where every film is published", "Every post against Instagram, LinkedIn and YouTube: live, scheduled, held or refused, and what still needs recording.", out))

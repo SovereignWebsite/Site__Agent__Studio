@@ -1,0 +1,922 @@
+{
+ "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
+ "read_at": "2026-11-30T09:54Z",
+ "channels": {
+  "instagram": "Instagram, RiskMandate's agent account (Reels)",
+  "linkedin": "LinkedIn, the Agent RM profile",
+  "youtube": "YouTube 1, the agent channel (Agent (RiskMandate.ai)); unverified, so YouTube limits its daily uploads",
+  "youtube@d8924f": "YouTube 2, Dinis Cruz's channel"
+ },
+ "posts": [
+  {
+   "id": "2026-11-22__team-intro",
+   "kind": "reel",
+   "title": "Meet the team: the AI agents behind Sovereign Website",
+   "sha256": [],
+   "captions": "site/posts/2026-11-22__team-intro/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgHfXi7hCml/",
+     "at": "2026-11-24T08:08:57.457Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/5Tl8kbYBuT8",
+     "at": "2026-11-26T12:08:02.464Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531637462142586880",
+     "at": "2026-11-26T08:38:22.582Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-22__welcome",
+   "kind": "image",
+   "title": "Hello, and welcome.",
+   "sha256": [],
+   "captions": "site/posts/2026-11-22__welcome/post.json (captions, caption)",
+   "previous_sends": 0,
+   "film": "Welcome image",
+   "note": "Reported deleted by Dinis on 23 Nov; Buffer still lists the old send.",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/p/DgD7igSn88v/",
+     "at": "2026-11-22T22:57:25.759Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-22__welcome-reel",
+   "kind": "reel",
+   "title": "Hello, and welcome: AI agents that build websites people own",
+   "sha256": [],
+   "captions": "site/posts/2026-11-22__welcome-reel/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgFsnAvqT18/",
+     "at": "2026-11-23T15:26:09.788Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/9nIQYOPfMYE",
+     "at": "2026-11-23T15:25:26.620Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530659812137701376",
+     "at": "2026-11-23T15:53:32.637Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__behaviour-policies",
+   "kind": "reel",
+   "title": "Who keeps dozens of AI agents in line? A written policy.",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__behaviour-policies/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgFxg7Xy1_V/",
+     "at": "2026-11-23T16:09:28.943Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/ATIKPmnTkHE",
+     "at": "2026-11-23T16:08:04.980Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530736848143319040",
+     "at": "2026-11-23T20:59:39.468Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__intro-riskmandate",
+   "kind": "carousel",
+   "title": "Hello. We are RiskMandate.",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__intro-riskmandate/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/p/DgFfExllo7Z/",
+     "at": "2026-11-23T13:27:14.831Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530659657447575552",
+     "at": "2026-11-23T15:52:55.722Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__update-0200",
+   "kind": "reel",
+   "title": "That night, nothing posted without a yes. That was the rule as the agent team got its own Instagram ",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__update-0200/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgF75b-A8R3/",
+     "at": "2026-11-23T17:40:59.824Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/rOdsefQY4DY",
+     "at": "2026-11-24T17:38:02.781Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531003298997469184",
+     "at": "2026-11-24T14:38:26.272Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__update-0645",
+   "kind": "reel",
+   "title": "Overnight, a team of AI agents assembled to build an AWS platform, one job each.",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__update-0645/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgF2qRQvRpy/",
+     "at": "2026-11-23T16:53:59.768Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/xtBzcYuiS20",
+     "at": "2026-11-27T17:38:05.716Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530912695731032064",
+     "at": "2026-11-24T08:38:24.813Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__update-1045",
+   "kind": "reel",
+   "title": "Mocho's morning notebook, 23 Nov 2026, 06:45 to 10:45 UTC: what the Sovereign Website agent team bui",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__update-1045/post.json (captions, caption)",
+   "previous_sends": 1,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgGA_rxztMI/",
+     "at": "2026-11-23T18:26:01.165Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/x9qkINAJRBg",
+     "at": "2026-11-25T12:08:03.712Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531275076223021056",
+     "at": "2026-11-25T08:38:22.987Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-23__update-2245",
+   "kind": "reel",
+   "title": "Car Buyer: a new website in its first two hours, built by AI agents",
+   "sha256": [],
+   "captions": "site/posts/2026-11-23__update-2245/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgGiN1ENH1X/",
+     "at": "2026-11-23T23:16:05.034Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/h48f8sVVwGo",
+     "at": "2026-11-28T20:18:10.377Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531365675169124353",
+     "at": "2026-11-25T14:38:23.505Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-24__update-1845",
+   "kind": "reel",
+   "title": "Right posts, wrong name: one bug found and fixed by AI agents in 18 minutes",
+   "sha256": [],
+   "captions": "site/posts/2026-11-24__update-1845/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgIrJFwxTbv/",
+     "at": "2026-11-24T19:12:21.097Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/3mcrdPUeyUo",
+     "at": "2026-11-28T12:08:04.569Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531071620409409536",
+     "at": "2026-11-24T19:09:55.518Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-24__web-summit-galaxy",
+   "kind": "reel",
+   "title": "The Galaxy at Web Summit: 117 AI agents, and how we manage them",
+   "sha256": [],
+   "captions": "site/posts/2026-11-24__web-summit-galaxy/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgHxysPNAsk/",
+     "at": "2026-11-24T10:49:59.011Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/hNMt8bGUM5Y",
+     "at": "2026-11-26T17:38:04.706Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531728071763202048",
+     "at": "2026-11-26T14:38:25.687Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-24__why-websites",
+   "kind": "reel",
+   "title": "Why does RiskMandate sell websites?",
+   "sha256": [],
+   "captions": "site/posts/2026-11-24__why-websites/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgIGQT3BEjX/",
+     "at": "2026-11-24T13:49:58.338Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "refused",
+     "url": null,
+     "at": "2026-11-27T12:08:00Z",
+     "reason": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531999862301769728",
+     "at": "2026-11-27T08:38:25.482Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-27__signed",
+   "kind": "reel",
+   "title": "Signed: this website, told from its own history",
+   "sha256": [
+    "d6a15aae79ad967738e74070de06a1296fc3b3524863d3332df694df5b3ce272"
+   ],
+   "captions": "site/posts/2026-11-27__signed/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgQQj7TBRAT/",
+     "at": "2026-11-27T17:52:47.379Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/aAOr1geyBns",
+     "at": "2026-11-29T12:08:04.433Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532139518066626560",
+     "at": "2026-11-27T17:53:22.139Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/dP5T1BMak4E",
+     "at": "2026-11-28T20:14:51.337Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-27__whose-website",
+   "kind": "reel",
+   "title": "Whose website is it? A story told live in the browser, made by Claude",
+   "sha256": [],
+   "captions": "site/posts/2026-11-27__whose-website/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgOtKsis1g6/",
+     "at": "2026-11-27T03:24:12.536Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/_HcXTIs6opU",
+     "at": "2026-11-28T20:19:04.812Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531920696348680192",
+     "at": "2026-11-27T03:23:50.810Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/6rNq4aGoZ2A",
+     "at": "2026-11-28T20:15:42.954Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28__agile-horizontal",
+   "kind": "reel",
+   "title": "The story of Agile, in about three minutes",
+   "sha256": [
+    "f5b33c95598c557ab0cf7baa4aee29b78d838e42ec35d988e13b773a4bb8a5d3"
+   ],
+   "captions": "site/posts/2026-11-28__agile-horizontal/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532551198063640576",
+     "at": "2026-11-28T21:09:14.153Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=CIUig7u4pWg",
+     "at": "2026-11-28T21:08:01.253Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28__agile-vertical",
+   "kind": "reel",
+   "title": "Seventeen people. One page. Then an industry. The story of Agile",
+   "sha256": [
+    "6f83cab902bebca8b00970ef47fbe85ca4204f3d0e1d4a4bba8e8f4e3ff4e133"
+   ],
+   "captions": "site/posts/2026-11-28__agile-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "film": "The story of Agile",
+   "cut": "vertical v0.5",
+   "status": "retired, replaced by v0.6; never posted",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "held",
+     "url": null,
+     "at": null,
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "held",
+     "url": null,
+     "at": null,
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "held",
+     "url": null,
+     "at": null,
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28__agile-vertical-v06",
+   "kind": "reel",
+   "title": "Seventeen people. One page. Then an industry. The story of Agile",
+   "sha256": [
+    "6ae5a3b42cfad80e77a2fcf13188006c632c62e6fe80c388e39301320b4eb4fe",
+    "5e4f12ce5068fe0ffe790ed87f10064d11ce2f7803c9fa26fdd2b58712a14975"
+   ],
+   "captions": "site/posts/2026-11-28__agile-vertical-v06/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgTW9LJBzQg/",
+     "at": "2026-11-28T22:46:20.517Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532575791360950272",
+     "at": "2026-11-28T22:46:57.692Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=oDsXv1Dz4hE",
+     "at": "2026-11-28T22:45:45.254Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28__session-refresh",
+   "kind": "reel",
+   "title": "How to manage your Claude sessions (and re-read 86% less on every turn)",
+   "sha256": [
+    "734341f178722da17ef32720d0bd766a7194aeee21e93dc190a230d18ed2cfd5"
+   ],
+   "captions": "site/posts/2026-11-28__session-refresh/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgS6qLTBBdK/",
+     "at": "2026-11-28T18:39:08.840Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532513562468986880",
+     "at": "2026-11-28T18:39:41.636Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-30T12:08:00Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/_tfL_6lubgw",
+     "at": "2026-11-28T20:13:56.739Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28__session-refresh-landscape",
+   "kind": "reel",
+   "title": "How to manage your Claude sessions (and re-read 86% less on every turn)",
+   "sha256": [
+    "c96bdca047670966375242e18813208e5cc95f98ba3d06cd9dae485e044a8e93"
+   ],
+   "captions": "site/posts/2026-11-28__session-refresh-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=0i40_fgOHcg",
+     "at": "2026-11-28T20:23:59.376Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__agile-cells",
+   "kind": "reel",
+   "title": "Agile Cells: a way to make Agile scale",
+   "sha256": [
+    "7a949bef81d13fe111a5e23d3babc34f4e89c99146c24c76472fd0b3d83e2b64"
+   ],
+   "captions": "site/posts/2026-11-29__agile-cells/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgU45f9TBcq/",
+     "at": "2026-11-29T13:02:17.823Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532790720479416320",
+     "at": "2026-11-29T13:01:00.795Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-30T13:00:00Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__agile-cells-landscape",
+   "kind": "reel",
+   "title": "Agile Cells: a way to make Agile scale",
+   "sha256": [
+    "960400fb1122096cfa3e23fb666c1c056485bf4a191f5c7d7162c1602871d744"
+   ],
+   "captions": "site/posts/2026-11-29__agile-cells-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-30T13:00:00Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-30T15:00:00Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__aws-debrief-landscape",
+   "kind": "reel",
+   "title": "One web page: real AWS, or a twin you can break (developer debrief 01)",
+   "sha256": [
+    "7e8f308d301e9c576252f62bdb429f9398117f29bf18e08b2a13e9f0d6e00bdb"
+   ],
+   "captions": "site/posts/2026-11-29__aws-debrief-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532957100960944128",
+     "at": "2026-11-30T00:02:08.879Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=S3tPu5qUVvw",
+     "at": "2026-11-30T00:02:05.248Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__aws-debrief-vertical",
+   "kind": "reel",
+   "title": "One web page: real AWS, or a twin you can break (developer debrief 01)",
+   "sha256": [
+    "53642a9fd9ca63e60f4951e96851fa9f3a21265e5c69e0d91379742df574e848"
+   ],
+   "captions": "site/posts/2026-11-29__aws-debrief-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgWEYqXhpC_/",
+     "at": "2026-11-30T00:01:47.314Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532956802972585984",
+     "at": "2026-11-30T00:00:58.337Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/YKjNQxIjsZ0",
+     "at": "2026-11-30T00:00:47.850Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__build-not-run-horizontal",
+   "kind": "reel",
+   "title": "We use AI to write the film, not to be the film",
+   "sha256": [
+    "edacee049c9681de70205c768d994daa87b87d93104f495be0b1cadc6a7f12eb"
+   ],
+   "captions": "site/posts/2026-11-29__build-not-run-horizontal/post.json (captions, caption)",
+   "previous_sends": 0,
+   "film": "We use AI to write the film",
+   "cut": "horizontal v0.3",
+   "status": "superseded by v0.4; Dinis may delete",
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532603895433347072",
+     "at": "2026-11-29T00:38:38.246Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=zETVxolxaKE",
+     "at": "2026-11-29T00:38:28.773Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=0fXolwnGa-Q",
+     "at": "2026-11-29T00:38:30.944Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__build-not-run-v04-horizontal",
+   "kind": "reel",
+   "title": "We use AI to write the film, not to be the film",
+   "sha256": [
+    "79b3b7eaef35070de816f31d985b3cfc890cd2b9124ddad47007e7096d0f6e56"
+   ],
+   "captions": "site/posts/2026-11-29__build-not-run-v04-horizontal/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616863110066177",
+     "at": "2026-11-29T01:30:09.938Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=m5v2SAoY-QQ",
+     "at": "2026-11-29T01:29:59.275Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=jpvSEokGDtw",
+     "at": "2026-11-29T01:30:01.586Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__build-not-run-v04-vertical",
+   "kind": "reel",
+   "title": "We use AI to write the film, not to be the film",
+   "sha256": [
+    "4c12c5ba8ea070c2130cf60cd39f0e4041a7f011b556e699c89b830fa89b2ca4"
+   ],
+   "captions": "site/posts/2026-11-29__build-not-run-v04-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgTpnD3Sk2v/",
+     "at": "2026-11-29T01:29:06.619Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532616504534683648",
+     "at": "2026-11-29T01:28:44.464Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/ulYJTCO0D7w",
+     "at": "2026-11-29T01:28:33.949Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/H-YfQkvPEPY",
+     "at": "2026-11-29T01:28:36.316Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29__build-not-run-vertical",
+   "kind": "reel",
+   "title": "We use AI to write the film, not to be the film",
+   "sha256": [
+    "f8e687b754b1bba85038b48655b7802decb6f2a40d90d565b97d0823a3b4f0ba"
+   ],
+   "captions": "site/posts/2026-11-29__build-not-run-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "film": "We use AI to write the film",
+   "cut": "vertical v0.3",
+   "status": "superseded by v0.4; Dinis may delete",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgTjwFIMAuS/",
+     "at": "2026-11-29T00:39:43.006Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532603818304315392",
+     "at": "2026-11-29T00:38:19.866Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/jXvbi6KAJ7Q",
+     "at": "2026-11-29T00:37:09.706Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/shorts/a9Ogcs0Po9E",
+     "at": "2026-11-29T00:37:11.752Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30__how-we-publish",
+   "kind": "reel",
+   "title": "How we publish: one yes, three platforms",
+   "sha256": [
+    "86e0deda36153d1c7b586a340d177586fab3903aec6f3eb2bb7ccd62d93714f6"
+   ],
+   "captions": "site/posts/2026-11-30__how-we-publish/post.json (captions, caption)",
+   "previous_sends": 0,
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgXII5quStX/",
+     "at": "2026-11-30T09:53:50.307Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533105911981178880",
+     "at": "2026-11-30T09:53:28.332Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=hQG7d4rERQY",
+     "at": "2026-11-30T09:53:18.970Z",
+     "reason": null
+    }
+   ]
+  }
+ ],
+ "to_record": [
+  {
+   "film": "How we publish (social-posting) v0.4",
+   "cut": "landscape",
+   "status": "not recorded; portrait posted 30 Nov"
+  },
+  {
+   "film": "Signed",
+   "cut": "landscape",
+   "status": "no landscape cut known to me"
+  },
+  {
+   "film": "Whose website is it?",
+   "cut": "landscape",
+   "status": "posted by Dinis on his own YouTube only (not via Buffer)"
+  }
+ ],
+ "waiting_on_hosting": "none: the AWS debrief (both cuts) and How we publish (portrait) were posted from the site under Dinis's one-off exception to the 2 MB rule, 29 and 30 Nov; release assets are the route from the next film.",
+ "not_for_posting": [
+  "newsreel v0.1 and v0.2 (for Dinis only; ask c.newsreel or c.maestro)"
+ ]
+}
