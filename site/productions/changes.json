@@ -4,6 +4,78 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "d251505",
+   "date_utc": "2026-11-30 11:41",
+   "what": "newsreel v1.2: the three idents with their music made by code, for Dinis to choose",
+   "detail": ""
+  },
+  {
+   "commit": "7e6f18e",
+   "date_utc": "2026-11-30 11:39",
+   "what": "lab/newsreel-ident-a, -b, -c: three 3 s PrompTugal.news openers (map, signal, tiles)",
+   "detail": ""
+  },
+  {
+   "commit": "68c5db5",
+   "date_utc": "2026-11-30 11:38",
+   "what": "lab/newsreel-ident-*: work in progress (branch only)",
+   "detail": ""
+  },
+  {
+   "commit": "8135baf",
+   "date_utc": "2026-11-30 11:33",
+   "what": "lab/newsreel-ident-a, -b: work in progress (scene-smith still building; branch only)",
+   "detail": ""
+  },
+  {
+   "commit": "770cff9",
+   "date_utc": "2026-11-30 11:38",
+   "what": "creative-director: correction on Wardley's terms",
+   "detail": ""
+  },
+  {
+   "commit": "750e66c",
+   "date_utc": "2026-11-30 11:38",
+   "what": "data-centres: film 1 v1.3 (Wardley's later terms, attributed; design.c's picture notes)",
+   "detail": ""
+  },
+  {
+   "commit": "602a65e",
+   "date_utc": "2026-11-30 11:37",
+   "what": "creative-director: 'Sovereign Web Studio' on the end card, cleared; now.md refreshed",
+   "detail": ""
+  },
+  {
+   "commit": "a8a9672",
+   "date_utc": "2026-11-30 11:37",
+   "what": "lab: four newsreel scenes in lab/scenes.json (desk-no1, headlines, weather-pt, presenters)",
+   "detail": "At c.newsreel's request; the scene files were already on dev."
+  },
+  {
+   "commit": "6e6c16b",
+   "date_utc": "2026-11-30 11:37",
+   "what": "data-centres: film 1 treatment v1.2 (creative director's notes: cover A1, crop-safe split, Wardley's own terms)",
+   "detail": ""
+  },
+  {
+   "commit": "b070fd1",
+   "date_utc": "2026-11-30 11:37",
+   "what": "data-centres: film 1 treatment v1.1 (story editor's notes: IEA as an estimate, Wardley exact, Dublin and 2024 shares)",
+   "detail": ""
+  },
+  {
+   "commit": "c8e896d",
+   "date_utc": "2026-11-30 11:36",
+   "what": "creative-director: note on data-centres film 1 treatment",
+   "detail": ""
+  },
+  {
+   "commit": "7febced",
+   "date_utc": "2026-11-30 11:36",
+   "what": "data-centres: film 1 treatment v1 from Dinis's article (script and horizontal storyboard); film 2 linked to its article",
+   "detail": ""
+  },
+  {
    "commit": "25483cc",
    "date_utc": "2026-11-30 11:33",
    "what": "lab/newsreel-presenters: six presenter styles reading the same line side by side (five synthetic presenters and one without a figure)",
@@ -289,78 +361,6 @@
    "commit": "260c13d",
    "date_utc": "2026-11-30 10:38",
    "what": "data-centres: film 2 treatment v2 (story editor's and creative director's notes; closing line put to Dinis as a choice)",
-   "detail": ""
-  },
-  {
-   "commit": "665e7aa",
-   "date_utc": "2026-11-30 10:38",
-   "what": "creative-director: accept 'One site.', name the subject in the qualifier",
-   "detail": ""
-  },
-  {
-   "commit": "533764d",
-   "date_utc": "2026-11-30 10:37",
-   "what": "data-centres: creative director's and design.c's notes recorded; film 2 cover settled as \"One site.\" with a 32 px qualifier",
-   "detail": ""
-  },
-  {
-   "commit": "a4ad740",
-   "date_utc": "2026-11-30 10:37",
-   "what": "creative-director: note on data-centres film 2 treatment",
-   "detail": ""
-  },
-  {
-   "commit": "849c5f2",
-   "date_utc": "2026-11-30 10:36",
-   "what": "data-centres: fact check verified by the story editor; film 2 treatment v1 (script and vertical storyboard)",
-   "detail": ""
-  },
-  {
-   "commit": "0283f03",
-   "date_utc": "2026-11-30 10:35",
-   "what": "creative-director: note on the data-centres design and covers",
-   "detail": ""
-  },
-  {
-   "commit": "6cbf963",
-   "date_utc": "2026-11-30 10:34",
-   "what": "data-centres: design.md from design.c (visual language, frame 0 options for both films)",
-   "detail": ""
-  },
-  {
-   "commit": "7059681",
-   "date_utc": "2026-11-30 10:33",
-   "what": "data-centres restart note: routes, size rule, briefs sent to story editor and art director",
-   "detail": ""
-  },
-  {
-   "commit": "1199311",
-   "date_utc": "2026-11-30 10:32",
-   "what": "data-centres: film 2 fact check (Chapelcross 1 GW against Scotland's homes, official sources) and restart note",
-   "detail": ""
-  },
-  {
-   "commit": "61325de",
-   "date_utc": "2026-11-30 10:29",
-   "what": "now.md: the data-centres film lead",
-   "detail": ""
-  },
-  {
-   "commit": "fdb0080",
-   "date_utc": "2026-11-30 10:17",
-   "what": "not-an-ai-video chronicle: the landscape recording's opening checked by c.productions, no overlap",
-   "detail": ""
-  },
-  {
-   "commit": "08f3288",
-   "date_utc": "2026-11-30 10:17",
-   "what": "not-an-ai-video: Dinis's landscape recording of v0.5 recorded beside the portrait (pearl-willow-3431, SHA-256 aab08a1e...7fdca)",
-   "detail": ""
-  },
-  {
-   "commit": "5bbf47b",
-   "date_utc": "2026-11-30 10:08",
-   "what": "not-an-ai-video posting.md: 'Not one frame of it is an AI image.' (the creative director's honesty fix); sent to instagram.c",
    "detail": ""
   }
  ]
