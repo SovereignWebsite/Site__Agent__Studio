@@ -4,6 +4,54 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "3906fd2",
+   "date_utc": "2026-11-30 12:35",
+   "what": "decisions: freeze player2.js; new player changes go to player3.js",
+   "detail": ""
+  },
+  {
+   "commit": "460c9d2",
+   "date_utc": "2026-11-30 12:34",
+   "what": "audience-panel: second read of data-centres film 2 v0.2 (words, pace, captions and stills; no audio)",
+   "detail": ""
+  },
+  {
+   "commit": "3468b88",
+   "date_utc": "2026-11-30 12:34",
+   "what": "lab: data-centres beats for dc-town and dc-end corrected by the lead; shared pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "2c58d3f",
+   "date_utc": "2026-11-30 12:33",
+   "what": "data-centres restart note: v0.2 notes, publishing conditions, film 1 started",
+   "detail": ""
+  },
+  {
+   "commit": "28e2b1d",
+   "date_utc": "2026-11-30 12:32",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "7cafdaa",
+   "date_utc": "2026-11-30 12:32",
+   "what": "data-centres film 2 v0.3 (in progress): scenes.json and voice; brand mark at the corner, no top strip, logo navy on the end card, first caption after the cover hold, end split into closing line and card, beat 4's records source",
+   "detail": ""
+  },
+  {
+   "commit": "1c68699",
+   "date_utc": "2026-11-30 12:30",
+   "what": "creative-director: data-centres film 2 v0.2, three player-level notes",
+   "detail": ""
+  },
+  {
+   "commit": "12f9e74",
+   "date_utc": "2026-11-30 12:30",
+   "what": "data-centres restart note: check.sh fix, round 2, film 2 v0.2 in its notes round",
+   "detail": ""
+  },
+  {
    "commit": "5a598f7",
    "date_utc": "2026-11-30 12:29",
    "what": "data-centres film 2 v0.2 (review, not published): captions in frame, the round 2 and 3 scenes, end card held 3 s; pages made by build.py (shared changes.json and productions index left to the studio manager)",
@@ -313,54 +361,6 @@
    "commit": "8135baf",
    "date_utc": "2026-11-30 11:33",
    "what": "lab/newsreel-ident-a, -b: work in progress (scene-smith still building; branch only)",
-   "detail": ""
-  },
-  {
-   "commit": "770cff9",
-   "date_utc": "2026-11-30 11:38",
-   "what": "creative-director: correction on Wardley's terms",
-   "detail": ""
-  },
-  {
-   "commit": "750e66c",
-   "date_utc": "2026-11-30 11:38",
-   "what": "data-centres: film 1 v1.3 (Wardley's later terms, attributed; design.c's picture notes)",
-   "detail": ""
-  },
-  {
-   "commit": "602a65e",
-   "date_utc": "2026-11-30 11:37",
-   "what": "creative-director: 'Sovereign Web Studio' on the end card, cleared; now.md refreshed",
-   "detail": ""
-  },
-  {
-   "commit": "a8a9672",
-   "date_utc": "2026-11-30 11:37",
-   "what": "lab: four newsreel scenes in lab/scenes.json (desk-no1, headlines, weather-pt, presenters)",
-   "detail": "At c.newsreel's request; the scene files were already on dev."
-  },
-  {
-   "commit": "6e6c16b",
-   "date_utc": "2026-11-30 11:37",
-   "what": "data-centres: film 1 treatment v1.2 (creative director's notes: cover A1, crop-safe split, Wardley's own terms)",
-   "detail": ""
-  },
-  {
-   "commit": "b070fd1",
-   "date_utc": "2026-11-30 11:37",
-   "what": "data-centres: film 1 treatment v1.1 (story editor's notes: IEA as an estimate, Wardley exact, Dublin and 2024 shares)",
-   "detail": ""
-  },
-  {
-   "commit": "c8e896d",
-   "date_utc": "2026-11-30 11:36",
-   "what": "creative-director: note on data-centres film 1 treatment",
-   "detail": ""
-  },
-  {
-   "commit": "7febced",
-   "date_utc": "2026-11-30 11:36",
-   "what": "data-centres: film 1 treatment v1 from Dinis's article (script and horizontal storyboard); film 2 linked to its article",
    "detail": ""
   }
  ]
