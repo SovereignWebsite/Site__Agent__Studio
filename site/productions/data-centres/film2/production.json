@@ -28,14 +28,14 @@
    "version": "v0.3",
    "date": "2026-11-30",
    "status": "review",
-   "notes": "From the Office's notes on v0.2: no caption on the cover's first 0.6 s; no top strip or scene counter; the studio mark at the corner and the navy logo on the end card; the end split into the closing line and the card (for a per-scene caption switch); beat 5's copies land as device screens in windows that were already lit (story editor: sharing code must not read as powering the town); beat 4 cites the studio's records. Words as v2.2; the closing line and three word changes are with Dinis. 72.8 s. On player 3: no captions on the closing line and the end card (their words are on screen). Known issue: before the first voice starts (0 to 0.6 s), the player still shows the first caption dimmed; the fix is asked for in player 3."
+   "notes": "From the Office's notes on v0.2: no caption on the cover's first 0.6 s; no top strip or scene counter; the studio mark at the corner and the navy logo on the end card; the end split into the closing line and the card (for a per-scene caption switch); beat 5's copies land as device screens in windows that were already lit (story editor: sharing code must not read as powering the town); beat 4 cites the studio's records. Words as v2.2; the closing line and three word changes are with Dinis. 72.8 s. On player 3: no captions on the closing line and the end card (their words are on screen)."
   }
  ],
  "rules": "Every number and claim cited on the page. The comparison is never a transfer. No people, faces or logos; the young viewer who started this is never named or shown. One AI voice, labelled. About 60 s, at most 75. Nothing is published before Dinis Cruz signs the exact version; he records it.",
  "storyboard": "film2-treatment.md, sections 2 and 3",
  "format": "Vertical, 720 by 1280.",
  "summary": "Data centres, film 2 (for Gen Z): one planned campus against all of Scotland's homes, and what to do instead. Drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "v0.3 built: ready for Dinis from design.c and the creative director once his word choices are in. Not approved; nothing published.",
+ "status_note": "v0.3 ready for Dinis: passed by design.c, the story editor (his words apart) and, with player 3's frame 0 fix, the creative director's last note. Not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",
