@@ -41,6 +41,10 @@ Plan quotes plus dinis-words.md (30 Nov: power for everybody is good; the proble
   - Panel (reports/2026-11-30-datacentres-film2-scenes-read.md): pacing fixes, beat 2's quote has no speaker, beat 6 doesn't answer the jobs worry, (b) fails.
   - Words points went to the story editor; the closing-line evidence went to c.productions for Dinis.
   - Round 2 sent to all six scene-smiths (resumed with SendMessage). Next: commit the revised scenes, v0.2 with captions on, then the notes round with design.c, the creative director, the story editor, and the panel (with voice).
+- 12:35 UTC: check.sh failed on dev because of a hand-written v0.1/index.html (no link-preview tags). Fixed in 83f7e93: page deleted; film registered the build.py way (data-centres/film2/production.json; scenes.json id "data-centres/film2"; the studio manager added it to productions.json, 24f16f5). RULE: never hand-write version pages; run tools/check.sh (at least --fast) before every push.
+- Story editor's word rulings (for Dinis through c.productions, as additions to signed words): beat 2 "The race assumes: AI needs more power." (no quotation marks); beat 6 "Here, AI makes options. A person chooses, and answers for it."; (b) is untrue of chatbots, recommends (c2).
+- Round 2 committed: 289b03b (number, path, jobs, end), e2f2377 (proof), b611bab (town, round 3: low buildings, amber leading).
+- About 12:50 UTC: film 2 v0.2 (5a598f7): captions in frame on, 71.8 s, built with build.py (commit only data-centres/film2/**; revert changes.json and productions/index.html, the studio manager's). Notes round sent to design.c, the creative director, the panel (second read, with voice), the story editor. Corrected beats for dc-town and dc-end sent to the studio manager.
 - Before publishing: the page studio.agents.sovereignweb.site/productions/data-centres (named on dc-end's card) must exist with every source, the arithmetic, and both newsroom articles as the foundation (story editor). End card lines are 20 px and the card holds about 0.35 s (asked the creative director).
 
 ## Open items and who holds them (at hand-over, 30 Nov about 12:00 UTC)
@@ -63,4 +67,5 @@ c.productions session_01Kw9UwDmA5VC49aq6xN4abh (reports); conductor.c session_01
 
 ## What worked
 - One background scene-smith per scene, briefed from _build/scene-smith-brief.md, revised by SendMessage in rounds; send one batch to design.c, the creative director and the panel at once; the story editor rules on every word and on whether a picture tells the truth.
-- Commit with `git stash` around rebase only when a scene-smith has an uncommitted file; never commit a scene mid-edit.
+- Never commit a scene mid-edit. Do NOT stash while scene-smiths are working (a stash swapped dc-proof's file mid-shoot); commit, fetch, and fast-forward or merge instead.
+- Version pages: python3 site/productions/_build/build.py, then frames with node _build/frames.js data-centres/film2 <v> <out> 8770 against python3 -m http.server 8770 -d site.
