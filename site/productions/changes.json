@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7c5004f",
+   "date_utc": "2026-11-30 10:49",
+   "what": "audience-panel: final cover count for newsreel No. 1: 4 of 6 tap",
+   "detail": ""
+  },
+  {
+   "commit": "1b9aa16",
+   "date_utc": "2026-11-30 10:48",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "7b0d2c3",
    "date_utc": "2026-11-30 10:48",
    "what": "newsreel No. 1 posting-ready: v1.0 (portrait) with the final cover ('Up to 7 AI gigafactories. / Will Portugal get one?', the question on an amber bar), and v1.1 (landscape cut)",
@@ -349,18 +361,6 @@
    "commit": "fffb5a6",
    "date_utc": "2026-11-29 22:27",
    "what": "audience-panel: not-an-AI cover through player 2, v0.3 at 0.8 s: ready, 5 of 6 tap",
-   "detail": ""
-  },
-  {
-   "commit": "8d803d4",
-   "date_utc": "2026-11-29 22:26",
-   "what": "creative-director: not-an-ai-video v0.3 through the player",
-   "detail": ""
-  },
-  {
-   "commit": "9fe199f",
-   "date_utc": "2026-11-29 22:25",
-   "what": "not-an-ai-video v0.3: storyboard frames through the real player; the cover as the player shows it",
    "detail": ""
   }
  ]
