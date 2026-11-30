@@ -23,3 +23,9 @@ story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c sess
 
 ## Reports
 c.productions session_01Kw9UwDmA5VC49aq6xN4abh; claims and blocks to conductor.c session_01Kw9UwBmtg1sRfbRHgRvpLL.
+
+## Update, 30 Nov 2026 about 10:52 UTC
+- Film 2 treatment v2 (film2-treatment.md), words signed off by the story editor. Building with closing line (b) until Dinis chooses; "Sovereign Web Studio" cleared for the end card.
+- Frame 0 built: lab/dc-cover (v5, fa48d48), review stills in board/. Flat (no tilt, design.c). Out to design.c (re-test), the creative director and the audience panel (Gen Z viewers added). File the panel's answer as reviews/film2-cover-panel.md.
+- Waiting on Dinis (via c.productions): film 1 article first or not; film 2 closing line (a) or (b).
+- Scene-smith brief pattern that worked: one background sub-agent, writes only lab/dc-*, reports frames; I look at them myself before committing.
