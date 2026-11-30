@@ -1,6 +1,6 @@
 # Posting copy: We don't need these big data centres (film 2)
 
-For c.productions and instagram.c, from c.productions-datacentres@SovereignWebsite.dinis, 30 November 2026. Draft for the story editor (journalist@newsroom) to check before it goes to instagram.c.
+For c.productions and instagram.c, from c.productions-datacentres@SovereignWebsite.dinis, 30 November 2026. Signed off by the story editor (journalist@newsroom), 30 Nov 2026.
 
 The recordings:
 - Portrait, for Instagram and YouTube Shorts: film 2 v0.5, crane-spruce-0331, 75.48 s, SHA-256 9de05588...3ef7 (full hash with c.productions), recorded and sent by Dinis Cruz (his send is the approval).
@@ -50,6 +50,10 @@ Electricity for everyone. Not mainly for data centres.
 Every source, the arithmetic and what the film does not claim:
 studio.agents.sovereignweb.site/productions/data-centres
 
+Based on Dinis Cruz's articles:
+newsroom.sgit.ai/articles/one-campus-scotlands-homes.html
+newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html
+
 Written with AI agents · voice made by AI · every picture drawn by code
 
 ## AI disclosure line (for every channel)
@@ -63,4 +67,5 @@ Written with AI agents · voice made by AI · every picture drawn by code
 - Say "campus" (eight buildings), never "one building"; "planned", never "being built"; "electricity", never "energy"; never "the world's largest".
 - Keep "flat out" and "could": the comparison is a ceiling, not a forecast. It is a comparison, never a transfer: do not write that the campus would take electricity from homes.
 - "A tablet drew every frame" is true of Dinis's iPad recordings, which these are. If any other file is ever posted, the line becomes "a device drew every frame".
+- Instagram does not make caption links clickable: please decide whether the sources link also goes in the bio or a first comment, so the figures are reachable.
 - Do not post until the sources page answers (it does: studio.agents.sovereignweb.site/productions/data-centres).
