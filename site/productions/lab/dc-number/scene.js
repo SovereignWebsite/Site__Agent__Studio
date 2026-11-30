@@ -2,15 +2,16 @@
 // 10,000 homes; under them the "≈" and the planned campus of eight low blocks with its own short power line), then the
 // campus becomes its own meter: the house field rises, the campus settles below, and out of the campus grows an empty
 // outline exactly the size and shape of the whole house field. "1 GW" lifts off the campus's meter plate and grows to a
-// 120 px hero number inside that outline; then amber rises from the campus and fills the outline to 99.5% (8.76 TWh
-// flat out against the 8.8 TWh Scotland's homes used in 2024), turning the words it passes navy. When it is full the
-// "≈" lands between two equal areas: "campus ≈ all homes". At 4 s the household count lands over the field and a warm
-// sweep runs down its rows (brighter, never dimmer); from 5.3 s both outlines, the field's and the meter's, trace the
-// same stepped shape together. A comparison of equal size: nothing flows from the houses to the campus, no house dims.
-// render(t) is a pure function of t. WebGL through the THREE passed in: one full-frame shader draws the ground, the
-// houses (from a data texture built from the list of 257), the meter and the campus; a 2D canvas on a second quad
-// carries the type. A lab scene component (see ../harness.js). Apache-2.0. By the studio's scene-smith for
-// c.productions-datacentres.
+// 120 px hero number over that outline. Then, row by row from the campus up, the outline fills with the same grid of
+// house outlines as the field, at half its brightness, to 99.5% of its area (8.76 TWh flat out against the 8.8 TWh
+// Scotland's homes used in 2024): a hairline at the top stays empty. When it is full the "≈" lands between two equal
+// areas. At 4 s the household count lands over the field and a warm sweep runs down its rows (brighter, never dimmer);
+// from 5.3 s both outlines trace the same stepped shape, and at 6.2 s the two equal areas brighten together, once.
+// A comparison of equal size: nothing flows from the houses to the campus, and no house dims.
+// Portrait keeps y 880 to 1100 free for captions. render(t) is a pure function of t. WebGL through the THREE passed
+// in: one full-frame shader draws the ground, the houses (from a data texture built from the list of 257), the meter
+// and the campus; a 2D canvas on a second quad carries the type. A lab scene component (see ../harness.js).
+// Apache-2.0. By the studio's scene-smith for c.productions-datacentres.
 export const meta = {
   id: 'dc-number',
   title: 'The number: one campus, its own meter, all homes',
@@ -51,6 +52,9 @@ const FW = (HALF * PX + 13) * FS;                      // half width, about 317
 const FW2 = (LAST * PX + 13) * FS;                     // half width of the last row, about 273
 const FH = ((ROWS - 1) * PY + 27) * FS;                // height, about 189
 const FSTEP = (ROWS - 1) * PY * FS - 1.5;              // where the last row starts, about 169
+// The meter is filled to 99.5% of the silhouette's area: the empty hairline at the top is 0.5% of it.
+const AREA = 2 * FW * FSTEP + 2 * FW2 * (FH - FSTEP), GAP_H = (1 - SHARE) * AREA / (2 * FW), LEVEL = 1 - GAP_H / FH;
+if (Math.abs((AREA - GAP_H * 2 * FW) / AREA - SHARE) > 1e-9) throw new Error('meter area');
 // The campus, origin at the top centre of its blocks: two rows of four, its site outline, its own short supply.
 const CB = { x0: -100, x1: 100, y0: 0, y1: 72, bw: 50, bh: 36, roof: 8 };
 const SITE = { x0: -112, x1: 112, y0: -12, y1: 84 }, FEED = 106, POOL = 91;
@@ -63,12 +67,12 @@ const HERO = '1 GW', SUB = 'flat out ≈ 2.5 million homes’ electricity', SCOT
 
 // ---- Layouts (screen px). f0/c0: field and campus at the start (the cover's stack); f1/m1/c1: at the end. ----
 const LAY = {
-  P: { s: 1, label: [18, 200, 26, 24], f0: [360, 470], c0: [360, 470 + FH + 65], f1: [360, 362], m1: [360, 686],
-    c1: [360, 686 + FH + 32], ax0: [360, 470 + FH + 31], ax1: [360, 362 + FH + 68], approx: 104,
-    hero: 120, sub: 32, scot: { size: 32, x: 360, base: 330 }, legend: 28 },
-  L: { s: 0.74, label: [40, 34, 24, 24], f0: [640, 130], c0: [640, 130 + (FH + 65) * 0.74], f1: [334, 300], m1: [946, 300],
-    c1: [946, 300 + (FH + 26) * 0.74], ax1: [640, 300 + FH * 0.37], approx: 76,
-    hero: 100, sub: 24, scot: { size: 28, x: 334, base: 270 }, legend: 24 },
+  P: { s: 1, label: [18, 166, 26, 24], f0: [360, 440], c0: [360, 440 + FH + 65], f1: [360, 266], m1: [360, 545],
+    c1: [210, 545 + FH + 30], ax0: [360, 440 + FH + 31], ax1: [500, 266 + FH + 45], approx: 92,
+    hero: 120, sub: 32, scot: { size: 32, x: 360, base: 240 }, legend0: 30, legend: 38, each: 26, eachAt: [43, 266 + FH + 40] },
+  L: { s: 0.74, label: [40, 34, 24, 24], f0: [640, 130], c0: [640, 130 + (FH + 65) * 0.74], f1: [334, 290], m1: [946, 290],
+    c1: [946 - 150 * 0.74, 290 + (FH + 26) * 0.74], ax1: [640, 290 + FH * 0.37], approx: 76,
+    hero: 100, sub: 24, scot: { size: 28, x: 334, base: 262 }, legend0: 24, legend: 28, each: 24, eachAt: [334 - FW * 0.74, 290 + FH * 0.74 + 36] },
 };
 LAY.L.ax0 = [640, 130 + (FH + 31) * 0.74];
 
@@ -85,14 +89,16 @@ function timeline(t) {
     hero: k(t, 0.25, 1.25),                // "1 GW" from the plate to the meter, 22 px to hero size
     grow: k(t, 1.1, 1.9),                  // the empty meter outline rises out of the campus
     sub: k(t, 1.5, 2.0),                  // "flat out ≈ 2.5 million homes' electricity"
-    level: SHARE * k(t, 1.95, 3.8),         // amber rises in the meter, to 99.5%
+    level: LEVEL * k(t, 1.95, 3.8),        // the meter's houses fill in from the campus up, to 99.5% of its area
     pool: 1 - k(t, 0.25, 0.75),            // the cover's glow strip gives way to the meter
     axOut: 1 - k(t, 0.3, 0.7),             // the cover's "≈" goes...
     axIn: clamp((t - 3.75) / 0.45, 0, 1),  // ...and lands again between the two equal areas
-    legend: k(t, 3.85, 4.35),              // "campus ≈ all homes"
+    legend: k(t, 0.3, 1.3), full: k(t, 3.75, 4.1),  // the campus legend grows as it moves; its "≈" turns amber when full
+    eachOut: 1 - k(t, 0.2, 0.55), each: k(t, 1.0, 1.5),                 // "each house = 10,000 homes" moves to the field
     scot: k(t, 4.0, 4.5),                  // the household count
     sweep: (t - 4.0) / 1.0 * (ROWS + 3) - 1.5, sweepOn: k(t, 3.95, 4.1) * (1 - k(t, 5.1, 5.4)),
-    twin: k(t, 5.3, 5.8) * (0.55 + 0.45 * (1 - k(t, 6.3, 7.0))),  // both outlines, the same stepped shape
+    twin: k(t, 5.3, 5.8) * (0.6 + 0.4 * (1 - k(t, 7.0, 7.6))),  // both outlines, the same stepped shape
+    pulse: Math.sin(Math.PI * clamp((t - 6.2) / 1.3, 0, 1)) ** 2,   // the two equal areas brighten together, once
     amp: k(t, 0.5, 1.0),                   // faint window flicker, as on the cover
   };
 }
@@ -111,13 +117,13 @@ export async function create({ canvas, THREE, reduced }) {
 
   const V2 = () => ({ value: new THREE.Vector2() }), F = (v = 0) => ({ value: v });
   const U = { uRes: V2(), uF: V2(), uM: V2(), uC: V2(), uS: F(1), uCells: { value: cellTex }, uT: F(), uAmp: F(), uGrow: F(), uLevel: F(),
-    uPool: F(1), uSweep: F(), uSweepOn: F(), uTwin: F(), uFull: F(), uFlash: F(),
+    uPool: F(1), uSweep: F(), uSweepOn: F(), uTwin: F(), uPulse: F(),
     uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3(NAVY1) }, uInk: { value: v3(INK) }, uAmber: { value: v3(AMBER) }, uSlate: { value: v3(SLATE) } };
   const f = (n) => n.toFixed(2);
   const mat = new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
     vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float;
-uniform vec2 uRes, uF, uM, uC; uniform float uS, uT, uAmp, uGrow, uLevel, uPool, uSweep, uSweepOn, uTwin, uFull, uFlash; uniform sampler2D uCells;
+uniform vec2 uRes, uF, uM, uC; uniform float uS, uT, uAmp, uGrow, uLevel, uPool, uSweep, uSweepOn, uTwin, uPulse; uniform sampler2D uCells;
 uniform vec3 uNavy0, uNavy1, uInk, uAmber, uSlate;
 const float PX = ${f(PX)}, PY = ${f(PY)}, FS = ${FS.toFixed(5)}, FW = ${f(FW)}, FW2 = ${f(FW2)}, FH = ${f(FH)}, FSTEP = ${f(FSTEP)};
 const vec4 CB = vec4(${f(CB.x0)}, ${f(CB.y0)}, ${f(CB.x1)}, ${f(CB.y1)});
@@ -136,6 +142,22 @@ float sdStep(vec2 p) { return min(sdBox(p, vec4(-FW, 0.0, FW, FSTEP)), sdBox(p, 
 float px(float d) { return d * uS; }
 float pxF(float d) { return d * uS * FS; }
 float line(float dpx, float w) { return clamp(w * 0.5 + 0.5 - abs(dpx), 0.0, 1.0); }
+// one grid of houses, as on the cover; b = brightness (1 the field, 0.5 the meter), sw = extra light, clipY = drawn below
+vec3 houses(vec3 col, vec2 q, float b, float sw, float clipY) {
+  float c = floor(q.x / PX + 0.5), r = floor(q.y / PY);
+  if (r < 0.0 || r >= ${ROWS}.0 || abs(c) > ${HALF}.0 || q.y < clipY) return col;
+  vec4 cell = texture2D(uCells, vec2((c + ${HALF}.0 + 0.5) / ${COLS}.0, (r + 0.5) / ${ROWS}.0));
+  if (cell.r < 0.5) return col;
+  vec2 lp = q - vec2(c * PX, r * PY);
+  float dpx = pxF(sdHouse(lp)), inside = clamp(0.5 - dpx, 0.0, 1.0);
+  float fl = 1.0 - uAmp * 0.08 * (0.5 + 0.5 * sin(uT * (2.0 + 3.0 * cell.g) + cell.g * 40.0));
+  col = mix(col, uAmber * (0.10 + 0.25 * sw) * b + col * 0.9, inside);
+  vec4 wb = vec4(-4.5, 13.5, 4.5, 22.0);
+  float win = clamp(0.5 - pxF(sdBox(lp, wb)), 0.0, 1.0);
+  col = mix(col, mix(vec3(1.0, 0.88, 0.55) * fl, vec3(1.0, 0.97, 0.86), clamp(sw, 0.0, 1.0)), win * b);
+  col += uAmber * (0.10 * fl + 0.25 * sw) * b * exp(-pxF(max(sdBox(lp, wb), 0.0)) / 3.0) * inside;
+  return mix(col, mix(uAmber * 0.95, vec3(1.0, 0.92, 0.7), clamp(sw, 0.0, 1.0)), line(dpx, 2.0 + sw) * b);
+}
 void main() {
   vec2 fp = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec3 col = mix(uNavy0, uNavy1, smoothstep(0.0, 1.0, clamp(fp.y / uRes.y, 0.0, 1.0)));
@@ -151,15 +173,13 @@ void main() {
   // ---- the meter: the campus's own, exactly the field's shape; its outline rises out of the campus, amber fills it ----
   vec2 m = (fp - uM) / uS;
   float dm = sdStep(m), shown = step(0.001, uGrow) * smoothstep(FH * (1.0 - uGrow) - 9.0, FH * (1.0 - uGrow) - 7.0, m.y);
-  float top = FH * (1.0 - uLevel) + (1.0 - uFull) * step(0.002, uLevel) * 2.5 * sin(m.x * 0.045 - uT * 5.0), inFill = step(top, m.y) * step(dm, 0.0);
-  col += uAmber * uGrow * (0.05 + 0.12 * uLevel + 0.35 * uFlash) * exp(-max(px(dm), 0.0) / (36.0 + 40.0 * uFlash));
-  // the fill, with faint gauge lines every 1/10 of the height, and a bright edge at its level
-  float band = mod(m.y, FH / 10.0);
-  vec3 fillC = mix(uAmber, uAmber * 0.78, clamp((m.y - top) / FH, 0.0, 1.0));
-  fillC = mix(fillC, uAmber * 0.70, line(px(band), 1.0) * 0.5);
-  col = mix(col, fillC, inFill * clamp(0.5 - px(dm), 0.0, 1.0));
-  float lip = line(px(m.y - top), 3.0) * step(dm, 0.5) * step(0.002, uLevel) * (1.0 - uFull * 0.6);
-  col = mix(col, vec3(1.0, 0.95, 0.80), lip * 0.8);
+  float top = FH * (1.0 - uLevel), inFill = step(top, m.y) * step(dm, 0.0) * step(0.0005, uLevel);
+  col += uAmber * uGrow * (0.04 + 0.06 * uLevel + 0.05 * uPulse) * exp(-max(px(dm), 0.0) / 36.0);
+  col += uAmber * 0.035 * inFill;
+  // the same grid as the field, at half its brightness, filled in from the bottom
+  if (uLevel > 0.0005) col = houses(col, m / FS, 0.5 + 0.25 * uPulse, 0.0, top / FS);
+  // the level: a thin line; at the end it marks the empty hairline (0.5%) at the top
+  col = mix(col, uAmber, 0.8 * line(px(m.y - top), 1.5) * step(dm, 0.0) * step(0.0005, uLevel));
   col = mix(col, uInk, shown * (0.55 + 0.25 * uTwin) * line(px(dm - 7.0), 1.5));
   // gauge ticks on its right edge, outside the outline
   float tk = line(px(mod(m.y + FH / 20.0, FH / 10.0) - FH / 20.0), 1.5) * step(FW + 12.0, m.x) * step(m.x, FW + 20.0) * step(0.0, m.y) * step(m.y, FH);
@@ -198,28 +218,13 @@ void main() {
     float seam = line(px(c2.y - (CB.y + ${f(CB.bh)})), 3.0 * uS + 0.5) * step(abs(c2.x), CB.z);
     col = mix(col, uAmber, seam * 0.9); }
 
-  // ---- the houses: all 257 lit, every frame; the 4 s sweep only brightens ----
-  float c = floor(q.x / PX + 0.5), r = floor(q.y / PY);
-  if (r >= 0.0 && r < ${ROWS}.0 && abs(c) <= ${HALF}.0) {
-    vec4 cell = texture2D(uCells, vec2((c + ${HALF}.0 + 0.5) / ${COLS}.0, (r + 0.5) / ${ROWS}.0));
-    if (cell.r > 0.5) {
-      vec2 lp = q - vec2(c * PX, r * PY);
-      float dpx = pxF(sdHouse(lp)), inside = clamp(0.5 - dpx, 0.0, 1.0);
-      float fl = 1.0 - uAmp * 0.08 * (0.5 + 0.5 * sin(uT * (2.0 + 3.0 * cell.g) + cell.g * 40.0));
-      float sw = uSweepOn * exp(-pow(r - uSweep, 2.0) / 1.6);
-      col = mix(col, uAmber * (0.10 + 0.25 * sw) + col * 0.9, inside);
-      vec4 wb = vec4(-4.5, 13.5, 4.5, 22.0);
-      float win = clamp(0.5 - pxF(sdBox(lp, wb)), 0.0, 1.0);
-      col = mix(col, mix(vec3(1.0, 0.88, 0.55) * fl, vec3(1.0, 0.97, 0.86), sw), win);
-      col += uAmber * (0.10 * fl + 0.25 * sw) * exp(-pxF(max(sdBox(lp, wb), 0.0)) / 3.0) * inside;
-      col = mix(col, mix(uAmber * 0.95, vec3(1.0, 0.92, 0.7), sw), line(dpx, 2.0 + sw));
-    }
-  }
+  // ---- the houses: all 257 lit, every frame; the 4 s sweep and the 6.2 s pulse only brighten ----
+  { float r = floor(q.y / PY); col = houses(col, q, 1.0, uSweepOn * exp(-pow(r - uSweep, 2.0) / 1.6) + 0.35 * uPulse, -1.0e4); }
   gl_FragColor = vec4(col, 1.0);
 }` });
   const bg = new THREE.Mesh(quad, mat); bg.frustumCulled = false; bg.renderOrder = 0; scene.add(bg);
 
-  // the type, redrawn per frame on a 2D canvas (the hero number moves, grows and is knocked out by the rising fill)
+  // the type, redrawn per frame on a 2D canvas (the hero number moves and grows)
   const hud = document.createElement('canvas'), g = hud.getContext('2d'), tex = new THREE.CanvasTexture(hud);
   tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.colorSpace = THREE.SRGBColorSpace;
   const hudMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
@@ -262,17 +267,18 @@ void main() {
     const hs0 = 22 * S, hx0 = mx + 33 * S, hy0 = my + 20.5 * S;
     const hsz = lerp(hs0, L.hero, T.hero);
     g.font = `700 ${hsz}px ${FONT}`; const hw = g.measureText(HERO).width;
-    const hyB = myt + MH * 0.56;
+    const hyB = myt + MH * 0.6;
     const hxL = lerp(hx0, mxc - hw / 2, T.hero), hy = lerp(hy0, hyB, T.hero);
     // the line under it, fitted inside the meter, never under 24 px
-    const subS = fit(SUB, L.sub, 600, MW - 24 * S, 24), subY = myt + MH * 0.86;
-    const level = T.level, fillTop = myt + MH * (1 - level);
+    const subS = fit(SUB, L.sub, 600, MW - 24 * S, 24), subY = myt + MH * 0.9;
     const drawWords = (cHero, cSub) => {
-      g.textAlign = 'left'; g.font = `700 ${hsz}px ${FONT}`; g.fillStyle = cHero; g.fillText(HERO, hxL, hy);
-      if (T.sub > 0) { g.globalAlpha = T.sub; g.textAlign = 'center'; g.font = `600 ${subS}px ${FONT}`; g.fillStyle = cSub; g.fillText(SUB, mxc, subY + (1 - T.sub) * 10); g.globalAlpha = 1; }
+      // a navy halo under the words, so they read over the meter's houses
+      g.lineJoin = 'round'; g.strokeStyle = NAVY0; g.textAlign = 'left'; g.font = `700 ${hsz}px ${FONT}`;
+      g.lineWidth = Math.max(3, hsz * 0.12); g.strokeText(HERO, hxL, hy); g.fillStyle = cHero; g.fillText(HERO, hxL, hy);
+      if (T.sub > 0) { g.globalAlpha = T.sub; g.textAlign = 'center'; g.font = `600 ${subS}px ${FONT}`; const sy = subY + (1 - T.sub) * 10;
+        g.lineWidth = 10; g.strokeText(SUB, mxc, sy); g.fillStyle = cSub; g.fillText(SUB, mxc, sy); g.globalAlpha = 1; }
     };
     drawWords(AMBER, INK);
-    if (level > 0) { g.save(); g.beginPath(); g.rect(mxc - MW / 2 - 2, fillTop, MW + 4, myt + MH - fillTop + 2); g.clip(); drawWords(NAVY0, NAVY0); g.restore(); }
 
     // the cover's thin bracket under the field, its tick at the "≈"; it goes with the cover's "≈"
     if (T.axOut > 0) { const [fx, fy] = P.f, by = fy + (FH + 5) * S, tick = 6 * S; g.globalAlpha = T.axOut;
@@ -287,12 +293,19 @@ void main() {
       g.fillText('≈', P.ax1[0], P.ax1[1]); g.globalAlpha = 1; }
     g.textBaseline = 'alphabetic';
 
-    // legends beside the campus, as on the cover: "each [house] = 10,000 homes" left, "campus ≈ all homes" right
-    const sz = L.legend, lgap = 12 * S, b1 = cy + (CB.y1 / 2) * S - 0.12 * sz, b2 = b1 + 1.25 * sz;
-    g.font = `400 ${sz}px ${FONT}`; g.fillStyle = INK;
-    runs(['each', {}, '='], cx + SITE.x0 * S - lgap, b1, sz, 'right'); runs(['10,000 homes'], cx + SITE.x0 * S - lgap, b2, sz, 'right');
-    if (T.legend > 0) { g.globalAlpha = T.legend; g.fillStyle = INK; const rx = cx + SITE.x1 * S + lgap + (1 - T.legend) * 12;
-      g.fillText('campus ≈', rx, b1); g.fillText('all homes', rx, b2); g.globalAlpha = 1; }
+    // legends. "each [house] = 10,000 homes": beside the campus on the cover, then under the field, one line.
+    // "campus, flat out / ≈ all homes": beside the campus throughout, as on the cover, growing to 36 px or more.
+    const lgap = 12 * S;
+    { const sz = L.legend0, b1 = cy + (CB.y1 / 2) * S - 0.12 * sz, b2 = b1 + 1.25 * sz;
+      if (T.eachOut > 0) { g.globalAlpha = T.eachOut; g.font = `400 ${sz}px ${FONT}`; g.fillStyle = INK;
+        runs(['each', {}, '='], cx + SITE.x0 * S - lgap, b1, sz, 'right'); runs(['10,000 homes'], cx + SITE.x0 * S - lgap, b2, sz, 'right'); }
+      if (T.each > 0) { const e = L.each; g.globalAlpha = T.each; g.font = `400 ${e}px ${FONT}`; g.fillStyle = INK;
+        runs(['each', {}, '= 10,000 homes'], L.eachAt[0], L.eachAt[1], e, 'left'); }
+      g.globalAlpha = 1; }
+    { const sz = lerp(L.legend0, L.legend, T.legend), b1 = cy + (CB.y1 / 2) * S - 0.12 * sz, b2 = b1 + 1.2 * sz, rx = cx + SITE.x1 * S + lgap;
+      g.font = `400 ${sz}px ${FONT}`; g.textAlign = 'left'; g.fillStyle = INK; g.fillText('campus, flat out', rx, b1);
+      g.fillStyle = INK; g.fillText('\u2248 all homes', rx, b2);
+      if (T.full > 0) { g.globalAlpha = T.full; g.fillStyle = AMBER; g.fillText('\u2248 all homes', rx, b2); g.globalAlpha = 1; } }
 
     // the household count lands over the field at 4 s
     if (T.scot > 0) { const Q = L.scot, maxW = portrait ? w - 36 : 2 * FW * S + 120;
@@ -311,7 +324,7 @@ void main() {
     const P = { f: pos(L.f0, L.f1, T.move), c: pos(L.c0, L.c1, T.move), m: L.m1, ax0: L.ax0, ax1: L.ax1 };
     U.uRes.value.set(w, h); U.uS.value = L.s; U.uF.value.set(...P.f); U.uC.value.set(...P.c); U.uM.value.set(...P.m);
     U.uT.value = t; U.uAmp.value = T.amp; U.uGrow.value = T.grow; U.uLevel.value = T.level; U.uPool.value = T.pool;
-    U.uSweep.value = T.sweep; U.uSweepOn.value = T.sweepOn; U.uTwin.value = T.twin; U.uFull.value = k(t, 3.7, 4.0); U.uFlash.value = k(t, 3.7, 3.9) * (1 - k(t, 3.9, 4.6));
+    U.uSweep.value = T.sweep; U.uSweepOn.value = T.sweepOn; U.uTwin.value = T.twin; U.uPulse.value = T.pulse;
     drawHud(w, h, L, T, P);
     renderer.render(scene, camera);
   }

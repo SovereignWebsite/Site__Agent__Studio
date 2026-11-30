@@ -40,22 +40,23 @@ const CODE = [
 const CODE_LEN = CODE.reduce((a, l) => a + l.reduce((b, [s]) => b + s.length, 0), 0);
 
 // ---- Timing (s) ----
-const T = { quote: 2.7, cut: 7, recede: [7, 8.4], explore: 7.9, trails: [7.5, 12.4], path: [12.3, 13.3], codeW: 12.9,
+const T = { quote: 2.7, cut: 7, recede: [7, 9], explore: 7.9, trails: [7.5, 12.4], path: [12.3, 13.3], codeW: 12.9,
   card: [13.3, 13.6], type: [13.6, 14.6], copy: 14.7, copyGap: 0.28, copyDur: 0.7, run: 15.7, end: 17 };
 
 // ---- Layouts (screen px). b2: beat 2 camera (origin, scale); b3: where the queue recedes to; trails: start box and
 // meeting point; e: the path's end (the card's top or left edge); card rect; devices (centre x, bottom y, scale). ----
 const LAY = {
-  P: { W: 720, H: 1280, label: [18, 200, 26, 24], quote: { x: 40, base: [328, 412], size: 80, maxW: 640 },
-    b2: { ox: 360, oy: 750, k: 1 }, b3: { ox: 360, oy: 360, k: 0.44, a: 0.5, clip: 456 },
-    trails: { box: [24, 696, 500, 676], starts: 'top', c: [360, 682] }, e: [360, 742], dir: 'down',
-    explore: [36, 484, 'left', 34], code: [384, 724, 'left', 34],
-    card: [130, 752, 460, 0], codeSize: 24, devices: { y: 1052, xs: [140, 370, 588], s: 0.95 }, run: [360, 1096, 'center', 34] },
+  // portrait: y 880 to 1100 is kept for captions, so nothing that matters is drawn below clipY (878)
+  P: { W: 720, H: 1280, clipY: 878, label: [18, 200, 26, 24], quote: { x: 40, base: [306, 386], size: 76, maxW: 640 },
+    b2: { ox: 360, oy: 582, k: 1 }, b3: { ox: 360, oy: 540, k: 0.56 },
+    trails: { box: [24, 696, 318, 494], starts: 'top', c: [360, 500] }, e: [360, 562], dir: 'down',
+    explore: [36, 298, 'left', 34], code: [384, 546, 'left', 34],
+    card: [130, 562, 460, 0], codeSize: 24, devices: { y: 834, xs: [214, 360, 500], s: 0.6 }, run: [360, 870, 'center', 34] },
   L: { W: 1280, H: 720, label: [40, 26, 22, 22], quote: { x: 64, base: [262, 344], size: 76, maxW: 520 },
-    b2: { ox: 920, oy: 440, k: 0.72 }, b3: { ox: 1000, oy: 132, k: 0.3, a: 0.5, clip: 200 },
+    clipY: 720, b2: { ox: 920, oy: 440, k: 0.72 }, b3: { ox: 920, oy: 410, k: 0.4 },
     trails: { box: [40, 520, 132, 610], starts: 'left', c: [540, 302] }, e: [640, 302], dir: 'right',
     explore: [44, 108, 'left', 32], code: [640, 212, 'left', 32],
-    card: [640, 230, 460, 0], codeSize: 24, devices: { y: 574, xs: [760, 930, 1070], s: 0.85 }, run: [870, 432, 'center', 32] },
+    card: [640, 230, 460, 0], codeSize: 24, devices: { y: 566, xs: [770, 870, 960], s: 0.6 }, run: [870, 440, 'center', 32] },
 };
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
@@ -75,6 +76,11 @@ const ROWS = [ // base y, scale, count, first appear time, gap between appearanc
   { y: -188, s: 0.512, n: 8, t0: 3.7, gap: 0.12 },
   { y: -230, s: 0.41, n: 11, t0: 4.7, gap: 0.08 },
   { y: -262, s: 0.328, n: 15, t0: 5.6, gap: 0.05 },
+  // and on past counting: further rows, fainter and fainter, into the horizon
+  { y: -288, s: 0.262, n: 21, t0: 6.0, gap: 0.03 },
+  { y: -308, s: 0.21, n: 27, t0: 6.3, gap: 0.02 },
+  { y: -324, s: 0.168, n: 35, t0: 6.5, gap: 0.012 },
+  { y: -337, s: 0.134, n: 45, t0: 6.6, gap: 0.008 },
 ];
 const blocks = [];
 ROWS.forEach((r, k) => {
@@ -167,18 +173,20 @@ void main() {
 
   // ---- the camera: beat 2 pulls back from the campus; beat 3 sends the whole queue up and away ----
   const cam = (t, L) => {
-    const p = ease(win(t, 0, 3.2)), z2 = t < 3.2 ? lerp(2.3, 1.0, p) : lerp(1.0, 0.86, win(t, 3.2, 7));
+    const p = ease(win(t, 0, 3.2)), z2 = t < 3.2 ? lerp(2.3, 1.0, p) : lerp(1.0, 0.8, win(t, 3.2, 7));
     const f2 = lerp(8, -112, ease(win(t, 0.4, 6.8)));
-    const B2 = L.b2, B3 = L.b3, r = ease(win(t, T.recede[0], T.recede[1]));
-    return { ox: lerp(B2.ox, B3.ox, r), oy: lerp(B2.oy, B3.oy, r), z: lerp(z2 * B2.k, B3.k, r), fy: lerp(f2, -112, r), r };
+    const B2 = L.b2, B3 = L.b3, r = ease(win(t, T.recede[0], T.recede[1])) * (t >= T.cut ? 1 : 0);
+    return { ox: lerp(B2.ox, B3.ox, r), oy: lerp(B2.oy, B3.oy, r), z: lerp(z2 * B2.k, 0.8 * B3.k, r), fy: lerp(f2, -112, r), r };
   };
 
   const drawQueue = (t, L, C) => {
     const X = (x) => C.ox + x * C.z, Y = (y) => C.oy + (y - C.fy) * C.z, Z = C.z;
-    const dim = lerp(1, L.b3.a, C.r);
+    // beat 3: the queue sinks back and fades, then is gone well before the devices arrive
+    const dim = t < T.cut ? 1 : lerp(1, 0.2, ease(win(t, 7, 9))) * (1 - ease(win(t, 11.2, 12.4)));
+    const FADE = [1, 1, 0.9, 0.72, 0.52, 0.36, 0.24, 0.15, 0.09, 0.05];
     // pulses: the power the lines carry, more and more as the idea is spoken; calm in beat 3, a brief return for
     // "running AI on every use"
-    const pulse = t < T.cut ? lerp(0.5, 1, win(t, 3, 6.5)) : lerp(1, 0, win(t, 7, 7.8)) + 0.6 * ease(win(t, 9.2, 9.8)) * (1 - ease(win(t, 11.6, 12.4)));
+    const pulse = t < T.cut ? lerp(0.5, 1, win(t, 3, 6.5)) : lerp(1, 0, win(t, 7, 7.8));
     const speed = t < T.cut ? lerp(90, 210, ease(win(t, 3, 6.8))) : 140;
     const thick = t < T.cut ? lerp(1, 1.45, ease(win(t, 4.5, 6.8))) : lerp(1.45, 1, win(t, 7, 8));
     // the grid line all the power lines run down to
@@ -187,7 +195,7 @@ void main() {
     const items = [...blocks, { k: 0, x: 0, y: 44, s: 1, t: -1, campus: true, w: 4 * CAMPUS.bw, h: 2 * CAMPUS.bh, ph: 0.3 }];
     items.sort((a, b) => b.k - a.k);
     for (const b of items) {
-      const a = ease(win(t, b.t, b.t + 0.5)) * dim; if (a <= 0.01) continue;
+      const a = ease(win(t, b.t, b.t + 0.5)) * dim * FADE[b.k]; if (a <= 0.01) continue;
       const rise = (1 - easeOut(win(t, b.t, b.t + 0.6))) * 14;
       const bx = X(b.x), base = Y(b.y + rise), bw = b.w * Z, bh = b.h * Z;
       if (base - bh > L.H + 40 || bx + bw / 2 < -40 || bx - bw / 2 > L.W + 40) continue;
@@ -253,6 +261,10 @@ void main() {
     g.lineCap = 'round'; g.lineJoin = 'round';
     for (const tr of trails) {
       const p = win(t, tr.t0, tr.t1); if (p <= 0) continue;
+      // exploring is not free: a small, faint amber glow where each try starts (some power used), no number
+      { const [sx, sy] = tr.pts[0], k = ease(win(t, tr.t0, tr.t0 + 0.4)) * lerp(1, 0.55, ease(win(t, tr.t1, tr.t1 + 1))), R = 11;
+        const gl = g.createRadialGradient(sx, sy, 0, sx, sy, R); gl.addColorStop(0, rgba(AMBER, 0.42 * k)); gl.addColorStop(1, rgba(AMBER, 0));
+        g.fillStyle = gl; g.fillRect(sx - R, sy - R, 2 * R, 2 * R); }
       const n = p * tr.stop * 90;
       let a = tr.a; if (!tr.ok) a *= lerp(1, 0.45, win(t, tr.t1, tr.t1 + 0.8)); else a = lerp(a, 0.85, conv) * lerp(1, 0.55, settle);
       g.strokeStyle = rgba(TEAL, a); g.lineWidth = tr.w * (tr.ok ? lerp(1, 1.5, conv) : 1); g.beginPath(); const h = polyTo(tr.pts, n); g.stroke();
@@ -339,7 +351,7 @@ void main() {
     U.uRes.value.set(w, h); U.uO.value.set(C.ox * w / L.W, C.oy * h / L.H); U.uZ.value = C.z * w / L.W; U.uF.value.set(0, C.fy);
     U.uMap.value = lerp(win(t, 0.2, 1.6) * 0.6 + 0.4, 0.18, ease(win(t, 7.6, 10)));
 
-    g.save(); if (C.r > 0) { g.beginPath(); g.rect(0, 0, L.W, lerp(L.H, L.b3.clip, C.r)); g.clip(); }
+    g.save(); g.beginPath(); g.rect(0, 0, L.W, L.clipY); g.clip();
     drawQueue(t, L, C); g.restore();
     // the label line, as the cover
     { const [lx, ly, ls, lmin] = L.label; let fs = ls; g.font = `400 ${fs}px ${FONT}`; const lw = g.measureText(LABEL).width, room = L.W - 2 * lx;

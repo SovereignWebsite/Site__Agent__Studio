@@ -1,13 +1,15 @@
-// Film 2, beat 7, "End" (6 s). Back to the cover's field, without the campus.
+// Film 2, beat 7, "End" (8.5 s). Back to the cover's field, without the campus.
 // The closing line is ONE constant, CLOSING, below: swap it for another option in a single edit (the layout fits any of
 // the three offered at 48 px or more in portrait).
 const CLOSING = 'We don’t need to build these for jobs our phones can already do.';
-// 0 to 1.6 s: the camera pulls back from one lit house (beat 6's close-up) to the whole field of 257, every one lit,
-// with the cover's layout and shapes. 1.4 to 2.4 s: the campus's faint outline, where it stood on the cover, fades
-// away; its place stays empty and quiet. 1.6 to 3.2 s: small teal lights (the devices we already have) wake one by one
-// among the houses. 3 s: "We need to use what we already have."; the teal lights and the windows breathe together.
-// From 4.5 s the house end card (end-card-template.md): the ground turns to the brand navy, the line settles into the
-// card, the field glides down under it, still warm; "Sovereign Web Studio", the source line and "Voice made by AI".
+// 0 to 1.1 s: the camera pulls back from one lit house (beat 6's close-up) to the whole field of 257, every one lit,
+// with the cover's layout and shapes. 0.5 to 3 s: the campus stands, drawn plainly in slate and ink where it stood on
+// the cover, while the closing line is read; 3 to 3.7 s it fades away and its place stays empty and quiet. From 1.3 s
+// small teal lights (the devices we already have) wake one by one among the houses. 3.15 s: "We need to use what we
+// already have."; the teal lights and the windows breathe together. 5 to 5.5 s: the field fades out, the line settles
+// into the house end card (end-card-template.md, corrected 30 Nov) on clean brand navy, with "Sovereign Web Studio",
+// the source line and "Voice made by AI"; held still from 5.5 s to 8.5 s. In portrait nothing that matters sits in
+// y 880 to 1100 before the card (the captions' band).
 // render(t) is a pure function of t; nothing random. WebGL through the THREE passed in: one full-frame shader draws the
 // ground, the houses, the campus's fading outline and the teal lights; a 2D canvas on a second quad carries the type.
 // A lab scene component (see ../harness.js). Apache-2.0. By the studio's scene-smith for c.productions-datacentres.
@@ -15,7 +17,7 @@ export const meta = {
   id: 'dc-end',
   title: 'End: use what we already have',
   beat: 'Beat 7 of film 2, "End". The field of 257 lit houses again, the campus gone from its place, small teal device lights among the homes; the closing line, "We need to use what we already have.", then the house end card.',
-  seconds: 6,
+  seconds: 8.5,
   sources: [
     { title: 'Scottish Government, Energy Statistics for Scotland Q3 2025 (8.8 TWh domestic electricity, 2024)', url: 'https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/' },
     { title: 'National Records of Scotland, Households and Dwellings in Scotland 2025 (2.57 million households)', url: 'https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/' },
@@ -58,10 +60,11 @@ const DISCLOSE = 'Voice made by AI';
 // The card follows end-card-template.md scaled x0.667 (1080 to 720): the line 43 px Bold from y 347, 80 gap, the name
 // 27 px, 43 gap, source 20 px at 75% (two lines), 11 gap, disclosure 20 px at 75%. No "Approved by" line yet.
 const LAY = {
-  P: { label: [360, 200, 26, 24], text: { cx: 360, bottom: 566, maxW: 648, max: 64, min: 48, lines: 3 },
-    field: { x: 360, y: 636, s: 1.06 }, fieldEnd: { x: 360, y: 770, s: 1 }, card: { top: 347, k: 1, line: 43 } },
+  // portrait: words and picture end by y 860, so the captions' band (y 880 to 1100) stays free until the card
+  P: { label: [360, 196, 26, 24], text: { cx: 360, bottom: 446, maxW: 648, max: 64, min: 48, lines: 3 },
+    field: { x: 360, y: 494, s: 1 }, fieldEnd: { x: 360, y: 524, s: 1 }, card: { top: 347, k: 1, line: 43 } },
   L: { label: [640, 34, 20, 18], text: { cx: 340, bottom: 420, maxW: 520, max: 52, min: 36, lines: 4 },
-    field: { x: 940, y: 250, s: 0.88 }, fieldEnd: { x: 640, y: 528, s: 0.62 }, card: { top: 120, k: 0.9, line: 43 } },
+    field: { x: 940, y: 230, s: 0.88 }, fieldEnd: { x: 940, y: 250, s: 0.88 }, card: { top: 130, k: 1, line: 43 } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -90,7 +93,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   const N = DEV.length;
   const U = { uRes: { value: new THREE.Vector2(720, 1280) }, uO: { value: new THREE.Vector2(360, 548) }, uS: { value: 1 },
-    uCells: { value: cellTex }, uT: { value: 0 }, uGhost: { value: 0 }, uCard: { value: 0 }, uBreath: { value: 0 }, uWarm: { value: 0 },
+    uCells: { value: cellTex }, uT: { value: 0 }, uBand: { value: 0 }, uGhost: { value: 0 }, uCard: { value: 0 }, uBreath: { value: 0 }, uWarm: { value: 0 },
     uDev: { value: DEV.map(([c, r]) => new THREE.Vector4(c * PX, r * PY + 19.5, 0, 0)) },
     uNavy0: { value: v3(NAVY0) }, uNavy1: { value: v3(NAVY1) }, uBrand: { value: v3(BRAND) }, uInk: { value: v3(INK) },
     uAmber: { value: v3(AMBER) }, uTeal: { value: v3(TEAL) }, uSlate: { value: v3(SLATE) } };
@@ -98,7 +101,7 @@ export async function create({ canvas, THREE, reduced }) {
   const mat = new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
     vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float;
-uniform vec2 uRes, uO; uniform float uS, uT, uGhost, uCard, uBreath, uWarm; uniform sampler2D uCells; uniform vec4 uDev[${N}];
+uniform vec2 uRes, uO; uniform float uS, uT, uGhost, uCard, uBreath, uWarm, uBand; uniform sampler2D uCells; uniform vec4 uDev[${N}];
 uniform vec3 uNavy0, uNavy1, uBrand, uInk, uAmber, uTeal, uSlate;
 const float PX = ${f(PX)}, PY = ${f(PY)}, FS = ${FS.toFixed(5)}, FH = ${f(FIELD_H)};
 const vec4 CB = vec4(${f(CB.x0)}, ${f(CB.y0)}, ${f(CB.x1)}, ${f(CB.y1)});
@@ -119,29 +122,31 @@ void main() {
   vec2 fp = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 p = (fp - uO) / uS, q = p / FS;
   vec3 col = mix(uNavy0, uNavy1, smoothstep(0.0, 1.0, clamp(fp.y / uRes.y, 0.0, 1.0)));
-  col = mix(col, uBrand, uCard);                                                     // the end card's brand navy
   float vig = length((fp / uRes - 0.5) * vec2(1.0, 0.8)); col *= 1.0 - 0.25 * smoothstep(0.35, 0.85, vig);
+  vec3 ground = uBrand;                                                              // the end card: clean brand navy
 
+  // portrait: the close-up's lower houses fade out above the captions' band (y 880 to 1100), which stays clear
+  float keep = 1.0 - uBand * smoothstep(800.0, 870.0, fp.y);
   // the warm haze over the field: 257 lit homes read as one lit place; warmer as the film closes
   float dfield = sdBox(p, vec4(-${f(FIELD_W)}, 0.0, ${f(FIELD_W)}, FH));
-  col += uAmber * (0.07 + 0.05 * uWarm + 0.03 * uBreath) * exp(-max(px(dfield), 0.0) / (40.0 + 30.0 * uWarm));
+  col += keep * uAmber * (0.07 + 0.05 * uWarm + 0.03 * uBreath) * exp(-max(px(dfield), 0.0) / (40.0 + 30.0 * uWarm));
 
   // where the campus stood on the cover: its outline, faint, fading to nothing; the place left empty
   if (uGhost > 0.001) {
     float dc = sdBox(p, CB);
     vec2 b = (p - CB.xy) / vec2(${f(CB.bw)}, ${f(CB.bh)}); vec2 gg = abs(fract(b + 0.5) - 0.5) * vec2(${f(CB.bw)}, ${f(CB.bh)});
     float inside = step(-1.0 / uS, -dc), e = min(px(gg.x), px(gg.y));
-    col = mix(col, uSlate * 1.2, uGhost * 0.5 * step(dc, 0.0));
-    col = mix(col, uInk, uGhost * 0.8 * inside * clamp(1.5 - e, 0.0, 1.0));
-    col = mix(col, uInk, uGhost * 0.5 * line(px(sdBox(p, SITE)), 1.0));
+    col = mix(col, uSlate * 1.35, uGhost * 0.85 * step(dc, 0.0));
+    col = mix(col, uInk, uGhost * 0.9 * inside * clamp(1.5 - e, 0.0, 1.0));
+    col = mix(col, uInk, uGhost * 0.7 * line(px(sdBox(p, SITE)), 1.5));
   }
 
   // the houses, as the cover: an amber outline, the faintest warmth inside, one lit window
   float c = floor(q.x / PX + 0.5), r = floor(q.y / PY);
-  if (r >= 0.0 && r < ${ROWS}.0 && abs(c) <= ${HALF}.0) {
+  if (keep > 0.0 && r >= 0.0 && r < ${ROWS}.0 && abs(c) <= ${HALF}.0) {
     vec4 cell = texture2D(uCells, vec2((c + ${HALF}.0 + 0.5) / ${COLS}.0, (r + 0.5) / ${ROWS}.0));
     if (cell.r > 0.5) {
-      vec2 lp = q - vec2(c * PX, r * PY);
+      vec2 lp = q - vec2(c * PX, r * PY); vec3 before = col;
       float dpx = pxF(sdHouse(lp)), inside = clamp(0.5 - dpx, 0.0, 1.0);
       float fl = 1.0 + 0.10 * uBreath - 0.05 * (0.5 + 0.5 * sin(uT * (2.0 + 3.0 * cell.g) + cell.g * 40.0));
       col = mix(col, uAmber * (0.10 + 0.04 * uWarm) + col * 0.9, inside);
@@ -150,6 +155,7 @@ void main() {
       col = mix(col, vec3(1.0, 0.88, 0.55) * fl, win);
       col += uAmber * 0.10 * fl * exp(-pxF(max(sdBox(lp, wb), 0.0)) / 3.0) * inside;
       col = mix(col, uAmber * 0.95, line(dpx, 2.0 * min(uS, 2.0)));
+      col = mix(before, col, keep);
     }
   }
 
@@ -161,7 +167,7 @@ void main() {
     col += uTeal * k * (0.75 * exp(-dd / 5.0) + 0.22 * exp(-dd / 18.0));
     col = mix(col, mix(uTeal, vec3(0.85, 1.0, 0.97), 0.35 * d.w), d.z * clamp(3.6 * min(uS, 2.0) - dd, 0.0, 1.0));
   }
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(mix(col, ground, uCard), 1.0);                                // the field fades out as the card comes in
 }` });
   const bg = new THREE.Mesh(quad, mat); bg.frustumCulled = false; bg.renderOrder = 0; scene.add(bg);
 
@@ -183,15 +189,15 @@ void main() {
 
   function drawHud(t, w, h, L, T) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.letterSpacing = '0px';
+    // while the camera is still close on one house, a soft navy wash behind the words keeps them legible
+    if (T.scrim > 0.01) { const gr = g.createRadialGradient(L.text.cx, L.text.bottom - 70, 10, L.text.cx, L.text.bottom - 70, L.text.maxW * 0.85);
+      gr.addColorStop(0, `rgba(11,20,32,${0.92 * T.scrim})`); gr.addColorStop(0.6, `rgba(11,20,32,${0.85 * T.scrim})`); gr.addColorStop(1, 'rgba(11,20,32,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
     // the label line, as the cover, fitted to the width, never under its floor
     let lfs = L.label[2]; g.font = `400 ${lfs}px ${FONT}`; const room = Math.min(w, 1000) - 36, lw = g.measureText(LABEL).width;
     if (lw > room) { lfs = Math.max(L.label[3], Math.floor(lfs * room / lw * 10) / 10); g.font = `400 ${lfs}px ${FONT}`; }
     g.globalAlpha = 1; g.fillStyle = 'rgba(244,241,232,0.7)'; g.textBaseline = 'top'; g.fillText(LABEL, L.label[0], L.label[1]);
     g.textBaseline = 'alphabetic';
     const X = L.text, lead = 1.12;
-    // while the camera is still close on one house, a soft navy wash behind the words keeps them legible
-    if (T.scrim > 0.01) { const gr = g.createRadialGradient(X.cx, X.bottom - 70, 10, X.cx, X.bottom - 70, X.maxW * 0.85);
-      gr.addColorStop(0, `rgba(11,20,32,${0.92 * T.scrim})`); gr.addColorStop(0.6, `rgba(11,20,32,${0.85 * T.scrim})`); gr.addColorStop(1, 'rgba(11,20,32,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
     // the closing line, centred, bottom-anchored over the field; it rises in and leaves upwards
     if (T.a1 > 0) {
       g.font = `700 ${fit.fs}px ${FONT}`; g.fillStyle = INK; g.globalAlpha = T.a1;
@@ -209,10 +215,10 @@ void main() {
       if (T.rest > 0) {
         const sc = C.k, big = C.line * sc; let y = C.top + big + big * 1.2 + 80 * sc + 27 * sc;
         g.globalAlpha = smooth(T.rest * 3); g.font = `400 ${27 * sc}px ${FONT}`; g.fillStyle = '#ffffff'; g.fillText(STUDIO, w / 2, y);
-        y += 43 * sc + 20 * sc; g.font = `400 ${20 * sc}px ${FONT}`; g.fillStyle = 'rgba(255,255,255,0.75)';
+        y += 43 * sc + 24 * sc; g.font = `400 ${24 * sc}px ${FONT}`; g.fillStyle = 'rgba(255,255,255,0.75)';
         g.globalAlpha = smooth(T.rest * 3 - 0.8);
-        for (const s of SOURCE) { g.fillText(s, w / 2, y); y += 20 * sc * 1.35; }
-        y += (11 - 20 * 0.35) * sc; g.globalAlpha = smooth(T.rest * 3 - 1.4); g.fillText(DISCLOSE, w / 2, y);
+        for (const s of SOURCE) { g.fillText(s, w / 2, y); y += 24 * sc * 1.3; }
+        y += (11 - 24 * 0.3) * sc + 0; g.globalAlpha = smooth(T.rest * 3 - 1.4); g.fillText(DISCLOSE, w / 2, y + 24 * sc * 0.0);
       }
     }
     g.globalAlpha = 1; tex.needsUpdate = true;
@@ -220,28 +226,30 @@ void main() {
 
   // the whole timeline, from t alone
   function timeline(t) {
-    const pull = smooth(t / 1.6), scrim = 1 - smooth((t - 0.6) / 0.9), card = smooth((t - 4.5) / 0.7);
+    // 0 to 1.1 s the pull-back; the campus's outline is there from 0.5 s, clear, until the closing line is read (3 s);
+    // 5 to 5.5 s the field fades out and the card comes in on clean brand navy; held still from 5.5 s to 8.5 s
+    const pull = smooth(t / 1.1), scrim = 1 - smooth((t - 0.4) / 0.7), card = smooth((t - 4.9) / 0.5);
     return {
-      scrim, zoom: lerp(5.2, 1, 1 - Math.pow(1 - clamp(t / 1.6, 0, 1), 3)), pull,
-      ghost: 0.75 * smooth((t - 0.9) / 0.4) * (1 - smooth((t - 1.6) / 0.9)),
-      a1: smooth((t - 0.05) / 0.35) * (1 - smooth((t - 2.85) / 0.3)), y1: 18 * (1 - smooth((t - 0.05) / 0.4)) - 26 * smooth((t - 2.85) / 0.3),
-      a2: smooth((t - 3.05) / 0.35), y2: 18 * (1 - smooth((t - 3.05) / 0.4)),
-      breath: smooth((t - 3.2) / 0.5) * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t - 3.2) / 1.3)) * (1 - card),
-      warm: smooth((t - 3.0) / 1.5), card, rest: clamp((t - 5.05) / 0.6, 0, 1),
+      scrim, zoom: lerp(5.2, 1, 1 - Math.pow(1 - clamp(t / 1.1, 0, 1), 3)), pull,
+      ghost: smooth((t - 0.5) / 0.4) * (1 - smooth((t - 3.0) / 0.7)),
+      a1: smooth((t - 0.05) / 0.35) * (1 - smooth((t - 2.95) / 0.3)), y1: 18 * (1 - smooth((t - 0.05) / 0.4)) - 26 * smooth((t - 2.95) / 0.3),
+      a2: smooth((t - 3.15) / 0.35), y2: 18 * (1 - smooth((t - 3.15) / 0.4)),
+      breath: smooth((t - 3.3) / 0.5) * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, t - 3.3) / 1.3)) * (1 - card),
+      warm: smooth((t - 3.0) / 1.5), card, rest: clamp((t - 5.2) / 0.3, 0, 1),
     };
   }
 
   function render(time, w, h) {
     const t = reduced ? meta.seconds : clamp(time, 0, meta.seconds), L = h >= w ? LAY.P : LAY.L, T = timeline(t);
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; layout(w, h, L); }
-    U.uRes.value.set(w, h);
+    U.uRes.value.set(w, h); U.uBand.value = h > w ? 1 : 0;
     // the field: zoomed on the anchor house at first, the house held where it will land; then, from 4.5 s, down under the card
     const F = L.field, E = L.fieldEnd, s1 = lerp(F.s, E.s, T.card), ox = lerp(F.x, E.x, T.card), oy = lerp(F.y, E.y, T.card);
     const ax = ox + ANCHOR.c * PX * FS * s1, ay = oy + (ANCHOR.r * PY + 15) * FS * s1, z = T.zoom;
     U.uS.value = s1 * z; U.uO.value.set(ax + (ox - ax) * z, ay + (oy - ay) * z);
     U.uT.value = t; U.uGhost.value = T.ghost; U.uCard.value = T.card; U.uBreath.value = T.breath; U.uWarm.value = T.warm;
-    DEV.forEach((d, i) => { const on = smooth((t - 1.6 - i * 0.15) / 0.25), v = U.uDev.value[i];
-      v.z = on; v.w = T.breath * (0.5 + 0.5 * Math.sin(i * 1.7)) + 0.6 * Math.exp(-Math.pow((t - 1.75 - i * 0.15) / 0.12, 2)); });
+    DEV.forEach((d, i) => { const on = smooth((t - 1.3 - i * 0.15) / 0.25), v = U.uDev.value[i];
+      v.z = on; v.w = T.breath * (0.5 + 0.5 * Math.sin(i * 1.7)) + 0.6 * Math.exp(-Math.pow((t - 1.45 - i * 0.15) / 0.12, 2)); });
     drawHud(t, w, h, L, T);
     renderer.render(scene, camera);
   }

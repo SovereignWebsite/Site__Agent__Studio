@@ -30,7 +30,8 @@ const LINE2 = [['A ', INK], ['person', AMBER], [' answers for it.', INK]];
 const SIGNED = 'signed';   // drawn as a hand-written stroke below, not set in type
 
 // ---- Timing (s) ----
-const ZOOM = [0.15, 2.1], POP0 = 0.85, POP1 = 4.85, SETTLE = [5.5, 6.9], CHOOSE = [6.9, 7.9], TICK = [8.0, 8.65], SIGN = [8.7, 9.9];
+const ZOOM = [0.25, 2.2], POP0 = 0.95, POP1 = 5.0, SETTLE = [5.5, 7.0], CHOOSE = [7.0, 8.2], TICK = [8.6, 9.4], SIGN = [9.5, 10.9];
+const END = 11.0;   // the end state is complete here; it holds, still, to 12 s
 const L1_AT = 3.0, L2_AT = 8.0;
 
 // ---- The house (cover units: apex at the origin, 26 wide, 27 tall; one lit window 9 x 8.5) ----
@@ -40,8 +41,9 @@ const PITCH = [32, 31];
 
 // ---- Layouts (screen px). win: the window's final top-left and width; s0: the opening scale (px per house unit) ----
 const LAY = {
-  P: { label: [18, 200, 26, 24], win: { x: 80, y: 378, w: 560 }, s0: 4.6,
-    l1: { x: 360, base: 336, size: 60, maxW: 660, align: 'center' }, l2: { x: 360, base: 1004, size: 52, maxW: 680, align: 'center' } },
+  // portrait: y 880 to 1100 is kept free for captions; every word and the whole window sit above y 880
+  P: { label: [18, 200, 26, 24], win: { x: 120, y: 322, w: 480 }, s0: 3.3,
+    l1: { x: 360, base: 296, size: 56, maxW: 660, align: 'center' }, l2: { x: 360, base: 842, size: 48, maxW: 680, align: 'center' } },
   L: { label: [352, 70, 20], win: { x: 430, y: 168, w: 420 }, s0: 3.4,
     l1: { x: 400, base: 360, size: 44, maxW: 330, align: 'right' }, l2: { x: 880, base: 360, size: 44, maxW: 340, align: 'left' } },
 };
@@ -108,7 +110,7 @@ function makeSketch(type, rnd) {
     rough([[ex, ey], [0.78, ey]], INK, 2.8);
     for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) rect(0.8 + c * 0.07, ey - 0.07 + r * 0.08, 0.85 + c * 0.07, ey - 0.02 + r * 0.08, AMBER, 1.6);
   } else {                      // the cover: the field of homes, the "≈", the campus with its glow
-    const s = 0.11 / 32, top = J(0.48);
+    const s = 0.11 / 32, top = J(0.38);
     for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) house(0.5 + (c - 2.5) * 0.135, top + r * 0.13, s * 1.0, AMBER, 1.1);
     const ay = top + 0.47; for (const dy of [-0.025, 0.025]) { const pts = []; for (let k = 0; k <= 8; k++) pts.push([0.4 + k * 0.025, ay + dy + Math.sin(k / 8 * Math.PI * 2) * 0.018]); rough(pts, AMBER, 2.6); }
     blocks(0.28, ay + 0.12, 0.72, ay + 0.34); rough([[0.12, ay + 0.43], [0.88, ay + 0.43]], AMBER, 3.6, false, 0.9);
@@ -234,7 +236,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the camera: from a close view of the field to the window as the frame, zooming about the window's centre
     const z = ease(span(t, ZOOM)), s1 = L.win.w / WW, s = L.s0 * Math.pow(s1 / L.s0, z);
-    const drift = 1 + 0.025 * smooth((t - 9.6) / 2.4);             // a slow push in the held end
+    const drift = 1 + 0.02 * smooth((t - 9.0) / (END - 9.0));       // a slow push in while it is signed, still from END
     const tx = L.win.x + L.win.w / 2, ty = L.win.y + L.win.w * WH / WW / 2;
     const sc = s * drift, hx = tx, hy = ty - (WY0 + WH / 2) * sc;    // the house apex on screen
     const win = { x: hx + WX0 * sc, y: hy + WY0 * sc, w: WW * sc, h: WH * sc };
@@ -249,8 +251,8 @@ export async function create({ canvas, THREE, reduced }) {
     for (let r = -14; r <= 14; r++) for (let c = -8; c <= 8; c++) {
       const ox = hx + c * PITCH[0] * sc, oy = hy + r * PITCH[1] * sc;
       if (ox + 14 * sc < -20 || ox - 14 * sc > w + 20 || oy + 28 * sc < -20 || oy > h + 20) continue;
-      const me = r === 0 && c === 0, near = Math.exp(-(c * c + r * r * 1.1) / 5), a = me ? inside : (0.12 + 0.5 * near) * (1 - smooth((z - 0.05) / 0.4));
-      if (a <= 0.005) continue;
+      const me = r === 0 && c === 0, near = Math.exp(-(c * c + r * r * 1.15) / 2.6), a = me ? inside : 0.62 * near * (1 - smooth((z - 0.05) / 0.4));
+      if (a <= 0.03) continue;   // a composed opening: the lit house and a soft ring of neighbours, nothing cropped at the edges
       g.beginPath(); HOUSE.forEach(([x, y], i) => (i ? g.lineTo(ox + x * sc, oy + y * sc) : g.moveTo(ox + x * sc, oy + y * sc))); g.closePath();
       g.fillStyle = `rgba(255,200,87,${me ? 0.06 * inside + 0.02 : 0.06 * a})`; g.fill();
       g.strokeStyle = `rgba(255,200,87,${0.95 * a})`; g.lineWidth = lw; g.stroke();
@@ -271,7 +273,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
 
     // the options
-    const kS = ease(span(t, SETTLE)), kC = ease(span(t, CHOOSE)), hold = smooth((t - 9.9) / 2);
+    const kS = ease(span(t, SETTLE)), kC = ease(span(t, CHOOSE)), hold = smooth((t - 9.4) / (END - 9.4));
     const OTHER_U = [0.12, 0.29, 0.71, null, 0.88];
     const drawList = cards.map((c) => {
       const age = t - c.at; if (age < 0) return null;
@@ -300,12 +302,14 @@ export async function create({ canvas, THREE, reduced }) {
     // the tick, drawn by itself on the chosen frame; then "signed" written under it
     const fT = ease(span(t, TICK)), fS = span(t, SIGN);
     const cwp = PICK.w * win.w, ccx = win.x + PICK.u * win.w, ccy = win.y + PICK.v * win.w;
-    if (fT > 0) { g.save(); g.translate(ccx + cwp * 0.06, ccy + cwp * 0.42); const k = cwp * 0.78; g.strokeStyle = AMBER; g.lineCap = 'round';
+    const cardAt = (cu, cv) => [ccx + (cu - 0.5) * cwp, ccy + (cv - A / 2) * cwp];   // a point on the chosen card, card units
+    // the tick sits in the card's lower right corner, clear of its sketch
+    if (fT > 0) { g.save(); g.translate(...cardAt(0.7, 1.6)); const k = cwp * 0.52; g.strokeStyle = AMBER; g.lineCap = 'round';
       const pts = TICK_P.map(([x, y]) => [x * k, y * k]);
       g.shadowColor = 'rgba(11,20,32,0.9)'; g.shadowBlur = 12; g.fillStyle = AMBER;
       taper(pts, TICK_L.map((l) => l * k), fT, (u) => k * (0.03 + 0.06 * Math.sin(Math.PI * clamp(0.12 + u * 0.95))));
       g.restore(); }
-    if (fS > 0) { const sk = win.w * 0.058, sx = ccx - 2.1 * sk, sy = win.y + 0.83 * win.w;
+    if (fS > 0) { const sk = cwp * 0.16, [sx, sy0] = cardAt(0.3, A + 0.33), sy = sy0;   // "signed" just under the card's lower right
       g.save(); g.translate(sx, sy); g.strokeStyle = AMBER; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = Math.max(2, sk * 0.15);
       partial(SCRIPT_P.map(([x, y]) => [x * sk, y * sk]), SCRIPT_L.map((l) => l * sk), clamp(fS / 0.9));
       if (fS > 0.92) { g.beginPath(); g.moveTo(DOT[0][0] * sk, DOT[0][1] * sk); g.lineTo(DOT[1][0] * sk, DOT[1][1] * sk); g.lineWidth = sk * 0.2; g.stroke(); }
