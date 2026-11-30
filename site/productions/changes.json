@@ -4,6 +4,54 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "52004d7",
+   "date_utc": "2026-11-30 19:42",
+   "what": "build: a cell's own page from <cell>/page.json (cell_page.py)",
+   "detail": "For the data-centres lead: data-centres/page.json becomes /productions/data-centres/ through page(), so it has the link-preview tags. Text is escaped; a link must be https://, a root path or a relative path, or the build stops. A cell folder without page.json is untouched. Tested with a stub (removed): escaping, preview tags, check.sh green, a javascript: link refused."
+  },
+  {
+   "commit": "d6dea7c",
+   "date_utc": "2026-11-30 19:40",
+   "what": "audience-panel: quick round on data-centres film 2 v0.4 landscape cut",
+   "detail": ""
+  },
+  {
+   "commit": "a9b0d34",
+   "date_utc": "2026-11-30 19:38",
+   "what": "creative-director: data-centres film 2 v0.4 landscape passes",
+   "detail": ""
+  },
+  {
+   "commit": "c3e8d57",
+   "date_utc": "2026-11-30 19:38",
+   "what": "data-centres restart note: film 1 v0.3 recorded; film 2 v0.4 landscape in review; sources page pending build.py",
+   "detail": ""
+  },
+  {
+   "commit": "3fbc548",
+   "date_utc": "2026-11-30 19:37",
+   "what": "data-centres/film2 v0.4: the native landscape cut (1280 by 720) of v0.3 for LinkedIn, at Dinis Cruz's request; same words, voice and timings; -2 scenes; end card 'A Sovereign Web Studio film'",
+   "detail": ""
+  },
+  {
+   "commit": "3eb7eb8",
+   "date_utc": "2026-11-30 19:35",
+   "what": "data-centres/page.json: content of the sources page (both films, every source per beat, the arithmetic, the ceiling caveat, Dinis Cruz's words in full, what the films do not claim); awaits the studio manager's cell_page() in build.py",
+   "detail": ""
+  },
+  {
+   "commit": "5948e63",
+   "date_utc": "2026-11-30 19:34",
+   "what": "lab: film 2 scenes as new -2 ids for a native landscape cut (dc-cover-2 with a 16:9 layout; text texture rebuilt on resize, so nothing stretches; proof, town, jobs, number re-set clear of the captions). Originals untouched: film 2 v0.3 is recorded",
+   "detail": ""
+  },
+  {
+   "commit": "2c0cda2",
+   "date_utc": "2026-11-30 19:34",
+   "what": "data-centres/film1 posting copy: the story editor's fix ('a device drew every frame') and the article link on LinkedIn; signed off",
+   "detail": ""
+  },
+  {
    "commit": "0e4d16f",
    "date_utc": "2026-11-30 19:33",
    "what": "Merge remote-tracking branch 'origin/dev' into dev",
@@ -313,54 +361,6 @@
    "commit": "0ab0a74",
    "date_utc": "2026-11-30 12:39",
    "what": "lab/dc1-loops: film 1 beat 2, one explored loop copied until it fills the frame, an unnumbered total meter, Dinis Cruz's quote",
-   "detail": ""
-  },
-  {
-   "commit": "3d14599",
-   "date_utc": "2026-11-30 12:37",
-   "what": "lab/dc1-demand: film 1 beat 1, all data centres grow by area from 415 to 945 TWh (IEA, as reported; ratio asserted in code)",
-   "detail": ""
-  },
-  {
-   "commit": "124df24",
-   "date_utc": "2026-11-30 12:37",
-   "what": "data-centres restart note: the story editor's sources for beat 3",
-   "detail": ""
-  },
-  {
-   "commit": "66376a8",
-   "date_utc": "2026-11-30 12:36",
-   "what": "data-centres restart note: film 2 v0.3 reviews and what v0.4 needs",
-   "detail": ""
-  },
-  {
-   "commit": "ec3b4d8",
-   "date_utc": "2026-11-30 12:36",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "5522547",
-   "date_utc": "2026-11-30 12:36",
-   "what": "data-centres film 2 v0.3: beat 5's screen-reader text matches the picture (story editor); known issue noted on the version (doubled captions until player 3)",
-   "detail": ""
-  },
-  {
-   "commit": "111c1a4",
-   "date_utc": "2026-11-30 12:36",
-   "what": "creative-director: data-centres film 2 v0.3, caption still on frame 0 (player2 draws before lead)",
-   "detail": ""
-  },
-  {
-   "commit": "3f52d1c",
-   "date_utc": "2026-11-30 12:35",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "3d2b7c7",
-   "date_utc": "2026-11-30 12:35",
-   "what": "data-centres film 2 v0.3 (review, not published): the Office's v0.2 notes (no caption on the cover, no top strip, navy studio mark at the corner, end split for a caption switch), beat 5's truth fix; pages by build.py",
    "detail": ""
   }
  ]
