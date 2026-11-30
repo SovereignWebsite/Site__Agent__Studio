@@ -1,20 +1,21 @@
 // Beat 5 of the data-centres film 2, "Share it" (6 s). It picks up exactly where the path left off (dc-path at 17 s,
 // portrait): the solid ink path from where the trails met, the code card at its end and three plain devices under it,
-// each lit teal. The camera eases back a little: the card is now at the heart of a small town of low buildings (two to
-// four floors, a few large windows each, flat, pitched, stepped and saw-tooth roofs). The devices' three teal lights
-// settle into three of the buildings. Then small lights come in from the edges along the town's two streets, one at a
-// time at first, then more; each one that reaches a door lights an amber window (people's places), and as each building
-// joins, the card sends it a copy of itself, which lights its teal window and a teal glow at its door (the code, running
-// there). The card never moves and is never rebuilt; it only sends copies. End state: a warm town, mostly amber, a teal
-// light in every building, the card at its heart. No legend, no number. Nothing is drawn in y 880 to 1100 (captions).
+// each lit teal. The camera eases back a little: the card is at the heart of a small town of low buildings (two to four
+// floors, a few large windows each, flat, pitched, stepped and saw-tooth roofs), its windows already warm: people's lives,
+// lights on, before anything arrives. The three devices shrink into windows of three buildings. Then, building by
+// building, the card sends a copy of itself, and it lands as a small screen in one window: a tiny laptop, tablet or
+// phone, the devices people already have, glowing teal. Small warm lights walk in along the streets (people arriving);
+// they light nothing. The card never moves and is never rebuilt. The town's lights never change: only the code arrives.
+// End state: the same warm town, a small teal screen in every building, the card at its heart. No legend, no number.
+// Nothing is drawn in y 880 to 1100 (captions).
 // render(t) is a pure function of t; randomness is a fixed-seed PRNG run once at load. WebGL through the THREE passed
-// in: one full-frame shader draws the ground and the town's warmth as it fills; a 2D canvas on a second quad carries the
-// drawing and the type. A lab scene component (see ../harness.js). Apache-2.0. By the studio's scene-smith for
+// in: one full-frame shader draws the ground and the town's warmth; a 2D canvas on a second quad carries the drawing and
+// the type. A lab scene component (see ../harness.js). Apache-2.0. By the studio's scene-smith for
 // c.productions-datacentres.
 export const meta = {
   id: 'dc-town',
   title: 'Share it',
-  beat: 'Beat 5 of film 2. Share the code openly, so nobody has to build it again: the path ends in a small town; people arrive from every side, and the one card sends a copy of itself to every building, never rebuilt.',
+  beat: 'Beat 5 of film 2. Share the code openly, so nobody has to build it again: the path ends in a small town, and the one card sends a copy of itself to every building, where it runs on a device people already have, never rebuilt.',
   seconds: 6,
   sources: [
     { title: 'Dinis Cruz\'s brief for this film: site/productions/plans/2026-11-30-data-centres-cell.md', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/plans/2026-11-30-data-centres-cell.md' },
@@ -76,17 +77,19 @@ const buildings = SPEC.map(([x0, x1, gy, floors, roof, nw], i) => {
   if (roof === 'step') { const i0 = (x1 - x0) * 0.22; wins.push({ x: cx - 8, y: top - 26 + 6, w: 16, h: 14, r: rnd() }); return { i, x0, x1, gy, top, cx, roof, wins, door, step: [x0 + i0, x1 - i0, top - 26] }; }
   return { i, x0, x1, gy, top, cx, roof, wins, door };
 });
-// teal: one window per building, with a glow at its door (the code, running there); the rest amber (people). A few stay dark.
+// one window per building is where the copy lands (a little larger, to hold a small device); all lit amber; a few dark
 for (const b of buildings) { const order = b.wins.map((w, j) => j).sort((a, c) => b.wins[a].r - b.wins[c].r);
-  const nT = 1; order.forEach((j, k) => { b.wins[j].teal = k < nT; b.wins[j].off = !b.wins[j].teal && b.wins[j].r > 0.9; }); }
+  order.forEach((j, k) => { const wn = b.wins[j]; wn.teal = k === 0; wn.off = k > 0 && wn.r > 0.9;
+    if (wn.teal) { wn.x -= 4; wn.y -= 4; wn.w = 24; wn.h = 22; } });
+  b.kind = 0; }
 
 // the three devices settle into the front-row buildings nearest them; the other six join one by one from the edges
 const DEV_B = [5, 6, 7].map((i) => buildings[i]);
 const others = [3, 1, 4, 8, 0, 2].map((i) => buildings[i]);
-DEV_B.forEach((b) => Object.assign(b, { dev: true, tj: T.morph[1] }));
-others.forEach((b, k) => Object.assign(b, { tj: T.joins[k] }));
-// each amber window is lit by one small light walking in along its street from the nearer edge to the door; the first
-// light into each building is the one that makes it join
+DEV_B.forEach((b, i) => Object.assign(b, { dev: true, tj: T.morph[1], kind: i }));
+others.forEach((b, k) => Object.assign(b, { tj: T.joins[k], kind: [2, 0, 1, 2, 0, 1][k] }));
+// small warm lights walk in along the streets to the doors (people arriving); they light nothing. The first into each
+// building comes just before its copy of the card.
 const sparks = [];
 for (const b of buildings) {
   const amber = b.wins.filter((w) => !w.teal && !w.off).sort((a, c) => a.r - c.r);
@@ -96,7 +99,7 @@ for (const b of buildings) {
     const len = Math.abs(b.cx - ex), dur = clamp(len / 380, 0.7, 1.4);
     sparks.push({ b, ta, t0: ta - dur, ex, first: k === 0 && !b.dev });
   });
-  b.tc = b.dev ? -1 : b.tj + T.copyLead + T.copyDur;                     // the copy lands: teal window and door
+  b.tc = b.dev ? -1 : b.tj + T.copyLead + T.copyDur;                     // the copy lands: a small screen in its window
 }
 if (Math.max(...sparks.map((s) => s.ta)) > 5.4) throw new Error('the town fills too late');
 
@@ -161,8 +164,23 @@ void main() {
     else { g.lineTo(x0 - 3, top); g.lineTo(x0 - 3, top - 5); g.lineTo(x1 + 3, top - 5); g.lineTo(x1 + 3, top); g.lineTo(x1, top); }
     g.lineTo(x1, gy); g.closePath();
   };
-  const winOn = (w, b, t) => w.off ? 0 : w.teal ? (b.dev ? ease(win(t, T.morph[1] - 0.15, T.morph[1] + 0.2)) : ease(win(t, b.tc, b.tc + 0.2))) : ease(win(t, w.ta, w.ta + 0.22));
-  const winFlash = (w, b, t) => { const t0 = w.teal ? (b.dev ? -9 : b.tc) : w.ta; return Math.max(0, 1 - Math.abs(t - t0 - 0.06) / 0.3); };
+  const landed = (b, t) => b.dev ? 1 : ease(win(t, b.tc - 0.05, b.tc + 0.25));            // the copy's screen, 0..1
+  const pop = (b, t) => b.dev ? 0 : Math.max(0, 1 - Math.abs(t - b.tc - 0.05) / 0.35);
+  // a device outline (the path's shapes), centred on cx, standing on by, at scale s; screen: 0 code lines .. 1 teal glow
+  const drawDevice = (kind, cx, by, s, a, lw, screen) => {
+    const d = device(kind, cx, by, s), [x, y, w, h] = d.scr;
+    g.save(); g.globalAlpha = a; g.strokeStyle = INK; g.lineWidth = lw; g.lineJoin = 'round'; g.fillStyle = 'rgba(11,20,32,0.95)';
+    if (d.base) { g.beginPath(); g.roundRect(x, y, w, h, 6 * s); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(x - 16 * s, y + h + 4 * s); g.lineTo(x + w + 16 * s, y + h + 4 * s); g.lineTo(x + w + 8 * s, by); g.lineTo(x - 8 * s, by); g.closePath(); g.fill(); g.stroke(); }
+    else { g.beginPath(); g.roundRect(x, y, w, h, d.r); g.fill(); g.stroke(); }
+    const ix = x + (d.base ? 14 : 12) * s, iy = y + (d.base ? 20 : 26) * s, iw = w - (d.base ? 28 : 24) * s;
+    if (screen < 1) [0.85, 0.7, 0.5, 0.12].forEach((f, j) => { g.fillStyle = rgba(j < 2 ? TEAL : INK, 0.75 * (1 - screen)); g.fillRect(ix + (j === 1 || j === 2 ? 8 * s : 0), iy + j * 12 * s, iw * f * (j === 1 || j === 2 ? 0.88 : 1), 5 * s); });
+    if (screen > 0) { const m = lw * 0.9; g.fillStyle = rgba('#8ff0e6', 0.92 * screen); g.fillRect(x + m, y + m, w - 2 * m, h - 2 * m); }
+    g.restore(); return d;
+  };
+  // where a building's small device stands: inside its copy window, scaled to fit
+  const SMALL = [0.13, 0.13, 0.155];
+  const slot = (b) => { const wn = b.wins.find((w) => w.teal); return [wn.x + wn.w / 2, wn.y + wn.h - 2 - (b.kind === 0 ? 0 : 0), SMALL[b.kind]]; };
 
   let size = '';
   function render(time, w, h) {
@@ -177,10 +195,11 @@ void main() {
     const px = 1 / m;
 
     // how lit the town is: drives the warmth
-    let am = 0, na = 0, te = 0; for (const b of buildings) for (const wn of b.wins) { if (wn.off) continue; if (wn.teal) te += winOn(wn, b, t) / 13; else { am += winOn(wn, b, t); na++; } }
+    let te = 0; for (const b of buildings) te += landed(b, t) / buildings.length;
     const [cxs, cys] = toS(360, 720);
     U.uRes.value.set(w, h); U.uC.value.set(cxs, cys); U.uR.value.set(360 * m, 230 * m);
-    U.uWarm.value = 0.1 + 1.4 * am / na; U.uTeal.value = 0.6 + 0.6 * te;
+    const townW = (4 * ease(win(C.p, 0.35, 0.8)) + 5 * ease(win(C.p, 0.62, 0.95))) / 9;
+    U.uWarm.value = 0.1 + 1.4 * townW; U.uTeal.value = 0.5 + 0.7 * te;
 
     // the town appears as the camera eases back (the front row only once it sits above the caption band)
     const backA = ease(win(C.p, 0.35, 0.8)), frontA = ease(win(C.p, 0.62, 0.95));
@@ -196,20 +215,13 @@ void main() {
     // the buildings
     for (const b of buildings) {
       const a = b.gy > 700 ? frontA : backA; if (a <= 0) continue;
-      const joined = b.dev ? ease(win(t, T.morph[0], T.morph[1])) : ease(win(t, b.tj, b.tj + 0.3));
       g.globalAlpha = a; outline(b); g.fillStyle = '#14263a'; g.fill();
-      g.fillStyle = rgba(AMBER, 0.05 * joined); g.fill();
-      g.strokeStyle = rgba(INK, lerp(0.3, 0.7, joined)); g.lineWidth = 2 * px; g.stroke();
-      // the door: dark, then a teal glow once the copy has landed
-      const tdoor = b.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.3)) : ease(win(t, b.tc, b.tc + 0.25)), d = b.door;
-      g.fillStyle = rgba(SLATE, 0.7); g.fillRect(d.x, d.y, d.w, d.h);
-      if (tdoor > 0) { g.fillStyle = rgba(TEAL, 0.85 * tdoor); g.fillRect(d.x, d.y, d.w, d.h); }
+      g.strokeStyle = rgba(INK, 0.6); g.lineWidth = 2 * px; g.stroke();
+      const d = b.door; g.fillStyle = rgba(SLATE, 0.7); g.fillRect(d.x, d.y, d.w, d.h);
+      // the windows: lit from the start (people's lives); they never change
       for (const wn of b.wins) {
-        g.fillStyle = rgba(SLATE, 0.6); g.fillRect(wn.x, wn.y, wn.w, wn.h);
-        const on = winOn(wn, b, t), fl = winFlash(wn, b, t); if (on <= 0) continue;
-        g.fillStyle = wn.teal ? `rgba(${Math.round(lerp(143, 225, fl))},240,${Math.round(lerp(230, 250, fl))},${on})` : `rgba(255,${Math.round(lerp(204, 238, fl))},${Math.round(lerp(110, 200, fl))},${on})`;
-        g.fillRect(wn.x, wn.y, wn.w, wn.h);
-        g.fillStyle = rgba(NAVY0, 0.35 * on); g.fillRect(wn.x + wn.w / 2 - 0.75, wn.y, 1.5, wn.h);   // a glazing bar
+        g.fillStyle = wn.off ? rgba(SLATE, 0.6) : '#ffcc6e'; g.fillRect(wn.x, wn.y, wn.w, wn.h);
+        if (!wn.off && !wn.teal) { g.fillStyle = rgba(NAVY0, 0.35); g.fillRect(wn.x + wn.w / 2 - 0.75, wn.y, 1.5, wn.h); }   // a glazing bar
       }
       g.globalAlpha = 1;
     }
@@ -217,33 +229,21 @@ void main() {
     g.globalCompositeOperation = 'lighter';
     for (const b of buildings) {
       const a = b.gy > 700 ? frontA : backA; if (a <= 0) continue;
-      for (const wn of b.wins) { const on = winOn(wn, b, t); if (on <= 0) continue; const fl = winFlash(wn, b, t);
-        glow(wn.x + wn.w / 2, wn.y + wn.h / 2, 22 + 14 * fl, wn.teal ? TEAL : AMBER, a * on * (0.16 + 0.3 * fl)); }
-      const tdoor = b.dev ? ease(win(t, T.morph[1], T.morph[1] + 0.3)) : ease(win(t, b.tc, b.tc + 0.25));
-      glow(b.cx, b.gy - 4, 30, TEAL, a * tdoor * 0.3);
+      for (const wn of b.wins) if (!wn.off) glow(wn.x + wn.w / 2, wn.y + wn.h / 2, 22, AMBER, a * 0.16);
     }
     g.globalCompositeOperation = 'source-over';
 
-    // the devices, fading out; their teal lights settle into the teal windows of the three front buildings
-    const morph = ease(win(t, T.morph[0], T.morph[1]));
+    // the path's three devices shrink into windows of the three front buildings nearest them; then the copies' devices
+    const morph = ease(win(t, T.morph[0] - 0.1, T.morph[1]));
     DEV_W.xs.forEach((cx, i) => {
-      const d = device(i, cx, DEV_W.y, DEV_W.s), fade = 1 - morph, b = DEV_B[i], tw = b.wins.find((wn) => wn.teal);
-      const [lx, ly] = toP(...d.light), mv = ease(win(t, T.morph[0] - 0.1, T.morph[1]));
-      const lpx = lerp(lx, tw.x + tw.w / 2, mv), lpy = lerp(ly, tw.y + tw.h / 2, mv);
-      if (fade > 0) {
-        g.save(); g.globalAlpha = fade; g.strokeStyle = INK; g.lineWidth = 3 * Z; g.lineJoin = 'round'; g.fillStyle = 'rgba(11,20,32,0.9)';
-        const [x, y] = toP(d.scr[0], d.scr[1]), sw = d.scr[2] * Z, sh = d.scr[3] * Z, s = DEV_W.s * Z;
-        if (d.base) { g.beginPath(); g.roundRect(x, y, sw, sh, 6 * Z); g.fill(); g.stroke();
-          const yb = toP(0, DEV_W.y)[1]; g.beginPath(); g.moveTo(x - 16 * s, y + sh + 4 * s); g.lineTo(x + sw + 16 * s, y + sh + 4 * s); g.lineTo(x + sw + 8 * s, yb); g.lineTo(x - 8 * s, yb); g.closePath(); g.fill(); g.stroke(); }
-        else { g.beginPath(); g.roundRect(x, y, sw, sh, d.r * Z); g.fill(); g.stroke(); }
-        const ix = x + (d.base ? 14 : 12) * s, iy = y + (d.base ? 20 : 26) * s, iw = sw - (d.base ? 28 : 24) * s;
-        [0.85, 0.7, 0.5, 0.12].forEach((f, j) => { g.fillStyle = rgba(j < 2 ? TEAL : INK, 0.75); g.fillRect(ix + (j === 1 || j === 2 ? 8 * s : 0), iy + j * 12 * s, iw * f * (j === 1 || j === 2 ? 0.88 : 1), 5 * s); });
-        g.restore();
-        g.globalCompositeOperation = 'lighter'; glow(lpx, lpy, 72 * Z * lerp(1, 0.4, mv), TEAL, 0.45 * fade); g.globalCompositeOperation = 'source-over';
-        g.fillStyle = rgba(TEAL, fade); g.beginPath(); g.arc(lpx, lpy, (5.5 * DEV_W.s + 2) * Z, 0, 7); g.fill();
-        g.fillStyle = rgba('#e6fffb', fade); g.beginPath(); g.arc(lpx, lpy, 2 * DEV_W.s * Z, 0, 7); g.fill();
-      }
+      const b = DEV_B[i], [sx, sy, ss] = slot(b), [ox, oy] = toP(cx, DEV_W.y), os = DEV_W.s * Z;
+      const x = lerp(ox, sx, morph), y = lerp(oy, sy, morph), sc2 = os * Math.pow(ss / os, morph);
+      g.globalCompositeOperation = 'lighter'; glow(x, y - 60 * sc2, lerp(72 * Z, 16, morph), TEAL, 0.4); g.globalCompositeOperation = 'source-over';
+      drawDevice(i, x, y, sc2, 1, lerp(3 * Z, 1.3, morph), ease(win(t, T.morph[1] - 0.3, T.morph[1])));
     });
+    for (const b of others) { const l = landed(b, t); if (l <= 0) continue; const [sx, sy, ss] = slot(b), pp = pop(b, t);
+      g.globalCompositeOperation = 'lighter'; glow(sx, sy - 9, 16 + 22 * pp, TEAL, 0.4 + 0.4 * pp); g.globalCompositeOperation = 'source-over';
+      drawDevice(b.kind, sx, sy, ss * lerp(0.4, 1, easeOut(l)) * (1 + 0.15 * pp), l, 1.3, 1); }
 
     // the lights coming in along the streets: a small warm spark with a short tail, from the edge to the door
     g.globalCompositeOperation = 'lighter';
@@ -255,7 +255,7 @@ void main() {
     }
     // a soft ring as each building joins
     for (const b of others) { const rp = win(t, b.tj, b.tj + 0.8); if (rp <= 0 || rp >= 1) continue;
-      g.strokeStyle = rgba(AMBER, 0.5 * (1 - rp)); g.lineWidth = 1.5 * px; g.beginPath(); g.arc(b.cx, b.gy, 12 + rp * 50, Math.PI, 2 * Math.PI); g.stroke(); }
+      g.strokeStyle = rgba(INK, 0.35 * (1 - rp)); g.lineWidth = 1.5 * px; g.beginPath(); g.arc(b.cx, b.gy, 12 + rp * 50, Math.PI, 2 * Math.PI); g.stroke(); }
     g.globalCompositeOperation = 'source-over';
 
     // the copies: the same card, small, dashed teal, flying out from the card to each building as it joins
