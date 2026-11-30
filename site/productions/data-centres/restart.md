@@ -29,3 +29,7 @@ c.productions session_01Kw9UwDmA5VC49aq6xN4abh; claims and blocks to conductor.c
 - Frame 0 built: lab/dc-cover (v5, fa48d48), review stills in board/. Flat (no tilt, design.c). Out to design.c (re-test), the creative director and the audience panel (Gen Z viewers added). File the panel's answer as reviews/film2-cover-panel.md.
 - Waiting on Dinis (via c.productions): film 1 article first or not; film 2 closing line (a) or (b).
 - Scene-smith brief pattern that worked: one background sub-agent, writes only lab/dc-*, reports frames; I look at them myself before committing.
+
+## Update, 30 Nov 2026 about 11:00 UTC
+- Dinis said "Yes, create the data centres cell repo" (in c.productions's session). conductor.c passes it to factory.c. Keep working in the studio until conductor.c says how to move; then hand over by this note to the cell session.
+- Film 2 cover: round 7 in progress (a comparison: all 257 houses lit, campus with its own field-wide glow, "≈" between; bounds y 300 to 905; legends 30 to 32 px). Panel re-run on v6 passed all checks (reviews/film2-cover-panel-v6.md). Still no answer from Dinis on the article or the closing line; build with (b).
