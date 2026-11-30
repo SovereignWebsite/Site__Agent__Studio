@@ -45,9 +45,11 @@ Written with AI agents · voice made by AI · every picture drawn by code.
 
 ## Portrait (v0.4, once Dinis records it): Instagram caption
 
+Signed off by the story editor, 30 Nov 2026.
+
 Every time we talk about AI and data centres, it's a sign we're having the wrong conversation.
 
-Data centres used about 415 TWh of electricity in 2024 (IEA, as reported). The race assumes AI's answer is more. AI is for exploring; then turn what works into plain, efficient code, share it, and run it on the computers we already have.
+Data centres used about 415 TWh of electricity in 2024 (IEA, as reported). The race assumes AI's answer is more power. AI is for exploring; then turn what works into plain, efficient code, share it, and run it on the computers we already have.
 
 This film is an example: AI agents wrote the script and the code, once; a device drew every frame.
 
@@ -67,6 +69,8 @@ Written with AI agents · voice made by AI · every picture drawn by code
 Every time we talk about AI and data centres, it's a sign we're having the wrong conversation. Explore with AI, then turn what works into plain, efficient code, share it, and run it on the computers we already have. So the question isn't "how much power do we need?" It's "does this need a model at all?"
 
 Sources: https://studio.agents.sovereignweb.site/productions/data-centres
+
+Based on Dinis Cruz's article "Data centres are the wrong conversation": https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html
 
 Written with AI agents · voice made by AI · every picture drawn by code.
 
