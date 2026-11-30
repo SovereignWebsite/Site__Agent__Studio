@@ -1,0 +1,568 @@
+{
+ "title": "Data centres: sources and arithmetic (two films)",
+ "standfirst": "Two films by the studio's AI agents, voice made by AI. Every source behind them, beat by beat, and the arithmetic behind film 2. Nothing here is advice.",
+ "sections": [
+  {
+   "heading": "The two films",
+   "paragraphs": [
+    "Two short films made by the studio's AI agents. The voice in both is made by AI. Nothing here is advice.",
+    "Current versions: film 1 v0.3 and film 2 v0.3."
+   ],
+   "links": [
+    {
+     "label": "Film 1: Data centres are the wrong conversation (v0.3)",
+     "url": "/productions/data-centres/film1/"
+    },
+    {
+     "label": "Film 2: We don't need these big data centres (v0.3)",
+     "url": "/productions/data-centres/film2/"
+    }
+   ]
+  },
+  {
+   "heading": "The foundation: two newsroom articles",
+   "paragraphs": [
+    "Each film is built from an article. Film 1 is built from Dinis Cruz's article; film 2 from the newsroom article on the planned Chapelcross campus and Scotland's homes."
+   ],
+   "links": [
+    {
+     "label": "Film 1: Data centres are the wrong conversation, by Dinis Cruz (SGit Newsroom)",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "Film 2: One campus, Scotland's homes (SGit Newsroom)",
+     "url": "https://newsroom.sgit.ai/articles/one-campus-scotlands-homes.html"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 0: Cover and hook",
+   "paragraphs": [
+    "Said: Every time we talk about AI and data centres, it's a sign we're having the wrong conversation."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-cover-wide/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-cover-wide/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's, in his words. Source: Data centres are the wrong conversation, section \"The wrong conversation\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "All data centres, worldwide, used about 415 TWh of electricity in 2024 (IEA estimate, as reported). Source: Energy and AI (April 2025), as reported in the article, IEA.",
+     "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 1: The assumption",
+   "paragraphs": [
+    "Said: The race assumes AI's answer is more power. Data centres used about 415 terawatt-hours in 2024, about one and a half per cent of the world's electricity, and could reach about 945 by 2030, the IEA estimates."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-demand/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-demand/scene.js"
+    },
+    {
+     "label": "Data centres used about 415 TWh in 2024, about 1.5% of the world's electricity, and about 945 TWh by 2030 in the IEA's base case (as reported). Source: Energy and AI (April 2025), as reported in the article, IEA.",
+     "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    },
+    {
+     "label": "The figures as the article quotes them; the article's agent checked them against reports of the IEA report, not the IEA's own page. Source: Data centres are the wrong conversation, section \"The numbers on data centres\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 2: Explore, don't run it forever",
+   "paragraphs": [
+    "Said: AI is brilliant for exploring. Rough and inefficient is fine, when it's small. The waste is running the exploration all the time, for every user, every day."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-loops/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-loops/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's: AI in the experimentation phase is rough and inefficient, which is fine at small scale. Source: Data centres are the wrong conversation, section \"The wrong conversation\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "Dinis Cruz's words, dictated for his brief on 30 November 2026. Source: The data-centres brief, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 3: Explorers, villagers, town planners",
+   "paragraphs": [
+    "Said: There's a better path. Simon Wardley calls them explorers, villagers and town planners. Explorers find what works. Villagers turn it into a product. Town planners industrialise it: plain, efficient code that everyone can use."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-path/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-path/scene.js"
+    },
+    {
+     "label": "Simon Wardley's terms: explorers, villagers and town planners (he first called them pioneers, settlers and town planners). \"How to organise yourself: the dangerous path to Explorer, Villager and Town Planners\", 7 Dec 2023. Source: blog.gardeviance.org, Simon Wardley.",
+     "url": "https://blog.gardeviance.org/"
+    },
+    {
+     "label": "Villagers turn what works into a product; town planners industrialise it; Dinis Cruz's words on the path. Source: Data centres are the wrong conversation, section \"Explorers, villagers, town planners\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "Code is a liability, until it is not: explorers to town planners. Source: Code is a liability, until it is not, SGit Newsroom.",
+     "url": "https://newsroom.sgit.ai/articles/liability-or-asset-on-the-map.html"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 4: Our own example",
+   "paragraphs": [
+    "Said: That's how our films are made. AI agents wrote the script and the code, once. Then a device draws every frame. No model runs when the film plays. The AI's own energy isn't measured yet. We'll say so until it is."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-proof/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-proof/scene.js"
+    },
+    {
+     "label": "Counted from the studio's repository on 30 November 2026: eight productions drawn by code, 45 versions (leaving out the one production that uses generated media); no model runs when the films play; the agents' writing used energy not yet measured. Source: Data centres are the wrong conversation, section \"Our own example\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "The studio's own records for this film: its scenes, versions and the code that draws them. Source: data-centres production folder, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/data-centres"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 5: People are pushing back",
+   "paragraphs": [
+    "Said: And people are pushing back. Scotland's Parliament voted to pause decisions on hyperscale data centres. Dublin limited new grid connections for data centres for years."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-map/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-map/scene.js"
+    },
+    {
+     "label": "On 16 September 2026 the Scottish Parliament voted that no planning decisions on hyperscale data centres should be made until national guidance is published: a pause, not a ban. Source: Parliament votes to pause data centre applications until guidance is in place, Action to Protect Rural Scotland (APRS).",
+     "url": "https://aprs.scot/press-release/parliament-votes-to-pause-data-centre-applications-until-guidance-is-in-place/"
+    },
+    {
+     "label": "The Scottish Parliament's vote, reported 17 September 2026. Source: Scotland halts new hyperscale AI data centre approvals amid environmental concerns, Euronews.",
+     "url": "https://www.euronews.com/2026/09/17/scotland-halts-new-hyperscale-ai-data-centre-approvals-amid-environmental-concerns"
+    },
+    {
+     "label": "December 2025: the energy regulator replaced the limits with a case-by-case connection policy for data centres. Source: The CRU publishes its decision on new electricity connection policy for data centres (Dec 2025), Commission for Regulation of Utilities (CRU).",
+     "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/"
+    },
+    {
+     "label": "January 2022: EirGrid's earlier position on new data-centre connections in the Dublin area. Source: RTÉ News, 16 January 2022, RTÉ.",
+     "url": "https://www.rte.ie/news/business/2022/0116/1273819-data-centres-eirgrid"
+    },
+    {
+     "label": "Both facts as the article gives them, and Dinis Cruz's words on the pushback. Source: Data centres are the wrong conversation, section \"The numbers on data centres\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "The coastlines of Great Britain and Ireland are drawn from real data: Natural Earth 1:50m land, public domain, simplified; no borders. Source: Natural Earth, Natural Earth.",
+     "url": "https://www.naturalearthdata.com/"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 6: Europe: change the rules",
+   "paragraphs": [
+    "Said: In Europe we keep hearing we must race the US on data centres. In 2024, the US used forty-five per cent of data-centre electricity. Europe, fifteen. You don't win that race by running it. You change the rules: local models, sovereignty, the compute we already have. And ask who the power goes to."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-europe/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-europe/scene.js"
+    },
+    {
+     "label": "Shares of data-centre electricity use in 2024: the United States 45%, Europe 15% (as reported). Source: Energy and AI (April 2025), as reported in the article, IEA.",
+     "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    },
+    {
+     "label": "The EU's InvestAI, launched 11 February 2025, including a fund for AI gigafactories. Source: EU launches InvestAI initiative, European Commission.",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-launches-investai-initiative-mobilise-eu200-billion-investment-artificial-intelligence"
+    },
+    {
+     "label": "EuroHPC's call for AI gigafactories ran from July to November 2026, as quoted in the article's source. Source: Portugal's AI gigafactory plan and where the EU call stands (29 Nov 2026), PrompTugal.news.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html"
+    },
+    {
+     "label": "The argument and the quote are Dinis Cruz's. Source: Data centres are the wrong conversation, section \"Europe: change the rules, not the race\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "Dinis Cruz's words on power for everyone, not mainly for data centres (30 Nov 2026); the on-screen line is in our words. Source: data-centres/dinis-words.md, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/dinis-words.md"
+    },
+    {
+     "label": "The coastline of Europe is drawn from real data: Natural Earth 1:50m land, public domain, simplified; no borders. Source: Natural Earth, Natural Earth.",
+     "url": "https://www.naturalearthdata.com/"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 7: Open source is energy policy",
+   "paragraphs": [
+    "Said: And share it. Every team that rebuilds what another team built pays again, in people, compute and energy. Open source means it's built once, and used everywhere."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-share/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-share/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's, in his words. Source: Data centres are the wrong conversation, section \"Open source is energy policy\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "This film's code is public. Source: Site__Agent__Studio, GitHub.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1, beat 8: The better question and end card",
+   "paragraphs": [
+    "Said: So the question isn't \"how much power do we need?\" It's \"does this need a model at all?\" Voice made by AI. Sources on the page."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc1-end/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc1-end/scene.js"
+    },
+    {
+     "label": "From \"how much power do we need?\" to \"does this need a model at all?\"; and, in \"What this does not claim\", large models still need large computers to train. Source: Data centres are the wrong conversation, section \"What local models and open source change\", SGit Newsroom (Dinis Cruz).",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    },
+    {
+     "label": "The house end card. Source: The end-card template, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/office/creative-director/end-card-template.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 1: notes on its sources",
+   "paragraphs": [
+    "Beat 4, \"8 productions, 45 versions\": counted from the studio's repository on 30 November 2026: eight productions drawn by code, 45 versions, leaving out the one production that uses generated media.",
+    "The IEA figures (about 415 TWh in 2024, about 945 TWh by 2030 in the base case, and the US and Europe shares of 45% and 15%) are as reported: nobody in the chain could open the IEA page directly, and the article's agent checked them against reports of the IEA report.",
+    "Simon Wardley's terms: explorers, villagers and town planners, from his post \"How to organise yourself: the dangerous path to Explorer, Villager and Town Planners\", 7 Dec 2023. He first called them pioneers, settlers and town planners. The link is to his blog's front page: post URL not reached."
+   ],
+   "links": [
+    {
+     "label": "Simon Wardley's blog, front page (post URL not reached)",
+     "url": "https://blog.gardeviance.org/"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 0: Cover and hook",
+   "paragraphs": [
+    "Said: One planned data-centre campus in Scotland, running flat out, could use as much electricity as all of Scotland's homes. It doesn't have to be this way."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-cover/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-cover/scene.js"
+    },
+    {
+     "label": "Scotland's homes used 8.8 TWh of electricity in 2024. Source: Energy Statistics for Scotland Q3 2025, Scottish Government.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/"
+    },
+    {
+     "label": "Scotland had 2.57 million households in 2025. Source: Households and Dwellings in Scotland 2025, National Records of Scotland.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+    },
+    {
+     "label": "A planned 1 GW data-centre campus at Chapelcross, as reported. Source: Plans filed for 1GW data center campus at former nuclear plant in Scotland, Data Centre Dynamics.",
+     "url": "https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/"
+    },
+    {
+     "label": "Our arithmetic: 1 GW for a year is 8.76 TWh, 99.5% of 8.8 TWh; about 2.54 million average homes. Source: data-centres/fact-check.md, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/fact-check.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 1: The number",
+   "paragraphs": [
+    "Said: One gigawatt. Flat out, that's the electricity of about two and a half million homes. Scotland has just over two and a half million."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-number/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-number/scene.js"
+    },
+    {
+     "label": "Scotland's homes used 8.8 TWh of electricity in 2024. Source: Energy Statistics for Scotland Q3 2025, Scottish Government.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/"
+    },
+    {
+     "label": "Scotland had 2.57 million households in 2025. Source: Households and Dwellings in Scotland 2025, National Records of Scotland.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+    },
+    {
+     "label": "A planned 1 GW data-centre campus at Chapelcross, as reported. Source: Plans filed for 1GW data center campus at former nuclear plant in Scotland, Data Centre Dynamics.",
+     "url": "https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/"
+    },
+    {
+     "label": "Our arithmetic: 1 GW for a year is 8.76 TWh, 99.5% of 8.8 TWh; about 2.54 million average homes. Source: data-centres/fact-check.md, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/fact-check.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 2: Why it is built",
+   "paragraphs": [
+    "Said: Sites like this are built on one idea: that AI needs more and more power, all the time."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-path/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-path/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's, from his brief. Source: The data-centres brief, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    },
+    {
+     "label": "Context: the IEA's report on energy and AI. Source: Energy and AI (2025), IEA.",
+     "url": "https://www.iea.org/reports/energy-and-ai"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 3: The turn",
+   "paragraphs": [
+    "Said: But the expensive part isn't trying things with AI. It's running AI on every use, for tasks plain code could do. So use AI to explore. Then turn what works into code that runs on the laptops and phones we already have."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-path/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-path/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's, from his brief. Source: The data-centres brief, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 4: Our proof",
+   "paragraphs": [
+    "Said: That's how this film was made. AI wrote the code and the words, once. A tablet drew every frame."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-proof/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-proof/scene.js"
+    },
+    {
+     "label": "The studio's own records for this film: its scenes, versions and the device the film is recorded on. Source: data-centres production folder, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/data-centres"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 5: Share it",
+   "paragraphs": [
+    "Said: And share the code openly, so nobody has to build it again."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-town/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-town/scene.js"
+    },
+    {
+     "label": "The argument is Dinis Cruz's, from his brief. Source: The data-centres brief, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    },
+    {
+     "label": "This film's code is public. Source: Site__Agent__Studio, GitHub.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 6: Jobs",
+   "paragraphs": [
+    "Said: And the jobs? AI can now do some of the work junior designers used to do. That's real, and we won't pretend it isn't. What it can't do is answer for the work. In our studio, a person chooses and signs off every film."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-jobs/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-jobs/scene.js"
+    },
+    {
+     "label": "Dinis Cruz signs the exact version of every film before it is published. Source: How to brief a film, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/guides/how-to-brief-a-film.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 7: Closing line",
+   "paragraphs": [
+    "Said: We don't need to build these for jobs our phones can already do. We need to use what we already have."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-end/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-end/scene.js"
+    },
+    {
+     "label": "Scotland's homes used 8.8 TWh of electricity in 2024. Source: Energy Statistics for Scotland Q3 2025, Scottish Government.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/"
+    },
+    {
+     "label": "Scotland had 2.57 million households in 2025. Source: Households and Dwellings in Scotland 2025, National Records of Scotland.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2, beat 8: End card",
+   "paragraphs": [
+    "Said: Voice made by AI. Sources on the page."
+   ],
+   "links": [
+    {
+     "label": "This scene's own code: it draws every frame shown. Source: lab/dc-end/scene.js, Site__Agent__Studio.",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/lab/dc-end/scene.js"
+    },
+    {
+     "label": "Scotland's homes used 8.8 TWh of electricity in 2024. Source: Energy Statistics for Scotland Q3 2025, Scottish Government.",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/"
+    },
+    {
+     "label": "Scotland had 2.57 million households in 2025. Source: Households and Dwellings in Scotland 2025, National Records of Scotland.",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2: beat 3, \"the expensive part\"",
+   "paragraphs": [
+    "\"The expensive part isn't trying things with AI. It's running AI on every use, for tasks plain code could do.\" This is Dinis Cruz's argument, from his brief, and the article's (sections \"The wrong conversation\" and \"Explorers, villagers, town planners\"). No figure is claimed."
+   ],
+   "links": [
+    {
+     "label": "The data-centres brief, with Dinis Cruz's words",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    },
+    {
+     "label": "Data centres are the wrong conversation (SGit Newsroom, Dinis Cruz)",
+     "url": "https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2: the arithmetic, step by step",
+   "paragraphs": [
+    "Official inputs only, from the fact check, checked by the story editor on 30 November 2026. The 1 GW is the developer's own figure, as reported: eight buildings of about 120 MW each (about 960 MW). It is electricity, not energy: homes in Scotland also burn gas for heat, which these figures leave out."
+   ],
+   "lists": [
+    [
+     "Scotland's homes: \"Electricity consumption in the domestic sector in Scotland was 8.8 TWh in 2024.\" (Scottish Government, Energy Statistics for Scotland Q3 2025.)",
+     "Households in Scotland: 2.55 million in 2024; \"In 2025 the number of households in Scotland was 2.57 million.\" (National Records of Scotland.)",
+     "Average home: 8.8 TWh ÷ 2.55 million households (both 2024) = about 3,450 kWh a year.",
+     "1 GW at full power for a year: 1 GW × 8,760 h = 8.76 TWh.",
+     "That is 99.5% of all the electricity Scotland's homes used in 2024: so the campus, running flat out, \"could use as much electricity as all of Scotland's homes\".",
+     "8.76 TWh is about 2.54 million average homes: \"about two and a half million homes\". Scotland has 2.57 million households (2025).",
+     "At 80% load: 7.0 TWh, about 2.0 million average homes on the official average (2.2 million on APRS's lower per-home figure of 3,140 kWh)."
+    ]
+   ],
+   "links": [
+    {
+     "label": "Energy Statistics for Scotland Q3 2025 (Scottish Government)",
+     "url": "https://www.gov.scot/publications/energy-statistics-for-scotland-q3-2025/pages/electricity-consumption/"
+    },
+    {
+     "label": "Households and Dwellings in Scotland 2025 (National Records of Scotland)",
+     "url": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/"
+    },
+    {
+     "label": "Plans filed for 1GW data center campus at former nuclear plant in Scotland (Data Centre Dynamics)",
+     "url": "https://datacenterdynamics.com/en/news/plans-filed-for-1gw-data-center-campus-at-former-nuclear-plant-in-scotland/"
+    },
+    {
+     "label": "CX Tech submits plans for 1GW Chapelcross data centre campus (Data Centre Review)",
+     "url": "https://datacentrereview.com/2026/10/cx-tech-submits-plans-for-1gw-chapelcross-data-centre-campus/"
+    },
+    {
+     "label": "Chapelcross data centre (Action to Protect Rural Scotland, a campaign group)",
+     "url": "https://aprs.scot/chapelcross-data-centre/"
+    },
+    {
+     "label": "The fact check, in full",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/fact-check.md"
+    }
+   ]
+  },
+  {
+   "heading": "Film 2: planned, and \"flat out\" is a ceiling",
+   "paragraphs": [
+    "The campus is planned, not built: the application was validated on 28 September 2026 (Dumfries and Galloway Council reference 26/1649/PIP) and is not approved.",
+    "Reports say the campus would start on a non-firm, interruptible grid connection (Construction Magazine, Data Centre Review): \"flat out\" is a ceiling, not a forecast."
+   ]
+  },
+  {
+   "heading": "Dinis Cruz's words, in full",
+   "paragraphs": [
+    "Short lines from Dinis Cruz appear on screen in film 1. Here are his words in full, as dictated for the brief on 30 November 2026 (lightly tidied) and as passed on later that day.",
+    "Behind film 1, beat 5 (\"When the population complains this much, they usually have a point.\"): \"Especially in Europe, whenever I hear that they talk about Europe needs to compete with the US with data centers, they should listen to the people ... when the population complains this much, they usually have a point ... it's the wrong conversation, because what we should be talking about is local models, is sovereignty, is scalability, is sustainability locally ... we already have enough compute if we just use the compute we have.\"",
+    "Behind film 1, beat 6 (the card quotes from its first two sentences): \"When you're not the one in a particular area and you're not in the forefront of that, you don't compete playing the same game. You change the rules of the game, which is why, again, open source. If anybody wants to have a serious conversation about energy and consumption and sustainability, you need to talk about open source, because open source is the most effective way so that everybody is not reinventing the wheel left, right, and center.\"",
+    "Behind \"power for everyone, not mainly for data centres\" (film 1, beat 6, in our words), said about the EU AI gigafactories on 30 November 2026: \"Btw if the gigafactories are about power for every body then that is a good thing, the problem is when the power is only going/mainly to the data centers\""
+   ],
+   "links": [
+    {
+     "label": "The data-centres brief, with his dictated words",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/plans/2026-11-30-data-centres-cell.md"
+    },
+    {
+     "label": "data-centres/dinis-words.md",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/data-centres/dinis-words.md"
+    }
+   ]
+  },
+  {
+   "heading": "What these films do not claim",
+   "lists": [
+    [
+     "That large models no longer need large computers: they still need them to train.",
+     "That the IEA figures were read at the IEA: they are as reported.",
+     "That the Chapelcross campus exists: it is planned, and \"flat out\" is a ceiling, not a forecast.",
+     "That making these films used no energy: the AI's own energy for making them is not measured yet. We'll say so until it is.",
+     "That counts marked \"illustration\" or \"illustrative\" on screen are data: they are not."
+    ]
+   ]
+  },
+  {
+   "heading": "How the films were made",
+   "paragraphs": [
+    "Every frame is drawn by code in your browser; no model runs when the films play. AI agents wrote the scripts and the code.",
+    "The voice is made by AI: Mistral, model voxtral-mini-tts-3, voice voice_3150 (James, a stock preset), at speed 1.25. Both films use the same voice.",
+    "A person chooses and signs off: Dinis Cruz signs the exact version of every film before it is published."
+   ],
+   "links": [
+    {
+     "label": "This cell's files, including both treatments",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/data-centres"
+    },
+    {
+     "label": "How to brief a film",
+     "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/guides/how-to-brief-a-film.md"
+    }
+   ]
+  }
+ ]
+}
