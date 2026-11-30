@@ -1,0 +1,111 @@
+{
+ "player": 2,
+ "id": "newsreel",
+ "version": "v1.2",
+ "title": "PrompTugal.news: three idents",
+ "theme": "ink",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "No voice · pictures and music made by code, no AI",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": false,
+  "provider": "none",
+  "model": "none",
+  "voice": "no voice: music made by code",
+  "speed": 1
+ },
+ "from": {
+  "what": "Dinis Cruz, 30 Nov 2026: 'that 3-second introduction with the cool music ... almost like a brand theme for Portugal'",
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/pipeline.md",
+  "data": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/tools/sting.py"
+ },
+ "scenes": [
+  {
+   "id": "ident-a",
+   "kind": "component",
+   "component": "newsreel-ident-a",
+   "span": [
+    0,
+    3
+   ],
+   "seconds": 3.6,
+   "title": "Ident A: the map",
+   "narration": "",
+   "audio": "audio/ident-a.mp3",
+   "lead": 0.0,
+   "tail": 0.6,
+   "sources": [
+    {
+     "claim": "The music is original, made by code (tools/sting.py in the newsreel cell's repository), no samples.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/tools/sting.py",
+     "title": "tools/sting.py",
+     "publisher": "the newsreel cell"
+    },
+    {
+     "claim": "Mainland Portugal outline.",
+     "url": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json",
+     "title": "Natural Earth 1:50m via world-atlas",
+     "publisher": "Natural Earth (public domain)"
+    }
+   ],
+   "on_screen": "PrompTugal.news · The latest from Portugal · synthetic, made by code"
+  },
+  {
+   "id": "ident-b",
+   "kind": "component",
+   "component": "newsreel-ident-b",
+   "span": [
+    0,
+    3
+   ],
+   "seconds": 3.6,
+   "title": "Ident B: the signal",
+   "narration": "",
+   "audio": "audio/ident-b.mp3",
+   "lead": 0.0,
+   "tail": 0.6,
+   "sources": [
+    {
+     "claim": "The music is original, made by code (tools/sting.py in the newsreel cell's repository), no samples.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/tools/sting.py",
+     "title": "tools/sting.py",
+     "publisher": "the newsreel cell"
+    },
+    {
+     "claim": "Mainland Portugal outline.",
+     "url": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json",
+     "title": "Natural Earth 1:50m via world-atlas",
+     "publisher": "Natural Earth (public domain)"
+    }
+   ],
+   "on_screen": "PrompTugal.news · The latest from Portugal · synthetic, made by code"
+  },
+  {
+   "id": "ident-c",
+   "kind": "component",
+   "component": "newsreel-ident-c",
+   "span": [
+    0,
+    3
+   ],
+   "seconds": 3.6,
+   "title": "Ident C: the tiles",
+   "narration": "",
+   "audio": "audio/ident-c.mp3",
+   "lead": 0.0,
+   "tail": 0.6,
+   "sources": [
+    {
+     "claim": "The music is original, made by code (tools/sting.py in the newsreel cell's repository), no samples.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/tools/sting.py",
+     "title": "tools/sting.py",
+     "publisher": "the newsreel cell"
+    }
+   ],
+   "on_screen": "PrompTugal.news · The latest from Portugal · synthetic, made by code"
+  }
+ ]
+}

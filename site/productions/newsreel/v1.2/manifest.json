@@ -1,0 +1,44 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "newsreel",
+ "version": "v1.2",
+ "digest": "76832762c32da432c5e38719c7c6886010ea588f0407279300bf77541aa0a405",
+ "files": [
+  {
+   "path": "assets/player2.js",
+   "sha256": "32cbfa603b51a52ac9e7ce1182ba7e59fa92eb1613812771c5e6df8bec7e683a"
+  },
+  {
+   "path": "newsreel/v1.2/scenes.json",
+   "sha256": "a93afee656aeabdaca2c7b3f320f67169c7d919a34d679fab30efdd6f99aa2ba"
+  },
+  {
+   "path": "newsreel/v1.2/audio/ident-a.mp3",
+   "sha256": "d95237b10f3bbd9d38089b9e11cded67c0520d76f0921ed009f76b515ba1fae0"
+  },
+  {
+   "path": "newsreel/v1.2/audio/ident-b.mp3",
+   "sha256": "159b67600997c33c12f818cb092a0807c6fc20b3ea9743927ff95e63d50e6312"
+  },
+  {
+   "path": "newsreel/v1.2/audio/ident-c.mp3",
+   "sha256": "5d62837d6174afc744388ba9306e5c9fc48de90f05fd7fdad0e4bf616f5cbcbd"
+  },
+  {
+   "path": "lab/newsreel-ident-a/scene.js",
+   "sha256": "98d1787547f14baf57a897855d81538885cb7e0f1b374f2c7f53420d11be3028"
+  },
+  {
+   "path": "lab/newsreel-ident-b/scene.js",
+   "sha256": "0ea2a406891925dc3dbaa412622f6f0367297fc70cf78a3123e1c7f46543888f"
+  },
+  {
+   "path": "lab/newsreel-ident-c/scene.js",
+   "sha256": "7961f5c18d580dbe515a1894f52b491e79635ef659806f34f1ea34617bf7f360"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

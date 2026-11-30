@@ -55,6 +55,12 @@
    "status": "review",
    "posting_ready": true,
    "notes": "The landscape cut of No. 1 (1280 by 720): the same scenes, voice and timing as v1.0, player 2. Posting-ready, like v1.0."
+  },
+  {
+   "version": "v1.2",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "Not an edition: three 3-second PrompTugal.news idents for Dinis Cruz to choose from (A the map, B the signal, C the tiles), each with an original sting made by code (no samples), the music landing on the logo. Landscape; each also composes in portrait (lab scenes newsreel-ident-a, -b, -c)."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
