@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "7b37bc6",
+   "date_utc": "2026-11-30 20:42",
+   "what": "audience-panel: portrait cover and frames check of data-centres film 1 v0.4",
+   "detail": ""
+  },
+  {
+   "commit": "74d34ee",
+   "date_utc": "2026-11-30 20:42",
+   "what": "lab: newsreel-presenters-2 in lab/scenes.json; shared pages rebuilt",
+   "detail": "At c.newsreel's request; the scene file is on dev (dbff0d9). Note: tools/check.sh's external-link check failed on a different GitHub blob link to the lead's own -2 scene files on each run (404 from github.com, which answers 503 to curl here; the files exist and raw.githubusercontent.com answers 200). Not caused by this commit, which adds no link."
+  },
+  {
+   "commit": "8b8472c",
+   "date_utc": "2026-11-30 20:41",
+   "what": "creative-director: data-centres film 1 v0.4 portrait, one fix",
+   "detail": ""
+  },
+  {
+   "commit": "cfcda9c",
+   "date_utc": "2026-11-30 20:40",
+   "what": "creative-director: presenter picks, Duarte 2 and Tejo 6",
+   "detail": ""
+  },
+  {
    "commit": "f15c8e7",
    "date_utc": "2026-11-30 20:40",
    "what": "data-centres restart note: film 2 v0.5/v0.6 ready for Dinis; film 1 v0.4 portrait in review",
@@ -337,30 +361,6 @@
    "commit": "0c77e5c",
    "date_utc": "2026-11-30 13:48",
    "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "f75540a",
-   "date_utc": "2026-11-30 13:48",
-   "what": "data-centres/film1 v0.2: the Office's and the panel's notes on v0.1 (one IEA figure, no interim numbers; loose cards; larger devices; first stroke at 0.3 s and \"a device draws every frame\"; beat 5 source line clear of the mark; bars end at 3:1 and labelled; Europe dots illustrative; tags legible from the first frame; question clearance). 106.6 s: length waits on word cuts",
-   "detail": ""
-  },
-  {
-   "commit": "cf6b9a2",
-   "date_utc": "2026-11-30 13:37",
-   "what": "productions: data-centres/film1 registered (review); its eight lab scenes in lab/scenes.json",
-   "detail": "The lead's production.json and scenes.json were on dev (a335c7c); every scene file checked before listing. Titles and beats written from each scene's header comment."
-  },
-  {
-   "commit": "cf4ffb7",
-   "date_utc": "2026-11-30 13:36",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "cbb1f49",
-   "date_utc": "2026-11-30 13:36",
-   "what": "data-centres restart note: all four notes on film 1 v0.1 in; word questions with Dinis; v0.2 building",
    "detail": ""
   }
  ]
