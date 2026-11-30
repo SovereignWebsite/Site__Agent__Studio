@@ -4,6 +4,66 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f15c8e7",
+   "date_utc": "2026-11-30 20:40",
+   "what": "data-centres restart note: film 2 v0.5/v0.6 ready for Dinis; film 1 v0.4 portrait in review",
+   "detail": ""
+  },
+  {
+   "commit": "2e614d2",
+   "date_utc": "2026-11-30 20:40",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "6902838",
+   "date_utc": "2026-11-30 20:40",
+   "what": "data-centres/film1 v0.4: the native portrait cut (720 by 1280) of the recorded v0.3 for Instagram Reels and YouTube Shorts, at Dinis Cruz's request; same words, voice and timings; nine new -2 scenes (portrait cover, text rebuilt on resize, Reels/Shorts safe areas); end card 'A Sovereign Web Studio film'",
+   "detail": ""
+  },
+  {
+   "commit": "dbff0d9",
+   "date_utc": "2026-11-30 20:39",
+   "what": "Lab: newsreel-presenters-2, Dinis's two picks three ways each",
+   "detail": "Duarte on a light studio, a steel-blue backdrop, or the navy backdrop with a grey suit, so the jacket reads.\nTejo without the translucent glow shell, with fine particles or none, with or without the projector light.\nThe line in the new scope: 'with AI and tech news from Portugal'. The old line-up is unchanged."
+  },
+  {
+   "commit": "d02dbf0",
+   "date_utc": "2026-11-30 20:37",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "c115154",
+   "date_utc": "2026-11-30 20:37",
+   "what": "data-centres/film2 v0.5, v0.6: rebuilt after merge (manifest digests follow dc-path-3)",
+   "detail": ""
+  },
+  {
+   "commit": "a4be5ea",
+   "date_utc": "2026-11-30 20:37",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": "# Conflicts:\n#\tsite/productions/data-centres/film2/v0.5/index.html\n#\tsite/productions/data-centres/film2/v0.5/manifest.json\n#\tsite/productions/data-centres/film2/v0.6/index.html\n#\tsite/productions/data-centres/film2/v0.6/manifest.json"
+  },
+  {
+   "commit": "42bff59",
+   "date_utc": "2026-11-30 20:37",
+   "what": "audience-panel: quick read of film 2 v0.5 and v0.6 words: closing (c2), beats 2 and 6 land",
+   "detail": ""
+  },
+  {
+   "commit": "b48b24d",
+   "date_utc": "2026-11-30 20:37",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "cf3e2f4",
+   "date_utc": "2026-11-30 20:37",
+   "what": "lab/dc-path-3: lift beat 2's portrait headline 12 px so 'power.' clears the far blocks (design.c, film 2 v0.5)",
+   "detail": ""
+  },
+  {
    "commit": "e4f1d3c",
    "date_utc": "2026-11-30 20:36",
    "what": "Ident B end card (design.c): line 28 px portrait / 30 px landscape at 90% ink; disclosure 24 px at 75% ink, under the line in portrait",
@@ -301,66 +361,6 @@
    "commit": "cbb1f49",
    "date_utc": "2026-11-30 13:36",
    "what": "data-centres restart note: all four notes on film 1 v0.1 in; word questions with Dinis; v0.2 building",
-   "detail": ""
-  },
-  {
-   "commit": "039d282",
-   "date_utc": "2026-11-30 13:35",
-   "what": "audience-panel: viewer round on data-centres film 1 v0.1 (words, pace and stills; no audio)",
-   "detail": ""
-  },
-  {
-   "commit": "3d62f18",
-   "date_utc": "2026-11-30 13:34",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "b82c61a",
-   "date_utc": "2026-11-30 13:34",
-   "what": "data-centres restart note: the creative director's notes on film 1 v0.1",
-   "detail": ""
-  },
-  {
-   "commit": "9c2b4f0",
-   "date_utc": "2026-11-30 13:34",
-   "what": "creative-director: data-centres film 1 v0.1 notes",
-   "detail": ""
-  },
-  {
-   "commit": "977f069",
-   "date_utc": "2026-11-30 13:33",
-   "what": "data-centres: film 1 treatment header to v1.3; restart note records the story editor's notes on v0.1",
-   "detail": ""
-  },
-  {
-   "commit": "b4738b0",
-   "date_utc": "2026-11-30 13:33",
-   "what": "data-centres restart note: key published, film 1 v0.1 sent for notes",
-   "detail": ""
-  },
-  {
-   "commit": "a335c7c",
-   "date_utc": "2026-11-30 13:32",
-   "what": "data-centres/film1: production.json and v0.1 (nine scenes from treatment v1.3, voiced by AI, 106.6 s; for the Office's notes, not approved); restart note updated",
-   "detail": ""
-  },
-  {
-   "commit": "f976436",
-   "date_utc": "2026-11-30 13:32",
-   "what": "lab/dc1-share, lab/dc1-end: film 1 beats 7 and 8 (eight cards into one teal shared card, labelled illustration; the cover split again, calm block, many lit devices, \"Does this need a model at all?\", house end card held 3 s)",
-   "detail": ""
-  },
-  {
-   "commit": "4678831",
-   "date_utc": "2026-11-30 12:55",
-   "what": "audience-panel: now.md records the data-centres lead's third session",
-   "detail": ""
-  },
-  {
-   "commit": "a7a96cc",
-   "date_utc": "2026-11-30 12:55",
-   "what": "creative-director: now.md, data-centres lead's third session",
    "detail": ""
   }
  ]
