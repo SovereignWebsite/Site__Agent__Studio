@@ -269,7 +269,7 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Share it. Copies of one code card light a town.",
+   "on_screen": "Share it. Copies of one code card land as screens in the town's windows.",
    "lead": 0.25,
    "tail": 0.7,
    "no_label": true,

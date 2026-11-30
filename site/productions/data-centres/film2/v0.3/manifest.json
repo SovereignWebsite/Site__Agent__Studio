@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "data-centres/film2",
  "version": "v0.3",
- "digest": "77d28d9f2bf7677e0295da420f0bd3e03339cf561a1fe6cf3ff55fddd4249a28",
+ "digest": "1418f7fd14a75f19ff902ad4522ae606e2cf3ec5f10b91e8ec7b51945c424753",
  "files": [
   {
    "path": "assets/player2.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "data-centres/film2/v0.3/scenes.json",
-   "sha256": "02bac9aee15b2c72984e9cf1ba5e45e042803754d682971e779cbb266923c59c"
+   "sha256": "826dc95b0620a04e810929c4b3d271e95e00f3d5b4574e1605d4d127539e65a7"
   },
   {
    "path": "data-centres/film2/v0.3/audio/01-hook.mp3",
