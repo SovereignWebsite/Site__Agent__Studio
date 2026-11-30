@@ -23,13 +23,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "Notes from the creative director, design.c, the story editor and the audience panel, picture only, words unchanged but one: beat 4's \"tablet\" is now \"device\" (the story editor's ruling; only that clip re-voiced, same voice settings). Cover: the floor caption fades out from 0.5 s, before the voice (frame 0 unchanged; the hook's lead 0.8 s). Beat 1: no plates and no interim numbers; only \"≈ 415 TWh (2024)\" and \"≈ 945 TWh (2030, base case)\" set on the blocks' faces at 64 px, timed to the voice. Beat 2: the copies lie loose, tilted, unevenly spaced. Beat 3: devices 30% larger and the windows dim as they land, so people's own devices read. Beat 4: the tablet draws from 0.3 s; the row of devices is a loose, uncountable field. Beat 5: source line at 24 px, left, clear of the brand mark; the Scotland lines settle to full ink; the near-empty lead-in trimmed (the scene starts 2 s in). Beat 6: bars end at a true 3:1 (US 45%, Europe 15%, each labelled) and hold; one held map with the quote, then the closing line; the lights spread evenly and tagged \"illustrative\". Beat 7: the \"illustration\" tag at 28 px from the cards' first frame. Beat 8: 40 px more air above the block. 106.6 s: the voice sets the length, so the 92 s target needs word cuts, which were not made."
+  },
+  {
+   "version": "v0.3",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "From Dinis Cruz's note on v0.2 (30 Nov, via c.productions): the voice now lands the punchline, 'Open source means it's built once, and used everywhere.' Only that line re-voiced; pictures and other words as v0.2."
   }
  ],
  "rules": "Every number and claim cited on the page; IEA figures as reported. Never mocks people who build or work in data centres. No people, faces or logos. Dinis Cruz's words only as on-screen text with his name; the AI voice never speaks as him. One AI voice, labelled. About 92 s, at most 2 min. Nothing is published before Dinis Cruz signs the exact version; he records it.",
  "storyboard": "film1-treatment.md, sections 2 and 3",
  "format": "Horizontal, 1280 by 720.",
  "summary": "Data centres, film 1: the race for bigger data centres is the wrong conversation; explore with AI, turn what works into code, run it on what we have and share it. Drawn with WebGL in your browser, with a voice made by AI.",
- "status_note": "v0.2 for the Office's notes (design.c, the creative director, the story editor and the audience panel): their v0.1 notes applied, picture only, beat 4's \"tablet\" now \"device\". Still 106.6 s (the signed words set the length). Not approved; nothing published.",
+ "status_note": "v0.3 is with Dinis Cruz: his note on v0.2 applied, the share scene's last line now voiced as 'Open source means it's built once, and used everywhere.' (only that clip re-voiced; pictures and other words as v0.2). 107.6 s. Not approved; nothing published.",
  "links": [
   {
    "label": "The treatment",
