@@ -38,9 +38,10 @@ VOICE (made by AI)
                                             AI-daily viewer saw no way out)
 
 PICTURE
-    The field of 257 houses, mostly dimmed to outline; the ink monolith
-    at its foot (eight low blocks in two rows of four, one site outline,
-    one power line). (design.md, B1, headline corrected: a campus.)
+    The field of 257 houses, all lit; under it a large amber "≈"; under
+    that the campus (eight low blocks in two rows of four, one site
+    outline, its own glow and a short line from the grid edge, "1 GW").
+    A comparison, not a transfer (story editor's ruling, v2.2).
 
 SOURCES
     fact-check.md rows 1 to 6; the story editor's agreed line.
@@ -54,9 +55,9 @@ VOICE
     two and a half million homes. Scotland has just over two and a half million.
 
 PICTURE
-    Rewind to all 257 houses lit amber ("each house = 10,000 homes").
-    The monolith rises; its meter reads "1 GW". Glow flows from the
-    houses down the power line until 254 of 257 are outlines.
+    The 257 houses lit amber ("each house = 10,000 homes"). Beside them
+    the campus fills, as its own meter, up to the size of the whole
+    field: "campus ≈ all homes". Nothing flows from the houses to it.
     "1 GW" grows to 120 px as the hero number.
 
 ON SCREEN
@@ -238,6 +239,9 @@ BEAT 4                    BEAT 6                    BEAT 7
 2. Studio name on the end card: cleared (c.productions, 30 Nov). Build with (b) until Dinis answers; (a) is a single swap.
 3. Audience panel: frame 0 as a still in a grid, after design.c's 120 px and crop test.
 4. Beat 5: the film's code must be public on the day it is posted, with the link on the page.
+
+## 5b. v2.2 (30 Nov): the picture is a comparison
+- The story editor, on design.c's note: houses dimming while glow flows into the campus shows a transfer (the campus taking the homes' power); the claim is a comparison of equal size. All 257 houses stay lit; the campus has its own glow; an "≈" between them; legend "campus ≈ all homes". The dimming will not ship.
 
 ## 5. What changed from v1, and why
 - Cover headline: "One data-centre campus. Every home in Scotland." (7 words). The creative director: "One site." loses the subject; the story editor: it is a campus, not one data centre. This says what it is and stays true.
