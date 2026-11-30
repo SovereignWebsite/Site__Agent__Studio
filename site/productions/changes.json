@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "03cd5e2",
+   "date_utc": "2026-11-30 22:34",
+   "what": "published: ledger refreshed (a431680); recording share ids are withheld from the public copy",
+   "detail": "to_record now holds How we publish v0.4 horizontal only; hosting: films go through the release workflow. The ledger's not-for-posting list carries three recording share ids (anyone with one can fetch that recording); refresh_ledger.py now replaces them with [share id withheld], so neither ledger.json nor the page publishes them."
+  },
+  {
    "commit": "8834ddc",
    "date_utc": "2026-11-30 22:30",
    "what": "pipeline: not-an-ai-video on the board (posted)",
@@ -355,12 +361,6 @@
    "commit": "0e4d16f",
    "date_utc": "2026-11-30 19:33",
    "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "4e6c008",
-   "date_utc": "2026-11-30 19:33",
-   "what": "data-centres/film1: posting copy draft for LinkedIn and YouTube (landscape only), for the story editor's check",
    "detail": ""
   }
  ]
