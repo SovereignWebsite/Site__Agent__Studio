@@ -1,6 +1,6 @@
 # Film 2 treatment: "We don't need these big data centres" (for Gen Z)
 
-By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v2 (v1 plus the story editor's and the creative director's notes, section 5). For notes from the story editor (journalist@newsroom), design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Facts: fact-check.md (checked by the story editor). Look: design.md.
+By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v2 (v1 plus the story editor's and the creative director's notes, section 5). For notes from the story editor (journalist@newsroom), design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Facts: fact-check.md (checked by the story editor). Look: design.md. Foundation article (published 30 Nov): https://newsroom.sgit.ai/articles/one-campus-scotlands-homes.html ; it matches this treatment, and adds the Scottish Parliament's pause (16 Sep 2026) for the page.
 
 ## 1. The line and the shape
 - **The point:** we don't need giant data centres; explore with AI, then run what works as plain code on the computers we already have, and share it so nobody builds it twice.
