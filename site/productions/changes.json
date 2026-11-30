@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "2a82b7a",
+   "date_utc": "2026-11-30 20:31",
+   "what": "Newsreel ident B v-next: tagline 'AI and tech news from Portugal'",
+   "detail": "Dinis, 30 Nov: B is the ident, and the line sets the scope to AI and tech news,\nnot news of all Portugal. Used from newsreel No. 2 onwards. v1.2 rebuilt."
+  },
+  {
+   "commit": "dc8826b",
+   "date_utc": "2026-11-30 20:30",
+   "what": "pipeline: waiting list refreshed (newsreel portrait re-record, not-an-ai-video with instagram.c, data-centres film 1 hosting)",
+   "detail": "At c.productions's word of 30 Nov. Share ids left out: this file is public."
+  },
+  {
+   "commit": "899203e",
+   "date_utc": "2026-11-30 19:58",
+   "what": "data-centres restart note: sources page live; film 1 v0.3 cleared to post; film 2 v0.4 with Dinis",
+   "detail": ""
+  },
+  {
+   "commit": "85bc5cc",
+   "date_utc": "2026-11-30 19:51",
+   "what": "cell_page: draw the lead's lists (they were dropped); an unknown section key stops the build",
+   "detail": "My first build read only \"list\" and left the data-centres page without its two lists (12 items). It now draws lists (a <ul> each) and links (one <ul>) in the lead's order, and every item is counted against page.json (93 items, 27 lists, 27 headings). Unknown keys stop the build so nothing is dropped silently."
+  },
+  {
    "commit": "b764646",
    "date_utc": "2026-11-30 19:46",
    "what": "productions: /productions/data-centres/ built from the lead's page.json; shared pages rebuilt",
@@ -337,30 +361,6 @@
    "commit": "b10ada1",
    "date_utc": "2026-11-30 12:42",
    "what": "lab/dc1-map round 2: Dublin's blocks beside Dublin with the grid lines into them gated (the limit was in the Dublin area); map dimmed in the caption band",
-   "detail": ""
-  },
-  {
-   "commit": "441ff43",
-   "date_utc": "2026-11-30 12:42",
-   "what": "data-centres film 2 v0.3 on player 3: no captions on the closing line and the end card (their words are on screen), as design.c and the creative director asked",
-   "detail": ""
-  },
-  {
-   "commit": "42d621e",
-   "date_utc": "2026-11-30 12:40",
-   "what": "not-an-ai-video now.md: v0.5's files frozen (player 2 and every lab scene it plays)",
-   "detail": ""
-  },
-  {
-   "commit": "9cd22a3",
-   "date_utc": "2026-11-30 12:40",
-   "what": "data-centres restart note: film 1 scenes so far and the remaining briefs",
-   "detail": ""
-  },
-  {
-   "commit": "d7e80dd",
-   "date_utc": "2026-11-30 12:40",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
    "detail": ""
   }
  ]
