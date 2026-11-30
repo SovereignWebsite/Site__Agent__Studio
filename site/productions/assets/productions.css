@@ -96,3 +96,22 @@ textarea:disabled{opacity:.55;cursor:not-allowed}
 .pipeboard h3{font-size:.9rem;margin:0 0 .4rem}
 .pipeboard ul{list-style:none;padding:0;margin:0;font-size:.85rem}
 .waiting li{margin:.4rem 0}
+
+/* Dinis's four states (30 Nov 2026): a background, a text label and an icon each; colour is never the only cue */
+:root{--st-review-bg:#fff0c2;--st-review-fg:#5a3a00;--st-record-bg:#d9e8ff;--st-record-fg:#0a3574;--st-done-bg:#d6f3e1;--st-done-fg:#0b4a29;--st-retired-bg:#e6e6e6;--st-retired-fg:#444444}
+@media (prefers-color-scheme:dark){:root{--st-review-bg:#4a3600;--st-review-fg:#ffe08a;--st-record-bg:#123665;--st-record-fg:#c3dbff;--st-done-bg:#0f3b26;--st-done-fg:#aef0cb;--st-retired-bg:#2a2a2a;--st-retired-fg:#bdbdbd}}
+.st{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap;border:1px solid currentColor}
+.st-review{background:var(--st-review-bg);color:var(--st-review-fg)}.st-record{background:var(--st-record-bg);color:var(--st-record-fg)}
+.st-done{background:var(--st-done-bg);color:var(--st-done-fg)}.st-retired{background:var(--st-retired-bg);color:var(--st-retired-fg)}
+.legend{list-style:none;padding:0;margin:.6rem 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem}.legend li{display:flex;gap:.4rem;align-items:center}
+.card.st-card-review{border-left:8px solid var(--st-review-fg);background:var(--st-review-bg);color:var(--st-review-fg)}
+.card.st-card-record{border-left:8px solid var(--st-record-fg);background:var(--st-record-bg);color:var(--st-record-fg)}
+.card.st-card-done{border-left:8px solid var(--st-done-fg);background:var(--st-done-bg);color:var(--st-done-fg)}
+.card.st-card-retired{border-left:8px solid var(--st-retired-fg);background:var(--st-retired-bg);color:var(--st-retired-fg)}
+.card[class*=st-card-] a,.card[class*=st-card-] .meta,.card[class*=st-card-] .note{color:inherit}
+.card[class*=st-card-] .track li{color:inherit}
+.pipeboard li .st{margin-left:.3rem;font-size:.75rem}
+tr.row-review>th,tr.row-review>td{background:var(--st-review-bg);color:var(--st-review-fg)}tr.row-record>th,tr.row-record>td{background:var(--st-record-bg);color:var(--st-record-fg)}
+tr.row-done>th,tr.row-done>td{background:var(--st-done-bg);color:var(--st-done-fg)}tr.row-retired>th,tr.row-retired>td{background:var(--st-retired-bg);color:var(--st-retired-fg)}
+tr[class*=row-] a,tr[class*=row-] .meta,tr[class*=row-] .ok,tr[class*=row-] .wait,tr[class*=row-] .bad{color:inherit}
+.card .meta,.card .note,.card a{overflow-wrap:anywhere}   /* a long repository name must wrap inside its card on a phone */

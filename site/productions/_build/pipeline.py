@@ -1,6 +1,7 @@
 # The pipeline page: every film's stage from brief to posted, who makes it, what waits on Dinis Cruz, its versions and
 # its published links. Drawn from pipeline.json, productions.json and each production.json. Static, no script needed.
 import html, json, os
+from states import badge, legend
 
 def e(x): return html.escape(str(x), quote=True)
 
@@ -26,11 +27,12 @@ def build(ROOT, prods, page, write):
     for pid, f in P["films"].items():
         if pid not in by_id: continue
         prod, versions = by_id[pid]; ver = versions[-1][0]
-        cols[f["stage"]].append(f'<li><a href="#f-{e(pid.replace("/", "-"))}">{e(prod["title"])}</a></li>')
+        cols[f["stage"]].append(f'<li><a href="#f-{e(pid.replace("/", "-"))}">{e(prod["title"])}</a>{badge(f.get("dinis_state"), f.get("record_version"))}</li>')
         vlist = " ".join(f'<a href="../{e(pid)}/{e(v["version"])}/">{e(v["version"])}</a>' for v in prod["versions"])
         posts = "".join(f'<li><a href="{e(p["url"])}">{e(p["platform"])}, {e(p["cut"])}</a></li>' for p in f["posts"]) or "<li>Not posted yet, or links not on record yet.</li>"
         team = f'Lead: {e(f["lead"])}. Cell: {e(", ".join(f["cell"]) or "none")}. Borrowed: {e(", ".join(f["borrowed"]) or "none")}.'
-        cards += f"""<li class="card" id="f-{e(pid.replace("/", "-"))}"><h3><a href="../{e(pid)}/">{e(prod["title"])}</a></h3>
+        ds = f.get("dinis_state")
+        cards += f"""<li class="card{f' st-card-{ds}' if ds else ''}" id="f-{e(pid.replace("/", "-"))}"><h3><a href="../{e(pid)}/">{e(prod["title"])}</a> {badge(ds, f.get("record_version"))}</h3>
 {track(f["stage"])}
 <p><a href="../{e(pid)}/{e(ver)}/"><strong>Play and review {e(ver)}</strong></a> (sign in on that page to comment or sign)</p>
 <p class="meta">Versions: {vlist}</p>
@@ -40,11 +42,12 @@ def build(ROOT, prods, page, write):
 <h4>Published</h4><ul>{posts}</ul></li>"""
 
     board = "".join(f'<div class="col"><h3>{e(s["label"])} <span class="meta">({len(cols[s["id"]])})</span></h3><ul>{"".join(cols[s["id"]]) or "<li class=meta>none</li>"}</ul></div>' for s in stages)
-    up = "".join(f'<li class="card"><h3>{e(u["title"])}</h3>{track(u["stage"])}<p class="meta">Lead: {e(u["lead"])}. Borrowed: {e(", ".join(u["borrowed"]))}.</p><p><a href="../{e(u["brief"])}">The brief</a></p></li>' for u in P["upcoming"])
+    up = "".join(f'<li class="card{" st-card-" + u["dinis_state"] if u.get("dinis_state") else ""}"><h3>{e(u["title"])} {badge(u.get("dinis_state"))}</h3>{track(u["stage"])}<p class="meta">Lead: {e(u["lead"])}. Borrowed: {e(", ".join(u["borrowed"]))}.</p><p><a href="../{e(u["brief"])}">The brief</a></p></li>' for u in P["upcoming"])
 
     body = f"""<p class="meta"><a href="../">Productions</a> / Pipeline</p>
 <h1>The production pipeline</h1>
 <p class="lede">Every film, where it is between brief and posted, who is making it, and what is waiting for you. Updated {e(P["updated"])}.</p>
+{legend()}
 <h2 id="waiting">Waiting on Dinis</h2>
 <ol class="waiting">{wait}</ol>
 <h2>The board</h2>

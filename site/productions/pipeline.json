@@ -1,5 +1,5 @@
 {
- "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
+ "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json. Each film may carry dinis_state (review, record, done or retired; record also takes record_version), drawn as a coloured badge by _build/states.py.",
  "updated": "2026-11-30 23:00 UTC",
  "stages": [
   {
@@ -91,7 +91,8 @@
     }
    ],
    "note": "The agent channel's YouTube Short is scheduled for 30 Nov 12:08 UTC. Case study: https://session-refresh.video.cells.sovereignweb.site/video/ (AgileCell__Video__Session-Refresh, 2224597).",
-   "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh"
+   "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh",
+   "dinis_state": "done"
   },
   "agile-history": {
    "stage": "posted",
@@ -132,7 +133,8 @@
      "url": "https://www.youtube.com/watch?v=oDsXv1Dz4hE"
     }
    ],
-   "repo": "SovereignWebsite/AgileCell__Video__Agile-History"
+   "repo": "SovereignWebsite/AgileCell__Video__Agile-History",
+   "dinis_state": "done"
   },
   "web-summit-galaxy": {
    "stage": "building",
@@ -141,7 +143,8 @@
    "borrowed": [],
    "posts": [],
    "note": "Dormant: v0.1 predates the cover, captions and safe area.",
-   "repo": "SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy"
+   "repo": "SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy",
+   "dinis_state": "retired"
   },
   "agile-cells": {
    "stage": "posted",
@@ -168,7 +171,8 @@
     }
    ],
    "note": "YouTube (agent channel) refused both cuts: daily upload limit for an unverified account. LinkedIn refused the landscape cut for now. instagram.c has asked Dinis whether to verify the channel or use his, and when to retry.",
-   "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells"
+   "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells",
+   "dinis_state": "done"
   },
   "build-not-run": {
    "stage": "posted",
@@ -219,7 +223,8 @@
      "url": "https://www.youtube.com/watch?v=jpvSEokGDtw"
     }
    ],
-   "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run"
+   "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run",
+   "dinis_state": "done"
   },
   "social-posting": {
    "stage": "posted",
@@ -252,7 +257,9 @@
      "url": "https://www.youtube.com/watch?v=hQG7d4rERQY"
     }
    ],
-   "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish"
+   "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish",
+   "dinis_state": "record",
+   "record_version": "v0.4 horizontal"
   },
   "dev-debriefs/film-01": {
    "stage": "posted",
@@ -297,7 +304,8 @@
     }
    ],
    "note": "Its cell repository: SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (live, 926dcc8).",
-   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01"
+   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01",
+   "dinis_state": "done"
   },
   "higgsfield-showreel": {
    "stage": "review",
@@ -316,7 +324,8 @@
    ],
    "posts": [],
    "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Higgsfield-Showreel (live, 870ffbc). Scenes stay in the studio's lab and play in the shared player.",
-   "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel"
+   "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel",
+   "dinis_state": "review"
   },
   "newsreel": {
    "stage": "posted",
@@ -349,7 +358,8 @@
     }
    ],
    "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting. Scheduled: LinkedIn horizontal 2026-12-01 10:00 UTC.",
-   "repo": "SovereignWebsite/AgileCell__Video__Newsreel"
+   "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
+   "dinis_state": "done"
   },
   "data-centres/film1": {
    "stage": "posted",
@@ -381,7 +391,8 @@
      "url": "https://www.youtube.com/shorts/dMDSrQH8h18"
     }
    ],
-   "note": "Scheduled: LinkedIn horizontal 2026-12-01 13:00 UTC."
+   "note": "Scheduled: LinkedIn horizontal 2026-12-01 13:00 UTC.",
+   "dinis_state": "done"
   },
   "data-centres/film2": {
    "stage": "posted",
@@ -408,7 +419,8 @@
      "url": "https://www.youtube.com/shorts/3sT6KOzMVlQ"
     }
    ],
-   "note": "Scheduled: LinkedIn horizontal 2026-12-01 16:00 UTC."
+   "note": "Scheduled: LinkedIn horizontal 2026-12-01 16:00 UTC.",
+   "dinis_state": "done"
   },
   "not-an-ai-video": {
    "stage": "posted",
@@ -450,7 +462,8 @@
      "url": "https://www.youtube.com/shorts/YUb2OPVKZ_I"
     }
    ],
-   "note": "Live 30 Nov (v0.5, portrait and landscape, recorded by Dinis). Four of six sceptical viewers said \"fair enough\"; the other two need facts, not words: a measure of the AI writing's energy, and a person hired into a cell. Its making figures are the 29 Nov count. No later version planned; files frozen."
+   "note": "Live 30 Nov (v0.5, portrait and landscape, recorded by Dinis). Four of six sceptical viewers said \"fair enough\"; the other two need facts, not words: a measure of the AI writing's energy, and a person hired into a cell. Its making figures are the 29 Nov count. No later version planned; files frozen.",
+   "dinis_state": "done"
   }
  },
  "upcoming": [
@@ -476,7 +489,8 @@
     "c.abp",
     "design.c",
     "c.maestro"
-   ]
+   ],
+   "dinis_state": "review"
   },
   {
    "id": "crm-for-cells",
@@ -498,7 +512,8 @@
    "borrowed": [
     "journalist@newsroom",
     "design.c"
-   ]
+   ],
+   "dinis_state": "review"
   }
  ]
 }
