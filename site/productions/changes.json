@@ -4,6 +4,90 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "42d621e",
+   "date_utc": "2026-11-30 12:40",
+   "what": "not-an-ai-video now.md: v0.5's files frozen (player 2 and every lab scene it plays)",
+   "detail": ""
+  },
+  {
+   "commit": "9cd22a3",
+   "date_utc": "2026-11-30 12:40",
+   "what": "data-centres restart note: film 1 scenes so far and the remaining briefs",
+   "detail": ""
+  },
+  {
+   "commit": "d7e80dd",
+   "date_utc": "2026-11-30 12:40",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "f5a3ed9",
+   "date_utc": "2026-11-30 12:40",
+   "what": "lab/dc1-map: film 1 beat 5 (first build), real Natural Earth coastlines, Scotland's pause and Dublin's limits in the story editor's words, Dinis Cruz's quote",
+   "detail": ""
+  },
+  {
+   "commit": "fc30a9a",
+   "date_utc": "2026-11-30 12:40",
+   "what": "player3.js: scene opt-in captions false; player2.js is frozen",
+   "detail": "At c.productions's word (Dinis has approved player-2 versions by recording them). player3.js is player2.js plus sc.captions === false; build.py picks the file with player_file(P) (player 2 or 3). player2.js is byte-identical (no existing digest moves: no manifest changed). Decision recorded in agent/decisions.md."
+  },
+  {
+   "commit": "0ab0a74",
+   "date_utc": "2026-11-30 12:39",
+   "what": "lab/dc1-loops: film 1 beat 2, one explored loop copied until it fills the frame, an unnumbered total meter, Dinis Cruz's quote",
+   "detail": ""
+  },
+  {
+   "commit": "3d14599",
+   "date_utc": "2026-11-30 12:37",
+   "what": "lab/dc1-demand: film 1 beat 1, all data centres grow by area from 415 to 945 TWh (IEA, as reported; ratio asserted in code)",
+   "detail": ""
+  },
+  {
+   "commit": "124df24",
+   "date_utc": "2026-11-30 12:37",
+   "what": "data-centres restart note: the story editor's sources for beat 3",
+   "detail": ""
+  },
+  {
+   "commit": "66376a8",
+   "date_utc": "2026-11-30 12:36",
+   "what": "data-centres restart note: film 2 v0.3 reviews and what v0.4 needs",
+   "detail": ""
+  },
+  {
+   "commit": "ec3b4d8",
+   "date_utc": "2026-11-30 12:36",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "5522547",
+   "date_utc": "2026-11-30 12:36",
+   "what": "data-centres film 2 v0.3: beat 5's screen-reader text matches the picture (story editor); known issue noted on the version (doubled captions until player 3)",
+   "detail": ""
+  },
+  {
+   "commit": "111c1a4",
+   "date_utc": "2026-11-30 12:36",
+   "what": "creative-director: data-centres film 2 v0.3, caption still on frame 0 (player2 draws before lead)",
+   "detail": ""
+  },
+  {
+   "commit": "3f52d1c",
+   "date_utc": "2026-11-30 12:35",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "3d2b7c7",
+   "date_utc": "2026-11-30 12:35",
+   "what": "data-centres film 2 v0.3 (review, not published): the Office's v0.2 notes (no caption on the cover, no top strip, navy studio mark at the corner, end split for a caption switch), beat 5's truth fix; pages by build.py",
+   "detail": ""
+  },
+  {
    "commit": "3906fd2",
    "date_utc": "2026-11-30 12:35",
    "what": "decisions: freeze player2.js; new player changes go to player3.js",
@@ -19,6 +103,12 @@
    "commit": "3468b88",
    "date_utc": "2026-11-30 12:34",
    "what": "lab: data-centres beats for dc-town and dc-end corrected by the lead; shared pages rebuilt",
+   "detail": ""
+  },
+  {
+   "commit": "5655d21",
+   "date_utc": "2026-11-30 12:33",
+   "what": "lab/dc-town round 4 (story editor's truth fix): the town's lights are on from the start; each copy of the card lands as a small device screen in a window, so sharing code never reads as powering the town",
    "detail": ""
   },
   {
@@ -271,96 +361,6 @@
    "commit": "e796016",
    "date_utc": "2026-11-30 11:49",
    "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "82411cd",
-   "date_utc": "2026-11-30 11:49",
-   "what": "lab/newsreel-ident-c v0.3: the portrait accent under .news; the inner tiles snap to the card instead of fading",
-   "detail": ""
-  },
-  {
-   "commit": "39a5c14",
-   "date_utc": "2026-11-30 11:48",
-   "what": "data-centres: audience panel's film 1 cover test filed; cover round 6 plan recorded in the treatment",
-   "detail": ""
-  },
-  {
-   "commit": "6ad7539",
-   "date_utc": "2026-11-30 11:47",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "a69d3c0",
-   "date_utc": "2026-11-30 11:47",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "55a24fb",
-   "date_utc": "2026-11-30 11:47",
-   "what": "lab/newsreel-ident-c v0.2: the creative director's and design.c's notes (one diagonal wave from Lisbon, no flicker, a whole teal wall from frame 0, a quiet end card)",
-   "detail": ""
-  },
-  {
-   "commit": "f03d6dd",
-   "date_utc": "2026-11-30 11:47",
-   "what": "audience-panel: cover test of data-centres film 1: one change, audience 3 of 4, fixed panel 1 of 6",
-   "detail": ""
-  },
-  {
-   "commit": "8998496",
-   "date_utc": "2026-11-30 11:46",
-   "what": "creative-director: data-centres film 1 frame 0, the scale contrast",
-   "detail": ""
-  },
-  {
-   "commit": "5aa598c",
-   "date_utc": "2026-11-30 11:46",
-   "what": "lab: the three newsreel ident scenes in lab/scenes.json",
-   "detail": "At c.newsreel's request; the scene files were already on dev (9deac56)."
-  },
-  {
-   "commit": "c76584f",
-   "date_utc": "2026-11-30 11:45",
-   "what": "lab/dc-cover-wide: film 1 frame 0 (\"The answer isn't a bigger data centre.\", monolith against one lit tablet, crop-safe); review stills",
-   "detail": ""
-  },
-  {
-   "commit": "698e7d0",
-   "date_utc": "2026-11-30 11:43",
-   "what": "creative-director: note on the PrompTugal.news idents (pick C)",
-   "detail": ""
-  },
-  {
-   "commit": "9deac56",
-   "date_utc": "2026-11-30 11:41",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "d251505",
-   "date_utc": "2026-11-30 11:41",
-   "what": "newsreel v1.2: the three idents with their music made by code, for Dinis to choose",
-   "detail": ""
-  },
-  {
-   "commit": "7e6f18e",
-   "date_utc": "2026-11-30 11:39",
-   "what": "lab/newsreel-ident-a, -b, -c: three 3 s PrompTugal.news openers (map, signal, tiles)",
-   "detail": ""
-  },
-  {
-   "commit": "68c5db5",
-   "date_utc": "2026-11-30 11:38",
-   "what": "lab/newsreel-ident-*: work in progress (branch only)",
-   "detail": ""
-  },
-  {
-   "commit": "8135baf",
-   "date_utc": "2026-11-30 11:33",
-   "what": "lab/newsreel-ident-a, -b: work in progress (scene-smith still building; branch only)",
    "detail": ""
   }
  ]

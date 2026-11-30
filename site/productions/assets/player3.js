@@ -1,5 +1,6 @@
 // The productions player, third edition (player3.js): player2.js (FROZEN on 30 Nov 2026, a version Dinis Cruz has approved uses it) plus one opt-in: a scene with "captions": false
-// draws no in-frame captions (for a scene whose words are already on screen, such as an end card). Default unchanged. Opt in with "player": 3 for new versions only.
+// draws no in-frame captions (for a scene whose words are already on screen, such as an end card). Default unchanged. Also: no in-frame caption is drawn
+// while the scene is before its lead (so frame 0, the cover, is clean). Opt in with "player": 3 for new versions only.
 // (From here:) The productions player, second edition (player2.js) for new films only; assets/player.js is untouched so signed films keep their digests.
 // Changes from player.js: design.c's notes 1, 2, 9, 10 (spoken word in full ink and bolder, words to come at ink 75%; closing label at least 24 px at 720 wide;
 // the picture full bleed under safe_area; "ground": "paper" and "shade": false for films on paper; a navy 80% box behind captions) and the studio line "Sovereign Web Studio · Productions" (off by default, at the creative director's word, 29 Nov: set studio_line true to show it).
@@ -136,7 +137,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
   // words on screen as they are spoken (captions_in_frame), so the film works without sound: the sentence being
   // said, the word being said in the accent colour, the words still to come dimmed. Timing is shared out by length
   // over the scene's spoken span, the same way as the transcript's cues below the player.
-  if (P.captions_in_frame && sc.narration && !still && sc.captions !== false && !(P.safe_area && sc.kind === 'credits')) { // credits are their own words
+  if (P.captions_in_frame && sc.narration && !still && sc.captions !== false && tl >= (sc.lead ?? 0.25) && !(P.safe_area && sc.kind === 'credits')) { // no caption before the scene's lead, so frame 0 (the cover) carries none // credits are their own words
     const lead = sc.lead ?? 0.25, span = Math.max(0.5, d - lead - (sc.tail ?? 0.5)), pr = clamp((tl - lead) / span);
     const sents = (sc.narration.match(/[^.!?]+[.!?]+["\u201d]?|[^.!?]+$/g) || [sc.narration]).map((x) => x.trim()), total = sents.reduce((n, x) => n + x.length, 0) || 1;
     let at = pr * total, k = 0; while (k < sents.length - 1 && at > sents[k].length) { at -= sents[k].length; k++; }
