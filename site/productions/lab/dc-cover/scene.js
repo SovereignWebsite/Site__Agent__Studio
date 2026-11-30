@@ -49,10 +49,10 @@ const FIELD_H = ((ROWS - 1) * PY + 27) * FS;           // about 189
 const FIELD_W = (HALF * PX + 13) * FS;                 // half the field's width, about 317
 const BRACKET = FIELD_H + 5;                           // a thin bracket under the field
 const APPROX = FIELD_H + 31;                           // the centre of the "≈"
-const CB = { x0: -112, x1: 112, y0: FIELD_H + 65, bw: 56, bh: 36, roof: 8 }; CB.y1 = CB.y0 + 2 * CB.bh;
+const CB = { x0: -100, x1: 100, y0: FIELD_H + 65, bw: 50, bh: 36, roof: 8 }; CB.y1 = CB.y0 + 2 * CB.bh;
 const SITE = { x0: CB.x0 - 12, x1: CB.x1 + 12, y0: CB.y0 - 12, y1: CB.y1 + 12 };
-const POOL = CB.y1 + 15;                               // the campus's own glow: a pool as wide as the field, at its foot
-const FEED = { x: 0, y0: CB.y1, y1: SITE.y1 + 16 };    // the campus's own supply, up from the grid below
+const POOL = CB.y1 + 19;                               // the campus's own glow: a pool as wide as the field, at its foot
+const FEED = { x: 0, y0: CB.y1, y1: SITE.y1 + 22 };    // the campus's own supply, up from the grid below
 
 // ---- Colours and type ----
 const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', SLATE = '#33496a';
@@ -120,11 +120,10 @@ void main() {
   col += uAmber * 0.07 * exp(-max(px(dfield), 0.0) / 40.0);
   // the campus's own glow, as wide as the field: a soft pool at its foot, so two equal amounts sit one above the other
   float poolX = 1.0 - smoothstep(${f(FIELD_W - 18)}, ${f(FIELD_W + 4)}, abs(p.x));
-  float poolY = exp(-pow((p.y - ${f(POOL)}) / 7.0, 2.0)) + 0.3 * exp(-abs(p.y - ${f(POOL)}) / 16.0);
-  col += uAmber * poolX * poolY * (0.30 + 0.12 * uBeat);
-  float band = smoothstep(${f(SITE.y0 - 10)}, ${f(SITE.y0 + 14)}, p.y) * (1.0 - smoothstep(${f(POOL - 4)}, ${f(POOL + 2)}, p.y));
-  col += uAmber * poolX * band * (0.10 + 0.04 * uBeat);   // a warm strip the field's width, holding the campus
-  col = mix(col, uAmber, poolX * 0.55 * line(px(p.y - ${f(POOL)}), 2.0 * uS + 0.5));
+  float sy = abs(p.y - ${f(POOL)}), sEdge = 1.0 - smoothstep(5.0, 7.0, sy);                    // 12 units tall
+  float halo = exp(-max(sy - 6.0, 0.0) / 10.0) * 0.30 + exp(-max(sy - 6.0, 0.0) / 28.0) * 0.07;
+  col += uAmber * poolX * halo * (1.0 + 0.4 * uBeat);
+  col = mix(col, uAmber * (0.78 + 0.12 * uBeat), poolX * sEdge * 0.9);
 
   // the campus: its own glow (pulsing gently), slate blocks warmed, lit windows, ink outlines, a lit seam
   float dc = sdBox(p, CB), glowK = 1.0 + 0.45 * uBeat;
@@ -159,11 +158,11 @@ void main() {
       vec2 lp = q - vec2(c * PX, r * PY);
       float dpx = pxF(sdHouse(lp)), inside = clamp(0.5 - dpx, 0.0, 1.0);
       float fl = 1.0 - uAmp * 0.10 * (0.5 + 0.5 * sin(uT * (2.0 + 3.0 * cell.g) + cell.g * 40.0));
-      col = mix(col, mix(uAmber * 0.36, uAmber * 0.52, smoothstep(27.0, 10.0, lp.y)), inside);
-      float win = max(step(sdBox(lp, vec4(-8.5, 14.0, -3.0, 19.5)), 0.0), step(sdBox(lp, vec4(3.0, 14.0, 8.5, 19.5)), 0.0));
-      win = max(win, step(sdBox(lp, vec4(-2.0, 21.0, 2.0, 27.0)), 0.0) * 0.55);
-      col = mix(col, vec3(1.0, 0.9, 0.62) * fl, win * inside * 0.9);
-      col = mix(col, uAmber * 0.9, line(dpx, 1.4));
+      col = mix(col, uAmber * 0.10 + col * 0.9, inside);                                   // the faintest warmth inside
+      float win = clamp(0.5 - pxF(sdBox(lp, vec4(-4.5, 13.5, 4.5, 22.0))), 0.0, 1.0);        // one lit window
+      col = mix(col, vec3(1.0, 0.88, 0.55) * fl, win);
+      col += uAmber * 0.10 * fl * exp(-pxF(max(sdBox(lp, vec4(-4.5, 13.5, 4.5, 22.0)), 0.0)) / 3.0) * inside;
+      col = mix(col, uAmber * 0.95, line(dpx + 0.0, 2.0));                                  // a 2 px amber outline
     }
   }
   gl_FragColor = vec4(col, 1.0);
@@ -207,14 +206,14 @@ void main() {
     // the "≈": all these homes ≈ this one campus
     g.font = `700 ${L.approx}px ${FONT}`; g.fillStyle = AMBER; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('≈', X(0), Y(APPROX));
     // the meter on the campus face: a dark plate across the lower row, "1 GW", a gauge with its needle at the stop (flat out)
-    const mw = 106 * P.s, mh = 25 * P.s, mx = X(0) - mw / 2, my = Y(CB.y0 + CB.bh + CB.roof + 1.5);
+    const mw = 98 * P.s, mh = 25 * P.s, mx = X(0) - mw / 2, my = Y(CB.y0 + CB.bh + CB.roof + 1.5);
     g.fillStyle = NAVY0; g.strokeStyle = INK; g.lineWidth = Math.max(1, 1.5 * P.s); g.beginPath(); g.roundRect(mx, my, mw, mh, 4 * P.s); g.fill(); g.stroke();
     const gx = mx + 17 * P.s, gy = my + 19 * P.s, gr = 10 * P.s;
     g.beginPath(); g.arc(gx, gy, gr, Math.PI, 2 * Math.PI); g.strokeStyle = 'rgba(244,241,232,0.8)'; g.lineWidth = Math.max(1, 1.5 * P.s); g.stroke();
     g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + gr * 0.95 * Math.cos(-0.12), gy - gr * 0.95 * Math.sin(0.12)); g.strokeStyle = AMBER; g.lineWidth = Math.max(1.5, 2.5 * P.s); g.stroke();
     g.font = `700 ${Math.round(22 * P.s)}px ${FONT}`; g.fillStyle = AMBER; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('1 GW', mx + 33 * P.s, my + 20.5 * P.s);
     hudMat.uniforms.uMeter.value.set(mx, my, mx + mw, my + mh);
-    // legends, two short lines each side of the campus: "each [house] = 10,000 homes" and "campus ≈ all homes"
+    // legends, two short lines each side of the campus: "each [house] = 10,000 homes" and "campus, flat out ≈ all homes"
     const lg = L.legend, sz = lg.size, hs = sz * 0.78 / 27, iw = 26 * hs, sp = sz * 0.28;
     g.font = `400 ${sz}px ${FONT}`; g.textAlign = 'left';
     const runW = (runs) => runs.reduce((a, r) => a + (typeof r === 'string' ? g.measureText(r).width : iw + 2 * sp), 0);
@@ -222,13 +221,17 @@ void main() {
       let cx = right ? x - runW(items) : x;
       for (const r of items) {
         if (typeof r === 'string') { g.fillStyle = INK; g.fillText(r, cx, base); cx += g.measureText(r).width; continue; }
-        house(cx + sp + iw / 2, base - 27 * hs, hs); g.fillStyle = 'rgba(255,200,87,0.5)'; g.fill(); g.strokeStyle = AMBER; g.lineWidth = Math.max(1.5, sz / 16); g.stroke();
+        const ix = cx + sp + iw / 2, iy = base - 27 * hs; house(ix, iy, hs); g.strokeStyle = AMBER; g.lineWidth = 2; g.stroke();
+        g.fillStyle = '#ffe08c'; g.fillRect(ix - 4.5 * hs, iy + 13.5 * hs, 9 * hs, 8.5 * hs);   // the same one lit window
         cx += iw + 2 * sp;
       }
     };
     const cy = Y((SITE.y0 + SITE.y1) / 2), b1 = cy - 0.12 * sz, b2 = b1 + 1.25 * sz;
     runs(['each', {}, '='], X(SITE.x0) - lg.gap, b1, true); runs(['10,000 homes'], X(SITE.x0) - lg.gap, b2, true);
-    runs(['campus ≈'], X(SITE.x1) + lg.gap, b1, false); runs(['all homes'], X(SITE.x1) + lg.gap, b2, false);
+    // the hedge goes with the claim: "campus, flat out ≈ all homes"; tightened a touch if it would reach the edge, never shrunk
+    const rx = X(SITE.x1) + lg.gap, rMax = (h >= w ? w : 928) - rx - (h >= w ? 18 : 0), rw = g.measureText('campus, flat out').width;
+    if (rw > rMax) g.letterSpacing = `${-Math.min(0.8, (rw - rMax) / 16).toFixed(2)}px`;
+    runs(['campus, flat out'], rx, b1, false); runs(['\u2248 all homes'], rx, b2, false); g.letterSpacing = '0px';
     // qualifier, one line; tightened a touch if needed, never shrunk
     const Q = L.qual; g.textAlign = 'center'; g.font = `600 ${Q.size}px ${FONT}`; g.fillStyle = INK; g.letterSpacing = '0px';
     const qw = g.measureText(QUAL).width; if (qw > Q.maxW) g.letterSpacing = `${-Math.min(0.6, (qw - Q.maxW) / QUAL.length).toFixed(2)}px`;

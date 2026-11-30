@@ -33,3 +33,8 @@ c.productions session_01Kw9UwDmA5VC49aq6xN4abh; claims and blocks to conductor.c
 ## Update, 30 Nov 2026 about 11:00 UTC
 - Dinis said "Yes, create the data centres cell repo" (in c.productions's session). conductor.c passes it to factory.c. Keep working in the studio until conductor.c says how to move; then hand over by this note to the cell session.
 - Film 2 cover: round 7 in progress (a comparison: all 257 houses lit, campus with its own field-wide glow, "≈" between; bounds y 300 to 905; legends 30 to 32 px). Panel re-run on v6 passed all checks (reviews/film2-cover-panel-v6.md). Still no answer from Dinis on the article or the closing line; build with (b).
+
+## Update, 30 Nov 2026 about 11:08 UTC
+- Film 2 frame 0 v8 committed (lab/dc-cover, stills in board/): a comparison, all 257 homes lit, "≈", campus with its own glow, legend "campus, flat out / ≈ all homes". v7 passed design.c, the creative director and the audience panel (six checks); v8 is their polish. Told c.productions it is ready for Dinis to see.
+- Dinis said yes to the journalist writing articles: film 1 is article-first (wait for its link); film 2 folds in its article. Dinis's new words in dinis-words.md; closing line now (a), (b) or (c), recommended (c); build with (b).
+- Next for film 2 once the article lands: register dc-cover via the studio manager, storyboard scenes for beats 1 to 7 (dc-* lab scenes), voice with _build/voice.py.
