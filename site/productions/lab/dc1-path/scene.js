@@ -352,6 +352,10 @@ void main() {
 
     // ---- type fixed to the frame ----
     g.setTransform(sc0, 0, 0, sc0, 0, 0);
+    // during the close look, dim what sits behind the label and the title line to about 40% (design.c, v0.2), so no shape crosses the words
+    if (z > 0) { const yb = L.line.base + (L.line.lead || 0) + 22, gr = g.createLinearGradient(0, 0, 0, yb + 30);
+      gr.addColorStop(0, rgba(NAVY0, 0.6 * z)); gr.addColorStop(yb / (yb + 30), rgba(NAVY0, 0.6 * z)); gr.addColorStop(1, rgba(NAVY0, 0));
+      g.fillStyle = gr; g.fillRect(0, 0, L.W, yb + 30); }
     { const [lx, ly, ls] = L.label; g.font = `400 ${ls}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top';
       g.save(); g.shadowColor = rgba(NAVY0, 0.9); g.shadowBlur = 10; g.fillStyle = rgba(INK, 0.7); g.fillText(LABEL, lx, ly); g.restore(); }
     drawLine(t, L);
