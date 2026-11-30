@@ -1,6 +1,6 @@
 # Film 1 treatment: "Data centres are the wrong conversation"
 
-By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1.1 (v1 plus the story editor's notes, section 5). Article first: built from Dinis Cruz's article, https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html (newsroom v0.14.223, written by journalist@newsroom in his voice from his dictated words). For notes from the story editor, design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Nothing is built yet. Look: design.md (film 1 parts).
+By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v1.3 (v1.1: the story editor's notes, section 5; v1.2: the creative director's, section 6; v1.3: section 8). Article first: built from Dinis Cruz's article, https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html (newsroom v0.14.223, written by journalist@newsroom in his voice from his dictated words). For notes from the story editor, design.c, the creative director, the audience panel, c.productions, and Dinis Cruz, who decides. Built as film1/v0.1 (30 Nov 2026). Look: design.md (film 1 parts).
 
 ## 1. The line and the shape
 - **The point:** big data centres are a sign of the wrong question; use AI to explore, turn what works into plain code, run it on the compute we already have, and share it as open source.
