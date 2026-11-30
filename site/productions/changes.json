@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "8a274db",
+   "date_utc": "2026-11-30 22:19",
+   "what": "published: ledger refreshed (fba9a1c: eight films added, three LinkedIn posts booked for 1 Dec)",
+   "detail": "Note: the eight new posts have film and version null and the landscape ones say cut vertical, so the page shows them under Other posts until the ledger names them; asked of instagram.c."
+  },
+  {
+   "commit": "afb6e48",
+   "date_utc": "2026-11-30 22:15",
+   "what": "data-centres restart note: Instagram first comment not possible on published reels",
+   "detail": ""
+  },
+  {
+   "commit": "195f2b7",
+   "date_utc": "2026-11-30 22:14",
+   "what": "decisions: film hosting via instagram.c's release workflow (Dinis's word in its session)",
+   "detail": ""
+  },
+  {
    "commit": "9d48522",
    "date_utc": "2026-11-30 22:14",
    "what": "not-an-ai-video: live on Instagram, YouTube and LinkedIn (links in chronicle.md)",
@@ -344,24 +362,6 @@
    "date_utc": "2026-11-30 19:28",
    "what": "decisions: recorded versions never change (new scene ids); LinkedIn gets landscape only",
    "detail": ""
-  },
-  {
-   "commit": "96a9301",
-   "date_utc": "2026-11-30 19:28",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "5479e5c",
-   "date_utc": "2026-11-30 19:28",
-   "what": "data-centres restart note: Dinis asks for film 2 in landscape for LinkedIn (landscape only there)",
-   "detail": ""
-  },
-  {
-   "commit": "392db9a",
-   "date_utc": "2026-11-30 19:27",
-   "what": "productions.css: keep the player's 16:9 shape on short landscape screens (no sideways stretch)",
-   "detail": "The landscape canvas had width:100% with max-height:82vh, so on a short screen (a phone on its side) it was squeezed in height only. Now width:auto with max-width:100%, as the portrait rule already does. Checked in Chromium at 844x390, 1280x800 and 390x844: 1.778 each. No manifest digest includes this file. At Dinis's word in c.productions's session, 30 Nov 2026."
   }
  ]
 }

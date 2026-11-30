@@ -940,9 +940,9 @@
   },
   {
    "id": "2026-11-30__dc-film1-landscape",
-   "film": null,
-   "cut": "vertical",
-   "version": null,
+   "film": "data-centres/film1",
+   "cut": "horizontal",
+   "version": "v0.3",
    "kind": "reel",
    "title": "The answer isn't a bigger data centre",
    "sha256": [
@@ -969,9 +969,9 @@
   },
   {
    "id": "2026-11-30__dc-film1-vertical",
-   "film": null,
+   "film": "data-centres/film1",
    "cut": "vertical",
-   "version": null,
+   "version": "v0.4",
    "kind": "reel",
    "title": "The answer isn't a bigger data centre",
    "sha256": [
@@ -998,9 +998,9 @@
   },
   {
    "id": "2026-11-30__dc-film2-landscape",
-   "film": null,
-   "cut": "vertical",
-   "version": null,
+   "film": "data-centres/film2",
+   "cut": "horizontal",
+   "version": "v0.6",
    "kind": "reel",
    "title": "",
    "sha256": [
@@ -1020,9 +1020,9 @@
   },
   {
    "id": "2026-11-30__dc-film2-vertical",
-   "film": null,
+   "film": "data-centres/film2",
    "cut": "vertical",
-   "version": null,
+   "version": "v0.5",
    "kind": "reel",
    "title": "One campus could use Scotland's household electricity",
    "sha256": [
@@ -1085,9 +1085,9 @@
   },
   {
    "id": "2026-11-30__newsreel-no1-landscape",
-   "film": null,
-   "cut": "vertical",
-   "version": null,
+   "film": "newsreel",
+   "cut": "horizontal",
+   "version": "v1.1",
    "kind": "reel",
    "title": "PrompTugal.news newsreel, No. 1: AI and tech news from Portugal.",
    "sha256": [
@@ -1114,9 +1114,9 @@
   },
   {
    "id": "2026-11-30__newsreel-no1-vertical",
-   "film": null,
+   "film": "newsreel",
    "cut": "vertical",
-   "version": null,
+   "version": "v1.0",
    "kind": "reel",
    "title": "PrompTugal.news newsreel, No. 1: AI and tech news from Portugal.",
    "sha256": [
@@ -1143,9 +1143,9 @@
   },
   {
    "id": "2026-11-30__not-an-ai-landscape",
-   "film": null,
-   "cut": "vertical",
-   "version": null,
+   "film": "not-an-ai-video",
+   "cut": "horizontal",
+   "version": "v0.5",
    "kind": "reel",
    "title": "Not one frame is an AI image",
    "sha256": [
@@ -1172,9 +1172,9 @@
   },
   {
    "id": "2026-11-30__not-an-ai-vertical",
-   "film": null,
+   "film": "not-an-ai-video",
    "cut": "vertical",
-   "version": null,
+   "version": "v0.5",
    "kind": "reel",
    "title": "Not one frame is an AI image",
    "sha256": [

@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-30 20:55 UTC",
+ "updated": "2026-11-30 22:35 UTC",
  "stages": [
   {
    "id": "brief",
@@ -32,16 +32,6 @@
   }
  ],
  "waiting_on_dinis": [
-  {
-   "film": "newsreel",
-   "ask": "Record newsreel No. 1 v1.0 portrait again: the first portrait recording had the old cover. v1.1 landscape is recorded. EU AI gigafactories, investment, AI costs, COCUS in Gaia, IPMA weather; no London, no personal section.",
-   "link": "newsreel/v1.0/"
-  },
-  {
-   "film": "data-centres/film1",
-   "ask": "Hosting choice for data-centres film 1 v0.3 landscape (recorded; waits on this): merge the release workflow, or allow a one-off exception. The film 1 portrait cut (v0.4) and film 2 v0.5 (portrait and landscape) are being built.",
-   "link": "data-centres/film1/v0.3/"
-  },
   {
    "film": "higgsfield-showreel",
    "ask": "Watch v0.4 (new cover, voiced, 2 min 16 s, vertical). Decide whether the two internal infographic tests (SR-02, SR-16) may be shown.",
@@ -329,7 +319,7 @@
    "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel"
   },
   "newsreel": {
-   "stage": "review",
+   "stage": "posted",
    "lead": "c.newsreel",
    "cell": [
     "scene-smiths",
@@ -341,12 +331,28 @@
     "design.c",
     "c.maestro"
    ],
-   "posts": [],
-   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting.",
+   "posts": [
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=bmbcb2HEB2k"
+    },
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgYa6btMnmP/"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/q4Z2W72iST0"
+    }
+   ],
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting. Scheduled: LinkedIn horizontal 2026-12-01 10:00 UTC.",
    "repo": "SovereignWebsite/AgileCell__Video__Newsreel"
   },
   "data-centres/film1": {
-   "stage": "review",
+   "stage": "posted",
    "lead": "c.productions-datacentres",
    "cell": [
     "c.productions-datacentres",
@@ -358,11 +364,27 @@
     "creative director",
     "audience panel"
    ],
-   "posts": [],
-   "note": "v0.3 landscape recorded, waiting on the hosting choice; the portrait cut v0.4 is being built. Its cell repository is not made yet (AgileCell__Video__Data-Centres asked of factory.c, 30 Nov)."
+   "posts": [
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=1BgVQ_AOXo8"
+    },
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgYbbLHB0gR/"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/dMDSrQH8h18"
+    }
+   ],
+   "note": "Scheduled: LinkedIn horizontal 2026-12-01 13:00 UTC."
   },
   "data-centres/film2": {
-   "stage": "review",
+   "stage": "posted",
    "lead": "c.productions-datacentres",
    "cell": [
     "c.productions-datacentres",
@@ -374,8 +396,19 @@
     "creative director",
     "audience panel"
    ],
-   "posts": [],
-   "note": "v0.5 portrait and v0.6 landscape are being built. Its cell repository is not made yet (AgileCell__Video__Data-Centres asked of factory.c, 30 Nov)."
+   "posts": [
+    {
+     "platform": "Instagram",
+     "cut": "vertical",
+     "url": "https://www.instagram.com/reel/DgYbmB0JVAn/"
+    },
+    {
+     "platform": "YouTube (Dinis)",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/3sT6KOzMVlQ"
+    }
+   ],
+   "note": "Scheduled: LinkedIn horizontal 2026-12-01 16:00 UTC."
   }
  },
  "upcoming": [
