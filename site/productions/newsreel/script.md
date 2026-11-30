@@ -1,4 +1,4 @@
-# PrompTugal.news: the latest: script, v1.0
+# PrompTugal.news: the latest: script, v1.1
 
 1. **desk-0** (3 s): 
 2. **desk-1** (3 s): Portugal's bid for an EU AI gigafactory.

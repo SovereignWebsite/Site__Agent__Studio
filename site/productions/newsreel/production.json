@@ -46,14 +46,22 @@
    "version": "v1.0",
    "date": "2026-11-30",
    "status": "review",
-   "notes": "Newsreel No. 1, the first public edition, at Dinis Cruz's word of 30 Nov: this week's PrompTugal.news stories (the AI gigafactory call, 29 Nov; tech investment, cost holding firms back from AI, and COCUS's hubs in Gaia, 26 Nov) and the weather from IPMA (read 30 Nov 07:08 and 07:10 UTC); no London; no personal section. Portrait, 720 by 1280, player 2, each line timed to its picture; 90.9 s. Waiting for the audience panel and the creative director; not yet posting-ready."
+   "notes": "Newsreel No. 1, the first public edition, at Dinis Cruz's word of 30 Nov: this week's PrompTugal.news stories (the AI gigafactory call, 29 Nov; tech investment, cost holding firms back from AI, and COCUS's hubs in Gaia, 26 Nov) and the weather from IPMA (read 30 Nov 07:08 and 07:10 UTC); no London; no personal section. Portrait, 720 by 1280, player 2, each line timed to its picture; 90.9 s. Waiting for the audience panel and the creative director; not yet posting-ready. Cover, after the audience panel (round 1: 2 of 6; round 2: 3 of 6, all six checks pass), the creative director (pass) and the journalist (wording): 'Up to 7 AI gigafactories. / Will Portugal get one?', the question on an amber bar, the AI label inside the crop. The stakes chip reads 'Portugal: part of an Iberian bid' (the article never names Spain). Posting-ready: no personal section; the creative director has passed the cover.",
+   "posting_ready": true
+  },
+  {
+   "version": "v1.1",
+   "date": "2026-11-30",
+   "status": "review",
+   "posting_ready": true,
+   "notes": "The landscape cut of No. 1 (1280 by 720): the same scenes, voice and timing as v1.0, player 2. Posting-ready, like v1.0."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
  "storyboard": "https://newsreel.video.cells.sovereignweb.site/storyboards/",
  "format": "Landscape 1280 by 720 (v0.1 to v0.4) and portrait 720 by 1280 (v0.5, the portrait cut of v0.4).",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v1.0: newsreel No. 1, the first public edition (portrait). No personal section. Waiting for the cover checks (audience panel, creative director) before it is marked posting-ready; then Dinis Cruz records it. Not approved; nothing published.",
+ "status_note": "No. 1 is posting-ready: v1.0 (portrait) and v1.1 (landscape), the first public edition (this week's stories and the weather from IPMA; no London, no personal section), waiting for Dinis Cruz to watch and record. v0.1 to v0.5 are for Dinis only, not for posting (they contain a personal section).",
  "links": [
   {
    "label": "The cell's site",

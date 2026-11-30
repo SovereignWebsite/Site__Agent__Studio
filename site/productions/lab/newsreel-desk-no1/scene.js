@@ -123,7 +123,7 @@ const H2 = "Portugal's tech investment is set to enter Europe's top ten";
 const H3 = 'Cost holds back Portuguese firms from AI more than EU peers';
 const TICK_OPEN = [['29 Nov', H1], ['26 Nov', H2], ['26 Nov', H3]];
 const TICK_DESK = [['26 Nov', H2], ['26 Nov', H3]];   // never repeat what the story is saying
-const COVER = ['7 AI gigafactories.', 'Will Portugal get one?'];   // audience panel, 30 Nov: Portugal in the headline, 7 words; a question, as the sources do not say Portugal will host one
+const COVER = ['Up to 7 AI gigafactories.', 'Will Portugal get one?'];   // audience panel, 30 Nov: Portugal in the headline, 7 words; a question, as the sources do not say Portugal will host one
 const STAKES = {
   head: 'Up to 7 AI gigafactories for the EU', bid: 'Portugal: part of an Iberian bid',
   money: 'Portugal: up to €200 million (first stage), matched by EuroHPC',
@@ -335,7 +335,10 @@ export async function create({ canvas, THREE, reduced }) {
   function cover(W, H, C) {   // a clean plate: opaque navy, nothing of the studio behind it
     plate(W, H);
     const g = hud.createRadialGradient(W / 2, C.y + C.h * 0.55, 20, W / 2, C.y + C.h * 0.55, C.w * 0.8); g.addColorStop(0, 'rgba(255,200,87,0.08)'); g.addColorStop(1, 'rgba(255,200,87,0)'); hud.fillStyle = g; hud.fillRect(0, 0, W, H);
-    let y = C.y + C.headS; COVER.forEach((line, i) => { for (const l of wrap(line, C.headS, 800, C.w)) { txt(l, W / 2, y, C.headS, 800, i ? AMBER : INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; } });
+    // line 2 on a solid amber bar in dark type (audience panel, round 2: the contrast comes from the headline on a dark ground)
+    let y = C.y + C.headS; COVER.forEach((line, i) => { for (const l of wrap(line, C.headS, 800, C.w)) {
+      if (i) { const bw = tw(l, C.headS, 800, 1) + C.headS * 0.7, bh = C.headS * 1.22; y += C.headS * 0.18; hud.fillStyle = AMBER; rrect(W / 2 - bw / 2, y - C.headS * 0.95, bw, bh, 8); hud.fill(); }
+      txt(l, W / 2, y, C.headS, 800, i ? NAVY : INK, 'center', -C.headS * 0.01); y += C.headS * 1.12; } });
     const sy = y + C.gap - C.headS * 0.5; slots(C.x, sy, C.w, C.slotH, 7, 1, 'Iberian bid', C.chipS, sy + C.slotH + 26);
     // no second wordmark: the top bar already names PrompTugal.news (creative director, 30 Nov, cover rule 6)
     // the grid crops the top bar away, so the tile carries its own small label (audience panel, 30 Nov)

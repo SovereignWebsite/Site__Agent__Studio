@@ -1,0 +1,96 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "newsreel",
+ "version": "v1.1",
+ "digest": "3b6106da5140703bcc388d54fd31e7d9e74c3a29a0f6c29c62ca9f18dd027cf3",
+ "files": [
+  {
+   "path": "assets/player2.js",
+   "sha256": "32cbfa603b51a52ac9e7ce1182ba7e59fa92eb1613812771c5e6df8bec7e683a"
+  },
+  {
+   "path": "newsreel/v1.1/scenes.json",
+   "sha256": "95732a7208c43a6b3dc8196f75d356c727327b9bbee1f4c52c13512d07b94142"
+  },
+  {
+   "path": "newsreel/v1.1/audio/02-desk-1.mp3",
+   "sha256": "ac10d3cf92ca988361e1465b2825cabacf48d49e5236c672178522c8e9b31a0c"
+  },
+  {
+   "path": "newsreel/v1.1/audio/03-desk-2.mp3",
+   "sha256": "937170ca28eb39bacee454f0a1c729a90227054791c0329b228064b97a2aaa6b"
+  },
+  {
+   "path": "newsreel/v1.1/audio/04-desk-3.mp3",
+   "sha256": "7e615873fdf05c14ec574925f60526409fc9f4b33fe1f9fcde759b8b2bedb510"
+  },
+  {
+   "path": "newsreel/v1.1/audio/05-desk-4.mp3",
+   "sha256": "211a0f971d6efb05d5eaa08caa97ef20b34091f9ae07792625ae109c4780eb3f"
+  },
+  {
+   "path": "newsreel/v1.1/audio/06-desk-5.mp3",
+   "sha256": "341f49904248aa363c638a681444ad9e24dccc24d7ec5b2e103de53bc54260ec"
+  },
+  {
+   "path": "newsreel/v1.1/audio/08-headlines-1.mp3",
+   "sha256": "8015354736bc86a21885f6a81efd936316fd6bdb017e41415b6ece8852ca74e5"
+  },
+  {
+   "path": "newsreel/v1.1/audio/09-headlines-2.mp3",
+   "sha256": "9f33597d7e4627bf832acd47904c6427c2374d2627f2cd997e5f944b62732644"
+  },
+  {
+   "path": "newsreel/v1.1/audio/10-headlines-3.mp3",
+   "sha256": "cfe194557ea15a668cbc3c3475cd26f62e5967b6da44120fcf49089260ed5644"
+  },
+  {
+   "path": "newsreel/v1.1/audio/11-headlines-4.mp3",
+   "sha256": "acb7cecf949a8b3ae9a90f8c3404c6ffd48ea6cf44362ff2fdf9f804e6c80c08"
+  },
+  {
+   "path": "newsreel/v1.1/audio/12-headlines-5.mp3",
+   "sha256": "42537e6079c56523d7a67c476f7c756f6d4ad1d7bd15bb7e19d690bcbed2f78e"
+  },
+  {
+   "path": "newsreel/v1.1/audio/14-weather-1.mp3",
+   "sha256": "95a72c8018d9cfd9a30b99b77103478c41a81fb9b4d46b7f183a588ae125708c"
+  },
+  {
+   "path": "newsreel/v1.1/audio/15-weather-2.mp3",
+   "sha256": "9f15e498dbac92037424aeb051dcb291726593954dce6fedfcf9042ada2e0ec8"
+  },
+  {
+   "path": "newsreel/v1.1/audio/16-weather-3.mp3",
+   "sha256": "4b687b45f68d18d97ee983d9ed5d8ef1c3a0b744e3fa4e145809689e63879a70"
+  },
+  {
+   "path": "newsreel/v1.1/audio/17-weather-4.mp3",
+   "sha256": "118b623ea211dcc54afb6a653e5fd9bd77f9786ca9d7550cc78f394ced4aeba2"
+  },
+  {
+   "path": "newsreel/v1.1/audio/18-weather-5.mp3",
+   "sha256": "09c7fc42506c2d5b7444bb8bd122d81109f7966e5323e091df2831ae4e5697c5"
+  },
+  {
+   "path": "newsreel/v1.1/audio/19-end.mp3",
+   "sha256": "9c83970daa69e4e267afd874d8ac1551cd373fa7901c03fb840b1c3b6a3b98e5"
+  },
+  {
+   "path": "lab/newsreel-desk-no1/scene.js",
+   "sha256": "28bc30fc4e595db6844b330769d305557c0c1c0a38edb94c774814fd6a7d62ee"
+  },
+  {
+   "path": "lab/newsreel-headlines/scene.js",
+   "sha256": "9a9429161d1e0bbf22ef148704cc48c93320cb5938c11de1f3f70656c21dccce"
+  },
+  {
+   "path": "lab/newsreel-weather-pt/scene.js",
+   "sha256": "b9344b1c741c29c866708191aa79bfb312eba6b083af7088ee719a0788a415de"
+  },
+  {
+   "path": "assets/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}
