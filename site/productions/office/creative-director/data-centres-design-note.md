@@ -19,3 +19,4 @@ The shape is right: the number first, then the turn, the proof, the jobs, in abo
 3. **Beat 6, "people choose and sign off every film":** one person signs off (Dinis Cruz signs the exact version). Say "a person chooses and signs off every film".
 4. **Beat 7:** "Sovereign Web Studio" on screen waits on Dinis's answer (brand-note.md), and the close should be the house end card (end-card-template.md): the one line, sources, the label, the mark bottom right, the studio-name slot left empty.
 5. **The label:** use the wording not-an-ai-video settled with the panel, "Drawn by code · voice made by AI · sources on the page", so the films read as one studio.
+- Follow-up: the story editor ruled "one data centre" inaccurate (a campus of eight buildings), so "One site." stands; accepted. To keep the subject on the cover, the qualifier names it: "A planned 1 GW data-centre campus, flat out. / Electricity, not heat."
