@@ -48,7 +48,7 @@ const T = { lead: 0.6, quote: 3.4, cut: 7, recede: [7, 9], explore: 7.9, trails:
 // meeting point; e: the path's end (the card's top or left edge); card rect; devices (centre x, bottom y, scale). ----
 const LAY = {
   // portrait: y 880 to 1100 is kept for captions, so nothing that matters is drawn below clipY (878)
-  P: { W: 720, H: 1280, clipY: 878, label: [18, 200, 26, 24], quote: { x: 40, lead: [268, 30], base: [334, 396], size: 64, maxW: 640 },
+  P: { W: 720, H: 1280, clipY: 878, label: [18, 200, 26, 24], quote: { x: 40, lead: [256, 30], base: [322, 384], size: 64, maxW: 640 },
     b2: { ox: 360, oy: 582, k: 1 }, b3: { ox: 360, oy: 540, k: 0.56 },
     trails: { box: [24, 696, 318, 494], starts: 'top', c: [360, 500] }, e: [360, 562], dir: 'down',
     explore: [36, 298, 'left', 34], code: [384, 546, 'left', 34],
