@@ -1,8 +1,8 @@
 // The cover and hook of the data-centres film 1, "Data centres are the wrong conversation" (beat 0, 6 s). Frame 0 is the
-// cover and is held unchanged to 0.5 s. The two-ways split, drawn close inside the centre 576 px: on the left one large
-// plain monolith (slate, ink outline, dim and calm) with one thick power line running into it; on the right one small
-// generic tablet, lit teal, with a small frame drawn on its screen. One huge block against one small lit device doing
-// the same job: that contrast is the argument. Headline: "The answer isn't a bigger data centre.", "bigger" in amber.
+// cover and is held unchanged to 0.5 s. The two-ways split: on the left one huge plain monolith (slate, ink outline,
+// dim and calm), too big to fit, running off the left of the 4:5 and square crops, with one thick power line into its
+// left face, "bigger data centres" and one sourced figure on its face; on the right one tiny generic tablet, lit teal,
+// drawing a small frame, named "the computers we already have". The contrast is the argument. Headline: "The answer isn't a bigger data centre.", "bigger" in amber.
 // From 0.5 s the tablet wipes its screen and draws the frame again, stroke by stroke, its light pulsing as each stroke
 // lands; the power line hums faintly the whole time. By 6 s the frame is back to its cover.
 // render(t) is a pure function of t. WebGL through the THREE passed in: one full-frame shader draws the ground, the
@@ -16,28 +16,29 @@ export const meta = {
   seconds: 6,
   sources: [
     { title: 'Dinis Cruz, "Data centres are the wrong conversation"', url: 'https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html' },
+    { title: 'IEA, Energy and AI (2025), as reported in the article', url: 'https://www.iea.org/reports/energy-and-ai' },
     { title: 'The film\'s treatment: site/productions/data-centres/film1-treatment.md', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/data-centres/film1-treatment.md' },
   ],
 };
 
 // ---- The picture, in picture units (1 unit = 1 px at 1280x720). Origin: the picture box's top-left; 576 wide. ----
 const PW = 576, GROUND = 262;
-const MONO = { x0: 66, y0: 24, x1: 246, y1: GROUND, dx: 28, dy: -19 };          // a 180 x 238 face, 28 deep: the one big block
-const POWER = { y: 222, x0: -220, w: 9 };                                         // one thick line into its left face
-const DIV = { x: 330, y0: 92, y1: GROUND - 2 };                                   // a thin divider between the halves
-const K = 0.9;                                                                    // the screen's scale against its 80 x 100 drawing
-const TAB = { cx: 474, w: 80 * K + 16, h: 100 * K + 30, r: 10 };                  // the one small tablet, standing
+const MONO = { x0: -202, y0: 13, x1: 260, y1: GROUND, dx: 28, dy: -19 };        // a 462 x 249 face, 28 deep: too big to fit
+const POWER = { y: 222, x0: -420, w: 9 };                                         // one thick line into its left face
+const K = 0.45;                                                                   // the screen's scale against its 80 x 100 drawing
+const TAB = { cx: 452, w: 80 * K + 12, h: 100 * K + 18, r: 6 };                   // the one small tablet, standing
 TAB.x0 = TAB.cx - TAB.w / 2; TAB.x1 = TAB.cx + TAB.w / 2; TAB.y1 = GROUND; TAB.y0 = GROUND - TAB.h;
-const SCR = { x0: TAB.x0 + 8, y0: TAB.y0 + 10, x1: TAB.x1 - 8, y1: TAB.y1 - 20 };  // its screen
-const LIGHT = { x: TAB.cx, y: TAB.y1 - 10, r: 3.6 };                              // its small teal light
+const SCR = { x0: TAB.x0 + 6, y0: TAB.y0 + 7, x1: TAB.x1 - 6, y1: TAB.y1 - 11 };  // its screen
+const LIGHT = { x: TAB.cx, y: TAB.y1 - 5.5, r: 2.2 };                              // its small teal light
 
-// The frame on the screen, in screen units (80 x 100): ground, the studio's house, its door, a hill, the sun.
+// The frame on the screen, in drawing units (80 x 100), bold enough to stay clean at its small size: ground, the
+// studio's house, its door, a hill, the sun.
 const STROKES = [
-  [[5, 80], [75, 80]],
-  [[14, 80], [14, 58], [28, 46], [42, 58], [42, 80]],
-  [[24, 80], [24, 70], [32, 70], [32, 80]],
-  [[42, 72], [52, 63], [61, 68], [75, 56]],
-  Array.from({ length: 21 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 20; return [57 + 9 * Math.cos(a), 28 + 9 * Math.sin(a)]; }),
+  [[6, 82], [74, 82]],
+  [[14, 82], [14, 56], [34, 38], [54, 56], [54, 82]],
+  [[28, 82], [28, 66], [40, 66], [40, 82]],
+  [[54, 70], [64, 61], [76, 68]],
+  Array.from({ length: 17 }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 16; return [60 + 10 * Math.cos(a), 22 + 10 * Math.sin(a)]; }),
 ];
 const SEGS = [];                                                                  // [ax, ay, bx, by], [stroke, l0, l1]
 STROKES.forEach((pts, s) => {
@@ -61,13 +62,17 @@ const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', 
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const HEAD = [[['The answer isn’t a', INK]], [['bigger', AMBER], [' data centre.', INK]]];
 const LABEL = ['Drawn by code · voice made by AI', 'sources on the page'];
+const BLOCK_LABEL = 'bigger data centres', TAB_LABEL = ['the computers', 'we already have'];
+const FIGURE = '≈ 415 TWh a year', FIGURE_SRC = 'IEA, 2024';   // data centres' electricity use in 2024 (IEA, Energy and AI, 2025)
 
 // ---- Layouts (screen px). pic: where the picture origin lands and its scale. ----
 const LAY = {
-  L: { head: { cx: 640, base: 126, size: 60, lead: 66, maxW: 576 }, pic: { x: 352, y: 226, s: 1 },
+  L: { head: { cx: 640, base: 124, size: 55, lead: 62, maxW: 528 }, pic: { x: 352, y: 226, s: 1 },
+    side: { x: 372, top: 252, plateY: 338, tabRight: 904, size: 28 },
     label: { cx: 640, top: 522, size: 24, lead: 27, maxW: 576, lines: LABEL } },
-  P: { head: { cx: 360, base: 362, size: 66, lead: 76, maxW: 640 }, pic: { x: 360 - PW * 1.08 / 2, y: 506, s: 1.08 },
-    label: { cx: 360, top: 830, size: 24, lead: 30, maxW: 672, lines: [LABEL.join(' · ')] } },
+  P: { head: { cx: 360, base: 362, size: 64, lead: 74, maxW: 640 }, pic: { x: 113, y: 480, s: 1.1 },
+    side: { x: 24, top: 508, plateY: 600, tabRight: 696, size: 28 },
+    label: { cx: 360, top: 800, size: 24, lead: 30, maxW: 672, lines: [LABEL.join(' · ')] } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -123,8 +128,8 @@ void main() {
 
   // the tablet's light: a soft teal halo and a pool on the ground under it (it brightens as each stroke lands)
   float dt = sdRBox(p, TAB, ${f(TAB.r)}), L = 0.75 + 0.5 * uLight;
-  col += uTeal * L * (0.16 * exp(-max(px(dt), 0.0) / (22.0 * uS)) + 0.07 * exp(-max(px(dt), 0.0) / (80.0 * uS)));
-  vec2 pq = (p - vec2(${f(TAB.cx)}, GROUND + 3.0)) / vec2(110.0, 9.0);
+  col += uTeal * L * (0.20 * exp(-max(px(dt), 0.0) / (16.0 * uS)) + 0.07 * exp(-max(px(dt), 0.0) / (60.0 * uS)));
+  vec2 pq = (p - vec2(${f(TAB.cx)}, GROUND + 2.0)) / vec2(70.0, 7.0);
   col += uTeal * L * 0.20 * exp(-dot(pq, pq)) * step(GROUND, p.y);
 
   // the monolith's weight: a soft shade around it, so it sits heavy and still
@@ -148,8 +153,6 @@ void main() {
   float edge = min(abs(dm), min(abs(dTop), abs(dSide)));
   col = mix(col, uInk, 0.82 * line(px(edge), 2.0));
 
-  // the divider
-  col = mix(col, uInk, 0.13 * line(px(p.x - ${f(DIV.x)}), 1.0) * step(${f(DIV.y0)}, p.y) * step(p.y, ${f(DIV.y1)}));
 
   // the tablet: a dark body, a 3 px ink outline, a teal-lit screen with the frame on it, a small teal light
   if (dt < 0.0) col = mix(uNavy0, uNavy1, 0.5);
@@ -167,7 +170,7 @@ void main() {
       bool vis = uOld > 0.5 ? sp.y > uWipe * 104.0 : along <= frac + 0.0001;
       if (vis && frac > 0.0) d = min(d, length(w - e * h));
     }
-    col = mix(col, uNavy0, 0.92 * line(px(d * K), 2.6 * uS));
+    col = mix(col, uNavy0, 0.92 * line(px(d * K), 1.8 * uS));
     // the wipe's edge, a thin bright scanline
     float wl = uOld * step(0.001, uWipe) * step(uWipe, 0.999);
     col = mix(col, uInk, wl * line(px((sp.y - uWipe * 104.0) * K), 2.0));
@@ -177,7 +180,7 @@ void main() {
   col = mix(col, uInk, 0.55 * line(px(ds), 1.0));
   col = mix(col, uInk, line(px(dt), 3.0));
   float dl = length(p - vec2(${f(LIGHT.x)}, ${f(LIGHT.y)})) - ${f(LIGHT.r)};
-  col += uTeal * (0.25 + 0.55 * uLight) * exp(-max(px(dl), 0.0) / (5.0 * uS));
+  col += uTeal * (0.25 + 0.55 * uLight) * exp(-max(px(dl), 0.0) / (3.5 * uS));
   col = mix(col, mix(uTeal, vec3(0.85, 1.0, 0.97), 0.25 + 0.5 * uLight), clamp(0.5 - px(dl), 0.0, 1.0));
 
   col += (hash(fp) - 0.5) / 255.0;                                  // a fixed dither against banding
@@ -212,7 +215,25 @@ void main() {
     Lb.lines.forEach((s, i) => { const m = g.measureText(s).width; g.letterSpacing = m > Lb.maxW ? `${-Math.min(0.8, (m - Lb.maxW) / s.length).toFixed(2)}px` : '0px';
       lw = Math.max(lw, g.measureText(s).width); g.fillText(s, Lb.cx, Lb.top + i * Lb.lead); g.letterSpacing = '0px'; });
     boxes.label = { x0: Lb.cx - lw / 2, x1: Lb.cx + lw / 2, top: Lb.top, bottom: Lb.top + (Lb.lines.length - 1) * Lb.lead + Lb.size * 1.0, size: Lb.size };
-    const P = L.pic; boxes.picture = { x0: P.x + (POWER.x0 + 150) * P.s, monoX0: P.x + MONO.x0 * P.s, x1: P.x + TAB.x1 * P.s, top: P.y + (MONO.y0 + MONO.dy) * P.s, ground: P.y + GROUND * P.s };
+    // the two sides, named in plain words: on the block's visible face, and above the small tablet in teal
+    const P = L.pic, S = L.side, faceR = P.x + MONO.x1 * P.s;
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.font = `600 ${S.size}px ${FONT}`; g.fillStyle = INK;
+    const bl = g.measureText(BLOCK_LABEL).width <= faceR - S.x - 16 ? [BLOCK_LABEL] : ['bigger', 'data centres'];
+    bl.forEach((s, i) => g.fillText(s, S.x, S.top + i * S.size * 1.15));
+    boxes.blockLabel = { x0: S.x, x1: S.x + Math.max(...bl.map((s) => g.measureText(s).width)), top: S.top, bottom: S.top + bl.length * S.size * 1.15 };
+    // the figure: a small dark plate on the face, "≈ 415 TWh a year" over its source
+    g.font = `700 24px ${FONT}`; const fw = g.measureText(FIGURE).width, pw = fw + 24, ph = 66;
+    g.fillStyle = NAVY0; g.strokeStyle = 'rgba(244,241,232,0.85)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(S.x, S.plateY, pw, ph, 6); g.fill(); g.stroke();
+    g.fillStyle = INK; g.fillText(FIGURE, S.x + 12, S.plateY + 9);
+    g.font = `400 20px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.fillText(FIGURE_SRC, S.x + 12, S.plateY + 38);
+    boxes.plate = { x0: S.x, x1: S.x + pw, top: S.plateY, bottom: S.plateY + ph };
+    g.font = `600 ${S.size}px ${FONT}`; g.fillStyle = TEAL; g.textAlign = 'center';
+    const tw = Math.max(...TAB_LABEL.map((s) => g.measureText(s).width)), tcx = Math.min(P.x + TAB.cx * P.s, S.tabRight - tw / 2);
+    const tTop = P.y + TAB.y0 * P.s - 18 - TAB_LABEL.length * S.size * 1.15;
+    TAB_LABEL.forEach((s, i) => g.fillText(s, tcx, tTop + i * S.size * 1.15));
+    boxes.tabLabel = { x0: tcx - tw / 2, x1: tcx + tw / 2, top: tTop, bottom: tTop + TAB_LABEL.length * S.size * 1.15 };
+    boxes.picture = { monoX0: P.x + MONO.x0 * P.s, monoX1: P.x + (MONO.x1 + MONO.dx) * P.s, monoTop: P.y + (MONO.y0 + MONO.dy) * P.s, ground: P.y + GROUND * P.s,
+      tab: [P.x + TAB.x0 * P.s, P.y + TAB.y0 * P.s, P.x + TAB.x1 * P.s, P.y + TAB.y1 * P.s], ratio: (GROUND - MONO.y0 - MONO.dy) / TAB.h };
     tex.needsUpdate = true;
   }
 
