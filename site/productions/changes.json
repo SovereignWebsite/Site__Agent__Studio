@@ -4,6 +4,24 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "83f7e93",
+   "date_utc": "2026-11-30 12:22",
+   "what": "data-centres film 2: remove the hand-written v0.1 page (failed check.sh: no link-preview tags); add production.json and set the id to data-centres/film2 so build.py makes the page",
+   "detail": ""
+  },
+  {
+   "commit": "3843983",
+   "date_utc": "2026-11-30 12:19",
+   "what": "data-centres restart note: the Office's notes on film 2's scenes, round 2 under way",
+   "detail": ""
+  },
+  {
+   "commit": "5dcb3c1",
+   "date_utc": "2026-11-30 12:19",
+   "what": "lab: the eight data-centres scenes in lab/scenes.json",
+   "detail": "At the film lead's request; the scene files were already on dev. Titles and beats written from each scene's header comment. Note: tools/check.sh is red on origin/dev before and after this commit (14 errors, all data-centres/film2/v0.1/index.html, a hand-written page without link-preview tags, told to its lead); this commit adds none."
+  },
+  {
    "commit": "9c7652e",
    "date_utc": "2026-11-30 12:17",
    "what": "data-centres restart note: film 2 v0.1 and the open questions",
@@ -343,24 +361,6 @@
    "commit": "10e47b0",
    "date_utc": "2026-11-30 11:03",
    "what": "data-centres: audience panel's third cover test filed (v7 passes all six checks); v8 polish recorded",
-   "detail": ""
-  },
-  {
-   "commit": "a948f6d",
-   "date_utc": "2026-11-30 11:03",
-   "what": "audience-panel: cover test round 3 of data-centres film 2 (v7): no check fails, 3 of 6, Gen Z 3 of 4",
-   "detail": ""
-  },
-  {
-   "commit": "4d61036",
-   "date_utc": "2026-11-30 11:02",
-   "what": "data-centres: Dinis's words of 30 Nov (power for everybody vs mainly for data centres); closing line (c) offered",
-   "detail": ""
-  },
-  {
-   "commit": "67e04e2",
-   "date_utc": "2026-11-30 11:02",
-   "what": "creative-director: data-centres film 2 frame 0, round 7 passes",
    "detail": ""
   }
  ]

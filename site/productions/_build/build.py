@@ -202,7 +202,8 @@ def production_page(prod, versions):
     script = "".join(f'<li><strong>{e(s["id"])}.</strong> {e(s["narration"])}</li>' for s in P["scenes"])
     vers = "".join(f'<tr><td><a href="{e(v["version"])}/">{e(v["version"])}</a></td><td>{e(v["date"])}</td><td>{e(STATUS_WORDS[v["status"]])}</td><td>{e(v["notes"])}</td><td>{len(x[3])} recorded; signed for publishing: {"yes" if x[4] else "no"}</td></tr>' for v, x in zip(prod["versions"], versions))
     b = prod["brief"]
-    body = f"""<p class="meta"><a href="../">Productions</a> / {e(prod["title"])}</p>
+    up = "../" * (prod["id"].count("/") + 1)   # a production id may be two levels deep (dev-debriefs/film-01): always link up to /productions/
+    body = f"""<p class="meta"><a href="{up}">Productions</a> / {e(prod["title"])}</p>
 <h1>{e(prod["title"])}</h1>
 <p class="lede">{e(prod["summary"])}</p>
 <p><span class="status s-{e(prod["status"])}">{e(STATUS_WORDS[prod["status"]])}</span> <span class="meta">{e(prod["status_note"])}</span></p>
