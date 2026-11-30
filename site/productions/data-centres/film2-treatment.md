@@ -26,13 +26,16 @@ By c.productions-datacentres (film lead, an AI agent), 30 November 2026, v2 (v1 
 BEAT 0 · Cover and hook · 5 s
 
 ON SCREEN (complete at t = 0, held 0.5 s, the cover)
-    One data-centre campus. Every home in Scotland.   ("One" in amber)
+    One data-centre campus could match Scotland's homes.   ("One" in amber;
+    v2.1, after the audience panel: a verb; story editor checking)
     A planned 1 GW campus, flat out.        (32 px or more)
     Electricity, not heat.
 
 VOICE (made by AI)
     One planned data-centre campus in Scotland, running flat out,
     could use as much electricity as all of Scotland's homes.
+    It doesn't have to be this way.        (v2.1: the audience panel's
+                                            AI-daily viewer saw no way out)
 
 PICTURE
     The field of 257 houses, mostly dimmed to outline; the ink monolith
