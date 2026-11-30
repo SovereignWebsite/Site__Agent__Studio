@@ -10,7 +10,7 @@
   "h": 1280
  },
  "label": "Voice made by AI",
- "label_end_only": false,
+ "label_end_only": true,
  "voice": {
   "made_by_ai": true,
   "provider": "OpenRouter",
@@ -29,7 +29,11 @@
  "safe_area": {
   "scale": 1,
   "top": 0,
-  "captions": 0.76
+  "captions": 0.76,
+  "landscape": {
+   "captions": 0.84,
+   "label": 0.895
+  }
  },
  "scenes": [
   {

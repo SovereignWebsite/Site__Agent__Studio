@@ -69,6 +69,7 @@ const DEFAULT_SHAPE = { title: 'swirl', years: 'spine', quote: 'ring', names: 'c
 
 // ---- the text layer (a 2D canvas, uploaded as one texture so a capture holds it)
 function drawText(c, L, P, sc, tl, d, still, meta) {
+  const SA = P.safe_area && !L.portrait && P.safe_area.landscape ? { ...P.safe_area, ...P.safe_area.landscape } : P.safe_area; // opt-in: safe_area.landscape {captions, label} (fractions of the height) moves the words band and the label pill in the 16:9 cut only, into clear space below the scene
   const { W, H, U, M } = L, T = P.theme, maxW = W - 2 * M;
   c.clearRect(0, 0, W, H);
   const font = (size, weight = 600, serif = false) => { c.font = `${weight} ${Math.round(size * U)}px ${serif ? 'Georgia, "Times New Roman", serif' : 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'}`; return size * U; };
@@ -140,7 +141,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
     words.forEach((w, j) => { const ww = c.measureText(w).width; if (lw && lw + sp + ww > maxW) { lines.push([]); lw = 0; } lines[lines.length - 1].push([w, j, ww]); lw += (lw ? sp : 0) + ww; });
     // at most two lines on screen: a long sentence is shown two lines at a time, the pair that holds the word being said
     if (lines.length > 2) { const r = Math.max(0, lines.findIndex((ln) => ln.some((x) => x[1] === Math.max(0, cur)))); lines = lines.slice(Math.floor(r / 2) * 2, Math.floor(r / 2) * 2 + 2); }
-    const pillHere = logo && P.brand_corner && (!P.label_end_only || meta.i === meta.n - 1), yb = P.safe_area ? H * (P.safe_area.captions || 0.76) : H - (pillHere ? 17.8 : 14.2) * U, y0 = yb - (lines.length - 1) * lh;
+    const pillHere = logo && P.brand_corner && (!P.label_end_only || meta.i === meta.n - 1), yb = SA ? H * (SA.captions || 0.76) : H - (pillHere ? 17.8 : 14.2) * U, y0 = yb - (lines.length - 1) * lh;
     c.save(); c.shadowBlur = 0; c.globalAlpha = 0.8; c.fillStyle = '#0b1420'; c.fillRect(0, y0 - lh * 0.72, W, lines.length * lh + lh * 0.44); c.restore();
     c.textAlign = 'left'; c.shadowBlur = 2 * U;
     lines.forEach((ln, r) => { const lt = ln.reduce((a, x) => a + x[2], 0) + sp * (ln.length - 1); let x = cx - lt / 2; for (const [w, j, ww] of ln) { c.globalAlpha = j <= cur ? 1 : 0.75; c.fillStyle = T.ink; c.font = c.font.replace(/^\d+/, j === cur ? '700' : '600'); c.fillText(w, x, y0 + r * lh); x += ww + sp; } });
@@ -155,7 +156,7 @@ function drawText(c, L, P, sc, tl, d, still, meta) {
   const pillUp = logo && P.brand_corner && (!P.label_end_only || meta.i === meta.n - 1); // the label rises over the source line, clear of the corner logo
   if (sc.source_line && !pillUp && !P.safe_area) { const s = wrap('Source: ' + sc.source_line, maxW)[0]; c.fillStyle = T.dim; c.textAlign = 'center'; c.fillText(s, cx, H - 9.4 * U); }
   // the label: on every frame, or (label_end_only) only on the last scene, where the credits say it
-  if (!P.label_end_only || meta.i === meta.n - 1) {   font(Math.max(2.45, 24 / 7.2), 700); const lw = c.measureText(P.label).width + 5 * U, lhh = Math.max(4.6, 24 / 7.2 * 1.9) * U; c.shadowBlur = 0; c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.roundRect(cx - lw / 2, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U), lw, lhh, lhh / 2); c.fill();   c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText(P.label, cx, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : H * (P.safe_area.captions || 0.76) - 14 * U) : pillUp ? H - 11.2 * U : H - 6.9 * U) + lhh / 2 + 0.1 * U); }
+  if (!P.label_end_only || meta.i === meta.n - 1) {   font(Math.max(2.45, 24 / 7.2), 700); const lw = c.measureText(P.label).width + 5 * U, lhh = Math.max(4.6, 24 / 7.2 * 1.9) * U; c.shadowBlur = 0; c.fillStyle = 'rgba(0,0,0,.62)'; c.beginPath(); c.roundRect(cx - lw / 2, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : (SA.label != null ? H * SA.label : H * (SA.captions || 0.76) - 14 * U)) : pillUp ? H - 11.2 * U : H - 6.9 * U), lw, lhh, lhh / 2); c.fill();   c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText(P.label, cx, (P.safe_area ? (sc.kind === 'credits' ? H * (P.safe_area.captions || 0.76) - 2.3 * U : (SA.label != null ? H * SA.label : H * (SA.captions || 0.76) - 14 * U)) : pillUp ? H - 11.2 * U : H - 6.9 * U) + lhh / 2 + 0.1 * U); }
 }
 function drawCam(c, L, cam) {
   const v = cam.video; if (!v || v.readyState < 2) return; const { W, H, U, M } = L, vw = v.videoWidth, vh = v.videoHeight; c.save(); c.shadowBlur = 0; c.globalAlpha = 1;
