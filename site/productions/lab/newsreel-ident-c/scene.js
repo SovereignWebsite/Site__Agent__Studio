@@ -193,7 +193,7 @@ export async function create({ canvas, THREE, reduced }) {
       // landscape: amber stays on the right-hand border tiles nearest the end of the rule. Portrait: the border bands
       // are far from the word, so the accent is a short run of tiles in the row right under ".news" instead.
       U.uAcc.value.set(ax, ay); U.uAccR.value = port ? 0 : dmin + tile * 0.75;
-      U.uRun.value.set(Math.floor(ay / tile) + 1, bx.mx + bx.w1, bx.mx + bx.mW, port ? 1 : 0); }
+      U.uRun.value.set(Math.floor(ay / tile) + 1, bx.mx + bx.mW - tile * 2.2, bx.mx + bx.mW - tile * 0.45, port ? 1 : 0); /* two tiles, ending under the 's' (creative director, 30 Nov) */ }
     // the camera: the wall exactly fills the frame at z=0, then a slow push after the hit
     const push = 1 - 0.035 * ease(prog(t, HIT, 3)), fov = 30;
     cam.fov = fov; cam.aspect = W / H; cam.position.set(0, 0, (H / 2) / Math.tan(fov * Math.PI / 360) * push); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
