@@ -11,7 +11,7 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 - Never redraw, recolour or stretch it. Clear space: the height of the S on every side.
 - Dinis Cruz keeps the mark at the bottom right of running frames ("I quite like it there, the bottom", social-posting/direction.md). It stays there. On the cover, nothing else that matters may sit beside it in the bottom fifth. The end card keeps it there too, with no second, centred mark.
 - No studio line ("Sovereign Web Studio · Productions") on covers or running frames: it takes the top band the cover rule keeps clear. player2.js films leave "studio_line" off (its default).
-- The end card reads "Sovereign Web Studio" under the one line: the production office plan (from Dinis Cruz's words, 29 Nov) makes it the brand for covers, end cards and the site header, and c.productions cleared it for end cards on 30 Nov. The running-frame studio line stays off.
+- The end card reads "A Sovereign Web Studio film" under the one line (worded so it is not mistaken for the mark's "Sovereign Website"): the production office plan (from Dinis Cruz's words, 29 Nov) makes it the brand for covers, end cards and the site header, and c.productions cleared it for end cards on 30 Nov. The running-frame studio line stays off.
 
 ## Palette
 - Ground: brand navy `#0f1e3d` (the films' night sky may deepen it, never turn it purple or black).
