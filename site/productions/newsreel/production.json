@@ -41,13 +41,19 @@
    "date": "2026-11-29",
    "status": "review",
    "notes": "The portrait cut of v0.4 (720 by 1280, for phones): the same scenes, each drawn in its own portrait layout, the same voice and timing, player 2. For Dinis only, not for posting as it stands: the overnight block is personal."
+  },
+  {
+   "version": "v1.0",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "Newsreel No. 1, the first public edition, at Dinis Cruz's word of 30 Nov: this week's PrompTugal.news stories (the AI gigafactory call, 29 Nov; tech investment, cost holding firms back from AI, and COCUS's hubs in Gaia, 26 Nov) and the weather from IPMA (read 30 Nov 07:08 and 07:10 UTC); no London; no personal section. Portrait, 720 by 1280, player 2, each line timed to its picture; 90.9 s. Waiting for the audience panel and the creative director; not yet posting-ready."
   }
  ],
  "rules": "Every fact with its source and read time; stale data refused by code and shown as such; the article's own caveats on screen; synthetic presenters only, always labelled; one AI voice, labelled; nothing posted before Dinis Cruz approves the exact version. Versions that contain the overnight brief are for Dinis only and are never handed to the posting agent.",
  "storyboard": "https://newsreel.video.cells.sovereignweb.site/storyboards/",
  "format": "Landscape 1280 by 720 (v0.1 to v0.4) and portrait 720 by 1280 (v0.5, the portrait cut of v0.4).",
  "summary": "The PrompTugal.news newsreel, mock-up: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code, with a voice made by AI.",
- "status_note": "v0.4 (landscape) and v0.5 (portrait): the voice in sync with the pictures, on the new player. For Dinis Cruz only, not for posting as they stand: the overnight block is a personal brief for him. Five questions for him are in the brief (the cell's repository). Not approved; nothing published.",
+ "status_note": "v1.0: newsreel No. 1, the first public edition (portrait). No personal section. Waiting for the cover checks (audience panel, creative director) before it is marked posting-ready; then Dinis Cruz records it. Not approved; nothing published.",
  "links": [
   {
    "label": "The cell's site",

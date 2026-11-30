@@ -1,0 +1,566 @@
+{
+ "player": 2,
+ "id": "newsreel",
+ "version": "v1.0",
+ "title": "PrompTugal.news: the latest, No. 1",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Synthetic presenters · voice made by AI",
+ "label_end_only": true,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (a stock preset)",
+  "speed": 1.15
+ },
+ "from": {
+  "what": "Newsreel No. 1 (30 Nov 2026), at Dinis Cruz's word; scripts by journalist@newsroom",
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/no1/brief.md",
+  "data": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/sources.md"
+ },
+ "scenes": [
+  {
+   "id": "desk-0",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    0,
+    3.15
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "seconds": 3.15
+  },
+  {
+   "id": "desk-1",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    3.15,
+    6.55
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "Portugal's bid for an EU AI gigafactory.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "audio": "audio/02-desk-1.mp3",
+   "lead": 0.08,
+   "tail": 0.55,
+   "seconds": 3.4
+  },
+  {
+   "id": "desk-2",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    6.55,
+    8.5
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "Europe will support up to seven.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "audio": "audio/03-desk-2.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 2.39
+  },
+  {
+   "id": "desk-3",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    8.5,
+    12.35
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "In June, the government said Portugal would join an Iberian bid.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "audio": "audio/04-desk-3.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 4.04
+  },
+  {
+   "id": "desk-4",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    12.35,
+    14.9
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "Portugal's share may reach two hundred million.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "audio": "audio/05-desk-4.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 2.89
+  },
+  {
+   "id": "desk-5",
+   "kind": "component",
+   "component": "newsreel-desk-no1",
+   "span": [
+    14.9,
+    20
+   ],
+   "title": "Story 1: Portugal's AI gigafactory plan",
+   "narration": "The EuroHPC call closed on the twelfth of November, and a decision is expected in early twenty twenty-seven.",
+   "sources": [
+    {
+     "claim": "The Iberian bid, up to seven gigafactories, up to 200 million euros (first stage, the government's figures, not checked), the EuroHPC call closed 12 November, selection early 2027; not confirmed whether the bid was submitted.",
+     "url": "https://promptugal.news/articles/portugal-ai-gigafactory-plan-eu-call.html",
+     "title": "Portugal's AI gigafactory plan and where the EU call stands",
+     "publisher": "PrompTugal.news, 29 Nov 2026 (citing the Portuguese Government, 25 Jun 2026, and EuroHPC, 30 Jul 2026)"
+    }
+   ],
+   "audio": "audio/06-desk-5.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 5.95
+  },
+  {
+   "id": "headlines-0",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    0,
+    0.3
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "seconds": 0.3
+  },
+  {
+   "id": "headlines-1",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    0.3,
+    9.55
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "Investment: an Atomico estimate puts Portugal's venture capital at nine hundred and ten million dollars this year, up from three hundred and twenty million.",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "audio": "audio/08-headlines-1.mp3",
+   "lead": 0.08,
+   "tail": 1.7,
+   "seconds": 9.25
+  },
+  {
+   "id": "headlines-2",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    9.55,
+    12.95
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "That would put Portugal in Europe's top ten.",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "audio": "audio/09-headlines-2.mp3",
+   "lead": 0.08,
+   "tail": 0.84,
+   "seconds": 3.4
+  },
+  {
+   "id": "headlines-3",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    12.95,
+    25.7
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "But cost is holding firms back. Of Portuguese companies that considered AI and did not adopt it, sixty per cent said it cost too much, against thirty-eight per cent across the EU.",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "audio": "audio/10-headlines-3.mp3",
+   "lead": 0.08,
+   "tail": 2.43,
+   "seconds": 12.75
+  },
+  {
+   "id": "headlines-4",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    25.7,
+    33.25
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "And in Vila Nova de Gaia, COCUS builds engineering hubs and hands them over to firms setting up in Portugal.",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "audio": "audio/11-headlines-4.mp3",
+   "lead": 0.08,
+   "tail": 1.72,
+   "seconds": 7.55
+  },
+  {
+   "id": "headlines-5",
+   "kind": "component",
+   "component": "newsreel-headlines",
+   "span": [
+    33.25,
+    36.5
+   ],
+   "title": "Stories 2 to 4: investment, cost, COCUS",
+   "narration": "That was the latest from PrompTugal.news.",
+   "sources": [
+    {
+     "claim": "Venture capital in Portugal: 910 million dollars estimated for 2026, against 320 million in 2025; expected to enter Europe's top ten (Atomico, via AICEP).",
+     "url": "https://promptugal.news/articles/portugal-tech-investment-top-10-atomico-estimate.html",
+     "title": "Portugal's tech investment is set to enter Europe's top ten",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "Of firms that considered AI and did not adopt it, 60.4% in Portugal and 38.4% across the EU said it cost too much (Eurostat, 2025).",
+     "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+     "title": "Cost holds back Portuguese firms from AI more than EU peers",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    },
+    {
+     "claim": "COCUS builds engineering hubs in Vila Nova de Gaia and transfers them to firms setting up in Portugal (a trade-agency profile, not an audit).",
+     "url": "https://promptugal.news/articles/cocus-vila-nova-de-gaia-tech-hubs.html",
+     "title": "COCUS sells Porto-region engineering hubs to firms setting up in Portugal",
+     "publisher": "PrompTugal.news, 26 Nov 2026"
+    }
+   ],
+   "audio": "audio/12-headlines-5.mp3",
+   "lead": 0.08,
+   "tail": 0.77,
+   "seconds": 3.25
+  },
+  {
+   "id": "weather-0",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    0,
+    1.0
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "weather-1",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    1.0,
+    3.2
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "The weather, from IPMA.",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "audio": "audio/14-weather-1.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 3.02
+  },
+  {
+   "id": "weather-2",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    3.2,
+    8.0
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "No warnings on the mainland or in Madeira today.",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "audio": "audio/15-weather-2.mp3",
+   "lead": 0.08,
+   "tail": 1.69,
+   "seconds": 4.8
+  },
+  {
+   "id": "weather-3",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    8.0,
+    14.1
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "Today's highs: Bragança eleven and a half, Porto fifteen, Lisbon sixteen, and Faro eighteen, with a forty per cent chance of rain.",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "audio": "audio/16-weather-3.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 8.9
+  },
+  {
+   "id": "weather-4",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    14.1,
+    18.2
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "Faro stays near eighteen for the next two days.",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "audio": "audio/17-weather-4.mp3",
+   "lead": 0.08,
+   "tail": 1.2,
+   "seconds": 4.1
+  },
+  {
+   "id": "weather-5",
+   "kind": "component",
+   "component": "newsreel-weather-pt",
+   "span": [
+    18.2,
+    24
+   ],
+   "title": "The weather: Portugal, from IPMA",
+   "narration": "In the Azores, two yellow warnings for rain, heavy at times, from this afternoon to tomorrow evening.",
+   "sources": [
+    {
+     "claim": "City forecasts for 30 Nov to 2 Dec (Faro 18.4, 17.7, 18.5 °C, rain 40, 0, 0 %; Lisboa 16.1; Porto 14.7; Bragança 11.5), read 30 Nov 07:08 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+     "title": "IPMA city forecasts, via data.promptugal.news",
+     "publisher": "IPMA (non-commercial use, IPMA named)"
+    },
+    {
+     "claim": "Two yellow warnings for rain, both in the Azores (central group 30 Nov 15:00 to 1 Dec 08:00, eastern group 1 Dec 03:00 to 21:00, local time); none on the mainland or in Madeira; read 30 Nov 07:10 UTC.",
+     "url": "https://data.promptugal.news/api/v1/ipma-warnings/latest.json",
+     "title": "IPMA warnings, via data.promptugal.news",
+     "publisher": "IPMA"
+    }
+   ],
+   "audio": "audio/18-weather-5.mp3",
+   "lead": 0.08,
+   "tail": 0.25,
+   "seconds": 6.16
+  },
+  {
+   "id": "end",
+   "kind": "credits",
+   "shape": "spine",
+   "title": "PrompTugal.news",
+   "narration": "Every line has a source, on the page.",
+   "lines": [
+    "PrompTugal.news · the latest",
+    "Powered by RiskMandate, and not independent of it",
+    "Synthetic presenters, made by code, no real person · voice made by AI",
+    "Every line has a source: on the page below"
+   ],
+   "sources": [
+    {
+     "claim": "PrompTugal.news's own disclosure.",
+     "url": "https://promptugal.news/about/",
+     "title": "About PrompTugal.news",
+     "publisher": "PrompTugal.news"
+    }
+   ],
+   "on_screen": "PrompTugal.news · the latest. Powered by RiskMandate, and not independent of it. Synthetic presenters, made by code, no real person · voice made by AI.",
+   "audio": "audio/19-end.mp3",
+   "lead": 0.25,
+   "tail": 1.2,
+   "seconds": 4.56
+  }
+ ]
+}

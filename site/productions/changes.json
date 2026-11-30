@@ -4,6 +4,102 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "260c13d",
+   "date_utc": "2026-11-30 10:38",
+   "what": "data-centres: film 2 treatment v2 (story editor's and creative director's notes; closing line put to Dinis as a choice)",
+   "detail": ""
+  },
+  {
+   "commit": "665e7aa",
+   "date_utc": "2026-11-30 10:38",
+   "what": "creative-director: accept 'One site.', name the subject in the qualifier",
+   "detail": ""
+  },
+  {
+   "commit": "533764d",
+   "date_utc": "2026-11-30 10:37",
+   "what": "data-centres: creative director's and design.c's notes recorded; film 2 cover settled as \"One site.\" with a 32 px qualifier",
+   "detail": ""
+  },
+  {
+   "commit": "a4ad740",
+   "date_utc": "2026-11-30 10:37",
+   "what": "creative-director: note on data-centres film 2 treatment",
+   "detail": ""
+  },
+  {
+   "commit": "849c5f2",
+   "date_utc": "2026-11-30 10:36",
+   "what": "data-centres: fact check verified by the story editor; film 2 treatment v1 (script and vertical storyboard)",
+   "detail": ""
+  },
+  {
+   "commit": "0283f03",
+   "date_utc": "2026-11-30 10:35",
+   "what": "creative-director: note on the data-centres design and covers",
+   "detail": ""
+  },
+  {
+   "commit": "6cbf963",
+   "date_utc": "2026-11-30 10:34",
+   "what": "data-centres: design.md from design.c (visual language, frame 0 options for both films)",
+   "detail": ""
+  },
+  {
+   "commit": "7059681",
+   "date_utc": "2026-11-30 10:33",
+   "what": "data-centres restart note: routes, size rule, briefs sent to story editor and art director",
+   "detail": ""
+  },
+  {
+   "commit": "1199311",
+   "date_utc": "2026-11-30 10:32",
+   "what": "data-centres: film 2 fact check (Chapelcross 1 GW against Scotland's homes, official sources) and restart note",
+   "detail": ""
+  },
+  {
+   "commit": "61325de",
+   "date_utc": "2026-11-30 10:29",
+   "what": "now.md: the data-centres film lead",
+   "detail": ""
+  },
+  {
+   "commit": "fdb0080",
+   "date_utc": "2026-11-30 10:17",
+   "what": "not-an-ai-video chronicle: the landscape recording's opening checked by c.productions, no overlap",
+   "detail": ""
+  },
+  {
+   "commit": "08f3288",
+   "date_utc": "2026-11-30 10:17",
+   "what": "not-an-ai-video: Dinis's landscape recording of v0.5 recorded beside the portrait (pearl-willow-3431, SHA-256 aab08a1e...7fdca)",
+   "detail": ""
+  },
+  {
+   "commit": "5bbf47b",
+   "date_utc": "2026-11-30 10:08",
+   "what": "not-an-ai-video posting.md: 'Not one frame of it is an AI image.' (the creative director's honesty fix); sent to instagram.c",
+   "detail": ""
+  },
+  {
+   "commit": "5db91fa",
+   "date_utc": "2026-11-30 10:08",
+   "what": "not-an-ai-video: Dinis recorded v0.5 portrait (his send is the approval); posting copy; chronicle and now.md, including the making figures' count date",
+   "detail": ""
+  },
+  {
+   "commit": "d7e782d",
+   "date_utc": "2026-11-30 10:07",
+   "what": "plans: data-centres cell film 2, for Gen Z, from a young viewer's own words",
+   "detail": ""
+  },
+  {
+   "commit": "f90c2bb",
+   "date_utc": "2026-11-30 10:05",
+   "what": "published: the ledger now names film, cut and version; my mapping is gone",
+   "detail": "Ledger copy refreshed from Site__Platform__Instagram dev (2951935). refresh_ledger.py reads the dev branch first, because the deployed site lagged behind it."
+  },
+  {
    "commit": "a1aa72c",
    "date_utc": "2026-11-30 10:00",
    "what": "published: the page reads instagram.c's ledger; AWS debrief and How we publish are posted",
@@ -265,102 +361,6 @@
    "commit": "d39f3b7",
    "date_utc": "2026-11-29 21:59",
    "what": "not-an-ai-video: v0.1 assembled (nine beats, seven lab scenes, player 2, AI voice 71 s); not yet listed in productions.json (entry sent to the studio manager)",
-   "detail": ""
-  },
-  {
-   "commit": "d6b10f0",
-   "date_utc": "2026-11-29 21:56",
-   "what": "lab/notai-same: beat 7 reviewed (Snowbird drawn twice, 0 of 288,000 pixels different, counted on the device; the files hashed live with SHA-256 into one fingerprint)",
-   "detail": ""
-  },
-  {
-   "commit": "3ef1a1b",
-   "date_utc": "2026-11-29 21:55",
-   "what": "lab/notai-same and lab/notai-people: work in progress (beats 7 and 8; scene-smiths still in their rounds, not reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "ebd457e",
-   "date_utc": "2026-11-29 21:55",
-   "what": "lab/notai-ask and lab/notai-fix: beats 3 and 6 of not-an-ai-video on paper (every frame costs; one line here, everything again there)",
-   "detail": ""
-  },
-  {
-   "commit": "ebcaf40",
-   "date_utc": "2026-11-29 21:50",
-   "what": "audience-panel: not-an-AI cover, a line on the wider peel: still ready",
-   "detail": ""
-  },
-  {
-   "commit": "6269b57",
-   "date_utc": "2026-11-29 21:50",
-   "what": "not-an-ai-video: treatment records the cover as built and where the build stands",
-   "detail": ""
-  },
-  {
-   "commit": "0d2a6fe",
-   "date_utc": "2026-11-29 21:50",
-   "what": "audience-panel: cover test round 3 of the not-an-AI video: ready, 5 of 6 tap",
-   "detail": ""
-  },
-  {
-   "commit": "783150c",
-   "date_utc": "2026-11-29 21:49",
-   "what": "lab/notai-cover: the peeled band widened to about 40% of the picture (the creative director's optional note)",
-   "detail": ""
-  },
-  {
-   "commit": "a1be353",
-   "date_utc": "2026-11-29 21:49",
-   "what": "creative-director: not-an-ai-video frame 0 passes",
-   "detail": ""
-  },
-  {
-   "commit": "5be71cd",
-   "date_utc": "2026-11-29 21:49",
-   "what": "lab/notai-cover: round 3, under the peel Snowbird's own wireframe and light positions (captured through the THREE it is given; snowbird-page unchanged); fits the 4:5 safe band",
-   "detail": ""
-  },
-  {
-   "commit": "2a8bbc7",
-   "date_utc": "2026-11-29 21:46",
-   "what": "audience-panel: cover test round 2 of the not-an-AI video: 5 of 6 tap, one change",
-   "detail": ""
-  },
-  {
-   "commit": "ad28501",
-   "date_utc": "2026-11-29 21:45",
-   "what": "creative-director: not-an-ai-video cover, true wireframe under the peel",
-   "detail": ""
-  },
-  {
-   "commit": "c17fa2b",
-   "date_utc": "2026-11-29 21:44",
-   "what": "lab/notai-cover: round 2, Snowbird's real glossy frame with a band peeled to its drawing, three real lines of its code (the creative director's and the panel's note)",
-   "detail": ""
-  },
-  {
-   "commit": "9a48ce4",
-   "date_utc": "2026-11-29 21:40",
-   "what": "sgit: film 1 cover v2.3, horizontal labels and lock clear",
-   "detail": ""
-  },
-  {
-   "commit": "f7243f3",
-   "date_utc": "2026-11-29 21:39",
-   "what": "lab/notai-batteries: round 4, labels and block in their own zones, portrait uses the frame, no blank opening",
-   "detail": ""
-  },
-  {
-   "commit": "e3c1de0",
-   "date_utc": "2026-11-29 21:39",
-   "what": "sgit: film 1 cover passes round 2 (5 of 6 tap); polish as v2.2",
-   "detail": "Ragged static (no longer reads as a QR code), larger file name, horizontal\nnote on two lines. Round 2 filed in cover-test.md."
-  },
-  {
-   "commit": "4ef2577",
-   "date_utc": "2026-11-29 21:39",
-   "what": "audience-panel: cover test round 2 re-run on SGit film 1 v2.1",
    "detail": ""
   }
  ]
