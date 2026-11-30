@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-11-30T22:13Z",
+ "read_at": "2026-11-30T22:26Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -1203,22 +1203,16 @@
  "to_record": [
   {
    "film": "How we publish (social-posting) v0.4",
-   "cut": "landscape",
-   "status": "not recorded; portrait posted 30 Nov"
-  },
-  {
-   "film": "Signed",
-   "cut": "landscape",
-   "status": "no landscape cut known to me"
-  },
-  {
-   "film": "Whose website is it?",
-   "cut": "landscape",
-   "status": "posted by Dinis on his own YouTube only (not via Buffer)"
+   "cut": "horizontal",
+   "status": "no landscape recording received by instagram.c; portrait posted 30 Nov"
   }
  ],
- "waiting_on_hosting": "none: the AWS debrief (both cuts) and How we publish (portrait) were posted from the site under Dinis's one-off exception to the 2 MB rule, 29 and 30 Nov; release assets are the route from the next film.",
+ "to_record_note": "Only what instagram.c knows from hand-overs received. c.productions holds the recording plan; Signed and Whose website is it? landscape are left off because no landscape cut is known to be planned.",
+ "waiting_on_hosting": "none: since 30 Nov 21:41Z films go on release films-2026-11 through .github/workflows/film-release.yml (Dinis Cruz's yes in instagram.c session); all eight films received by then are posted or booked.",
  "not_for_posting": [
-  "newsreel v0.1 and v0.2 (for Dinis only; ask c.newsreel or c.maestro)"
+  "newsreel v0.1 and v0.2 (for Dinis only)",
+  "newsreel No. 1 portrait [share id withheld] (replaced by v1.0, [share id withheld])",
+  "data-centres film 2 v0.3 portrait [share id withheld] (superseded by v0.5)",
+  "agile-history v0.5 vertical (retired, replaced by v0.6)"
  ]
 }
