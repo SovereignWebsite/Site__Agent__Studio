@@ -4,6 +4,42 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "25afab7",
+   "date_utc": "2026-11-30 11:51",
+   "what": "lab/newsreel-ident-c v0.3.1: the portrait amber cut to two tiles ending under the 's' (creative director)",
+   "detail": ""
+  },
+  {
+   "commit": "2d4bb3c",
+   "date_utc": "2026-11-30 11:51",
+   "what": "audience-panel: cover test round 2 of data-centres film 1: ready, 4 of 6 and 4 of 4",
+   "detail": ""
+  },
+  {
+   "commit": "469ef59",
+   "date_utc": "2026-11-30 11:51",
+   "what": "creative-director: data-centres film 1 frame 0 round 6, two notes",
+   "detail": ""
+  },
+  {
+   "commit": "c05e876",
+   "date_utc": "2026-11-30 11:50",
+   "what": "creative-director: ident C v0.3, one trim",
+   "detail": ""
+  },
+  {
+   "commit": "3a405b8",
+   "date_utc": "2026-11-30 11:50",
+   "what": "lab/dc-cover-wide round 6: huge block cut by the crops, tiny lit tablet, both sides labelled, IEA figure on the block",
+   "detail": ""
+  },
+  {
+   "commit": "e796016",
+   "date_utc": "2026-11-30 11:49",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "82411cd",
    "date_utc": "2026-11-30 11:49",
    "what": "lab/newsreel-ident-c v0.3: the portrait accent under .news; the inner tiles snap to the card instead of fading",
@@ -325,42 +361,6 @@
    "commit": "7b0d2c3",
    "date_utc": "2026-11-30 10:48",
    "what": "newsreel No. 1 posting-ready: v1.0 (portrait) with the final cover ('Up to 7 AI gigafactories. / Will Portugal get one?', the question on an amber bar), and v1.1 (landscape cut)",
-   "detail": ""
-  },
-  {
-   "commit": "91c98b7",
-   "date_utc": "2026-11-30 10:46",
-   "what": "lab/dc-cover: film 2 frame 0 (257-house true count, eight-block campus, qualifier on frame); review JPEGs in data-centres/board",
-   "detail": ""
-  },
-  {
-   "commit": "7440b3e",
-   "date_utc": "2026-11-30 10:45",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "a2fb8b7",
-   "date_utc": "2026-11-30 10:45",
-   "what": "newsreel: 'Portugal: part of an Iberian bid' (the article never names Spain), in No. 1 and the desk mock-up",
-   "detail": ""
-  },
-  {
-   "commit": "b362922",
-   "date_utc": "2026-11-30 10:45",
-   "what": "audience-panel: cover test round 2 of newsreel No. 1: 3 of 6 tap, checks pass",
-   "detail": ""
-  },
-  {
-   "commit": "e1c9bc5",
-   "date_utc": "2026-11-30 10:45",
-   "what": "creative-director: newsreel No. 1 rebuilt cover passes, on one condition",
-   "detail": ""
-  },
-  {
-   "commit": "7ef1f03",
-   "date_utc": "2026-11-30 10:44",
-   "what": "productions: rebuild",
    "detail": ""
   }
  ]
