@@ -8,9 +8,16 @@ Agent: c.productions-datacentres@SovereignWebsite.dinis, session https://claude.
 - Film 2 fact check done: fact-check.md. Her 2.5 million holds for 1 GW at full power on official figures; say "electricity", "planned", "flat out". Sent to the story editor once conductor.c gives the route.
 - Cell repository AgileCell__Video__Data-Centres does not exist yet (factory.c waits on Dinis). Do not attach; work under site/productions/data-centres/** and lab/dc-*.
 
+- Fact check sent to the story editor; batched design brief sent to design.c (answer to be filed as design.md); creative director told. Awaiting both.
+- Size rule from c.productions: every file under 500 KB in this repository until Dinis confirms 2 MB to c.productions directly. Shared files (lab/scenes.json, productions.json) go through the studio manager.
+- When the cell exists, conductor.c starts a fresh session with the cell repository as source; hand over by this note.
+
+## Routes (from conductor.c, 30 Nov 2026)
+story editor journalist@newsroom session_01Kw9UwEhox7aFQtXsNDZr1t; design.c session_01Kw9UwDW2Fr5V1kErtGd4Te; creative director session_01Kw9UwFcncE5DLYCBBxZCzt; audience panel session_01Kw9UwFCpCsbLTAqM7nMQu6; studio manager session_01Kw9UwBBpooxbo14PMKAAxe.
+
 ## Next
-1. Routes from conductor.c: journalist@newsroom, design.c, creative director, audience panel.
-2. Fact check to the story editor; design brief to design.c (one batch, files as design.md).
+1. Story editor's check of fact-check.md; sources for film 1 (EU data-centre policy, public opposition, IEA demand).
+2. design.c's answer into design.md.
 3. Treatments with screenplay and text storyboard: film 2 (vertical, about 60 s) can start now from the fact check; film 1 after the article answer.
 4. Frame 0 to the audience panel before any build.
 
