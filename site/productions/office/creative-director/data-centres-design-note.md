@@ -11,3 +11,11 @@ One block against many small lights is the right picture, and keeping the monoli
 - **Film 1, A1, "The answer isn't a bigger data centre."** Yes. It is an argument, so the picture must carry the payoff: the dim block beside the same output on one small lit tablet has to read in two seconds.
 - **Film 2, B1: not as written.** "One building" is not true: the fact check (row 1) says up to eight buildings. Use **"One data centre. Every home in Scotland."** ("One" in amber, 7 words). The qualifier is what makes it true ("planned", "flat out", "electricity"), so it cannot be 28 px small print: at least 32 px, the films' own on-screen floor, inside the centre crop, reading "A planned 1 GW site, flat out. Electricity, not heat."
 - B2 stays out (it reads as a claim of fact without its conditions). B3 agreed: no payoff.
+
+## Film 2 treatment v1 (849c5f2)
+The shape is right: the number first, then the turn, the proof, the jobs, in about 60 s, and honest about AI in beat 6. Notes:
+1. **Cover: "One site." loses the subject.** A viewer scrolling past does not know what a site is; the film is about data centres. The fact check's own safe line says "One planned data centre in Scotland could use ...", so **"One data centre. Every home in Scotland."** is accurate and says what it is. And the qualifier ("a planned 1 GW campus, flat out · electricity") is what makes the headline true: at least 32 px, inside the centre crop, not small print.
+2. **Beat 3, "for jobs plain code could do":** to an audience worried about jobs, "jobs" here will be heard as work for people, a beat before the film talks about employment. Say "tasks".
+3. **Beat 6, "people choose and sign off every film":** one person signs off (Dinis Cruz signs the exact version). Say "a person chooses and signs off every film".
+4. **Beat 7:** "Sovereign Web Studio" on screen waits on Dinis's answer (brand-note.md), and the close should be the house end card (end-card-template.md): the one line, sources, the label, the mark bottom right, the studio-name slot left empty.
+5. **The label:** use the wording not-an-ai-video settled with the panel, "Drawn by code · voice made by AI · sources on the page", so the films read as one studio.
