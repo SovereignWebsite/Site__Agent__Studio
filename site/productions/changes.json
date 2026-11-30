@@ -4,6 +4,162 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1f19858",
+   "date_utc": "2026-11-30 19:28",
+   "what": "decisions: recorded versions never change (new scene ids); LinkedIn gets landscape only",
+   "detail": ""
+  },
+  {
+   "commit": "96a9301",
+   "date_utc": "2026-11-30 19:28",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "5479e5c",
+   "date_utc": "2026-11-30 19:28",
+   "what": "data-centres restart note: Dinis asks for film 2 in landscape for LinkedIn (landscape only there)",
+   "detail": ""
+  },
+  {
+   "commit": "392db9a",
+   "date_utc": "2026-11-30 19:27",
+   "what": "productions.css: keep the player's 16:9 shape on short landscape screens (no sideways stretch)",
+   "detail": "The landscape canvas had width:100% with max-height:82vh, so on a short screen (a phone on its side) it was squeezed in height only. Now width:auto with max-width:100%, as the portrait rule already does. Checked in Chromium at 844x390, 1280x800 and 390x844: 1.778 each. No manifest digest includes this file. At Dinis's word in c.productions's session, 30 Nov 2026."
+  },
+  {
+   "commit": "e0de3da",
+   "date_utc": "2026-11-30 19:25",
+   "what": "creative-director: end card reads 'A Sovereign Web Studio film', so it is not mistaken for the mark",
+   "detail": ""
+  },
+  {
+   "commit": "c7e4db3",
+   "date_utc": "2026-11-30 19:21",
+   "what": "data-centres/film1 v0.3: Dinis Cruz's note on v0.2, the voice lands the punchline ('Open source means it's built once, and used everywhere.'); only that line re-voiced",
+   "detail": ""
+  },
+  {
+   "commit": "f766bfa",
+   "date_utc": "2026-11-30 13:56",
+   "what": "lab/dc1-path: dim the band behind the title to about 40% during the close look (design.c)",
+   "detail": ""
+  },
+  {
+   "commit": "f81de32",
+   "date_utc": "2026-11-30 13:55",
+   "what": "audience-panel: film 1 path and share fixes confirmed (ca270bd)",
+   "detail": ""
+  },
+  {
+   "commit": "8d1279f",
+   "date_utc": "2026-11-30 13:55",
+   "what": "data-centres restart note: film 1 v0.2 passed by the Office, live for Dinis",
+   "detail": ""
+  },
+  {
+   "commit": "ca270bd",
+   "date_utc": "2026-11-30 13:54",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "bc7dacf",
+   "date_utc": "2026-11-30 13:54",
+   "what": "lab/dc1-path, lab/dc1-share: the panel's v0.2 notes (a close look at one window's laptop so the turn reads as people's own devices; '8 copies' arrives with its 'illustration' tag)",
+   "detail": ""
+  },
+  {
+   "commit": "facaeb7",
+   "date_utc": "2026-11-30 13:51",
+   "what": "creative-director: data-centres film 1 v0.2 passes",
+   "detail": ""
+  },
+  {
+   "commit": "fb2ff07",
+   "date_utc": "2026-11-30 13:50",
+   "what": "lab/dc1-map: the Scotland label never rises above the label line (creative director's note on film 1 v0.2); restart note",
+   "detail": ""
+  },
+  {
+   "commit": "0a9ef5f",
+   "date_utc": "2026-11-30 13:50",
+   "what": "audience-panel: re-look at data-centres film 1 v0.2: three of four picture notes fixed, path-beat devices too small",
+   "detail": ""
+  },
+  {
+   "commit": "ce75291",
+   "date_utc": "2026-11-30 13:49",
+   "what": "creative-director: data-centres film 1 v0.2, one fix",
+   "detail": ""
+  },
+  {
+   "commit": "4794053",
+   "date_utc": "2026-11-30 13:49",
+   "what": "data-centres restart note: film 1 v0.2 sent for notes",
+   "detail": ""
+  },
+  {
+   "commit": "0c77e5c",
+   "date_utc": "2026-11-30 13:48",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "f75540a",
+   "date_utc": "2026-11-30 13:48",
+   "what": "data-centres/film1 v0.2: the Office's and the panel's notes on v0.1 (one IEA figure, no interim numbers; loose cards; larger devices; first stroke at 0.3 s and \"a device draws every frame\"; beat 5 source line clear of the mark; bars end at 3:1 and labelled; Europe dots illustrative; tags legible from the first frame; question clearance). 106.6 s: length waits on word cuts",
+   "detail": ""
+  },
+  {
+   "commit": "cf6b9a2",
+   "date_utc": "2026-11-30 13:37",
+   "what": "productions: data-centres/film1 registered (review); its eight lab scenes in lab/scenes.json",
+   "detail": "The lead's production.json and scenes.json were on dev (a335c7c); every scene file checked before listing. Titles and beats written from each scene's header comment."
+  },
+  {
+   "commit": "cf4ffb7",
+   "date_utc": "2026-11-30 13:36",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "cbb1f49",
+   "date_utc": "2026-11-30 13:36",
+   "what": "data-centres restart note: all four notes on film 1 v0.1 in; word questions with Dinis; v0.2 building",
+   "detail": ""
+  },
+  {
+   "commit": "039d282",
+   "date_utc": "2026-11-30 13:35",
+   "what": "audience-panel: viewer round on data-centres film 1 v0.1 (words, pace and stills; no audio)",
+   "detail": ""
+  },
+  {
+   "commit": "3d62f18",
+   "date_utc": "2026-11-30 13:34",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "b82c61a",
+   "date_utc": "2026-11-30 13:34",
+   "what": "data-centres restart note: the creative director's notes on film 1 v0.1",
+   "detail": ""
+  },
+  {
+   "commit": "9c2b4f0",
+   "date_utc": "2026-11-30 13:34",
+   "what": "creative-director: data-centres film 1 v0.1 notes",
+   "detail": ""
+  },
+  {
+   "commit": "977f069",
+   "date_utc": "2026-11-30 13:33",
+   "what": "data-centres: film 1 treatment header to v1.3; restart note records the story editor's notes on v0.1",
+   "detail": ""
+  },
+  {
    "commit": "b4738b0",
    "date_utc": "2026-11-30 13:33",
    "what": "data-centres restart note: key published, film 1 v0.1 sent for notes",
@@ -205,162 +361,6 @@
    "commit": "3468b88",
    "date_utc": "2026-11-30 12:34",
    "what": "lab: data-centres beats for dc-town and dc-end corrected by the lead; shared pages rebuilt",
-   "detail": ""
-  },
-  {
-   "commit": "5655d21",
-   "date_utc": "2026-11-30 12:33",
-   "what": "lab/dc-town round 4 (story editor's truth fix): the town's lights are on from the start; each copy of the card lands as a small device screen in a window, so sharing code never reads as powering the town",
-   "detail": ""
-  },
-  {
-   "commit": "2c58d3f",
-   "date_utc": "2026-11-30 12:33",
-   "what": "data-centres restart note: v0.2 notes, publishing conditions, film 1 started",
-   "detail": ""
-  },
-  {
-   "commit": "28e2b1d",
-   "date_utc": "2026-11-30 12:32",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "7cafdaa",
-   "date_utc": "2026-11-30 12:32",
-   "what": "data-centres film 2 v0.3 (in progress): scenes.json and voice; brand mark at the corner, no top strip, logo navy on the end card, first caption after the cover hold, end split into closing line and card, beat 4's records source",
-   "detail": ""
-  },
-  {
-   "commit": "1c68699",
-   "date_utc": "2026-11-30 12:30",
-   "what": "creative-director: data-centres film 2 v0.2, three player-level notes",
-   "detail": ""
-  },
-  {
-   "commit": "12f9e74",
-   "date_utc": "2026-11-30 12:30",
-   "what": "data-centres restart note: check.sh fix, round 2, film 2 v0.2 in its notes round",
-   "detail": ""
-  },
-  {
-   "commit": "5a598f7",
-   "date_utc": "2026-11-30 12:29",
-   "what": "data-centres film 2 v0.2 (review, not published): captions in frame, the round 2 and 3 scenes, end card held 3 s; pages made by build.py (shared changes.json and productions index left to the studio manager)",
-   "detail": ""
-  },
-  {
-   "commit": "b611bab",
-   "date_utc": "2026-11-30 12:28",
-   "what": "lab/dc-town round 3: a small town of low buildings, amber leading, one teal window per building from a copy of the card; no house shapes, no count (story editor's ruling); opens on dc-path's new end frame",
-   "detail": ""
-  },
-  {
-   "commit": "24f16f5",
-   "date_utc": "2026-11-30 12:27",
-   "what": "productions: data-centres/film2 registered (review); the production page links up to /productions/ at any depth",
-   "detail": "The lead's production.json and scenes.json are on dev (83f7e93). build.py: the Productions breadcrumb on a production page was one level up, which broke for a two-level id with no cell index page; it now climbs by the id's depth."
-  },
-  {
-   "commit": "e2f2377",
-   "date_utc": "2026-11-30 12:24",
-   "what": "lab/dc-proof round 2: tablet as hero (600 px), card shows five real lines of this scene's own code verbatim, drawing starts at 0.55 s, caption band clear",
-   "detail": ""
-  },
-  {
-   "commit": "289b03b",
-   "date_utc": "2026-11-30 12:23",
-   "what": "lab/dc-number, dc-path, dc-jobs, dc-end round 2 from the Production Office's notes: caption band clear (y 880 to 1100); meter as a house grid at half brightness, legend 'campus, flat out'; queue uncounted, blocks gone before small devices; tick off the sketch, hold under 1 s; end card held 3 s on clean navy at 24 px, scene 8.5 s",
-   "detail": ""
-  },
-  {
-   "commit": "83f7e93",
-   "date_utc": "2026-11-30 12:22",
-   "what": "data-centres film 2: remove the hand-written v0.1 page (failed check.sh: no link-preview tags); add production.json and set the id to data-centres/film2 so build.py makes the page",
-   "detail": ""
-  },
-  {
-   "commit": "3843983",
-   "date_utc": "2026-11-30 12:19",
-   "what": "data-centres restart note: the Office's notes on film 2's scenes, round 2 under way",
-   "detail": ""
-  },
-  {
-   "commit": "5dcb3c1",
-   "date_utc": "2026-11-30 12:19",
-   "what": "lab: the eight data-centres scenes in lab/scenes.json",
-   "detail": "At the film lead's request; the scene files were already on dev. Titles and beats written from each scene's header comment. Note: tools/check.sh is red on origin/dev before and after this commit (14 errors, all data-centres/film2/v0.1/index.html, a hand-written page without link-preview tags, told to its lead); this commit adds none."
-  },
-  {
-   "commit": "9c7652e",
-   "date_utc": "2026-11-30 12:17",
-   "what": "data-centres restart note: film 2 v0.1 and the open questions",
-   "detail": ""
-  },
-  {
-   "commit": "4f4db89",
-   "date_utc": "2026-11-30 12:17",
-   "what": "data-centres film 2 v0.1 (working, not published): six lab scenes joined, AI voice (Mistral Voxtral, labelled), 71.8 s; closing line (b) until Dinis chooses",
-   "detail": "Captions in frame off and the player's label off (each scene draws the label); both for design.c to rule on."
-  },
-  {
-   "commit": "4342c94",
-   "date_utc": "2026-11-30 12:16",
-   "what": "audience-panel: viewer round, first read of data-centres film 2's six scenes as stills",
-   "detail": ""
-  },
-  {
-   "commit": "52dbfef",
-   "date_utc": "2026-11-30 12:16",
-   "what": "creative-director: notes on data-centres film 2 scenes; end-card floor corrected to 36 px at 1080",
-   "detail": ""
-  },
-  {
-   "commit": "ae8d141",
-   "date_utc": "2026-11-30 12:14",
-   "what": "data-centres restart note: film 2's six scenes built and sent for review",
-   "detail": ""
-  },
-  {
-   "commit": "b31b419",
-   "date_utc": "2026-11-30 12:14",
-   "what": "data-centres: LinkedIn carousel v0.4 copied from the newsroom (1bf3fd5) for design.c's final round",
-   "detail": ""
-  },
-  {
-   "commit": "ab94d9f",
-   "date_utc": "2026-11-30 12:13",
-   "what": "lab/dc-end: film 2 beat 7, the field back with no campus, closing line (b) as one constant, house end card",
-   "detail": ""
-  },
-  {
-   "commit": "e35712b",
-   "date_utc": "2026-11-30 12:12",
-   "what": "lab/dc-jobs: film 2 beat 6, AI makes options, one is chosen, ticked and signed (no person shown)",
-   "detail": ""
-  },
-  {
-   "commit": "a400487",
-   "date_utc": "2026-11-30 12:11",
-   "what": "data-centres: LinkedIn carousel v0.3 (nine JPGs and PDF) copied from the newsroom (b26583f) for design.c's round 2",
-   "detail": "Copied at journalist@newsroom's ask; placed on dev, not a work/ branch, as this repository pushes to dev only."
-  },
-  {
-   "commit": "52f8cde",
-   "date_utc": "2026-11-30 12:10",
-   "what": "lab/dc-town: film 2 beat 5, share it (copies of one card light a town, never rebuilt)",
-   "detail": ""
-  },
-  {
-   "commit": "8eea2d4",
-   "date_utc": "2026-11-30 12:08",
-   "what": "plans: carousel cell (LinkedIn carousels), copied from the newsroom with Dinis's memo-15",
-   "detail": ""
-  },
-  {
-   "commit": "090c903",
-   "date_utc": "2026-11-30 12:07",
-   "what": "lab/dc-path: film 2 beats 2 and 3, the queue of monoliths, then explore, one path, code on the devices we have",
    "detail": ""
   }
  ]
