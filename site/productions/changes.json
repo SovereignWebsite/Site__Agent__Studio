@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "1b8ab02",
+   "date_utc": "2026-11-30 10:50",
+   "what": "newsreel No. 1: the audience panel's final run (4 of 6) and the headline's word-count exception, recorded",
+   "detail": ""
+  },
+  {
    "commit": "7c5004f",
    "date_utc": "2026-11-30 10:49",
    "what": "audience-panel: final cover count for newsreel No. 1: 4 of 6 tap",
@@ -355,12 +361,6 @@
    "commit": "0cfc6cb",
    "date_utc": "2026-11-29 22:29",
    "what": "not-an-ai-video v0.4: the hook holds the cover at full contrast; beat 8 in the brief's and Dinis's own words; 'taste'; beat 5 honest to the last label and source; the house end card on navy; storyboard frames",
-   "detail": ""
-  },
-  {
-   "commit": "fffb5a6",
-   "date_utc": "2026-11-29 22:27",
-   "what": "audience-panel: not-an-AI cover through player 2, v0.3 at 0.8 s: ready, 5 of 6 tap",
    "detail": ""
   }
  ]
