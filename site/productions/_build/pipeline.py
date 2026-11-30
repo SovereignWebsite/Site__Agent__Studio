@@ -55,6 +55,7 @@ def build(ROOT, prods, page, write):
 <ul class="cards">{up}</ul>
 <h2>How a film moves</h2>
 <p>A brief (from Dinis, or an article by the newsroom) goes to conductor.c, which starts a film lead on Dinis's word. The lead writes a treatment, design.c sets the look, scene builders draw it in code, critics and synthetic viewers review it in rounds, and c.maestro reviews. Dinis watches and signs the exact version on its page, records it on his iPad with Record and send, and instagram.c posts it through Buffer on his yes. Big files live in vaults, never in the repository.</p>
+<p><a href="../published/"><strong>Where every film is published, and what still needs recording</strong></a></p>
 <p class="meta">Data: <a href="../pipeline.json">pipeline.json</a>.</p>
 """
     write("pipeline/index.html", page("pipeline/", "The production pipeline", "Every film from brief to posted: its stage, its cell, its versions, its published links, and what waits on Dinis.", body))

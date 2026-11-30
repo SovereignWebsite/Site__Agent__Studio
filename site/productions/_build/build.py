@@ -52,7 +52,7 @@ def page(path, title, desc, body, scripts=()):
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header><p class="verbar"><a data-role="ver" href="/productions/changes.json">This site\u2019s version and what changed</a></p><nav aria-label="Site"><a href="/">Studio</a><a href="/productions/">Productions</a><a href="/productions/pipeline/">Pipeline</a><a href="/productions/lab/">Scene lab</a><a href="/productions/send/">Talk to the agent</a><a href="/productions/#how">How review works</a><a href="/policy/">Policy</a><a href="https://github.com/SovereignWebsite/Site__Agent__Studio" class="gh">\u2605 GitHub</a></nav></header>
+<header><p class="verbar"><a data-role="ver" href="/productions/changes.json">This site\u2019s version and what changed</a></p><nav aria-label="Site"><a href="/">Studio</a><a href="/productions/">Productions</a><a href="/productions/pipeline/">Pipeline</a><a href="/productions/published/">Published</a><a href="/productions/lab/">Scene lab</a><a href="/productions/send/">Talk to the agent</a><a href="/productions/#how">How review works</a><a href="/policy/">Policy</a><a href="https://github.com/SovereignWebsite/Site__Agent__Studio" class="gh">\u2605 GitHub</a></nav></header>
 <main id="main">
 {body}
 </main>
@@ -265,6 +265,7 @@ def index_page(idx, prods):
     cands = "".join(f'<li class="card"><span class="status s-{e(c["status"])}">{e(STATUS_WORDS[c["status"]])}</span><h3>{e(c["title"])}</h3><p>{e(c["what"])}</p><p class="links">{links(c["links"])}</p></li>' for c in idx["candidates"])
     body = f"""<h1>Productions</h1>
 <p><a href="pipeline/"><strong>See the pipeline: every film by stage, and what is waiting for you</strong></a></p>
+<p><a href="published/"><strong>See where every film is published, and what still needs recording</strong></a></p>
 <p class="lede">Videos being made, in the open: each one is drawn in your browser with WebGL, with its script, its sources, its versions and who signed which. A file is captured only when a platform needs one.</p>
 <ul class="lanes" aria-label="How many productions are at each stage">{lanes}</ul>
 <h2>In production</h2>
@@ -472,6 +473,8 @@ def main():
         prod_site.team_page(ROOT, prod, page, write); prod_site.article_page(ROOT, prod, page, write); prod_site.inject(ROOT, prod)
     import pipeline
     pipeline.build(ROOT, prods, page, write)
+    import published
+    published.build(ROOT, prods, page, write)
     changes_json()
 
 if __name__ == "__main__": main()

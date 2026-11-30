@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "3ace7da",
+   "date_utc": "2026-11-29 23:58",
+   "what": "social-posting: posting copy final, the creative director's fix applied",
+   "detail": "\"four channels on three platforms (two on YouTube)\", as facts.md section 2."
+  },
+  {
+   "commit": "2c1f5ad",
+   "date_utc": "2026-11-29 23:58",
+   "what": "social-posting: draft posting copy for the approved v0.4 portrait recording",
+   "detail": "Caption, YouTube title and description, AI disclosure line, from the film's\nnarration, facts.md and article.json only. Draft until the creative director's\nglance; then it goes to instagram.c."
+  },
+  {
+   "commit": "f3d01ac",
+   "date_utc": "2026-11-29 23:56",
+   "what": "now.md: the social film's successor session",
+   "detail": ""
+  },
+  {
+   "commit": "3d7ddd7",
+   "date_utc": "2026-11-29 23:45",
+   "what": "not-an-ai-video v0.5: landscape label and captions in clear space (player2 safe_area.landscape, opt-in)",
+   "detail": ""
+  },
+  {
+   "commit": "33bded3",
+   "date_utc": "2026-11-29 23:30",
+   "what": "reviews: re-sign c.productions's four self-check reviews after the player.js iOS audio fix",
+   "detail": "Same comments and decisions, new digests (2df3061 moved every version's).\nThe three reviews signed with retired keys (c.productions-agile,\nc.productions-render) stay as they are and are noted as stale by build.py."
+  },
+  {
    "commit": "2df3061",
    "date_utc": "2026-11-29 23:29",
    "what": "player.js: sound on iPhone, at Dinis's word (every version digest moves)",
@@ -331,36 +361,6 @@
    "commit": "ea320d4",
    "date_utc": "2026-11-29 21:37",
    "what": "audience-panel: cover test of the not-an-AI video, three headlines: h1 leads, one change",
-   "detail": ""
-  },
-  {
-   "commit": "6926ba4",
-   "date_utc": "2026-11-29 21:37",
-   "what": "sgit: film 1 cover v2 after the audience panel's test",
-   "detail": "Round 1 drew 1 tap in 6: the headline's first line was lost to the crop and\nthe picture made a claim without a payoff. v2 shows the server's view: one\nreadable note, the same file as static in a sealed block, the headline\ninside the 4:5 crop. Report filed as cover-test.md."
-  },
-  {
-   "commit": "2fbbb6b",
-   "date_utc": "2026-11-29 21:36",
-   "what": "creative-director: note on not-an-ai-video's cover candidates",
-   "detail": ""
-  },
-  {
-   "commit": "9b7711c",
-   "date_utc": "2026-11-29 21:36",
-   "what": "lab/notai-batteries: work in progress (beat 5, the scene-smith is still in its rounds; not reviewed)",
-   "detail": ""
-  },
-  {
-   "commit": "0125e8e",
-   "date_utc": "2026-11-29 21:36",
-   "what": "lab/notai-cover: the cover and the turn (the picture's own code beside it); three true headline stills for the panel",
-   "detail": ""
-  },
-  {
-   "commit": "cb24933",
-   "date_utc": "2026-11-29 21:36",
-   "what": "lab/notai-making: beat 4 of not-an-ai-video, 33 version cards to 63 minutes, 11 kept, the meter and what is not counted (computed from data.js, read 29 Nov)",
    "detail": ""
   }
  ]

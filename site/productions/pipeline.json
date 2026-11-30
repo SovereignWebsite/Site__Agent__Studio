@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json.",
- "updated": "2026-11-29 21:40 UTC",
+ "updated": "2026-11-30 10:10 UTC",
  "stages": [
   {
    "id": "brief",
@@ -33,19 +33,19 @@
  ],
  "waiting_on_dinis": [
   {
+   "film": null,
+   "ask": "Hosting for three recorded and approved films: the AWS debrief v0.3 (both cuts) and How we publish v0.4 (portrait). Nothing else is needed to publish them: merge IaC work/factory.c-cell-releases, or allow an exception.",
+   "link": "published/"
+  },
+  {
    "film": "newsreel",
-   "ask": "Watch v0.2 (the overnight block reworked; v0.1 beside it; about 69 s: the latest story, the weather with the London check, your overnight brief; synthetic presenters, voice made by AI) and answer the five questions in the brief (https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md): the name, the language, how far the overnight brief may read, the lengths, and whether the PrompTugal description may name its editors. Then sign the exact version and record it if you want it. For you only: v0.1 and v0.2 carry your personal overnight brief and are not for posting as they stand; a public cut will leave it out.",
-   "link": "newsreel/v0.2/"
+   "ask": "Watch v0.5 (the latest cut, in review).",
+   "link": "newsreel/v0.5/"
   },
   {
-   "film": "social-posting",
-   "ask": "Watch v0.4 (the new cover and hook) and its article; sign the exact version, then record it with Record and send.",
-   "link": "social-posting/v0.4/"
-  },
-  {
-   "film": "dev-debriefs/film-01",
-   "ask": "Watch v0.3 (new cover: \"Real AWS or its twin. One page. Same code.\", voiced, subtitles) and sign the exact version (digest 8d6b760b...), then record it.",
-   "link": "dev-debriefs/film-01/v0.3/"
+   "film": "not-an-ai-video",
+   "ask": "v0.5 is ready for your review.",
+   "link": "not-an-ai-video/v0.5/"
   },
   {
    "film": "higgsfield-showreel",
@@ -59,8 +59,13 @@
   },
   {
    "film": null,
-   "ask": "Start the waiting film cells in conductor.c's session: not-an-ai-video, crm-for-cells, locked-in-code (and whether one lead makes both CRM and locked-in-code).",
-   "link": null
+   "ask": "sgit film 1: how long (7 or 9 beats), and whether horizontal or vertical comes first.",
+   "link": "sgit/film-01/treatment.md"
+  },
+  {
+   "film": null,
+   "ask": "locked-in-code: treatment v2, for your yes.",
+   "link": "locked-in-code/treatment.md"
   }
  ],
  "films": {
@@ -232,7 +237,7 @@
    "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run"
   },
   "social-posting": {
-   "stage": "review",
+   "stage": "recorded",
    "lead": "c.productions-social",
    "cell": [
     "scene-smiths",
@@ -249,7 +254,7 @@
    "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish"
   },
   "dev-debriefs/film-01": {
-   "stage": "review",
+   "stage": "recorded",
    "lead": "c.productions-debriefs",
    "cell": [
     "storyteller",
