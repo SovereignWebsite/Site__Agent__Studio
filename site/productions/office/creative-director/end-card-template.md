@@ -8,10 +8,11 @@ Specified by design.c (art director) on 29 November 2026, adopted by creative-di
   2. 120 px gap.
   3. "Sovereign Web Studio": 40 px Regular, white (cleared by c.productions on 30 Nov, from the production office plan).
   4. 64 px gap.
-  5. Source line: 30 px Regular, white at 75%, at most 2 lines.
+  5. Source line: 36 px Regular, white at 75%, at most 2 lines.
   6. 16 px gap.
-  7. AI disclosure: 30 px Regular, white at 75% ("Voice made by AI", or what is true for the film).
+  7. AI disclosure: 36 px Regular, white at 75% ("Voice made by AI", or what is true for the film).
   8. 40 px gap.
   9. "Approved by Dinis Cruz": 34 px Semibold, white, only once he has approved; before that the line is absent, with no placeholder.
 - The mark: the player's SWS mark stays at the bottom right on the end card too, as on running frames (Dinis's word); no centred mark in the stack (design.c's revision, 29 Nov).
+- Floor: nothing on the card below 36 px at 1080 wide (24 px at 720), the films' own floor (corrected 30 Nov; it was 30 px).
 - Note: covers and end cards use the brand navy `#0f1e3d`; running scenes keep the films' own ground (`#0b1420`).
