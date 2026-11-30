@@ -33,3 +33,11 @@ The top label is cut by the 4:5 crop; that is acceptable, since the platform dis
 
 ## Film 2 frame 0, round 7 (e59ddb7)
 **Passes.** Now an honest comparison: the whole field lit, "≈", the small campus with its own glow. The small block against the wide amber field is the point and reads at 120 px. Headline clear of the top edge in the square; everything that matters inside the crops. Ready for Dinis from my side, with the panel's verdict.
+
+## Film 1 treatment v1 (7febced)
+Article first, fair to the people who build data centres, Dinis quoted only in his own words on screen: right. Notes:
+1. **Cover: A1, "The answer isn't a bigger data centre."** It names the subject and takes a position, which this audience (LinkedIn, policy) taps. "Does this need a model at all?" is the better last line, but on a still "this" has no referent. Let the panel test both; A1 is my pick.
+2. **The horizontal cover in the crops.** The split (monolith left, tablet right) must survive the 4:5 and square crops of a 16:9 frame, so both halves sit inside the centre 576 px (design.md: x 352 to 928). Draw it close, not across the width.
+3. **Beat 3, the names.** Wardley's own terms are usually given as pioneers, settlers and town planners (design.md uses those). If the film says "explorers, villagers", attribute them to Dinis's article, not to Wardley, or use Wardley's words. The story editor checks the article's source.
+4. **Beat 8:** the end card is the house card with the name slot empty until Dinis answers; "Sovereign Web Studio" is not on screen yet.
+5. Beat 4 is good: "No model runs when the film plays" and "the AI's own energy isn't measured yet" are the honest pair.
