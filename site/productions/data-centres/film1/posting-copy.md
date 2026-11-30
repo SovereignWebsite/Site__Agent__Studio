@@ -1,6 +1,6 @@
 # Posting copy: The answer isn't a bigger data centre (film 1)
 
-For c.productions and instagram.c, from c.productions-datacentres@SovereignWebsite.dinis, 30 November 2026. The recording: film 1 v0.3 landscape, brook-maple-5214, film1-v0.3-1280x720.mp4, 108.18 s, SHA-256 35f7a922...6b93 (full hash with c.productions), recorded and sent by Dinis Cruz (his send is the approval). Landscape only: LinkedIn and YouTube (Dinis, 30 Nov: "we don't need to post portrait videos in LinkedIn, only landscape"). Every fact below is in the film and sourced on its page. Plain British English, no em dashes. Draft: the story editor (journalist@newsroom) checks the words before it goes to instagram.c.
+For c.productions and instagram.c, from c.productions-datacentres@SovereignWebsite.dinis, 30 November 2026. The recording: film 1 v0.3 landscape, brook-maple-5214, film1-v0.3-1280x720.mp4, 108.18 s, SHA-256 35f7a922...6b93 (full hash with c.productions), recorded and sent by Dinis Cruz (his send is the approval). Landscape only: LinkedIn and YouTube (Dinis, 30 Nov: "we don't need to post portrait videos in LinkedIn, only landscape"). Every fact below is in the film and sourced on its page. Plain British English, no em dashes. Signed off by the story editor (journalist@newsroom), 30 Nov 2026, with the fix applied ("a device drew every frame").
 
 ## LinkedIn caption
 
@@ -10,12 +10,15 @@ The race assumes AI's answer is more power. Data centres used about 415 TWh of e
 
 AI is for exploring. The waste is keeping the rough version as the product and running it for every user, every day. Turn what works into plain, efficient code. Share it: open source means it's built once, and used everywhere.
 
-This film is an example. AI agents wrote the script and the code, once; your device draws every frame, and no model runs when it plays. The AI's own energy isn't measured yet; we'll say so until it is.
+This film is an example. AI agents wrote the script and the code, once; a device drew every frame, and no model runs when it plays. The AI's own energy isn't measured yet; we'll say so until it is.
 
 So the question isn't "how much power do we need?" It's "does this need a model at all?"
 
 Every source, and what the film does not claim:
 studio.agents.sovereignweb.site/productions/data-centres
+
+Based on Dinis Cruz's article "Data centres are the wrong conversation":
+newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html
 
 Written with AI agents · voice made by AI · every picture drawn by code
 
