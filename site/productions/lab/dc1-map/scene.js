@@ -28,7 +28,9 @@ const KX = Math.cos(54.5 * Math.PI / 180), P = (lon, lat) => [lon * KX, lat];
 const PAUSE = P(-4.05, 57.55);                       // the pause mark, over the Highlands
 const BLOCKS = [P(-4.75, 56.62), P(-4.05, 56.62), P(-3.35, 56.62)];   // three small plain blocks under it (generic, not sites)
 const DUBLIN = P(-6.26, 53.35);
-const FEEDS = [[-62, -22], [-70, 0], [-62, 22]];   // three small plain blocks west of Dublin, px at 40 px/deg, lines from them to it
+// around Dublin, in px at 40 px/deg from the mark: three small plain blocks close by on the coast (generic, not sites),
+// the grid coming in from inland to a node, and the barrier across the three branches from the node to the blocks
+const DBLOCKS = [[-14, -14], [-17, 0], [-14, 14]], GRID0 = -74, NODE = -42, BAR = -30;
 const SCOT_NOTE = P(-1.55, 57.95), DUB_NOTE = P(-10.7, 53.35);
 
 // ---- Words (exactly as given) ----
@@ -83,10 +85,13 @@ export async function create({ canvas, THREE, reduced }) {
   const START = rings.map((r, i) => i === 0 ? 0.05 : i === 1 ? 0.25 : 0.9 + 0.7 * clamp((61 - r[0][1]) / 11, 0, 1));
   const DUR = rings.map((r, i) => i === 0 ? 1.85 : i === 1 ? 1.5 : 0.45);
 
-  const camU = { uCam: { value: new THREE.Vector3() }, uA: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1280, 720) } };
+  const camU = { uBand: { value: new THREE.Vector2(530, 660) }, uCam: { value: new THREE.Vector3() }, uA: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1280, 720) } };
   const PROJ = `uniform vec3 uCam; uniform vec2 uA, uRes;
 vec2 toPx(vec2 m) { return vec2(uA.x + (m.x - uCam.x) * uCam.z, uA.y - (m.y - uCam.y) * uCam.z); }
 vec4 toClip(vec2 s) { return vec4(s.x / uRes.x * 2.0 - 1.0, 1.0 - s.y / uRes.y * 2.0, 0.0, 1.0); }`;
+  // the caption band stays quiet: the map is dimmed there
+  const QUIET = `uniform vec2 uRes, uBand;
+float quiet() { float y = uRes.y - gl_FragCoord.y; return 1.0 - 0.72 * smoothstep(uBand.x - 24.0, uBand.x, y) * (1.0 - smoothstep(uBand.y, uBand.y + 24.0, y)); }`;
 
   // the ground: navy, a soft vignette, faint halos where the marks are, the pen tips while the coast draws
   const gU = { ...camU, uTips: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uHalo: { value: new THREE.Vector4() },
@@ -114,7 +119,7 @@ void main() {
   const fU = { ...camU, uA2: { value: 0 }, uSlate: { value: v3(SLATE) } };
   const fill = new THREE.Mesh(fillGeo, new THREE.ShaderMaterial({ uniforms: fU, transparent: true, depthTest: false, depthWrite: false,
     vertexShader: `${PROJ} void main() { gl_Position = toClip(toPx(position.xy)); }`,
-    fragmentShader: 'uniform float uA2; uniform vec3 uSlate; void main() { gl_FragColor = vec4(uSlate * 0.75, uA2); }' }));
+    fragmentShader: `precision highp float; ${QUIET}\nuniform float uA2; uniform vec3 uSlate; void main() { gl_FragColor = vec4(uSlate * 0.75, uA2 * mix(0.45, 1.0, quiet())); }` }));
   fill.frustumCulled = false; fill.renderOrder = 1; scene.add(fill);
 
   // the coast: one ribbon per ring, offset in screen space so it keeps its width while the camera moves
@@ -149,11 +154,12 @@ void main() {
   vProg = pr;
   gl_Position = toClip(p + mt * aSide * h);
 }`,
-    fragmentShader: `precision highp float; uniform float uW; uniform vec3 uInk; varying float vSide, vArc, vProg;
+    fragmentShader: `precision highp float; ${QUIET}
+uniform float uW; uniform vec3 uInk; varying float vSide, vArc, vProg;
 void main() {
   if (vProg <= 0.0 || vArc > vProg + 0.0005) discard;
   float d = abs(vSide) * (uW * 0.5 + 1.0);
-  gl_FragColor = vec4(uInk, 0.92 * clamp(uW * 0.5 + 0.5 - d, 0.0, 1.0));
+  gl_FragColor = vec4(uInk, 0.92 * quiet() * clamp(uW * 0.5 + 0.5 - d, 0.0, 1.0));
 }` }));
   coast.frustumCulled = false; coast.renderOrder = 2; scene.add(coast);
 
@@ -177,7 +183,7 @@ void main() {
     if (`${w}x${h}` !== size) { size = `${w}x${h}`; renderer.setSize(w, h, false); hud.width = w; hud.height = h; }
     const [cx, cy, s] = camAt(t, L), k = Math.max(1.25, s / 40), [ax, ay] = L.a;
     const px = (m) => [ax + (m[0] - cx) * s, ay - (m[1] - cy) * s];
-    camU.uCam.value.set(cx, cy, s); camU.uA.value.set(ax, ay); camU.uRes.value.set(w, h);
+    camU.uBand.value.set(...(h > w ? [880, 1100] : [530, 660])); camU.uCam.value.set(cx, cy, s); camU.uA.value.set(ax, ay); camU.uRes.value.set(w, h);
     for (const U of [gU, fU, lU]) { U.uCam = camU.uCam; U.uA = camU.uA; U.uRes = camU.uRes; }
 
     // the coast draws on; a bright pen tip rides the two big rings
@@ -211,28 +217,36 @@ void main() {
         // one quiet ring that spreads out as it lands
         const r2 = (t - 2.62) / 0.7; if (r2 > 0 && r2 < 1) { g.strokeStyle = ink(0.5 * (1 - r2)); g.lineWidth = 1.5; g.beginPath(); g.arc(x, y0, R + 26 * k * ease(r2), 0, 7); g.stroke(); }
       } }
-    // --- Dublin: three lines run east towards it; a barrier drops across them; past it they fade ---
-    const [dx, dy] = px(DUBLIN), kd = s / 40, gx = dx - 22 * kd, back2 = 1 - smooth((t - 6.7) / 0.9);
-    { const run = ease((t - 4.9) / 1.0), cut = smooth((t - 6.15) / 0.5), a0 = smooth((t - 4.9) / 0.2);
-      FEEDS.forEach((f, i) => { const fx = dx + f[0] * kd, fy = dy + f[1] * kd, ex = lerp(fx, dx - 9, run), ey = lerp(fy, dy + (i - 1) * 3, run);
-        if (a0 <= 0) return; const a0b = a0 * back2;
-        // the block at the far end, small and plain
-        g.fillStyle = `rgba(51,73,106,${a0b.toFixed(3)})`; g.fillRect(fx - 9 * kd, fy - 6 * kd, 9 * kd, 12 * kd);
-        g.strokeStyle = ink(0.85 * a0b); g.lineWidth = 1.6; g.strokeRect(fx - 9 * kd, fy - 6 * kd, 9 * kd, 12 * kd);
-        // the line to the gate, kept; the part beyond the gate fades once it is down
-        const kx = clamp((gx - fx) / Math.max(1e-3, ex - fx), 0, 1), mx = lerp(fx, ex, kx), my = lerp(fy, ey, kx);
-        g.lineWidth = 2; g.strokeStyle = ink(0.8 * a0b); g.beginPath(); g.moveTo(fx, fy); g.lineTo(ex > gx ? mx : ex, ex > gx ? my : ey); g.stroke();
-        if (ex > gx) { g.setLineDash([4, 4]); g.strokeStyle = ink(0.8 * a0b * (1 - 0.85 * cut)); g.beginPath(); g.moveTo(mx, my); g.lineTo(ex, ey); g.stroke(); g.setLineDash([]); } });
+    // --- Dublin: the grid comes in from inland, branches to three blocks close around Dublin; a barrier drops across the branches ---
+    const [dx, dy] = px(DUBLIN), kd = s / 40, back2 = 1 - 0.65 * smooth((t - 6.7) / 0.9);
+    { const a0 = smooth((t - 4.9) / 0.25) * back2, run0 = ease((t - 4.95) / 0.5), run1 = ease((t - 5.35) / 0.55), cut = smooth((t - 6.15) / 0.5);
+      const X = (v) => dx + v * kd, Y = (v) => dy + v * kd, gx = X(BAR);
+      if (a0 > 0) {
+        g.lineWidth = 2.2; g.strokeStyle = ink(0.85 * a0);
+        // the grid line from inland to the node, and the node
+        g.beginPath(); g.moveTo(X(GRID0), Y(0)); g.lineTo(lerp(X(GRID0), X(NODE), run0), Y(0)); g.stroke();
+        if (run0 >= 1) { g.fillStyle = ink(a0); g.beginPath(); g.arc(X(NODE), Y(0), 3.2, 0, 7); g.fill(); }
+        DBLOCKS.forEach(([bx, by]) => {
+          // the block, waiting for its connection
+          const bw = 9 * kd, bh = 12 * kd; g.fillStyle = `rgba(51,73,106,${(0.95 * a0).toFixed(3)})`; g.fillRect(X(bx) - bw / 2, Y(by) - bh / 2, bw, bh);
+          g.strokeStyle = ink(0.85 * a0); g.lineWidth = 1.6; g.strokeRect(X(bx) - bw / 2, Y(by) - bh / 2, bw, bh);
+          if (run1 <= 0) return;
+          // the branch from the node towards the block: solid up to the barrier, dashed past it, fading once the barrier is down
+          const ex = lerp(X(NODE), X(bx) - bw / 2, run1), ey = lerp(Y(0), Y(by), run1), kx = clamp((gx - X(NODE)) / Math.max(1e-3, ex - X(NODE)), 0, 1);
+          const mx = lerp(X(NODE), ex, kx), my = lerp(Y(0), ey, kx);
+          g.lineWidth = 2; g.strokeStyle = ink(0.8 * a0); g.beginPath(); g.moveTo(X(NODE), Y(0)); g.lineTo(mx, my); g.stroke();
+          if (ex > gx) { g.setLineDash([4, 4]); g.strokeStyle = ink(0.8 * a0 * (1 - 0.85 * cut)); g.beginPath(); g.moveTo(mx, my); g.lineTo(ex, ey); g.stroke(); g.setLineDash([]); } });
+      }
       // the one Dublin mark
       const am = smooth((t - 4.8) / 0.3);
       if (am > 0) { g.fillStyle = ink(am); g.beginPath(); g.arc(dx, dy, 4.5, 0, 7); g.fill(); g.strokeStyle = ink(0.6 * am); g.lineWidth = 1.5; g.beginPath(); g.arc(dx, dy, 9, 0, 7); g.stroke(); }
-      // the barrier: a post and a bar that swings down across the three lines
+      // the barrier: a post and a bar that swings down across the three branches
       const gt = back((t - 5.75) / 0.45), ag = smooth((t - 5.6) / 0.15);
-      if (ag > 0) { const top = dy - 34 * kd, bot = dy + 34 * kd, len = bot - top, ang = (1 - gt) * Math.PI / 2;
-        g.strokeStyle = ink(ag); g.lineWidth = 3; g.beginPath(); g.moveTo(gx - 7 * kd, top); g.lineTo(gx + 7 * kd, top); g.stroke();
+      if (ag > 0) { const top = Y(-25), len = 50 * kd, ang = (1 - gt) * Math.PI / 2;
+        g.strokeStyle = ink(ag); g.lineWidth = 3; g.beginPath(); g.moveTo(gx - 6 * kd, top); g.lineTo(gx + 6 * kd, top); g.stroke();
         g.fillStyle = ink(ag); g.beginPath(); g.arc(gx, top, 3.5, 0, 7); g.fill();
-        g.save(); g.translate(gx, top); g.rotate(-ang); g.fillStyle = ink(ag); const bw2 = Math.max(4, 2.6 * kd); g.fillRect(-bw2, 0, 2 * bw2, len);
-        g.fillStyle = 'rgba(11,20,32,0.9)'; for (let j = 1; j < 5; j += 2) g.fillRect(-bw2 + 1.5, len * j / 5, 2 * bw2 - 3, len / 5); g.restore(); } }
+        g.save(); g.translate(gx, top); g.rotate(-ang); g.fillStyle = ink(ag); const bw2 = Math.max(3, 2.4 * kd); g.fillRect(-bw2, 0, 2 * bw2, len);
+        g.fillStyle = 'rgba(11,20,32,0.9)'; for (let j = 1; j < 5; j += 2) g.fillRect(-bw2 + 1.2, len * j / 5, 2 * bw2 - 2.4, len / 5); g.restore(); } }
 
     // --- type ---
     // a quiet navy band under the top lines (and the landscape source line), so the moving map never runs under words
