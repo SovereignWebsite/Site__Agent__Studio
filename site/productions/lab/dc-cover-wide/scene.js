@@ -1,7 +1,7 @@
 // The cover and hook of the data-centres film 1, "Data centres are the wrong conversation" (beat 0, 6 s). Frame 0 is the
 // cover and is held unchanged to 0.5 s. The two-ways split: on the left one huge plain monolith (slate, ink outline,
 // dim and calm), too big to fit, running off the left of the 4:5 and square crops, with one thick power line into its
-// left face, "bigger data centres" and one sourced figure on its face; on the right one tiny generic tablet, lit teal,
+// left face, and one sourced figure as a caption on the floor under it (all data centres, worldwide); on the right one tiny generic tablet, lit teal,
 // drawing a small frame, named "the computers we already have". The contrast is the argument. Headline: "The answer isn't a bigger data centre.", "bigger" in amber.
 // From 0.5 s the tablet wipes its screen and draws the frame again, stroke by stroke, its light pulsing as each stroke
 // lands; the power line hums faintly the whole time. By 6 s the frame is back to its cover.
@@ -16,14 +16,14 @@ export const meta = {
   seconds: 6,
   sources: [
     { title: 'Dinis Cruz, "Data centres are the wrong conversation"', url: 'https://newsroom.sgit.ai/articles/data-centres-are-the-wrong-conversation.html' },
-    { title: 'IEA, Energy and AI (2025), as reported in the article', url: 'https://www.iea.org/reports/energy-and-ai' },
+    { title: 'IEA, Energy and AI (2025): all data centres worldwide, about 415 TWh in 2024, as reported in the article', url: 'https://www.iea.org/reports/energy-and-ai' },
     { title: 'The film\'s treatment: site/productions/data-centres/film1-treatment.md', url: 'https://github.com/SovereignWebsite/Site__Agent__Studio/tree/dev/site/productions/data-centres/film1-treatment.md' },
   ],
 };
 
 // ---- The picture, in picture units (1 unit = 1 px at 1280x720). Origin: the picture box's top-left; 576 wide. ----
 const PW = 576, GROUND = 262;
-const MONO = { x0: -202, y0: 13, x1: 260, y1: GROUND, dx: 28, dy: -19 };        // a 462 x 249 face, 28 deep: too big to fit
+const MONO = { x0: -202, y0: -71, x1: 260, y1: GROUND, dx: 28, dy: -19 };       // a 462 x 333 face, 28 deep: too big to fit
 const POWER = { y: 222, x0: -420, w: 9 };                                         // one thick line into its left face
 const K = 0.45;                                                                   // the screen's scale against its 80 x 100 drawing
 const TAB = { cx: 452, w: 80 * K + 12, h: 100 * K + 18, r: 6 };                   // the one small tablet, standing
@@ -62,17 +62,17 @@ const NAVY0 = '#0b1420', NAVY1 = '#12263a', INK = '#f4f1e8', AMBER = '#ffc857', 
 const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 const HEAD = [[['The answer isn’t a', INK]], [['bigger', AMBER], [' data centre.', INK]]];
 const LABEL = ['Drawn by code · voice made by AI', 'sources on the page'];
-const BLOCK_LABEL = 'bigger data centres', TAB_LABEL = ['the computers', 'we already have'];
-const FIGURE = '≈ 415 TWh a year', FIGURE_SRC = 'IEA, 2024';   // data centres' electricity use in 2024 (IEA, Energy and AI, 2025)
+const TAB_LABEL = ['the computers', 'we already have'];
+const FIGURE_HEAD = 'all data centres, worldwide:', FIGURE = '≈ 415 TWh (2024)', FIGURE_SRC = 'IEA, as reported';   // IEA, Energy and AI (2025)
 
 // ---- Layouts (screen px). pic: where the picture origin lands and its scale. ----
 const LAY = {
-  L: { head: { cx: 640, base: 124, size: 55, lead: 62, maxW: 528 }, pic: { x: 352, y: 226, s: 1 },
-    side: { x: 372, top: 252, plateY: 338, tabRight: 904, size: 28 },
-    label: { cx: 640, top: 522, size: 24, lead: 27, maxW: 576, lines: LABEL } },
-  P: { head: { cx: 360, base: 362, size: 64, lead: 74, maxW: 640 }, pic: { x: 113, y: 480, s: 1.1 },
-    side: { x: 24, top: 508, plateY: 600, tabRight: 696, size: 28 },
-    label: { cx: 360, top: 800, size: 24, lead: 30, maxW: 672, lines: [LABEL.join(' · ')] } },
+  L: { head: { cx: 640, base: 124, size: 55, lead: 62, maxW: 528 }, pic: { x: 352, y: 298, s: 1 },
+    side: { x: 380, capGap: 10, cap: 24, split: true, tabRight: 904, size: 32 },
+    label: { cx: 640, top: 642, size: 24, lead: 27, maxW: 576, lines: LABEL } },
+  P: { head: { cx: 360, base: 360, size: 62, lead: 72, maxW: 640 }, pic: { x: 113, y: 558, s: 1 },
+    side: { x: 24, capGap: 10, cap: 24, tabRight: 696, size: 32 },
+    label: { cx: 360, top: 902, size: 24, lead: 30, maxW: 672, lines: [LABEL.join(' · ')] } },
 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -215,18 +215,18 @@ void main() {
     Lb.lines.forEach((s, i) => { const m = g.measureText(s).width; g.letterSpacing = m > Lb.maxW ? `${-Math.min(0.8, (m - Lb.maxW) / s.length).toFixed(2)}px` : '0px';
       lw = Math.max(lw, g.measureText(s).width); g.fillText(s, Lb.cx, Lb.top + i * Lb.lead); g.letterSpacing = '0px'; });
     boxes.label = { x0: Lb.cx - lw / 2, x1: Lb.cx + lw / 2, top: Lb.top, bottom: Lb.top + (Lb.lines.length - 1) * Lb.lead + Lb.size * 1.0, size: Lb.size };
-    // the two sides, named in plain words: on the block's visible face, and above the small tablet in teal
-    const P = L.pic, S = L.side, faceR = P.x + MONO.x1 * P.s;
-    g.textAlign = 'left'; g.textBaseline = 'top'; g.font = `600 ${S.size}px ${FONT}`; g.fillStyle = INK;
-    const bl = g.measureText(BLOCK_LABEL).width <= faceR - S.x - 16 ? [BLOCK_LABEL] : ['bigger', 'data centres'];
-    bl.forEach((s, i) => g.fillText(s, S.x, S.top + i * S.size * 1.15));
-    boxes.blockLabel = { x0: S.x, x1: S.x + Math.max(...bl.map((s) => g.measureText(s).width)), top: S.top, bottom: S.top + bl.length * S.size * 1.15 };
-    // the figure: a small dark plate on the face, "≈ 415 TWh a year" over its source
-    g.font = `700 24px ${FONT}`; const fw = g.measureText(FIGURE).width, pw = fw + 24, ph = 66;
-    g.fillStyle = NAVY0; g.strokeStyle = 'rgba(244,241,232,0.85)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(S.x, S.plateY, pw, ph, 6); g.fill(); g.stroke();
-    g.fillStyle = INK; g.fillText(FIGURE, S.x + 12, S.plateY + 9);
-    g.font = `400 20px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.fillText(FIGURE_SRC, S.x + 12, S.plateY + 38);
-    boxes.plate = { x0: S.x, x1: S.x + pw, top: S.plateY, bottom: S.plateY + ph };
+    // one sourced figure as a caption on the floor under the block, no box; the small tablet named above it, in teal
+    const P = L.pic, S = L.side, gy = P.y + GROUND * P.s + S.capGap;
+    g.textAlign = 'left'; g.textBaseline = 'top';
+    g.font = `400 ${S.cap}px ${FONT}`; const hw = g.measureText(FIGURE_HEAD + ' ').width;
+    g.fillStyle = 'rgba(244,241,232,0.85)'; g.fillText(FIGURE_HEAD + ' ', S.x, gy);
+    // split after the colon where one line would run on past the block, under the tablet
+    const split = S.split, fx = split ? S.x : S.x + hw, fy = split ? gy + S.cap * 1.2 : gy;
+    g.font = `700 ${S.cap}px ${FONT}`; const fw = g.measureText(FIGURE).width; g.fillText(FIGURE, fx, fy);
+    // the source: under the caption, or (split) beside the figure on its line, smaller
+    const sx = split ? fx + fw + 14 : S.x, sy = split ? fy + 3 : fy + S.cap * 1.3;
+    g.font = `400 20px ${FONT}`; g.fillStyle = 'rgba(244,241,232,0.7)'; g.fillText(FIGURE_SRC, sx, sy); const sw = g.measureText(FIGURE_SRC).width;
+    boxes.caption = { x0: S.x, x1: Math.max(S.x + hw, sx + sw), top: gy, bottom: Math.max(fy + S.cap, sy + 20) };
     g.font = `600 ${S.size}px ${FONT}`; g.fillStyle = TEAL; g.textAlign = 'center';
     const tw = Math.max(...TAB_LABEL.map((s) => g.measureText(s).width)), tcx = Math.min(P.x + TAB.cx * P.s, S.tabRight - tw / 2);
     const tTop = P.y + TAB.y0 * P.s - 18 - TAB_LABEL.length * S.size * 1.15;
