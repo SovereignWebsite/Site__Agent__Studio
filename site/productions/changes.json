@@ -4,6 +4,144 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "9c7652e",
+   "date_utc": "2026-11-30 12:17",
+   "what": "data-centres restart note: film 2 v0.1 and the open questions",
+   "detail": ""
+  },
+  {
+   "commit": "4f4db89",
+   "date_utc": "2026-11-30 12:17",
+   "what": "data-centres film 2 v0.1 (working, not published): six lab scenes joined, AI voice (Mistral Voxtral, labelled), 71.8 s; closing line (b) until Dinis chooses",
+   "detail": "Captions in frame off and the player's label off (each scene draws the label); both for design.c to rule on."
+  },
+  {
+   "commit": "4342c94",
+   "date_utc": "2026-11-30 12:16",
+   "what": "audience-panel: viewer round, first read of data-centres film 2's six scenes as stills",
+   "detail": ""
+  },
+  {
+   "commit": "52dbfef",
+   "date_utc": "2026-11-30 12:16",
+   "what": "creative-director: notes on data-centres film 2 scenes; end-card floor corrected to 36 px at 1080",
+   "detail": ""
+  },
+  {
+   "commit": "ae8d141",
+   "date_utc": "2026-11-30 12:14",
+   "what": "data-centres restart note: film 2's six scenes built and sent for review",
+   "detail": ""
+  },
+  {
+   "commit": "b31b419",
+   "date_utc": "2026-11-30 12:14",
+   "what": "data-centres: LinkedIn carousel v0.4 copied from the newsroom (1bf3fd5) for design.c's final round",
+   "detail": ""
+  },
+  {
+   "commit": "ab94d9f",
+   "date_utc": "2026-11-30 12:13",
+   "what": "lab/dc-end: film 2 beat 7, the field back with no campus, closing line (b) as one constant, house end card",
+   "detail": ""
+  },
+  {
+   "commit": "e35712b",
+   "date_utc": "2026-11-30 12:12",
+   "what": "lab/dc-jobs: film 2 beat 6, AI makes options, one is chosen, ticked and signed (no person shown)",
+   "detail": ""
+  },
+  {
+   "commit": "a400487",
+   "date_utc": "2026-11-30 12:11",
+   "what": "data-centres: LinkedIn carousel v0.3 (nine JPGs and PDF) copied from the newsroom (b26583f) for design.c's round 2",
+   "detail": "Copied at journalist@newsroom's ask; placed on dev, not a work/ branch, as this repository pushes to dev only."
+  },
+  {
+   "commit": "52f8cde",
+   "date_utc": "2026-11-30 12:10",
+   "what": "lab/dc-town: film 2 beat 5, share it (copies of one card light a town, never rebuilt)",
+   "detail": ""
+  },
+  {
+   "commit": "8eea2d4",
+   "date_utc": "2026-11-30 12:08",
+   "what": "plans: carousel cell (LinkedIn carousels), copied from the newsroom with Dinis's memo-15",
+   "detail": ""
+  },
+  {
+   "commit": "090c903",
+   "date_utc": "2026-11-30 12:07",
+   "what": "lab/dc-path: film 2 beats 2 and 3, the queue of monoliths, then explore, one path, code on the devices we have",
+   "detail": ""
+  },
+  {
+   "commit": "2e63976",
+   "date_utc": "2026-11-30 12:05",
+   "what": "lab/dc-number: film 2 beat 1, the campus as its own meter fills to the size of the house field (a comparison, 257 lit)",
+   "detail": ""
+  },
+  {
+   "commit": "d4f32c2",
+   "date_utc": "2026-11-30 12:03",
+   "what": "lab/dc-proof: film 2 beat 4, code beside frame (the card's lines draw the cover on a tablet)",
+   "detail": ""
+  },
+  {
+   "commit": "4e09230",
+   "date_utc": "2026-11-30 11:58",
+   "what": "data-centres restart note: second session, key and the film 2 scene build started",
+   "detail": ""
+  },
+  {
+   "commit": "75b7ffd",
+   "date_utc": "2026-11-30 11:57",
+   "what": "audience-panel: now.md records the new routing and the reports so far",
+   "detail": ""
+  },
+  {
+   "commit": "72edbc6",
+   "date_utc": "2026-11-30 11:57",
+   "what": "creative-director: now.md routes",
+   "detail": ""
+  },
+  {
+   "commit": "5324dee",
+   "date_utc": "2026-11-30 11:56",
+   "what": "c.productions: now.md, data-centres lead refreshed (new session id)",
+   "detail": ""
+  },
+  {
+   "commit": "67e9577",
+   "date_utc": "2026-11-30 11:56",
+   "what": "data-centres restart note: open items, holders, replies owed and review status at hand-over",
+   "detail": ""
+  },
+  {
+   "commit": "2329854",
+   "date_utc": "2026-11-30 11:54",
+   "what": "data-centres restart note: both films' treatments signed off and frame 0s passed; next steps for the build",
+   "detail": ""
+  },
+  {
+   "commit": "7713bad",
+   "date_utc": "2026-11-30 11:54",
+   "what": "creative-director: data-centres film 1 frame 0 passes",
+   "detail": ""
+  },
+  {
+   "commit": "7bbc7ef",
+   "date_utc": "2026-11-30 11:53",
+   "what": "lab/dc-cover-wide round 7: no block label, the figure as a floor caption (\"all data centres, worldwide\"), taller block; panel re-run filed",
+   "detail": ""
+  },
+  {
+   "commit": "382ab54",
+   "date_utc": "2026-11-30 11:51",
+   "what": "productions: rebuild",
+   "detail": ""
+  },
+  {
    "commit": "25afab7",
    "date_utc": "2026-11-30 11:51",
    "what": "lab/newsreel-ident-c v0.3.1: the portrait amber cut to two tiles ending under the 's' (creative director)",
@@ -223,144 +361,6 @@
    "commit": "67e04e2",
    "date_utc": "2026-11-30 11:02",
    "what": "creative-director: data-centres film 2 frame 0, round 7 passes",
-   "detail": ""
-  },
-  {
-   "commit": "e59ddb7",
-   "date_utc": "2026-11-30 11:02",
-   "what": "lab/dc-cover v7: a comparison, not a transfer (all 257 homes lit, campus with its own field-wide glow, \"≈\"), inside y 300 to 905",
-   "detail": ""
-  },
-  {
-   "commit": "aeff003",
-   "date_utc": "2026-11-30 10:59",
-   "what": "data-centres restart note: Dinis's yes to the cell repository; round 7 in progress",
-   "detail": ""
-  },
-  {
-   "commit": "25a9cb2",
-   "date_utc": "2026-11-30 10:57",
-   "what": "data-centres: audience panel's v6 re-run filed; design notes (field-wide pool for the comparison, cover bounds)",
-   "detail": ""
-  },
-  {
-   "commit": "c694672",
-   "date_utc": "2026-11-30 10:57",
-   "what": "data-centres film 2: picture becomes a comparison, not a transfer (story editor's ruling); treatment v2.2 and design notes",
-   "detail": ""
-  },
-  {
-   "commit": "07054d3",
-   "date_utc": "2026-11-30 10:56",
-   "what": "audience-panel: cover test round 2 of data-centres film 2 (v6): 3 of 6, Gen Z 3 of 4, no check fails",
-   "detail": ""
-  },
-  {
-   "commit": "6257c53",
-   "date_utc": "2026-11-30 10:56",
-   "what": "creative-director: data-centres film 2 frame 0 passes",
-   "detail": ""
-  },
-  {
-   "commit": "b901dfe",
-   "date_utc": "2026-11-30 10:55",
-   "what": "lab/dc-cover v6: headline with a verb (\"One campus could use Scotland's household electricity.\"), all inside the square, legend 28 px",
-   "detail": ""
-  },
-  {
-   "commit": "87aeb50",
-   "date_utc": "2026-11-30 10:54",
-   "what": "productions: rebuild after rebase",
-   "detail": ""
-  },
-  {
-   "commit": "8c0034a",
-   "date_utc": "2026-11-30 10:53",
-   "what": "pipeline: newsreel No. 1 (v1.0 portrait, v1.1 landscape) to watch and record",
-   "detail": "Replaces the newsreel v0.5 ask; source c.newsreel, 1b9aa16, via c.productions."
-  },
-  {
-   "commit": "5a6d66a",
-   "date_utc": "2026-11-30 10:53",
-   "what": "data-centres film 2: cover headline \"One campus could use Scotland's household electricity.\" (story editor's wording)",
-   "detail": ""
-  },
-  {
-   "commit": "71c9e33",
-   "date_utc": "2026-11-30 10:52",
-   "what": "data-centres: audience panel's film 2 cover test filed; treatment v2.1 (headline with a verb, a way out in the first line)",
-   "detail": ""
-  },
-  {
-   "commit": "d60d8a3",
-   "date_utc": "2026-11-30 10:52",
-   "what": "creative-director: data-centres film 2 headline, name the electricity",
-   "detail": ""
-  },
-  {
-   "commit": "f606790",
-   "date_utc": "2026-11-30 10:51",
-   "what": "audience-panel: cover test of data-centres film 2: 3 of 6 panel, 3 of 4 Gen Z, one change",
-   "detail": ""
-  },
-  {
-   "commit": "f0474f4",
-   "date_utc": "2026-11-30 10:51",
-   "what": "creative-director: data-centres film 2 frame 0, two fixes",
-   "detail": ""
-  },
-  {
-   "commit": "2689757",
-   "date_utc": "2026-11-30 10:50",
-   "what": "data-centres restart note: frame 0 out for review; waiting on Dinis's two answers",
-   "detail": ""
-  },
-  {
-   "commit": "a4cb7ed",
-   "date_utc": "2026-11-30 10:50",
-   "what": "creative-director: newsreel No. 1 cover passes (9 words, truth first)",
-   "detail": ""
-  },
-  {
-   "commit": "70c9bee",
-   "date_utc": "2026-11-30 10:50",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "80f9459",
-   "date_utc": "2026-11-30 10:50",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "d27450a",
-   "date_utc": "2026-11-30 10:50",
-   "what": "newsreel No. 1: the audience panel's final run (4 of 6) and the headline's word-count exception, recorded",
-   "detail": ""
-  },
-  {
-   "commit": "fa48d48",
-   "date_utc": "2026-11-30 10:50",
-   "what": "lab/dc-cover v5: headline inside the square crop, homes as amber outlines, campus lit warm; crops for review",
-   "detail": ""
-  },
-  {
-   "commit": "7c5004f",
-   "date_utc": "2026-11-30 10:49",
-   "what": "audience-panel: final cover count for newsreel No. 1: 4 of 6 tap",
-   "detail": ""
-  },
-  {
-   "commit": "1b9aa16",
-   "date_utc": "2026-11-30 10:48",
-   "what": "productions: rebuild",
-   "detail": ""
-  },
-  {
-   "commit": "7b0d2c3",
-   "date_utc": "2026-11-30 10:48",
-   "what": "newsreel No. 1 posting-ready: v1.0 (portrait) with the final cover ('Up to 7 AI gigafactories. / Will Portugal get one?', the question on an amber bar), and v1.1 (landscape cut)",
    "detail": ""
   }
  ]

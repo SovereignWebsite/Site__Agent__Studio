@@ -335,6 +335,46 @@
    "id": "newsreel-ident-c",
    "title": "Newsreel ident C: the tiles",
    "beat": "3 s: our own azulejo-style tile wall flips in a wave and settles into the wordmark."
+  },
+  {
+   "id": "dc-cover",
+   "title": "Data centres film 2: the cover and hook",
+   "beat": "257 lit houses, one for every 10,000 of Scotland's households, over one planned 1 GW campus with its own power line (beat 0, 5 s)."
+  },
+  {
+   "id": "dc-cover-wide",
+   "title": "Data centres film 1: the cover",
+   "beat": "The two-ways split: one huge monolith too big to fit, against one tiny lit tablet (beat 0, 6 s)."
+  },
+  {
+   "id": "dc-number",
+   "title": "Data centres film 2: the number",
+   "beat": "The campus becomes its own meter, and 1 GW grows into an outline the size of the whole house field (beat 1, 8 s)."
+  },
+  {
+   "id": "dc-path",
+   "title": "Data centres film 2: why it is built, and the path",
+   "beat": "Beats 2 and 3 in one scene (17 s): a queue of plain monoliths fills in behind the campus, each with its own power line."
+  },
+  {
+   "id": "dc-proof",
+   "title": "Data centres film 2: our proof",
+   "beat": "The film's own cover code beside the tablet it draws on, each line lighting as the tablet draws it (beat 4, 7 s)."
+  },
+  {
+   "id": "dc-town",
+   "title": "Data centres film 2: share it",
+   "beat": "The devices become the first houses of a small town, and other lights arrive along many roads (beat 5, 6 s)."
+  },
+  {
+   "id": "dc-jobs",
+   "title": "Data centres film 2: jobs",
+   "beat": "One lit house whose window becomes a frame of rough sketches of the film's own pictures; no promise of jobs (beat 6, 12 s)."
+  },
+  {
+   "id": "dc-end",
+   "title": "Data centres film 2: the end",
+   "beat": "Back to the cover's field without the campus, and the closing line (beat 7, 6 s)."
   }
  ]
 }
