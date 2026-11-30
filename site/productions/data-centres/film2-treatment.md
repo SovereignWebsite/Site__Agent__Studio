@@ -187,6 +187,8 @@ VOICE
     (b) We don't need to build these for jobs our phones can already do.
     (c) Power for everyone. Not mainly for data centres.   (from Dinis's
         words of 30 Nov, dinis-words.md; offered 30 Nov)
+    (c2) Electricity for everyone. Not mainly for data centres.   (story
+        editor: "power" can be heard as political power; matches the cover)
     then: We need to use what we already have.
     Voice made by AI. Sources on the page.
 
