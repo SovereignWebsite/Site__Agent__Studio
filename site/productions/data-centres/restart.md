@@ -7,6 +7,7 @@ Read this first; everything below is history.
 - RULES LEARNED: never edit a lab scene a recorded or reviewed version uses; new ids instead (originals = v0.3s; -2 = film 2 v0.4 and film 1 v0.4; -3 = film 2 v0.5/v0.6). Two scene-smiths building at once: each reverts only shared files by explicit path. LinkedIn gets landscape only; Instagram and Shorts portrait only. End cards read "A Sovereign Web Studio film". Patterson et al. stays out until someone reads the paper.
 - MOVE: AgileCell__Video__Data-Centres now exists (https://github.com/SovereignWebsite/AgileCell__Video__Data-Centres, site data-centres.video.cells.sovereignweb.site), created by factory.c at Dinis's word. Do not attach it from a Site__Agent__Studio session. The next session starts with the cell repository as its source. There: publish your own key first, alone, at site/keys/<name>.json; videos never go in git; releases via releases/<tag>.json with tags video-vN or video-vN-pre (from the template or Org apply's next sweep). The films' sources stay here in Site__Agent__Studio (site/productions/data-centres/, lab/dc-*, lab/dc1-*) until Dinis says what moves.
 - Nothing is waiting on this lead except the LinkedIn links and Dinis's next ask.
+- ROUTES (1 Dec): conductor.c is now session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session); c.productions session_01Kw9UwDmA5VC49aq6xN4abh; instagram.c session_01Kw9UwBf2gRkufCCnZs335u.
 
 ## HAND-OVER from the second session (30 Nov 2026, about 13:20 UTC)
 Read this section first; the log below is history.
