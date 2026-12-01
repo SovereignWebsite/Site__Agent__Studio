@@ -113,7 +113,7 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     var m = typeof u === 'string' && u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : null;
   }
-  function isOld(p) { return /retired|superseded/i.test(p.status || ''); }
+  function isOld(p) { return /retired|superseded/i.test(p.status || '') || /deleted/i.test(p.note || ''); }
   function filmName(p) { return p.film ? String(p.film) : null; }
   function entry(p, ch) { for (var i = 0; i < p.channels.length; i++) if (p.channels[i].channel === ch) return p.channels[i]; return null; }
   function stateOf(p, ch) { var e = entry(p, ch); return e ? e.status : 'none'; }
@@ -163,9 +163,9 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
   function summary() {
     var counts = { sent: 0, scheduled: 0, held: 0, refused: 0 };
     data.posts.forEach(function (p) { p.channels.forEach(function (c) { if (counts[c.status] != null) counts[c.status]++; }); });
-    var groups = group(data.posts), unsetN = groups.filter(function (g) { return !g.film; }).length, named = groups.length - unsetN;
+    var groups = group(data.posts), unsetN = groups.filter(function (g) { return !g.film && g.posts.some(function (p) { return !isOld(p); }); }).length, named = groups.filter(function (g) { return g.film && g.posts.some(function (p) { return !isOld(p); }); }).length, histOnly = groups.filter(function (g) { return g.posts.every(isOld); }).length;
     var cur = data.posts.filter(function (p) { return !isOld(p); }).length;
-    $('summary').textContent = data.posts.length + ' posts (' + cur + ' current) in ' + groups.length + ' cards (' + named + ' films, ' + unsetN + ' posts with no film set). Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
+    $('summary').textContent = data.posts.length + ' ledger entries: ' + named + ' films and ' + unsetN + ' posts with no film set' + (histOnly ? ', plus ' + histOnly + ' deleted or retired card in history (' + cur + ' of the ' + data.posts.length + ' entries are current)' : ' (' + cur + ' current)') + '. Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
   }
 
   function chips(host, list, getSel, setSel) {
