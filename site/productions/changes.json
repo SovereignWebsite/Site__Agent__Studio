@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "208dbc9",
+   "date_utc": "2026-11-30 23:06",
+   "what": "Higgsfield brief v2.1 and experiment plan, after the media desk's review",
+   "detail": "A still first and a stop; continuity by reference still, never identity features; shot length follows the model\n(two 8 s shots if 5 s is not offered); our voice held by lip sync; stills under code motion for b-roll and the ident\nplate; costs from the media desk's ledger (about 186 to 210 at one take, 370 to 410 at the cap); presenters stay\ninternal until Dinis says yes in public."
+  },
+  {
    "commit": "169b43f",
    "date_utc": "2026-11-30 23:00",
    "what": "pipeline, published: Dinis's four states (Review, Record vX.Y, Done, Retired), each a colour, a label and an icon, with a legend",
@@ -355,12 +361,6 @@
    "commit": "d6dea7c",
    "date_utc": "2026-11-30 19:40",
    "what": "audience-panel: quick round on data-centres film 2 v0.4 landscape cut",
-   "detail": ""
-  },
-  {
-   "commit": "a9b0d34",
-   "date_utc": "2026-11-30 19:38",
-   "what": "creative-director: data-centres film 2 v0.4 landscape passes",
    "detail": ""
   }
  ]
