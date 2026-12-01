@@ -1,5 +1,13 @@
 # Restart note: data-centres cell (film lead)
 
+## HAND-OVER from the third session (1 Dec 2026, about 02:15 UTC)
+Read this first; everything below is history.
+- STATE: both films are DONE and POSTED (30 Nov, by instagram.c, with copy signed off by the story editor). Four recordings by Dinis: film 1 v0.3 landscape (brook-maple-5214), film 1 v0.4 portrait (drift-cloud-0576), film 2 v0.5 portrait (crane-spruce-0331), film 2 v0.6 landscape (marsh-onyx-2814). Links in the 22:14 log entry below. LinkedIn posts booked 1 Dec 13:00 (film 1) and 16:00 UTC (film 2); instagram.c will send their links.
+- SOURCES PAGE: https://studio.agents.sovereignweb.site/productions/data-centres/ , built by build.py (cell_page) from data-centres/page.json. Edit page.json, never index.html. Optional next step: add the post links once LinkedIn is live (if Dinis or c.productions want it).
+- RULES LEARNED: never edit a lab scene a recorded or reviewed version uses; new ids instead (originals = v0.3s; -2 = film 2 v0.4 and film 1 v0.4; -3 = film 2 v0.5/v0.6). Two scene-smiths building at once: each reverts only shared files by explicit path. LinkedIn gets landscape only; Instagram and Shorts portrait only. End cards read "A Sovereign Web Studio film". Patterson et al. stays out until someone reads the paper.
+- MOVE: AgileCell__Video__Data-Centres now exists (https://github.com/SovereignWebsite/AgileCell__Video__Data-Centres, site data-centres.video.cells.sovereignweb.site), created by factory.c at Dinis's word. Do not attach it from a Site__Agent__Studio session. The next session starts with the cell repository as its source. There: publish your own key first, alone, at site/keys/<name>.json; videos never go in git; releases via releases/<tag>.json with tags video-vN or video-vN-pre (from the template or Org apply's next sweep). The films' sources stay here in Site__Agent__Studio (site/productions/data-centres/, lab/dc-*, lab/dc1-*) until Dinis says what moves.
+- Nothing is waiting on this lead except the LinkedIn links and Dinis's next ask.
+
 ## HAND-OVER from the second session (30 Nov 2026, about 13:20 UTC)
 Read this section first; the log below is history.
 - You are the third session. Make your own key (tools/setup-signing.sh) and publish site/keys/c.productions-datacentres.json alone first. The second session's key is retired at site/keys/retired/c.productions-datacentres-2.json.
