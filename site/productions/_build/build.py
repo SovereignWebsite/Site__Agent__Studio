@@ -22,7 +22,7 @@ STATUS_WORDS = {"idea": "Idea", "scripting": "Scripting", "building": "Building"
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(text)
 
-def page(path, title, desc, body, scripts=()):
+def page(path, title, desc, body, scripts=(), head=""):
     url = f"{HOST}/productions/{path}"
     s = "".join(f'<script type="module" src="{e(x)}"></script>\n' for x in scripts)
     return f"""<!doctype html>
@@ -49,7 +49,7 @@ def page(path, title, desc, body, scripts=()):
 <meta name="twitter:image" content="{CARD}">
 <link rel="canonical" href="{e(url)}">
 <link rel="stylesheet" href="/productions/assets/productions.css">
-</head>
+{head}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header><p class="verbar"><a data-role="ver" href="/productions/changes.json">This site\u2019s version and what changed</a></p><nav aria-label="Site"><a href="/">Studio</a><a href="/productions/">Productions</a><a href="/productions/pipeline/">Pipeline</a><a href="/productions/published/">Published</a><a href="/productions/lab/">Scene lab</a><a href="/productions/send/">Talk to the agent</a><a href="/productions/#how">How review works</a><a href="/policy/">Policy</a><a href="https://github.com/SovereignWebsite/Site__Agent__Studio" class="gh">\u2605 GitHub</a></nav></header>
@@ -74,15 +74,26 @@ def valid(rec):
     except Exception: return False
 
 def player_file(P):
-    # which player a version loads: player.js (the first), "player": 2 (frozen 30 Nov 2026) or "player": 3 (new versions)
-    return {2: "assets/player2.js", 3: "assets/player3.js"}.get(P.get("player"), "assets/player.js")
+    # which player a version loads: player.js (the first), "player": 2 (frozen 30 Nov 2026), "player": 3, or "player": 4 (three.js from the CDN)
+    return {2: "assets/player2.js", 3: "assets/player3.js", 4: "assets/player4.js"}.get(P.get("player"), "assets/player.js")
+
+CDN_PIN = "assets/vendor/cdn-three-0.187.0.json"
+
+def importmap(P):
+    # "player": 4 takes three.js from the infrastructure team's CDN through an import map in the page's head, with an integrity hash per file
+    if P.get("player") != 4: return ""
+    pin = json.load(open(os.path.join(ROOT, CDN_PIN))); b = pin["base"]
+    sri = lambda h: "sha256-" + base64.b64encode(bytes.fromhex(h)).decode()
+    m = {"imports": {"three": b + "build/three.module.js", "three/addons/": pin["addons"]},
+         "integrity": {b + k: sri(h) for k, h in pin["files"].items()}}
+    return '<script type="importmap">' + json.dumps(m, separators=(",", ":")) + "</script>\n"
 
 def manifest(pid, ver, P):
     comps = sorted({s["component"] for s in P["scenes"] if s.get("component")})
     files = [player_file(P), f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
     files += [u.removeprefix("/productions/") for u in [P.get("brand_logo")] + [x.get("mark") for x in P["scenes"]] if u]
     if any(x.get("logo") == "navy" for x in P["scenes"]): files.append("assets/brand/sws-wordmark-navy.svg")
-    files += [f"lab/{c}/scene.js" for c in comps] + (["assets/vendor/three-0.187.0/three.module.min.js"] if comps else [])
+    files += [f"lab/{c}/scene.js" for c in comps] + ([CDN_PIN] if P.get("player") == 4 else ["assets/vendor/three-0.187.0/three.module.min.js"] if comps else [])
     rows = [{"path": f, "sha256": sha(open(os.path.join(ROOT, f), "rb").read())} for f in files]
     digest = sha("".join(f"{r['sha256']}  {r['path']}\n" for r in rows).encode())
     m = {"about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.", "production": pid, "version": ver, "digest": digest, "files": rows}
@@ -179,7 +190,7 @@ def version_page(prod, ver, P, m, recs, approved):
 <ol class="transcript">{trans}</ol>
 
 <h2 id="review">Review and sign-off</h2>
-<div data-review data-root="../../" data-approvers="{e(json.dumps(prod.get("approvers", [])))}">
+<div data-review data-root="{"../" * (pid.count("/") + 2)}" data-approvers="{e(json.dumps(prod.get("approvers", [])))}">
 <p data-role="files">Checking that the files served are the files of this version.</p>
 <p data-role="verdict"><strong class="wait">Signed for publishing: {"yes" if approved else "no"}.</strong></p>
 <div class="table" tabindex="0" role="region" aria-label="Reviews of this version"><table data-role="reviews"><caption class="vh">Reviews of this version</caption><thead><tr><th scope="col">Who</th><th scope="col">Says</th><th scope="col">Signature</th><th scope="col">Covers</th><th scope="col">May approve publishing</th><th scope="col">When (UTC)</th><th scope="col">Comments</th></tr></thead><tbody><tr><td colspan="7">{len(recs)} review record(s): your browser is checking each signature.</td></tr></tbody></table></div>
@@ -198,7 +209,7 @@ def version_page(prod, ver, P, m, recs, approved):
 </form>
 </div>
 """
-    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, ["/productions/" + player_file(P), "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"])
+    return page(f"{pid}/{ver}/", f"{prod['title']}: {ver}", prod["summary"], body, ["/productions/" + player_file(P), "/productions/assets/review.js", "/productions/assets/scenes.js", "/productions/assets/record-send.js"], head=importmap(P))
 
 def production_page(prod, versions):
     pid = prod["id"]; ver, P, m, recs, approved = versions[-1]
@@ -395,7 +406,7 @@ def board_page(prod, ver, P, vhtml):
 </div>
 </div>
 """
-    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, ["/productions/" + player_file(P), "/productions/assets/board.js"])); return True
+    write(f"{pid}/{ver}/board/index.html", page(f"{pid}/{ver}/board/", f"{prod['title']} {ver}: the storyboard", "Every scene in order with its frames, words and length, a preview beside it, and comments per scene.", body, ["/productions/" + player_file(P), "/productions/assets/board.js"], head=importmap(P))); return True
 
 def refresh_chart(M):
     # tokens re-read against work done, for one session and for the same work cut into fresh sessions (a model)

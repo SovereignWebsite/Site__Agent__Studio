@@ -1,0 +1,11 @@
+{
+ "about": "three.js 0.187.0 from the infrastructure team's CDN (Site__Tool__CDN), for versions with \"player\": 4. The build turns this into the page's import map with an integrity entry per file, and the version's manifest includes this file, so its digest covers the address and the hashes. Source and hashes: SOURCE.md next to the files on the CDN, re-checked by studio-manager on 1 Dec 2026.",
+ "version": "0.187.0",
+ "base": "https://cdn.tool.sovereignweb.site/three/0.187.0/",
+ "source": "https://cdn.tool.sovereignweb.site/three/0.187.0/SOURCE.md",
+ "addons": "https://cdn.tool.sovereignweb.site/three/0.187.0/examples/jsm/",
+ "files": {
+  "build/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+  "build/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+ }
+}
