@@ -54,9 +54,12 @@ legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(-
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .thumb{position:relative;width:100%;height:120px;background:linear-gradient(135deg,var(--accent),#0d2b20);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;overflow:hidden}
 .thumb.playing{height:auto;aspect-ratio:16/9}
+.thumb.pic{height:auto;aspect-ratio:16/9;padding:0;background:#0d1117}
+.thumb.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pt{margin:0;padding:.55rem .8rem 0}
 .thumb .t{font-size:1.05rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin:0}
 .thumb .k{font-size:.75rem;opacity:.85;text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
-.thumb button.play{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit}
+.thumb button.play{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-end;padding:.5rem;font:inherit}
 .thumb button.play span{background:rgba(0,0,0,.6);border-radius:999px;padding:.6rem 1.1rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .thumb button.play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -105,7 +108,7 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
   'use strict';
   var STATES = [['all', 'All'], ['sent', 'Live'], ['scheduled', 'Scheduled'], ['held', 'Held'], ['refused', 'Refused'], ['none', 'Not recorded']];
   var STATE_WORD = { sent: 'live', scheduled: 'scheduled', held: 'held', refused: 'refused', none: 'not recorded' };
-  var data, channelKeys = [], labels = {}, selCh = 'all', selSt = 'all', showHist = false;
+  var data, thumbs = {}, channelKeys = [], labels = {}, selCh = 'all', selSt = 'all', showHist = false;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function safeUrl(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : null; }
@@ -200,8 +203,17 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     var lead = cur[0] || posts[0];
     var c = el('article', 'card'), th = el('div', 'thumb');
     var name = g.film || (lead.title || lead.id);
-    th.appendChild(el('h3', 't', name));
-    th.appendChild(el('div', 'k', g.film ? (g.posts.length + ' post' + (g.posts.length === 1 ? '' : 's')) : 'film not set'));
+    var tk = g.film || g.posts[0].id, tm = thumbs[tk], hasPic = !!(tm && /^[A-Za-z0-9._-]+\.jpg$/.test(tm.file || ''));
+    if (hasPic) {
+      th.className = 'thumb pic';
+      var im = document.createElement('img');
+      im.src = 'thumbs/' + tm.file; im.width = tm.width || 640; im.height = tm.height || 360;
+      im.alt = tm.alt || ('Cover of ' + name); im.loading = 'lazy'; im.decoding = 'async';
+      th.appendChild(im);
+    } else {
+      th.appendChild(el('h3', 't', name));
+      th.appendChild(el('div', 'k', g.film ? (g.posts.length + ' post' + (g.posts.length === 1 ? '' : 's')) : 'film not set'));
+    }
     // player: first YouTube url among visible posts of the lead cut
     var yt = null;
     for (var i = 0; i < posts.length && !yt; i++) {
@@ -222,12 +234,13 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
         f.setAttribute('allowfullscreen', '');
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         th.textContent = '';
-        th.className = 'thumb playing';
+        th.className = 'thumb playing' + (hasPic ? ' pic' : '');
         th.appendChild(f);
       });
       th.appendChild(pb);
     }
     c.appendChild(th);
+    if (hasPic) c.appendChild(el('h3', 'pt', name));
     var body = el('div', 'body');
     if (!g.film) body.appendChild(el('p', 'meta', 'Film not set in the ledger. Post id: ' + lead.id));
     posts.forEach(function (p) {
@@ -264,6 +277,9 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     channelKeys = Object.keys(data.channels || {});
     channelKeys.forEach(function (k) { var t = String(data.channels[k] || ''); var s = t.split(/[,;(]/)[0].trim(); labels[k] = s && s.length <= 28 ? s : k; });
     summary();
+    return fetch('thumbs/sources.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (t) { thumbs = (t && t.thumbs) || {}; finish(); });
+  }
+  function finish() {
     var list = $('need-list'), items = needs();
     items.forEach(function (t) { list.appendChild(el('li', null, t)); });
     $('need').hidden = !items.length;
