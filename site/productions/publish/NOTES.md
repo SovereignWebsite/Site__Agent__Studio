@@ -5,6 +5,8 @@ Not a page; the developer's notes so a successor can pick up. Everything here is
 ## State, 29 Nov 2026
 - Key published alone (dev fd4a250). The four design questions of the plan went to Dinis through c.productions with recommendations; nothing is built until he answers.
 - Correction to the plan: Dinis's key 72ef359081a9e945 is his browser key on the feedback lane, known to c.productions but not yet published under site/keys/people/.
+- 1 Dec 2026 (from c.productions): the questions are still on Dinis's list, raised again on 30 Nov, no answer yet. Since 30 Nov films reach the platforms through instagram.c's film-release workflow in SovereignWebsite/Site__Platform__Instagram (an SG/Send code as its parameter, the hash checked, uploaded to a GitHub release, then Buffer), at Dinis's word in instagram.c's session. Build on it, do not compete: step 4 should end by handing that workflow the SG/Send code and the signed SHA-256.
+- conductor.c is session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session, 1 Dec).
 
 ## The look (design.c, 29 Nov 2026, summary)
 - One card "flow" under the player: h2 "Publish this version", line "Four steps. Nothing is posted until step 4."
