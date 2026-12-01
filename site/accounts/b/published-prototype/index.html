@@ -52,15 +52,15 @@ legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(-
 .cards{display:grid;gap:1rem;grid-template-columns:1fr}
 @media(min-width:44rem){.cards{grid-template-columns:1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.thumb{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent),#0d2b20);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;overflow:hidden}
-.thumb.v{aspect-ratio:9/16;max-height:26rem}
-.thumb .t{font-size:1.1rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.thumb{position:relative;width:100%;height:120px;background:linear-gradient(135deg,var(--accent),#0d2b20);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;overflow:hidden}
+.thumb.playing{height:auto;aspect-ratio:16/9}
+.thumb .t{font-size:1.05rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin:0}
 .thumb .k{font-size:.75rem;opacity:.85;text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
 .thumb button.play{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit}
 .thumb button.play span{background:rgba(0,0,0,.6);border-radius:999px;padding:.6rem 1.1rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .thumb button.play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.body{padding:.8rem .9rem 1rem;display:grid;gap:.7rem}
+.body{padding:.6rem .8rem .8rem;display:grid;gap:.5rem}
 .meta{font-size:.85rem;color:var(--muted);margin:0}
 .cut{border-top:1px solid var(--line);padding-top:.6rem}
 .cut:first-child{border-top:0;padding-top:0}
@@ -144,8 +144,8 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     var items = [];
     data.posts.forEach(function (p) {
       p.channels.forEach(function (c) {
-        if (c.status === 'held' || c.status === 'refused') {
-          items.push((p.title || p.id) + ' on ' + (labels[c.channel] || c.channel) + ': ' + c.status + (c.reason ? ' (' + c.reason + ')' : '') + (isOld(p) ? ' [retired cut]' : ''));
+        if ((c.status === 'held' || c.status === 'refused') && !isOld(p)) {
+          items.push((p.title || p.id) + ' on ' + (labels[c.channel] || c.channel) + ': ' + c.status + (c.reason ? ' (' + c.reason + ')' : ''));
         }
       });
     });
@@ -163,9 +163,9 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
   function summary() {
     var counts = { sent: 0, scheduled: 0, held: 0, refused: 0 };
     data.posts.forEach(function (p) { p.channels.forEach(function (c) { if (counts[c.status] != null) counts[c.status]++; }); });
-    var films = group(data.posts).length;
+    var groups = group(data.posts), unsetN = groups.filter(function (g) { return !g.film; }).length, named = groups.length - unsetN;
     var cur = data.posts.filter(function (p) { return !isOld(p); }).length;
-    $('summary').textContent = data.posts.length + ' posts (' + cur + ' current) in ' + films + ' film cards. Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
+    $('summary').textContent = data.posts.length + ' posts (' + cur + ' current) in ' + groups.length + ' cards (' + named + ' films, ' + unsetN + ' posts with no film set). Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
   }
 
   function chips(host, list, getSel, setSel) {
@@ -198,10 +198,9 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     if (!posts.length) return null;
     var cur = posts.filter(function (p) { return !isOld(p); });
     var lead = cur[0] || posts[0];
-    var vertical = lead.cut === 'vertical';
-    var c = el('article', 'card'), th = el('div', 'thumb' + (vertical ? ' v' : ''));
+    var c = el('article', 'card'), th = el('div', 'thumb');
     var name = g.film || (lead.title || lead.id);
-    th.appendChild(el('div', 't', name));
+    th.appendChild(el('h3', 't', name));
     th.appendChild(el('div', 'k', g.film ? (g.posts.length + ' post' + (g.posts.length === 1 ? '' : 's')) : 'film not set'));
     // player: first YouTube url among visible posts of the lead cut
     var yt = null;
@@ -223,13 +222,13 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
         f.setAttribute('allowfullscreen', '');
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         th.textContent = '';
+        th.className = 'thumb playing';
         th.appendChild(f);
       });
       th.appendChild(pb);
     }
     c.appendChild(th);
     var body = el('div', 'body');
-    body.appendChild(el('h3', null, name));
     if (!g.film) body.appendChild(el('p', 'meta', 'Film not set in the ledger. Post id: ' + lead.id));
     posts.forEach(function (p) {
       var row = el('div', 'cut' + (isOld(p) ? ' old' : ''));
