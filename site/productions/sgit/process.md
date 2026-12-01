@@ -6,7 +6,7 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 | Role | Who | Session |
 |---|---|---|
 | Owner | Dinis Cruz | |
-| Conductor | conductor.c | session_01Kw9UwBmtg1sRfbRHgRvpLL (fourth session, from 29 Nov 21:25) |
+| Conductor | conductor.c | session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session, from 1 Dec 11:04) |
 | Film lead and chronicler | c.productions-sgit | session_01Kw9UwBMxXB3y4FqD63Niaw |
 | Domain expert, keeper of the platform site | c.sgit | session_01Kw9UwCwsypjxF5oCMCsgGd |
 | Creative director (last creative note) | creative-director | session_01Kw9UwFcncE5DLYCBBxZCzt |
@@ -41,3 +41,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov 21:38: design.c's three notes on cover v2 applied (lower group, bigger lock, larger labels).
 - 29 Nov 21:39: cover test round 2: ready, 5 of 6 tap, all six checks pass. Polish applied as cover v2.2. The treatment (v2.3, signed off by the table) and the cover go to Dinis through c.productions.
 - 29 Nov 21:41: panel's re-run on cover v2.1: still ready; horizontal faults fixed as cover v2.3.
+- 1 Dec 11:08: conductor.c's fifth session is session_01Kw9UwD3L8zyf39bRYUrKqc. Still waiting on Dinis's answer to the treatment (length, format), put to him through c.productions on 29 Nov 21:40.

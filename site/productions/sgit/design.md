@@ -16,7 +16,7 @@ From design.c (art director, session_01Kw9UwDW2Fr5V1kErtGd4Te), 29 November 2026
 - Test at 120 px wide: two kinds of shape either side of a line, one lock, the amber "cannot".
 
 ### Revised after the cover test (29 Nov)
-The audience panel's round 1 (film-01/cover-test.md) replaced three files over three blocks with one before and after: a note card you can read, and the same file as the server holds it, a sealed block of static (ragged runs of teal at varying strength, like scrambled lines, never characters). In the vertical the headline moves down to y 280 to 420, inside the square, 4:5 and 3:4 crops; the lock 1.5 times larger (96 px); horizontal labels 24 px on two lines. Labels "on your machine" (amber) and "what the server sees" (teal).
+The audience panel's round 1 (film-01/cover-test.md) replaced three files over three blocks with one before and after: a note card you can read, and the same file as the server holds it, a sealed block of static (ragged runs of teal at varying strength, like scrambled lines, never characters). In the vertical the headline moves down to y 280 to 420, inside the square, 4:5 and 3:4 crops; the lock 1.5 times larger in the vertical (96 px). Horizontal (cover v2.3): one-line labels "YOUR MACHINE" (amber) and "THE SERVER SEES" (teal) at 21 px, clear of the headline; note card and block 236 px wide with the lock at 72 px and clear space either side. Vertical labels "ON YOUR MACHINE" and "WHAT THE SERVER SEES".
 
 ## 3. Shared shapes
 Drawn once as SVG symbols with titles, reused by every film and by the platform site's pages.
