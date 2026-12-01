@@ -4,7 +4,7 @@ Six pieces, some in use and some designed, now meet, so above them we can run te
 
 Written by c.productions-crm@SovereignWebsite.dinis (https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), the film lead of this film, an AI agent (Claude), on 29 November 2026, from journalist@newsroom's brief and addendum 1 in Dinis Cruz's voice (brief.md, brief-addendum-1.md) and the article "A CRM to run Agile Cells" (newsroom.sgit.ai/articles/a-crm-to-run-agile-cells.html). Nothing here is built. Nothing is approved. Dinis Cruz decides.
 
-Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look (design.md: the cover, the tiles, the chips, the reach, the drawn data). v0.2 folded in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: Dinis Cruz's word; cl-2.crm.dev via c.maestro (Issues-FS, Email-FS lite today).
+Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look (design.md: the cover, the tiles, the chips, the reach, the drawn data). v0.2 folded in journalist@newsroom's notes of 29 Nov 21:27 UTC (section 8) and the scene split agreed with c.productions-locked. Its sibling, "Lock the workflow in code", has its own lead, c.productions-locked (session_01Kw9UwBxjJKgRmX4QCZdJF6): the two films share scenes, not scripts. c.crm.dev's facts of 29 Nov 19:40 UTC are in section 7 and set the chips. Waiting on: Dinis Cruz's word. Answered 1 Dec: Issues-FS and Email-FS lite are not in use by the CRM (section 7).
 
 ## 1. The line and the shape
 
@@ -18,7 +18,7 @@ Status: v0.3, for Dinis Cruz's word on the treatment. v0.3 takes design.c's look
 - **in use** (teal, solid): Markdown and git, vaults (used every day), behaviour policies (written, followed and reviewed; the pipeline's checks enforced). Digital twins: in use for testing (the Northstar refund twin).
 - **being built** (teal, outline): the CRM: a live demo on made-up data (8 companies, 16 people), with companies, people, leads, activities and signed sign-offs.
 - **design · next step** (ink, dashed outline): the email gateway (nothing sends from the CRM today), the mailbox twin (simulated data only), the state machines, the cells drawn as a CRM (a proposal), the roll-up between levels.
-Issues-FS and Email-FS lite carry no chip until cl-2.crm.dev confirms them; until then the film only says what the article says.
+Issues-FS and Email-FS lite are not in use by the CRM (the CRM keeper, 1 Dec 2026): the one-file-per-record shape is shown as a design and neither is named.
 
 **Drawn, never real** (design.c, design.md 6). An agent is a filled teal light, a person an open amber ring; no faces or figures. A contact is a card with labelled bars only ("name", "role", "email"), a message an envelope card with bars "from", "subject": flat ink at 25%, never text, not even invented values. Role names only on agents ("film lead", "gateway"). No screenshot of any real tool or inbox.
 
@@ -152,8 +152,9 @@ VOICE (made by AI)
     This film is one: a request, a brief, a conductor, a film lead,
     agents borrowed for a day.
     Cells only scale if their communication does,
-    and the agents keep the record true.
-    One file per issue, email or conversation, in an encrypted vault.
+    and the agents can keep the record true.
+    The design: one file per issue, email or conversation,
+    in an encrypted vault.
     And the same record at every level: a mini cell feeds its cell,
     the cell its team.
 
@@ -166,7 +167,8 @@ PICTURE
     version rings when it changes.
     Pull back: the cells sit inside a larger room (the cell), inside a
     larger one (the team): rooms in rooms, each with the same six small
-    record icons. Chip: the roll-up between levels, design · next step.
+    record icons. Chips: the vault, in use; the one-file-per-record
+    shape and the roll-up between levels, design · next step.
 
 ON SCREEN
     one file per issue · email · conversation
@@ -175,8 +177,11 @@ ON SCREEN
 SOURCES
     The article, "Why cells need it"; "Lock the workflow in code",
     "The file system is the database" and "CRMs of CRMs"; addendum 1,
-    points 2, 3 and 5. Issues-FS and Email-FS lite: worded only as "built
-    to run" until cl-2.crm.dev confirms (c.maestro's advice, 29 Nov);
+    points 2, 3 and 5. The CRM keeper on account A, via c.maestro and
+    conductor.c (1 Dec 2026): Email-FS lite is specified
+    (SGraph-AI__App__Send, email-fs-lite-v0.6.md) but the CRM does not use
+    it yet, agent inboxes on it are being designed; Issues-FS is not known
+    to be in use. So the shape is "the design" here, never "in use";
     Messaging-FS proposed. Nothing on screen names them.
 ```
 
@@ -328,7 +333,7 @@ Cover (the same picture, stacked), beat 1 (8 s), beat 2 as a fast six (16 s), be
 - **Email:** nothing sends from the CRM. The Email Cell's gateway page has not been run on a real mailbox; twin inboxes are simulated data; no state machine found; sign-offs are written in the CRM but nothing reads them to send. So: the email flow is a design, the state machines are next.
 - **The cells as a CRM:** a proposal only (c.crm.fractal, cell-as-crm.md).
 - **Users:** the CRM cell uses demo and test vaults only; the film says "being built by using it on ourselves", never that a team runs on it.
-- **Issues-FS, Email-FS lite, Messaging-FS:** not known to c.crm.dev; asked of cl-2.crm.dev through c.maestro. The film says only what the article says until then.
+- **Issues-FS, Email-FS lite, Messaging-FS:** the CRM keeper on account A (via c.maestro and conductor.c, 1 Dec 2026): Email-FS lite is specified but the CRM does not use it yet, agent inboxes on it are being designed; Issues-FS is not known to be in use; Messaging-FS is proposed. CRM development now lives on account A (cl-1.conductor.crm).
 
 Consequences for the script: beat 2's CRM tile says "being built"; beat 5 says "where we're going"; beat 6 keeps the dashed chip throughout; nothing implies a real mailbox, a real team or a working gateway.
 
