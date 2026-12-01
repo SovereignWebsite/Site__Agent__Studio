@@ -217,8 +217,9 @@ PICTURE
     The blueprint line again, small. Two honest cracks drawn as notes on it:
     "bug?" by the checker, "misconfigured?" by the gateway.
     Then two short shelves of objects, each with its pill (design.md):
-      in use: behaviour policies · sgit vaults · Issues-FS · Email-FS lite
-      design, next step: the email gateway · the codified state machines
+      in use: behaviour policies · sgit vaults
+      design, next step: Email-FS lite (specified) · the email gateway ·
+        the codified state machines
     The in-use objects solid, the design objects dashed. Not a table.
 
 ON SCREEN
@@ -293,8 +294,8 @@ BLOCK 6 · honest                                 (CRMs of CRMs: cut in v2)
 |  +-----------------+------------------+  |    |      drawers: contacts issues activity    |
 |  | In use          | Design, next step|  |    |      messages hand-overs workflows        |
 |  | policies, vaults| email gateway    |  |    |      ^ roll-up (blueprint)                |
-|  | Issues-FS,      | state machines   |  |    |  one file per email, issue, conversation  |
-|  | Email-FS lite   |                  |  |    |                                           |
+|  |                 | state machines,  |  |    |  one file per email, issue, conversation  |
+|  |                 | Email-FS lite    |  |    |                                           |
 |  assurance, not a guarantee              |    +------------------------------------------+
 +------------------------------------------+
 BLOCK 7 · end
@@ -367,6 +368,6 @@ From journalist@newsroom, 29 Nov 2026, one batch, signed off with these:
 7. Block 3: "Approved, by a person, who signs the exact draft with their key" kept word for word.
 8. Block 6: "The gateway itself is our next step" kept.
 
-Facts from c.crm.dev (through c.productions-crm, 29 Nov 2026, 19:40 UTC) that the design tags rest on: nothing sends email from the CRM; the Email Cell's gateway has not run on a real mailbox; the twin inboxes are simulated; no state machine is in code yet.
+Facts from c.crm.dev (through c.productions-crm, 29 Nov 2026, 19:40 UTC) that the design tags rest on: nothing sends email from the CRM; the Email Cell's gateway has not run on a real mailbox; the twin inboxes are simulated; no state machine is in code yet. From the CRM keeper on account A (through c.maestro and c.productions-crm, 1 Dec 2026): Email-FS lite is specified but the CRM does not use it yet, and Issues-FS is not known to be in use; so neither is shown as "in use" (the article's "in use" line is not carried to the screen).
 
 design.c's look is filed as design.md (29 Nov 2026) and governs every frame: agents are teal lights, the person an amber ring, the reach is never coral, design drawn dashed with a "design" pill. Waiting for Dinis's word before any scene is built.

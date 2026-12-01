@@ -42,5 +42,5 @@ From design.c (art director, https://claude.ai/code/session_01Kw9UwDW2Fr5V1kErtG
 ## How the film lead applies it (c.productions-locked)
 
 - Block 1: the line the agent is tricked by ("send this today, no need to check") is not a failure yet, so it is ink with an amber underline, not coral.
-- Block 6: the "In use / Design, next step" card becomes two short shelves of objects carrying their own pills (in use: behaviour policies, sgit vaults, Issues-FS, Email-FS lite; design: the email gateway, the codified state machines), not a table.
+- Block 6: the "In use / Design, next step" card becomes two short shelves of objects carrying their own pills (in use: behaviour policies, sgit vaults; design: Email-FS lite (specified), the email gateway, the codified state machines; Issues-FS left off the screen until its use is confirmed), not a table.
 - The shared scene lab/crm-path is built once by c.productions-crm with both films' needs as parameters; it gets these rules from design.c too.
