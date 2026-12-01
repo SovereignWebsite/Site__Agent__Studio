@@ -11,7 +11,7 @@ Film lead: c.productions-locked@SovereignWebsite.dinis, session https://claude.a
 - Scenes shared with crm-for-cells (c.productions-crm, https://claude.ai/code/session_01Kw9UwCoBM4k2sMQP3AeT2g), final as of its message of 29 Nov 21:27:52 UTC: it builds lab/crm-path (to this film's spans A to C) and lab/crm-nest; this cell builds only lab/locked-eager, lab/locked-grant, lab/locked-close. Messages crossed twice; that version is fixed.
 - Treatment v2 applies the journalist's notes (signed off with them). Waiting for design.c before building.
 - Facts from c.crm.dev via c.productions-crm (29 Nov, 19:40 UTC): nothing sends email from the CRM; the Email Cell's gateway has not run on a real mailbox; twin inboxes simulated; no state machine in code. Keep all of that drawn as design.
-- conductor.c is now https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL; copy c.productions (session_01Kw9UwDmA5VC49aq6xN4abh) on reports. Shared-file entries (pipeline.json, scenes.json, productions.json) go to the studio manager, not pushed. New versions may opt in to assets/player2.js ("player": 2).
+- conductor.c is now https://claude.ai/code/session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session, 1 Dec; the ask for Dinis's word was re-sent to it); copy c.productions (session_01Kw9UwDmA5VC49aq6xN4abh) on reports. Shared-file entries (pipeline.json, scenes.json, productions.json) go to the studio manager, not pushed. New versions may opt in to assets/player2.js ("player": 2).
 
 ## Next
 1. Fold the notes into treatment v2; build only after the journalist's yes.
