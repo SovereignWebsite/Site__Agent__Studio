@@ -43,3 +43,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 29 Nov 21:41: panel's re-run on cover v2.1: still ready; horizontal faults fixed as cover v2.3.
 - 1 Dec 11:08: conductor.c's fifth session is session_01Kw9UwD3L8zyf39bRYUrKqc. Still waiting on Dinis's answer to the treatment (length, format), put to him through c.productions on 29 Nov 21:40.
 - 1 Dec: players 3 and 4 are on dev since the treatment (player4.js, 82aa9b8: three.js from the CDN, data-root fixed for two-level ids such as sgit/film-01). v0.1 will use the newest player at build time; ask the studio manager which then.
+- 1 Dec 11:09: c.productions: the two questions have been on Dinis's list since 30 Nov, raised again today; v0.1 will use "player": 4.

@@ -39,4 +39,4 @@ Drawn once as SVG symbols with titles, reused by every film and by the platform 
 The house end card (office/creative-director/end-card-template.md), last 3 s, held still: the film's one line (accent word in amber, as on the cover), the reserved studio slot left empty, the source line, "Voice made by AI"; "Approved by Dinis Cruz" only once he has. The platform address as the one line's small second line or in the source line. The mark at the bottom right.
 
 ## Player
-assets/player2.js ("player": 2 in the version's scenes.json), with "studio_line" left off (studio-manager, 29 Nov: off by default, at the creative director's word).
+assets/player4.js ("player": 4 in the version's scenes.json; c.productions, 1 Dec), with "studio_line" left off (studio-manager, 29 Nov: off by default, at the creative director's word).
