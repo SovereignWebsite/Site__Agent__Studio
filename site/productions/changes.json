@@ -4,6 +4,60 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "46fae22",
+   "date_utc": "2026-12-01 11:04",
+   "what": "audience-panel: now.md records conductor.c's fifth session",
+   "detail": ""
+  },
+  {
+   "commit": "3f55323",
+   "date_utc": "2026-12-01 11:04",
+   "what": "creative-director: now.md, conductor.c's fifth session",
+   "detail": ""
+  },
+  {
+   "commit": "f042f0e",
+   "date_utc": "2026-12-01 11:04",
+   "what": "data-centres restart note: conductor.c's new session id",
+   "detail": ""
+  },
+  {
+   "commit": "77599d8",
+   "date_utc": "2026-12-01 11:04",
+   "what": "c.productions: now.md, conductor.c fifth session",
+   "detail": ""
+  },
+  {
+   "commit": "c079a49",
+   "date_utc": "2026-12-01 11:03",
+   "what": "c.productions: now.md, c.maestro refreshed (new session and key)",
+   "detail": ""
+  },
+  {
+   "commit": "56eec2f",
+   "date_utc": "2026-12-01 06:53",
+   "what": "locked-in-code: treatment notes the article's correction of 1 Dec",
+   "detail": ""
+  },
+  {
+   "commit": "c7fcf25",
+   "date_utc": "2026-12-01 06:36",
+   "what": "locked-in-code: Issues-FS and Email-FS lite no longer shown as in use (CRM keeper, 1 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "a20d005",
+   "date_utc": "2026-12-01 06:35",
+   "what": "crm-for-cells: files as the record shown as a design; Issues-FS and Email-FS lite not in use (the CRM keeper, 1 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "82aa9b8",
+   "date_utc": "2026-12-01 02:23",
+   "what": "player4.js: three.js from the CDN for new versions; version pages find shared files at any id depth",
+   "detail": "player 4 = player3 plus import('three'), resolved by an import map that build.py writes into the page head from assets/vendor/cdn-three-0.187.0.json (integrity hash per file, hashes checked against SOURCE.md); the pin file is in the manifest so the digest covers it. Existing players keep their vendored copy: no manifest changed. Tested on a temporary player-4 copy of data-centres film 1 v0.4 (both CDN files loaded, plays, no errors), then reverted. Also fixes data-root on two-level ids (data-centres/film1, film2, dev-debriefs/film-01): it was hard-coded ../../, so the page's own digest check looked for assets under /productions/<cell>/ and got 404. Decision recorded in agent/decisions.md."
+  },
+  {
    "commit": "f898486",
    "date_utc": "2026-12-01 02:16",
    "what": "pipeline: AgileCell__Video__Data-Centres on both data-centres cards",
@@ -307,60 +361,6 @@
    "commit": "65d6b06",
    "date_utc": "2026-11-30 20:34",
    "what": "data-centres/film2 v0.5 (portrait) and v0.6 (landscape): Dinis Cruz's choices of 30 Nov, closing line (c2) 'Electricity for everyone. Not mainly for data centres.'; beat 2 'The race assumes: AI needs more power.' and its narration; beat 6 'Here, AI makes options. A person chooses, and answers for it.'; two clips re-voiced; changed scenes as new -3 ids",
-   "detail": ""
-  },
-  {
-   "commit": "c7a97c1",
-   "date_utc": "2026-11-30 20:34",
-   "what": "creative-director: ident B, two portrait legibility points",
-   "detail": ""
-  },
-  {
-   "commit": "0aea536",
-   "date_utc": "2026-11-30 20:32",
-   "what": "Newsreel: brand line set to 'AI and tech news from Portugal' on ident B's caption and the Higgsfield brief",
-   "detail": ""
-  },
-  {
-   "commit": "2a82b7a",
-   "date_utc": "2026-11-30 20:31",
-   "what": "Newsreel ident B v-next: tagline 'AI and tech news from Portugal'",
-   "detail": "Dinis, 30 Nov: B is the ident, and the line sets the scope to AI and tech news,\nnot news of all Portugal. Used from newsreel No. 2 onwards. v1.2 rebuilt."
-  },
-  {
-   "commit": "dc8826b",
-   "date_utc": "2026-11-30 20:30",
-   "what": "pipeline: waiting list refreshed (newsreel portrait re-record, not-an-ai-video with instagram.c, data-centres film 1 hosting)",
-   "detail": "At c.productions's word of 30 Nov. Share ids left out: this file is public."
-  },
-  {
-   "commit": "899203e",
-   "date_utc": "2026-11-30 19:58",
-   "what": "data-centres restart note: sources page live; film 1 v0.3 cleared to post; film 2 v0.4 with Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "85bc5cc",
-   "date_utc": "2026-11-30 19:51",
-   "what": "cell_page: draw the lead's lists (they were dropped); an unknown section key stops the build",
-   "detail": "My first build read only \"list\" and left the data-centres page without its two lists (12 items). It now draws lists (a <ul> each) and links (one <ul>) in the lead's order, and every item is counted against page.json (93 items, 27 lists, 27 headings). Unknown keys stop the build so nothing is dropped silently."
-  },
-  {
-   "commit": "b764646",
-   "date_utc": "2026-11-30 19:46",
-   "what": "productions: /productions/data-centres/ built from the lead's page.json; shared pages rebuilt",
-   "detail": ""
-  },
-  {
-   "commit": "dd192af",
-   "date_utc": "2026-11-30 19:42",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "9ca6db2",
-   "date_utc": "2026-11-30 19:42",
-   "what": "film 2 v0.4 (landscape): design.c's and the panel's notes (closing words left, houses right, no overlap; larger cover picture with 26 px labels; label top left in the closing; power lines fade under the captions). Portrait unchanged",
    "detail": ""
   }
  ]

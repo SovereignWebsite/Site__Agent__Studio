@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json. Each film may carry dinis_state (review, record, done or retired; record also takes record_version), drawn as a coloured badge by _build/states.py.",
- "updated": "2026-12-01 02:30 UTC",
+ "updated": "2026-12-01 11:20 UTC",
  "stages": [
   {
    "id": "brief",
@@ -88,9 +88,14 @@
      "platform": "YouTube (Dinis)",
      "cut": "horizontal",
      "url": "https://www.youtube.com/watch?v=0i40_fgOHcg"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/M2bozVqF7AI"
     }
    ],
-   "note": "The agent channel's YouTube Short is scheduled for 30 Nov 12:08 UTC. Case study: https://session-refresh.video.cells.sovereignweb.site/video/ (AgileCell__Video__Session-Refresh, 2224597).",
+   "note": "Case study: https://session-refresh.video.cells.sovereignweb.site/video/ (AgileCell__Video__Session-Refresh, 2224597).",
    "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh",
    "dinis_state": "done"
   },
@@ -168,9 +173,23 @@
      "platform": "LinkedIn",
      "cut": "vertical",
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532790720479416320"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "vertical",
+     "url": "https://www.youtube.com/shorts/WY8039gsEkU"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533153645517873152"
+    },
+    {
+     "platform": "YouTube",
+     "cut": "horizontal",
+     "url": "https://www.youtube.com/watch?v=mnBEHiVQANw"
     }
    ],
-   "note": "YouTube (agent channel) refused both cuts: daily upload limit for an unverified account. LinkedIn refused the landscape cut for now. instagram.c has asked Dinis whether to verify the channel or use his, and when to retry.",
    "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells",
    "dinis_state": "done"
   },
@@ -254,7 +273,7 @@
     {
      "platform": "YouTube (Dinis)",
      "cut": "vertical",
-     "url": "https://www.youtube.com/watch?v=hQG7d4rERQY"
+     "url": "https://www.youtube.com/shorts/hQG7d4rERQY"
     }
    ],
    "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish",
@@ -355,9 +374,14 @@
      "platform": "YouTube (Dinis)",
      "cut": "vertical",
      "url": "https://www.youtube.com/shorts/q4Z2W72iST0"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533470345173991425"
     }
    ],
-   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting. Scheduled: LinkedIn horizontal 2026-12-01 10:00 UTC.",
+   "note": "Its cell repository: SovereignWebsite/AgileCell__Video__Newsreel (live, 76cc654). v0.1 and v0.2 are for Dinis only, not for posting.",
    "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
    "dinis_state": "done"
   },
