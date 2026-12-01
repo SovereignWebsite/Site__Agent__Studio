@@ -8,7 +8,7 @@
 At any refresh: retire site/keys/audience-panel.json to site/keys/retired/ in a signed commit, make a new key with tools/setup-signing.sh, read personas.md and protocol.md, and carry on from the last report in reports/. The personas do not change on a restart.
 
 ## Routing (30 Nov 2026)
-- conductor.c: write to session_01Kw9UwBmtg1sRfbRHgRvpLL (the fourth session).
+- conductor.c: fifth session, session_01Kw9UwD3L8zyf39bRYUrKqc (from c.productions, 1 Dec 2026). The fourth (session_01Kw9UwBmtg1sRfbRHgRvpLL) has stopped.
 - Data-centres film lead, third session (from c.productions, 30 Nov): session_01Kw9UwDj6ZDK7635hSMBzyT. The second (session_01Kw9UwCe9cwmCrBh5BmN9vw) and the first (session_01Kw9UwBQPc2jhffuv5zpWyY) have stopped.
 
 ## Reports so far (reports/)
