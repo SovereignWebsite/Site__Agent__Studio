@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-12-01T22:20Z",
+ "read_at": "2026-12-02T03:59Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -1386,6 +1386,94 @@
      "status": "sent",
      "url": "https://www.youtube.com/shorts/YUb2OPVKZ_I",
      "at": "2026-11-30T21:53:43.538Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01__padel-guided-tour-landscape",
+   "film": "padel-studio/lesson-tour",
+   "cut": "horizontal",
+   "version": "v0.5",
+   "kind": "reel",
+   "title": "A guided tour of padel in six short lessons (Padel Studio)",
+   "sha256": [
+    "8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d"
+   ],
+   "captions": "site/posts/2026-12-01__padel-guided-tour-landscape/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533740001428357121",
+     "at": "2026-12-02T03:53:06.992Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=Ayi9SfQYmaI",
+     "at": "2026-12-02T03:52:55.485Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=fb_fwFd9_2c",
+     "at": "2026-12-02T03:52:57.992Z",
+     "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01__padel-guided-tour-portrait",
+   "film": "padel-studio/lesson-tour",
+   "cut": "vertical",
+   "version": "v0.5",
+   "kind": "reel",
+   "title": "A guided tour of padel in six short lessons (Padel Studio)",
+   "sha256": [
+    "8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d"
+   ],
+   "captions": "site/posts/2026-12-01__padel-guided-tour-portrait/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgboVAFBpL2/",
+     "at": "2026-12-02T03:52:05.517Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=6Ng4o-Kc6cg",
+     "at": "2026-12-02T03:51:20.835Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=wtt80mMhp-o",
+     "at": "2026-12-02T03:51:23.128Z",
      "reason": null
     },
     {

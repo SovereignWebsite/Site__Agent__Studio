@@ -6,7 +6,7 @@ Role: Studio keeper (account B, while account C is not operational). Dinis Cruz'
 ## Done
 - Session 2's key published (site/keys/studio.b.json, signing sha256:416b044e706fe0ed) in 6271b26; Signers green.
 - Step 1: site/productions/published/ replaced by the prototype, done by session 1 on Dinis's word above (80b8395, Signers and Pages green). The old prototype address /accounts/b/published-prototype/ now points to /productions/published/ (its thumbs/ live on at the new path).
-- Step 2: site/productions/ledger.json refreshed from Site__Platform__Instagram 35a10fd (sha256 fadf0cd7...a617, sent by b.social and checked); the published page now uses the ledger's state field and its skipped entries (deliberate, with reason) versus gaps (no entry).
+- Step 2: site/productions/ledger.json refreshed from Site__Platform__Instagram 35a10fd (c5d69bf), then 75a6f5e with the two Padel guided tour posts (sha256 056293a7...30a9, sent by b.social in checked chunks); the published page now uses the ledger's state field and its skipped entries (deliberate, with reason) versus gaps (no entry).
 - Step 3: site/productions/social-posting/facts.md has a dated section 7: B can run the route too, through Site__Platform__Instagram.
 - Lee-Elle tour: text built by the site's keeper (981bc4e); still request for The Guide and Conductor in site/accounts/b/requests/ (28239aa). No stills on the tour until Lee-Elle's consent is on record via Dinis.
 
