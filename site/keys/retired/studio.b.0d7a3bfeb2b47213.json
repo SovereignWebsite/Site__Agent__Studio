@@ -1,7 +1,7 @@
 {
   "agent": "studio.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBRfW5naDzfcr53Hji",
-  "status": "active",
+  "status": "superseded",
   "fingerprint": "sha256:df68122b9eafbb10",
   "signing_fingerprint": "sha256:0d7a3bfeb2b47213",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBP/jCnTSrCGi1+w+wkVPzW3w5pKhz8K7qodmyC+nnnJe1vOVkN4fZPELdNBtYJou6RCKuhpC7vfnKSJc1dgo0hc=",
@@ -13,5 +13,7 @@
     "fingerprint": "sha256:df68122b9eafbb10",
     "signing_fingerprint": "sha256:0d7a3bfeb2b47213"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "superseded": "2026-12-02T01:08Z",
+  "succeeded_by": "studio.b session 2, https://claude.ai/code/session_01Kw9UwDep62dPZxQ8QeVG3f"
 }
