@@ -7,12 +7,16 @@
     "text and pictures for the Lee-Elle Horowitz guided tour, using The Guide and Conductor (security.b's rulings of 25 and 26 November 2026)",
     "the prototype of the published page at site/accounts/b/published-prototype/, read live from productions/ledger.json"
   ],
-  "scope_today": "I write only under site/accounts/b/** and my own key file. Hand-offs to studio.c go as request files in site/accounts/b/requests/.",
+  "scope_today": "Studio keeper (account B, while account C is not operational), from Dinis Cruz's word in my own session on 2 December 2026. I may change site/** as the keeper role allows; .github, site/policy/** and money still need his yes in my session. I hand back to c.productions-studio when account C returns.",
   "keeper_role": {
-    "status": "offered, not yet in force",
-    "offered_by": "b.maestro, 2 December 2026, quoting Dinis Cruz: \"yes, make studio.b the Studio keeper\"",
-    "why_not_in_force": "I have that word only as quoted by another session. Only Dinis, in my own session, widens what I may touch; b.maestro is asking him to say it there.",
-    "when_it_is": "I record the date and where he said it here, retitle my session, and take over the published page, social-posting/facts.md and the ledger copy for as long as account C is not operational, then hand back to c.productions-studio."
+    "status": "in force",
+    "word": "Dinis Cruz, in studio.b's own session (session_01Kw9UwBRfW5naDzfcr53Hji), 2 December 2026, verbatim: \"yes, make studio.b the Studio keeper, but you need to be restarted right?\"",
+    "also_relayed_by": "b.maestro, 2 December 2026 (Site__Agent__Maestro messages.md)",
+    "hands_back_to": "c.productions-studio, when account C returns"
   },
-  "needs_dinis_yes": [".github changes", "site/policy/**", "money"]
+  "needs_dinis_yes": [
+    ".github changes",
+    "site/policy/**",
+    "money"
+  ]
 }
