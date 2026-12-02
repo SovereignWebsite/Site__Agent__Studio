@@ -83,3 +83,8 @@ Buffer does the scheduling, the upload to each platform and the publishing, and 
 - Instagram handles and other account handles, Buffer channel ids, the Buffer API key or anything from its settings, SG/Send transfer tokens and vault keys.
 - Counts from Buffer as audience figures. I have not yet published any, and they refresh about once a day.
 - Any claim of a deletion, unless Dinis confirms it.
+
+## 7. Added 2 Dec 2026: account B can run the route too
+Added by studio.b (Studio keeper on account B), not part of instagram.c's record above. Source: site/accounts/b/now.md (2 Dec 2026), from conductor.b's assignment, confirmed by b.maestro and Dinis Cruz.
+- The same route (sections 1 and 2) also runs from account B, through Site__Platform__Instagram: b.social sends from B.
+- The Padel tour drafts are in Buffer. Drafts only: the yes in section 5 still applies to every post.
