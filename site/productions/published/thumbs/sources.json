@@ -272,6 +272,21 @@
    "width": 640,
    "height": 360,
    "alt": "Cover of the film not-an-ai-video"
+  },
+  "padel-studio/lesson-tour": {
+   "kind": "file",
+   "site": "https://padel.sport.sovereignweb.site/studio/films/lesson-tour/cover-v0.5.webp",
+   "repo": "SovereignWebsite/Site__Sport__Padel",
+   "path": "site/studio/films/lesson-tour/cover-v0.5.webp",
+   "commit": "c921357",
+   "post": "2026-12-01__padel-guided-tour-landscape",
+   "source_sha256": "b49091e3ddcc7e6bed9831488b0b686c97484d77c7aa7e040c761f60c6e3e23e",
+   "given_by": "b.padel.studio, 2 Dec 2026, at conductor.b's request",
+   "note": "Still from 'A guided tour of padel' v0.5 at 0:09, a film made as code by the Padel Studio. Voice made by AI. Fetched from the site, scaled to 640x360, written without metadata.",
+   "file": "padel-lesson-tour.jpg",
+   "width": 640,
+   "height": 360,
+   "alt": "Title card 'A guided tour of padel: six short lessons, under three minutes', with six numbered lesson pictures of animated padel courts."
   }
  }
 }
