@@ -287,6 +287,21 @@
    "width": 640,
    "height": 360,
    "alt": "Title card 'A guided tour of padel: six short lessons, under three minutes', with six numbered lesson pictures of animated padel courts."
+  },
+  "promptugal-showreel": {
+   "kind": "file",
+   "site": "https://promptugal-showreel.video.cells.sovereignweb.site/media/cover-v1-quay-77.5s.jpg",
+   "repo": "SovereignWebsite/AgileCell__Video__PrompTugal-Showreel",
+   "path": "site/media/cover-v1-quay-77.5s.jpg",
+   "commit": "0dc1d67",
+   "post": "2026-12-02__promptugal-showreel-v1",
+   "source_sha256": "17544bcc9b0bc86c49f6e85b4c19094cc945e28fc697b76e8d7b4513965bba28",
+   "given_by": "b.showreel, 2 Dec 2026, at conductor.b's request",
+   "note": "Still from PrompTugal.news: Portugal, town by town (video-v1, 77.5 s). The presenters are AI-generated. The film's AI label (Apresentadores e vozes feitos por IA / Presenters and voices made by AI) is in the frame. Fetched from the site, scaled to 640x360, written without metadata.",
+   "file": "promptugal-showreel.jpg",
+   "width": 640,
+   "height": 360,
+   "alt": "Four smiling older presenters, two men and two women in working clothes, stand arm in arm on a fishing quay in the Algarve at golden hour, a painted boat beside them. A label reads: Presenters and voices made by AI."
   }
  }
 }
