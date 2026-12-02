@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-12-02T03:59Z",
+ "read_at": "2026-12-02T11:00Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -1482,6 +1482,50 @@
      "url": null,
      "at": null,
      "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-showreel-v1",
+   "film": "promptugal-showreel",
+   "cut": "horizontal",
+   "version": "v1",
+   "kind": "reel",
+   "title": "PrompTugal.news: Portugal, town by town",
+   "sha256": [
+    "f25197b21a2e024ab899632e1489c37cd1d39ec013ad9ecb4d81d31f97184174"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-showreel-v1/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533847023360602112",
+     "at": "2026-12-02T10:58:22.858Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=7il8pK2gzaw",
+     "at": "2026-12-02T10:58:06.959Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=55zVDGT0Eaw",
+     "at": "2026-12-02T10:58:09.705Z",
+     "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
   }
