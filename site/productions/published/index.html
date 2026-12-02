@@ -72,7 +72,7 @@ legend{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(-
 .badges{display:flex;flex-wrap:wrap;gap:.4rem}
 .b{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.2rem .7rem;border:1px solid currentColor;border-radius:8px;font-size:.85rem;text-decoration:none;background:transparent}
 .b strong{font-weight:600}
-.b.sent{color:var(--live)}.b.scheduled{color:var(--sched)}.b.held{color:var(--held)}.b.refused{color:var(--refused)}.b.none{color:var(--none);border-style:dashed}
+.b.sent{color:var(--live)}.b.scheduled{color:var(--sched)}.b.held{color:var(--held)}.b.refused{color:var(--refused)}.b.skipped{color:var(--none);border-style:dotted}.b.none{color:var(--none);border-style:dashed}
 .b.nolink{cursor:default}
 .old{opacity:.8}
 .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:4px;padding:0 .35rem;color:var(--muted)}
@@ -99,14 +99,14 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
 <label class="hist"><input type="checkbox" id="hist"> <span>Show history: retired and superseded cuts</span></label>
 <div class="cards" id="cards"></div>
 <footer>
-<p>States come from the ledger: sent, scheduled, held, refused. "Not recorded" means the ledger has no entry for that channel: it is neither a deliberate skip nor a confirmed gap until instagram.c records skipped channels with a reason. A post with no film set is shown as "film not set", not guessed. YouTube plays only when you press play, through the privacy-enhanced player (youtube-nocookie.com). Instagram and LinkedIn open in their own site.</p>
+<p>States come from the ledger: sent, scheduled, held, refused, skipped. "Skipped" is deliberate: the ledger gives the reason (hover or focus the badge). "Gap" means the ledger has no entry at all for that channel, so nobody has said why. Each post's state (current, superseded, retired or deleted) is the ledger's own field; anything not current is in the history. YouTube plays only when you press play, through the privacy-enhanced player (youtube-nocookie.com). Instagram and LinkedIn open in their own site.</p>
 </footer>
 </main>
 <script>
 (function () {
   'use strict';
-  var STATES = [['all', 'All'], ['sent', 'Live'], ['scheduled', 'Scheduled'], ['held', 'Held'], ['refused', 'Refused'], ['none', 'Not recorded']];
-  var STATE_WORD = { sent: 'live', scheduled: 'scheduled', held: 'held', refused: 'refused', none: 'not recorded' };
+  var STATES = [['all', 'All'], ['sent', 'Live'], ['scheduled', 'Scheduled'], ['held', 'Held'], ['refused', 'Refused'], ['skipped', 'Skipped (deliberate)'], ['none', 'Gap (no entry)']];
+  var STATE_WORD = { sent: 'live', scheduled: 'scheduled', held: 'held', refused: 'refused', skipped: 'skipped', none: 'gap' };
   var data, thumbs = {}, channelKeys = [], labels = {}, selCh = 'all', selSt = 'all', showHist = false;
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -115,7 +115,7 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     var m = typeof u === 'string' && u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : null;
   }
-  function isOld(p) { return /retired|superseded/i.test(p.status || '') || /deleted/i.test(p.note || ''); }
+  function isOld(p) { return p.state ? p.state !== 'current' : (/retired|superseded/i.test(p.status || '') || /deleted/i.test(p.note || '')); }
   function filmName(p) { return p.film ? String(p.film) : null; }
   function entry(p, ch) { for (var i = 0; i < p.channels.length; i++) if (p.channels[i].channel === ch) return p.channels[i]; return null; }
   function stateOf(p, ch) { var e = entry(p, ch); return e ? e.status : 'none'; }
@@ -158,16 +158,16 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     if (unset) items.push(unset + ' posts have no film set in the ledger (instagram.c fills this).');
     var gaps = 0;
     data.posts.forEach(function (p) { if (!isOld(p)) channelKeys.forEach(function (ch) { if (!entry(p, ch)) gaps++; }); });
-    items.push(gaps + ' channel slots on current posts have no entry (shown as "not recorded"; not yet marked deliberate or a gap).');
+    if (gaps) items.push(gaps + ' channel slots on current posts have no ledger entry and no reason (shown as "gap"): posted nowhere and not marked as a deliberate skip.');
     return items;
   }
 
   function summary() {
-    var counts = { sent: 0, scheduled: 0, held: 0, refused: 0 };
+    var counts = { sent: 0, scheduled: 0, held: 0, refused: 0, skipped: 0 };
     data.posts.forEach(function (p) { p.channels.forEach(function (c) { if (counts[c.status] != null) counts[c.status]++; }); });
     var groups = group(data.posts), unsetN = groups.filter(function (g) { return !g.film && g.posts.some(function (p) { return !isOld(p); }); }).length, named = groups.filter(function (g) { return g.film && g.posts.some(function (p) { return !isOld(p); }); }).length, histOnly = groups.filter(function (g) { return g.posts.every(isOld); }).length;
     var cur = data.posts.filter(function (p) { return !isOld(p); }).length;
-    $('summary').textContent = data.posts.length + ' ledger entries: ' + named + ' films and ' + unsetN + ' posts with no film set' + (histOnly ? ', plus ' + histOnly + ' deleted or retired card in history (' + cur + ' of the ' + data.posts.length + ' entries are current)' : ' (' + cur + ' current)') + '. Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
+    $('summary').textContent = data.posts.length + ' ledger entries: ' + named + ' films and ' + unsetN + ' posts with no film set' + (histOnly ? ', plus ' + histOnly + ' deleted or retired card in history (' + cur + ' of the ' + data.posts.length + ' entries are current)' : ' (' + cur + ' current)') + '. Across channels: ' + counts.sent + ' live, ' + counts.scheduled + ' scheduled, ' + counts.held + ' held, ' + counts.refused + ' refused, ' + counts.skipped + ' skipped on purpose. Ledger read ' + (data.read_at || 'at an unknown time') + '.';
   }
 
   function chips(host, list, getSel, setSel) {
@@ -202,7 +202,7 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
     var lead = cur[0] || posts[0];
     var c = el('article', 'card'), th = el('div', 'thumb');
     var name = g.film || (lead.title || lead.id);
-    var tk = g.film || g.posts[0].id, tm = thumbs[tk], hasPic = !!(tm && /^[A-Za-z0-9._-]+\.jpg$/.test(tm.file || ''));
+    var tm = (g.film && thumbs[g.film]) || thumbs[g.posts[0].id], hasPic = !!(tm && /^[A-Za-z0-9._-]+\.jpg$/.test(tm.file || ''));
     if (hasPic) {
       th.className = 'thumb pic';
       var im = document.createElement('img');
@@ -255,7 +255,7 @@ footer{margin:2rem 0 1rem;font-size:.85rem;color:var(--muted)}
         bs.appendChild(badge(p, ch));
       });
       row.appendChild(bs);
-      var note = [isOld(p) ? p.status : '', p.note].filter(Boolean).join('. ');
+      var note = [isOld(p) ? (p.state || p.status) : '', p.note].filter(Boolean).join('. ');
       if (note) row.appendChild(el('p', 'note', note));
       body.appendChild(row);
     });

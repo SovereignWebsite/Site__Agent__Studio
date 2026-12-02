@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-12-01T11:06Z",
+ "read_at": "2026-12-01T22:20Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -10,7 +10,7 @@
  "posts": [
   {
    "id": "2026-11-22__team-intro",
-   "film": null,
+   "film": "team-intro",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -18,6 +18,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-22__team-intro/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -39,6 +40,13 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531637462142586880",
      "at": "2026-11-26T08:38:22.582Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
@@ -52,6 +60,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-22__welcome/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "deleted",
    "note": "Reported deleted by Dinis on 23 Nov; Buffer still lists the old send.",
    "channels": [
     {
@@ -60,12 +69,26 @@
      "url": "https://www.instagram.com/p/DgD7igSn88v/",
      "at": "2026-11-22T22:57:25.759Z",
      "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "YouTube takes a Reel (one MP4) only (tools/ig-post.mjs)"
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "YouTube takes a Reel (one MP4) only (tools/ig-post.mjs)"
     }
    ]
   },
   {
    "id": "2026-11-22__welcome-reel",
-   "film": null,
+   "film": "welcome-reel",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -73,6 +96,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-22__welcome-reel/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -94,12 +118,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530659812137701376",
      "at": "2026-11-23T15:53:32.637Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-23__behaviour-policies",
-   "film": null,
+   "film": "behaviour-policies",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -107,6 +138,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__behaviour-policies/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -128,12 +160,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530736848143319040",
      "at": "2026-11-23T20:59:39.468Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-23__intro-riskmandate",
-   "film": null,
+   "film": "intro-riskmandate",
    "cut": null,
    "version": null,
    "kind": "carousel",
@@ -141,6 +180,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__intro-riskmandate/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -155,12 +195,26 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530659657447575552",
      "at": "2026-11-23T15:52:55.722Z",
      "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "YouTube takes a Reel (one MP4) only (tools/ig-post.mjs)"
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "YouTube takes a Reel (one MP4) only (tools/ig-post.mjs)"
     }
    ]
   },
   {
    "id": "2026-11-23__update-0200",
-   "film": null,
+   "film": "update-0200",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -168,6 +222,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__update-0200/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -189,12 +244,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531003298997469184",
      "at": "2026-11-24T14:38:26.272Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-23__update-0645",
-   "film": null,
+   "film": "update-0645",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -202,6 +264,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__update-0645/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -223,12 +286,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530912695731032064",
      "at": "2026-11-24T08:38:24.813Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-23__update-1045",
-   "film": null,
+   "film": "update-1045",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -236,6 +306,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__update-1045/post.json (captions, caption)",
    "previous_sends": 1,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -257,12 +328,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531275076223021056",
      "at": "2026-11-25T08:38:22.987Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-23__update-2245",
-   "film": null,
+   "film": "update-2245",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -270,6 +348,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-23__update-2245/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -291,12 +370,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531365675169124353",
      "at": "2026-11-25T14:38:23.505Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-24__update-1845",
-   "film": null,
+   "film": "update-1845",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -304,6 +390,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-24__update-1845/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -325,12 +412,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531071620409409536",
      "at": "2026-11-24T19:09:55.518Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-24__web-summit-galaxy",
-   "film": null,
+   "film": "web-summit-galaxy-reel",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -338,6 +432,8 @@
    "sha256": [],
    "captions": "site/posts/2026-11-24__web-summit-galaxy/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
+   "note": "studio.c's Reel of 24 Nov (presenter Rowan, approved by Dinis 24 Nov 10:47Z). Related to, not the same film as, the Studio production web-summit-galaxy ('A galaxy of agents', a WebGL scene briefed 27 Nov; status review, not published as at 1 Dec). Corrected by b.social at studio.b's evidence.",
    "channels": [
     {
      "channel": "instagram",
@@ -359,12 +455,19 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531728071763202048",
      "at": "2026-11-26T14:38:25.687Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
   {
    "id": "2026-11-24__why-websites",
-   "film": null,
+   "film": "why-websites",
    "cut": "vertical",
    "version": null,
    "kind": "reel",
@@ -372,6 +475,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-24__why-websites/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -393,6 +497,13 @@
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531999862301769728",
      "at": "2026-11-27T08:38:25.482Z",
      "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "This YouTube channel was added to Buffer on 28 Nov 2026 (tools/channels.json), after this post"
     }
    ]
   },
@@ -408,6 +519,7 @@
    ],
    "captions": "site/posts/2026-11-27__signed/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -449,6 +561,7 @@
    "sha256": [],
    "captions": "site/posts/2026-11-27__whose-website/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -492,6 +605,7 @@
    ],
    "captions": "site/posts/2026-11-28__agile-horizontal/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -521,6 +635,7 @@
    ],
    "captions": "site/posts/2026-11-28__agile-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "retired",
    "status": "retired, replaced by v0.6; never posted",
    "channels": [
     {
@@ -559,6 +674,7 @@
    ],
    "captions": "site/posts/2026-11-28__agile-vertical-v06/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -595,6 +711,7 @@
    ],
    "captions": "site/posts/2026-11-28__session-refresh/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -638,6 +755,7 @@
    ],
    "captions": "site/posts/2026-11-28__session-refresh-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "youtube@d8924f",
@@ -645,6 +763,13 @@
      "url": "https://www.youtube.com/watch?v=0i40_fgOHcg",
      "at": "2026-11-28T20:23:59.376Z",
      "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -660,6 +785,7 @@
    ],
    "captions": "site/posts/2026-11-29__agile-cells/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -696,6 +822,7 @@
    ],
    "captions": "site/posts/2026-11-29__agile-cells-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -725,6 +852,7 @@
    ],
    "captions": "site/posts/2026-11-29__aws-debrief-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -754,6 +882,7 @@
    ],
    "captions": "site/posts/2026-11-29__aws-debrief-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -790,6 +919,7 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-horizontal/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "superseded",
    "status": "superseded by v0.4; Dinis may delete",
    "channels": [
     {
@@ -827,6 +957,7 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-v04-horizontal/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -863,6 +994,7 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-v04-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -906,6 +1038,7 @@
    ],
    "captions": "site/posts/2026-11-29__build-not-run-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "superseded",
    "status": "superseded by v0.4; Dinis may delete",
    "channels": [
     {
@@ -950,12 +1083,13 @@
    ],
    "captions": "site/posts/2026-11-30__dc-film1-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-12-01T13:00:00Z",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533516222022238208",
+     "at": "2026-12-01T13:03:53.793Z",
      "reason": null
     },
     {
@@ -964,6 +1098,13 @@
      "url": "https://www.youtube.com/watch?v=1BgVQ_AOXo8",
      "at": "2026-11-30T21:59:01.619Z",
      "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -979,6 +1120,7 @@
    ],
    "captions": "site/posts/2026-11-30__dc-film1-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -993,6 +1135,13 @@
      "url": "https://www.youtube.com/shorts/dMDSrQH8h18",
      "at": "2026-11-30T22:08:52.425Z",
      "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1008,13 +1157,21 @@
    ],
    "captions": "site/posts/2026-11-30__dc-film2-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
-     "status": "scheduled",
-     "url": null,
-     "at": "2026-12-01T16:00:00Z",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533561528394883072",
+     "at": "2026-12-01T16:03:55.574Z",
      "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1030,6 +1187,7 @@
    ],
    "captions": "site/posts/2026-11-30__dc-film2-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -1044,6 +1202,13 @@
      "url": "https://www.youtube.com/shorts/3sT6KOzMVlQ",
      "at": "2026-11-30T22:02:14.561Z",
      "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1059,6 +1224,7 @@
    ],
    "captions": "site/posts/2026-11-30__how-we-publish/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -1095,6 +1261,7 @@
    ],
    "captions": "site/posts/2026-11-30__newsreel-no1-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -1109,6 +1276,13 @@
      "url": "https://www.youtube.com/watch?v=bmbcb2HEB2k",
      "at": "2026-11-30T21:57:50.021Z",
      "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1124,6 +1298,7 @@
    ],
    "captions": "site/posts/2026-11-30__newsreel-no1-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -1138,6 +1313,13 @@
      "url": "https://www.youtube.com/shorts/q4Z2W72iST0",
      "at": "2026-11-30T21:56:26.981Z",
      "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1153,6 +1335,7 @@
    ],
    "captions": "site/posts/2026-11-30__not-an-ai-landscape/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "linkedin",
@@ -1167,6 +1350,13 @@
      "url": "https://www.youtube.com/watch?v=1Dkgc7pErRE",
      "at": "2026-11-30T21:55:08.112Z",
      "reason": null
+    },
+    {
+     "channel": "instagram",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
   },
@@ -1182,6 +1372,7 @@
    ],
    "captions": "site/posts/2026-11-30__not-an-ai-vertical/post.json (captions, caption)",
    "previous_sends": 0,
+   "state": "current",
    "channels": [
     {
      "channel": "instagram",
@@ -1196,6 +1387,13 @@
      "url": "https://www.youtube.com/shorts/YUb2OPVKZ_I",
      "at": "2026-11-30T21:53:43.538Z",
      "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
     }
    ]
   }

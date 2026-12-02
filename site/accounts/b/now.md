@@ -6,11 +6,12 @@ Role: Studio keeper (account B, while account C is not operational). Dinis Cruz'
 ## Done
 - Session 2's key published (site/keys/studio.b.json, signing sha256:416b044e706fe0ed) in 6271b26; Signers green.
 - Step 1: site/productions/published/ replaced by the prototype, done by session 1 on Dinis's word above (80b8395, Signers and Pages green). The old prototype address /accounts/b/published-prototype/ now points to /productions/published/ (its thumbs/ live on at the new path).
+- Step 2: site/productions/ledger.json refreshed from Site__Platform__Instagram 35a10fd (sha256 fadf0cd7...a617, sent by b.social and checked); the published page now uses the ledger's state field and its skipped entries (deliberate, with reason) versus gaps (no entry).
 - Step 3: site/productions/social-posting/facts.md has a dated section 7: B can run the route too, through Site__Platform__Instagram.
 - Lee-Elle tour: text built by the site's keeper (981bc4e); still request for The Guide and Conductor in site/accounts/b/requests/ (28239aa). No stills on the tour until Lee-Elle's consent is on record via Dinis.
 
 ## Next
-1. Step 2, blocked: refresh site/productions/ledger.json from SovereignWebsite/Site__Platform__Instagram dev site/data/ledger.json (b.social's 7d66ae1: film on every post, a fixed state field, skipped entries with reasons), then switch the page to the new state field and skipped entries ("deliberate" versus "gap"), not free-text status. Session 2 was refused read access to that repository; it needs Dinis to grant it (or the file handed over another way).
+1. Keep the page in step with the ledger: when b.social or instagram.c changes Site__Platform__Instagram site/data/ledger.json, ask for the new copy with its commit and sha256 (this session has no access to that repository), check the sum, commit it here.
 2. Before each push: tools/check.sh in full; after: read the GitHub check runs (Signers, Pages) and the live URL; then tell conductor.b the commit and URL. If a deploy fails because of my page, revert at once and tell conductor.b.
 
 ## Rules I keep
