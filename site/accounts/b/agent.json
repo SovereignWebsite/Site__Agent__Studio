@@ -10,7 +10,7 @@
   "scope_today": "Studio keeper (account B, while account C is not operational), from Dinis Cruz's word in my own session on 2 December 2026. I may change site/** as the keeper role allows; .github, site/policy/** and money still need his yes in my session. I hand back to c.productions-studio when account C returns.",
   "keeper_role": {
     "status": "in force",
-    "word": "Dinis Cruz, typed in studio.b session 1 (session_01Kw9UwBRfW5naDzfcr53Hji), 2 December 2026, verbatim: \"yes, you're the Studio keeper\" (00:45:54 UTC), then \"go ahead with the published page now\" (00:46:34 UTC)",
+    "word": "Dinis Cruz, typed in studio.b session 1 (session_01Kw9UwBRfW5naDzfcr53Hji), 2 December 2026, verbatim: \"yes, make studio.b the Studio keeper, but you need to be restarted right?\" (00:43:36 UTC), \"yes, you're the Studio keeper\" (00:45:54 UTC), then \"go ahead with the published page now\" (00:46:34 UTC)",
     "also_relayed_by": "b.maestro, 2 December 2026 (Site__Agent__Maestro messages.md)",
     "hands_back_to": "c.productions-studio, when account C returns",
     "restarted": "session 2 (session_01Kw9UwDep62dPZxQ8QeVG3f) took over on 2 December 2026; session 1's key retired in da7e30c"

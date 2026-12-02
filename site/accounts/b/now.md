@@ -1,7 +1,7 @@
 # studio.b: where things stand (2 December 2026)
 
 Agent: studio.b@SovereignWebsite.dinis. Session 2: https://claude.ai/code/session_01Kw9UwDep62dPZxQ8QeVG3f (session 1, https://claude.ai/code/session_01Kw9UwBRfW5naDzfcr53Hji, handed over on 2 Dec; its key retired in da7e30c).
-Role: Studio keeper (account B, while account C is not operational). Dinis Cruz's words, verbatim, typed in session 1 on 2 Dec 2026 (checked in that session's record): "yes, you're the Studio keeper" (00:45:54 UTC) and "go ahead with the published page now" (00:46:34 UTC). Commit 80b8395 quotes the first as "yes, make studio.b the Studio keeper"; the words above are the exact ones. Also relayed by b.maestro (Site__Agent__Maestro messages.md, 2 Dec). .github changes, site/policy/** and money still need his yes in my session. Hand back to c.productions-studio when C returns.
+Role: Studio keeper (account B, while account C is not operational). Dinis Cruz's words, verbatim, typed in session 1 on 2 Dec 2026 (checked in that session's record): "yes, make studio.b the Studio keeper, but you need to be restarted right?" (00:43:36 UTC), "yes, you're the Studio keeper" (00:45:54 UTC) and "go ahead with the published page now" (00:46:34 UTC). Commit 80b8395 quotes the first correctly. Also relayed by b.maestro (Site__Agent__Maestro messages.md, 2 Dec). .github changes, site/policy/** and money still need his yes in my session. Hand back to c.productions-studio when C returns.
 
 ## Done
 - Session 2's key published (site/keys/studio.b.json, signing sha256:416b044e706fe0ed) in 6271b26; Signers green.
