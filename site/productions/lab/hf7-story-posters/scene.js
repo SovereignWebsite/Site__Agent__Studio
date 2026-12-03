@@ -73,7 +73,7 @@ const cover = (ia, ra, fx, fy, z) => {
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 // one picture, edge to edge in its rect: rect = the window in the picture (bottom-up); it can drain to grey and darken
 const FS = `precision highp float;
-uniform sampler2D map; uniform vec4 rect; uniform float sat, bright, blur;
+uniform sampler2D map; uniform vec4 rect; uniform float sat, bright, blur; uniform vec2 feather;
 varying vec2 vUv;
 void main(){
   vec2 uv = rect.xy + vUv * rect.zw;
@@ -84,7 +84,9 @@ void main(){
       col += texture2D(map, clamp(uv + d, 0.0, 1.0)).rgb * 0.06 + texture2D(map, clamp(uv + d * 2.0, 0.0, 1.0)).rgb * 0.04; }
   }
   float g = dot(col, vec3(0.299, 0.587, 0.114));
-  gl_FragColor = vec4(mix(vec3(g), col, sat) * bright, 1.0);
+  // feather (top, bottom) > 0 fades those edges out over that fraction of the height, so no edge shows
+  float a = feather.x > 0.0 ? smoothstep(0.0, feather.x, 1.0 - vUv.y) * smoothstep(0.0, feather.y, vUv.y) : 1.0;
+  gl_FragColor = vec4(mix(vec3(g), col, sat) * bright, a);
 }`;
 
 export async function create({ canvas, THREE, reduced }) {
@@ -104,8 +106,8 @@ export async function create({ canvas, THREE, reduced }) {
 
   const unit = keep(new THREE.PlaneGeometry(1, 1)), quad = keep(new THREE.PlaneGeometry(2, 2));
   const pics = texs.map((tx) => {
-    const u = { map: { value: tx }, rect: { value: new THREE.Vector4(0, 0, 1, 1) }, sat: { value: 1 }, bright: { value: 1 }, blur: { value: 0 } };
-    const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, depthTest: false, depthWrite: false })));
+    const u = { map: { value: tx }, rect: { value: new THREE.Vector4(0, 0, 1, 1) }, sat: { value: 1 }, bright: { value: 1 }, blur: { value: 0 }, feather: { value: new THREE.Vector2(0, 0) } };
+    const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, transparent: true, depthTest: false, depthWrite: false })));
     m.frustumCulled = false; m.visible = false; scene.add(m); return { m, u };
   });
 
@@ -170,12 +172,15 @@ export async function create({ canvas, THREE, reduced }) {
   const place = (k, r, win, o = {}) => {
     const { m, u } = pics[k]; m.visible = true;
     m.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0); m.scale.set(r.w, r.h, 1);
-    u.rect.value.set(win[0], 1 - win[1] - win[3], win[2], win[3]); u.sat.value = o.sat ?? 1; u.bright.value = o.bright ?? 1; u.blur.value = o.blur ?? 0; m.renderOrder = o.order ?? 1;
+    u.rect.value.set(win[0], 1 - win[1] - win[3], win[2], win[3]); u.sat.value = o.sat ?? 1; u.bright.value = o.bright ?? 1; u.blur.value = o.blur ?? 0; u.feather.value.set(...(o.feather ?? [0, 0])); m.renderOrder = o.order ?? 1;
   };
   const focusOf = (fp) => (L.port ? fp : [0.5, 0.5]);
   // the wipe: the incoming picture slides in from the right over the outgoing one, which moves a little left
   const wipeX = (a, next, t) => { const k = a === 0 ? 1 : ease((t - a) / SL), kn = next == null ? 0 : ease((t - next) / SL); return { k, kn, x: (1 - k) * W - kn * W * 0.3 }; };
   // words on a turn: in once its picture has landed, out before the next wipe starts (so nothing is clipped)
+  // a picture's label: full strength the whole time its picture is in place, gone the instant the next wipe starts
+  // (design.c: labels never dim with the picture, and never ride a wipe to be clipped)
+  const labelA = (a, next, t) => (a === 0 ? sstep(t / 0.15) : sstep((t - a - SL) / 0.12)) * (next == null || t < next ? 1 : 0);
   const wordsA = (a, next, t) => (a === 0 ? sstep(t / 0.25) : sstep((t - a - SL) / 0.25)) * (next == null ? 1 : 1 - sstep((t - next + 0.22) / 0.2));
 
   // span "storyboard" --------------------------------------------------------------------------------------------
@@ -203,21 +208,19 @@ export async function create({ canvas, THREE, reduced }) {
     let y = topY + 40 * s;
     if (q.i !== I_BAD) {
       c.font = font(Math.round(40 * s)); c.fillStyle = INK; c.globalAlpha = a * 0.75;
-      c.fillText(`${q.i + 1} of 6`, x, y);
+      c.fillText(`Frame ${q.i + 1}`, x, y);
       if (storyA > 0) {
-        const nw = c.measureText(`${q.i + 1} of 6`).width; c.globalAlpha = a * storyA; c.fillStyle = INK;
+        const nw = c.measureText(`Frame ${q.i + 1}`).width; c.globalAlpha = a * storyA; c.fillStyle = INK;
         c.font = font(Math.round(40 * s), 400); c.fillText('The story of Agile', x + nw + 24 * s, y);
       }
       c.globalAlpha = a; c.font = font(fs); c.fillStyle = INK; y += fs * 0.25;
       wrap(c, d.line, fs, maxW).forEach((l) => { y += fs * 1.08; c.fillText(l, x, y); });
     }
     c.restore();
-    aiLabel(c, W_IMG, a);
 
     // the verdict, on "Five of six worked": 5 of 6 large in amber; this frame, the sixth, judged not usable
     if (q.i === I_BAD) {
       const jk = sstep((t - T_VERDICT) / 0.3) * a;
-      strike(c, Math.min(w, h) * 0.22, 12 * s, sstep((t - T_VERDICT - 0.15) / 0.3), a);
       c.save(); c.globalAlpha = jk; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       c.shadowColor = 'rgba(11,20,32,0.9)'; c.shadowBlur = 14 * s;
       const big = Math.round((port ? 180 : 150) * s); let yy = topY + big * 0.82;
@@ -228,11 +231,16 @@ export async function create({ canvas, THREE, reduced }) {
       midShade(c, cy - 70 * s, cy + 50 * s, ka);
       c.save(); c.globalAlpha = ka; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       c.font = font(Math.round(64 * s)); c.fillStyle = CORAL; c.fillText('Frame 4: not usable', x, cy);
+      // the coral stroke through the words "Frame 4", drawn in left to right, inside the frame
+      const fw = c.measureText('Frame 4').width, sk = sstep((t - T_VERDICT - 0.5) / 0.3);
+      if (sk > 0) { c.shadowBlur = 0; c.strokeStyle = CORAL; c.lineWidth = 6 * s; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 6 * s, cy - 22 * s); c.lineTo(x - 6 * s + (fw + 12 * s) * sk, cy - 22 * s); c.stroke(); }
       c.font = font(Math.round(36 * s), 400); c.fillStyle = INK; c.fillText(FRAMES[I_BAD].why, x, cy + 52 * s);
       c.restore();
     }
     // the brief, on "before any code is written": our code draws the waterfall's steps over the picture
     if (q.i === I_WATER) sketch(c, t, y + 30 * s, a);
+    // the picture's one label, drawn last so no shade dims it: full strength whenever its picture is in place
+    aiLabel(c, W_IMG, labelA(q.a, next, t));
   };
 
   // the steps: four treads across the full width, each a drop lower, then a last fall. A dot at phase p is at that
@@ -298,7 +306,7 @@ export async function create({ canvas, THREE, reduced }) {
       if (caret > 0) { c.globalAlpha = caret; c.fillStyle = TEAL; c.fillRect(xe + 4 * s, ye - fs * 0.78, 4 * s, fs * 0.98); }
       c.restore();
       // pills do not ride: they fade before the wipe starts
-      const pa = wordsA(0, P2, t);
+      const pa = labelA(0, P2, t);
       pill(c, W_CODE_T, pad, yy + 30 * s, Math.round(28 * s), 'code', pa * sstep((t - done) / 0.3));
       aiLabel(c, W_IMG, pa);
     }
@@ -306,19 +314,19 @@ export async function create({ canvas, THREE, reduced }) {
     // right; in the landscape cut it pushes in on the letters until they go soft, because they are pixels.
     const w1 = wipeX(P2, null, t);
     if (t >= P2) {
-      const p = POSTERS[1], pk = ease((t - T_PAN) / PAN), pa = wordsA(P2, null, t);
+      const p = POSTERS[1], pk = ease((t - T_PAN) / PAN), pa = labelA(P2, null, t);
       if (!port) {
         place(N + 1, { x: w1.x, y: 0, w, h }, cover(p.ia, w / h, lerp(0.5, 0.2, pk), lerp(0.5, 0.11, pk), lerp(1.02, 1.9, pk)), { order: 3 });
         aiLabel(c, W_PAINT, pa);
       } else {
         // the backdrop: the same poster, cover-fit, blurred and darkened, edge to edge
-        place(N + 2, { x: w1.x, y: 0, w, h }, cover(p.ia, w / h, 0.5, 0.5, 1), { order: 3, blur: 0.012, bright: 0.38, sat: 0.8 });
-        // the sharp copy at the frame's width; the push keeps the title's centre (0.195, 0.11 of the picture) on a
-        // point that moves to the middle of the frame, so the whole title stays in view as it grows
+        place(N + 2, { x: w1.x, y: 0, w, h }, cover(p.ia, w / h, 0.5, 0.5, 1), { order: 3, blur: 0.012, bright: 0.5, sat: 0.85 });
+        // the sharp copy at the frame's width; the push grows it from its left edge, which stays on the frame's
+        // edge (so no side edge ever shows), while the title (0.03 to 0.36 of the picture's width) stays in view
         const z = lerp(1, 2.1, pk), rw = w * z, rh = rw / p.ia, hs = w / p.ia, y0 = h * 0.4 - hs / 2;
-        const ax = lerp(0.195 * w, w / 2, pk), ay = lerp(y0 + 0.11 * hs, h * 0.3, pk);
-        const r = { x: w1.x + ax - 0.195 * rw, y: ay - 0.11 * rh, w: rw, h: rh };
-        place(N + 1, r, [0, 0, 1, 1], { order: 4 });
+        const ay = lerp(y0 + 0.11 * hs, h * 0.3, pk);
+        const r = { x: w1.x, y: ay - 0.11 * rh, w: rw, h: rh };
+        place(N + 1, r, [0, 0, 1, 1], { order: 4, feather: [0.05, 0.22] });
         // its one label, on the sharp copy, bottom left inside it (above the caption band)
         const fs = Math.round(28 * s), [, ph] = pill(c, W_PAINT, 0, 0, fs, 'ai', 0);
         pill(c, W_PAINT, Math.max(r.x, 0) + pad, Math.min(r.y + r.h, L.safeY) - pad - ph, fs, 'ai', pa);
