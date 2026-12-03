@@ -1,7 +1,7 @@
 # The art of the possible: Higgsfield: script, v0.5
 
-1. **cover** (8 s): On the twenty-ninth of November, we ran our first experiment with Higgsfield, an AI service for images and video.
-2. **open** (16 s): The question: what can it add to films our code draws, and at what cost? We asked it for twenty things. A still cost about two credits. A clip, fourteen to eighty.
+1. **cover** (9 s): On the twenty-ninth of November, we ran the studio's first experiment with Higgsfield, an AI service for images and video.
+2. **open** (13 s): The question: what can it add to films drawn in code, and at what cost? We asked it for twenty things. A still cost about two credits. A clip, fourteen to eighty.
 3. **wall** (4 s): Eighteen came back. Two were never run.
 4. **plate** (7 s): A plate, for two credits. Our code sets the title on top, so the words are always exact.
 5. **storyboard** (11 s): Storyboard frames, for a scene of The story of Agile. Five of six worked. The builder sees the idea before any code is written.
@@ -13,4 +13,4 @@
 11. **lantern** (10 s): A lantern, as a sprite sheet and a 3D model. Our code decides where it walks, and how the light falls.
 12. **clips** (10 s): Clips cost far more. Of these four, one was worth keeping: a slow mist loop. The eighty-credit one failed from a weak start.
 13. **retest** (14 s): A fair retest, from the good plate. The clip is faithful. But it cost eighty credits, forty stills, for motion our code can add.
-14. **close** (10 s): So, the answer. Eleven of eighteen were usable. Stills, yes. Clips, not yet.
+14. **close** (12 s): So, the answer. Eleven of the eighteen results were usable. Stills, yes. Clips, not yet.

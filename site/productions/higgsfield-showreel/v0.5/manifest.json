@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.5",
- "digest": "8f259e69554162485ebed7eaf474a96a6529e2b81d2b3df00e75ea7793c55eb0",
+ "digest": "04b33f871cbb7d7b970548318656868d3604493892b1fc3811dd468ef6f3f98b",
  "files": [
   {
    "path": "assets/player4.js",
@@ -10,15 +10,15 @@
   },
   {
    "path": "higgsfield-showreel/v0.5/scenes.json",
-   "sha256": "0e429142c082b0b6593c5d14010e6949d8d8bcc065899b0f0842aa553af21834"
+   "sha256": "c7601010a90c5d1e50a24b37062098809b56d0bdf71cdeb372d947d395d17b16"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/01-cover.mp3",
-   "sha256": "398ac5a20a6b44b3ea879eef331df45a185d14316aab114b3aacdf6d689a015b"
+   "sha256": "da785cbaacdab6622ef49e8b68d81e68856201da7d08f941a69568a8e5447633"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/02-open.mp3",
-   "sha256": "ef90d193346c3c4cc3744e9c1c6bc9fb3a9425d17cc2c0c97c1a7398d0f17475"
+   "sha256": "ad1a415ec08ccb2dd87707a679254301a52e5978aebf9e74988af70d4915d271"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/03-wall.mp3",
@@ -66,7 +66,7 @@
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/14-close.mp3",
-   "sha256": "9559a4c4c34483a4609aaded94e8c9e7e00d0d262b26b331a9967350f73e3b85"
+   "sha256": "643dfb276dfb647367d319f04cfcc2abfa12afc0272e9da98a8bdc35065700c7"
   },
   {
    "path": "assets/brand/sws-wordmark-navy.svg",
@@ -75,10 +75,6 @@
   {
    "path": "lab/hf-icons-lantern/scene.js",
    "sha256": "d0feeb990f3f8a7ee978bd1a5286f988185cba3f61836cdc1f32732e81a47895"
-  },
-  {
-   "path": "lab/hf2-clips/scene.js",
-   "sha256": "4b8805f833de9b273286276e5169d45ec7eaa3e904ef8407e66694e5252ed626"
   },
   {
    "path": "lab/hf2-lantern/scene.js",
@@ -93,24 +89,24 @@
    "sha256": "0c13159feb17d60d1d5c2df4dec44a85866414f3780209e9b3afa7d4a1dc16e8"
   },
   {
-   "path": "lab/hf4-retest/scene.js",
-   "sha256": "55d4b157f396965b69938e8f55149484608a05a626718d097caa62c622d546e6"
-  },
-  {
-   "path": "lab/hf4-storyboard/scene.js",
-   "sha256": "fab3f9bb65c1c7320f19bcfc216a2a2c024cd3d141781fabd9f4eaae52286a57"
-  },
-  {
-   "path": "lab/hf4-wall/scene.js",
-   "sha256": "bd09e6f8dc0ff6d25609bed1ac34f382c7cc50e90233f5873d832f0964013913"
-  },
-  {
-   "path": "lab/hf4-words/scene.js",
-   "sha256": "6d81380af89a7adcf647a9d6b701eb9a605a17a674dafbb436f5fba53c34668a"
-  },
-  {
    "path": "lab/hf6-cover/scene.js",
-   "sha256": "83ed1d93c309cb33dac7034dd717328c754c7de2454c5506fa77e7631c734c24"
+   "sha256": "ed995178c54d1e86fdd1ca667142fa510b54dc7a4f370babaa6645b94623de0d"
+  },
+  {
+   "path": "lab/hf6-look-retest/scene.js",
+   "sha256": "a9b3db3b93dbb268327b698301a5a424f65fe041024ee19198f6049abc6a5a33"
+  },
+  {
+   "path": "lab/hf6-story-posters/scene.js",
+   "sha256": "217cc3923fea7438d1a5f41aed86a41aed4924d3b39503ca8711a56fb0efbec2"
+  },
+  {
+   "path": "lab/hf6-wall/scene.js",
+   "sha256": "0f7fa7fe8406cd0c2a8c1e66ea62385161a4a419b8ca3b29a7fcdebb42e12ba4"
+  },
+  {
+   "path": "lab/hf6-words-clips/scene.js",
+   "sha256": "126f3ca04d759190c7ae5ac94324bce248eabcfe682937323e522fe2eb3073f6"
   },
   {
    "path": "assets/vendor/cdn-three-0.187.0.json",

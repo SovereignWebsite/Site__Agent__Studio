@@ -58,10 +58,10 @@
   {
    "id": "open",
    "kind": "component",
-   "component": "hf4-wall",
+   "component": "hf6-wall",
    "span": [
     0,
-    7
+    13.15
    ],
    "seconds": 13.15,
    "title": "The point",
@@ -83,10 +83,10 @@
   {
    "id": "wall",
    "kind": "component",
-   "component": "hf4-wall",
+   "component": "hf6-wall",
    "span": [
-    7,
-    13
+    13.15,
+    17.65
    ],
    "seconds": 4.5,
    "title": "The wall",
@@ -133,10 +133,10 @@
   {
    "id": "storyboard",
    "kind": "component",
-   "component": "hf4-storyboard",
+   "component": "hf6-story-posters",
    "span": [
     0,
-    15
+    11.3
    ],
    "seconds": 11.29,
    "title": "Storyboard frames",
@@ -183,10 +183,10 @@
   {
    "id": "posters",
    "kind": "component",
-   "component": "hf4-mist-posters",
+   "component": "hf6-story-posters",
    "span": [
-    10,
-    22
+    11.3,
+    17.7
    ],
    "seconds": 6.44,
    "title": "Posters",
@@ -208,10 +208,10 @@
   {
    "id": "words",
    "kind": "component",
-   "component": "hf4-words",
+   "component": "hf6-words-clips",
    "span": [
     0,
-    14
+    10.6
    ],
    "seconds": 10.56,
    "title": "Words",
@@ -258,10 +258,10 @@
   {
    "id": "look",
    "kind": "component",
-   "component": "hf2-plate-look",
+   "component": "hf6-look-retest",
    "span": [
-    7,
-    15
+    0,
+    5.9
    ],
    "seconds": 5.86,
    "title": "Our own look",
@@ -308,10 +308,10 @@
   {
    "id": "clips",
    "kind": "component",
-   "component": "hf2-clips",
+   "component": "hf6-words-clips",
    "span": [
-    0,
-    9
+    10.6,
+    21.0
    ],
    "seconds": 10.41,
    "title": "Clips",
@@ -333,10 +333,10 @@
   {
    "id": "retest",
    "kind": "component",
-   "component": "hf4-retest",
+   "component": "hf6-look-retest",
    "span": [
-    0,
-    12
+    5.9,
+    19.8
    ],
    "seconds": 13.93,
    "title": "A fair retest",
@@ -358,10 +358,10 @@
   {
    "id": "close",
    "kind": "component",
-   "component": "hf4-wall",
+   "component": "hf6-wall",
    "span": [
-    13,
-    21
+    17.65,
+    29.9
    ],
    "seconds": 12.26,
    "title": "The verdict",
