@@ -24,6 +24,8 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 
 - New versions only: opt in to assets/player2.js with "player": 2 in scenes.json (studio-manager, session_01Kw9UwBBpooxbo14PMKAAxe, 29 Nov); never on a signed version. Shared files (pipeline.json, scenes.json lists, productions.json) go to studio-manager as entries, not pushed by this cell. conductor.c: session_01Kw9UwD3L8zyf39bRYUrKqc (from 1 Dec 11:04 UTC).
 
+- From the next version: "player": 4 (picture fills the canvas; safe_area only for words, labels and brand; no scale), checked with _build/margins.js (10% a side). Dinis, 3 Dec, via c.productions and studio-manager (agent/learnings.md bba04f8). Recorded v0.2 and v0.3 stay as they are.
+
 ## The cell's own repository
 SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (site aws-debrief-01.video.cells.sovereignweb.site), made at Dinis Cruz's word (c.maestro, 29 Nov ~16:30 UTC). Key published there (c3cd86d); the film's record moved to site/film/ (926dcc8); cell.json, now.md, backlog.json, board.json and chronicle.md kept there from now on. The studio keeps the shared player and the live lab/dd-* blocks it plays; this folder stays as the player's input until the studio says otherwise.
 
