@@ -4,6 +4,54 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "f58b206",
+   "date_utc": "2026-12-03 14:37",
+   "what": "carousels: /productions/carousels/ and the data-centres carousel drawn in the browser from carousel.json, with a PDF built in the browser",
+   "detail": "At Dinis Cruz's word of 3 Dec (relayed by c.productions). carousels/data-centres/carousel.json holds the nine v0.4 slides as data (words and picture shapes, ported from the make script so the look is the same); assets/carousel.js draws each slide as one svg from a whitelist of tags and attributes (no innerHTML) in a swipeable row or a grid, and builds the PDF in the browser (each slide rasterised to a canvas, a small dependency-free PDF writer, one JPEG per page, no library, no network). _build/carousels.py builds the pages with every slide also as plain text. Tested in Chromium: 9 slides, a valid 9-page 1080x1350 PDF (pdfinfo), accessibility 0 errors, html-validate clean. No PDF or image is committed; v0.3 and v0.4 stay as history.\n\nAlso: higgsfield-showreel v0.5 manifest rebuilt (its hf6-cover scene was edited after the manifest was built; digest now 8f259e69); player4.js frozen (decisions.md). Note: tools/check.sh stops at one failing external link, the old PrompTugal source in newsreel v0.1 to v0.5 scenes.json (handed to c.newsreel); this commit adds no external link."
+  },
+  {
+   "commit": "2f25385",
+   "date_utc": "2026-12-03 14:36",
+   "what": "Higgsfield showreel v0.5: 42 review frames from the player",
+   "detail": ""
+  },
+  {
+   "commit": "d6ccbe8",
+   "date_utc": "2026-12-03 14:35",
+   "what": "Higgsfield showreel v0.5: hf6-plate-icons-lantern; every scene full frame",
+   "detail": "The plate, icons and lantern rebuilt full frame and timed to the voice.\nA 1280x720 plate copy at WebP quality 100 (85 KB) replaces the 13 KB one\nin the full-frame scenes, which pushed in far enough to band. margins.js:\n0 of 14 scenes flagged; build.py gives no voice or length warnings."
+  },
+  {
+   "commit": "5dab431",
+   "date_utc": "2026-12-03 14:29",
+   "what": "Higgsfield showreel v0.5: blocks wired to the full-frame scenes",
+   "detail": "Each block's span matches its voice line within 0.35 s. Plate, icons\nand lantern still on their earlier scenes until their full-frame\nrebuild lands."
+  },
+  {
+   "commit": "8397c3c",
+   "date_utc": "2026-12-03 14:28",
+   "what": "Higgsfield showreel v0.5: hf6-wall retimed to the story editor's lines",
+   "detail": "Open 13.15 s, wall 4.5 s, close 12.25 s; each number and verdict lands\non its word in the re-voiced lines."
+  },
+  {
+   "commit": "7d416d2",
+   "date_utc": "2026-12-03 14:26",
+   "what": "Newsreel v0.1 to v0.5: repoint the decisions.json source to the renamed PrompTugal__News__Website__WebSumit-Edition",
+   "detail": "The old address answers 404 and turned the check gate red. These five versions are unrecorded and unsigned;\nv1.0 and v1.1 (recorded) and v1.2 are untouched."
+  },
+  {
+   "commit": "63a5572",
+   "date_utc": "2026-12-03 14:27",
+   "what": "Higgsfield showreel v0.5: the story editor's wording, re-voiced",
+   "detail": "journalist@newsroom (story editor), 3 Dec: \"The studio's first\nexperiment with Higgsfield\" (account B worked with Higgsfield on 28 Nov),\nthe question \"What can AI add to films drawn in code, and at what cost?\",\nand \"Eleven of the eighteen results were usable\". Cover, open and close\nre-voiced at speed 1.0."
+  },
+  {
+   "commit": "4724832",
+   "date_utc": "2026-12-03 14:27",
+   "what": "Higgsfield showreel v0.5: lab scenes hf6-look-retest and hf6-words-clips",
+   "detail": "Full frame, timed to the natural-speed voice. The retest plays SR-17 and\nthe still moved by code in step (the code's breath measured against the\nclip's), with the 80 cut into forty 2s. The words span shows both\ninfographics full frame with loupes; the clips span plays each clip full\nframe, then the cost chart at full width. Built by scene-smith\nsub-agents, frames checked."
+  },
+  {
    "commit": "da55faa",
    "date_utc": "2026-12-03 14:25",
    "what": "Higgsfield showreel v0.5: lab scene hf6-wall, full frame",
@@ -313,54 +361,6 @@
    "commit": "c7fcf25",
    "date_utc": "2026-12-01 06:36",
    "what": "locked-in-code: Issues-FS and Email-FS lite no longer shown as in use (CRM keeper, 1 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "a20d005",
-   "date_utc": "2026-12-01 06:35",
-   "what": "crm-for-cells: files as the record shown as a design; Issues-FS and Email-FS lite not in use (the CRM keeper, 1 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "82aa9b8",
-   "date_utc": "2026-12-01 02:23",
-   "what": "player4.js: three.js from the CDN for new versions; version pages find shared files at any id depth",
-   "detail": "player 4 = player3 plus import('three'), resolved by an import map that build.py writes into the page head from assets/vendor/cdn-three-0.187.0.json (integrity hash per file, hashes checked against SOURCE.md); the pin file is in the manifest so the digest covers it. Existing players keep their vendored copy: no manifest changed. Tested on a temporary player-4 copy of data-centres film 1 v0.4 (both CDN files loaded, plays, no errors), then reverted. Also fixes data-root on two-level ids (data-centres/film1, film2, dev-debriefs/film-01): it was hard-coded ../../, so the page's own digest check looked for assets under /productions/<cell>/ and got 404. Decision recorded in agent/decisions.md."
-  },
-  {
-   "commit": "f898486",
-   "date_utc": "2026-12-01 02:16",
-   "what": "pipeline: AgileCell__Video__Data-Centres on both data-centres cards",
-   "detail": "The repository now exists (checked reachable); the 'not made yet' notes go."
-  },
-  {
-   "commit": "a04c897",
-   "date_utc": "2026-12-01 02:14",
-   "what": "data-centres restart note: current hand-over at the top (both films posted; cell repository exists, ready for the move)",
-   "detail": ""
-  },
-  {
-   "commit": "208dbc9",
-   "date_utc": "2026-11-30 23:06",
-   "what": "Higgsfield brief v2.1 and experiment plan, after the media desk's review",
-   "detail": "A still first and a stop; continuity by reference still, never identity features; shot length follows the model\n(two 8 s shots if 5 s is not offered); our voice held by lip sync; stills under code motion for b-roll and the ident\nplate; costs from the media desk's ledger (about 186 to 210 at one take, 370 to 410 at the cap); presenters stay\ninternal until Dinis says yes in public."
-  },
-  {
-   "commit": "169b43f",
-   "date_utc": "2026-11-30 23:00",
-   "what": "pipeline, published: Dinis's four states (Review, Record vX.Y, Done, Retired), each a colour, a label and an icon, with a legend",
-   "detail": "At Dinis Cruz's word of 30 Nov 2026 (relayed by c.productions). dinis_state per film in pipeline.json (record also takes record_version); _build/states.py draws the badge and legend; board, film cards, the Published rows and its To record list use them. Contrast checked (7.6 to 9.6, light and dark); full check.sh with accessibility passed. Also: a long repository name now wraps inside its card, which had made the pipeline page scroll sideways on a phone."
-  },
-  {
-   "commit": "0a9767d",
-   "date_utc": "2026-11-30 23:00",
-   "what": "Newsreel: Higgsfield brief v2 (eight-part prompt per shot, reference stills) and a Higgsfield experiment plan",
-   "detail": "Dinis, 30 Nov ~22:55 (via c.productions): experiment with Higgsfield for PrompTugal.news.\nBrief: Duarte and Tejo, three 5 s shots each, every shot in the guide's eight parts; reference stills drawn by code.\nPlan: photoreal presenters, b-roll for one No. 2 story, an ident B plate; code draws all text and the\n'AI-generated' label; about 245 credits at one take, 490 at the two-take cap. Nothing spent without Dinis."
-  },
-  {
-   "commit": "ca1a75a",
-   "date_utc": "2026-11-30 22:51",
-   "what": "guides: learning from a generated ad (prompt contract, references, ducking, costs); maker unnamed",
    "detail": ""
   }
  ]
