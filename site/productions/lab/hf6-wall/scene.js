@@ -1,12 +1,13 @@
-// The wall, v0.5, full frame: the opening, the wall and the close of the Higgsfield showreel, as one 30.1 second
-// component the film plays in three spans, timed to the voice at natural speed (film lead, 3 Dec 2026).
-// [0,15.8] "open": the canvas split edge to edge, the 2 credit still (t1-2-plate) on one half, the failed clip SR-05
+// The wall, v0.5, full frame: the opening, the wall and the close of the Higgsfield showreel, as one 29.9 second
+// component the film plays in three spans, timed to the voice at natural speed (film lead, 3 Dec 2026; retimed to the
+// story editor's new lines the same day: open [0,13.15], wall [13.15,17.65], close [17.65,29.9]).
+// [0,13.15] "open": the canvas split edge to edge, the 2 credit still (t1-2-plate) on one half, the failed clip SR-05
 // playing on the other. The question first, in large words on the pictures; then "20" things asked; the still's 2
-// lands at 10.0 and the clip's "14 to 80" at 14.0, each with a cost bar on one scale. From 15.1 the halves shrink fast
+// lands at 9.4, the clip's "14 to" at 11.6 and its 80 at 12.2, each with a cost bar on one scale. From 12.45 the halves shrink fast
 // into their tiles and the wall arrives, every other tile a dim picture waiting.
-// [15.8,20.3] "wall": the twenty tiles fill the whole canvas, gutters of 3 px. Eighteen light up one by one; the two
+// [13.15,17.65] "wall": the twenty tiles fill the whole canvas, gutters of 3 px. Eighteen light up one by one; the two
 // that were never run mark themselves as "not run" with the voice.
-// [20.3,30.1] "close": the verdict states land tile by tile (amber frame and tick, or drained grey with a coral corner),
+// [17.65,29.9] "close": the verdict states land tile by tile (amber frame and tick, or drained grey with a coral corner),
 // then a navy band across the upper middle: "11 of 18 usable", "Stills: yes.", "Clips: not yet.". The last 1.5 s hold.
 // Words stay out of the caption band (70% to 100% of the height) and, in the vertical cut, out of the right 12%.
 // Every word is drawn here, never taken from a picture. Data, verdicts and labels as hf4-wall (ledger.json); look per
@@ -15,9 +16,9 @@
 export const meta = {
   id: 'hf6-wall',
   title: 'Higgsfield v0.5: the question, a still against a clip, the wall, the verdict (full frame)',
-  beat: 'What can it add, and at what cost? A still costs 2 credits, a clip 14 to 80; both shrink into a full-frame wall of the twenty things we asked one AI service for; eighteen come back, two never ran; then the verdicts: eleven of eighteen usable, stills yes, clips not yet.',
-  seconds: 30.1,
-  spans: { open: [0, 15.8], wall: [15.8, 20.3], close: [20.3, 30.1] },
+  beat: 'What can AI add to films drawn in code, and at what cost? A still costs 2 credits, a clip 14 to 80; both shrink into a full-frame wall of the twenty things we asked one AI service for; eighteen come back, two never ran; then the verdicts: eleven of eighteen usable, stills yes, clips not yet.',
+  seconds: 29.9,
+  spans: { open: [0, 13.15], wall: [13.15, 17.65], close: [17.65, 29.9] },
   sources: [
     { title: 'Higgsfield ledger (higgsfield.c)', url: 'https://studio.agents.sovereignweb.site/productions/higgsfield/ledger.json' },
     { title: 'Design (design.c)', url: 'https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/design.md' },
@@ -41,15 +42,15 @@ const TILES = [
 const N = TILES.length, I_PLATE = 0, I_MOVING = 8, HEROES = [I_PLATE, I_MOVING];
 
 // timings, seconds from the component's start, each on the word that names it
-const T_Q = [0.15, 6.6];                    // "The question: what can it add ... at what cost?" (0 to 3.4)
-const T_20 = [7.2, 9.3];                    // "We asked it for twenty things" (7.2 to 8.9)
-const T_STILL_N = [9.6, 10.0];              // "A still cost about two credits": the 2 lands at 10.0
-const T_CLIP_N = [12.7, 14.0];              // "A clip, fourteen to eighty": 14 to 80 lands at 14.0
-const T_SHRINK = [15.1, 15.85], T_KEY = 15.6;
-const WALL0 = 15.8, T_FILL0 = WALL0 + 0.25, T_FILL_END = WALL0 + 1.5, FILL = 0.25; // "Eighteen came back"
+const T_Q = [1.2, 5.45], T_Q_LINES = [1.35, 4.05]; // "what can it add to films drawn in code," 1.35; "and at what cost?" 4.05
+const T_20 = [6.55, 7.5];                   // "We asked it for twenty things" (5.8 to 7.3): the 20 lands at 6.9
+const T_STILL_IN = 7.95, T_STILL_N = [8.15, 9.4]; // "A still cost about two credits" (7.95 to 9.8): the 2 lands at 9.4
+const T_CLIP_IN = 10.35, T_CLIP_14 = 11.6, T_CLIP_N = [11.6, 12.2]; // "A clip," 10.35; "fourteen to eighty": 14 to at 11.6, 80 at 12.2
+const T_SHRINK = [12.45, 13.2], T_KEY = 12.95;
+const WALL0 = 13.15, T_FILL0 = WALL0 + 0.25, T_FILL_END = WALL0 + 1.5, FILL = 0.25; // "Eighteen came back"
 const T_NOTRUN = [WALL0 + 2.5, WALL0 + 3.0];                                       // "Two were never run"
-const CLOSE0 = 20.3, T_VERD0 = CLOSE0 + 1.1, T_VERD1 = CLOSE0 + 4.1, VERD = 0.35;   // "Eleven of eighteen were usable"
-const T_COUNTLINE = CLOSE0 + 3.85, T_STILLS = CLOSE0 + 5.0, T_CLIPS = CLOSE0 + 6.3, T_HOLD = 30.1 - 1.5;
+const CLOSE0 = 17.65, T_VERD0 = CLOSE0 + 2.6, T_VERD1 = CLOSE0 + 5.0 - 0.35, VERD = 0.35; // "Eleven of the eighteen results were usable"
+const T_COUNTLINE = CLOSE0 + 4.75, T_STILLS = CLOSE0 + 6.3, T_CLIPS = CLOSE0 + 9.3, T_HOLD = 29.9 - 1.5; // 4.8, 6.3, 9.3
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -229,7 +230,7 @@ export async function create({ canvas, THREE, reduced }) {
     // across the top of both halves
     const qa = sstep((t - T_Q[0]) / 0.5) * (1 - sstep((t - T_Q[1]) / 0.5));
     const na = sstep((t - T_20[0]) / 0.35) * (1 - sstep((t - T_20[1]) / 0.35));
-    const sa = sstep((t - (T_STILL_N[0] - 0.2)) / 0.3), ca = sstep((t - (T_CLIP_N[0] - 0.2)) / 0.3);
+    const sa = sstep((t - T_STILL_IN) / 0.3), ca = sstep((t - (T_CLIP_IN - 0.05)) / 0.3);
     // shades behind the words
     if (portrait) {
       shade(ctx, A, 0, 330 * K, 1, out * Math.max(qa, na) * 0.9);
@@ -245,11 +246,11 @@ export async function create({ canvas, THREE, reduced }) {
     // the question
     if (qa > 0) {
       ctx.globalAlpha = out * qa; ctx.fillStyle = INK; ctx.font = font(portrait ? 76 : 84);
-      const lines = ['What can it add,', 'and at what cost?'], lh = (portrait ? 88 : 96) * K, y0 = (portrait ? 150 : 170) * K;
-      lines.forEach((l, j) => { ctx.globalAlpha = out * qa * sstep((t - T_Q[0] - j * 0.9) / 0.5); ctx.fillText(l, x0, y0 + j * lh); });
+      const lines = ['What can AI add,', 'and at what cost?'], lh = (portrait ? 88 : 96) * K, y0 = (portrait ? 150 : 170) * K;
+      lines.forEach((l, j) => { ctx.globalAlpha = out * qa * sstep((t - T_Q_LINES[j] + 0.15) / 0.4); ctx.fillText(l, x0, y0 + j * lh); });
     }
     // the twenty
-    if (na > 0) {
+    if (na > 0) { // fades up from 6.55, fully there at 6.9
       ctx.globalAlpha = out * na; ctx.fillStyle = INK; ctx.font = font(168); ctx.fillText('20', x0, (portrait ? 250 : 260) * K);
       const nw = ctx.measureText('20').width; ctx.font = font(36);
       ctx.fillText('things we', x0 + nw + 24 * K, (portrait ? 200 : 210) * K); ctx.fillText('asked it for', x0 + nw + 24 * K, (portrait ? 250 : 260) * K);
@@ -259,19 +260,19 @@ export async function create({ canvas, THREE, reduced }) {
     const cost = (rect, base, a, parts, bar, desc) => {
       if (a <= 0) return;
       const bx = rect.x + x0; ctx.globalAlpha = out * a; let x = bx;
-      for (const [txt, col, size] of parts) { ctx.font = font(size); ctx.fillStyle = col; ctx.fillText(txt, x, base); x += ctx.measureText(txt).width; }
+      for (const [txt, col, size, pa = 1] of parts) { ctx.globalAlpha = out * a * pa; ctx.font = font(size); ctx.fillStyle = col; ctx.fillText(txt, x, base); x += ctx.measureText(txt).width; }
       const by = base + 22 * K; ctx.lineWidth = 8 * K;
-      for (const [from, to, col, dashed] of bar) { if (to <= from) continue; ctx.strokeStyle = col; ctx.setLineDash(dashed ? [16 * K, 10 * K] : []);
+      for (const [from, to, col, dashed, ba = 1] of bar) { if (to <= from || ba <= 0) continue; ctx.globalAlpha = out * a * ba; ctx.strokeStyle = col; ctx.setLineDash(dashed ? [16 * K, 10 * K] : []);
         ctx.beginPath(); ctx.moveTo(bx + (scale * from) / 80, by); ctx.lineTo(bx + Math.max((scale * to) / 80, (scale * from) / 80 + 6 * K), by); ctx.stroke(); }
-      ctx.setLineDash([]);
+      ctx.setLineDash([]); ctx.globalAlpha = out * a;
       desc.forEach(([txt, size], j) => { ctx.font = font(size, j ? 400 : 600); ctx.fillStyle = INK; ctx.fillText(txt, bx, by + (44 + j * 36) * K); });
     };
     const kS = ease((t - T_STILL_N[0]) / (T_STILL_N[1] - T_STILL_N[0])), vS = 2 * kS;
     const kC = ease((t - T_CLIP_N[0]) / (T_CLIP_N[1] - T_CLIP_N[0])), vC = 14 + 66 * kC, lo = 14;
-    const showC = String(Math.round(vC));
+    const showC = String(Math.round(vC)), p14 = sstep((t - (T_CLIP_14 - 0.3)) / 0.3), p80 = sstep((kC - 0.12) / 0.2); // the 80 shows once it is counting up past 14
     const sBase = portrait ? A.y + A.h - 110 * K : 300 * K, cBase = portrait ? Bh.y + 170 * K : 300 * K;
     cost(A, sBase, sa, [[String(Math.round(vS)), AMBER, 168]], [[0, vS, AMBER, false]], [['credits, a still', 36]]);
-    cost(Bh, cBase, ca, [['14', CORAL, 150], [' to ', INK, 56], [showC, CORAL, 150]], [[0, lo, CORAL, false], [lo, vC, CORAL, true]],
+    cost(Bh, cBase, ca, [['14', CORAL, 150, p14], [' to ', INK, 56, p14], [showC, CORAL, 150, p80]], [[0, lo, CORAL, false, p14], [lo, vC, CORAL, true, p80 * (kC > 0 ? 1 : 0)]],
       [['credits, a clip', 36], ['the 80 built on a weak still', 28]]);
   }
 
@@ -351,7 +352,7 @@ export async function create({ canvas, THREE, reduced }) {
       W = w; H = h; layout(w, h); renderer.setSize(w, h, false); hudCv.width = w; hudCv.height = h;
       camera.left = 0; camera.right = w; camera.top = 0; camera.bottom = -h; camera.updateProjectionMatrix();
     }
-    const t = reduced ? 29.5 : clamp(time, 0, meta.seconds), ta = Math.min(t, T_HOLD);
+    const t = reduced ? 29.3 : clamp(time, 0, meta.seconds), ta = Math.min(t, T_HOLD);
     tiles.forEach((tl, i) => {
       const s = state(i, ta), u = tl.u, P = tl.P, d = tl.d, r = s.r;
       tl.m.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0); tl.m.scale.set(r.w, r.h, 1); u.size.value.set(r.w, r.h);
