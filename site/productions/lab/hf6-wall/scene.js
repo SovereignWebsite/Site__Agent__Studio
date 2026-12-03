@@ -104,7 +104,7 @@ export async function create({ canvas, THREE, reduced }) {
     return fix(new THREE.CanvasTexture(cv));
   };
   const [plate, water, mist, poster, sr01, icons, sr05, sr06, sr08, sprite, lantern, sr14, look, sr02, sr03, sr16, sr07] = await Promise.all([
-    loadTex('t1-2-plate.webp'), loadTex('t2-waterfall.webp'), loadTex('t3-mist-sheet-480.webp'), loadTex('t4-poster.webp'),
+    loadTex('t1-2-plate-hq.webp'), loadTex('t2-waterfall.webp'), loadTex('t3-mist-sheet-480.webp'), loadTex('t4-poster.webp'),
     loadTex('sr01-plate.webp'), loadSvg('sr04-icons.svg'), loadTex('sr05-sheet-480.webp'), loadTex('sr06-sheet-480.webp'),
     loadTex('sr08-sheet-480.webp'), loadTex('sr10-lantern-sprite-16x1.webp'), loadTex('sr10-lantern-source.webp'),
     loadTex('sr14-angle.webp'), loadTex('sr15-our-look.webp'),

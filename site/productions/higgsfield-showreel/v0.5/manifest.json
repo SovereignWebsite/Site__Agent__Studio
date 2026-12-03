@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.5",
- "digest": "04b33f871cbb7d7b970548318656868d3604493892b1fc3811dd468ef6f3f98b",
+ "digest": "36dcce1e31c810bade21cbded1d61bc581033dfb858fdbb55bab21fb1b6ec228",
  "files": [
   {
    "path": "assets/player4.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "higgsfield-showreel/v0.5/scenes.json",
-   "sha256": "c7601010a90c5d1e50a24b37062098809b56d0bdf71cdeb372d947d395d17b16"
+   "sha256": "de29be142f77b37c5fb6ed210a4137c970ce7f7f36e0af5a58422f910ac0c159"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/01-cover.mp3",
@@ -73,18 +73,6 @@
    "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
   },
   {
-   "path": "lab/hf-icons-lantern/scene.js",
-   "sha256": "d0feeb990f3f8a7ee978bd1a5286f988185cba3f61836cdc1f32732e81a47895"
-  },
-  {
-   "path": "lab/hf2-lantern/scene.js",
-   "sha256": "a81f67b04cc2a803885483d7b4d1fd9fbe2f043761c517c7fefa1dd4fd412203"
-  },
-  {
-   "path": "lab/hf2-plate-look/scene.js",
-   "sha256": "b42df70ce3bd79388002d9bd09adef0fb40bc39dfd82eafad08c5d8b8f38643c"
-  },
-  {
    "path": "lab/hf4-mist-posters/scene.js",
    "sha256": "0c13159feb17d60d1d5c2df4dec44a85866414f3780209e9b3afa7d4a1dc16e8"
   },
@@ -94,7 +82,11 @@
   },
   {
    "path": "lab/hf6-look-retest/scene.js",
-   "sha256": "a9b3db3b93dbb268327b698301a5a424f65fe041024ee19198f6049abc6a5a33"
+   "sha256": "a274dc515afb3b168255459a07d21b2e5fe4bc80d56c1ae23bdc7cb9d7dd9fb5"
+  },
+  {
+   "path": "lab/hf6-plate-icons-lantern/scene.js",
+   "sha256": "b9043c8d31888f991861de46fc42fb8da0c994ef734666665abf1cbc0a81f783"
   },
   {
    "path": "lab/hf6-story-posters/scene.js",
@@ -102,7 +94,7 @@
   },
   {
    "path": "lab/hf6-wall/scene.js",
-   "sha256": "0f7fa7fe8406cd0c2a8c1e66ea62385161a4a419b8ca3b29a7fcdebb42e12ba4"
+   "sha256": "85d31684a888eb469df1ae41aa2e1f3e6445523b42d905746986ff81c84b19e4"
   },
   {
    "path": "lab/hf6-words-clips/scene.js",

@@ -108,7 +108,7 @@ const loadImg = async (url) => { const im = new Image(); im.src = url; await im.
 export async function create({ canvas, THREE, reduced }) {
   const base = (f) => new URL(f, import.meta.url).href;
   const [lookImg, plateImg, sheetImg, ...refImgs] = await Promise.all([
-    loadImg(base('../hf-assets/sr15-our-look.webp')), loadImg(base('../hf-assets/t1-2-plate.webp')), loadImg(base('../hf-assets/sr17-sheet-480.webp')),
+    loadImg(base('../hf-assets/sr15-our-look.webp')), loadImg(base('../hf-assets/t1-2-plate-hq.webp')), loadImg(base('../hf-assets/sr17-sheet-480.webp')),
     ...REFS.map((f) => loadImg(base(`../../agile-history/v0.3/board/frames/${f.file}`))),
   ]);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });

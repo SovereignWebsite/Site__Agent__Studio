@@ -108,10 +108,10 @@
   {
    "id": "plate",
    "kind": "component",
-   "component": "hf2-plate-look",
+   "component": "hf6-plate-icons-lantern",
    "span": [
     0,
-    7
+    6.75
    ],
    "seconds": 6.75,
    "title": "A plate under a title",
@@ -233,10 +233,10 @@
   {
    "id": "icons",
    "kind": "component",
-   "component": "hf-icons-lantern",
+   "component": "hf6-plate-icons-lantern",
    "span": [
-    0,
-    7
+    6.75,
+    13.6
    ],
    "seconds": 6.83,
    "title": "Icons",
@@ -283,10 +283,10 @@
   {
    "id": "lantern",
    "kind": "component",
-   "component": "hf2-lantern",
+   "component": "hf6-plate-icons-lantern",
    "span": [
-    0,
-    10
+    13.6,
+    23.7
    ],
    "seconds": 10.12,
    "title": "A lantern on a plate",

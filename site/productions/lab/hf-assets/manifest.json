@@ -464,9 +464,23 @@
    "clip_seconds": 5.04,
    "frame_at_t": "floor((t mod 5.04) / 5.04 * 24)",
    "note": null
+  },
+  {
+   "file": "t1-2-plate-hq.webp",
+   "bytes": 87586,
+   "source": {
+    "vault": "dc25nk5g",
+    "path": "queue/T1/T1-2.png"
+   },
+   "sha256_original": "8157fd094bdb0d22c7123df437c52cd1baf794dbf6b4e1ca0ec77201cae0abdb",
+   "request": "T1",
+   "model": "as recorded by higgsfield.b (ledger.json)",
+   "kind": "still",
+   "label": "Image made by AI",
+   "note": "Full 1280x720 at WebP quality 100, for full-frame scenes that push in (v0.5); the 13 KB copy banded."
   }
  ],
- "total_bytes": 1905411,
+ "total_bytes": 1992997,
  "limit": "Every file under 500 KB (Dinis Cruz, 29 Nov 2026); originals in the vault.",
  "shown_publicly_note": "SR-02, SR-03 and SR-16 (briefed internal) may be shown: Dinis Cruz, in the film lead's session, 29 Nov 2026. SR-09 (presenter) stays internal."
 }
