@@ -115,3 +115,12 @@ tr.row-review>th,tr.row-review>td{background:var(--st-review-bg);color:var(--st-
 tr.row-done>th,tr.row-done>td{background:var(--st-done-bg);color:var(--st-done-fg)}tr.row-retired>th,tr.row-retired>td{background:var(--st-retired-bg);color:var(--st-retired-fg)}
 tr[class*=row-] a,tr[class*=row-] .meta,tr[class*=row-] .ok,tr[class*=row-] .wait,tr[class*=row-] .bad{color:inherit}
 .card .meta,.card .note,.card a{overflow-wrap:anywhere}   /* a long repository name must wrap inside its card on a phone */
+
+/* carousels: a swipeable row of slides, or a grid; the slides are svg drawn by assets/carousel.js */
+.car{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 0 .8rem;margin:.6rem 0}
+.car .slide{flex:0 0 min(78vw,22rem);scroll-snap-align:start;margin:0}
+.car.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));overflow:visible}
+.car.grid .slide{flex:none}
+.slide svg{width:100%;height:auto;display:block;border-radius:8px;background:#12182a}
+.slidetext{max-width:46rem}.slidetext li{margin:.5rem 0}
+.note:empty{display:none}

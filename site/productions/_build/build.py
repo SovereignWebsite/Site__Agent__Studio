@@ -297,6 +297,7 @@ def index_page(idx, prods):
     body = f"""<h1>Productions</h1>
 <p><a href="pipeline/"><strong>See the pipeline: every film by stage, and what is waiting for you</strong></a></p>
 <p><a href="published/"><strong>See where every film is published, and what still needs recording</strong></a></p>
+<p><a href="carousels/"><strong>See the carousels: slides drawn in your browser, with a PDF you can download</strong></a></p>
 <p class="lede">Videos being made, in the open: each one is drawn in your browser with WebGL, with its script, its sources, its versions and who signed which. A file is captured only when a platform needs one.</p>
 <ul class="lanes" aria-label="How many productions are at each stage">{lanes}</ul>
 <h2>In production</h2>
@@ -510,6 +511,8 @@ def main():
     published.build(ROOT, prods, page, write)
     import cell_page
     cell_page.build(ROOT, page, write)
+    import carousels
+    carousels.build(ROOT, page, write)
     changes_json()
 
 if __name__ == "__main__": main()

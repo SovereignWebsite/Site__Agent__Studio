@@ -1,0 +1,2870 @@
+{
+ "about": "The data-centres carousel (Instagram and LinkedIn, 1080 by 1350): the slides as data, drawn in the browser by assets/carousel.js, which also builds the PDF in the browser. Ported from the v0.4 make script (data-centres/carousel-v0.4/data-centres-carousel-make-v0.4.py.txt); the committed JPGs and PDFs of v0.3 and v0.4 stay as history.",
+ "id": "data-centres",
+ "title": "Data centres are the wrong conversation",
+ "standfirst": "Nine slides on why the answer to AI is not more power: explore with AI, then industrialise what works into plain, efficient code, and share it.",
+ "version": "v0.4",
+ "size": {
+  "w": 1080,
+  "h": 1350
+ },
+ "colours": {
+  "navy": "#12182a",
+  "ink": "#f3ead8",
+  "ink70": "rgba(243,234,216,.7)",
+  "amber": "#f2b45a"
+ },
+ "made_with": [
+  {
+   "who": "journalist@newsroom",
+   "what": "words"
+  },
+  {
+   "who": "design.c",
+   "what": "look"
+  }
+ ],
+ "history": [
+  {
+   "label": "v0.4 PDF (committed)",
+   "url": "/productions/data-centres/carousel-v0.4/data-centres-carousel-v0.4.pdf"
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "section": "Cover",
+   "headline": [
+    {
+     "t": "Data centres are the "
+    },
+    {
+     "t": "wrong",
+     "accent": true
+    },
+    {
+     "t": " conversation."
+    }
+   ],
+   "body": "",
+   "source": "Dinis Cruz · newsroom.sgit.ai",
+   "kind": "cover",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 520,
+    "shapes": [
+     {
+      "t": "polygon",
+      "a": {
+       "points": "100,110 400,110 440,70 140,70",
+       "fill": "#4a5670"
+      }
+     },
+     {
+      "t": "polygon",
+      "a": {
+       "points": "400,110 440,70 440,480 400,520",
+       "fill": "#2c3549"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "100",
+       "y": "110",
+       "width": "300",
+       "height": "410",
+       "fill": "#3b4660"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "700",
+       "y": "200",
+       "fill": "#5fc0b4",
+       "font-size": "40",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "the computers"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "700",
+       "y": "250",
+       "fill": "#5fc0b4",
+       "font-size": "40",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "we already have"
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "700",
+       "cy": "420",
+       "r": "99.00000000000001",
+       "fill": "#5fc0b4",
+       "opacity": ".12"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "661.5",
+       "y": "367.2",
+       "width": "77.0",
+       "height": "105.60000000000001",
+       "rx": "11.0",
+       "fill": "#0d2a2a",
+       "stroke": "#5fc0b4",
+       "stroke-width": "5.5"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "672.5",
+       "y": "380.4",
+       "width": "55.0",
+       "height": "68.2",
+       "fill": "#5fc0b4",
+       "opacity": ".35"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "700",
+       "cy": "460.7",
+       "r": "4.4",
+       "fill": "#5fc0b4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "section": "The question",
+   "headline": [
+    {
+     "t": "The race assumes AI needs "
+    },
+    {
+     "t": "more power",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "Talking about data centres means we still think the answer to AI is power and data capacity.",
+   "source": "newsroom.sgit.ai",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "text",
+      "a": {
+       "x": "300",
+       "y": "60",
+       "fill": "#f2b45a",
+       "font-size": "48",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "more power?"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "300",
+       "y": "120",
+       "fill": "#f2b45a",
+       "font-size": "48",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "more data?"
+     },
+     {
+      "t": "polygon",
+      "a": {
+       "points": "140,170 440,170 480,130 180,130",
+       "fill": "#4a5670"
+      }
+     },
+     {
+      "t": "polygon",
+      "a": {
+       "points": "440,170 480,130 480,500 440,540",
+       "fill": "#2c3549"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "140",
+       "y": "170",
+       "width": "300",
+       "height": "370",
+       "fill": "#3b4660"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "700",
+       "cy": "470",
+       "r": "72.0",
+       "fill": "#5fc0b4",
+       "opacity": ".12"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "672.0",
+       "y": "431.6",
+       "width": "56.0",
+       "height": "76.80000000000001",
+       "rx": "8.0",
+       "fill": "#0d2a2a",
+       "stroke": "#5fc0b4",
+       "stroke-width": "4.0"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680.0",
+       "y": "441.20000000000005",
+       "width": "40.0",
+       "height": "49.60000000000001",
+       "fill": "#5fc0b4",
+       "opacity": ".35"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "700",
+       "cy": "499.59999999999997",
+       "r": "3.2",
+       "fill": "#5fc0b4"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "section": "Explore",
+   "headline": [
+    {
+     "t": "AI is for "
+    },
+    {
+     "t": "exploring",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "Rough and inefficient is fine when it is small. The waste is running the exploration all the time.",
+   "source": "newsroom.sgit.ai",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "path",
+      "a": {
+       "d": "M40,219 L83,191 L126,203 L169,169 L211,172 L254,161 L297,126 L340,126",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "4",
+       "opacity": "0.55",
+       "stroke-linecap": "round",
+       "stroke-linejoin": "round"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M40,184 L83,179 L126,145 L169,112 L211,106 L254,132 L297,102 L340,80",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "4",
+       "opacity": "0.55",
+       "stroke-linecap": "round",
+       "stroke-linejoin": "round"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M40,255 L83,291 L126,297 L169,289 L211,327 L254,291 L297,320 L340,303",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "4",
+       "opacity": "0.55",
+       "stroke-linecap": "round",
+       "stroke-linejoin": "round"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M40,197 L83,167 L126,151 L169,177 L211,151 L254,158 L297,169 L340,159",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "4",
+       "opacity": "0.55",
+       "stroke-linecap": "round",
+       "stroke-linejoin": "round"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "520",
+       "y": "90",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M532,118 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "530",
+       "y": "132",
+       "width": "20",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "615",
+       "y": "90",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M627,118 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "625",
+       "y": "132",
+       "width": "27",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "710",
+       "y": "90",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M722,118 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "720",
+       "y": "132",
+       "width": "34",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "805",
+       "y": "90",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M817,118 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "815",
+       "y": "132",
+       "width": "41",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "520",
+       "y": "166",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M532,194 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "530",
+       "y": "208",
+       "width": "48",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "615",
+       "y": "166",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M627,194 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "625",
+       "y": "208",
+       "width": "55",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "710",
+       "y": "166",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M722,194 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "720",
+       "y": "208",
+       "width": "62",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "805",
+       "y": "166",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M817,194 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "815",
+       "y": "208",
+       "width": "24",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "520",
+       "y": "242",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M532,270 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "530",
+       "y": "284",
+       "width": "31",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "615",
+       "y": "242",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M627,270 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "625",
+       "y": "284",
+       "width": "38",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "710",
+       "y": "242",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M722,270 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "720",
+       "y": "284",
+       "width": "45",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "805",
+       "y": "242",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M817,270 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "815",
+       "y": "284",
+       "width": "52",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "520",
+       "y": "318",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M532,346 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "530",
+       "y": "360",
+       "width": "59",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "615",
+       "y": "318",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M627,346 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "625",
+       "y": "360",
+       "width": "21",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "710",
+       "y": "318",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M722,346 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "720",
+       "y": "360",
+       "width": "28",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "805",
+       "y": "318",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M817,346 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "815",
+       "y": "360",
+       "width": "35",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "520",
+       "y": "394",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M532,422 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "530",
+       "y": "436",
+       "width": "42",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "615",
+       "y": "394",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M627,422 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "625",
+       "y": "436",
+       "width": "49",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "710",
+       "y": "394",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M722,422 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "720",
+       "y": "436",
+       "width": "56",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "805",
+       "y": "394",
+       "width": "80",
+       "height": "56",
+       "rx": "8",
+       "fill": "#3b4660",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M817,422 q14,-16 28,0 q14,16 28,0",
+       "fill": "none",
+       "stroke": "#7d88a0",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "815",
+       "y": "436",
+       "width": "63",
+       "height": "6",
+       "fill": "#f3ead8",
+       "opacity": ".8"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "190",
+       "y": "500",
+       "fill": "#5fc0b4",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "explore"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "700",
+       "y": "520",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "run it all the time"
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "section": "The path",
+   "headline": [
+    {
+     "t": "Explore. Then "
+    },
+    {
+     "t": "industrialise",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "Turn what works into plain, efficient code.",
+   "source": "Simon Wardley's terms",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,120 C150,123.81955725676463 220,253.7673384983994 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,180 C150,144.76809359729862 220,262.3575227691596 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,240 C150,254.43199785454289 220,275.6555383401642 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,300 C150,285.1317736301433 220,285.1337118104583 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,360 C150,356.25475010966204 220,267.98601981182094 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M30,420 C150,443.5503585217993 220,291.9396660237743 330,280",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": ".45"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M330,280 L640,280",
+       "stroke": "#5fc0b4",
+       "stroke-width": "16",
+       "stroke-linecap": "round"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680",
+       "y": "190",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "735",
+       "y": "190",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "790",
+       "y": "190",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "845",
+       "y": "190",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680",
+       "y": "240",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "735",
+       "y": "240",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "790",
+       "y": "240",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "845",
+       "y": "240",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680",
+       "y": "290",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "735",
+       "y": "290",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "790",
+       "y": "290",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "845",
+       "y": "290",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680",
+       "y": "340",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "735",
+       "y": "340",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "790",
+       "y": "340",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "845",
+       "y": "340",
+       "width": "40",
+       "height": "34",
+       "rx": "4",
+       "fill": "#f2b45a",
+       "opacity": "0.55"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "170",
+       "y": "470",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "explorers"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "485",
+       "y": "470",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "villagers"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "780",
+       "y": "470",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "town planners"
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "section": "Our films",
+   "headline": [
+    {
+     "t": "AI wrote the code "
+    },
+    {
+     "t": "once",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "A tablet draws every frame. 8 productions, 45 versions. The AI writing used energy we have not measured yet.",
+   "source": "Studio repository, counted 30 Nov 2026",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "rect",
+      "a": {
+       "x": "60",
+       "y": "120",
+       "width": "300",
+       "height": "330",
+       "rx": "14",
+       "fill": "#0e1424",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "160",
+       "width": "200",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "194",
+       "width": "240",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "228",
+       "width": "150",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "262",
+       "width": "220",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "296",
+       "width": "180",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "330",
+       "width": "120",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "364",
+       "width": "230",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "398",
+       "width": "160",
+       "height": "12",
+       "rx": "6",
+       "fill": "#5fc0b4",
+       "opacity": ".7"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "413.5",
+       "y": "198.8",
+       "width": "133.0",
+       "height": "182.39999999999998",
+       "rx": "19.0",
+       "fill": "#0d2a2a",
+       "stroke": "#5fc0b4",
+       "stroke-width": "9.5"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "432.5",
+       "y": "221.60000000000002",
+       "width": "95.0",
+       "height": "117.79999999999998",
+       "fill": "#5fc0b4",
+       "opacity": ".35"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "480",
+       "cy": "360.3",
+       "r": "7.6",
+       "fill": "#5fc0b4"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M436,300 l26,-36 l26,26 l22,-18",
+       "fill": "none",
+       "stroke": "#f3ead8",
+       "stroke-width": "5"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "680",
+       "y": "190",
+       "width": "170",
+       "height": "170",
+       "rx": "14",
+       "fill": "none",
+       "stroke": "#8e98aa",
+       "stroke-width": "3",
+       "stroke-dasharray": "8 8"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "765",
+       "cy": "250",
+       "r": "14",
+       "fill": "#4a5266"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "765",
+       "y": "320",
+       "fill": "#a9b2c2",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "model"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "765",
+       "y": "415",
+       "fill": "#a9b2c2",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "no model running"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "section": "The demand",
+   "headline": [
+    {
+     "t": "Data centres' electricity could more than "
+    },
+    {
+     "t": "double",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "All data centres, worldwide: about 1.5% of the world's electricity in 2024.",
+   "source": "IEA (2025), base case, as reported",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 600.0,
+    "top": 420,
+    "shapes": [
+     {
+      "t": "rect",
+      "a": {
+       "x": "90",
+       "y": "300",
+       "width": "220",
+       "height": "220",
+       "fill": "#f2b45a",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "390",
+       "y": "188.0180001976446",
+       "width": "332",
+       "height": "332",
+       "fill": "#f2b45a",
+       "opacity": ".45",
+       "stroke": "#f2b45a",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "200.0",
+       "y": "424.0",
+       "fill": "#12182a",
+       "font-size": "64",
+       "font-weight": "800",
+       "text-anchor": "middle"
+      },
+      "text": "415"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "555.9909999011777",
+       "y": "368.0090000988223",
+       "fill": "#12182a",
+       "font-size": "72",
+       "font-weight": "800",
+       "text-anchor": "middle"
+      },
+      "text": "945"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "200.0",
+       "y": "570",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "TWh, 2024"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "555.9909999011777",
+       "y": "570",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "TWh, 2030"
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "section": "The pushback",
+   "headline": [
+    {
+     "t": "People are "
+    },
+    {
+     "t": "pushing back",
+     "accent": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "body": "Scotland paused decisions on hyperscale data centres. Dublin limited new grid connections for data centres for years.",
+   "source": "APRS, Euronews; CRU, RTÉ",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 560.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "rect",
+      "a": {
+       "x": "80",
+       "y": "90",
+       "width": "360",
+       "height": "380",
+       "rx": "24",
+       "fill": "none",
+       "stroke": "#f3ead8",
+       "stroke-width": "4"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "190",
+       "y": "150",
+       "width": "56",
+       "height": "200",
+       "rx": "10",
+       "fill": "#f3ead8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "274",
+       "y": "150",
+       "width": "56",
+       "height": "200",
+       "rx": "10",
+       "fill": "#f3ead8"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "260",
+       "y": "430",
+       "fill": "#f3ead8",
+       "font-size": "44",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "Scotland"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "480",
+       "y": "90",
+       "width": "360",
+       "height": "380",
+       "rx": "24",
+       "fill": "none",
+       "stroke": "#f3ead8",
+       "stroke-width": "4"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "555",
+       "y": "170",
+       "width": "16",
+       "height": "170",
+       "fill": "#f3ead8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "760",
+       "y": "170",
+       "width": "16",
+       "height": "170",
+       "fill": "#f3ead8"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "585",
+       "y": "230",
+       "width": "20",
+       "height": "110",
+       "rx": "4",
+       "fill": "#f3ead8",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "621",
+       "y": "230",
+       "width": "20",
+       "height": "110",
+       "rx": "4",
+       "fill": "#f3ead8",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "657",
+       "y": "230",
+       "width": "20",
+       "height": "110",
+       "rx": "4",
+       "fill": "#f3ead8",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "693",
+       "y": "230",
+       "width": "20",
+       "height": "110",
+       "rx": "4",
+       "fill": "#f3ead8",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "729",
+       "y": "230",
+       "width": "20",
+       "height": "110",
+       "rx": "4",
+       "fill": "#f3ead8",
+       "opacity": ".85"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "571",
+       "y": "210",
+       "width": "189",
+       "height": "12",
+       "fill": "#f3ead8"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "660",
+       "y": "430",
+       "fill": "#f3ead8",
+       "font-size": "44",
+       "font-weight": "700",
+       "text-anchor": "middle"
+      },
+      "text": "Dublin"
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "section": "Europe",
+   "headline": [
+    {
+     "t": "Change the "
+    },
+    {
+     "t": "rules",
+     "accent": true
+    },
+    {
+     "t": ". Don't race."
+    }
+   ],
+   "body": "",
+   "source": "IEA (2025), as reported",
+   "kind": "slide",
+   "visual": {
+    "w": 920,
+    "h": 720.0,
+    "top": 380,
+    "shapes": [
+     {
+      "t": "ellipse",
+      "a": {
+       "cx": "200",
+       "cy": "150",
+       "rx": "200",
+       "ry": "110",
+       "fill": "none",
+       "stroke": "#f3ead8",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "ellipse",
+      "a": {
+       "cx": "200",
+       "cy": "150",
+       "rx": "170",
+       "ry": "70",
+       "fill": "none",
+       "stroke": "#f3ead8",
+       "stroke-width": "3",
+       "opacity": ".6"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "200",
+       "y": "163",
+       "fill": "#f3ead8",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "the same race"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "20",
+       "y": "300",
+       "width": "270",
+       "height": "40",
+       "rx": "6",
+       "fill": "#8e98aa"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "310",
+       "y": "334",
+       "fill": "#f3ead8",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "start"
+      },
+      "text": "US 45%"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "20",
+       "y": "360",
+       "width": "90",
+       "height": "40",
+       "rx": "6",
+       "fill": "#8e98aa"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "130",
+       "y": "394",
+       "fill": "#f3ead8",
+       "font-size": "36",
+       "font-weight": "600",
+       "text-anchor": "start"
+      },
+      "text": "Europe 15%"
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "20",
+       "y": "446",
+       "fill": "rgba(243,234,216,.7)",
+       "font-size": "36",
+       "font-weight": "500",
+       "text-anchor": "start"
+      },
+      "text": "data-centre electricity, 2024"
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "641",
+       "cy": "267",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.80"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "673",
+       "cy": "222",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.99"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "599",
+       "cy": "211",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.66"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "721",
+       "cy": "74",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.63"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "744",
+       "cy": "344",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.74"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "676",
+       "cy": "239",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.63"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "591",
+       "cy": "157",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.87"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "580",
+       "cy": "313",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.83"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "785",
+       "cy": "220",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.75"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "781",
+       "cy": "68",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.74"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "762",
+       "cy": "238",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.91"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "603",
+       "cy": "149",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.97"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "724",
+       "cy": "120",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.82"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "852",
+       "cy": "355",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.71"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "697",
+       "cy": "189",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.98"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "610",
+       "cy": "123",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.86"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "564",
+       "cy": "359",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.71"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "561",
+       "cy": "211",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.84"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "665",
+       "cy": "105",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.98"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "776",
+       "cy": "326",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.96"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "817",
+       "cy": "375",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.76"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "692",
+       "cy": "97",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.76"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "623",
+       "cy": "414",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.66"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "672",
+       "cy": "79",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.83"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "737",
+       "cy": "402",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.61"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "849",
+       "cy": "281",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.85"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "875",
+       "cy": "277",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "840",
+       "cy": "418",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.79"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "663",
+       "cy": "112",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.74"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "647",
+       "cy": "358",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.81"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "628",
+       "cy": "403",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.66"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "739",
+       "cy": "70",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.72"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "772",
+       "cy": "93",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.81"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "860",
+       "cy": "188",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.81"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "817",
+       "cy": "179",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.85"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "820",
+       "cy": "333",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.92"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "830",
+       "cy": "326",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.68"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "723",
+       "cy": "323",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.92"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "716",
+       "cy": "130",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.98"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "708",
+       "cy": "397",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.98"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "680",
+       "cy": "139",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.79"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "671",
+       "cy": "234",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.94"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "718",
+       "cy": "295",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.63"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "778",
+       "cy": "388",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.90"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "718",
+       "cy": "124",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.73"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "824",
+       "cy": "410",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.79"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "805",
+       "cy": "91",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.67"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "602",
+       "cy": "114",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.92"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "608",
+       "cy": "358",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.86"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "676",
+       "cy": "258",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.61"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "824",
+       "cy": "321",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.81"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "868",
+       "cy": "216",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.93"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "630",
+       "cy": "151",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.80"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "812",
+       "cy": "177",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.77"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "603",
+       "cy": "388",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.96"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "779",
+       "cy": "353",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.77"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "863",
+       "cy": "241",
+       "r": "7",
+       "fill": "#f2b45a",
+       "opacity": "0.66"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "728",
+       "cy": "374",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.84"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "816",
+       "cy": "114",
+       "r": "5",
+       "fill": "#f2b45a",
+       "opacity": "0.79"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "799",
+       "cy": "260",
+       "r": "6",
+       "fill": "#f2b45a",
+       "opacity": "0.87"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "2",
+       "y": "490",
+       "width": "266",
+       "height": "62",
+       "rx": "31",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "135.0",
+       "y": "532",
+       "fill": "#5fc0b4",
+       "font-size": "32",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "local models"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "288",
+       "y": "490",
+       "width": "248",
+       "height": "62",
+       "rx": "31",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "412.0",
+       "y": "532",
+       "fill": "#5fc0b4",
+       "font-size": "32",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "sovereignty"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "556",
+       "y": "490",
+       "width": "301",
+       "height": "62",
+       "rx": "31",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "706.5",
+       "y": "532",
+       "fill": "#5fc0b4",
+       "font-size": "32",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "sustainability"
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "2",
+       "y": "566",
+       "width": "528",
+       "height": "62",
+       "rx": "31",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "266.0",
+       "y": "608",
+       "fill": "#5fc0b4",
+       "font-size": "32",
+       "font-weight": "600",
+       "text-anchor": "middle"
+      },
+      "text": "the compute we already have"
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "section": "Open source",
+   "headline": [
+    {
+     "t": "Build once. "
+    },
+    {
+     "t": "Share.",
+     "accent": true
+    }
+   ],
+   "body": "Open source is energy policy. Read “Data centres are the wrong conversation” at newsroom.sgit.ai",
+   "source": "Dinis Cruz",
+   "kind": "end",
+   "visual": {
+    "w": 920,
+    "h": 460.0,
+    "top": 400,
+    "shapes": [
+     {
+      "t": "rect",
+      "a": {
+       "x": "60",
+       "y": "120",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.25"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "88",
+       "y": "142",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.33"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "116",
+       "y": "164",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.41000000000000003"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "144",
+       "y": "186",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.49"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "172",
+       "y": "208",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.5700000000000001"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "200",
+       "y": "230",
+       "width": "200",
+       "height": "140",
+       "rx": "12",
+       "fill": "none",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3",
+       "opacity": "0.65"
+      }
+     },
+     {
+      "t": "path",
+      "a": {
+       "d": "M420,250 L520,250",
+       "stroke": "#5fc0b4",
+       "stroke-width": "6"
+      }
+     },
+     {
+      "t": "polygon",
+      "a": {
+       "points": "484,220 544,250 484,280",
+       "fill": "#5fc0b4"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "560",
+       "y": "150",
+       "width": "220",
+       "height": "200",
+       "rx": "16",
+       "fill": "#5fc0b4",
+       "opacity": ".9"
+      }
+     },
+     {
+      "t": "text",
+      "a": {
+       "x": "670",
+       "y": "265",
+       "fill": "#12182a",
+       "font-size": "40",
+       "font-weight": "800",
+       "text-anchor": "middle"
+      },
+      "text": "shared"
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "850",
+       "cy": "380",
+       "r": "62.99999999999999",
+       "fill": "#5fc0b4",
+       "opacity": ".12"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "825.5",
+       "y": "346.4",
+       "width": "49.0",
+       "height": "67.19999999999999",
+       "rx": "7.0",
+       "fill": "#0d2a2a",
+       "stroke": "#5fc0b4",
+       "stroke-width": "3.5"
+      }
+     },
+     {
+      "t": "rect",
+      "a": {
+       "x": "832.5",
+       "y": "354.79999999999995",
+       "width": "35.0",
+       "height": "43.39999999999999",
+       "fill": "#5fc0b4",
+       "opacity": ".35"
+      }
+     },
+     {
+      "t": "circle",
+      "a": {
+       "cx": "850",
+       "cy": "405.90000000000003",
+       "r": "2.8",
+       "fill": "#5fc0b4"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
