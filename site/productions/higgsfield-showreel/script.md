@@ -1,4 +1,4 @@
-# The art of the possible: Higgsfield: script, v0.4
+# The art of the possible: Higgsfield: script, v0.5
 
 1. **cover** (7 s): Stills, yes. Clips, not yet. This is what one AI service made for us, and what it cost.
 2. **open** (7 s): Twenty requests. A still costs two credits; a clip, fourteen to eighty.
