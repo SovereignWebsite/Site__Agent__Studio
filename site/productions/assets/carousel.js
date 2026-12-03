@@ -104,6 +104,7 @@ export function pdfOf(jpegs, W, H, title) {
 // ---- the page
 async function main(root) {
   const D = await (await fetch(new URL(root.dataset.src, location.href), { cache: 'no-store' })).json();
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;   // measure and draw with the real font, never a fallback (design.c's check)
   const stage = root.querySelector('[data-role=slides]'), status = root.querySelector('[data-role=status]'), pdfBtn = root.querySelector('[data-act=pdf]');
   const svgs = D.slides.map((s) => slideSvg(D, s));
   svgs.forEach((svg, i) => { const f = document.createElement('figure'); f.className = 'slide'; svg.removeAttribute('width'); svg.removeAttribute('height'); f.appendChild(svg); stage.appendChild(f); });

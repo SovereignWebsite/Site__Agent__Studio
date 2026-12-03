@@ -4,6 +4,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "aebaaa0",
+   "date_utc": "2026-12-03 14:42",
+   "what": "published, pipeline: ledger refreshed (38670d7: to_record empty); cards synced; check.sh green again",
+   "detail": "c.newsreel's repoint of the old PrompTugal source in newsreel v0.1 to v0.5 (7d416d2) cleared the last failing external link: the full check.sh, accessibility included, passes."
+  },
+  {
    "commit": "2e29cbb",
    "date_utc": "2026-12-03 14:38",
    "what": "Higgsfield showreel v0.5: shorter end label (it was clipped at both edges)",
@@ -355,12 +361,6 @@
    "commit": "f042f0e",
    "date_utc": "2026-12-01 11:04",
    "what": "data-centres restart note: conductor.c's new session id",
-   "detail": ""
-  },
-  {
-   "commit": "77599d8",
-   "date_utc": "2026-12-01 11:04",
-   "what": "c.productions: now.md, conductor.c fifth session",
    "detail": ""
   }
  ]
