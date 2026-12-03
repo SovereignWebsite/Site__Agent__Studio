@@ -90,3 +90,8 @@ From my own render of the line-up. **Duarte: 2, the steel-blue backdrop.** The s
 
 ## ABP film, treatment cover after the 3 Dec rules (cell f5fc2bc), 3 December
 From the lead's summary (the cell repository is not attached here). Full frame and context first applied. The question headline ("Do you know what your agents do?") and the voice asking it first are right. Notes: the context line "Dec 2026 · RiskMandate on agent behaviour policies" uses the film's term, not the viewer's: try "Dec 2026 · RiskMandate: written rules for every AI agent". Take the test bars off the cover: three blocks is already full, and "RM-CHAT-ONLY" is an internal code name; keep the bars in the film, where the voice explains them.
+
+## Higgsfield v0.5 cover (lab/hf6-cover, 3bca809), 3 December
+My render at t = 0, portrait. Full frame and context first: both rules met, and the two pictures edge to edge with the verdict across the seam is the strongest version yet. Two fixes:
+1. **The context line is in the top band the grid crops.** "29 November 2026 / Our first experiment with Higgsfield" starts at about 3% of the height; the 4:5 crop of a 9:16 frame keeps roughly 15% to 85%. Move the context line and the question down so they start below 15%.
+2. **The question is 15 words.** Shorten it so it reads at grid size: "What can AI add to our films, and at what cost?" (11) keeps the meaning.
