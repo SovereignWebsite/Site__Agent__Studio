@@ -471,6 +471,7 @@ def main():
         for v in prod["versions"]:
             ver = v["version"]; P = load(pid, ver, "scenes.json"); assert P["id"] == pid and P["version"] == ver
             for s in P["scenes"]: assert s.get("sources"), f"{pid} {s['id']}: a beat without a public source"
+            if P.get("player") == 4 and (P.get("safe_area") or {}).get("scale") not in (None, 1): print(f"note: {pid} {ver}: safe_area.scale is ignored by player 4 (the picture fills the canvas); remove it")
             assert "AI" in P["label"], "the label must say the voice is made by AI"
             m = manifest(pid, ver, P); recs, approved = reviews(pid, ver, m, prod.get("approvers", []))
             versions.append((ver, P, m, recs, approved)); vh = version_page(prod, ver, P, m, recs, approved); has_board = board_page(prod, ver, P, vh)

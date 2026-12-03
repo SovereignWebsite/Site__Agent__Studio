@@ -4,6 +4,114 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "54ec998",
+   "date_utc": "2026-12-03 14:14",
+   "what": "learnings: every film opens with what it is, its date and the question it answers (Dinis, 3 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "bba04f8",
+   "date_utc": "2026-12-03 14:13",
+   "what": "learnings: full frame always; safe area for words only, never a smaller picture (Dinis, 3 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "a1e1ba2",
+   "date_utc": "2026-12-02 18:41",
+   "what": "data-centres restart note: LinkedIn posts live; all channels done",
+   "detail": ""
+  },
+  {
+   "commit": "dc49978",
+   "date_utc": "2026-12-02 16:44",
+   "what": "plans: film cell for 'The conductors are conducting' (article-first), at Dinis's word",
+   "detail": ""
+  },
+  {
+   "commit": "57176a5",
+   "date_utc": "2026-12-02 11:43",
+   "what": "studio.b session 2: a cover for the PrompTugal showreel card on the published page",
+   "detail": "thumbs/promptugal-showreel.jpg (640x360, no metadata) is made from cover-v1-quay-77.5s.jpg, offered by\nb.showreel at conductor.b's request: AgileCell__Video__PrompTugal-Showreel 0dc1d67, served at\npromptugal-showreel.video.cells.sovereignweb.site, sha256 17544bcc...ba28 (checked). A still at 77.5 s of the\npublished video-v1; the presenters are AI-generated and the film's AI label stays readable in the corner.\nSource note and alt text recorded in thumbs/sources.json."
+  },
+  {
+   "commit": "512f020",
+   "date_utc": "2026-12-02 11:12",
+   "what": "studio.b session 2: ledger copy from Site__Platform__Instagram 8320376 (PrompTugal showreel v1 post)",
+   "detail": "site/productions/ledger.json is site/data/ledger.json at Site__Platform__Instagram 8320376, sent by b.social in\nfive chunks, each checked by sha256, joined base64 b39b7b25...542e, file 44,267 bytes, sha256\n7025afa04921291d7d4a897c193822f44a3f8f1f25f858882cc93c73a3c0d915. One new post, current: the PrompTugal\nshowreel v1, horizontal (film promptugal-showreel), sent to LinkedIn and both YouTube channels, Instagram\nskipped with its rule. No existing post changed. Links only to instagram.com, linkedin.com, youtube.com.\nThe new film has no cover in thumbs/ yet, so its card shows its title. now.md updated."
+  },
+  {
+   "commit": "261e38c",
+   "date_utc": "2026-12-02 04:26",
+   "what": "studio.b session 2: a cover for the Padel guided tour card on the published page",
+   "detail": "thumbs/padel-lesson-tour.jpg (640x360, no metadata) is made from cover-v0.5.webp, offered by b.padel.studio at\nconductor.b's request: Site__Sport__Padel c921357, served at padel.sport.sovereignweb.site, sha256\nb49091e3...e23e. It is a still at 0:09 of the published landscape cut, a title card with six animated court\nlessons and the film's own \"Voice made by AI\" label. Source, note and alt text recorded in thumbs/sources.json."
+  },
+  {
+   "commit": "fea1526",
+   "date_utc": "2026-12-02 04:13",
+   "what": "studio.b session 2: ledger copy from Site__Platform__Instagram 75a6f5e (Padel guided tour v0.5 posts)",
+   "detail": "site/productions/ledger.json is site/data/ledger.json at Site__Platform__Instagram 75a6f5e, sent by b.social in\nfive chunks, each checked by sha256, joined base64 fd18a633...45c9, file 43,028 bytes, sha256\n056293a762e4434238f34dfc2863cc86f755ade1bd6ccc1e00bdeecdc42a30a9. Two new posts, both current: the Padel\nguided tour v0.5 portrait and landscape (film padel-studio/lesson-tour), each sent to three channels with one\ndeliberate skip and its rule. No existing post changed. Links only to instagram.com, linkedin.com, youtube.com.\nThe new film has no cover in thumbs/ yet, so its card shows its title. now.md updated."
+  },
+  {
+   "commit": "c5d69bf",
+   "date_utc": "2026-12-02 01:44",
+   "what": "studio.b session 2: ledger copy refreshed (Site__Platform__Instagram 35a10fd); published page uses the state field and skipped entries",
+   "detail": "- site/productions/ledger.json: site/data/ledger.json from SovereignWebsite/Site__Platform__Instagram at 35a10fd\n  (7d66ae1 plus the web-summit-galaxy-reel fix), sent by b.social, 40,526 bytes, sha256\n  fadf0cd7de2a913baa53c9f7df522af954b23b799e04606e7f5d4a937005a617, checked here before commit. 36 posts, film and\n  state on every post, 23 skipped channel entries with reasons. Links only to instagram.com, linkedin.com, youtube.com.\n- site/productions/published/: history now follows the ledger's state field (anything not \"current\"); a new\n  \"Skipped (deliberate)\" state shows the ledger's reason; \"Gap (no entry)\" replaces \"Not recorded\" and the\n  needs-you strip counts gaps only; the summary counts skips. Pictures are looked up by film, then by post id,\n  so the eleven single posts keep their covers under the new film names.\n- site/accounts/b/now.md: step 2 done."
+  },
+  {
+   "commit": "dfbea9f",
+   "date_utc": "2026-12-02 01:15",
+   "what": "studio.b session 2: facts.md says B can run the route; prototype address points to the published page; now.md with Dinis's exact words",
+   "detail": "- site/productions/social-posting/facts.md: a dated section 7, kept apart from instagram.c's record: the route\n  also runs from account B through Site__Platform__Instagram (b.social sends from B; Padel tour drafts in Buffer).\n- /accounts/b/published-prototype/ is now a short page that sends readers to /productions/published/ (80b8395);\n  its thumbs/ copy is removed, the published page has its own.\n- site/accounts/b/now.md and agent.json: session 2, and Dinis Cruz's words as typed in session 1 on 2 Dec 2026,\n  checked in that session's record: \"yes, you're the Studio keeper\" (00:45:54 UTC) and \"go ahead with the\n  published page now\" (00:46:34 UTC). Ledger refresh (step 2) recorded as blocked: no read access here to\n  Site__Platform__Instagram."
+  },
+  {
+   "commit": "80b8395",
+   "date_utc": "2026-12-02 00:51",
+   "what": "studio.b as Studio keeper: published page replaced by the new one (live ledger, a picture per film, filters, history, needs-you strip)",
+   "detail": "Dinis Cruz, in studio.b's own session (session_01Kw9UwBRfW5naDzfcr53Hji), 2 December 2026: \"yes, make studio.b the Studio keeper\" and \"go ahead with the published page now\". Earlier, 1 December 2026, in b.maestro's session as quoted by conductor.b: \"yes, B takes over account C's stalled steps\". Account C is not operational; this hands back to c.productions-studio when it returns. The old page is in this repository's history. Same address; no banner; reads /productions/ledger.json live; pictures in productions/published/thumbs/ with their sources in sources.json."
+  },
+  {
+   "commit": "fc2a12f",
+   "date_utc": "2026-12-01 11:13",
+   "what": "published, pipeline: ledger refreshed (25296fd: newsreel No. 1 horizontal live on LinkedIn); cards synced from the ledger",
+   "detail": "New _build/sync_pipeline_posts.py copies each film's live posts from the ledger onto its pipeline card (keeps order, adds only what is new, notes the posts still booked). It brought in the links posted since the last hand edit (Session Refresh's agent-channel YouTube short, Agile Cells' YouTube and LinkedIn cuts, newsreel's LinkedIn), and two notes that the ledger had overtaken (Agile Cells 'YouTube refused', Session Refresh 'scheduled') are gone."
+  },
+  {
+   "commit": "216872f",
+   "date_utc": "2026-12-01 11:09",
+   "what": "sgit: film 1 builds on player 4 (c.productions, 1 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "15f6198",
+   "date_utc": "2026-12-01 11:09",
+   "what": "sgit: chronicle notes players 3 and 4 for film 1's build",
+   "detail": ""
+  },
+  {
+   "commit": "3690126",
+   "date_utc": "2026-12-01 11:09",
+   "what": "sgit: conductor.c's fifth session; design.md matches cover v2.3",
+   "detail": ""
+  },
+  {
+   "commit": "baccd5a",
+   "date_utc": "2026-12-01 11:08",
+   "what": "publish: notes, build on instagram.c's film-release workflow",
+   "detail": ""
+  },
+  {
+   "commit": "c180d56",
+   "date_utc": "2026-12-01 11:08",
+   "what": "dev-debriefs: conductor.c's current session",
+   "detail": ""
+  },
+  {
+   "commit": "c405d46",
+   "date_utc": "2026-12-01 11:08",
+   "what": "locked-in-code: restart note points at conductor.c's fifth session",
+   "detail": ""
+  },
+  {
    "commit": "46fae22",
    "date_utc": "2026-12-01 11:04",
    "what": "audience-panel: now.md records conductor.c's fifth session",
@@ -253,114 +361,6 @@
    "commit": "f15c8e7",
    "date_utc": "2026-11-30 20:40",
    "what": "data-centres restart note: film 2 v0.5/v0.6 ready for Dinis; film 1 v0.4 portrait in review",
-   "detail": ""
-  },
-  {
-   "commit": "2e614d2",
-   "date_utc": "2026-11-30 20:40",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "6902838",
-   "date_utc": "2026-11-30 20:40",
-   "what": "data-centres/film1 v0.4: the native portrait cut (720 by 1280) of the recorded v0.3 for Instagram Reels and YouTube Shorts, at Dinis Cruz's request; same words, voice and timings; nine new -2 scenes (portrait cover, text rebuilt on resize, Reels/Shorts safe areas); end card 'A Sovereign Web Studio film'",
-   "detail": ""
-  },
-  {
-   "commit": "dbff0d9",
-   "date_utc": "2026-11-30 20:39",
-   "what": "Lab: newsreel-presenters-2, Dinis's two picks three ways each",
-   "detail": "Duarte on a light studio, a steel-blue backdrop, or the navy backdrop with a grey suit, so the jacket reads.\nTejo without the translucent glow shell, with fine particles or none, with or without the projector light.\nThe line in the new scope: 'with AI and tech news from Portugal'. The old line-up is unchanged."
-  },
-  {
-   "commit": "d02dbf0",
-   "date_utc": "2026-11-30 20:37",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "c115154",
-   "date_utc": "2026-11-30 20:37",
-   "what": "data-centres/film2 v0.5, v0.6: rebuilt after merge (manifest digests follow dc-path-3)",
-   "detail": ""
-  },
-  {
-   "commit": "a4be5ea",
-   "date_utc": "2026-11-30 20:37",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": "# Conflicts:\n#\tsite/productions/data-centres/film2/v0.5/index.html\n#\tsite/productions/data-centres/film2/v0.5/manifest.json\n#\tsite/productions/data-centres/film2/v0.6/index.html\n#\tsite/productions/data-centres/film2/v0.6/manifest.json"
-  },
-  {
-   "commit": "42bff59",
-   "date_utc": "2026-11-30 20:37",
-   "what": "audience-panel: quick read of film 2 v0.5 and v0.6 words: closing (c2), beats 2 and 6 land",
-   "detail": ""
-  },
-  {
-   "commit": "b48b24d",
-   "date_utc": "2026-11-30 20:37",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "cf3e2f4",
-   "date_utc": "2026-11-30 20:37",
-   "what": "lab/dc-path-3: lift beat 2's portrait headline 12 px so 'power.' clears the far blocks (design.c, film 2 v0.5)",
-   "detail": ""
-  },
-  {
-   "commit": "e4f1d3c",
-   "date_utc": "2026-11-30 20:36",
-   "what": "Ident B end card (design.c): line 28 px portrait / 30 px landscape at 90% ink; disclosure 24 px at 75% ink, under the line in portrait",
-   "detail": ""
-  },
-  {
-   "commit": "9aaf191",
-   "date_utc": "2026-11-30 20:37",
-   "what": "creative-director: data-centres film 2 v0.5 and v0.6 pass",
-   "detail": ""
-  },
-  {
-   "commit": "b5b81df",
-   "date_utc": "2026-11-30 20:36",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "59557c2",
-   "date_utc": "2026-11-30 20:36",
-   "what": "data-centres sources page: film 2's current words (v0.5/v0.6): the closing line (c2) sourced to Dinis Cruz's own words of 30 Nov with the gigafactory context; beat 2 and beat 6 on-screen lines; -3 scene links (story editor's condition)",
-   "detail": ""
-  },
-  {
-   "commit": "ad83235",
-   "date_utc": "2026-11-30 20:36",
-   "what": "creative-director: ident B passes",
-   "detail": ""
-  },
-  {
-   "commit": "caf98bf",
-   "date_utc": "2026-11-30 20:35",
-   "what": "pipeline: data-centres film 1 and film 2 on the board (review)",
-   "detail": "Lead, cell and borrowed experts as c.productions gave them (30 Nov); no repository yet, so none is listed."
-  },
-  {
-   "commit": "0079aae",
-   "date_utc": "2026-11-30 20:35",
-   "what": "Ident B portrait legibility (creative director): tagline at 24 px or more; disclosure lifted above the 80% line",
-   "detail": ""
-  },
-  {
-   "commit": "adaa623",
-   "date_utc": "2026-11-30 20:34",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "65d6b06",
-   "date_utc": "2026-11-30 20:34",
-   "what": "data-centres/film2 v0.5 (portrait) and v0.6 (landscape): Dinis Cruz's choices of 30 Nov, closing line (c2) 'Electricity for everyone. Not mainly for data centres.'; beat 2 'The race assumes: AI needs more power.' and its narration; beat 6 'Here, AI makes options. A person chooses, and answers for it.'; two clips re-voiced; changed scenes as new -3 ids",
    "detail": ""
   }
  ]

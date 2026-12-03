@@ -1,6 +1,8 @@
 // The productions player, fourth edition (player4.js): player3.js, except that three.js comes from the infrastructure team's CDN through the page's import map
 // (build.py writes the map from assets/vendor/cdn-three-0.187.0.json, with an integrity hash per file). Opt in with "player": 4 for new versions only;
 // player.js, player2.js and player3.js keep their own copy of three.js, so recorded versions never change.
+// The picture fills the whole canvas (Dinis Cruz, 3 Dec 2026: no "video inside a video"). safe_area moves only the words, the label and the brand corner;
+// safe_area.scale is ignored (it is never read here, and the picture quad is drawn at full size). Check a film with _build/margins.js.
 // (From here:) The productions player, third edition (player3.js): player2.js (FROZEN on 30 Nov 2026, a version Dinis Cruz has approved uses it) plus one opt-in: a scene with "captions": false
 // draws no in-frame captions (for a scene whose words are already on screen, such as an end card). Default unchanged. Also: no in-frame caption is drawn
 // while the scene is before its lead (so frame 0, the cover, is clean). Opt in with "player": 3 for new versions only.
