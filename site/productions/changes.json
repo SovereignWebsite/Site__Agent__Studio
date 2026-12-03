@@ -4,6 +4,66 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "da55faa",
+   "date_utc": "2026-12-03 14:25",
+   "what": "Higgsfield showreel v0.5: lab scene hf6-wall, full frame",
+   "detail": "Open: the question over the still and the failed clip, each half the\nframe, \"2\" landing on \"two credits\" and \"14 to 80\" on its words; the\nwall of twenty edge to edge; the verdict over it, on its words. Built by\na scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "7195900",
+   "date_utc": "2026-12-03 14:24",
+   "what": "Higgsfield showreel v0.5: lab scene hf6-story-posters, full frame",
+   "detail": "Each storyboard frame and poster fills the canvas, then the grid and the\nthree-way split run edge to edge; timed to the natural-speed voice (\"five\nof six worked\" lands with the grid). SR-03 shown at Dinis Cruz's word of\n29 Nov. Built by a scene-smith sub-agent, frames checked."
+  },
+  {
+   "commit": "c04896e",
+   "date_utc": "2026-12-03 14:24",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "af991f1",
+   "date_utc": "2026-12-03 14:24",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "3d8aec5",
+   "date_utc": "2026-12-03 14:24",
+   "what": "not-an-ai-video now.md: the voice rule (speed 1.0, scenes timed to their lines) for any next version",
+   "detail": ""
+  },
+  {
+   "commit": "5e1fda0",
+   "date_utc": "2026-12-03 14:24",
+   "what": "data-centres restart note: the voice rule of 3 Dec (speed 1.0, scenes timed to the voice)",
+   "detail": ""
+  },
+  {
+   "commit": "aad03e1",
+   "date_utc": "2026-12-03 14:24",
+   "what": "dev-debriefs: voice at speed 1.0, scenes timed to the voice, for the next version",
+   "detail": ""
+  },
+  {
+   "commit": "92919bc",
+   "date_utc": "2026-12-03 14:23",
+   "what": "build: voice warnings for player 4 and up (speed 1.0, a scene as long as its voice line)",
+   "detail": "Dinis Cruz, 3 Dec 2026 (rule in agent/learnings.md, relayed by c.productions). Warnings only, for versions with player >= 4: voice.speed other than 1.0 (or unset), a scene more than 1.5 s longer than its voice file plus lead and tail (read with ffprobe), and a scene shorter than its voice. voice.py's default is untouched. Tested on a deliberately broken copy of higgsfield-showreel v0.5 (reverted): three warnings; the real versions print none. Note: tools/check.sh may be red on origin/dev for the five old newsreel PrompTugal links (handed to c.newsreel); this commit adds no link."
+  },
+  {
+   "commit": "6664b96",
+   "date_utc": "2026-12-03 14:23",
+   "what": "Higgsfield showreel: hf6-cover text inside the 4:5 grid crop, shorter question",
+   "detail": "creative-director's two notes: the date, the experiment and the question\nnow start below 15% of the height; the question is \"What can AI add to\nour films, and at what cost?\" (final words with the story editor)."
+  },
+  {
+   "commit": "44aa7fd",
+   "date_utc": "2026-12-03 14:22",
+   "what": "creative-director: higgsfield v0.5 cover, two fixes",
+   "detail": ""
+  },
+  {
    "commit": "6581e0b",
    "date_utc": "2026-12-03 14:22",
    "what": "productions: rebuild shared pages",
@@ -301,66 +361,6 @@
    "commit": "ca1a75a",
    "date_utc": "2026-11-30 22:51",
    "what": "guides: learning from a generated ad (prompt contract, references, ducking, costs); maker unnamed",
-   "detail": ""
-  },
-  {
-   "commit": "a230d8a",
-   "date_utc": "2026-11-30 22:45",
-   "what": "productions: rebuild shared pages (not-an-ai-video's corrected summary)",
-   "detail": ""
-  },
-  {
-   "commit": "c2ecc60",
-   "date_utc": "2026-11-30 22:40",
-   "what": "not-an-ai-video: the summary says the film's own claim, 'Not one frame of it is an AI image' (the old line overclaimed); pages rebuilt, v0.5's manifest unchanged",
-   "detail": ""
-  },
-  {
-   "commit": "ea4bdfd",
-   "date_utc": "2026-11-30 22:39",
-   "what": "pipeline: the stale not-an-ai-video brief entry leaves 'Briefed, not yet built'",
-   "detail": "The film is posted and on the board; its old brief title was the overclaim the creative director corrected."
-  },
-  {
-   "commit": "03cd5e2",
-   "date_utc": "2026-11-30 22:34",
-   "what": "published: ledger refreshed (a431680); recording share ids are withheld from the public copy",
-   "detail": "to_record now holds How we publish v0.4 horizontal only; hosting: films go through the release workflow. The ledger's not-for-posting list carries three recording share ids (anyone with one can fetch that recording); refresh_ledger.py now replaces them with [share id withheld], so neither ledger.json nor the page publishes them."
-  },
-  {
-   "commit": "8834ddc",
-   "date_utc": "2026-11-30 22:30",
-   "what": "pipeline: not-an-ai-video on the board (posted)",
-   "detail": "Lead, cell, borrowed experts and the card line as its film lead gave them (30 Nov); live links from the ledger; no cell repository yet."
-  },
-  {
-   "commit": "4110eb4",
-   "date_utc": "2026-11-30 22:24",
-   "what": "published, pipeline: ledger names film, cut and version for the 30 Nov posts (f58e756); newsreel and both data-centres films posted",
-   "detail": "Ledger copy refreshed. pipeline.json: live links from the ledger for newsreel, data-centres film 1 and film 2, stage posted, their LinkedIn posts booked for 1 Dec noted; the newsreel portrait and data-centres film 1 hosting asks leave the waiting list because the ledger shows them posted."
-  },
-  {
-   "commit": "8a274db",
-   "date_utc": "2026-11-30 22:19",
-   "what": "published: ledger refreshed (fba9a1c: eight films added, three LinkedIn posts booked for 1 Dec)",
-   "detail": "Note: the eight new posts have film and version null and the landscape ones say cut vertical, so the page shows them under Other posts until the ledger names them; asked of instagram.c."
-  },
-  {
-   "commit": "afb6e48",
-   "date_utc": "2026-11-30 22:15",
-   "what": "data-centres restart note: Instagram first comment not possible on published reels",
-   "detail": ""
-  },
-  {
-   "commit": "195f2b7",
-   "date_utc": "2026-11-30 22:14",
-   "what": "decisions: film hosting via instagram.c's release workflow (Dinis's word in its session)",
-   "detail": ""
-  },
-  {
-   "commit": "9d48522",
-   "date_utc": "2026-11-30 22:14",
-   "what": "not-an-ai-video: live on Instagram, YouTube and LinkedIn (links in chronicle.md)",
    "detail": ""
   }
  ]
