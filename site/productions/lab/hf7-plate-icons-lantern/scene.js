@@ -342,8 +342,9 @@ export async function create({ canvas, THREE, reduced }) {
   const iconLayout = (w, h) => {
     const port = h > w;
     if (port) {
+      // on the line the three sit 6% of the width further in than thirds, so no disc touches the frame
       const view = [[0.5 * w, 0.36 * h, 0.48 * w], [0.23 * w, 0.6 * h, 0.36 * w], [0.77 * w, 0.6 * h, 0.36 * w]];
-      return { port, A: view, B: view, line: [0, 1, 2].map((j) => [w * (1 + 2 * j) / 6, 0.42 * h, 0.25 * w]), lineY: 0.42 * h };
+      return { port, A: view, B: view, line: [0, 1, 2].map((j) => [w * (0.227 + 0.273 * j), 0.42 * h, 0.22 * w]), lineY: 0.42 * h };
     }
     return {
       port, A: [0, 1, 2].map((j) => [w * (0.2 + 0.3 * j), 0.33 * h, 0.4 * h]),
