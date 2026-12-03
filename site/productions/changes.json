@@ -4,6 +4,30 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "a5da529",
+   "date_utc": "2026-12-03 15:01",
+   "what": "Higgsfield v0.6: open starts on the plate's glowing horizon; the two not-run cards together under one '2 not run' (critic)",
+   "detail": ""
+  },
+  {
+   "commit": "b7f94bf",
+   "date_utc": "2026-12-03 15:01",
+   "what": "learnings: batch pushes, check which manifests name a file before editing it, trailers on every commit; shared pages rebuilt",
+   "detail": "At c.productions's word (3 Dec 2026): one push per finished piece of work, because each push replaces the waiting deploy. Also written down: grep the manifests before editing a shared player (player4.js, 3 Dec) and the Agent:/Claude-Session: trailers (the Signers workflow refuses a commit without them). Rebuilt: higgsfield-showreel v0.6 manifest now matches the lead's later edits to its scenes.json and two lab scenes; newsreel notes (d8a65d5)."
+  },
+  {
+   "commit": "44641e6",
+   "date_utc": "2026-12-03 15:00",
+   "what": "Higgsfield v0.6: storyboard counters say Frame N, labels at full strength, strike on Frame 4; SR-03 one picture with no edge",
+   "detail": ""
+  },
+  {
+   "commit": "8bf3d6e",
+   "date_utc": "2026-12-03 15:00",
+   "what": "Higgsfield v0.6: icons on a code-drawn navy backdrop, two labels only (critic)",
+   "detail": ""
+  },
+  {
    "commit": "4f1e03c",
    "date_utc": "2026-12-03 15:00",
    "what": "Higgsfield v0.6: end card says voice and some pictures made by AI (critic)",
@@ -338,30 +362,6 @@
    "date_utc": "2026-12-02 18:41",
    "what": "data-centres restart note: LinkedIn posts live; all channels done",
    "detail": ""
-  },
-  {
-   "commit": "dc49978",
-   "date_utc": "2026-12-02 16:44",
-   "what": "plans: film cell for 'The conductors are conducting' (article-first), at Dinis's word",
-   "detail": ""
-  },
-  {
-   "commit": "57176a5",
-   "date_utc": "2026-12-02 11:43",
-   "what": "studio.b session 2: a cover for the PrompTugal showreel card on the published page",
-   "detail": "thumbs/promptugal-showreel.jpg (640x360, no metadata) is made from cover-v1-quay-77.5s.jpg, offered by\nb.showreel at conductor.b's request: AgileCell__Video__PrompTugal-Showreel 0dc1d67, served at\npromptugal-showreel.video.cells.sovereignweb.site, sha256 17544bcc...ba28 (checked). A still at 77.5 s of the\npublished video-v1; the presenters are AI-generated and the film's AI label stays readable in the corner.\nSource note and alt text recorded in thumbs/sources.json."
-  },
-  {
-   "commit": "512f020",
-   "date_utc": "2026-12-02 11:12",
-   "what": "studio.b session 2: ledger copy from Site__Platform__Instagram 8320376 (PrompTugal showreel v1 post)",
-   "detail": "site/productions/ledger.json is site/data/ledger.json at Site__Platform__Instagram 8320376, sent by b.social in\nfive chunks, each checked by sha256, joined base64 b39b7b25...542e, file 44,267 bytes, sha256\n7025afa04921291d7d4a897c193822f44a3f8f1f25f858882cc93c73a3c0d915. One new post, current: the PrompTugal\nshowreel v1, horizontal (film promptugal-showreel), sent to LinkedIn and both YouTube channels, Instagram\nskipped with its rule. No existing post changed. Links only to instagram.com, linkedin.com, youtube.com.\nThe new film has no cover in thumbs/ yet, so its card shows its title. now.md updated."
-  },
-  {
-   "commit": "261e38c",
-   "date_utc": "2026-12-02 04:26",
-   "what": "studio.b session 2: a cover for the Padel guided tour card on the published page",
-   "detail": "thumbs/padel-lesson-tour.jpg (640x360, no metadata) is made from cover-v0.5.webp, offered by b.padel.studio at\nconductor.b's request: Site__Sport__Padel c921357, served at padel.sport.sovereignweb.site, sha256\nb49091e3...e23e. It is a still at 0:09 of the published landscape cut, a title card with six animated court\nlessons and the film's own \"Voice made by AI\" label. Source, note and alt text recorded in thumbs/sources.json."
   }
  ]
 }

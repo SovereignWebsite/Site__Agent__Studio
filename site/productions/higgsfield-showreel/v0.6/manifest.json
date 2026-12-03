@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.6",
- "digest": "c0767d5cdf2b334c9b6bba6bbefc0601a77a535a5f8a5712557969e1c72172d8",
+ "digest": "17a953e3b92eb316fb53c72f31481d78a835e3600821f5d6ff004fd7fa843a25",
  "files": [
   {
    "path": "assets/player4.js",
@@ -82,7 +82,7 @@
   },
   {
    "path": "lab/hf7-look-retest/scene.js",
-   "sha256": "778ccbebb09b639ab2206c3410e46f6fb7f96605404b6a686fb95bbdca4c2a54"
+   "sha256": "e266b730df99431a81f89eca5edcfe64d8b207a1ba1e8347432a2cb24837b802"
   },
   {
    "path": "lab/hf7-mist/scene.js",
@@ -90,19 +90,19 @@
   },
   {
    "path": "lab/hf7-plate-icons-lantern/scene.js",
-   "sha256": "d1362604e9977589234d8834ff344ce08d739acdedee86bdbb9e894e2553fa24"
+   "sha256": "65a2028eba84d564abc7b90975186eb2cb7d47ec771b5bd85a398d0ad0efabd8"
   },
   {
    "path": "lab/hf7-story-posters/scene.js",
-   "sha256": "7ee9905662e20c3488363d0ce79a72cc974c5ed6ff6024803aae0ee946b4c9d1"
+   "sha256": "9b07395f144ccc5d188aee84c96726caf22d251051c4cf216a5839eb5b65c3c8"
   },
   {
    "path": "lab/hf7-wall/scene.js",
-   "sha256": "017aea6f0996681ced9e97a39a0dea367b36bf3c9b8a15c0abaab547101fb8b9"
+   "sha256": "2fd3057826c4f38f88d9d9bd90dd99d79c540e81c9dd28b69b27231886fc9784"
   },
   {
    "path": "lab/hf7-words-clips/scene.js",
-   "sha256": "d427b60d0dd08e57d833023a206ea0a6fd689f4d93cb27c0e0f5d3236c7249e4"
+   "sha256": "43fbca1a477660e263213d5227d358f7b40507361ed9e5d71725f744db49ff87"
   },
   {
    "path": "assets/vendor/cdn-three-0.187.0.json",

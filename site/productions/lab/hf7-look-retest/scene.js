@@ -34,12 +34,14 @@ const COLS = 6, ROWS = 4, NF = 24, CLIP_S = 5.04; // manifest.json, sr17-sheet-4
 // the three frames our code drew. l: the landscape window, [x0, y0, w, h] in top-down fractions, which leaves out the
 // frame's own small words and its source strip; pfx: the centre of the vertical cut's window
 const REFS = [
-  { file: '03-royce-2.jpg', pfx: 0.32, l: [0.005, 0.012, 0.99, 0.84] },
-  { file: '05-snowbird-2.jpg', pfx: 0.5, l: [0.0, 0.24, 1.0, 0.62] },
-  { file: '08-spread-2.jpg', pfx: 0.52, l: [0.0, 0.31, 1.0, 0.54] },
+  { file: '03-royce-2.jpg', pfx: 0.32, up: 0.13, l: [0.005, 0.012, 0.99, 0.84] },
+  { file: '05-snowbird-2.jpg', pfx: 0.5, up: 0.13, l: [0.0, 0.24, 1.0, 0.62] },
+  { file: '08-spread-2.jpg', pfx: 0.52, up: 0.27, l: [0.0, 0.31, 1.0, 0.54] },
 ];
 // vertical cut: the crop (leaving out the source strip at the bottom) that a window centred on pfx covers the frame
-// from; pfx keeps "Snowbird, Utah" (left of 0.33) and the "2011 SAFe" tag (right of 0.68) out of the window
+// from; pfx keeps "Snowbird, Utah" (left of 0.33) and the "2011 SAFe" tag (right of 0.68) out of the window. up: how far
+// (in frame heights) the picture is lifted so its subject sits between 35% and 60% of the height; a blurred copy of it
+// fills the strip it leaves at the bottom
 const PCROP = [0.005, 0.012, 0.99, 0.836];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -200,7 +202,14 @@ export async function create({ canvas, THREE, reduced }) {
       // edge to edge: the vertical cut covers the frame with a window of the frame centred on pfx, chosen to leave
       // out its small words; landscape shows the crop across the width, a blurred copy above and below
       const z = 1 + 0.05 * k;
-      if (port) refs[i].userData.set([0, 0, W, H], cover(16 / 9, PCROP, W / H, REFS[i].pfx, 0.5, z), 1);
+      if (port) {
+        const up = REFS[i].up * H, rh = H * z, rw = W * z;
+        refs[i].userData.set([(W - rw) / 2, -up - (rh - H) / 2, rw, rh], cover(16 / 9, PCROP, W / H, REFS[i].pfx, 0.5, 1), 1);
+        refBg[i].userData.set([-W * 0.1, -H * 0.1, W * 1.2, H * 1.2], cover(16 / 9, PCROP, W / H, REFS[i].pfx, 0.5, 1), 1);
+        const yb = H * (1 - REFS[i].up), gr = C.createLinearGradient(0, yb - 60 * S, 0, yb + 30 * S); // soften the seam
+        gr.addColorStop(0, 'rgba(11,20,32,0)'); gr.addColorStop(0.65, 'rgba(11,20,32,0.5)'); gr.addColorStop(1, 'rgba(11,20,32,0)');
+        C.fillStyle = gr; C.fillRect(0, yb - 60 * S, W, 90 * S);
+      }
       else {
         const win = REFS[i].l, wa = (480 * win[2]) / (270 * win[3]);
         let rw = W * z, rh = rw / wa; if (rh > H * z) { rh = H * z; rw = rh * wa; }
@@ -266,12 +275,17 @@ export async function create({ canvas, THREE, reduced }) {
       C.save(); C.globalAlpha = 0.14; C.fillStyle = INK; C.fillRect(x0, yBar, full, BH); C.restore();
       if (len > 0) { C.fillStyle = AMBER; C.fillRect(x0, yBar, len, BH); }
       const cut = clamp((u - R_40) / 0.9);
-      if (cut > 0) { const n = Math.floor(cut * 39 + 1e-6); C.fillStyle = NAVY; for (let i = 1; i <= n; i++) C.fillRect(Math.round(x0 + i * piece) - 1.5 * S, yBar, 3 * S, BH); }
+      // the cut: a gap of g at the right-hand end of each of the forty pieces, so all forty are the same width
+      const g = 3 * S, n = cut > 0 ? Math.floor(cut * 40 + 1e-6) : 0;
+      C.fillStyle = NAVY; for (let i = 1; i <= n; i++) C.fillRect(x0 + i * piece - g, yBar, g, BH);
       // the still: one piece, on the same scale, there from the cut
       C.save(); C.textBaseline = 'alphabetic'; C.font = `600 ${Math.round(72 * S)}px ${FONT}`; C.fillStyle = AMBER; C.fillText('2', x0, yStill);
       let nx = x0 + C.measureText('2').width + 14 * S; C.font = `600 ${Math.round(40 * S)}px ${FONT}`; C.fillStyle = INK; C.fillText('credits: the still', nx, yStill); C.restore();
-      C.fillStyle = AMBER; C.fillRect(x0, yStill + 24 * S, piece - 1.5 * S, BH * 0.6);
-      pill(CODE, PAD + 4 * S, FLOOR - PAD, 'code', 1);
+      // exactly one fortieth of the 80 bar, the same height; it takes the same gap when the 80 is cut, so 40 to 1 holds
+      // by width and by area before and after the cut
+      C.fillStyle = AMBER; C.fillRect(x0, yStill + 24 * S, piece - (n > 0 ? g : 0), BH);
+      if (port) pill(CODE, PAD + 4 * S, FLOOR - PAD, 'code', 1);
+      else { const cw = pill(CODE, 0, 0, 'code', 0); pill(CODE, W - x0 - cw, TOP + 4 * S + Math.round(42 * S), 'code', 1); } // landscape: top right, clear of the bars
     } else { // the plate again, and the motion is code's
       const amp = sstep((u - R_CODE) / 0.7);
       showPlate(u, amp);

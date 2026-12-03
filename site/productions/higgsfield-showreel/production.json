@@ -45,8 +45,8 @@
   {
    "date": "2026-12-03",
    "version": "v0.6",
-   "status": "building",
-   "notes": "v0.5's review fixed: one picture per beat, full frame; walls and storyboard shown 2 or 3 tiles at a time; the close over one full picture; a cleaner cover (one picture, the question biggest); labels corrected (3D model, vectors, code-drawn chart); the mist price and the 326 credits now spoken. New scene ids (hf7-*). In progress."
+   "status": "review",
+   "notes": "v0.5's review fixed: one picture per beat, full frame; the wall held then opened up; the close over one full picture; a cleaner cover (one picture, the answer biggest); labels corrected; the mist price and the 326 credits spoken; an end card. Passed by creative-director and design.c (3 Dec); the critic's notes applied. Ready for Dinis Cruz to watch; not approved; nothing published."
   }
  ],
  "rules": "Map before tests; treatment before building. Every number from higgsfield.c's ledger. No real person's likeness; the presenter test stays internal. Every generated frame says it was made by AI. Files in a vault; web copies only beside the scenes. Nothing published before Dinis Cruz signs the exact version; he records it.",

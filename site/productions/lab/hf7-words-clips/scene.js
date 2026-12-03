@@ -32,11 +32,12 @@ const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-s
 const AI_IMG = 'Image made by AI', AI_VID = 'Video made by AI', CODE = 'Drawn by code';
 
 // words: the two pictures; each step's word as a box [x0, y0, x1, y1] in the picture's pixels (from hf4-words);
-// box = the part of the picture that holds all its words (title included), which must show whole
+// box = the part of the picture shown: all its words (title included) with a margin of its own navy round them, which
+// is feathered into a blurred copy of the picture so it reads as one picture, edge to edge
 const PICS = [
-  { file: 'sr02-infographic.webp', model: 'Nano Banana 2', box: [50, 95, 1030, 1190],
+  { file: 'sr02-infographic.webp', model: 'Nano Banana 2', box: [15, 55, 1065, 1240],
     words: [[146, 647, 242, 679], [433, 649, 646, 679], [848, 648, 924, 679], [294, 1074, 424, 1106], [631, 1060, 813, 1133]] },
-  { file: 'sr16-infographic.webp', model: 'GPT Image', box: [70, 45, 1010, 1305],
+  { file: 'sr16-infographic.webp', model: 'GPT Image', box: [30, 15, 1050, 1340],
     words: [[479, 255, 655, 310], [463, 498, 835, 549], [478, 729, 625, 783], [472, 949, 706, 1003], [397, 1186, 906, 1238]] },
 ];
 const LOUPE_WORD = 1; // "Treatment", well clear of the "Signed by the owner" row
@@ -111,11 +112,12 @@ export async function create({ canvas, THREE, reduced }) {
     const m = new THREE.Mesh(quad, keep(new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, transparent: true, depthTest: false, depthWrite: false })));
     m.frustumCulled = false; m.renderOrder = order; m.visible = false; scene.add(m);
     const iw = sheet ? 480 : img.naturalWidth, ih = sheet ? 270 : img.naturalHeight;
-    const set = (panel, im, { frame = -1, bright = 1, feather = 1, bgBright = 0.4 } = {}) => {
+    const set = (panel, im, { frame = -1, bright = 1, feather = 1, bgBright = 0.4, sub = null } = {}) => {
       m.visible = panel.w > 0.5 && panel.x < W && panel.x + panel.w > 0;
       u.uPanel.value.set(panel.x, panel.y, panel.w, panel.h); u.uImg.value.set(im.x, im.y, im.w, im.h);
       const b = cover(iw, ih, panel); u.uBg.value.set(b.x, b.y, b.w, b.h);
       if (frame >= 0) { const c = frame % 6, r = Math.floor(frame / 6), hx = 0.5 / 2880, hy = 0.5 / 1080; u.uSub.value.set(c / 6 + hx, 1 - (r + 1) / 4 + hy, 1 / 6 - 2 * hx, 1 / 4 - 2 * hy); }
+      if (sub) u.uSub.value.set(sub[0] / iw, 1 - sub[3] / ih, (sub[2] - sub[0]) / iw, (sub[3] - sub[1]) / ih);
       u.uBright.value = bright; u.uFeather.value = feather; u.uBgBright.value = bgBright;
     };
     return { img, iw, ih, set, mesh: m, hide: () => { m.visible = false; } };
@@ -221,7 +223,9 @@ export async function create({ canvas, THREE, reduced }) {
     const P = FULL[i], sh = L.shot[i], s = L.s, z = 1 + 0.025 * push;
     const pan = shift(L.full, dx), cx = L.port ? L.w / 2 : L.w * 0.4 + (L.w * 0.6 - 24 * s) / 2, cy = (sh.img.y + sh.img.h / 2);
     const img = shift(R(cx + (sh.img.x - cx) * z, cy + (sh.img.y - cy) * z, sh.img.w * z, sh.img.h * z), dx);
-    P.set(pan, img, { feather: 30 * s, bgBright: 0.45 });
+    // only the box is drawn, its edges feathered into the blurred copy; the label sits under it, on the blur
+    const [b0, b1, b2, b3] = PICS[i].box, bs = img.w / P.iw;
+    P.set(pan, R(img.x + b0 * bs, img.y + b1 * bs, (b2 - b0) * bs, (b3 - b1) * bs), { feather: 26 * s, bgBright: 0.6, sub: PICS[i].box });
     clipTo(pan);
     // underlines, then ticks, one word after another
     const tr = (L.port ? 14 : 13) * s;
@@ -292,15 +296,15 @@ export async function create({ canvas, THREE, reduced }) {
     const nameW = port ? 0 : 300 * s, bx0 = x0 + nameW, maxLen = w - 28 * s - numW - bx0, sc = maxLen / 80;
     // the reference: a still costs 2, set apart above a rule
     const ra = sstep(C_REF, C_REF + 0.35, c), ry = top + 4 * s;
-    runsPill([{ s: 'credits', px: 32 * s, col: INK, a: 0.75 }], x0 - 14 * s, ry, ra, { bg: null });
-    const refY = ry + (port ? 64 : 58) * s;
+    if (port) runsPill([{ s: 'credits', px: 32 * s, col: INK, a: 0.75 }], x0 - 14 * s, ry, ra, { bg: null }); // landscape: the unit goes on the scale
+    const refY = ry + (port ? 64 : 50) * s;
     C.save(); C.globalAlpha = ra; C.font = font(30 * s); C.fillStyle = INK; C.textBaseline = 'middle';
     const refT = 'A still: ', rw = C.measureText(refT).width; C.fillText(refT, x0, refY);
     C.fillStyle = AMBER; C.fillText('2', x0 + rw, refY); const r2 = x0 + rw + measure('2', 30 * s) + 14 * s;
     C.fillRect(port ? r2 : bx0, refY - 9 * s, STILL * sc, 18 * s);
     C.globalAlpha = ra * 0.35; C.fillStyle = INK; C.fillRect(x0, refY + (port ? 34 : 24) * s, w - 2 * x0, 2 * s); C.restore();
     // the four clips
-    const rowTop = refY + (port ? 80 : 50) * s, pitch = port ? 120 * s : 68 * s, bh = (port ? 50 : 40) * s;
+    const rowTop = refY + (port ? 80 : 44) * s, pitch = port ? 120 * s : 74 * s, bh = (port ? 50 : 36) * s;
     // the scale, on "far more": light lines at 0, 20, 40, 60, 80
     const ga = sstep(C_SCALE, C_SCALE + 0.5, c), gy0 = rowTop - 6 * s, gy1 = rowTop + 3 * pitch + (port ? 46 * s : 0) + bh + 8 * s;
     if (ga > 0) {
@@ -308,6 +312,7 @@ export async function create({ canvas, THREE, reduced }) {
         const gx = bx0 + v * sc, gk = sstep(C_SCALE + v / 160, C_SCALE + v / 160 + 0.3, c);
         C.globalAlpha = ga * gk * (v ? 0.22 : 0.5); C.fillStyle = INK; C.fillRect(gx - 1, gy0, 2, gy1 - gy0);
         C.globalAlpha = ga * gk * 0.8; C.font = font(24 * s); C.textAlign = 'center'; C.textBaseline = 'top'; C.fillText(String(v), gx, gy1 + 6 * s);
+        if (!port && v === 80) { C.textAlign = 'left'; C.fillText('credits', gx + 30 * s, gy1 + 6 * s); }
       } C.restore();
     }
     CLIPS.forEach((cl, j) => {
@@ -315,7 +320,7 @@ export async function create({ canvas, THREE, reduced }) {
       if (na <= 0) return;
       const ny = rowTop + j * pitch, by = port ? ny + 46 * s : ny, col = cl.good ? AMBER : CORAL;
       // when its bar fills: Smoke and Stinger on "Of these four", the mist loop on "worth keeping", the 80 on its words
-      const t0 = cl.good ? C_MIST : cl.weak ? C_80 : C_BAD + 0.2 * (j - 1), dur = cl.weak ? 1.25 : 0.55;
+      const t0 = cl.good ? C_MIST : cl.weak ? C_80 : C_BAD + 0.2 * (j - 1), dur = 0.4; // every bar and its number reach their value within 0.4 s, so no still catches a passing figure
       const k = clamp((c - t0) / dur), e = 1 - Math.pow(1 - k, 2.2), val = cl.cost * e, len = val * sc;
       // the name and its verdict
       const verdA = cl.good ? sstep(C_MIST + 0.5, C_MIST + 0.9, c) : cl.weak ? sstep(C_FAIL, C_FAIL + 0.35, c) : sstep(t0 + 0.45, t0 + 0.8, c);
@@ -324,7 +329,7 @@ export async function create({ canvas, THREE, reduced }) {
       const nw = C.measureText(cl.name).width;
       C.restore();
       if (port && verdA > 0) {
-        C.save(); C.globalAlpha = na * verdA; C.font = font(26 * s); C.fillStyle = col; C.textBaseline = 'middle';
+        C.save(); C.globalAlpha = na * verdA; C.font = font(28 * s); C.fillStyle = col; C.textBaseline = 'middle';
         C.fillText(cl.good ? 'usable' : cl.weak ? 'failed: not usable' : 'not usable', x0 + nw + 16 * s, nyc + 1 * s); C.restore();
       }
       // the empty track, so the row reads before it fills
@@ -342,8 +347,8 @@ export async function create({ canvas, THREE, reduced }) {
         if (cl.good) amberTick(bx0 + len + measure(cl.text, (port ? 56 : 48) * s) + 58 * s, by + bh / 2, 40 * s, sstep(C_MIST + 0.45, C_MIST + 0.95, c));
       }
       if (!port && verdA > 0) { // landscape: the verdict under the name
-        C.save(); C.globalAlpha = na * verdA; C.font = font(24 * s); C.fillStyle = col; C.textBaseline = 'middle';
-        C.fillText(cl.good ? 'usable' : cl.weak ? 'failed: not usable' : 'not usable', x0, by + bh / 2 + 28 * s); C.restore();
+        C.save(); C.globalAlpha = na * verdA; C.font = font(28 * s); C.fillStyle = col; C.textBaseline = 'middle';
+        C.fillText(cl.good ? 'usable' : cl.weak ? 'failed: not usable' : 'not usable', x0, by + bh / 2 + 26 * s); C.restore();
       }
     });
     if (port) codePill(x0 - 12 * s, floor, ra);
@@ -361,7 +366,6 @@ export async function create({ canvas, THREE, reduced }) {
       const pan = shift(L.full, mistDx), u = sstep(C_OUT, C_BACK + PUSH, c);
       PM.set(pan, shift(cover(480, 270, L.full, 1.03 + 0.04 * u, port ? lerp(0.38, 0.58, u) : 0.5, 0.5), mistDx), { frame: frameAt(c - C_OUT, CLIPS[0].secs) });
       clipTo(pan);
-      C.strokeStyle = AMBER; C.lineWidth = 2 * s; C.strokeRect(pan.x + 1, 1, w - 2, h - 2);
       const r1 = runsPill([{ s: 'Mist loop', px: 40 * s, col: INK }, { s: 'usable', px: 30 * s, col: AMBER }], pan.x + 24 * s, top, 1, { pad: 16 * s });
       runsPill([{ s: '14.5', px: 88 * s, col: AMBER }, { s: 'credits', px: 40 * s, col: INK }], pan.x + 24 * s, r1.y + r1.h + 10 * s, 1, { pad: 18 * s });
       const tx = pan.x + w - 76 * s, ty = top + 44 * s;
