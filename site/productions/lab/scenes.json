@@ -470,6 +470,11 @@
    "id": "hf7-plate-icons-lantern",
    "title": "Higgsfield v0.6: plate, icons, lantern",
    "beat": "A plate under a code-set title; AI vectors recoloured and moved by code; a sprite sheet and a 3D model walked and lit by code."
+  },
+  {
+   "id": "hf7-wall",
+   "title": "Higgsfield v0.6: open, wall and close, full frame",
+   "beat": "Four full-frame pictures with huge numbers (20, 2 credits, 14 to 80); the wall held one beat, then the two not run full frame; the verdict over one picture."
   }
  ]
 }
