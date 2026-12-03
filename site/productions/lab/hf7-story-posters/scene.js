@@ -6,7 +6,9 @@
 // On "The builder sees the idea" frame 3, the waterfall, comes in full frame; on "before any code is written" our
 // code draws its brief over it in teal: steps, and dots of work that only ever fall one way.
 // [11.3, 17.7] "posters": the T4 poster full frame, our code types its title on "The page can set the title"; then
-// SR-03 full frame on "or the model can paint it in", the camera reading its painted title.
+// SR-03 on "or the model can paint it in". In the vertical cut it first fits the frame's width, so its whole painted
+// title reads once (cut-off words read as misspellings), over a blurred, darkened copy of itself that fills the frame
+// edge to edge; then the camera pushes in on the title, keeping all of it in view.
 // Words and pills stay above 70% of the height (the player's captions sit below 74%) and below 10% from the top
 // (the Reels and Shorts top bar, design.c, 3 Dec 2026), and
 // out of the right-hand 12% of the vertical cut. Verdicts follow ledger.json (higgsfield.c, 29 Nov 2026) as v0.5 had
@@ -54,7 +56,7 @@ const SEQ = [
 const T_STORY = 2.13, T_VERDICT = 5.07, T_DARK = 7.75, T_STEPS = 8.05, STEPS = 1.0, T_DOTS = 8.7;
 // posters, from the start of the span. Cues: "Posters for our films." 0.25; "The page can set the title," 2.46;
 // "or the model can paint it in." 4.35.
-const T_TYPE = 2.46, DT = 0.04, P2 = 4.35 - SL, T_PAN = 4.6, PAN = 1.5;
+const T_TYPE = 2.46, DT = 0.04, P2 = 4.35 - SL, T_PAN = 5.0, PAN = 1.2;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -71,10 +73,16 @@ const cover = (ia, ra, fx, fy, z) => {
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 // one picture, edge to edge in its rect: rect = the window in the picture (bottom-up); it can drain to grey and darken
 const FS = `precision highp float;
-uniform sampler2D map; uniform vec4 rect; uniform float sat, bright;
+uniform sampler2D map; uniform vec4 rect; uniform float sat, bright, blur;
 varying vec2 vUv;
 void main(){
-  vec3 col = texture2D(map, rect.xy + vUv * rect.zw).rgb;
+  vec2 uv = rect.xy + vUv * rect.zw;
+  vec3 col = texture2D(map, uv).rgb;
+  if (blur > 0.0) {
+    col *= 0.2;
+    for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; vec2 d = vec2(cos(a), sin(a)) * blur;
+      col += texture2D(map, clamp(uv + d, 0.0, 1.0)).rgb * 0.06 + texture2D(map, clamp(uv + d * 2.0, 0.0, 1.0)).rgb * 0.04; }
+  }
   float g = dot(col, vec3(0.299, 0.587, 0.114));
   gl_FragColor = vec4(mix(vec3(g), col, sat) * bright, 1.0);
 }`;
@@ -86,7 +94,7 @@ export async function create({ canvas, THREE, reduced }) {
   const trash = [], keep = (x) => { trash.push(x); return x; };
   const loader = new THREE.TextureLoader();
   const fix = (t) => { t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; return keep(t); };
-  const files = [...FRAMES.map((f) => f.file), ...POSTERS.map((p) => p.file)];
+  const files = [...FRAMES.map((f) => f.file), ...POSTERS.map((p) => p.file), POSTERS[1].file]; // the last: SR-03's blurred backdrop
   const texs = await Promise.all(files.map((f) => loader.loadAsync(new URL(`../hf-assets/${f}`, import.meta.url).href).then(fix)));
 
   // the dots of the brief, seeded once (mulberry32, fixed seed)
@@ -96,7 +104,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   const unit = keep(new THREE.PlaneGeometry(1, 1)), quad = keep(new THREE.PlaneGeometry(2, 2));
   const pics = texs.map((tx) => {
-    const u = { map: { value: tx }, rect: { value: new THREE.Vector4(0, 0, 1, 1) }, sat: { value: 1 }, bright: { value: 1 } };
+    const u = { map: { value: tx }, rect: { value: new THREE.Vector4(0, 0, 1, 1) }, sat: { value: 1 }, bright: { value: 1 }, blur: { value: 0 } };
     const m = new THREE.Mesh(unit, keep(new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, depthTest: false, depthWrite: false })));
     m.frustumCulled = false; m.visible = false; scene.add(m); return { m, u };
   });
@@ -162,7 +170,7 @@ export async function create({ canvas, THREE, reduced }) {
   const place = (k, r, win, o = {}) => {
     const { m, u } = pics[k]; m.visible = true;
     m.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0); m.scale.set(r.w, r.h, 1);
-    u.rect.value.set(win[0], 1 - win[1] - win[3], win[2], win[3]); u.sat.value = o.sat ?? 1; u.bright.value = o.bright ?? 1; m.renderOrder = o.order ?? 1;
+    u.rect.value.set(win[0], 1 - win[1] - win[3], win[2], win[3]); u.sat.value = o.sat ?? 1; u.bright.value = o.bright ?? 1; u.blur.value = o.blur ?? 0; m.renderOrder = o.order ?? 1;
   };
   const focusOf = (fp) => (L.port ? fp : [0.5, 0.5]);
   // the wipe: the incoming picture slides in from the right over the outgoing one, which moves a little left
@@ -298,10 +306,23 @@ export async function create({ canvas, THREE, reduced }) {
     // right; in the landscape cut it pushes in on the letters until they go soft, because they are pixels.
     const w1 = wipeX(P2, null, t);
     if (t >= P2) {
-      const p = POSTERS[1], pk = ease((t - T_PAN) / PAN);
-      const win = port ? cover(p.ia, w / h, lerp(0.13, 0.31, pk), 0.5, 1) : cover(p.ia, w / h, lerp(0.5, 0.2, pk), lerp(0.5, 0.11, pk), lerp(1.02, 1.9, pk));
-      place(N + 1, { x: w1.x, y: 0, w, h }, win, { order: 3 });
-      aiLabel(c, W_PAINT, wordsA(P2, null, t));
+      const p = POSTERS[1], pk = ease((t - T_PAN) / PAN), pa = wordsA(P2, null, t);
+      if (!port) {
+        place(N + 1, { x: w1.x, y: 0, w, h }, cover(p.ia, w / h, lerp(0.5, 0.2, pk), lerp(0.5, 0.11, pk), lerp(1.02, 1.9, pk)), { order: 3 });
+        aiLabel(c, W_PAINT, pa);
+      } else {
+        // the backdrop: the same poster, cover-fit, blurred and darkened, edge to edge
+        place(N + 2, { x: w1.x, y: 0, w, h }, cover(p.ia, w / h, 0.5, 0.5, 1), { order: 3, blur: 0.012, bright: 0.38, sat: 0.8 });
+        // the sharp copy at the frame's width; the push keeps the title's centre (0.195, 0.11 of the picture) on a
+        // point that moves to the middle of the frame, so the whole title stays in view as it grows
+        const z = lerp(1, 2.1, pk), rw = w * z, rh = rw / p.ia, hs = w / p.ia, y0 = h * 0.4 - hs / 2;
+        const ax = lerp(0.195 * w, w / 2, pk), ay = lerp(y0 + 0.11 * hs, h * 0.3, pk);
+        const r = { x: w1.x + ax - 0.195 * rw, y: ay - 0.11 * rh, w: rw, h: rh };
+        place(N + 1, r, [0, 0, 1, 1], { order: 4 });
+        // its one label, on the sharp copy, bottom left inside it (above the caption band)
+        const fs = Math.round(28 * s), [, ph] = pill(c, W_PAINT, 0, 0, fs, 'ai', 0);
+        pill(c, W_PAINT, Math.max(r.x, 0) + pad, Math.min(r.y + r.h, L.safeY) - pad - ph, fs, 'ai', pa);
+      }
     }
   };
 
