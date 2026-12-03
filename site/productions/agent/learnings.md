@@ -20,6 +20,9 @@ Written at the hand-over of 28 Nov 2026, for the successor. These are the things
 - Showing a token or key in chat is refused, rightly. Hand a secret over only sealed to the reader's key.
 - `sgit create` prints a web address that contains the vault key. Always send its output to a private file.
 - Do not start sessions yourself, even where the tools allow it. Dinis, 28 Nov 2026: "you need to ask your conductor to start it, because you should not be able to." Write a start prompt and ask conductor.c.
+- Batch pushes: one push per finished piece of work, not one per file; a deploy takes a few minutes and each push replaces the waiting one (GitHub keeps one running and one waiting run per group, so a push every few minutes means the site is always one deploy behind).
+- Before editing a shared player or any file a version's manifest names, list the manifests that name it (grep the manifest.json files): a version built on it moves its digest (learnt 3 Dec 2026, player4.js).
+- Every commit carries the Agent: and Claude-Session: trailers; the Signers workflow refuses one without them, and history is never rewritten to repair it.
 
 ## The append lane on SG/Send (not documented anywhere else)
 - The vault must exist with one pushed commit first.

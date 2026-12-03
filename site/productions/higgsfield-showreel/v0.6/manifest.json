@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.6",
- "digest": "7dc65dc416577d1b5f15a28c75e5e26b7072a7c680ec0beb6427c12f692a3822",
+ "digest": "c0767d5cdf2b334c9b6bba6bbefc0601a77a535a5f8a5712557969e1c72172d8",
  "files": [
   {
    "path": "assets/player4.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "higgsfield-showreel/v0.6/scenes.json",
-   "sha256": "9bb08c01f93b134714a8fa7e5142b45eedee18ff7ed9f1f465b560282d5d4f1c"
+   "sha256": "383a6d0ac3d17c95a23ea064e4da9e51cefb544d4cf97d3e5dbe0c8764cee527"
   },
   {
    "path": "higgsfield-showreel/v0.6/audio/01-cover.mp3",
@@ -78,7 +78,7 @@
   },
   {
    "path": "lab/hf7-end/scene.js",
-   "sha256": "a0da4ac1fad1cf0c61c7981841ed4405e887cad4af2c1f70e50fd81693d241c9"
+   "sha256": "c03d4182ef4557c7d05909320bd83fc878959ae25e2d7f50dacd7348cf73e5eb"
   },
   {
    "path": "lab/hf7-look-retest/scene.js",
@@ -90,7 +90,7 @@
   },
   {
    "path": "lab/hf7-plate-icons-lantern/scene.js",
-   "sha256": "2c7eb1498ea5f766a645713adfb2afa7a2d40a9e845ee9e04fe011f0681e542b"
+   "sha256": "d1362604e9977589234d8834ff344ce08d739acdedee86bdbb9e894e2553fa24"
   },
   {
    "path": "lab/hf7-story-posters/scene.js",

@@ -4,6 +4,36 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "4f1e03c",
+   "date_utc": "2026-12-03 15:00",
+   "what": "Higgsfield v0.6: end card says voice and some pictures made by AI (critic)",
+   "detail": ""
+  },
+  {
+   "commit": "eddd196",
+   "date_utc": "2026-12-03 14:59",
+   "what": "carousel: Inter self-hosted and loaded before measuring, embedded in the PDF drawing; slide 8 chips at 36 px",
+   "detail": "design.c's review: nothing declared Inter, so phones and Windows PCs would draw Arial with different line breaks. assets/fonts/ holds Inter 400, 600 and 800 (latin woff2, SIL OFL, copied byte for byte from lab/newsreel-desk/fonts, 72 KB); productions.css declares them as SwsInter (font-display: block); carousel.js loads each weight, then measures and draws; for the PDF the same fonts are embedded as data URLs in the svg before it is drawn to the canvas. Slide 8's four chips are 36 px (three rows, proportions scaled from v0.4). Tested with a serif-only fallback so a failure could not hide: fonts load from our own site, no external request, and the PDF pages match the on-page slides (mean pixel difference 2 of 255). Full check.sh with accessibility passes."
+  },
+  {
+   "commit": "52d07c2",
+   "date_utc": "2026-12-03 14:59",
+   "what": "Higgsfield v0.6: icons on the process line pulled in from the frame edges (design.c)",
+   "detail": ""
+  },
+  {
+   "commit": "f6eaf54",
+   "date_utc": "2026-12-03 14:58",
+   "what": "creative-director: higgsfield v0.6 passes",
+   "detail": ""
+  },
+  {
+   "commit": "c855d8e",
+   "date_utc": "2026-12-03 14:57",
+   "what": "Higgsfield showreel v0.6: pills clear of two-line captions, vertical look and retest edge to edge; 45 review frames",
+   "detail": ""
+  },
+  {
    "commit": "328d745",
    "date_utc": "2026-12-03 14:55",
    "what": "Higgsfield showreel v0.6: full frame one picture per beat, cleaner cover, end card, labels and facts fixed after v0.5's reviews",
@@ -332,36 +362,6 @@
    "date_utc": "2026-12-02 04:26",
    "what": "studio.b session 2: a cover for the Padel guided tour card on the published page",
    "detail": "thumbs/padel-lesson-tour.jpg (640x360, no metadata) is made from cover-v0.5.webp, offered by b.padel.studio at\nconductor.b's request: Site__Sport__Padel c921357, served at padel.sport.sovereignweb.site, sha256\nb49091e3...e23e. It is a still at 0:09 of the published landscape cut, a title card with six animated court\nlessons and the film's own \"Voice made by AI\" label. Source, note and alt text recorded in thumbs/sources.json."
-  },
-  {
-   "commit": "fea1526",
-   "date_utc": "2026-12-02 04:13",
-   "what": "studio.b session 2: ledger copy from Site__Platform__Instagram 75a6f5e (Padel guided tour v0.5 posts)",
-   "detail": "site/productions/ledger.json is site/data/ledger.json at Site__Platform__Instagram 75a6f5e, sent by b.social in\nfive chunks, each checked by sha256, joined base64 fd18a633...45c9, file 43,028 bytes, sha256\n056293a762e4434238f34dfc2863cc86f755ade1bd6ccc1e00bdeecdc42a30a9. Two new posts, both current: the Padel\nguided tour v0.5 portrait and landscape (film padel-studio/lesson-tour), each sent to three channels with one\ndeliberate skip and its rule. No existing post changed. Links only to instagram.com, linkedin.com, youtube.com.\nThe new film has no cover in thumbs/ yet, so its card shows its title. now.md updated."
-  },
-  {
-   "commit": "c5d69bf",
-   "date_utc": "2026-12-02 01:44",
-   "what": "studio.b session 2: ledger copy refreshed (Site__Platform__Instagram 35a10fd); published page uses the state field and skipped entries",
-   "detail": "- site/productions/ledger.json: site/data/ledger.json from SovereignWebsite/Site__Platform__Instagram at 35a10fd\n  (7d66ae1 plus the web-summit-galaxy-reel fix), sent by b.social, 40,526 bytes, sha256\n  fadf0cd7de2a913baa53c9f7df522af954b23b799e04606e7f5d4a937005a617, checked here before commit. 36 posts, film and\n  state on every post, 23 skipped channel entries with reasons. Links only to instagram.com, linkedin.com, youtube.com.\n- site/productions/published/: history now follows the ledger's state field (anything not \"current\"); a new\n  \"Skipped (deliberate)\" state shows the ledger's reason; \"Gap (no entry)\" replaces \"Not recorded\" and the\n  needs-you strip counts gaps only; the summary counts skips. Pictures are looked up by film, then by post id,\n  so the eleven single posts keep their covers under the new film names.\n- site/accounts/b/now.md: step 2 done."
-  },
-  {
-   "commit": "dfbea9f",
-   "date_utc": "2026-12-02 01:15",
-   "what": "studio.b session 2: facts.md says B can run the route; prototype address points to the published page; now.md with Dinis's exact words",
-   "detail": "- site/productions/social-posting/facts.md: a dated section 7, kept apart from instagram.c's record: the route\n  also runs from account B through Site__Platform__Instagram (b.social sends from B; Padel tour drafts in Buffer).\n- /accounts/b/published-prototype/ is now a short page that sends readers to /productions/published/ (80b8395);\n  its thumbs/ copy is removed, the published page has its own.\n- site/accounts/b/now.md and agent.json: session 2, and Dinis Cruz's words as typed in session 1 on 2 Dec 2026,\n  checked in that session's record: \"yes, you're the Studio keeper\" (00:45:54 UTC) and \"go ahead with the\n  published page now\" (00:46:34 UTC). Ledger refresh (step 2) recorded as blocked: no read access here to\n  Site__Platform__Instagram."
-  },
-  {
-   "commit": "80b8395",
-   "date_utc": "2026-12-02 00:51",
-   "what": "studio.b as Studio keeper: published page replaced by the new one (live ledger, a picture per film, filters, history, needs-you strip)",
-   "detail": "Dinis Cruz, in studio.b's own session (session_01Kw9UwBRfW5naDzfcr53Hji), 2 December 2026: \"yes, make studio.b the Studio keeper\" and \"go ahead with the published page now\". Earlier, 1 December 2026, in b.maestro's session as quoted by conductor.b: \"yes, B takes over account C's stalled steps\". Account C is not operational; this hands back to c.productions-studio when it returns. The old page is in this repository's history. Same address; no banner; reads /productions/ledger.json live; pictures in productions/published/thumbs/ with their sources in sources.json."
-  },
-  {
-   "commit": "fc2a12f",
-   "date_utc": "2026-12-01 11:13",
-   "what": "published, pipeline: ledger refreshed (25296fd: newsreel No. 1 horizontal live on LinkedIn); cards synced from the ledger",
-   "detail": "New _build/sync_pipeline_posts.py copies each film's live posts from the ledger onto its pipeline card (keeps order, adds only what is new, notes the posts still booked). It brought in the links posted since the last hand edit (Session Refresh's agent-channel YouTube short, Agile Cells' YouTube and LinkedIn cuts, newsreel's LinkedIn), and two notes that the ledger had overtaken (Agile Cells 'YouTube refused', Session Refresh 'scheduled') are gone."
   }
  ]
 }
