@@ -12,7 +12,8 @@
 // [13.6, 23.7] "lantern": the SR-10 sprite sheet walks onto the plate (the sheet itself shown on "as a sprite sheet",
 // the frame in use boxed); on "and a 3D model" it hands over to the SR-11 model on the same spot; on "where it walks"
 // our code lays a path and the lantern walks it, nearer and larger; on "how the light falls" the amber key light swings
-// round it and the light on the ground and the shadow follow. One label per picture.
+// round it and the light on the ground and the shadow follow. One label per picture: the plate keeps
+// "Image made by AI" top right, under the strip; the blurred SR-15 under the icons carries a small one too.
 // The plate is re-projected by a shader so its ground runs to the bottom edge: the land below the horizon is spread like
 // a ground plane seen nearer, so nothing is stretched flat and no dark band is left under it.
 // Design: higgsfield-showreel/design.md (S = short side; amber only as solid text, a thin line or a small mark; teal =
@@ -400,8 +401,10 @@ export async function create({ canvas, THREE, reduced }) {
     if (wx > 0 && wx < w) { C.save(); C.fillStyle = INK; C.globalAlpha = 0.7; C.fillRect(wx - 1.5 * s, 0, 3 * s, h); C.restore(); }
     // the labels: the icons are vectors made by AI; once code recolours and moves them, it says so too
     const codeA = sstep(2.3, 2.65, t);
-    if (port) { pill(C, AI_VEC, pad, 0.05 * h + label * 1.55, label, 'ai', 1); pill(C, CODE_MOVE, pad, 0.05 * h + label * 1.55 * 2 + 10 * s, label, 'code', codeA); }
+    if (port) { pill(C, AI_VEC, pad, 0.105 * h + label * 1.55, label, 'ai', 1); pill(C, CODE_MOVE, pad, 0.105 * h + label * 1.55 * 2 + 10 * s, label, 'code', codeA); }
     else { const pw = pill(C, AI_VEC, pad, h * 0.7 - pad, label, 'ai', 1); pill(C, CODE_MOVE, pad + pw + 12 * s, h * 0.7 - pad, label, 'code', codeA); }
+    // the blurred SR-15 behind them still reads as a picture, so it carries its own small label (portrait: top right; landscape: bottom right)
+    { const fs = Math.round(24 * s); C.save(); C.font = `600 ${fs}px ${FONT}`; const bw = C.measureText(AI).width + fs * 1.1; C.restore(); pill(C, AI, (port ? w * 0.9 : w) - pad - bw, port ? 0.105 * h + label * 1.55 : h * 0.7 - pad, fs, 'ai', 1); }
   };
 
   // ---------- Span 3: the lantern ----------
@@ -463,9 +466,11 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the sprite sheet itself, across the frame edge to edge below the top bar, the frame in use boxed in amber, a teal line
     // from it to the walker; its one label just under it
+    // portrait: the plate's label sits top right under the top bar and the strip starts below it; landscape: the strip at 10%
+    const stripY = port ? 0.105 * h + label * 1.55 + 12 * s : 0.1 * h;
     const sIn = sstep(SH0, SH0 + 0.3, t), sa = sIn * (1 - sstep(SH1, SH1 + 0.35, t));
     if (sa > 0) {
-      const cols = port ? 8 : 16, rows = port ? 2 : 1, cell = w / cols, sh = cell * rows, y0 = 0.1 * h - (1 - sIn) * sh * 0.3;
+      const cols = port ? 8 : 16, rows = port ? 2 : 1, cell = w / cols, sh = cell * rows, y0 = stripY - (1 - sIn) * sh * 0.3;
       C.save(); C.globalAlpha = sa; C.fillStyle = 'rgba(11,20,32,0.82)'; C.fillRect(0, y0, w, sh);
       for (let f = 0; f < 16; f++) C.drawImage(sheetImg, f * 256, 0, 256, 256, (f % cols) * cell, y0 + Math.floor(f / cols) * cell, cell, cell);
       const bx = (frame % cols) * cell, by = y0 + Math.floor(frame / cols) * cell;
@@ -482,6 +487,9 @@ export async function create({ canvas, THREE, reduced }) {
     pill(C, AI_MODEL, clamp(fx - lwM / 2, pad, maxX - lwM), lampY, label, 'ai', sstep(HAND, HAND + 0.3, t));
     // the walk and the light: drawn by code
     pill(C, CODE, pad, h * 0.7 - pad, label, 'code', sstep(CODE0, CODE0 + 0.35, t));
+    // the plate is a picture made by AI on screen throughout: its own label, right, on the row under the sprite sheet's
+    // strip in landscape, top right under the top bar in portrait, away from the lantern's pill and its light
+    pill(C, AI, maxX - (C.font = `600 ${label}px ${FONT}`, C.measureText(AI).width + label * 1.1), port ? 0.105 * h + label * 1.55 : stripY + w / 16 + pad + label * 1.55, label, 'ai', 1);
   };
 
   let W = 0, H = 0;
