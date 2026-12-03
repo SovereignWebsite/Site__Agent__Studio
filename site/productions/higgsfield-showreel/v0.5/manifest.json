@@ -2,71 +2,71 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "higgsfield-showreel",
  "version": "v0.5",
- "digest": "461eaafa1344b908b00208caed5ef16dbfd3db8e4cd9056973796003dc672456",
+ "digest": "4419c2fb19d54802eb064c97b7cb73216fbbb12769f323299487eb2841e5a8ba",
  "files": [
   {
    "path": "assets/player4.js",
-   "sha256": "0ef1ee0a4f55b9f00f1a904a22f9385f597579aa6b90b1b5e3a805974b1a610c"
+   "sha256": "2b1a8dde54f96641f392c97a40df0cabe4256b70befb7bb8c53dc518ecf4188a"
   },
   {
    "path": "higgsfield-showreel/v0.5/scenes.json",
-   "sha256": "97b2f92353c8c7b7d40b2916ab86f6ddb5cc7fe98e766b54e38bdc2944152ed2"
+   "sha256": "0e429142c082b0b6593c5d14010e6949d8d8bcc065899b0f0842aa553af21834"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/01-cover.mp3",
-   "sha256": "648455e164cfa5a87ea675c29a84c0a5bc1ad5489c85570f2dcfa9f6ba105dbd"
+   "sha256": "398ac5a20a6b44b3ea879eef331df45a185d14316aab114b3aacdf6d689a015b"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/02-open.mp3",
-   "sha256": "119be663603867603113655d0bb18417c8538efcde8dc0b85a498de11ff9a4d4"
+   "sha256": "ef90d193346c3c4cc3744e9c1c6bc9fb3a9425d17cc2c0c97c1a7398d0f17475"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/03-wall.mp3",
-   "sha256": "76a15102cf915c5d7c2ab03163fd8f161d0fbe51e9e227353813ef10580b68db"
+   "sha256": "77633ed3df5c587403477db27efbaa570860b91eb56c6c26e12aa2d3be066815"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/04-plate.mp3",
-   "sha256": "1fb90f5210d1c6bf65fdab80b9bb5a3148600f071b6db67d34fda2a4950e88d7"
+   "sha256": "73d07649ec41a6c5591ab86b203502b4ee0e088aa05b1e668b4081419d8b82d2"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/05-storyboard.mp3",
-   "sha256": "d586d5eae4caabd54c85b30c254eb3294612ce492e4d819564787ee9732ef311"
+   "sha256": "d221d326ee41446dc955bddcaf057ebee37c395b52bf6a14e2f53ab8f03ed9c3"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/06-mist.mp3",
-   "sha256": "513858844269da0ecd5d0a665846547767473a49296bf7c06355a141b0f188e7"
+   "sha256": "26d7375ad9772730fc3a27eb9292913fe3073fb24a22a698e0d9dd1fdc7a67e7"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/07-posters.mp3",
-   "sha256": "e27842779299d2357c71bacd800babd23fca5fd6cc7f6598df9e32646327467e"
+   "sha256": "ac07507310d67fead6c34a9c1bf4f7d1822d76fe9f348d350411cbcd9efbc384"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/08-words.mp3",
-   "sha256": "a6dcf3d2998cd7fbea489b1eddb902b5c83f5f050f5c3fd3b575f25069614d5d"
+   "sha256": "595228a99c28af0349b0f4253c8df7fc8fa08c4ccdfc03e4fafc96b8a43fff35"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/09-icons.mp3",
-   "sha256": "d282134423f553a9e2eaefcbb06f4560a077d6e076e4430f099e1c673a32d286"
+   "sha256": "788ff10ed9b29872554842c861adc1cb12c4319dc374ac2e822b13c80235d87e"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/10-look.mp3",
-   "sha256": "3ced26186d0716f61319616e843ddc4f401d71037d30562ad38a482ab71fe33b"
+   "sha256": "76d5518fb56de148386e3e0509b1f24123f9495e2a795db8de5ed08d408092fd"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/11-lantern.mp3",
-   "sha256": "4490c3a4737f1bee2b04555846d07065964e7a2a842018ddf665e7c6f19a846d"
+   "sha256": "8937bf8d9f891d22ca0754f0ad9f08a4e84c85ff02bb00460869c28f39814524"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/12-clips.mp3",
-   "sha256": "da02b5baf0944155dd780c76432e67c4efdfac1ba79a3e8015924018a4b9648c"
+   "sha256": "b5e4f7da187a294debab25363f032301ee77c5a62a8603b34048733caff96cb2"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/13-retest.mp3",
-   "sha256": "0fcf6d5063bef0bff4f14f4060a5c71553881ec6f4af9435108f07031e94ef21"
+   "sha256": "cbe4b149a18bf9328354b0e4698df64627748d059f25d447fee306547e18e9c1"
   },
   {
    "path": "higgsfield-showreel/v0.5/audio/14-close.mp3",
-   "sha256": "0404c03df4b5bd267997df1ea94921fd993af677a631af11765525916e1dedf5"
+   "sha256": "9559a4c4c34483a4609aaded94e8c9e7e00d0d262b26b331a9967350f73e3b85"
   },
   {
    "path": "assets/brand/sws-wordmark-navy.svg",
@@ -110,7 +110,7 @@
   },
   {
    "path": "lab/hf6-cover/scene.js",
-   "sha256": "b3c8b5053cb5e1822276b717a566b0e52e9584e317a06a28006ca0de1db56a16"
+   "sha256": "be31ceaeee27f9216bb58da9d661263aabcdfba65def2764db4e55aea335369b"
   },
   {
    "path": "assets/vendor/cdn-three-0.187.0.json",

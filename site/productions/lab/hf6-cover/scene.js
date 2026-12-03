@@ -56,23 +56,36 @@ export async function create({ canvas, THREE }) {
 
   const draw = (w, h) => {
     pane.width = w; pane.height = h; const c = pane.getContext('2d');
-    if (h >= w) { // vertical: still fills the top half, the failed clip the bottom half, edge to edge
+    const wrapText = (text, x, y, maxW, px, lh, colour) => { // centred, word-wrapped
+      c.font = FONT(px); c.fillStyle = colour; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      const words = text.split(' '); let line = '', yy = y;
+      for (const wd of words) { const tryL = line ? line + ' ' + wd : wd; if (c.measureText(tryL).width > maxW && line) { c.fillText(line, x, yy); line = wd; yy += lh; } else line = tryL; }
+      c.fillText(line, x, yy); c.textAlign = 'left';
+    };
+    const DATE = '29 November 2026 \u00b7 our first experiment with Higgsfield'; // landscape: one line
+    const Q = 'What can AI images and video add to films our code draws, and at what cost?';
+    const band = (y0, y1, x0, x1) => { c.fillStyle = 'rgba(15,30,61,0.88)'; c.fillRect(x0, y0, x1 - x0, y1 - y0); };
+    if (h >= w) { // vertical: still fills the top half, the failed clip the bottom half, edge to edge (1080x1920 units)
       const u = w / 1080, half = h / 2;
       fill(c, still, 0, 0, w, half); fill(c, clip, 0, half, w, h - half, 0.35, 0.75);
-      c.fillStyle = AMBER; c.fillRect(0, half - 3 * u, w, 6 * u); // the still is the usable one: an amber seam
-      shade(c, 0, 0, w, h * 0.30, true);
-      headline(c, w / 2, h * 0.115, 128 * u);
-      shade(c, 0, half - h * 0.16, w, h * 0.16, false);
-      pill(c, 'Image made by AI', 40 * u, half - 150 * u, 34 * u); cost(c, 40 * u, half - 40 * u, u, 'Still: 1.5 credits', '', AMBER);
-      pill(c, 'Video made by AI', 40 * u, half + 90 * u, 34 * u); cost(c, 40 * u, half + 190 * u, u, 'Clip: 14 credits', 'not usable', CORAL);
+      shade(c, 0, 0, w, 560 * u, true);
+      wrapText('29 November 2026', w / 2, 92 * u, 960 * u, 36 * u, 46 * u, AMBER);
+      wrapText('Our first experiment with Higgsfield', w / 2, 140 * u, 960 * u, 36 * u, 46 * u, AMBER);
+      wrapText(Q, w / 2, 235 * u, 940 * u, 64 * u, 76 * u, WHITE);
+      pill(c, 'Image made by AI', 40 * u, half - 230 * u, 34 * u); cost(c, 40 * u, half - 150 * u, u, 'Still: 1.5 credits', '', AMBER);
+      band(half - 120 * u, half + 120 * u, 0, w); c.fillStyle = AMBER; c.fillRect(0, half - 120 * u, w, 5 * u);
+      headline(c, w / 2, half - 18 * u, 100 * u);
+      pill(c, 'Video made by AI', 40 * u, half + 210 * u, 34 * u); cost(c, 40 * u, half + 290 * u, u, 'Clip: 14 credits', 'not usable', CORAL);
     } else { // landscape: still on the left half, failed clip on the right half
       const u = h / 1080, half = w / 2;
       fill(c, still, 0, 0, half, h); fill(c, clip, half, 0, w - half, h, 0.35, 0.75);
       c.fillStyle = AMBER; c.fillRect(half - 3 * u, 0, 6 * u, h);
-      shade(c, 0, 0, w, h * 0.38, true);
-      headline(c, w / 2, h * 0.17, 112 * u);
-      pill(c, 'Image made by AI', 40 * u, h * 0.56, 34 * u); cost(c, 40 * u, h * 0.56 + 90 * u, u, 'Still: 1.5 credits', '', AMBER);
-      pill(c, 'Video made by AI', half + 40 * u, h * 0.56, 34 * u); cost(c, half + 40 * u, h * 0.56 + 90 * u, u, 'Clip: 14 credits', 'not usable', CORAL);
+      shade(c, 0, 0, w, h * 0.42, true);
+      wrapText(DATE, w / 2, 80 * u, 1500 * u, 34 * u, 44 * u, AMBER);
+      wrapText(Q, w / 2, 160 * u, 1500 * u, 56 * u, 66 * u, WHITE);
+      band(300 * u, 540 * u, 0, w); headline(c, w / 2, 400 * u, 92 * u);
+      pill(c, 'Image made by AI', 40 * u, h * 0.66, 32 * u); cost(c, 40 * u, h * 0.66 + 80 * u, u, 'Still: 1.5 credits', '', AMBER);
+      pill(c, 'Video made by AI', half + 40 * u, h * 0.66, 32 * u); cost(c, half + 40 * u, h * 0.66 + 80 * u, u, 'Clip: 14 credits', 'not usable', CORAL);
     }
     tex.needsUpdate = true;
   };

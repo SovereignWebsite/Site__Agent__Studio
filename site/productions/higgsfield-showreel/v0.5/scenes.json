@@ -14,7 +14,7 @@
   "provider": "Mistral",
   "model": "voxtral-mini-tts-3",
   "voice": "voice_3150 (James, a stock preset)",
-  "speed": 1.3
+  "speed": 1.0
  },
  "from": {
   "what": "v0.4, its round (critic, viewer), the cover passed by design.c and creative-director, and Dinis Cruz's full-frame rule (3 Dec 2026)",
@@ -38,9 +38,9 @@
     0,
     3
    ],
-   "seconds": 6.78,
+   "seconds": 8.03,
    "title": "Cover: the payoff",
-   "narration": "Stills, yes. Clips, not yet. This is what one AI service made for us, and what it cost.",
+   "narration": "On the twenty-ninth of November, we ran our first experiment with Higgsfield, an AI service for images and video.",
    "sources": [
     {
      "claim": "Twenty requests (trial T1 to T4 and batch 1 SR-01 to SR-16): 18 back, 11 usable, 326.47 credits.",
@@ -50,10 +50,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "Stills: yes. Clips: not yet.",
-   "audio": "audio/01-cover.mp3",
+   "on_screen": "29 November 2026: our first experiment with Higgsfield.",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/01-cover.mp3"
   },
   {
    "id": "open",
@@ -63,9 +63,9 @@
     0,
     7
    ],
-   "seconds": 7,
+   "seconds": 15.76,
    "title": "The point",
-   "narration": "Twenty requests. A still costs two credits; a clip, fourteen to eighty.",
+   "narration": "The question: what can it add to films our code draws, and at what cost? We asked it for twenty things. A still cost about two credits. A clip, fourteen to eighty.",
    "sources": [
     {
      "claim": "Stills about 2 credits; clips 14 to 80.",
@@ -75,10 +75,10 @@
     }
    ],
    "source_line": "studio.agents.sovereignweb.site",
-   "on_screen": "A still: 2 credits. A clip: 14 to 80.",
-   "audio": "audio/02-open.mp3",
+   "on_screen": "What can it add, and at what cost?",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/02-open.mp3"
   },
   {
    "id": "wall",
@@ -88,9 +88,9 @@
     7,
     13
    ],
-   "seconds": 6,
+   "seconds": 4.5,
    "title": "The wall",
-   "narration": "Eighteen came back; two were never run.",
+   "narration": "Eighteen came back. Two were never run.",
    "sources": [
     {
      "claim": "Twenty requests: trial T1 to T4 and batch 1 SR-01 to SR-16; SR-12 and SR-13 not run.",
@@ -101,9 +101,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Twenty asked, eighteen back.",
-   "audio": "audio/03-wall.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/03-wall.mp3"
   },
   {
    "id": "plate",
@@ -113,9 +113,9 @@
     0,
     7
    ],
-   "seconds": 7,
+   "seconds": 6.75,
    "title": "A plate under a title",
-   "narration": "A plate, two credits. Our code sets the title on top, so the words are always exact.",
+   "narration": "A plate, for two credits. Our code sets the title on top, so the words are always exact.",
    "sources": [
     {
      "claim": "T1, usable.",
@@ -126,9 +126,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "A plate, and words set by code.",
-   "audio": "audio/04-plate.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/04-plate.mp3"
   },
   {
    "id": "storyboard",
@@ -138,9 +138,9 @@
     0,
     15
    ],
-   "seconds": 15,
+   "seconds": 11.29,
    "title": "Storyboard frames",
-   "narration": "Storyboard frames, about two credits each, for a scene of The story of Agile. The builder sees the idea before any code is written. Five of six worked.",
+   "narration": "Storyboard frames, for a scene of The story of Agile. Five of six worked. The builder sees the idea before any code is written.",
    "sources": [
     {
      "claim": "T2: 5 of 6 usable.",
@@ -151,9 +151,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Storyboard frames: five of six worked.",
-   "audio": "audio/05-storyboard.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/05-storyboard.mp3"
   },
   {
    "id": "mist",
@@ -163,9 +163,9 @@
     0,
     10
    ],
-   "seconds": 10,
+   "seconds": 10.35,
    "title": "A mist loop",
-   "narration": "A mist loop, made once for fourteen credits, played frame by frame behind our own words. It loops for free.",
+   "narration": "A mist loop, made once for fourteen credits. Played frame by frame behind our own words, it loops for free.",
    "sources": [
     {
      "claim": "T3: usable, 14.5 credits.",
@@ -176,9 +176,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Made once, loops for free.",
-   "audio": "audio/06-mist.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/06-mist.mp3"
   },
   {
    "id": "posters",
@@ -188,9 +188,9 @@
     10,
     22
    ],
-   "seconds": 12,
+   "seconds": 6.44,
    "title": "Posters",
-   "narration": "Posters for our films. The page can set the title over the picture, or the model can paint it in, when asked.",
+   "narration": "Posters for our films. The page can set the title, or the model can paint it in.",
    "sources": [
     {
      "claim": "T4 and SR-03: usable.",
@@ -201,9 +201,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Posters: title by the page, or by the model.",
-   "audio": "audio/07-posters.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/07-posters.mp3"
   },
   {
    "id": "words",
@@ -213,9 +213,9 @@
     0,
     14
    ],
-   "seconds": 14,
+   "seconds": 10.56,
    "title": "Words",
-   "narration": "Two image models were asked to draw the same five steps, words and all. Both spelled every word right. GPT Image was crisper.",
+   "narration": "Two image models drew the same five steps, words and all. Both spelled every word right. GPT Image was crisper.",
    "sources": [
     {
      "claim": "SR-02 (Nano Banana 2) and SR-16 (GPT Image): words exact in both.",
@@ -226,9 +226,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Both spelled it right; one was crisper.",
-   "audio": "audio/08-words.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/08-words.mp3"
   },
   {
    "id": "icons",
@@ -238,9 +238,9 @@
     0,
     7
    ],
-   "seconds": 7,
+   "seconds": 6.83,
    "title": "Icons",
-   "narration": "Icons as vectors, in our exact colours, so our code can draw and move them.",
+   "narration": "Icons as vectors, in our exact colours, so our code can draw them and move them.",
    "sources": [
     {
      "claim": "SR-04: usable, 10 credits, SVG.",
@@ -251,9 +251,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Vector icons, moved by our code.",
-   "audio": "audio/09-icons.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/09-icons.mp3"
   },
   {
    "id": "look",
@@ -263,7 +263,7 @@
     7,
     15
    ],
-   "seconds": 8,
+   "seconds": 5.86,
    "title": "Our own look",
    "narration": "Shown three frames our code drew, it made a new one in the same look.",
    "sources": [
@@ -276,9 +276,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Our look, learnt from our frames.",
-   "audio": "audio/10-look.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/10-look.mp3"
   },
   {
    "id": "lantern",
@@ -288,9 +288,9 @@
     0,
     10
    ],
-   "seconds": 10,
+   "seconds": 10.12,
    "title": "A lantern on a plate",
-   "narration": "A lantern as a sprite sheet and a 3D model. Our code decides where it walks and how the light falls.",
+   "narration": "A lantern, as a sprite sheet and a 3D model. Our code decides where it walks, and how the light falls.",
    "sources": [
     {
      "claim": "SR-10 and SR-11: usable.",
@@ -301,9 +301,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Generated lantern, code-drawn path and light.",
-   "audio": "audio/11-lantern.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/11-lantern.mp3"
   },
   {
    "id": "clips",
@@ -313,7 +313,7 @@
     0,
     9
    ],
-   "seconds": 9,
+   "seconds": 10.41,
    "title": "Clips",
    "narration": "Clips cost far more. Of these four, one was worth keeping: a slow mist loop. The eighty-credit one failed from a weak start.",
    "sources": [
@@ -326,9 +326,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Clips: one of four worth keeping.",
-   "audio": "audio/12-clips.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/12-clips.mp3"
   },
   {
    "id": "retest",
@@ -338,9 +338,9 @@
     0,
     12
    ],
-   "seconds": 15.76,
+   "seconds": 13.93,
    "title": "A fair retest",
-   "narration": "A fair retest, from the good plate. The clip is faithful: the glow breathes, the haze drifts. But it cost eighty credits, forty stills, for motion our code can add.",
+   "narration": "A fair retest, from the good plate. The clip is faithful. But it cost eighty credits, forty stills, for motion our code can add.",
    "sources": [
     {
      "claim": "SR-17: usable, 80 credits, from the T1-2 plate (2 credits).",
@@ -351,9 +351,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Faithful, but forty stills.",
-   "audio": "audio/13-retest.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/13-retest.mp3"
   },
   {
    "id": "close",
@@ -363,9 +363,9 @@
     13,
     21
    ],
-   "seconds": 8.81,
+   "seconds": 9.78,
    "title": "The verdict",
-   "narration": "Eleven of eighteen were usable. A talking presenter was tested and not shown. Stills, yes. Clips, not yet.",
+   "narration": "So, the answer. Eleven of eighteen were usable. Stills, yes. Clips, not yet.",
    "sources": [
     {
      "claim": "Twenty requests: the renewal trial T1 to T4 (46.5 credits, T1 and T4 made twice) and showreel batch 1 SR-01 to SR-16 (279.97 credits); 18 back, 11 usable, 326.47 credits. The later retest SR-17 (80) is its own block. SR-09 internal.",
@@ -376,9 +376,9 @@
    ],
    "source_line": "studio.agents.sovereignweb.site",
    "on_screen": "Stills: yes. Clips: not yet.",
-   "audio": "audio/14-close.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/14-close.mp3"
   }
  ],
  "player": 4
