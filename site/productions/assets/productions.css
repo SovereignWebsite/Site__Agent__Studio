@@ -124,3 +124,8 @@ tr[class*=row-] a,tr[class*=row-] .meta,tr[class*=row-] .ok,tr[class*=row-] .wai
 .slide svg{width:100%;height:auto;display:block;border-radius:8px;background:#12182a}
 .slidetext{max-width:46rem}.slidetext li{margin:.5rem 0}
 .note:empty{display:none}
+
+/* Inter for the carousels: self-hosted, latin, 400, 600 and 800 (assets/fonts/, SIL OFL); block, so a slide is never drawn in a fallback face first */
+@font-face{font-family:SwsInter;font-weight:400;font-style:normal;font-display:block;src:url(fonts/inter-latin-400.woff2) format("woff2")}
+@font-face{font-family:SwsInter;font-weight:600;font-style:normal;font-display:block;src:url(fonts/inter-latin-600.woff2) format("woff2")}
+@font-face{font-family:SwsInter;font-weight:800;font-style:normal;font-display:block;src:url(fonts/inter-latin-800.woff2) format("woff2")}

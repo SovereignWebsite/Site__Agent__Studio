@@ -5,7 +5,10 @@
 // short list of attributes are drawn, so a data file cannot inject markup. Every slide is ONE svg (words included), so the same drawing is shown on the
 // page and rasterised for the PDF. The PDF is written by hand: one JPEG per page, DCTDecode, a plain cross-reference table.
 const NS = 'http://www.w3.org/2000/svg';
-const FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+// "SwsInter" is Inter 400, 600 and 800, self-hosted (assets/fonts/, declared in productions.css and embedded in the drawing for the PDF), so every machine draws
+// the same face and breaks the same lines; Helvetica Neue and Arial are only the last resort.
+const FONT = 'SwsInter, Inter, "Helvetica Neue", Arial, sans-serif';
+const WEIGHTS = [400, 600, 800];
 const TAGS = new Set(['rect', 'circle', 'ellipse', 'polygon', 'path', 'text']);
 const ATTRS = new Set(['x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'points', 'd', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
   'stroke-dasharray', 'opacity', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-weight', 'text-anchor']);
@@ -71,8 +74,19 @@ export function slideSvg(D, s) {
 
 // ---- the PDF, built here
 const ascii = (s) => new TextEncoder().encode(s);
+// the fonts as @font-face data URLs, put inside the svg before it is drawn to a canvas: an svg used as an image cannot see the page's fonts
+let faceCss = null;
+function embeddedFaces() {
+  faceCss = faceCss || Promise.all(WEIGHTS.map(async (w) => {
+    const buf = new Uint8Array(await (await fetch(new URL(`./fonts/inter-latin-${w}.woff2`, import.meta.url))).arrayBuffer()); let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return `@font-face{font-family:SwsInter;font-weight:${w};src:url(data:font/woff2;base64,${btoa(bin)}) format('woff2')}`;
+  })).then((a) => a.join(''));
+  return faceCss;
+}
 async function jpegOf(svg, W, H) {
-  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }));
+  const withFonts = svg.cloneNode(true); const defs = el('defs'); defs.appendChild(el('style', {}, await embeddedFaces())); withFonts.insertBefore(defs, withFonts.firstChild);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(withFonts)], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const img = new Image(); img.src = url; await img.decode();
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.fillStyle = '#12182a'; x.fillRect(0, 0, W, H); x.drawImage(img, 0, 0, W, H);
@@ -104,7 +118,8 @@ export function pdfOf(jpegs, W, H, title) {
 // ---- the page
 async function main(root) {
   const D = await (await fetch(new URL(root.dataset.src, location.href), { cache: 'no-store' })).json();
-  if (document.fonts && document.fonts.ready) await document.fonts.ready;   // measure and draw with the real font, never a fallback (design.c's check)
+  // the faces are declared in productions.css; load each weight, THEN measure, so line breaks are computed in the font they are drawn in (design.c's check)
+  if (document.fonts) { await Promise.all(WEIGHTS.map((w) => document.fonts.load(`${w} 40px SwsInter`))); await document.fonts.ready; }
   const stage = root.querySelector('[data-role=slides]'), status = root.querySelector('[data-role=status]'), pdfBtn = root.querySelector('[data-act=pdf]');
   const svgs = D.slides.map((s) => slideSvg(D, s));
   svgs.forEach((svg, i) => { const f = document.createElement('figure'); f.className = 'slide'; svg.removeAttribute('width'); svg.removeAttribute('height'); f.appendChild(svg); stage.appendChild(f); });
