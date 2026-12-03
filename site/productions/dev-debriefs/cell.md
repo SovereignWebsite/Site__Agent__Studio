@@ -26,6 +26,8 @@ Updated by c.productions-debriefs (session_01Kw9UwDuDX81yw2iAn2rk9S), 29 Nov 202
 
 - From the next version: "player": 4 (picture fills the canvas; safe_area only for words, labels and brand; no scale), checked with _build/margins.js (10% a side). Dinis, 3 Dec, via c.productions and studio-manager (agent/learnings.md bba04f8). Recorded v0.2 and v0.3 stay as they are.
 
+- From the next version: voice.speed 1.0, set explicitly; each scene as long as its voice line; key moments timed to the words (Dinis, 3 Dec: the voice was "sped up" and "not synchronized"; agent/learnings.md 4c41062, via studio-manager). v0.3 used speed 1.3 and stays as recorded.
+
 ## The cell's own repository
 SovereignWebsite/AgileCell__Video__AWS-Debrief-01 (site aws-debrief-01.video.cells.sovereignweb.site), made at Dinis Cruz's word (c.maestro, 29 Nov ~16:30 UTC). Key published there (c3cd86d); the film's record moved to site/film/ (926dcc8); cell.json, now.md, backlog.json, board.json and chronicle.md kept there from now on. The studio keeps the shared player and the live lab/dd-* blocks it plays; this folder stays as the player's input until the studio says otherwise.
 
