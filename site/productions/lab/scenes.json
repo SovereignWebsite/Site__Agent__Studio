@@ -455,6 +455,21 @@
    "id": "hf7-end",
    "title": "Higgsfield: end card",
    "beat": "The line, the studio, the AI disclosure and the source, held still on navy."
+  },
+  {
+   "id": "hf7-story-posters",
+   "title": "Higgsfield v0.6: storyboard and posters, one frame at a time",
+   "beat": "Storyboard frames full frame by wipe, 5 of 6 worked, the waterfall briefing code; one poster at a time, title by the page or by the model."
+  },
+  {
+   "id": "hf7-mist",
+   "title": "Higgsfield v0.6: the mist loop",
+   "beat": "A mist loop made once for 14.5 credits, full frame, behind a title drawn by code, looping for free."
+  },
+  {
+   "id": "hf7-plate-icons-lantern",
+   "title": "Higgsfield v0.6: plate, icons, lantern",
+   "beat": "A plate under a code-set title; AI vectors recoloured and moved by code; a sprite sheet and a 3D model walked and lit by code."
   }
  ]
 }
