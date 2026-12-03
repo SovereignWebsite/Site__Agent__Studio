@@ -37,11 +37,19 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 - No card, panel, tablet or screen outline framing the scene inside the frame, and no shrunk picture beside text. Where a film must show a device drawing (the "drawn by code" proof), the drawing fills the frame and the device is implied by an edge or the code beside it, not a small screen in the middle.
 - The safe area is for words, labels and the mark only: keep them out of the button zones (bottom fifth; the right edge in Reels) and let the picture run underneath.
 
+## Say what we are watching, first (Dinis Cruz, 3 Dec 2026)
+"What is it showing me? What's going on here? So this should literally be date and say first experiment with Higgs field, and because you give the answer, but you don't give the question that you answer to" (agent/learnings.md, 54ec998). So every film opens, on its cover and in its first seconds, with:
+1. the date;
+2. what this is, in plain words;
+3. the question the film answers.
+Only then the answer. On the cover: the context line (date and what) above the headline, and the headline as the question, or the question and its one-line answer. The voice's first line asks the question.
+
 ## Cover rules (frame 0)
 The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is the cover, complete at t = 0 and held for 0.5 s; the payoff as a picture; a headline of 7 words or fewer with one accent word; everything inside the centre 4:5 and square crop; nothing that matters in the top 10% or the bottom fifth; one clear picture, not a stack or a blur; different from the tiles beside it. The audience panel tests it as a still in a grid before Dinis sees the film. Added by this note:
 - New films use player3.js ("player": 3, studio-manager, 8cd6c8f): it draws no caption before a scene's lead, so frame 0 carries only the cover.
-- No date chips or kickers on covers ("AGENT NEWS", "23 NOV 2026"): they used up the top of half the grid.
+- The context line, not a chip: Dinis's rule below needs the date and what this is on the cover. Set them as one short line in the headline block, inside the 4:5 crop (for example "1 Dec 2026 · Our first experiment with Higgsfield"), never as a coloured chip or kicker in the top band, which the grid crops away.
 - Full frame: the cover's picture runs edge to edge; nothing framed or shrunk inside it.
+- Context first: the date, what this is, and the question, before the answer.
 - No mascots on covers (the owl, robot and suit read as stock).
 - The headline is the film's one sentence made short; the voice's first line says the same.
 

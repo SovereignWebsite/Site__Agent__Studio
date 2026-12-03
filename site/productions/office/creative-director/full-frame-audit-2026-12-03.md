@@ -19,3 +19,17 @@ Two kinds of break:
 | conductors film (to come) | n/a | The rule applies from the brief. |
 
 The "drawn by code" proof (data-centres 05, not-an-ai-video 09) is the recurring case: let the drawing fill the frame with the code lines beside or over it, and imply the device with one edge of it at the frame's border, not a small screen in the middle.
+
+## Second rule: date, what this is, and the question first (Dinis Cruz, 3 Dec; learnings 54ec998)
+Checked on each film's cover and first seconds.
+
+| Film | Date | What it is | Question | Note |
+|---|---|---|---|---|
+| higgsfield-showreel v0.4 | no | no ("AI = image or video made by AI" is a legend) | no; opens on the answer "Stills: yes. Clips: not yet." | Dinis's own example: "[date] · Our first experiment with Higgsfield", then "Can AI make our films?" |
+| newsreel No. 1 v1.1 | yes, "LISBON · MON 30 NOV", but in the top bar, which the grid crops | yes, the PrompTugal.news bar, also cropped | yes, "Will Portugal get one?" | Move the date and name into the headline block, inside the crop. |
+| not-an-ai-video v0.5 | no | partly | no; opens on the answer "Not one frame is an AI image." | Next version: date, "How we make our films", "Is this made by AI?" |
+| data-centres film 1 v0.3/v0.4 | no | no | no; the question "Does this need a model at all?" is the last line | Move the question to the cover and the first line. |
+| data-centres film 2 v0.5/v0.6 | no | no | no | e.g. date, "Data centres and Scotland's homes", "How much power would one campus use?" |
+| ABP film, conductors film | at the brief | | | |
+
+This reverses my earlier note that put the answer on the cover and the question at the end (data-centres film 1, A1). Dinis's rule wins.
