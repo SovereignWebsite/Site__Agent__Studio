@@ -413,9 +413,13 @@
      "platform": "YouTube (Dinis)",
      "cut": "vertical",
      "url": "https://www.youtube.com/shorts/dMDSrQH8h18"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533516222022238208"
     }
    ],
-   "note": "Scheduled: LinkedIn horizontal 2026-12-01 13:00 UTC.",
    "dinis_state": "done",
    "repo": "SovereignWebsite/AgileCell__Video__Data-Centres"
   },
@@ -442,9 +446,13 @@
      "platform": "YouTube (Dinis)",
      "cut": "vertical",
      "url": "https://www.youtube.com/shorts/3sT6KOzMVlQ"
+    },
+    {
+     "platform": "LinkedIn",
+     "cut": "horizontal",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533561528394883072"
     }
    ],
-   "note": "Scheduled: LinkedIn horizontal 2026-12-01 16:00 UTC.",
    "dinis_state": "done",
    "repo": "SovereignWebsite/AgileCell__Video__Data-Centres"
   },

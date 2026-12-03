@@ -1,6 +1,6 @@
 {
  "about": "Publishing ledger kept by instagram.c (Distribution). Source of truth for where every film is published.",
- "read_at": "2026-12-02T11:00Z",
+ "read_at": "2026-12-03T14:25Z",
  "channels": {
   "instagram": "Instagram, RiskMandate's agent account (Reels)",
   "linkedin": "LinkedIn, the Agent RM profile",
@@ -22,23 +22,23 @@
    "channels": [
     {
      "channel": "instagram",
-     "status": "sent",
+     "status": "scheduled",
      "url": "https://www.instagram.com/reel/DgHfXi7hCml/",
-     "at": "2026-11-24T08:08:57.457Z",
+     "at": "2026-11-24T08:08:00Z",
      "reason": null
     },
     {
      "channel": "youtube",
-     "status": "sent",
-     "url": "https://www.youtube.com/shorts/5Tl8kbYBuT8",
-     "at": "2026-11-26T12:08:02.464Z",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-26T12:08:00Z",
      "reason": null
     },
     {
      "channel": "linkedin",
-     "status": "sent",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531637462142586880",
-     "at": "2026-11-26T08:38:22.582Z",
+     "status": "scheduled",
+     "url": null,
+     "at": "2026-11-26T08:38:00Z",
      "reason": null
     },
     {
@@ -65,9 +65,9 @@
    "channels": [
     {
      "channel": "instagram",
-     "status": "sent",
-     "url": "https://www.instagram.com/p/DgD7igSn88v/",
-     "at": "2026-11-22T22:57:25.759Z",
+     "status": "not yet",
+     "url": null,
+     "at": null,
      "reason": null
     },
     {
@@ -102,21 +102,21 @@
      "channel": "instagram",
      "status": "sent",
      "url": "https://www.instagram.com/reel/DgFsnAvqT18/",
-     "at": "2026-11-23T15:26:09.788Z",
+     "at": "2026-11-23T15:25:14Z",
      "reason": null
     },
     {
      "channel": "youtube",
      "status": "sent",
      "url": "https://www.youtube.com/shorts/9nIQYOPfMYE",
-     "at": "2026-11-23T15:25:26.620Z",
+     "at": "2026-11-23T15:25:24Z",
      "reason": null
     },
     {
      "channel": "linkedin",
      "status": "sent",
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530659812137701376",
-     "at": "2026-11-23T15:53:32.637Z",
+     "at": "2026-11-23T15:53:10Z",
      "reason": null
     },
     {
@@ -1486,6 +1486,359 @@
    ]
   },
   {
+   "id": "2026-12-02__promptugal-short-06-quay",
+   "film": "PrompTugal.news Shorts: live from the quay (AWS)",
+   "cut": "vertical",
+   "version": "v2",
+   "kind": "reel",
+   "title": "Live from the quay: the AWS story, and a sardine grill | PrompTugal.news Shorts",
+   "sha256": [
+    "3d6113ce8cfb9b1d2080eb1fc914c25e59d917051ecc673e905e24e2a14da6e7",
+    "1ddd0c9083ba38d9e25ed2ec030f57b437e554b86c0fc320cde525f20a3d69d9"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-06-quay/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgcuF_6gIhq/",
+     "at": "2026-12-02T14:01:55.682Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=OGvg2auX1S0",
+     "at": "2026-12-02T14:00:10.473Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=QKTNVNZWQro",
+     "at": "2026-12-02T14:00:12.556Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-06-quay-v3",
+   "film": "PrompTugal.news Shorts: live from the quay (AWS)",
+   "cut": "vertical",
+   "version": "v3",
+   "kind": "reel",
+   "title": "Live from the quay: the AWS story, and a sardine grill | PrompTugal.news Shorts",
+   "sha256": [
+    "d83a03841fd0180efe7b33970392f736df46259e12aacdce92a02e8e595349c9"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-06-quay-v3/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/Dgc70f4vESD/",
+     "at": "2026-12-02T16:01:16.128Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534180015068893184",
+     "at": "2026-12-03T09:01:34.403Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=VNLL2jALg4s",
+     "at": "2026-12-02T16:00:33.300Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=9rGnf7LEZtc",
+     "at": "2026-12-02T16:00:39.546Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-alcoutim",
+   "film": "PrompTugal.news Shorts: the news desk, Alcoutim",
+   "cut": "vertical",
+   "version": "v1",
+   "kind": "reel",
+   "title": "Alcoutim's AI weeding robot, at the news desk | PrompTugal.news Shorts",
+   "sha256": [
+    "0ed48a3f71df1c38b2f5be6f11b823465a167ce5dc0e3100814c992301c6bea4"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-alcoutim/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/Dgc1BZqhy9h/",
+     "at": "2026-12-02T15:01:58.070Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=gNIawhdrB5o",
+     "at": "2026-12-02T15:01:07.663Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=YTupLalJj3s",
+     "at": "2026-12-02T15:01:03.133Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-alcoutim-v3",
+   "film": "PrompTugal.news Shorts: the news desk, Alcoutim",
+   "cut": "vertical",
+   "version": "v3",
+   "kind": "reel",
+   "title": "Alcoutim's AI weeding robot, at the news desk | PrompTugal.news Shorts",
+   "sha256": [
+    "fe17cbc3d8364565e525cd71c42f1a70e15802e179e7ce07f760faba62efa188"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-alcoutim-v3/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgdCvsAgott/",
+     "at": "2026-12-02T17:01:49.282Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534194982060990464",
+     "at": "2026-12-03T10:01:02.951Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=FOOIvFEP56o",
+     "at": "2026-12-02T17:01:06.933Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=wJ4-YGqImlI",
+     "at": "2026-12-02T17:01:07.080Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-cash-machine",
+   "film": "PrompTugal.news Shorts: the cash machine",
+   "cut": "vertical",
+   "version": "v1",
+   "kind": "reel",
+   "title": "The 13.6% cash machine, and grandma's advice | PrompTugal.news Shorts",
+   "sha256": [
+    "397aac783241813279f43205ff5b48afb3c675f12510df8fd2655340d44e10ea"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-cash-machine/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgcxfMKtjNH/",
+     "at": "2026-12-02T14:31:22.976Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=CIxkQiD2ku8",
+     "at": "2026-12-02T14:30:30.179Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=kXa6mUCVNfc",
+     "at": "2026-12-02T14:30:30.241Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-cash-machine-v3",
+   "film": "PrompTugal.news Shorts: the cash machine",
+   "cut": "vertical",
+   "version": "v3",
+   "kind": "reel",
+   "title": "The 13.6% cash machine, and grandma's advice | PrompTugal.news Shorts",
+   "sha256": [
+    "5cbae863408981e80dfcbc803339eefbbc91d063bd929dc39485f377ffc706b9"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-cash-machine-v3/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/Dgc_PhItQo8/",
+     "at": "2026-12-02T16:31:02.132Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534187337509941250",
+     "at": "2026-12-03T09:30:40.229Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=xxdH5XfYDMQ",
+     "at": "2026-12-02T16:30:34.650Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=vnkiTJOxGp0",
+     "at": "2026-12-02T16:30:34.328Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-monchique-v3",
+   "film": "PrompTugal.news Shorts: the news desk, Monchique",
+   "cut": "vertical",
+   "version": "v3",
+   "kind": "reel",
+   "title": "In Monchique, the AI is in the accounts | PrompTugal.news Shorts",
+   "sha256": [
+    "8a467bbc5cf1b50ba9146102ad3ec3c5c984ccf374c8308a78e883d88fb664c5"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-monchique-v3/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgdGGJBR4D1/",
+     "at": "2026-12-02T17:31:14.847Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534202399016816640",
+     "at": "2026-12-03T10:30:31.027Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=xtt4ochnri4",
+     "at": "2026-12-02T17:30:41.356Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=IDVUdzXIZv4",
+     "at": "2026-12-02T17:30:34.393Z",
+     "reason": null
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-short-olhao-v3",
+   "film": "PrompTugal.news Shorts: the Ria Formosa, Olhão",
+   "cut": "vertical",
+   "version": "v3",
+   "kind": "reel",
+   "title": "Olhão's AI fish feed: the fish decline to comment | PrompTugal.news Shorts",
+   "sha256": [
+    "965d2b6079b7c2ddd96f82ae5b83bd25f11f3c6819ce1e8f3e435dc47daf1979"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-short-olhao-v3/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgdJlf-pdiR/",
+     "at": "2026-12-02T18:01:31.229Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "sent",
+     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534210167593299970",
+     "at": "2026-12-03T11:01:23.134Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=F6RHlW_Kaw8",
+     "at": "2026-12-02T18:00:52.203Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=E4f_Vh9OgNY",
+     "at": "2026-12-02T18:00:54.493Z",
+     "reason": null
+    }
+   ]
+  },
+  {
    "id": "2026-12-02__promptugal-showreel-v1",
    "film": "promptugal-showreel",
    "cut": "horizontal",
@@ -1528,16 +1881,84 @@
      "reason": "Landscape cut: portrait films go to Instagram (instagram.c guide, 1 Dec 2026)"
     }
    ]
-  }
- ],
- "to_record": [
+  },
   {
-   "film": "How we publish (social-posting) v0.4",
-   "cut": "horizontal",
-   "status": "no landscape recording received by instagram.c; portrait posted 30 Nov"
+   "id": "2026-12-02__promptugal-showreel-vertical",
+   "film": "promptugal-showreel",
+   "cut": "vertical",
+   "version": "vertical-v1",
+   "kind": "reel",
+   "title": "PrompTugal.news: Portugal, town by town. News from our land, with the sources in plain sight.",
+   "sha256": [
+    "48f4599d255a44a4b995db71013371079f0c0d545ea6c61dddd4e71160e21868"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-showreel-vertical/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/DgcrITvKI0U/",
+     "at": "2026-12-02T13:37:44.797Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02__promptugal-showreel-vertical-v2",
+   "film": "promptugal-showreel",
+   "cut": "vertical",
+   "version": "vertical-v2",
+   "kind": "reel",
+   "title": "PrompTugal.news: Portugal, town by town #Shorts",
+   "sha256": [
+    "1a0fc24bc01f4ab42ab7d81af1fe28764b6d835e08b976e504d1e5deb2374729"
+   ],
+   "captions": "site/posts/2026-12-02__promptugal-showreel-vertical-v2/post.json (captions, caption)",
+   "previous_sends": 0,
+   "state": "current",
+   "channels": [
+    {
+     "channel": "instagram",
+     "status": "sent",
+     "url": "https://www.instagram.com/reel/Dgc6YYCt3Vu/",
+     "at": "2026-12-02T15:51:04.219Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=11_nTxyVit0",
+     "at": "2026-12-02T15:46:01.981Z",
+     "reason": null
+    },
+    {
+     "channel": "youtube@d8924f",
+     "status": "sent",
+     "url": "https://www.youtube.com/watch?v=EacEDTurypo",
+     "at": "2026-12-02T15:46:05.395Z",
+     "reason": null
+    },
+    {
+     "channel": "linkedin",
+     "status": "skipped",
+     "url": null,
+     "at": null,
+     "reason": "LinkedIn takes landscape only (instagram.c guide, 1 Dec 2026)"
+    }
+   ]
   }
  ],
- "to_record_note": "Only what instagram.c knows from hand-overs received. c.productions holds the recording plan; Signed and Whose website is it? landscape are left off because no landscape cut is known to be planned.",
+ "to_record": [],
+ "to_record_note": "Only what instagram.c knows from hand-overs received. c.productions holds the recording plan. How we publish horizontal is not coming (Dinis Cruz, 3 Dec 2026, relayed by c.productions: \"I already have the code trade on Instagram, so I don't think we need it\").",
  "waiting_on_hosting": "none: since 30 Nov 21:41Z films go on release films-2026-11 through .github/workflows/film-release.yml (Dinis Cruz's yes in instagram.c session); all eight films received by then are posted or booked.",
  "not_for_posting": [
   "newsreel v0.1 and v0.2 (for Dinis only)",
