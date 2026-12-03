@@ -2,11 +2,12 @@
 // second component the film plays in three spans, timed to the voice at natural speed (film lead, 3 Dec 2026:
 // open [0,13.15], wall [13.15,17.65], close [17.65,30.77]). Copied from hf6-wall and changed per the v0.6 review:
 // no stacked halves, no thumbnail strip, every picture full frame, big numbers on the words that name them.
-// [0,13.15] "open": four full-frame pictures, cut on the words. The plate behind "The question"; the poster behind a
+// [0,13.15] "open": four full-frame pictures, cut on the words. The plate's glowing horizon behind "The question"; the poster behind a
 // huge "20" as twenty marks fill; the storyboard still behind a huge amber "2 credits"; the clip SR-06 (the loop) behind a huge
 // coral "14 to 80 credits". From 12.55 the clip shrinks into its tile and the wall arrives around it.
 // [13.15,17.65] "wall": the twenty tiles fill the whole canvas; eighteen light up as "18 back" lands; one beat of the
-// whole wall, then the camera goes in on the two that were never run, SR-12 then SR-13, full frame, under "2 not run".
+// whole wall, then the camera goes in on the two that were never run, SR-12 and SR-13, one card each across the frame,
+// under one line "2 not run".
 // [17.65,30.77] "close": one full-bleed picture (our look, SR-15), darkened under the verdict: "The answer",
 // "11 of 18 usable", "326 credits", "Stills: yes.", "Clips: not yet.", each on its word. The last 1.47 s hold.
 // Words stay between 10% of the height (the platforms' top bar) and 74% (the player's caption band).
@@ -51,8 +52,8 @@ const T_QLINE = 0.25, T_MARKS = [5.95, 6.7], T_20 = 6.7, T_STILL_IN = 8.0, T_2 =
 const T_CLIP_IN = 10.37, T_14 = 11.34, T_80 = 11.9, T_OPEN_OUT = 12.4, T_SHRINK = [12.55, 13.2];
 // wall: "Eighteen came back." 0.25 to 1.52; "Two were never run." 2.48 to 3.80 (block-local)
 const WALL0 = 13.15, T_FILL0 = WALL0 + 0.2, T_FILL_END = WALL0 + 1.2, FILL = 0.25, T_18 = WALL0 + 0.25;
-const T_IN = [[WALL0 + 2.0, WALL0 + 2.45], [WALL0 + 3.1, WALL0 + 3.35]]; // go in on SR-12, then wipe to SR-13
-const T_2NR = WALL0 + 2.48, T_NOTRUN_W = WALL0 + 3.05;
+const T_IN = [WALL0 + 2.0, WALL0 + 2.45]; // go in on SR-12 and SR-13 together, one card each
+const T_2NR = WALL0 + 2.48;
 // close: "So," 0.25; "the answer." 1.30; "Eleven of the eighteen..." 2.83; "for three hundred..." 6.32;
 // "Stills, yes." 9.29; "Clips, not yet." 11.09 (block-local)
 const CLOSE0 = 17.65, T_ANSWER = CLOSE0 + 1.3, T_11 = CLOSE0 + 2.83, T_326 = CLOSE0 + 6.32, T_STILLS = CLOSE0 + 9.29, T_CLIPS = CLOSE0 + 11.09;
@@ -182,19 +183,25 @@ export async function create({ canvas, THREE, reduced }) {
         const s = ease((t - T_SHRINK[0]) / (T_SHRINK[1] - T_SHRINK[0]));
         return { key, r: lerpR(FRAME, cells[I_MOVING], s), push: k * (1 - s), bright: lerp(0.62, 1, s), on: t < T_SHRINK[1] ? 1 : 0 };
       }
-      return { key, r: FRAME, push: k, bright: key === 'plate' ? 0.95 : 0.6, on: 1 };
+      if (key === 'plate') return { key, r: FRAME, push: k, bright: 1.2, on: 1, focus: [0.66, 0.66], zoom: portrait ? 1.7 : 1.3 };
+      return { key, r: FRAME, push: k, bright: 0.6, on: 1 };
     }
     return { on: 0 };
   }
 
   // the picture's window: a clip or sprite frame, or a crop, then cover-fit to the rectangle; zoom > 1 pushes in
-  function windowOf(P, r, at, zoom = 1) {
+  function windowOf(P, r, at, zoom = 1, focus = null) {
     let ox = 0, oy = 0, sx = 1, sy = 1, pa = P.aspect;
     if (P.sheet) { const [cols, rows, fr] = P.sheet, f = fr(at), cc = f % cols, ro = Math.floor(f / cols); sx = 1 / cols; sy = 1 / rows; ox = cc * sx; oy = 1 - (ro + 1) * sy; }
     if (P.crop) { const [u0, v0, u1, v1] = P.crop; ox = u0; sx = u1 - u0; oy = 1 - v1; sy = v1 - v0; pa = (P.aspect * sx) / sy; }
     if (!P.contain) { const ta2 = r.w / r.h;
       if (pa > ta2) { const f = ta2 / pa; ox += (sx * (1 - f)) / 2; sx *= f; } else { const f = pa / ta2; oy += sy * (1 - f) * (1 - (P.fy ?? 0.5)); sy *= f; } }
-    if (zoom !== 1) { const f = 1 / zoom; ox += (sx * (1 - f)) / 2; oy += (sy * (1 - f)) / 2; sx *= f; sy *= f; }
+    if (zoom !== 1) {
+      const f = 1 / zoom, nx = sx * f, ny = sy * f;
+      // focus: the point of the picture (u, v from the top) to bring to the middle, kept inside the window
+      const cx = focus ? clamp(focus[0], ox + nx / 2, ox + sx - nx / 2) : ox + sx / 2, cy = focus ? clamp(1 - focus[1], oy + ny / 2, oy + sy - ny / 2) : oy + sy / 2;
+      ox = cx - nx / 2; oy = cy - ny / 2; sx = nx; sy = ny;
+    }
     return [ox, oy, sx, sy];
   }
 
@@ -247,7 +254,7 @@ export async function create({ canvas, THREE, reduced }) {
     const out = 1 - up(t, T_OPEN_OUT, 0.15), maxW = W - 2 * X0, key = shot.key;
     // a gentle dark sweep from the top behind the words, and the picture's label
     if (shot.on && t < T_SHRINK[0]) {
-      shade(ctx, FRAME, 0, H * (portrait ? 0.5 : 0.8), 1, 1, key === 'plate' ? 0.6 : 0.8);
+      shade(ctx, FRAME, 0, H * (key === 'plate' ? 0.3 : portrait ? 0.5 : 0.8), 1, 1, key === 'plate' ? 0.7 : 0.8);
       pill(ctx, PICS[key].label, 1);
     }
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -307,7 +314,7 @@ export async function create({ canvas, THREE, reduced }) {
       if (word) { ctx.globalAlpha = lit * 0.85; ctx.font = font(24, 400); ctx.fillText(word, r.x + pad, y + 25 * K); }
     }
     // "18 back" on a navy band across the wall, with the frame's one key line for the AI tags
-    const ba = up(t, T_18 - 0.15, 0.25) * (1 - up(t, T_IN[0][0], 0.25));
+    const ba = up(t, T_18 - 0.15, 0.25) * (1 - up(t, T_IN[0], 0.25));
     if (ba > 0) {
       // from just under the names of one row to the foot of the next, so no tile's words are cut in half
       const r1 = cells[portrait ? 4 : 5], r2 = cells[portrait ? 8 : 10], by = r1.y + 46 * K, bh = r2.y + r2.h - by;
@@ -315,24 +322,24 @@ export async function create({ canvas, THREE, reduced }) {
       line(ctx, [['18', INK, portrait ? 220 : 170], [' back', INK, portrait ? 84 : 72]], X0, by + bh * 0.5 + (portrait ? 70 : 50) * K, W - 2 * X0, ba);
       line(ctx, [[W_KEY, INK, 28]], X0, by + bh - 28 * K, W - 2 * X0, ba);
     }
-    // going in on the two never run: each grows from its tile to the whole frame, then "2 not run"
-    NOTRUN.forEach((i, j) => {
-      const [g0, g1] = T_IN[j], k = ease((t - g0) / (g1 - g0)); if (t < g0) return;
-      const r = lerpR(cells[i], FRAME, k), d = TILES[i];
-      ctx.globalAlpha = 1; ctx.fillStyle = PANEL; ctx.fillRect(r.x, r.y, r.w, r.h);
-      const ins = lerp(4, 20, k) * K;
-      ctx.globalAlpha = 0.4; ctx.strokeStyle = INK; ctx.lineWidth = lerp(1.5, 3, k) * K; ctx.setLineDash([lerp(6, 22, k) * K, lerp(5, 14, k) * K]);
-      ctx.strokeRect(r.x + ins, r.y + ins, r.w - 2 * ins, r.h - 2 * ins); ctx.setLineDash([]);
-      const wa = up(t, g1 - 0.1, 0.2) * (j === 0 ? 1 - up(t, T_IN[1][0], 0.1) : 1);
-      if (wa > 0) {
-        const y0 = TOP + (portrait ? 90 : 70) * K;
-        line(ctx, [[d.id, INK, 40, 0.75, 400]], X0, y0, W - 2 * X0, wa);
-        line(ctx, [[d.name, INK, portrait ? 64 : 56]], X0, y0 + (portrait ? 76 : 64) * K, W - 2 * X0, wa);
-      }
-    });
-    if (t >= T_IN[0][0]) {
-      const a2 = up(t, T_2NR - 0.15, 0.25), aw = up(t, T_NOTRUN_W - 0.15, 0.25), ny = portrait ? H * 0.5 : H * 0.62;
-      line(ctx, [['2', INK, portrait ? 280 : 220], [' not run', INK, portrait ? 92 : 84, aw]], X0, ny, W - 2 * X0, a2);
+    // going in on the two never run: both grow from their tiles at once, SR-12 to the top half of the frame and SR-13
+    // to the bottom half, each full width; one line "2 not run" lands on "Two", each card keeps only its name
+    if (t >= T_IN[0]) {
+      const k = ease((t - T_IN[0]) / (T_IN[1] - T_IN[0])), g = 3 * K, hh = (H - g) / 2;
+      const dest = [{ x: 0, y: 0, w: W, h: hh }, { x: 0, y: hh + g, w: W, h: hh }];
+      ctx.globalAlpha = k; ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H);
+      const wa = up(t, T_IN[1] - 0.1, 0.25);
+      NOTRUN.forEach((i, j) => {
+        const r = lerpR(cells[i], dest[j], k);
+        ctx.globalAlpha = 1; ctx.fillStyle = j ? '#0f2033' : PANEL; ctx.fillRect(r.x, r.y, r.w, r.h);
+        const ny = portrait ? (j ? H * 0.72 : H * 0.22) : (j ? H * 0.72 : H * 0.2);
+        line(ctx, [[TILES[i].name, INK, portrait ? 72 : 60]], X0, ny, W - 2 * X0, wa);
+      });
+      const a2 = up(t, T_2NR - 0.15, 0.25), ny = H / 2 + (portrait ? 55 : 40) * K;
+      // across the seam, on a navy strip: one line over both cards
+      const sy0 = H / 2 - (portrait ? 140 : 100) * K, sy1 = H / 2 + (portrait ? 90 : 65) * K;
+      ctx.globalAlpha = a2; ctx.fillStyle = NAVY; ctx.fillRect(0, sy0, W, sy1 - sy0);
+      line(ctx, [['2', INK, portrait ? 220 : 150], [' not run', INK, portrait ? 92 : 80]], X0, ny, W - 2 * X0, a2);
     }
   }
 
@@ -391,7 +398,7 @@ export async function create({ canvas, THREE, reduced }) {
       const P = PICS[shot.key], r = shot.r, u = full.u;
       full.m.position.set(r.x + r.w / 2, -(r.y + r.h / 2), 0); full.m.scale.set(r.w, r.h, 1); u.size.value.set(r.w, r.h);
       u.map.value = P.tex; u.cAspect.value = P.aspect; u.contain.value = 0; u.bright.value = shot.bright;
-      u.rect.value.set(...windowOf(P, r, ta, 1 + 0.07 * sstep(shot.push)));
+      u.rect.value.set(...windowOf(P, r, ta, (shot.zoom || 1) * (1 + 0.07 * sstep(shot.push)), shot.focus));
     }
     drawWords(ta, shot);
     renderer.render(scene, camera);
