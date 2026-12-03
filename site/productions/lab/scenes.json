@@ -449,7 +449,12 @@
   {
    "id": "hf7-cover",
    "title": "Higgsfield: the cover, one picture",
-   "beat": "Date, what this is, the question biggest and the answer on one band, over one usable still edge to edge."
+   "beat": "Date, what this is and the question, then the answer as the biggest words, over one usable still edge to edge."
+  },
+  {
+   "id": "hf7-end",
+   "title": "Higgsfield: end card",
+   "beat": "The line, the studio, the AI disclosure and the source, held still on navy."
   }
  ]
 }
