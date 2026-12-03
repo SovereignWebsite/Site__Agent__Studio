@@ -77,6 +77,21 @@ def player_file(P):
     # which player a version loads: player.js (the first), "player": 2 (frozen 30 Nov 2026), "player": 3, or "player": 4 (three.js from the CDN)
     return {2: "assets/player2.js", 3: "assets/player3.js", 4: "assets/player4.js"}.get(P.get("player"), "assets/player.js")
 
+def voice_warnings(pid, ver, P):
+    # Dinis Cruz, 3 Dec 2026 (rule in agent/learnings.md): the voice at natural speed, a scene as long as its voice line, key moments on the words.
+    # Warnings only, and only for "player" >= 4; voice.py's default is untouched, so older versions rebuild the same.
+    import subprocess
+    sp = (P.get("voice") or {}).get("speed")
+    if sp != 1.0: print(f"warning: {pid} {ver}: voice.speed is {sp!r}; set it to 1.0 explicitly (natural speed)")
+    for s in P["scenes"]:
+        if not s.get("audio"): continue
+        try:
+            d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(ROOT, pid, ver, s["audio"])], capture_output=True, text=True, timeout=30).stdout.strip())
+        except Exception: print(f"note: {pid} {ver}: could not read the length of {s['audio']} (ffprobe missing?); voice timing not checked"); return
+        need = d + s.get("lead", 0.25) + s.get("tail", 0.5); extra = s["seconds"] - need
+        if extra > 1.5: print(f"warning: {pid} {ver} scene {s['id']}: {s['seconds']:.1f} s long but its voice line is {d:.1f} s (plus lead and tail {need:.1f} s): {extra:.1f} s of silence; fit the scene to its voice")
+        elif extra < -0.3: print(f"warning: {pid} {ver} scene {s['id']}: {s['seconds']:.1f} s is shorter than its voice line {d:.1f} s plus lead ({need - s.get('tail', 0.5):.1f} s): the voice is cut")
+
 CDN_PIN = "assets/vendor/cdn-three-0.187.0.json"
 
 def importmap(P):
@@ -472,6 +487,7 @@ def main():
             ver = v["version"]; P = load(pid, ver, "scenes.json"); assert P["id"] == pid and P["version"] == ver
             for s in P["scenes"]: assert s.get("sources"), f"{pid} {s['id']}: a beat without a public source"
             if P.get("player") == 4 and (P.get("safe_area") or {}).get("scale") not in (None, 1): print(f"note: {pid} {ver}: safe_area.scale is ignored by player 4 (the picture fills the canvas); remove it")
+            if (P.get("player") or 1) >= 4: voice_warnings(pid, ver, P)
             assert "AI" in P["label"], "the label must say the voice is made by AI"
             m = manifest(pid, ver, P); recs, approved = reviews(pid, ver, m, prod.get("approvers", []))
             versions.append((ver, P, m, recs, approved)); vh = version_page(prod, ver, P, m, recs, approved); has_board = board_page(prod, ver, P, vh)
