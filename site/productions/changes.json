@@ -4,6 +4,48 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5844a8a",
+   "date_utc": "2026-12-03 14:21",
+   "what": "pipeline: How we publish is done (nothing more to record)",
+   "detail": "Dinis Cruz, 3 Dec 2026, relayed by c.productions. Note: tools/check.sh is red on origin/dev before and after this commit (PrompTugal/PrompTugal__News__Website links, 403/404 to the public; the repository was renamed); this commit adds no link."
+  },
+  {
+   "commit": "ec7e1ac",
+   "date_utc": "2026-12-03 14:21",
+   "what": "Repoint PrompTugal website sources to the renamed repository (PrompTugal__News__Website__WebSumit-Edition)",
+   "detail": "The old name now belongs to a new v2 repository, so GitHub's rename redirect no longer applies. Same paths and commits under the new name (c.maestro, 3 Dec). Frozen versions (newsreel v0.1 to v0.5, lab) are left unchanged."
+  },
+  {
+   "commit": "3bca809",
+   "date_utc": "2026-12-03 14:21",
+   "what": "Higgsfield showreel v0.5: natural-speed voice, the question first, cover",
+   "detail": "Dinis Cruz's notes on v0.4 (3 Dec 2026, relayed by c.productions): the\nvoice sounded sped up and out of step, and the film never said what it\nwas showing. Voice at speed 1.0 (130.6 s); the cover says \"29 November\n2026, our first experiment with Higgsfield\" and the question, with the\nverdict across the seam; the opening line asks the question. Scenes are\nbeing rebuilt to the new line lengths, key moments on their words."
+  },
+  {
+   "commit": "9dd49f3",
+   "date_utc": "2026-12-03 14:20",
+   "what": "dev-debriefs: player 4 and full-canvas picture for the next version",
+   "detail": ""
+  },
+  {
+   "commit": "25c68ba",
+   "date_utc": "2026-12-03 14:19",
+   "what": "not-an-ai-video now.md: next version on player 4, no safe_area scale (studio-manager)",
+   "detail": ""
+  },
+  {
+   "commit": "d5d7c82",
+   "date_utc": "2026-12-03 14:19",
+   "what": "data-centres restart note: player 4 and the margins check for next versions",
+   "detail": ""
+  },
+  {
+   "commit": "5c75f5a",
+   "date_utc": "2026-12-03 14:19",
+   "what": "creative-director: ABP treatment cover note after the 3 Dec rules",
+   "detail": ""
+  },
+  {
    "commit": "e58cc9a",
    "date_utc": "2026-12-03 14:19",
    "what": "player4: the picture fills the canvas, safe_area.scale ignored (said so, and the build notes it); _build/margins.js, an opt-in empty-margin check",
@@ -319,48 +361,6 @@
    "commit": "0f5309b",
    "date_utc": "2026-11-30 22:14",
    "what": "data-centres restart note: both films posted on Instagram and YouTube; LinkedIn booked for 1 Dec",
-   "detail": ""
-  },
-  {
-   "commit": "70bcbe6",
-   "date_utc": "2026-11-30 21:36",
-   "what": "data-centres restart note: all four recordings in, all copy signed off",
-   "detail": ""
-  },
-  {
-   "commit": "0f92e64",
-   "date_utc": "2026-11-30 21:34",
-   "what": "data-centres/film1 posting copy: portrait copy signed off by the story editor ('more power'; article link on Shorts)",
-   "detail": ""
-  },
-  {
-   "commit": "965ec7b",
-   "date_utc": "2026-11-30 21:34",
-   "what": "data-centres/film1 posting copy: draft Instagram and Shorts copy for the portrait v0.4, for the story editor",
-   "detail": ""
-  },
-  {
-   "commit": "110472a",
-   "date_utc": "2026-11-30 21:33",
-   "what": "data-centres restart note: three of four recordings in; film 1 portrait remains",
-   "detail": ""
-  },
-  {
-   "commit": "375bc51",
-   "date_utc": "2026-11-30 21:31",
-   "what": "data-centres/film2 posting copy: signed off by the story editor; article links on LinkedIn; note on Instagram links",
-   "detail": ""
-  },
-  {
-   "commit": "fe6532b",
-   "date_utc": "2026-11-30 21:31",
-   "what": "data-centres/film2: posting copy draft (Instagram and Shorts from the v0.5 recording; LinkedIn from v0.6), for the story editor's check",
-   "detail": ""
-  },
-  {
-   "commit": "df07605",
-   "date_utc": "2026-11-30 20:51",
-   "what": "data-centres restart note: film 1 v0.4 portrait passed; waiting on Dinis",
    "detail": ""
   }
  ]
