@@ -62,8 +62,8 @@ export async function create({ canvas, THREE }) {
       for (const wd of words) { const tryL = line ? line + ' ' + wd : wd; if (c.measureText(tryL).width > maxW && line) { c.fillText(line, x, yy); line = wd; yy += lh; } else line = tryL; }
       c.fillText(line, x, yy); c.textAlign = 'left';
     };
-    const DATE = '29 November 2026 \u00b7 our first experiment with Higgsfield'; // landscape: one line
-    const Q = 'What can AI add to our films, and at what cost?'; // creative-director's shorter question; wording with the story editor
+    const DATE = '29 November 2026 \u00b7 the studio\u2019s first experiment with Higgsfield'; // landscape: one line
+    const Q = 'What can AI add to films drawn in code, and at what cost?'; // the story editor's words, 3 Dec
     const band = (y0, y1, x0, x1) => { c.fillStyle = 'rgba(15,30,61,0.88)'; c.fillRect(x0, y0, x1 - x0, y1 - y0); };
     if (h >= w) { // vertical: still fills the top half, the failed clip the bottom half, edge to edge (1080x1920 units)
       const u = w / 1080, half = h / 2;
@@ -71,7 +71,7 @@ export async function create({ canvas, THREE }) {
       shade(c, 0, 0, w, 800 * u, true);
       // everything starts below 15% of the height: the 4:5 grid crop keeps about 15% to 85% (creative-director)
       wrapText('29 November 2026', w / 2, 340 * u, 960 * u, 38 * u, 48 * u, AMBER);
-      wrapText('Our first experiment with Higgsfield', w / 2, 392 * u, 960 * u, 38 * u, 48 * u, AMBER);
+      wrapText('The studio\u2019s first experiment with Higgsfield', w / 2, 392 * u, 960 * u, 38 * u, 48 * u, AMBER);
       wrapText(Q, w / 2, 500 * u, 900 * u, 68 * u, 80 * u, WHITE);
       pill(c, 'Image made by AI', 40 * u, half - 230 * u, 34 * u); cost(c, 40 * u, half - 150 * u, u, 'Still: 1.5 credits', '', AMBER);
       band(half - 120 * u, half + 120 * u, 0, w); c.fillStyle = AMBER; c.fillRect(0, half - 120 * u, w, 5 * u);
