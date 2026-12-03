@@ -1,0 +1,112 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "higgsfield-showreel",
+ "version": "v0.6",
+ "digest": "eda02a9e53485f3f029bcfbfe0f79bf808042ea2e5c349ff506d1de781a862de",
+ "files": [
+  {
+   "path": "assets/player4.js",
+   "sha256": "2b1a8dde54f96641f392c97a40df0cabe4256b70befb7bb8c53dc518ecf4188a"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/scenes.json",
+   "sha256": "9bb08c01f93b134714a8fa7e5142b45eedee18ff7ed9f1f465b560282d5d4f1c"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/01-cover.mp3",
+   "sha256": "da785cbaacdab6622ef49e8b68d81e68856201da7d08f941a69568a8e5447633"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/02-open.mp3",
+   "sha256": "ad1a415ec08ccb2dd87707a679254301a52e5978aebf9e74988af70d4915d271"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/03-wall.mp3",
+   "sha256": "77633ed3df5c587403477db27efbaa570860b91eb56c6c26e12aa2d3be066815"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/04-plate.mp3",
+   "sha256": "73d07649ec41a6c5591ab86b203502b4ee0e088aa05b1e668b4081419d8b82d2"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/05-storyboard.mp3",
+   "sha256": "d221d326ee41446dc955bddcaf057ebee37c395b52bf6a14e2f53ab8f03ed9c3"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/06-mist.mp3",
+   "sha256": "1169b362f3c1d588032badefdf64b3cb4a8a39cdc773fa1ab8edfbaf0c6ec687"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/07-posters.mp3",
+   "sha256": "ac07507310d67fead6c34a9c1bf4f7d1822d76fe9f348d350411cbcd9efbc384"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/08-words.mp3",
+   "sha256": "595228a99c28af0349b0f4253c8df7fc8fa08c4ccdfc03e4fafc96b8a43fff35"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/09-icons.mp3",
+   "sha256": "788ff10ed9b29872554842c861adc1cb12c4319dc374ac2e822b13c80235d87e"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/10-look.mp3",
+   "sha256": "76d5518fb56de148386e3e0509b1f24123f9495e2a795db8de5ed08d408092fd"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/11-lantern.mp3",
+   "sha256": "8937bf8d9f891d22ca0754f0ad9f08a4e84c85ff02bb00460869c28f39814524"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/12-clips.mp3",
+   "sha256": "b5e4f7da187a294debab25363f032301ee77c5a62a8603b34048733caff96cb2"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/13-retest.mp3",
+   "sha256": "cbe4b149a18bf9328354b0e4698df64627748d059f25d447fee306547e18e9c1"
+  },
+  {
+   "path": "higgsfield-showreel/v0.6/audio/14-close.mp3",
+   "sha256": "460e4890ff869aa589391edd36bda097f4a04444002e690bfc1fee048935269a"
+  },
+  {
+   "path": "assets/brand/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/hf7-cover/scene.js",
+   "sha256": "7749cccccadcdcaf4a1f16fe2702638d587a6c57e72007e4adab9f266724d773"
+  },
+  {
+   "path": "lab/hf7-end/scene.js",
+   "sha256": "a0da4ac1fad1cf0c61c7981841ed4405e887cad4af2c1f70e50fd81693d241c9"
+  },
+  {
+   "path": "lab/hf7-look-retest/scene.js",
+   "sha256": "175cfbe4cd53db809f57657433a0dd25b20597689a867025379d5fa88c3dc541"
+  },
+  {
+   "path": "lab/hf7-mist/scene.js",
+   "sha256": "27ae9e051081aa9f57990d26fc79a5cd99c42932c5271d7976a3c347e7b06d52"
+  },
+  {
+   "path": "lab/hf7-plate-icons-lantern/scene.js",
+   "sha256": "2c7eb1498ea5f766a645713adfb2afa7a2d40a9e845ee9e04fe011f0681e542b"
+  },
+  {
+   "path": "lab/hf7-story-posters/scene.js",
+   "sha256": "7ee9905662e20c3488363d0ce79a72cc974c5ed6ff6024803aae0ee946b4c9d1"
+  },
+  {
+   "path": "lab/hf7-wall/scene.js",
+   "sha256": "017aea6f0996681ced9e97a39a0dea367b36bf3c9b8a15c0abaab547101fb8b9"
+  },
+  {
+   "path": "lab/hf7-words-clips/scene.js",
+   "sha256": "c112a8a221a1db833a600ca6d8f87f8d854c4728be5e01757453d815dbbd3834"
+  },
+  {
+   "path": "assets/vendor/cdn-three-0.187.0.json",
+   "sha256": "a36a873084d2dfd848aa4b396d604468312e92665d0d61a7d81c799cd55947c9"
+  }
+ ]
+}

@@ -39,8 +39,14 @@
   {
    "version": "v0.5",
    "date": "2026-12-03",
+   "status": "review",
+   "notes": "Full frame (Dinis Cruz, 3 Dec 2026), player 4, natural voice, the date and the question first. Reviewed by the critic, viewer F and creative-director (3 Dec): pictures still too small on a phone (walls, storyboard grid, stacked halves), a cluttered cover, some labels wrong. Fixed in v0.6."
+  },
+  {
+   "date": "2026-12-03",
+   "version": "v0.6",
    "status": "building",
-   "notes": "Full frame (Dinis Cruz, 3 Dec 2026), player 4, the cover passed by design.c and creative-director, and v0.4's factual fixes. In progress."
+   "notes": "v0.5's review fixed: one picture per beat, full frame; walls and storyboard shown 2 or 3 tiles at a time; the close over one full picture; a cleaner cover (one picture, the question biggest); labels corrected (3D model, vectors, code-drawn chart); the mist price and the 326 credits now spoken. New scene ids (hf7-*). In progress."
   }
  ],
  "rules": "Map before tests; treatment before building. Every number from higgsfield.c's ledger. No real person's likeness; the presenter test stays internal. Every generated frame says it was made by AI. Files in a vault; web copies only beside the scenes. Nothing published before Dinis Cruz signs the exact version; he records it.",
