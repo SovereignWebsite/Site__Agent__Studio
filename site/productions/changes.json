@@ -4,6 +4,48 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "5e9287b",
+   "date_utc": "2026-12-03 14:47",
+   "what": "Higgsfield v0.6: hf7-plate-icons-lantern, the plate and the icons' backdrop labelled, words below the top 10%",
+   "detail": ""
+  },
+  {
+   "commit": "12673bf",
+   "date_utc": "2026-12-03 14:47",
+   "what": "Higgsfield v0.6: hf7-wall, one picture per beat, the wall held then two tiles full frame, the verdict over one picture",
+   "detail": ""
+  },
+  {
+   "commit": "1bbee4b",
+   "date_utc": "2026-12-03 14:47",
+   "what": "Higgsfield v0.6: hf7-story-posters shows SR-03's whole title before the push (vertical)",
+   "detail": ""
+  },
+  {
+   "commit": "5b27a3f",
+   "date_utc": "2026-12-03 14:46",
+   "what": "Higgsfield showreel v0.6: hf7-story-posters, hf7-mist, hf7-plate-icons-lantern (full frame, labels fixed; final touches to follow)",
+   "detail": ""
+  },
+  {
+   "commit": "486ee12",
+   "date_utc": "2026-12-03 14:44",
+   "what": "Higgsfield showreel: hf7-end end card; hf7-cover with the answer biggest (design.c's notes)",
+   "detail": ""
+  },
+  {
+   "commit": "491972b",
+   "date_utc": "2026-12-03 14:43",
+   "what": "carousel.js: wait for the fonts before measuring and drawing (design.c's check)",
+   "detail": ""
+  },
+  {
+   "commit": "9c3fea2",
+   "date_utc": "2026-12-03 14:42",
+   "what": "Higgsfield showreel: v0.5 reviews filed; hf7-cover, one picture with the question biggest",
+   "detail": ""
+  },
+  {
    "commit": "aebaaa0",
    "date_utc": "2026-12-03 14:42",
    "what": "published, pipeline: ledger refreshed (38670d7: to_record empty); cards synced; check.sh green again",
@@ -319,48 +361,6 @@
    "commit": "15f6198",
    "date_utc": "2026-12-01 11:09",
    "what": "sgit: chronicle notes players 3 and 4 for film 1's build",
-   "detail": ""
-  },
-  {
-   "commit": "3690126",
-   "date_utc": "2026-12-01 11:09",
-   "what": "sgit: conductor.c's fifth session; design.md matches cover v2.3",
-   "detail": ""
-  },
-  {
-   "commit": "baccd5a",
-   "date_utc": "2026-12-01 11:08",
-   "what": "publish: notes, build on instagram.c's film-release workflow",
-   "detail": ""
-  },
-  {
-   "commit": "c180d56",
-   "date_utc": "2026-12-01 11:08",
-   "what": "dev-debriefs: conductor.c's current session",
-   "detail": ""
-  },
-  {
-   "commit": "c405d46",
-   "date_utc": "2026-12-01 11:08",
-   "what": "locked-in-code: restart note points at conductor.c's fifth session",
-   "detail": ""
-  },
-  {
-   "commit": "46fae22",
-   "date_utc": "2026-12-01 11:04",
-   "what": "audience-panel: now.md records conductor.c's fifth session",
-   "detail": ""
-  },
-  {
-   "commit": "3f55323",
-   "date_utc": "2026-12-01 11:04",
-   "what": "creative-director: now.md, conductor.c's fifth session",
-   "detail": ""
-  },
-  {
-   "commit": "f042f0e",
-   "date_utc": "2026-12-01 11:04",
-   "what": "data-centres restart note: conductor.c's new session id",
    "detail": ""
   }
  ]
