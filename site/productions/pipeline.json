@@ -1,6 +1,6 @@
 {
  "about": "The production pipeline, kept by c.productions: where every film is, who is making it, what waits on Dinis Cruz, and where each one is published. The pipeline page (/productions/pipeline/) is drawn from this file, productions.json and each film's production.json. Each film may carry dinis_state (review, record, done or retired; record also takes record_version), drawn as a coloured badge by _build/states.py.",
- "updated": "2026-12-01 11:20 UTC",
+ "updated": "2026-12-03 14:40 UTC",
  "stages": [
   {
    "id": "brief",
@@ -277,8 +277,8 @@
     }
    ],
    "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish",
-   "dinis_state": "record",
-   "record_version": "v0.4 horizontal"
+   "dinis_state": "done",
+   "note": "Done, at Dinis's word of 3 Dec (relayed by c.productions): nothing more to record."
   },
   "dev-debriefs/film-01": {
    "stage": "posted",

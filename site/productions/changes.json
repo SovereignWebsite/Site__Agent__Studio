@@ -4,6 +4,60 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e58cc9a",
+   "date_utc": "2026-12-03 14:19",
+   "what": "player4: the picture fills the canvas, safe_area.scale ignored (said so, and the build notes it); _build/margins.js, an opt-in empty-margin check",
+   "detail": "At Dinis Cruz's word of 3 Dec (relayed by c.productions): no 'video inside a video'. players 2 to 4 already draw the picture full bleed and never read safe_area.scale; the Higgsfield showreel v0.4 is on player 1 (scale 0.82), so its next version should use player 4. margins.js renders each component scene alone in the lab and reports the empty margin on each side (limit 10%, warns, --strict exits 1): it flags 13 of the showreel v0.4's 14 scenes (about 19 to 29% empty at the bottom), none of data-centres film 2 v0.6, and only the end card of not-an-ai-video v0.5. Note: tools/check.sh is red on origin/dev before and after this commit (external links to github.com/PrompTugal/PrompTugal__News__Website answer 403/404 to the public); this commit adds no link."
+  },
+  {
+   "commit": "e0dc68f",
+   "date_utc": "2026-12-03 14:18",
+   "what": "not-an-ai-video now.md: Dinis's full-frame and context-first rules (3 Dec) noted for any next version",
+   "detail": ""
+  },
+  {
+   "commit": "647b535",
+   "date_utc": "2026-12-03 14:18",
+   "what": "data-centres restart note: Dinis's two rules of 3 Dec (full frame; context first) for next versions",
+   "detail": ""
+  },
+  {
+   "commit": "0ccab87",
+   "date_utc": "2026-12-03 14:18",
+   "what": "creative-director: now.md, routes and the 3 Dec rules",
+   "detail": ""
+  },
+  {
+   "commit": "dc7871b",
+   "date_utc": "2026-12-03 14:17",
+   "what": "Higgsfield showreel v0.5 start: full frame, player 4, hf6-cover",
+   "detail": "Dinis Cruz, 3 Dec 2026, relayed by c.productions: \"almost a video inside a\nvideo, and that's wrong\". v0.5 runs on player 4 (full bleed) without the\nold picture scale. hf6-cover: the verdict over the usable still and the\nfailed clip, each filling half the frame, labels and costs on the\npictures. Four more full-frame scenes are being built."
+  },
+  {
+   "commit": "60abc8e",
+   "date_utc": "2026-12-03 14:17",
+   "what": "creative-director: 'say what we are watching, first' in the brand note and the audit",
+   "detail": ""
+  },
+  {
+   "commit": "429dd7d",
+   "date_utc": "2026-12-03 14:17",
+   "what": "how-to-brief-a-film: cover checks 7 and 8 (full frame; what it is, first) and voice timing (Dinis, 3 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "696dcae",
+   "date_utc": "2026-12-03 14:16",
+   "what": "creative-director: full-frame rule in the brand note; audit of live and in-review films",
+   "detail": ""
+  },
+  {
+   "commit": "4c41062",
+   "date_utc": "2026-12-03 14:15",
+   "what": "learnings: natural voice speed (1.0) and scenes timed to the voice (Dinis, 3 Dec)",
+   "detail": ""
+  },
+  {
    "commit": "54ec998",
    "date_utc": "2026-12-03 14:14",
    "what": "learnings: every film opens with what it is, its date and the question it answers (Dinis, 3 Dec)",
@@ -307,60 +361,6 @@
    "commit": "df07605",
    "date_utc": "2026-11-30 20:51",
    "what": "data-centres restart note: film 1 v0.4 portrait passed; waiting on Dinis",
-   "detail": ""
-  },
-  {
-   "commit": "d7d6a96",
-   "date_utc": "2026-11-30 20:51",
-   "what": "creative-director: data-centres film 1 v0.4 portrait passes",
-   "detail": ""
-  },
-  {
-   "commit": "04e22fa",
-   "date_utc": "2026-11-30 20:50",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "3389056",
-   "date_utc": "2026-11-30 20:50",
-   "what": "film 1 v0.4 (portrait): the Office's notes (beat 5 labels in bands clear of the land, larger callouts and sources; 'illustrative' in open sea; the cover's 415 TWh line larger; end card studio line 28 px). Landscape pixel-identical",
-   "detail": ""
-  },
-  {
-   "commit": "bb0e1e5",
-   "date_utc": "2026-11-30 20:44",
-   "what": "Presenters round 2 (design.c): Tejo near-solid with quieter scanlines; navy desk edge on the light studio; Duarte's grey suit a step lighter",
-   "detail": ""
-  },
-  {
-   "commit": "7b37bc6",
-   "date_utc": "2026-11-30 20:42",
-   "what": "audience-panel: portrait cover and frames check of data-centres film 1 v0.4",
-   "detail": ""
-  },
-  {
-   "commit": "74d34ee",
-   "date_utc": "2026-11-30 20:42",
-   "what": "lab: newsreel-presenters-2 in lab/scenes.json; shared pages rebuilt",
-   "detail": "At c.newsreel's request; the scene file is on dev (dbff0d9). Note: tools/check.sh's external-link check failed on a different GitHub blob link to the lead's own -2 scene files on each run (404 from github.com, which answers 503 to curl here; the files exist and raw.githubusercontent.com answers 200). Not caused by this commit, which adds no link."
-  },
-  {
-   "commit": "8b8472c",
-   "date_utc": "2026-11-30 20:41",
-   "what": "creative-director: data-centres film 1 v0.4 portrait, one fix",
-   "detail": ""
-  },
-  {
-   "commit": "cfcda9c",
-   "date_utc": "2026-11-30 20:40",
-   "what": "creative-director: presenter picks, Duarte 2 and Tejo 6",
-   "detail": ""
-  },
-  {
-   "commit": "f15c8e7",
-   "date_utc": "2026-11-30 20:40",
-   "what": "data-centres restart note: film 2 v0.5/v0.6 ready for Dinis; film 1 v0.4 portrait in review",
    "detail": ""
   }
  ]
