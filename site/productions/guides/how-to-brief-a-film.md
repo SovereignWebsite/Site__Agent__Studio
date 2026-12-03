@@ -194,3 +194,8 @@ Every cover must pass:
 5. A payoff the viewer wants (a fix, a number, an answer), not a slogan.
 6. It looks different from the tiles beside it; no repeated text.
 
+7. Full frame. The picture fills the canvas edge to edge: no scene framed as a card or panel inside the frame, no shrunk picture (no "safe_area" "scale"). The safe area moves only words, labels and the brand. For a "drawn by code" proof, let the drawing fill the frame, with the code beside or over it, and suggest the device by one edge at the border. (Dinis Cruz, 3 Dec 2026: "almost a video inside a video, and that's wrong.")
+8. Say what it is, first. The cover and the first seconds give the date, what the viewer is watching and the question it answers; then the answer. (Dinis Cruz, 3 Dec 2026: "you give the answer, but you don't give the question that you answer to.")
+
+## Voice and timing
+The voice at natural speed ("voice": {"speed": 1.0}, set explicitly). Each scene as long as its own voice line plus the lead and tail, and each key moment on screen timed to the word that names it. Watch with sound, end to end, before review. (Dinis Cruz, 3 Dec 2026: "the voice is not synchronized to the animation ... it looks like the voice was sped up.")
