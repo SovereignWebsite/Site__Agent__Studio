@@ -36,7 +36,7 @@ export async function create({ canvas, THREE }) {
     line(top + 170 * u * step, 44 * u * step, 600, [['A Sovereign Web Studio film', INK]]);
     const small = (y, t) => line(y, 36 * u * step, 600, [[t, 'rgba(244,241,232,0.82)']]);
     const y2 = top + 300 * u * step;
-    small(y2, 'Voice and pictures made by AI,');
+    small(y2, 'Voice and some pictures made by AI,');
     small(y2 + 50 * u * step, 'labelled in frame.');
     small(y2 + 130 * u * step, 'Every number and source:');
     small(y2 + 180 * u * step, 'studio.agents.sovereignweb.site');
