@@ -13,7 +13,7 @@
 // the frame in use boxed); on "and a 3D model" it hands over to the SR-11 model on the same spot; on "where it walks"
 // our code lays a path and the lantern walks it, nearer and larger; on "how the light falls" the amber key light swings
 // round it and the light on the ground and the shadow follow. One label per picture: the plate keeps
-// "Image made by AI" top right, under the strip; the blurred SR-15 under the icons carries a small one too.
+// "Image made by AI" top right, under the strip. The icons stand on the house navy gradient.
 // The plate is re-projected by a shader so its ground runs to the bottom edge: the land below the horizon is spread like
 // a ground plane seen nearer, so nothing is stretched flat and no dark band is left under it.
 // Design: higgsfield-showreel/design.md (S = short side; amber only as solid text, a thin line or a small mark; teal =
@@ -72,8 +72,8 @@ const loadImg = async (url) => { const im = new Image(); im.src = url; await im.
 
 export async function create({ canvas, THREE, reduced }) {
   const url = (f) => new URL(`../hf-assets/${f}`, import.meta.url).href;
-  const [plateImg, lookImg, sheetImg, svgText, gltf] = await Promise.all([
-    loadImg(url('t1-2-plate-hq.webp')), loadImg(url('sr15-our-look.webp')), loadImg(url('sr10-lantern-sprite-16x1.webp')),
+  const [plateImg, sheetImg, svgText, gltf] = await Promise.all([
+    loadImg(url('t1-2-plate-hq.webp')), loadImg(url('sr10-lantern-sprite-16x1.webp')),
     fetch(url('sr04-icons.svg')).then((r) => r.text()), new GLTFLoader().loadAsync(url('sr11-lantern.glb')),
   ]);
 
@@ -300,12 +300,6 @@ export async function create({ canvas, THREE, reduced }) {
   };
 
   // ---------- Span 2: the icons ----------
-  let blurC = null;
-  const makeBlur = (w, h) => {
-    blurC = document.createElement('canvas'); blurC.width = w; blurC.height = h; const g = blurC.getContext('2d');
-    const k = Math.max(w / lookImg.width, h / lookImg.height) * 1.12, dw = lookImg.width * k, dh = lookImg.height * k;
-    g.filter = `blur(${Math.round(14 * Math.min(w, h) / 720)}px) brightness(0.5) saturate(0.95)`; g.drawImage(lookImg, (w - dw) / 2, (h - dh) / 2, dw, dh); g.filter = 'none';
-  };
   const drawIcon = (c, ic, x, y, size, t, bright, rot) => {
     const k = size / ic.size;
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k); c.translate(-ic.cx, -ic.cy);
@@ -355,9 +349,8 @@ export async function create({ canvas, THREE, reduced }) {
   const spanIcons = (t, w, h) => {
     const s = Math.min(w, h) / 720, U = under.ctx, C = ink.ctx, L = iconLayout(w, h), pad = 12 * s, label = Math.round(28 * s), port = L.port;
     plate.visible = false; walker.visible = false;
-    // the picture: SR-15 blurred and darkened, full bleed, pushed in slowly
-    const z = 1 + 0.05 * clamp(t / 6.85);
-    U.drawImage(blurC, w / 2 * (1 - z), h / 2 * (1 - z), w * z, h * z);
+    // the backdrop: the house navy gradient, drawn by code (no picture behind the icons, so only their two labels show)
+    const bg = U.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#12263a'); bg.addColorStop(1, NAVY); U.fillStyle = bg; U.fillRect(0, 0, w, h);
     // the wipe from set A to set B, left to right
     const wx = w * ease(clamp((t - WIPE0) / (WIPE1 - WIPE0)));
     const clipTo = (c, x0, x1) => { c.save(); c.beginPath(); c.rect(x0, 0, x1 - x0, h); c.clip(); };
@@ -404,8 +397,6 @@ export async function create({ canvas, THREE, reduced }) {
     const codeA = sstep(2.3, 2.65, t);
     if (port) { pill(C, AI_VEC, pad, 0.105 * h + label * 1.55, label, 'ai', 1); pill(C, CODE_MOVE, pad, 0.105 * h + label * 1.55 * 2 + 10 * s, label, 'code', codeA); }
     else { const pw = pill(C, AI_VEC, pad, h * 0.7 - pad, label, 'ai', 1); pill(C, CODE_MOVE, pad + pw + 12 * s, h * 0.7 - pad, label, 'code', codeA); }
-    // the blurred SR-15 behind them still reads as a picture, so it carries its own small label (portrait: top right; landscape: bottom right)
-    { const fs = Math.round(24 * s); C.save(); C.font = `600 ${fs}px ${FONT}`; const bw = C.measureText(AI).width + fs * 1.1; C.restore(); pill(C, AI, (port ? w * 0.9 : w) - pad - bw, port ? 0.105 * h + label * 1.55 : h * 0.7 - pad, fs, 'ai', 1); }
   };
 
   // ---------- Span 3: the lantern ----------
@@ -498,7 +489,7 @@ export async function create({ canvas, THREE, reduced }) {
     if (w !== W || h !== H) {
       W = w; H = h; renderer.setSize(w, h, false); ortho.right = w; ortho.bottom = -h; ortho.updateProjectionMatrix(); PU.uRes.value.set(w, h);
       for (const l of [under, ink]) { l.c.width = w; l.c.height = h; l.t.dispose(); put(l.m, w / 2, h / 2, w, h); }
-      put(plate, w / 2, h / 2, w, h); makeBlur(w, h);
+      put(plate, w / 2, h / 2, w, h);
     }
     let T = clamp(time, 0, meta.seconds);
     if (reduced) T = T < SPAN[1] ? 6.3 : T < SPAN[2] ? SPAN[1] + 6.4 : SPAN[2] + 9.6;
