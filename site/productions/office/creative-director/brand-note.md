@@ -31,10 +31,17 @@ Written by creative-director@SovereignWebsite.dinis on 29 November 2026, from th
 - Honest about the machine: AI voices, synthetic presenters and AI images are labelled as such. "Approved by Dinis Cruz" appears only once he has approved.
 - Speak to the viewer's problem first, the studio's method second. No hype words ("revolutionary", "game-changing").
 
+## Full frame (Dinis Cruz, 3 Dec 2026)
+"You're not using the full screen ... It's kind of like you have almost a video inside a video, and that's wrong ... that just makes everything too small" (agent/learnings.md, bba04f8). So:
+- The picture fills the whole canvas, edge to edge, in every scene and every cut. No picture scale below 1: "safe_area" keeps words only, never "scale": 0.82.
+- No card, panel, tablet or screen outline framing the scene inside the frame, and no shrunk picture beside text. Where a film must show a device drawing (the "drawn by code" proof), the drawing fills the frame and the device is implied by an edge or the code beside it, not a small screen in the middle.
+- The safe area is for words, labels and the mark only: keep them out of the button zones (bottom fifth; the right edge in Reels) and let the picture run underneath.
+
 ## Cover rules (frame 0)
 The cover rule in how-to-brief-a-film.md stands as written. In short: frame 0 is the cover, complete at t = 0 and held for 0.5 s; the payoff as a picture; a headline of 7 words or fewer with one accent word; everything inside the centre 4:5 and square crop; nothing that matters in the top 10% or the bottom fifth; one clear picture, not a stack or a blur; different from the tiles beside it. The audience panel tests it as a still in a grid before Dinis sees the film. Added by this note:
 - New films use player3.js ("player": 3, studio-manager, 8cd6c8f): it draws no caption before a scene's lead, so frame 0 carries only the cover.
 - No date chips or kickers on covers ("AGENT NEWS", "23 NOV 2026"): they used up the top of half the grid.
+- Full frame: the cover's picture runs edge to edge; nothing framed or shrunk inside it.
 - No mascots on covers (the owl, robot and suit read as stock).
 - The headline is the film's one sentence made short; the voice's first line says the same.
 
