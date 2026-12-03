@@ -87,3 +87,6 @@ Dinis chooses.
 
 ## PrompTugal.news presenters, round 2 (dbff0d9), 30 November
 From my own render of the line-up. **Duarte: 2, the steel-blue backdrop.** The suit reads, the red tie still carries him, and the frame stays in the house's dark-blue family; the light studio (1) is the brightest tile in any dark grid and breaks the family, and the grey suit (3) loses the anchor's look. **Tejo: 6, no particles.** Without the shell it is clean; the fine particles in 4 and 5 still read as bubbles at phone size. Dinis chooses.
+
+## ABP film, treatment cover after the 3 Dec rules (cell f5fc2bc), 3 December
+From the lead's summary (the cell repository is not attached here). Full frame and context first applied. The question headline ("Do you know what your agents do?") and the voice asking it first are right. Notes: the context line "Dec 2026 · RiskMandate on agent behaviour policies" uses the film's term, not the viewer's: try "Dec 2026 · RiskMandate: written rules for every AI agent". Take the test bars off the cover: three blocks is already full, and "RM-CHAT-ONLY" is an internal code name; keep the bars in the film, where the voice explains them.
