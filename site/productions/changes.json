@@ -4,6 +4,18 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "328d745",
+   "date_utc": "2026-12-03 14:55",
+   "what": "Higgsfield showreel v0.6: full frame one picture per beat, cleaner cover, end card, labels and facts fixed after v0.5's reviews",
+   "detail": "New scenes hf7-*; mist and close re-voiced (fourteen and a half credits; three hundred and twenty-six credits); cover lead 0.6 s."
+  },
+  {
+   "commit": "d8a65d5",
+   "date_utc": "2026-12-03 14:54",
+   "what": "Newsreel v0.1 to v0.5 notes: the stated exception for the source repoint (3 Dec; not recorded or signed)",
+   "detail": ""
+  },
+  {
    "commit": "5e9287b",
    "date_utc": "2026-12-03 14:47",
    "what": "Higgsfield v0.6: hf7-plate-icons-lantern, the plate and the icons' backdrop labelled, words below the top 10%",
@@ -350,18 +362,6 @@
    "date_utc": "2026-12-01 11:13",
    "what": "published, pipeline: ledger refreshed (25296fd: newsreel No. 1 horizontal live on LinkedIn); cards synced from the ledger",
    "detail": "New _build/sync_pipeline_posts.py copies each film's live posts from the ledger onto its pipeline card (keeps order, adds only what is new, notes the posts still booked). It brought in the links posted since the last hand edit (Session Refresh's agent-channel YouTube short, Agile Cells' YouTube and LinkedIn cuts, newsreel's LinkedIn), and two notes that the ledger had overtaken (Agile Cells 'YouTube refused', Session Refresh 'scheduled') are gone."
-  },
-  {
-   "commit": "216872f",
-   "date_utc": "2026-12-01 11:09",
-   "what": "sgit: film 1 builds on player 4 (c.productions, 1 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "15f6198",
-   "date_utc": "2026-12-01 11:09",
-   "what": "sgit: chronicle notes players 3 and 4 for film 1's build",
-   "detail": ""
   }
  ]
 }

@@ -1,0 +1,323 @@
+{
+ "production": "higgsfield-showreel",
+ "version": "v0.6",
+ "made": "2026-12-03",
+ "how": "Player frames taken in headless Chromium (software GL) at 30%, 60% and 93% of each scene.",
+ "frames": [
+  {
+   "scene": "cover",
+   "n": 1,
+   "k": 1,
+   "t": 2.7,
+   "file": "01-cover-1.jpg"
+  },
+  {
+   "scene": "cover",
+   "n": 1,
+   "k": 2,
+   "t": 5.4,
+   "file": "01-cover-2.jpg"
+  },
+  {
+   "scene": "cover",
+   "n": 1,
+   "k": 3,
+   "t": 8.3,
+   "file": "01-cover-3.jpg"
+  },
+  {
+   "scene": "open",
+   "n": 2,
+   "k": 1,
+   "t": 12.9,
+   "file": "02-open-1.jpg"
+  },
+  {
+   "scene": "open",
+   "n": 2,
+   "k": 2,
+   "t": 16.8,
+   "file": "02-open-2.jpg"
+  },
+  {
+   "scene": "open",
+   "n": 2,
+   "k": 3,
+   "t": 21.2,
+   "file": "02-open-3.jpg"
+  },
+  {
+   "scene": "wall",
+   "n": 3,
+   "k": 1,
+   "t": 23.4,
+   "file": "03-wall-1.jpg"
+  },
+  {
+   "scene": "wall",
+   "n": 3,
+   "k": 2,
+   "t": 24.8,
+   "file": "03-wall-2.jpg"
+  },
+  {
+   "scene": "wall",
+   "n": 3,
+   "k": 3,
+   "t": 26.3,
+   "file": "03-wall-3.jpg"
+  },
+  {
+   "scene": "plate",
+   "n": 4,
+   "k": 1,
+   "t": 28.6,
+   "file": "04-plate-1.jpg"
+  },
+  {
+   "scene": "plate",
+   "n": 4,
+   "k": 2,
+   "t": 30.6,
+   "file": "04-plate-2.jpg"
+  },
+  {
+   "scene": "plate",
+   "n": 4,
+   "k": 3,
+   "t": 32.9,
+   "file": "04-plate-3.jpg"
+  },
+  {
+   "scene": "storyboard",
+   "n": 5,
+   "k": 1,
+   "t": 36.7,
+   "file": "05-storyboard-1.jpg"
+  },
+  {
+   "scene": "storyboard",
+   "n": 5,
+   "k": 2,
+   "t": 40.1,
+   "file": "05-storyboard-2.jpg"
+  },
+  {
+   "scene": "storyboard",
+   "n": 5,
+   "k": 3,
+   "t": 43.8,
+   "file": "05-storyboard-3.jpg"
+  },
+  {
+   "scene": "mist",
+   "n": 6,
+   "k": 1,
+   "t": 47.5,
+   "file": "06-mist-1.jpg"
+  },
+  {
+   "scene": "mist",
+   "n": 6,
+   "k": 2,
+   "t": 50.4,
+   "file": "06-mist-2.jpg"
+  },
+  {
+   "scene": "mist",
+   "n": 6,
+   "k": 3,
+   "t": 53.6,
+   "file": "06-mist-3.jpg"
+  },
+  {
+   "scene": "posters",
+   "n": 7,
+   "k": 1,
+   "t": 56.2,
+   "file": "07-posters-1.jpg"
+  },
+  {
+   "scene": "posters",
+   "n": 7,
+   "k": 2,
+   "t": 58.1,
+   "file": "07-posters-2.jpg"
+  },
+  {
+   "scene": "posters",
+   "n": 7,
+   "k": 3,
+   "t": 60.2,
+   "file": "07-posters-3.jpg"
+  },
+  {
+   "scene": "words",
+   "n": 8,
+   "k": 1,
+   "t": 63.8,
+   "file": "08-words-1.jpg"
+  },
+  {
+   "scene": "words",
+   "n": 8,
+   "k": 2,
+   "t": 67,
+   "file": "08-words-2.jpg"
+  },
+  {
+   "scene": "words",
+   "n": 8,
+   "k": 3,
+   "t": 70.5,
+   "file": "08-words-3.jpg"
+  },
+  {
+   "scene": "icons",
+   "n": 9,
+   "k": 1,
+   "t": 73.3,
+   "file": "09-icons-1.jpg"
+  },
+  {
+   "scene": "icons",
+   "n": 9,
+   "k": 2,
+   "t": 75.3,
+   "file": "09-icons-2.jpg"
+  },
+  {
+   "scene": "icons",
+   "n": 9,
+   "k": 3,
+   "t": 77.6,
+   "file": "09-icons-3.jpg"
+  },
+  {
+   "scene": "look",
+   "n": 10,
+   "k": 1,
+   "t": 79.8,
+   "file": "10-look-1.jpg"
+  },
+  {
+   "scene": "look",
+   "n": 10,
+   "k": 2,
+   "t": 81.6,
+   "file": "10-look-2.jpg"
+  },
+  {
+   "scene": "look",
+   "n": 10,
+   "k": 3,
+   "t": 83.5,
+   "file": "10-look-3.jpg"
+  },
+  {
+   "scene": "lantern",
+   "n": 11,
+   "k": 1,
+   "t": 87,
+   "file": "11-lantern-1.jpg"
+  },
+  {
+   "scene": "lantern",
+   "n": 11,
+   "k": 2,
+   "t": 90,
+   "file": "11-lantern-2.jpg"
+  },
+  {
+   "scene": "lantern",
+   "n": 11,
+   "k": 3,
+   "t": 93.3,
+   "file": "11-lantern-3.jpg"
+  },
+  {
+   "scene": "clips",
+   "n": 12,
+   "k": 1,
+   "t": 97.2,
+   "file": "12-clips-1.jpg"
+  },
+  {
+   "scene": "clips",
+   "n": 12,
+   "k": 2,
+   "t": 100.3,
+   "file": "12-clips-2.jpg"
+  },
+  {
+   "scene": "clips",
+   "n": 12,
+   "k": 3,
+   "t": 103.7,
+   "file": "12-clips-3.jpg"
+  },
+  {
+   "scene": "retest",
+   "n": 13,
+   "k": 1,
+   "t": 108.6,
+   "file": "13-retest-1.jpg"
+  },
+  {
+   "scene": "retest",
+   "n": 13,
+   "k": 2,
+   "t": 112.8,
+   "file": "13-retest-2.jpg"
+  },
+  {
+   "scene": "retest",
+   "n": 13,
+   "k": 3,
+   "t": 117.4,
+   "file": "13-retest-3.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 14,
+   "k": 1,
+   "t": 122.3,
+   "file": "14-close-1.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 14,
+   "k": 2,
+   "t": 126.3,
+   "file": "14-close-2.jpg"
+  },
+  {
+   "scene": "close",
+   "n": 14,
+   "k": 3,
+   "t": 130.6,
+   "file": "14-close-3.jpg"
+  },
+  {
+   "scene": "end",
+   "n": 15,
+   "k": 1,
+   "t": 132.6,
+   "file": "15-end-1.jpg"
+  },
+  {
+   "scene": "end",
+   "n": 15,
+   "k": 2,
+   "t": 133.6,
+   "file": "15-end-2.jpg"
+  },
+  {
+   "scene": "end",
+   "n": 15,
+   "k": 3,
+   "t": 134.8,
+   "file": "15-end-3.jpg"
+  }
+ ]
+}

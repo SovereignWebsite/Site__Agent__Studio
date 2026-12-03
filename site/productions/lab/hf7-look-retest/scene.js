@@ -3,14 +3,15 @@
 // 3 Dec 2026).
 // [0, 5.9] look: the three frames our code drew, one after another in quick cuts, each "Drawn by code"; then on "a new
 // one" the picture the service made from them (SR-15) fills the frame, "Image made by AI". No grid. The references are
-// 480 px frames, so each is shown as a window across the frame's width (never blown up to the frame's height): about 2x
-// in the vertical cut. The window leaves out each frame's own small words (the "2011 SAFe" tag, "Snowbird, Utah", the
-// source strip), which would read blurred if enlarged; a blurred copy of the frame fills above and below.
+// 480 px frames: in the vertical cut each covers the frame edge to edge through a window that leaves out its own small
+// words (the "2011 SAFe" tag, "Snowbird, Utah", the source strip), which would read blurred if enlarged; in landscape
+// each is shown across the width, a blurred copy above and below.
 // [5.9, 19.8] retest, one picture at a time: the T1-2 plate, still ("Image made by AI", 2 credits); a cut to the clip
 // made from it (SR-17), moving, framed the same, so "faithful" can be seen; a cut to the cost ladder (drawn by code), the
 // 80 credits growing on "eighty credits" and cut into forty stills of 2 on "forty stills"; then on "motion our code can
 // add" the plate again, with code's own motion on it (glow breathing, haze drifting, cloud light stirring).
-// Every word and pill sits between 10% and 74% of the height (Reels bar above, the player's captions below).
+// Every word and pill sits between 10% and 66% of the height (Reels bar above; a two-line caption reaches about 70%).
+// The plate, the clip and the references fill the whole frame in both cuts.
 // Design: higgsfield-showreel/design.md. render(t) is a pure function of t. Apache-2.0. From c.productions' v0.5
 // (lab/hf6-look-retest).
 export const meta = {
@@ -30,13 +31,16 @@ const AI_IMG = 'Image made by AI', AI_VID = 'Video made by AI', CODE = 'Drawn by
 const SPLIT = 5.9;
 const COLS = 6, ROWS = 4, NF = 24, CLIP_S = 5.04; // manifest.json, sr17-sheet-480.webp
 
-// the three frames our code drew. win: the window shown, [x0, y0, w, h] in top-down fractions, for the vertical (p)
-// and landscape (l) cuts; each leaves out the frame's own small words and its source strip
+// the three frames our code drew. l: the landscape window, [x0, y0, w, h] in top-down fractions, which leaves out the
+// frame's own small words and its source strip; pfx: the centre of the vertical cut's window
 const REFS = [
-  { file: '03-royce-2.jpg', p: [0.0, 0.0, 0.7, 0.82], l: [0.005, 0.012, 0.99, 0.84] },
-  { file: '05-snowbird-2.jpg', p: [0.24, 0.24, 0.7, 0.62], l: [0.0, 0.24, 1.0, 0.62] },
-  { file: '08-spread-2.jpg', p: [0.27, 0.31, 0.68, 0.54], l: [0.0, 0.31, 1.0, 0.54] },
+  { file: '03-royce-2.jpg', pfx: 0.32, l: [0.005, 0.012, 0.99, 0.84] },
+  { file: '05-snowbird-2.jpg', pfx: 0.5, l: [0.0, 0.24, 1.0, 0.62] },
+  { file: '08-spread-2.jpg', pfx: 0.52, l: [0.0, 0.31, 1.0, 0.54] },
 ];
+// vertical cut: the crop (leaving out the source strip at the bottom) that a window centred on pfx covers the frame
+// from; pfx keeps "Snowbird, Utah" (left of 0.33) and the "2011 SAFe" tag (right of 0.68) out of the window
+const PCROP = [0.005, 0.012, 0.99, 0.836];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -142,9 +146,8 @@ export async function create({ canvas, THREE, reduced }) {
   const refBg = refImgs.map((im) => picture(im, 1, { blur: 4 }));
   const look = picture(lookImg, 2, { sharp: 0.2, grain: 0.02 });
   const plate = picture(plateImg, 2, { grain: 0.012 });
-  const plateBg = picture(plateImg, 1, { blur: 5 });
   const clip = picture(sheetImg, 3, { sharp: 0.45, grain: 0.02, ia: 16 / 9 });
-  const all = [...refs, ...refBg, look, plate, plateBg, clip];
+  const all = [...refs, ...refBg, look, plate, clip];
 
   // every word and code-drawn mark: one canvas over the pictures (premultiplied)
   const hudCv = document.createElement('canvas'), C = hudCv.getContext('2d'), hudTex = keep(new THREE.CanvasTexture(hudCv));
@@ -194,12 +197,16 @@ export async function create({ canvas, THREE, reduced }) {
     let i = 0; for (let k = 0; k < 4; k++) if (t >= CUTS[k]) i = k;
     const k = clamp((t - CUTS[i]) / ((i < 3 ? CUTS[i + 1] : SPLIT) - CUTS[i])); // progress through the shot: a slow push
     if (i < 3) {
-      // the window across the frame's width; a blurred copy of the frame above and below
-      const win = port ? REFS[i].p : REFS[i].l, wa = (480 * win[2]) / (270 * win[3]), z = 1 + 0.05 * k;
-      let rw = W * z, rh = rw / wa; if (rh > H * z) { rh = H * z; rw = rh * wa; }
-      const yc = port ? 0.42 * H : 0.47 * H;
-      refs[i].userData.set([(W - rw) / 2, yc - rh / 2, rw, rh], win, 1);
-      refBg[i].userData.set([-W * 0.1, -H * 0.1, W * 1.2, H * 1.2], cover(16 / 9, [0, 0, 1, 1], W / H, 0.5, 0.5, 1), 1);
+      // edge to edge: the vertical cut covers the frame with a window of the frame centred on pfx, chosen to leave
+      // out its small words; landscape shows the crop across the width, a blurred copy above and below
+      const z = 1 + 0.05 * k;
+      if (port) refs[i].userData.set([0, 0, W, H], cover(16 / 9, PCROP, W / H, REFS[i].pfx, 0.5, z), 1);
+      else {
+        const win = REFS[i].l, wa = (480 * win[2]) / (270 * win[3]);
+        let rw = W * z, rh = rw / wa; if (rh > H * z) { rh = H * z; rw = rh * wa; }
+        refs[i].userData.set([(W - rw) / 2, 0.47 * H - rh / 2, rw, rh], win, 1);
+        refBg[i].userData.set([-W * 0.1, -H * 0.1, W * 1.2, H * 1.2], cover(16 / 9, [0, 0, 1, 1], W / H, 0.5, 0.5, 1), 1);
+      }
       pill(CODE, PAD + 4 * S, FLOOR - PAD, 'code', 1);
     } else {
       const win = cover(look.userData.ia, [0, 0, 1, 1], W / H, port ? lerp(0.42, 0.56, k) : 0.5, 0.5, 1 + 0.06 * k);
@@ -211,31 +218,20 @@ export async function create({ canvas, THREE, reduced }) {
   // span "retest" ---------------------------------------------------------------------------------------------------
   const R_CLIP = 3.95, R_LADDER = 6.75, R_MOTION = 11.15;          // the cuts
   const R_PLATE = 1.92, R_FAITH = 4.75, R_80 = 6.93, R_40 = 9.34, R_CODE = 11.3; // the words they land on
-  // the plate and the clip share one frame, so the cut shows the same picture, now moving. Vertical: the picture at
-  // 56% of the height, the glow in the middle, a blurred copy above and below; landscape: the whole frame
-  const plateRect = () => {
-    if (!port) return [0, 0, W, H];
-    const rh = 0.56 * H, rw = rh * 16 / 9; return [W / 2 - 0.66 * rw, 0.43 * H - rh / 2, rw, rh];
-  };
+  // the plate and the clip share one window, so the cut shows the same picture, now moving. Both fill the frame:
+  // vertical, a window round the glow, pushed in a little and taken from the bottom so the horizon sits near 66%
+  // of the height, above the captions; landscape, the whole picture
+  const plateRect = () => [0, 0, W, H];
+  const plateWin = () => (port ? cover(16 / 9, [0, 0, 1, 1], W / H, 0.69, 1, 1.25) : [0, 0, 1, 1]);
   // the clip was framed a touch higher and to the left of its still (glow centroid 0.68, 0.70 against 0.69, 0.72,
   // horizon 0.711 against 0.733, measured on the files by c.productions), so its window is shifted by that much
-  const clipWin = [-0.011, -0.023, 1, 1];
+  const clipWin = () => { const w = plateWin(); return [w[0] - 0.011, w[1] - 0.023, w[2], w[3]]; };
   const showPlate = (u, amp) => {
-    const r = plateRect(); plate.userData.set(r, [0, 0, 1, 1], 1);
+    plate.userData.set(plateRect(), plateWin(), 1);
     const pu = plate.userData.u; pu.uAmp.value = amp; pu.uT.value = u;
-    if (port) plateBg.userData.set([-W * 0.1, -H * 0.05, W * 1.2, H * 1.1], cover(16 / 9, [0, 0, 1, 1], W / H, 0.66, 0.5, 1), 1);
-  };
-  // vertical cut: soften the picture's top and bottom edges into the blurred copy
-  const seams = () => {
-    if (!port) return; const r = plateRect(), d = 70 * S;
-    for (const [y, dir] of [[r[1], 1], [r[1] + r[3], -1]]) {
-      const g = C.createLinearGradient(0, y - dir * d, 0, y + dir * d); g.addColorStop(0, 'rgba(11,20,32,0.55)'); g.addColorStop(0.5, 'rgba(11,20,32,0.35)'); g.addColorStop(1, 'rgba(11,20,32,0)');
-      C.fillStyle = g; C.fillRect(0, Math.min(y - dir * d, y + dir * d), W, 2 * d);
-    }
   };
   const spanRetest = (u) => {
     const x0 = 24 * S;
-    if (u < R_LADDER || u >= R_MOTION) seams();
     if (u < R_CLIP) { // the plate, still
       showPlate(u, 0);
       const a = sstep((u - R_PLATE) / 0.35);
@@ -245,8 +241,7 @@ export async function create({ canvas, THREE, reduced }) {
     } else if (u < R_LADDER) { // the clip, moving, in the plate's frame
       const r = plateRect(), cu = clip.userData.u, f = Math.floor(((u % CLIP_S) + CLIP_S) % CLIP_S / CLIP_S * NF) % NF;
       cu.uCell.value.set((f % COLS) / COLS, 1 - (Math.floor(f / COLS) + 1) / ROWS, 1 / COLS, 1 / ROWS);
-      clip.userData.set(r, clipWin, 1);
-      if (port) plateBg.userData.set([-W * 0.1, -H * 0.05, W * 1.2, H * 1.1], cover(16 / 9, [0, 0, 1, 1], W / H, 0.66, 0.5, 1), 1);
+      clip.userData.set(r, clipWin(), 1);
       const fa = sstep((u - R_FAITH) / 0.35);
       runs([{ s: 'The clip', px: 40 * S, col: INK }, { s: 'faithful', px: 40 * S, col: AMBER, a: fa }], x0, TOP, 1);
       pill(AI_VID, PAD + 4 * S, FLOOR - PAD, 'ai', 1);
@@ -292,7 +287,7 @@ export async function create({ canvas, THREE, reduced }) {
     let t = clamp(time, 0, meta.seconds);
     if (reduced) t = t < SPLIT ? 5.6 : SPLIT + 12.6;
     if (w !== W || h !== H) {
-      W = w; H = h; port = h > w; S = Math.min(w, h) / 720; PAD = 12 * S; TOP = Math.round(0.1 * h + 6 * S); FLOOR = Math.round(0.735 * h);
+      W = w; H = h; port = h > w; S = Math.min(w, h) / 720; PAD = 12 * S; TOP = Math.round(0.1 * h + 6 * S); FLOOR = Math.round(0.66 * h + PAD); // pills end at 66%: a two-line caption reaches about 70%
       renderer.setSize(w, h, false); hudCv.width = w; hudCv.height = h;
       cam.left = 0; cam.right = w; cam.top = 0; cam.bottom = -h; cam.updateProjectionMatrix();
     }

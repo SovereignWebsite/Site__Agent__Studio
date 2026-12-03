@@ -10,7 +10,7 @@
 // On "a slow mist loop" the loop itself fills the frame, playing (a push, no crossfade). Back on the chart, the 80 grows
 // on "The eighty-credit one", dashed coral, "from a weak still".
 // Review fixes over v0.5 (lab/hf6-words-clips): no split halves and no stacked bands; names on clean ground; nothing
-// cropped mid-word; every word and pill between 10% and 74% of the height (the player's captions sit below, the Reels
+// cropped mid-word; every word and pill between 10% and 66% of the height (the player's captions sit below, the Reels
 // bar above); the chart says "Drawn by code", never "Video made by AI".
 // Design: higgsfield-showreel/design.md. The generated pictures are never retouched: code lays words, ticks and lines
 // over them. A lab scene component (see ../harness.js). render(t) is a pure function of t. Apache-2.0.
@@ -186,7 +186,7 @@ export async function create({ canvas, THREE, reduced }) {
   // ---------- layout ----------
   const layout = (w, h) => {
     const port = h > w, s = Math.min(w, h) / 720;
-    const top = Math.round(h * 0.1 + 6 * s), floor = Math.round(h * 0.735); // every word between these two lines
+    const top = Math.round(h * 0.1 + 6 * s), floor = Math.round(h * 0.66); // every word between these two lines (a two-line caption reaches about 70%)
     // the full shots: the name above (vertical) or beside (landscape) the picture, the label under it
     const nameFs = (port ? 56 : 64) * s, nameH = nameFs * 1.32 + 16 * s;
     const shot = PICS.map((p, i) => {
@@ -198,8 +198,8 @@ export async function create({ canvas, THREE, reduced }) {
     });
     // the two word tiles: one above the other (vertical) or side by side (landscape), each at the same letter height
     const g = 6;
-    // (the tiles stop at the 74% line: below it the picture's own words would sit under the captions)
-    const t1 = Math.round(h * 0.42), fl = floor + 4 * s;
+    // (the tiles stop at the 66% line: below it the picture's own words would sit under the captions)
+    const t1 = Math.round(h * (port ? 0.38 : 0.42)), fl = floor + 4 * s;
     // and start at the 10% line, so no neighbouring word shows cut at an edge
     const t0 = top - 4 * s;
     const tiles = port ? [R(0, t0, w, t1 - t0), R(0, t1 + g, w, fl - t1 - g)]
@@ -300,7 +300,7 @@ export async function create({ canvas, THREE, reduced }) {
     C.fillRect(port ? r2 : bx0, refY - 9 * s, STILL * sc, 18 * s);
     C.globalAlpha = ra * 0.35; C.fillStyle = INK; C.fillRect(x0, refY + (port ? 34 : 24) * s, w - 2 * x0, 2 * s); C.restore();
     // the four clips
-    const rowTop = refY + (port ? 80 : 50) * s, pitch = port ? 148 * s : 74 * s, bh = (port ? 54 : 40) * s;
+    const rowTop = refY + (port ? 80 : 50) * s, pitch = port ? 120 * s : 68 * s, bh = (port ? 50 : 40) * s;
     // the scale, on "far more": light lines at 0, 20, 40, 60, 80
     const ga = sstep(C_SCALE, C_SCALE + 0.5, c), gy0 = rowTop - 6 * s, gy1 = rowTop + 3 * pitch + (port ? 46 * s : 0) + bh + 8 * s;
     if (ga > 0) {
