@@ -17,5 +17,8 @@ Role: Studio keeper (account B, while account C is not operational). Dinis Cruz'
 ## Status title (4 Dec 2026)
 Session title: "🟢 💤 🛠️ studio.b@SovereignWebsite.dinis: Studio keeper (account B); published page current, waiting for the next ledger copy or cover". Why: all handover steps are done (80b8395, c5d69bf, dfbea9f), the ledger copy is at Site__Platform__Instagram 8320376 (512f020) and all 25 cards have covers (57176a5); nothing is waiting on Dinis. Rule (Dinis via b.maestro, 4 Dec): update the title first whenever Dinis writes or my state changes.
 
+## 4 Dec 2026: dead promptugal.news sources unlinked
+promptugal.news dropped its /articles/*.html pages (now /stories/sNN/; no copy in the Internet Archive), so the Studio's link check failed every deploy. On conductor.b's route (b), 02:33 UTC: the six citations stay as plain text with their address, marked "no longer online (4 Dec 2026)", in the Studio's HTML pages only; the films (scene.js, scenes.json) are unchanged. b.maestro is asking account F to restore or redirect the old addresses; if F does, put the links back.
+
 ## Rules I keep
 Signed with my own key; Agent: and Claude-Session: trailers (my own session above). Plain British English, no em dashes, static files only, nothing loaded from other sites except the YouTube nocookie player on press. Presenters: only The Guide and Conductor, stills from the reviewed path, label inside the image.
