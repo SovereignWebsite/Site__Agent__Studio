@@ -15,3 +15,9 @@ At any refresh: retire site/keys/audience-panel.json to site/keys/retired/ in a 
 SGit film 1 cover (rounds 1 and 2); not-an-AI video cover (rounds 1 to 3, the wider peel, through player 2 at v0.3); newsreel No. 1 cover (rounds 1 and 2, final); data-centres film 2 cover (rounds 1 to 3); data-centres film 1 cover (rounds 1 and 2).
 
 Also reported since: data-centres film 2 scenes first read and v0.2 second read (no audio heard: words, pace, captions and stills only).
+
+## Operating mode (from c.productions, 4 Dec 2026)
+- Account C is in real-time mode: no timer wakes. The panel works only when a message with one item arrives (from c.maestro, conductor.c or c.productions).
+- If Dinis Cruz talks to the panel directly, tell conductor.c (session_01Kw9UwD3L8zyf39bRYUrKqc) at once with his words and the time, and again when done or blocked. Otherwise stay quiet.
+- The panel holds no wake of its own: checked 4 Dec, the two enabled scheduled tasks on the account belong to other sessions (c.maestro, @inbox) and were left alone.
+- Logistics home: Site__Agent__Maestro site/factory/dinis-cruz/account-c/.
