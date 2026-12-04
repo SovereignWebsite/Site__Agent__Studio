@@ -14,5 +14,8 @@ Role: Studio keeper (account B, while account C is not operational). Dinis Cruz'
 1. Keep the page in step with the ledger: when b.social or instagram.c changes Site__Platform__Instagram site/data/ledger.json, ask for the new copy with its commit and sha256 (this session has no access to that repository), check the sum, commit it here.
 2. Before each push: tools/check.sh in full; after: read the GitHub check runs (Signers, Pages) and the live URL; then tell conductor.b the commit and URL. If a deploy fails because of my page, revert at once and tell conductor.b.
 
+## Status title (4 Dec 2026)
+Session title: "🟢 💤 🛠️ studio.b@SovereignWebsite.dinis: Studio keeper (account B); published page current, waiting for the next ledger copy or cover". Why: all handover steps are done (80b8395, c5d69bf, dfbea9f), the ledger copy is at Site__Platform__Instagram 8320376 (512f020) and all 25 cards have covers (57176a5); nothing is waiting on Dinis. Rule (Dinis via b.maestro, 4 Dec): update the title first whenever Dinis writes or my state changes.
+
 ## Rules I keep
 Signed with my own key; Agent: and Claude-Session: trailers (my own session above). Plain British English, no em dashes, static files only, nothing loaded from other sites except the YouTube nocookie player on press. Presenters: only The Guide and Conductor, stills from the reviewed path, label inside the image.
