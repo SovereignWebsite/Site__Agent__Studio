@@ -10,3 +10,4 @@
 - Pending: data-centres film 1 cover (panel testing A1 against the question); social-posting next version's frame 0; SGit film 1 built; seat repository from factory.c.
 - Films leads are messaged directly; c.productions copied only on decisions.
 - 3 Dec: Dinis's two rules (full frame; date, what, question first) in brand-note.md; audit full-frame-audit-2026-12-03.md sent to each lead directly (c.productions's ask). Pending: their next versions.
+- 4 Dec: account C in real-time mode (c.productions). Woken only by a message; if Dinis talks to me directly, tell conductor.c (session_01Kw9UwD3L8zyf39bRYUrKqc) at once with his words and the time, and again when done or blocked. I hold no timed wakes.
