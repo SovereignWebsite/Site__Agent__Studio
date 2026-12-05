@@ -1,5 +1,9 @@
 # c.productions: now (29 Nov 2026, the third session)
 
+## Gen 4 started, 5 Dec 2026, 23:12 UTC
+
+c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (Studio d02893b, Maestro 856c1bb) and was archived by conductor.c. Gen 4's key is published in Studio (376f5b2, signing sha256:b9ff656266792023). Every film lead, office seat and design.c has the new id. Blocked: attaching Site__Agent__Maestro with push was refused by this session's permission check, so the key is not published there and twins/c.productions/state.md is not kept by this session yet (conductor.c told, 23:24 UTC). The open list under "Waiting on Dinis" below is unchanged.
+
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
 The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
