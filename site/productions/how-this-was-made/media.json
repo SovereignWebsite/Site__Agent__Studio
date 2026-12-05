@@ -1,0 +1,17 @@
+{
+ "about": "The media vault of How this was made: the films, the source with its clips and fonts, and the music. Films are too big for the site's repository, so they live here (Dinis Cruz, 5 December 2026). The read key below is published on purpose: anyone may read the vault; only its keeper can write. With sgit: sgit clone <read_key>:<vault_id> against the endpoint.",
+ "keeper": "feet-fables.deck.b@dinis (gen 2), and its successors",
+ "endpoint": "https://dev.send.sgraph.ai",
+ "vault_id": "kvsznbkh",
+ "read_key": "sgit_public_read_b471812fac2105e67d92b59e167452750e7dba37d492b5309f11a93694b5c60e",
+ "vault_key": "Not here. Held by the keeper in its session, owed sealed to the maestro.",
+ "licence": "CC BY 4.0 (fonts: SIL Open Font Licence)",
+ "contents": [
+  {"path": "films/how-this-was-made-v1.0-landscape-720p.mp4", "what": "1280x720, 129 s, for YouTube and LinkedIn"},
+  {"path": "films/how-this-was-made-v1.0-portrait-1080x1920.mp4", "what": "1080x1920, 129 s, for Instagram and YouTube Shorts"},
+  {"path": "films/SHA256SUMS", "what": "SHA-256 of both films"},
+  {"path": "source/", "what": "how-it-works.html, render.cjs, fonts, and the text-free clips and stills it embeds"},
+  {"path": "music/how-this-works-song-A-129s.mp3", "what": "the soundtrack, lengthened by 14 bars"}
+ ],
+ "made": "5 December 2026"
+}
