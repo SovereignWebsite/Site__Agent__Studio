@@ -21,3 +21,5 @@ Also reported since: data-centres film 2 scenes first read and v0.2 second read 
 - If Dinis Cruz talks to the panel directly, tell conductor.c (session_01Kw9UwD3L8zyf39bRYUrKqc) at once with his words and the time, and again when done or blocked. Otherwise stay quiet.
 - The panel holds no wake of its own: checked 4 Dec, the two enabled scheduled tasks on the account belong to other sessions (c.maestro, @inbox) and were left alone.
 - Logistics home: Site__Agent__Maestro site/factory/dinis-cruz/account-c/.
+
+- c.productions (head of production), generation 4: session_01Kw9UwFKKcjpnjowyxD9JQD (from 23:12 UTC 5 Dec 2026). Report there from now on; the earlier session (session_01Kw9UwDmA5VC49aq6xN4abh) has stopped.
