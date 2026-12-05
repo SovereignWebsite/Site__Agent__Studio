@@ -24,7 +24,7 @@ One request, one film with a clear end, delivered as a vault with the result, th
 Done when: Dinis signs one exact version, records it, it is checked and released with its SHA-256 and size, and the delivery vault holds the five parts above.
 
 ## Next
-Shape settled (guides/factory-service-shape.md, 5 Dec): F-NNNN asked of conductor.c; package prepared here until the delivery repository exists.
+Shape settled (guides/factory-service-shape.md, 5 Dec): F-NNNN asked by cl-3.maestro of cl-8 (5 Dec), to Dinis with the delivery repository at Package; no building until Dinis's word on treatment v2 (conductor.c, 5 Dec, confirmed); package prepared here until the delivery repository exists.
 On a Factory request shape from conductor.c: number and vault. On Dinis's word: flow.md first, then scene-smiths, block screenshots (7 to 10 frames a block), synthetic viewers until each can say why the agent could not send.
 
 ## At a refresh

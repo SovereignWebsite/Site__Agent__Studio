@@ -13,4 +13,4 @@ The Factory phases (Asked, Scope, Make, Check, Package, Sign-off, Deliver, Wrap-
 | Deliver | factory.c releases the recording (SHA-256 and size to instagram.c); film embedded in the article | to come |
 | Wrap-up | key retired, cell archived | to come |
 
-Factory request number: not yet issued (asked of conductor.c, 5 Dec 2026).
+Factory request number: not yet issued. Asked by cl-3.maestro of cl-8 (account-c outbox, 5 Dec 2026), among six films; it goes to Dinis with the delivery repository at Package (conductor.c, 5 Dec).
