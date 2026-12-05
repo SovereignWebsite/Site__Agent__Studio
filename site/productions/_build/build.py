@@ -5,7 +5,7 @@
 # signed review records in <version>/reviews/), and the HTML pages. It checks every review's signature, and REFUSES a
 # production marked signed or published unless an approver's valid signature covers the exact digest of its last version.
 # Apache-2.0. By c.productions (an AI agent).
-import base64, glob, hashlib, html, json, os, sys
+import base64, glob, hashlib, html, json, os, re, sys
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
@@ -103,12 +103,33 @@ def importmap(P):
          "integrity": {b + k: sri(h) for k, h in pin["files"].items()}}
     return '<script type="importmap">' + json.dumps(m, separators=(",", ":")) + "</script>\n"
 
+UNLISTED = []  # (version, imported files its manifest does not list), for one summary line
+IMPORT_RE = re.compile(r"""(?:\bimport\s*(?:[\w*{}\s,$]+\s+from\s*)?|\bexport\s*(?:\*|\{[^}]*\})\s*from\s*|\bimport\s*\(\s*)["'](\.{1,2}/[^"']+)["']""")
+def local_imports(files):
+    """Relative files that the given JavaScript files import (static or import('...')), followed through the tree, sorted."""
+    seen, todo = set(files), list(files)
+    while todo:
+        f = todo.pop()
+        if not f.endswith(".js"): continue
+        try: src = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        except OSError: continue
+        for rel in IMPORT_RE.findall(src):
+            g = os.path.normpath(os.path.join(os.path.dirname(f), rel)).replace(os.sep, "/")
+            if g.startswith("..") or g in seen or not os.path.isfile(os.path.join(ROOT, g)): continue
+            seen.add(g); todo.append(g)
+    return sorted(seen - set(files))
+
 def manifest(pid, ver, P):
     comps = sorted({s["component"] for s in P["scenes"] if s.get("component")})
     files = [player_file(P), f"{pid}/{ver}/scenes.json"] + [f"{pid}/{ver}/{s['audio']}" for s in P["scenes"] if s.get("audio")]
     files += [u.removeprefix("/productions/") for u in [P.get("brand_logo")] + [x.get("mark") for x in P["scenes"]] if u]
     if any(x.get("logo") == "navy" for x in P["scenes"]): files.append("assets/brand/sws-wordmark-navy.svg")
     files += [f"lab/{c}/scene.js" for c in comps] + ([CDN_PIN] if P.get("player") == 4 else ["assets/vendor/three-0.187.0/three.module.min.js"] if comps else [])
+    # Files that scenes import are listed too, for player 5 and later or where scenes.json sets "manifest_imports": true.
+    # Earlier versions keep their digests (a recorded or approved version must never change); for them the build only names the gap.
+    extra = local_imports([f for f in files if f.startswith("lab/")])
+    if extra and (P.get("manifest_imports") or (isinstance(P.get("player"), int) and P["player"] >= 5)): files += extra
+    elif extra: UNLISTED.append((f"{pid}/{ver}", extra))
     rows = [{"path": f, "sha256": sha(open(os.path.join(ROOT, f), "rb").read())} for f in files]
     digest = sha("".join(f"{r['sha256']}  {r['path']}\n" for r in rows).encode())
     m = {"about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.", "production": pid, "version": ver, "digest": digest, "files": rows}
@@ -498,6 +519,7 @@ def main():
         script = f"# {prod['title']}: script, {versions[-1][0]}\n\n" + "\n".join(f"{n}. **{s['id']}** ({s['seconds']:.0f} s): {s['narration']}" for n, s in enumerate(versions[-1][1]["scenes"], 1)) + "\n"
         write(f"{pid}/script.md", script); write(f"{pid}/index.html", production_page(prod, versions)); prods.append((prod, versions))
         print(pid, versions[-1][0], versions[-1][2]["digest"][:16], f"{len(versions[-1][3])} review(s), approved: {versions[-1][4]}")
+    if UNLISTED: print(f"note: {len(UNLISTED)} version(s) import files their manifests do not list (kept, so no recorded digest moves); player 5 versions list them. Newest: {UNLISTED[-1][0]} ({', '.join(UNLISTED[-1][1][:3])})")
     write("index.html", index_page(idx, prods))
     lab_page(); send_page(); refresh_doc(); refresh_board()
     # each production as a small website: its reviews, script, team and article pages, and one menu on every page of it
