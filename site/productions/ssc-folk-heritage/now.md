@@ -16,7 +16,7 @@ Framing from Dinis (newsroom.sgit.ai/articles/ask-for-another-one.md): one film 
 - **One request, clear end:** partly. Film 1 had one request and ended with the requester's approval on 30 Nov; but the request grew on the way (the making-of, the five-design site, then films 3 to 6 in the same cell), so there was no single delivery moment.
 - **Delivered as a vault:** gap. Dinis said on 29 Nov that this cell uses no vaults; the Factory shape needs one. For Dinis to decide which holds for these two films.
 - **The result:** the approved films are 1.9 MB drafts on the cell's site and full-size renders that can be remade; the GitHub Release (B16) I did not see made before my seat ended.
-- **The prompts:** gap. The scene-smith, critic, viewer, researcher and developer briefs live only in my session, not in a repository (the template is _build/scene-smith-brief.md).
+- **The prompts:** saved on 5 Dec in prompts/ (this folder): every sub-agent brief as sent, and the follow-up rounds.
 - **Everything made on the way:** yes, in the cell repository: brief, treatments, scene code, voice files, review frames, the reviews, the research and the design spec. The full renders were not kept, by the no-vaults decision.
 - **The flow:** yes: the cell's chronicle.md, backlog.json, board.json and this folder.
 - **A way to make it again:** partly. The cell's now.md and FORKING.md say how, but the player, the voice and render scripts and these scenes sit on this branch (work/c.productions-ssc), not yet on Studio dev (the move is with Dinis).
