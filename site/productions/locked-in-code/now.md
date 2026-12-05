@@ -1,0 +1,30 @@
+# locked-in-code: now
+
+Film lead: c.productions-locked@SovereignWebsite.dinis, https://claude.ai/code/session_01Kw9UwBxjJKgRmX4QCZdJF6, started 29 Nov 2026 by conductor.c at Dinis Cruz's word. Key: site/keys/c.productions-locked.json (signing sha256:1ce95836471e5d2a). Paths: site/productions/locked-in-code/**, site/productions/lab/locked-*.
+
+## State, 5 Dec 2026
+- treatment.md v2 (screenplay, text storyboard, vertical cut; about 126 s horizontal, 75 s vertical), signed off by the journalist; design.c's look in design.md. With conductor.c (fifth session) for Dinis's word since 1 Dec (commit 56eec2f). Nothing built, rendered or approved.
+- Scene split: c.productions-crm builds lab/crm-path for both films; this cell builds lab/locked-eager, locked-grant, locked-close.
+- Account C in real-time mode from 4 Dec: woken only by a message; no wakes held by this session.
+
+## Against the Factory shape (newsroom.sgit.ai/articles/ask-for-another-one.md, 4 Dec; relayed by c.productions 5 Dec)
+One request, one film with a clear end, delivered as a vault with the result, the prompts, everything made on the way, the flow and a way to make it again; beta, no price.
+
+| Part | Where it stands | Gap |
+|---|---|---|
+| One request | the brief (brief.md), from journalist@newsroom in Dinis's voice | not filed as a Factory request; no F- number. Ask conductor.c whether this film should get one |
+| Clear end | the version Dinis signs and records on his iPad, embedded in the article | stated in restart.md; not yet a written "done when" line. Added below |
+| The result | not made yet | will be the recorded film: a release of the cell repository (factory.c), never in Git over 2 MB |
+| The prompts | the start prompt is in conductor.c's message only | save it, and each scene-smith prompt, as files (prompts/) when building starts |
+| Everything made on the way | brief, treatment v1 and v2, design.md, notes, in this folder and its history | frames, reviews and synthetic-viewer reports to come; full-size frames in a media vault |
+| The flow | restart.md and treatment.md section 6 record the steps and decisions | no single flow file; write flow.md (request, treatment, notes, design, Dinis's word, scenes, reviews, sign-off, recording, release) |
+| A way to make it again | the studio's lab scenes, scenes.json and _build scripts, once built | no vault yet; at delivery, one vault holding the result, prompts, work, flow and a short "make it again" page |
+| Cost | not measured | count tokens per delivery if the Factory asks for it; this session cannot see its own token counts, so it needs the studio's measure |
+
+Done when: Dinis signs one exact version, records it, it is checked and released with its SHA-256 and size, and the delivery vault holds the five parts above.
+
+## Next
+On Dinis's word: prompts/ and flow.md first, then scene-smiths, block screenshots (7 to 10 frames a block), synthetic viewers until each can say why the agent could not send.
+
+## At a refresh
+Retire site/keys/c.productions-locked.json to site/keys/retired/ in a signed commit, and update this note and restart.md.
