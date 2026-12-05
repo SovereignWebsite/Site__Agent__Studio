@@ -33,7 +33,7 @@ const LAY = {
     head: { px: 62, l1: 315, l2: 385 }, labels: { px: 26, a: ['ON YOUR MACHINE', 90, 472], b: ['WHAT THE SERVER SEES', 90, 767] },
     note: [90, 494, 540, 150], noteText: { title: 'plan.md', titlePx: 30, body: 'Launch on Friday.', bodyPx: 38, bodyWeight: 400, lineH: 46, padX: 26, padY: 20, gap: 8 },
     block: [90, 789, 540, 200], stat: { pitch: 27, hMin: 15, hMax: 19 }, edge: [360, 694, 640], lock: [360, 694, 96],
-    verbs: { y: 472, x: 630, px: 26, right: true }, light: [[36, 610], [82, 586]], stack: [12, -12], lift: [10, 10] },
+    verbs: { y: 669, x: 90, px: 26, split: 432 }, light: [[36, 610], [82, 586]], stack: [12, -12], lift: [10, 10] },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -119,8 +119,8 @@ export async function create({ canvas, THREE, reduced }) {
     // the two words, each with an amber tick drawn after it
     const V = L.verbs, cop = sstep(seg(t, T.commit[0], T.commit[0] + 0.25)), pop = sstep(seg(t, ...T.pushWord));
     const ts = V.px * 1.2, rowW = o.commit.w + ts + V.px * 0.9 + o.push.w + ts;
-    let vx = (V.right ? V.x - rowW : V.x) - 4; K.place(o.commit.m, vx + o.commit.w / 2, V.y, o.commit.w, o.commit.h); o.commit.u.uOp.value = cop; vx += o.commit.w;
-    K.place(o.tc.m, vx + ts / 2, V.y, ts, ts); o.tc.u.uReveal.value = seg(t, T.commit[0] + 0.2, T.commit[0] + 0.5); vx += ts + V.px * 0.9;
+    let vx = V.x - 4; void rowW; K.place(o.commit.m, vx + o.commit.w / 2, V.y, o.commit.w, o.commit.h); o.commit.u.uOp.value = cop; vx += o.commit.w;
+    K.place(o.tc.m, vx + ts / 2, V.y, ts, ts); o.tc.u.uReveal.value = seg(t, T.commit[0] + 0.2, T.commit[0] + 0.5); vx = V.split ? V.split - 4 : vx + ts + V.px * 0.9;
     K.place(o.push.m, vx + o.push.w / 2, V.y, o.push.w, o.push.h); o.push.u.uOp.value = pop; vx += o.push.w;
     K.place(o.tp.m, vx + ts / 2, V.y, ts, ts); o.tp.u.uReveal.value = seg(t, T.travel[1] - 0.1, T.travel[1] + 0.2);
     K.draw();

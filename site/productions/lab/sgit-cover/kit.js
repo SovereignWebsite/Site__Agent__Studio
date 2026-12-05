@@ -78,7 +78,7 @@ export function makeKit(THREE, canvas) {
           if (dist < 0.0) {
             vec3 c = ${glv(C.ink)}; vec2 tuv = p / uTextSize;
             if (tuv.x >= 0.0 && tuv.y >= 0.0 && tuv.x <= 1.0 && tuv.y <= 1.0) { vec4 tx = texture2D(uText, vec2(tuv.x, 1.0 - tuv.y)); c = mix(c, tx.rgb, tx.a); }
-            col = over(vec4(c, inside), vec4(${glv(C.amber)}, exp(-max(d, 0.0) / 15.0) * 0.38 * uGlow * step(0.0, d)));
+            col = over(vec4(c, inside), vec4(${glv(C.amber)}, exp(-max(d, 0.0) / 15.0) * 0.3 * uGlow * step(0.0, d)));
           } else {
             vec3 c = ${glv(C.block)}, teal = ${glv(C.teal)}; vec2 suv = (p - uPad) / (uSize - 2.0 * uPad);
             if (suv.x >= 0.0 && suv.y >= 0.0 && suv.x <= 1.0 && suv.y <= 1.0) { vec4 s = texture2D(uStatic, vec2(suv.x, 1.0 - suv.y));

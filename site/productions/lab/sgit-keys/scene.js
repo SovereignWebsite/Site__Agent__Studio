@@ -61,7 +61,7 @@ const LAY = {
     slots: { y: 275, xs: [700, 752, 804, 856], s: 40, target: 2 }, gate: { posts: [690, 780], y: 365, h: 64 }, vblock: [810, 320, 90],
     lock: [640, 455], lockS: 1.25, server: [[1010, 290], [905, 350]],
     addrPath: [[582, 275], [716, 170], [824, 252]], credPath: [[582, 365], [735, 352]], credPath2: [[735, 352], [808, 362]], rootPath: [[582, 455], [612, 455]],
-    eq: { lines: [[0, 6]], y: [106], cx: 640, px: 30 }, btn: [480, 375, 230, 56], btnFrom: [300, 470], noReset: [640, 480],
+    eq: { lines: [[0, 6]], y: [106], cx: 640, px: 30 }, btn: [480, 375, 230, 56], btnFrom: [300, 470], noReset: [640, 540],
     v4: [360, 175], arrow: [[578, 175], [702, 175]], oneWay: [640, 148], back: [[700, 199], [668, 199]], r4: [720, 175],
     blocks: { xs: [460, 620, 780], y: 335, s: 110, stack: 1 }, readsLine: [640, 462], pen: 2,
     rows: { x: 250, ys: [190, 310, 430] }, grid: [820, 356], countAt: [820, 486], creditAt: [820, 522] },
@@ -125,7 +125,7 @@ export async function create({ canvas, THREE, reduced }) {
     if (alpha <= 0.003) return x; g.save(); g.globalAlpha = alpha;
     if (label && mix < 1) text(label, x, y - 34, 24, { weight: 500, color: rgba(C.ink, labelA * (1 - mix)) });
     if (label2 && mix > 0) text(label2, x, y - 34, 24, { weight: 500, color: rgba(C.ink, labelA * mix) });
-    let bx = x; if (prefix && prefixA > 0) { const pw = tw(prefix, 26, 500, MONO); text(prefix, x, y + 1, 26, { weight: 500, font: MONO, color: rgba(C.ink, 0.95 * prefixA) }); bx = x + (pw + 12) * prefixA; }
+    let bx = x; if (prefix && prefixA > 0) { const pw = tw(prefix, 26, 500, MONO); bx = x + (pw + 12) * prefixA; g.save(); g.beginPath(); g.rect(x - 2, y - 24, bx - x - 8, 48); g.clip(); text(prefix, x, y + 1, 26, { weight: 500, font: MONO, color: rgba(C.ink, 0.95 * prefixA) }); g.restore(); }
     if (glow > 0) { g.shadowColor = col.startsWith('rgb') ? col : rgba(col, 0.8 * glow); g.shadowBlur = 26 * glow; }
     rr(bx, y - BAR_H / 2, w * fill, BAR_H, 4); g.fillStyle = col.startsWith('rgb') ? col : rgba(col, outline ? 0.38 : 1); g.fill(); g.shadowBlur = 0;
     if (outline) { g.lineWidth = 1.5; g.strokeStyle = rgba(col, 0.85); g.stroke(); }
@@ -228,7 +228,7 @@ export async function create({ canvas, THREE, reduced }) {
       // the vault key itself: lifts, glows while it works
       const lift = s5((t - T.lift[0]) / (T.lift[1] - T.lift[0])) * (1 - fold * 0.6), working = clamp(win(t, T.fan[0], T.fan[1], T.fold[0], T.fold[1]));
       const hx = lerp(L.hero[0], L.v4[0], pan), hy = lerp(L.hero[1] - 10 * lift, L.v4[1], pan);
-      if (t < T.pan[1]) keyBar(hx, hy, { label: WORDS.vault, col: C.amber, glow: 0.35 + 0.65 * Math.max(lift * 0.6, working), labelA: 0.8 });
+      if (t < T.pan[1]) keyBar(hx, hy, { label: WORDS.vault, col: C.amber, glow: 0.35 + 0.65 * Math.max(lift * 0.6, working), labelA: 0.8 * (1 - (port ? 0 : eq) * (1 - pan)) });
       // the reset button: pressed, nothing happens, it greys out and goes
       const bi = backOut((t - T.btnIn[0]) / (T.btnIn[1] - T.btnIn[0])) * (1 - fade(t, T.btnOut[0], T.btnOut[1]));
       if (bi > 0.003 && t < T.btnOut[1]) { const [bx, by, bw, bh] = L.btn, grey = fade(t, T.grey[0], T.grey[1]), press = 1 - 0.05 * bump(t, T.press, 0.08);
@@ -284,7 +284,7 @@ export async function create({ canvas, THREE, reduced }) {
       const readCol = `rgb(${Math.round(lerp(95, 174, m1))}, ${Math.round(lerp(208, 172, m1))}, ${Math.round(lerp(197, 166, m1))})`, readCol2 = `rgb(${Math.round(lerp(95, 174, m2))}, ${Math.round(lerp(208, 172, m2))}, ${Math.round(lerp(197, 166, m2))})`;
       if (grow > 0.001) {
         if (m2 > 0.001) { const p = [lerp(L.r4[0], rowPos(2)[0], m2), lerp(L.r4[1], rowPos(2)[1], m2)];
-          keyBar(p[0], p[1], { label: WORDS.read, label2: WORDS.rows[2][1], mix: fade(t, T.toRow[2][0] + 0.3, T.toRow[2][1]), prefix: WORDS.rows[2][0], prefixA: m2, col: readCol2, alpha: Math.max(m2 * 1.5, 0.0), cap: m2 > 0.5 ? C.teal : null, labelA: 0.8 + 0.2 * bump(t, T.pulses[2], 0.3) }); }
+          keyBar(p[0], p[1], { label2: WORDS.rows[2][1], mix: fade(t, T.toRow[2][0] + 0.5, T.toRow[2][1]), prefix: WORDS.rows[2][0], prefixA: m2, col: readCol2, alpha: Math.max(m2 * 1.5, 0.0), cap: m2 > 0.5 ? C.teal : null, labelA: 0.8 + 0.2 * bump(t, T.pulses[2], 0.3) }); }
         const p = [lerp(L.r4[0], rowPos(1)[0], m1), lerp(L.r4[1], rowPos(1)[1], m1)];
         keyBar(p[0], p[1], { label: WORDS.read, label2: WORDS.rows[1][1], mix: fade(t, T.toRow[1][0] + 0.3, T.toRow[1][1]), prefix: WORDS.rows[1][0], prefixA: m1, col: readCol, fill: grow, glow: 0.3 * (1 - m1) * grow, cap: m1 > 0.5 ? C.teal : null, labelA: (0.8 + 0.2 * bump(t, T.pulses[1], 0.3)) * fade(t, T.readKey[0] + 0.4, T.readKey[1]) });
       }

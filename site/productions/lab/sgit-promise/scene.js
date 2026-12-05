@@ -56,7 +56,7 @@ const LAY = {
     gx: 0, // graph shift from the horizontal reference
     chips: { rows: [300, 368, 436, 504], right: 612 },
     land: (i) => [866, [300, 368, 436, 504][i]],
-    win: { x: 668, y: 160, w: 268, h: 392, title: [802, 192],
+    win: { x: 656, y: 160, w: 292, h: 392, title: [802, 192],
       vault: { label: [690, 238], bar: [690, 256, 120, 16] }, sizes: { label: [690, 306], bar: [690, 326, 18, 12, 224] },
       timing: { label: [690, 420], line: [690, 486, 224] } } },
   port: { W: 720, H: 1280, dir: 'y', small: [32, 44], head: [360, 118], headPx: 44,
@@ -64,10 +64,10 @@ const LAY = {
     folder: { x: 270, y: 190, w: 180, h: 124 }, compact: { x: 311, y: 160, k: 0.55 },
     gx: -130,
     chips: { rows: [500, 440, 380, 320], cx: 360 }, // a file nearest the edge: it goes first
-    land: (i) => [[180, 300, 420, 540][i], 622],
-    win: { x: 110, y: 662, w: 500, h: 338, title: [360, 696],
-      vault: { label: [134, 756], bar: [310, 748, 140, 16] }, sizes: { label: [134, 836], bar: [310, 808, 18, 12, 270] },
-      timing: { label: [134, 940], line: [310, 952, 270] } } },
+    land: (i) => [[180, 300, 420, 540][i], 612],
+    win: { x: 110, y: 680, w: 500, h: 338, title: [360, 714],
+      vault: { label: [134, 774], bar: [310, 766, 140, 16] }, sizes: { label: [134, 854], bar: [310, 826, 18, 12, 270] },
+      timing: { label: [134, 958], line: [310, 970, 270] } } },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -142,7 +142,7 @@ export async function create({ canvas, THREE, reduced }) {
   const curve = (a, b, n = 14) => { const out = []; for (let i = 0; i <= n; i++) { const k = i / n, e = k * k * (3 - 2 * k); out.push([lerp(a[0], b[0], k), lerp(a[1], b[1], e)]); } return out; };
 
   // the little history, in horizontal reference coordinates (shifted by L.gx)
-  const G = { y: 470, by: 426, x0: 380, dots: [400, 440, 480], b: [525, 565], m: 604 };
+  const G = { y: 470, by: 426, x0: 360, dots: [380, 420, 460], b: [505, 545], m: 584 };
   const mainA = [[G.x0, G.y], [G.dots[2], G.y]], mainB = [[G.dots[2], G.y], [G.m, G.y]];
   const branchUp = [...curve([G.dots[2], G.y], [G.b[0] - 4, G.by]), [G.b[1], G.by]], branchDown = curve([G.b[1], G.by], [G.m, G.y]);
   const GT = { a: [4.1, 5.2], dots: [4.35, 4.75, 5.15], up: [5.55, 6.3], bdots: [5.95, 6.28], down: [6.6, 7.15], merge: 7.15 };
@@ -170,7 +170,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // small print and the line
     text(WORDS.small, L.small[0], L.small[1], 24, { col: ink(0.55), weight: 400 });
-    const hk = sstep(seg(t, 0.15, 0.9));
+    const hk = 1; // the promise is on screen from the first frame
     g.save(); g.globalAlpha = hk; text(WORDS.head, L.head[0], L.head[1] + (1 - hk) * 10, L.headPx, { weight: 700, align: 'center' }); g.restore();
 
     // the edge
@@ -213,7 +213,7 @@ export async function create({ canvas, THREE, reduced }) {
       GT.dots.forEach((x, i) => dot(x, G.y, GT.dots[i])); G.b.forEach((x, i) => dot(x, G.by, GT.bdots[i]));
       const mk = backOut(seg(t, GT.merge, GT.merge + 0.35)); if (mk > 0) { g.strokeStyle = C.ink; g.lineWidth = 3; g.beginPath(); g.arc(G.m + gx, G.y, 10 * mk, 0, 7); g.stroke(); g.fillStyle = C.ink; g.beginPath(); g.arc(G.m + gx, G.y, 4.5 * mk, 0, 7); g.fill(); }
       const lab = (s, x, y, tp, align) => { const k = sstep(seg(t, tp, tp + 0.4)); if (k <= 0) return; g.save(); g.globalAlpha *= k; text(s, x + gx, y + (1 - k) * 6, 24, { weight: 600, align, col: ink(0.92) }); g.restore(); };
-      lab(WORDS.verbs[0], 372, 516, 4.25, 'left'); lab(WORDS.verbs[1], 545, 398, 5.6, 'center'); lab(WORDS.verbs[2], 604, 516, 6.75, 'center');
+      lab(WORDS.verbs[0], 420, 516, 4.25, 'center'); lab(WORDS.verbs[1], 525, 398, 5.6, 'center'); lab(WORDS.verbs[2], 588, 516, 6.75, 'center');
       g.restore(); }
 
     // the four things: out of the drawer, then each pushed across the edge, sealed as it crosses
