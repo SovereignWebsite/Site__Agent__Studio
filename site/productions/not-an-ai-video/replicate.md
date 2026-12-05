@@ -70,7 +70,7 @@ v0.5/manifest.json digest: `c45169d552f76ee2e756024607b67549d54df933717c377f10aa
 | _build/build.py | f58b206 | 57b18dfbf122d916 | tooling, read 5 Dec |
 | lab/harness.js | 9b5c5e9 | c8f46a2d4bf23a56 | tooling, read 5 Dec |
 
-**A gap in the fingerprint:** three files the scenes import (lab/snowbird-page/scene.js, played inside the cover and beat 7; lab/notai-making/data.js, the version count; lab/notai-style/tokens.js, the colours) are not listed in v0.5's manifest, so its digest does not cover them. They are pinned above by hash; they are frozen like the rest. A next version's manifest should list every import (a note for the studio manager's build.py).
+**A gap in the fingerprint:** three files the scenes import (lab/snowbird-page/scene.js, played inside the cover and beat 7; lab/notai-making/data.js, the version count; lab/notai-style/tokens.js, the colours) are not listed in v0.5's manifest, so its digest does not cover them. They are pinned above by hash; they are frozen like the rest. Fixed for new versions by the studio manager (5 Dec): build.py lists relative imports in the manifest for player 5, or any version whose scenes.json sets "manifest_imports": true; a next version of this film sets it. Recorded versions keep their digests, so these three files stay frozen by hand.
 
 **Which digest Dinis recorded:** the recordings of 30 Nov (chronicle.md) were made from the version page; the digest shown at that moment is not in this folder. The manifest was rebuilt after 3d7ddd7 (landscape caption positions, 30 Nov) and when player2.js changed before its freeze. The digest above is the one on dev since; the recording's own digest, if the Record and send page kept it, is the one his sign-off approved.
 
