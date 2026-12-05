@@ -28,12 +28,12 @@ const LAY = {
     head: { px: 56, l1: 111, l2: 173 }, labels: { px: 21, a: ['YOUR MACHINE', 352, 246], b: ['THE SERVER SEES', 688, 246] },
     note: [352, 272, 236, 270], noteText: { title: 'plan.md', titlePx: 30, body: 'Launch on Friday.', bodyPx: 33, bodyWeight: 700, lineH: 44, padX: 18, padY: 22, gap: 10 },
     block: [692, 272, 236, 270], stat: { pitch: 29, hMin: 17, hMax: 21 }, edge: [640, 400, 320], lock: [640, 407, 72],
-    verbs: { y: 563, x: 352, px: 26 }, light: [[268, 440], [346, 496]], stack: [12, -12] },
+    verbs: { y: 563, x: 352, px: 26 }, light: [[268, 440], [346, 496]], stack: [12, -12], lift: [10, -10] },
   port: { W: 720, H: 1280, axis: 'y',
     head: { px: 62, l1: 315, l2: 385 }, labels: { px: 26, a: ['ON YOUR MACHINE', 90, 472], b: ['WHAT THE SERVER SEES', 90, 767] },
     note: [90, 494, 540, 150], noteText: { title: 'plan.md', titlePx: 30, body: 'Launch on Friday.', bodyPx: 38, bodyWeight: 400, lineH: 46, padX: 26, padY: 20, gap: 8 },
     block: [90, 789, 540, 200], stat: { pitch: 27, hMin: 15, hMax: 19 }, edge: [360, 694, 640], lock: [360, 694, 96],
-    verbs: { y: 669, x: 90, px: 26 }, light: [[36, 610], [82, 586]], stack: [12, -12] },
+    verbs: { y: 472, x: 630, px: 26, right: true }, light: [[36, 610], [82, 586]], stack: [12, -12], lift: [10, 10] },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -62,7 +62,7 @@ export async function create({ canvas, THREE, reduced }) {
     const tick = (px) => K.quad(K.tex(px * 1.2, px * 1.2, (g, w, h) => { g.strokeStyle = C.amber; g.lineWidth = px * 0.14; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(w * 0.16, h * 0.52); g.lineTo(w * 0.4, h * 0.76); g.lineTo(w * 0.86, h * 0.24); g.stroke(); }), 9);
     o.tc = tick(L.verbs.px); o.tp = tick(L.verbs.px);
     // where the copy travels, and when its middle crosses the edge (the moment the lock acts)
-    const from = [L.note[0] + 10, L.note[1] - 10, nw, nh], to = L.block, ax = L.axis === 'x' ? 0 : 1, len = ax ? 3 : 2, e = ax ? L.edge[1] : L.edge[0];
+    const from = [L.note[0] + L.lift[0], L.note[1] + L.lift[1], nw, nh], to = L.block, ax = L.axis === 'x' ? 0 : 1, len = ax ? 3 : 2, e = ax ? L.edge[1] : L.edge[0];
     o.from = from; o.to = to;
     let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2, k = s5(m), c = lerp(from[ax], to[ax], k) + lerp(from[len], to[len], k) / 2; if (c < e) a = m; else b = m; }
     o.cross = lerp(T.travel[0], T.travel[1], (a + b) / 2);
@@ -74,16 +74,15 @@ export async function create({ canvas, THREE, reduced }) {
     K.frame(w, h);
     const t = reduced ? 6.5 : clamp(time, 0, meta.seconds), key = h > w ? 'port' : 'land', L = LAY[key], o = sets[key];
     all(sets.land, key === 'land'); all(sets.port, key === 'port');
-    const sx = w / L.W, sy = h / L.H; // the layouts are drawn at 1280x720 and 720x1280; other sizes stretch
+    // the layouts are drawn at 1280x720 and 720x1280; other sizes stretch to fit
     K.camera.left = 0; K.camera.right = L.W; K.camera.top = 0; K.camera.bottom = -L.H; K.camera.updateProjectionMatrix(); K.bgU.uRes.value.set(w, h);
-    void sx; void sy;
 
     // headline and labels: still throughout
     K.place(o.h1.m, L.W / 2, L.head.l1, o.h1.w, o.h1.h); K.place(o.h2.m, L.W / 2, L.head.l2, o.h2.w, o.h2.h);
     K.place(o.la.m, L.labels.a[1] - 4 + o.la.w / 2, L.labels.a[2], o.la.w, o.la.h); K.place(o.lb.m, L.labels.b[1] - 4 + o.lb.w / 2, L.labels.b[2], o.lb.w, o.lb.h);
 
     // the edge and the lock; the lock is amber for 0.3 s as the copy's middle passes it, and settles a few px, a click
-    K.place(o.edge.m, 0, 0, 1, 1); o.edge.set(L.edge[0], L.edge[1], L.edge[2], L.axis === 'x' ? 0 : Math.PI / 2);
+    o.edge.set(L.edge[0], L.edge[1], L.edge[2], L.axis === 'x' ? 0 : Math.PI / 2);
     const f0 = o.cross - T.flash / 2, fl = clamp(Math.min((t - f0) / 0.04, (f0 + T.flash - t) / 0.04)), click = 3 * Math.sin(seg(t, f0, f0 + T.flash) * Math.PI);
     o.lock.tint([lerp(0.957, 1.0, fl), lerp(0.945, 0.784, fl), lerp(0.91, 0.341, fl)]);
     K.place(o.lock.m, L.lock[0], L.lock[1] + click, L.lock[2], L.lock[2]);
@@ -110,7 +109,7 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the light (your side acting): comes in, touches the note, nudges at the commit and the push, then rests
     const li = s5(seg(t, ...T.lightIn)), [a0, a1] = L.light, nudge = 4 * Math.exp(-Math.pow((t - T.commit[0]) / 0.15, 2)) + 5 * Math.exp(-Math.pow((t - T.travel[0]) / 0.15, 2));
-    const lx = lerp(a0[0], a1[0], li) + (L.axis === 'x' ? nudge : 0), ly = lerp(a0[1], a1[1], li) + (L.axis === 'y' ? 0 : 0);
+    const lx = lerp(a0[0], a1[0], li) + (L.axis === 'x' ? nudge : 0), ly = lerp(a0[1], a1[1], li);
     o.light.m.visible = t >= T.lightIn[0]; o.light.u.uR.value = 7; o.light.u.uHalo.value = 0.8;
     o.light.u.uI.value = sstep(seg(t, T.lightIn[0], T.lightIn[0] + 0.3)) * (1 + 0.6 * touchP + 0.4 * Math.exp(-Math.pow((t - T.travel[0]) / 0.2, 2)) + (t > 4.6 ? 0.06 * Math.sin((t - 4.6) * 2.4) : 0));
     o.light.at(lx + (L.axis === 'y' ? nudge : 0), ly);
@@ -119,8 +118,9 @@ export async function create({ canvas, THREE, reduced }) {
 
     // the two words, each with an amber tick drawn after it
     const V = L.verbs, cop = sstep(seg(t, T.commit[0], T.commit[0] + 0.25)), pop = sstep(seg(t, ...T.pushWord));
-    let vx = V.x - 4; K.place(o.commit.m, vx + o.commit.w / 2, V.y, o.commit.w, o.commit.h); o.commit.u.uOp.value = cop; vx += o.commit.w;
-    const ts = V.px * 1.2; K.place(o.tc.m, vx + ts / 2, V.y, ts, ts); o.tc.u.uReveal.value = seg(t, T.commit[0] + 0.2, T.commit[0] + 0.5); vx += ts + V.px * 0.9;
+    const ts = V.px * 1.2, rowW = o.commit.w + ts + V.px * 0.9 + o.push.w + ts;
+    let vx = (V.right ? V.x - rowW : V.x) - 4; K.place(o.commit.m, vx + o.commit.w / 2, V.y, o.commit.w, o.commit.h); o.commit.u.uOp.value = cop; vx += o.commit.w;
+    K.place(o.tc.m, vx + ts / 2, V.y, ts, ts); o.tc.u.uReveal.value = seg(t, T.commit[0] + 0.2, T.commit[0] + 0.5); vx += ts + V.px * 0.9;
     K.place(o.push.m, vx + o.push.w / 2, V.y, o.push.w, o.push.h); o.push.u.uOp.value = pop; vx += o.push.w;
     K.place(o.tp.m, vx + ts / 2, V.y, ts, ts); o.tp.u.uReveal.value = seg(t, T.travel[1] - 0.1, T.travel[1] + 0.2);
     K.draw();
