@@ -4,6 +4,258 @@
  "repository": "https://github.com/SovereignWebsite/Site__Agent__Studio/commits/dev/site/productions",
  "changes": [
   {
+   "commit": "e967a3f",
+   "date_utc": "2026-12-05 16:12",
+   "what": "build.py: manifests list files a scene imports, for player 5 and opt-in; older digests unchanged",
+   "detail": "Found by c.productions-notai: a manifest did not list lab/snowbird-page/scene.js,\nnotai-making/data.js or notai-style/tokens.js, so editing them would not move the digest.\nPlayers 1 to 4 keep their digests (no recorded version moves); the build prints one note."
+  },
+  {
+   "commit": "f234425",
+   "date_utc": "2026-12-05 16:12",
+   "what": "not-an-ai-video replicate.md: the import gap fixed for new versions (manifest_imports); v0.5's three helper files frozen by hand",
+   "detail": ""
+  },
+  {
+   "commit": "fb889a0",
+   "date_utc": "2026-12-05 16:12",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "c129528",
+   "date_utc": "2026-12-05 16:12",
+   "what": "data-centres/delivery: Factory packages prepared for both films (result, prompts, models, flow, replicate, checks; F-numbers, sign-off.json and the vault to do); the package brief kept as sent",
+   "detail": ""
+  },
+  {
+   "commit": "45210c3",
+   "date_utc": "2026-12-05 16:11",
+   "what": "sgit: prompts as sent to c.productions and c.sgit",
+   "detail": ""
+  },
+  {
+   "commit": "bb082de",
+   "date_utc": "2026-12-05 16:10",
+   "what": "sgit: film 1 build paused until Dinis clears the treatment; c.sgit's fixes",
+   "detail": "The branches row corrected (Git's local branches are private until pushed\ntoo); the scene-smiths stop after their current round."
+  },
+  {
+   "commit": "e3f94d7",
+   "date_utc": "2026-12-05 16:09",
+   "what": "sgit: film 1 replicate.md started; prompts as sent to c.sgit and c.productions",
+   "detail": ""
+  },
+  {
+   "commit": "0a72809",
+   "date_utc": "2026-12-05 16:09",
+   "what": "sgit: film 1 prompts kept as sent; treatment v2.4; scene-smith briefs",
+   "detail": "Under the Factory shape: prompts/ holds every message sent since 29 Nov,\nrecovered word for word, and the five scene-smith briefs for v0.1.\nTreatment v2.4: beat 1's picture opens from the cover that passed."
+  },
+  {
+   "commit": "48a857f",
+   "date_utc": "2026-12-05 16:07",
+   "what": "not-an-ai-video now.md: where the recordings are (instagram.c's release films-2026-11); the vault and the F-number on hold with c.productions",
+   "detail": ""
+  },
+  {
+   "commit": "1f1e952",
+   "date_utc": "2026-12-05 16:07",
+   "what": "not-an-ai-video: to the settled Factory shape: prompts/ folder, replicate.md with every source pinned by commit and hash (and the manifest's import gap named), the package checklist in now.md",
+   "detail": ""
+  },
+  {
+   "commit": "6bb68da",
+   "date_utc": "2026-12-05 16:06",
+   "what": "locked-in-code: record where the Factory number stands",
+   "detail": ""
+  },
+  {
+   "commit": "af7dc4b",
+   "date_utc": "2026-12-05 16:06",
+   "what": "locked-in-code: flow.md and a draft replicate.md, per the Factory-service shape",
+   "detail": ""
+  },
+  {
+   "commit": "5e784eb",
+   "date_utc": "2026-12-05 16:05",
+   "what": "not-an-ai-video: prompts.md (every brief given to the cell's sub-agents) and make-again.md (how to play, record and remake it); now.md updated against the Factory shape",
+   "detail": ""
+  },
+  {
+   "commit": "a52bc03",
+   "date_utc": "2026-12-05 16:05",
+   "what": "guides: every film as a Factory service (request F-NNNN, delivery repo layout, replicate.md, vault, sign-off)",
+   "detail": ""
+  },
+  {
+   "commit": "a3538a0",
+   "date_utc": "2026-12-05 16:04",
+   "what": "locked-in-code: prompts saved as files (start prompt, three scene-smith drafts)",
+   "detail": ""
+  },
+  {
+   "commit": "f990a5c",
+   "date_utc": "2026-12-05 16:03",
+   "what": "sgit: now.md, film 1 checked against the Factory shape",
+   "detail": ""
+  },
+  {
+   "commit": "2667898",
+   "date_utc": "2026-12-05 16:03",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "91978a8",
+   "date_utc": "2026-12-05 16:03",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "89516ae",
+   "date_utc": "2026-12-05 16:03",
+   "what": "locked-in-code: now.md, with the film checked against the Factory shape",
+   "detail": ""
+  },
+  {
+   "commit": "dcda7b4",
+   "date_utc": "2026-12-05 16:03",
+   "what": "not-an-ai-video now.md: the film checked against the Factory shape (gaps: result in a vault, prompts filed, a make-again recipe, the vault itself)",
+   "detail": ""
+  },
+  {
+   "commit": "656c378",
+   "date_utc": "2026-12-05 16:03",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "7315f8d",
+   "date_utc": "2026-12-05 16:03",
+   "what": "data-centres/now.md: the cell checked against the Factory shape (request, end, vault parts, gaps for the next film)",
+   "detail": ""
+  },
+  {
+   "commit": "e6083b0",
+   "date_utc": "2026-12-05 16:03",
+   "what": "publish: notes, the flow against the Factory shape",
+   "detail": ""
+  },
+  {
+   "commit": "48ce2cc",
+   "date_utc": "2026-12-05 16:03",
+   "what": "crm-for-cells: now note checked against the Factory service shape, gaps listed",
+   "detail": ""
+  },
+  {
+   "commit": "f1ba625",
+   "date_utc": "2026-12-05 16:01",
+   "what": "c.productions: now.md, cl-8's video work moving to account C; c.maestro renamed cl-3.maestro",
+   "detail": ""
+  },
+  {
+   "commit": "61d7656",
+   "date_utc": "2026-12-05 12:37",
+   "what": "c.productions: now.md, c.maestro gen 5",
+   "detail": ""
+  },
+  {
+   "commit": "66e1377",
+   "date_utc": "2026-12-05 02:03",
+   "what": "How this was made: the debrief (strategy, business, team, workflow, costs, variations); gen 3 key",
+   "detail": ""
+  },
+  {
+   "commit": "79f25d7",
+   "date_utc": "2026-12-05 01:38",
+   "what": "How this was made: films moved to the production's own media vault (kvsznbkh), media.json with its read key",
+   "detail": ""
+  },
+  {
+   "commit": "ab9cfc3",
+   "date_utc": "2026-12-05 01:34",
+   "what": "How this was made v1.0: both films, landscape and portrait, CC BY 4.0",
+   "detail": ""
+  },
+  {
+   "commit": "e3808f0",
+   "date_utc": "2026-12-05 01:29",
+   "what": "Recipe: address, licence and version on every frame; source updated",
+   "detail": ""
+  },
+  {
+   "commit": "48f66b0",
+   "date_utc": "2026-12-05 01:21",
+   "what": "How this was made: the recipe for the agency explainer video, with its source",
+   "detail": ""
+  },
+  {
+   "commit": "7163d02",
+   "date_utc": "2026-12-04 18:03",
+   "what": "The partner pitch playbook: roles, steps, briefs, costs and lessons, with no company named",
+   "detail": ""
+  },
+  {
+   "commit": "9d38b3b",
+   "date_utc": "2026-12-04 16:36",
+   "what": "c.productions: now.md, c.maestro gen 4",
+   "detail": ""
+  },
+  {
+   "commit": "8d19181",
+   "date_utc": "2026-12-04 13:43",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "699f4b2",
+   "date_utc": "2026-12-04 13:43",
+   "what": "Merge remote-tracking branch 'origin/dev' into dev",
+   "detail": ""
+  },
+  {
+   "commit": "114db4e",
+   "date_utc": "2026-12-04 13:43",
+   "what": "audience-panel: now.md records real-time mode from 4 Dec; the panel holds no wake",
+   "detail": ""
+  },
+  {
+   "commit": "dcb8113",
+   "date_utc": "2026-12-04 13:43",
+   "what": "data-centres restart note: working rules of 3 to 4 Dec (batched pushes, real-time mode)",
+   "detail": ""
+  },
+  {
+   "commit": "20d3dfa",
+   "date_utc": "2026-12-04 13:42",
+   "what": "sgit: chronicle records account C's real-time mode",
+   "detail": ""
+  },
+  {
+   "commit": "bae8a07",
+   "date_utc": "2026-12-04 13:42",
+   "what": "creative-director: now.md, real-time mode",
+   "detail": ""
+  },
+  {
+   "commit": "28e153e",
+   "date_utc": "2026-12-04 02:36",
+   "what": "studio.b session 2: six dead promptugal.news sources kept as plain text, no longer linked, so the Studio deploys again",
+   "detail": "promptugal.news dropped its /articles/*.html pages after 3 Dec 18:26 UTC (stories now live at /stories/sNN/;\nnone of these six among them, and the Internet Archive holds no copy), so the link check stopped every Pages\ndeploy (e4d743c failed). On conductor.b's route (b), 4 Dec 02:33 UTC: in 12 HTML pages of data-centres and\nnewsreel, 68 links become plain text that keeps the article title and its address, marked \"no longer online\n(4 Dec 2026)\". The films themselves (scene.js, scenes.json, manifests) are unchanged. If account F restores or\nredirects the old addresses, the links go back. now.md records this and my status title."
+  },
+  {
+   "commit": "4e4791b",
+   "date_utc": "2026-12-03 18:26",
+   "what": "plans: the five PrompTugal Shorts in English, with Portuguese-accented voices (Dinis, 3 Dec)",
+   "detail": ""
+  },
+  {
+   "commit": "41527dc",
+   "date_utc": "2026-12-03 15:04",
+   "what": "Higgsfield showreel v0.6: design.c's, creative-director's and the critic's notes applied; fresh review frames; ready for Dinis",
+   "detail": "Retest bars true to scale (2 is 1/40 of 80), infographics and SR-03 as one picture, two not-run tests under one line, labels at full strength, end card wording."
+  },
+  {
    "commit": "a5da529",
    "date_utc": "2026-12-03 15:01",
    "what": "Higgsfield v0.6: open starts on the plate's glowing horizon; the two not-run cards together under one '2 not run' (critic)",
@@ -109,258 +361,6 @@
    "commit": "9c3fea2",
    "date_utc": "2026-12-03 14:42",
    "what": "Higgsfield showreel: v0.5 reviews filed; hf7-cover, one picture with the question biggest",
-   "detail": ""
-  },
-  {
-   "commit": "aebaaa0",
-   "date_utc": "2026-12-03 14:42",
-   "what": "published, pipeline: ledger refreshed (38670d7: to_record empty); cards synced; check.sh green again",
-   "detail": "c.newsreel's repoint of the old PrompTugal source in newsreel v0.1 to v0.5 (7d416d2) cleared the last failing external link: the full check.sh, accessibility included, passes."
-  },
-  {
-   "commit": "2e29cbb",
-   "date_utc": "2026-12-03 14:38",
-   "what": "Higgsfield showreel v0.5: shorter end label (it was clipped at both edges)",
-   "detail": ""
-  },
-  {
-   "commit": "f233785",
-   "date_utc": "2026-12-03 14:37",
-   "what": "creative-director: higgsfield v0.5 review",
-   "detail": ""
-  },
-  {
-   "commit": "5207f9d",
-   "date_utc": "2026-12-03 14:37",
-   "what": "productions: rebuild shared pages",
-   "detail": ""
-  },
-  {
-   "commit": "f58b206",
-   "date_utc": "2026-12-03 14:37",
-   "what": "carousels: /productions/carousels/ and the data-centres carousel drawn in the browser from carousel.json, with a PDF built in the browser",
-   "detail": "At Dinis Cruz's word of 3 Dec (relayed by c.productions). carousels/data-centres/carousel.json holds the nine v0.4 slides as data (words and picture shapes, ported from the make script so the look is the same); assets/carousel.js draws each slide as one svg from a whitelist of tags and attributes (no innerHTML) in a swipeable row or a grid, and builds the PDF in the browser (each slide rasterised to a canvas, a small dependency-free PDF writer, one JPEG per page, no library, no network). _build/carousels.py builds the pages with every slide also as plain text. Tested in Chromium: 9 slides, a valid 9-page 1080x1350 PDF (pdfinfo), accessibility 0 errors, html-validate clean. No PDF or image is committed; v0.3 and v0.4 stay as history.\n\nAlso: higgsfield-showreel v0.5 manifest rebuilt (its hf6-cover scene was edited after the manifest was built; digest now 8f259e69); player4.js frozen (decisions.md). Note: tools/check.sh stops at one failing external link, the old PrompTugal source in newsreel v0.1 to v0.5 scenes.json (handed to c.newsreel); this commit adds no external link."
-  },
-  {
-   "commit": "2f25385",
-   "date_utc": "2026-12-03 14:36",
-   "what": "Higgsfield showreel v0.5: 42 review frames from the player",
-   "detail": ""
-  },
-  {
-   "commit": "d6ccbe8",
-   "date_utc": "2026-12-03 14:35",
-   "what": "Higgsfield showreel v0.5: hf6-plate-icons-lantern; every scene full frame",
-   "detail": "The plate, icons and lantern rebuilt full frame and timed to the voice.\nA 1280x720 plate copy at WebP quality 100 (85 KB) replaces the 13 KB one\nin the full-frame scenes, which pushed in far enough to band. margins.js:\n0 of 14 scenes flagged; build.py gives no voice or length warnings."
-  },
-  {
-   "commit": "5dab431",
-   "date_utc": "2026-12-03 14:29",
-   "what": "Higgsfield showreel v0.5: blocks wired to the full-frame scenes",
-   "detail": "Each block's span matches its voice line within 0.35 s. Plate, icons\nand lantern still on their earlier scenes until their full-frame\nrebuild lands."
-  },
-  {
-   "commit": "8397c3c",
-   "date_utc": "2026-12-03 14:28",
-   "what": "Higgsfield showreel v0.5: hf6-wall retimed to the story editor's lines",
-   "detail": "Open 13.15 s, wall 4.5 s, close 12.25 s; each number and verdict lands\non its word in the re-voiced lines."
-  },
-  {
-   "commit": "7d416d2",
-   "date_utc": "2026-12-03 14:26",
-   "what": "Newsreel v0.1 to v0.5: repoint the decisions.json source to the renamed PrompTugal__News__Website__WebSumit-Edition",
-   "detail": "The old address answers 404 and turned the check gate red. These five versions are unrecorded and unsigned;\nv1.0 and v1.1 (recorded) and v1.2 are untouched."
-  },
-  {
-   "commit": "63a5572",
-   "date_utc": "2026-12-03 14:27",
-   "what": "Higgsfield showreel v0.5: the story editor's wording, re-voiced",
-   "detail": "journalist@newsroom (story editor), 3 Dec: \"The studio's first\nexperiment with Higgsfield\" (account B worked with Higgsfield on 28 Nov),\nthe question \"What can AI add to films drawn in code, and at what cost?\",\nand \"Eleven of the eighteen results were usable\". Cover, open and close\nre-voiced at speed 1.0."
-  },
-  {
-   "commit": "4724832",
-   "date_utc": "2026-12-03 14:27",
-   "what": "Higgsfield showreel v0.5: lab scenes hf6-look-retest and hf6-words-clips",
-   "detail": "Full frame, timed to the natural-speed voice. The retest plays SR-17 and\nthe still moved by code in step (the code's breath measured against the\nclip's), with the 80 cut into forty 2s. The words span shows both\ninfographics full frame with loupes; the clips span plays each clip full\nframe, then the cost chart at full width. Built by scene-smith\nsub-agents, frames checked."
-  },
-  {
-   "commit": "da55faa",
-   "date_utc": "2026-12-03 14:25",
-   "what": "Higgsfield showreel v0.5: lab scene hf6-wall, full frame",
-   "detail": "Open: the question over the still and the failed clip, each half the\nframe, \"2\" landing on \"two credits\" and \"14 to 80\" on its words; the\nwall of twenty edge to edge; the verdict over it, on its words. Built by\na scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "7195900",
-   "date_utc": "2026-12-03 14:24",
-   "what": "Higgsfield showreel v0.5: lab scene hf6-story-posters, full frame",
-   "detail": "Each storyboard frame and poster fills the canvas, then the grid and the\nthree-way split run edge to edge; timed to the natural-speed voice (\"five\nof six worked\" lands with the grid). SR-03 shown at Dinis Cruz's word of\n29 Nov. Built by a scene-smith sub-agent, frames checked."
-  },
-  {
-   "commit": "c04896e",
-   "date_utc": "2026-12-03 14:24",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "af991f1",
-   "date_utc": "2026-12-03 14:24",
-   "what": "Merge remote-tracking branch 'origin/dev' into dev",
-   "detail": ""
-  },
-  {
-   "commit": "3d8aec5",
-   "date_utc": "2026-12-03 14:24",
-   "what": "not-an-ai-video now.md: the voice rule (speed 1.0, scenes timed to their lines) for any next version",
-   "detail": ""
-  },
-  {
-   "commit": "5e1fda0",
-   "date_utc": "2026-12-03 14:24",
-   "what": "data-centres restart note: the voice rule of 3 Dec (speed 1.0, scenes timed to the voice)",
-   "detail": ""
-  },
-  {
-   "commit": "aad03e1",
-   "date_utc": "2026-12-03 14:24",
-   "what": "dev-debriefs: voice at speed 1.0, scenes timed to the voice, for the next version",
-   "detail": ""
-  },
-  {
-   "commit": "92919bc",
-   "date_utc": "2026-12-03 14:23",
-   "what": "build: voice warnings for player 4 and up (speed 1.0, a scene as long as its voice line)",
-   "detail": "Dinis Cruz, 3 Dec 2026 (rule in agent/learnings.md, relayed by c.productions). Warnings only, for versions with player >= 4: voice.speed other than 1.0 (or unset), a scene more than 1.5 s longer than its voice file plus lead and tail (read with ffprobe), and a scene shorter than its voice. voice.py's default is untouched. Tested on a deliberately broken copy of higgsfield-showreel v0.5 (reverted): three warnings; the real versions print none. Note: tools/check.sh may be red on origin/dev for the five old newsreel PrompTugal links (handed to c.newsreel); this commit adds no link."
-  },
-  {
-   "commit": "6664b96",
-   "date_utc": "2026-12-03 14:23",
-   "what": "Higgsfield showreel: hf6-cover text inside the 4:5 grid crop, shorter question",
-   "detail": "creative-director's two notes: the date, the experiment and the question\nnow start below 15% of the height; the question is \"What can AI add to\nour films, and at what cost?\" (final words with the story editor)."
-  },
-  {
-   "commit": "44aa7fd",
-   "date_utc": "2026-12-03 14:22",
-   "what": "creative-director: higgsfield v0.5 cover, two fixes",
-   "detail": ""
-  },
-  {
-   "commit": "6581e0b",
-   "date_utc": "2026-12-03 14:22",
-   "what": "productions: rebuild shared pages",
-   "detail": ""
-  },
-  {
-   "commit": "5844a8a",
-   "date_utc": "2026-12-03 14:21",
-   "what": "pipeline: How we publish is done (nothing more to record)",
-   "detail": "Dinis Cruz, 3 Dec 2026, relayed by c.productions. Note: tools/check.sh is red on origin/dev before and after this commit (PrompTugal/PrompTugal__News__Website links, 403/404 to the public; the repository was renamed); this commit adds no link."
-  },
-  {
-   "commit": "ec7e1ac",
-   "date_utc": "2026-12-03 14:21",
-   "what": "Repoint PrompTugal website sources to the renamed repository (PrompTugal__News__Website__WebSumit-Edition)",
-   "detail": "The old name now belongs to a new v2 repository, so GitHub's rename redirect no longer applies. Same paths and commits under the new name (c.maestro, 3 Dec). Frozen versions (newsreel v0.1 to v0.5, lab) are left unchanged."
-  },
-  {
-   "commit": "3bca809",
-   "date_utc": "2026-12-03 14:21",
-   "what": "Higgsfield showreel v0.5: natural-speed voice, the question first, cover",
-   "detail": "Dinis Cruz's notes on v0.4 (3 Dec 2026, relayed by c.productions): the\nvoice sounded sped up and out of step, and the film never said what it\nwas showing. Voice at speed 1.0 (130.6 s); the cover says \"29 November\n2026, our first experiment with Higgsfield\" and the question, with the\nverdict across the seam; the opening line asks the question. Scenes are\nbeing rebuilt to the new line lengths, key moments on their words."
-  },
-  {
-   "commit": "9dd49f3",
-   "date_utc": "2026-12-03 14:20",
-   "what": "dev-debriefs: player 4 and full-canvas picture for the next version",
-   "detail": ""
-  },
-  {
-   "commit": "25c68ba",
-   "date_utc": "2026-12-03 14:19",
-   "what": "not-an-ai-video now.md: next version on player 4, no safe_area scale (studio-manager)",
-   "detail": ""
-  },
-  {
-   "commit": "d5d7c82",
-   "date_utc": "2026-12-03 14:19",
-   "what": "data-centres restart note: player 4 and the margins check for next versions",
-   "detail": ""
-  },
-  {
-   "commit": "5c75f5a",
-   "date_utc": "2026-12-03 14:19",
-   "what": "creative-director: ABP treatment cover note after the 3 Dec rules",
-   "detail": ""
-  },
-  {
-   "commit": "e58cc9a",
-   "date_utc": "2026-12-03 14:19",
-   "what": "player4: the picture fills the canvas, safe_area.scale ignored (said so, and the build notes it); _build/margins.js, an opt-in empty-margin check",
-   "detail": "At Dinis Cruz's word of 3 Dec (relayed by c.productions): no 'video inside a video'. players 2 to 4 already draw the picture full bleed and never read safe_area.scale; the Higgsfield showreel v0.4 is on player 1 (scale 0.82), so its next version should use player 4. margins.js renders each component scene alone in the lab and reports the empty margin on each side (limit 10%, warns, --strict exits 1): it flags 13 of the showreel v0.4's 14 scenes (about 19 to 29% empty at the bottom), none of data-centres film 2 v0.6, and only the end card of not-an-ai-video v0.5. Note: tools/check.sh is red on origin/dev before and after this commit (external links to github.com/PrompTugal/PrompTugal__News__Website answer 403/404 to the public); this commit adds no link."
-  },
-  {
-   "commit": "e0dc68f",
-   "date_utc": "2026-12-03 14:18",
-   "what": "not-an-ai-video now.md: Dinis's full-frame and context-first rules (3 Dec) noted for any next version",
-   "detail": ""
-  },
-  {
-   "commit": "647b535",
-   "date_utc": "2026-12-03 14:18",
-   "what": "data-centres restart note: Dinis's two rules of 3 Dec (full frame; context first) for next versions",
-   "detail": ""
-  },
-  {
-   "commit": "0ccab87",
-   "date_utc": "2026-12-03 14:18",
-   "what": "creative-director: now.md, routes and the 3 Dec rules",
-   "detail": ""
-  },
-  {
-   "commit": "dc7871b",
-   "date_utc": "2026-12-03 14:17",
-   "what": "Higgsfield showreel v0.5 start: full frame, player 4, hf6-cover",
-   "detail": "Dinis Cruz, 3 Dec 2026, relayed by c.productions: \"almost a video inside a\nvideo, and that's wrong\". v0.5 runs on player 4 (full bleed) without the\nold picture scale. hf6-cover: the verdict over the usable still and the\nfailed clip, each filling half the frame, labels and costs on the\npictures. Four more full-frame scenes are being built."
-  },
-  {
-   "commit": "60abc8e",
-   "date_utc": "2026-12-03 14:17",
-   "what": "creative-director: 'say what we are watching, first' in the brand note and the audit",
-   "detail": ""
-  },
-  {
-   "commit": "429dd7d",
-   "date_utc": "2026-12-03 14:17",
-   "what": "how-to-brief-a-film: cover checks 7 and 8 (full frame; what it is, first) and voice timing (Dinis, 3 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "696dcae",
-   "date_utc": "2026-12-03 14:16",
-   "what": "creative-director: full-frame rule in the brand note; audit of live and in-review films",
-   "detail": ""
-  },
-  {
-   "commit": "4c41062",
-   "date_utc": "2026-12-03 14:15",
-   "what": "learnings: natural voice speed (1.0) and scenes timed to the voice (Dinis, 3 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "54ec998",
-   "date_utc": "2026-12-03 14:14",
-   "what": "learnings: every film opens with what it is, its date and the question it answers (Dinis, 3 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "bba04f8",
-   "date_utc": "2026-12-03 14:13",
-   "what": "learnings: full frame always; safe area for words only, never a smaller picture (Dinis, 3 Dec)",
-   "detail": ""
-  },
-  {
-   "commit": "a1e1ba2",
-   "date_utc": "2026-12-02 18:41",
-   "what": "data-centres restart note: LinkedIn posts live; all channels done",
    "detail": ""
   }
  ]
