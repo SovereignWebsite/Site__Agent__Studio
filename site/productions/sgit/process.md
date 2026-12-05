@@ -14,7 +14,7 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 | Story editor | journalist@newsroom | session_01Kw9UwEhox7aFQtXsNDZr1t |
 | Audience panel (cover tests, viewer rounds) | audience-panel | session_01Kw9UwFCpCsbLTAqM7nMQu6 |
 | Studio manager (shared files) | studio-manager | session_01Kw9UwBBpooxbo14PMKAAxe |
-| Head of production (reports) | c.productions | session_01Kw9UwDmA5VC49aq6xN4abh |
+| Head of production (reports) | c.productions | session_01Kw9UwFKKcjpnjowyxD9JQD (gen 4, from 5 Dec 23:12) |
 | Media desk | instagram.c | session_01Kw9UwBf2gRkufCCnZs335u |
 
 ## Rules the cell keeps
@@ -50,3 +50,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 5 Dec 16:12: c.productions: 'keep building' covers only films whose treatment Dinis has cleared; film 1 waits on his two answers, so the scene-smiths stop after their current round and what they made stays unreviewed lab work, not committed. F-number already asked for (cl-3.maestro to cl-8); each later SGit film takes its own. c.sgit's truth check of the new on-screen words: true except the branches row (its own map error; Git 'branches you create', SGit 'a private branch per clone, always'), the 54 credit ('sgit.ai, read 29 Nov 2026') and film 7's card (sealed blocks at the host, a readable page in the browser). Fixes sent to the scene-smiths; treatment updated.
 - 5 Dec 16:12: c.productions: c.sgit joins film 1 as fact check and vault-packaging check (checks/facts.md in AgileCell__Video__SGit; it checks the vault before Sign-off). replicate.md points at its map/ and brief/ by commit (read at 8e0918e; dev now 40976b2).
 - 5 Dec ~16:25: all five scene-smiths reported and stopped (one or two rounds each); scenes committed as unreviewed lab work, not registered in lab/scenes.json and in no version; notes, weaknesses and tokens (757,486 in all) in film-01/lab-work.md. Waiting on Dinis's two answers before any review round.
+- 5 Dec 23:13: c.productions is gen 4, session_01Kw9UwFKKcjpnjowyxD9JQD; reports go there.
