@@ -52,6 +52,11 @@ html body.portrait.lay-d #box{transform:translate(60px,780px) scale(.75)}
 html body.portrait.lay-d #box{width:1080px;height:1000px;transform:translate(0,700px)}
 html body.portrait.lay-d #art,html body.portrait.lay-d #vids{width:1080px;height:1000px}
 html body.portrait.lay-d #vids figcaption{font-size:30px;padding:10px}
+#foot{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px/1 'Inter',system-ui,sans-serif;color:#1d2b24;opacity:.82;z-index:3}
+#foot .cc{display:flex;align-items:center;gap:8px}
+#foot .addr{color:#1f5d44;font-weight:700}
+body.portrait #foot{bottom:auto;top:70px;padding:0 60px;font-size:24px}
+body.portrait #foot .cc svg{width:110px;height:39px}
 /* layout experiments: ?layout=a|b|c|d */
 body.lay-a #kicker,body.lay-a #dots,body.lay-b #kicker,body.lay-b #dots,body.lay-c #kicker,body.lay-c #dots,body.lay-d #kicker,body.lay-d #dots{display:none}
 body.lay-a #cap{top:0;bottom:auto;height:195px;padding:22px 70px 0}
@@ -83,6 +88,7 @@ body.portrait.lay-c #box,body.portrait.lay-d #box{transform:translate(0,760px) s
 <div id="box"><svg id="art" viewBox="0 0 1280 520" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Animated diagram for the current step"></svg>
 <div id="vids"></div></div>
 <div id="cap" aria-live="polite"><p class="h" id="ch"></p><p class="s" id="cs"></p></div>
+<div id="foot"><span class="addr">sovereignwebsite.ai</span><span class="cc" aria-label="Creative Commons Attribution"><svg viewBox="0 0 88 31" width="88" height="31" aria-hidden="true"><rect x="1" y="1" width="86" height="29" rx="4" fill="#1d2b24" stroke="#fffaf0" stroke-width="2"/><circle cx="16" cy="15.5" r="11" fill="#fffaf0"/><text x="16" y="20.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800" fill="#1d2b24">cc</text><circle cx="40" cy="15.5" r="10" fill="none" stroke="#fffaf0" stroke-width="2"/><circle cx="40" cy="10" r="2.4" fill="#fffaf0"/><rect x="37.2" y="13.5" width="5.6" height="8" rx="1.5" fill="#fffaf0"/><text x="69" y="21" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="#fffaf0">BY</text></svg>CC BY 4.0</span><span class="ver"></span></div>
 <div id="bar"></div>
 </div></div>
 <script>
@@ -111,6 +117,7 @@ const SCENES=[
 {k:"Your turn",h:"This is where your creative team comes in",s:"You bring the eye, the client's photographs and their story. Try it: once you experience it, you will see.",dur:8,pal:PB},
 {k:"Talk to us",h:"Want to try this with your agency?",s:"Talk to Dinis Cruz at sovereignwebsite.ai. Sovereign Website, powered by RiskMandate.",dur:8,pal:PA}
 ];
+const RELEASE="v1.0 · 5 Dec 2026 · source 48f66b0";
 let T0=0;SCENES.forEach(s=>{s.t0=T0;T0+=s.dur});const TOTAL=T0;
 const G="#1f5d44",O="#d9692c",INK="#1d2b24",SAND="#e8dcc2",PAPER="#fffaf0",BR="#8a7a55";
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -305,7 +312,7 @@ const mix=(x,y,f)=>x.map((v,i)=>v+(y[i]-v)*f);
 function bg(t,i,lt){if(!gl)return;const s=SCENES[i],p=SCENES[Math.max(0,i-1)];const f=ez(lt/1.2);
  gl.uniform2f(U.r,SW,SH);gl.uniform1f(U.t,t);gl.uniform3fv(U.a,mix(p.pal[0],s.pal[0],f));gl.uniform3fv(U.b,mix(p.pal[1],s.pal[1],f));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
 
-if(PV)document.getElementById("art").setAttribute("viewBox","0 0 1080 1000");const art=document.getElementById("art"),ch=document.getElementById("ch"),cs=document.getElementById("cs"),kick=document.getElementById("kicker"),bar=document.getElementById("bar"),dots=document.getElementById("dots");
+if(PV)document.getElementById("art").setAttribute("viewBox","0 0 1080 1000");document.querySelector("#foot .ver").textContent=RELEASE;const art=document.getElementById("art"),ch=document.getElementById("ch"),cs=document.getElementById("cs"),kick=document.getElementById("kicker"),bar=document.getElementById("bar"),dots=document.getElementById("dots");
 dots.innerHTML=SCENES.map(()=>"<i></i>").join("");
 let last=-1;const Q=new URLSearchParams(location.search);const RENDER=Q.has("render");
 function seek(e,tt){return new Promise(res=>{if(Math.abs(e.currentTime-tt)<1e-3&&e.readyState>=2)return res();const done=()=>{e.removeEventListener("seeked",done);res()};e.addEventListener("seeked",done);e.currentTime=tt;setTimeout(res,3000)})}
