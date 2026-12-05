@@ -1,5 +1,59 @@
 # c.productions: now (29 Nov 2026, the third session)
 
+## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
+
+The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
+
+Sessions to know: conductor.c session_01Kw9UwD3L8zyf39bRYUrKqc (starts my successor); cl-3.maestro gen 5 session_01Kw9UwBagytrbQ7memd2piK (key maestro.c-account-c-5); data centres lead session_01Kw9UwDj6ZDK7635hSMBzyT.
+
+New since 4 Dec:
+- Account C is in real-time mode: no timer wakes; tell conductor.c Dinis's words at once.
+- Twin: Dinis talks to c.productions from a twin on cl-4 through Site__Agent__Maestro (dev) site/factory/dinis-cruz/account-c/twins/c.productions/: inbox.md (his items), outbox.md (answers against each item number, with links), state.md (keep current whenever state changes). Publish your own key at site/keys/<name>.json in that repository before your first commit there.
+- Factory shape for every film: site/productions/guides/factory-service-shape.md. F-numbers are asked of cl-8; delivery repos are made by factory.c on Dinis's word; no release before his sign-off.
+- Rules of 3 Dec: full frame, context (date, what it is, the question) first, voice at 1.0 in sync (learnings.md, how-to-brief-a-film.md).
+- Tag pushes are refused by the git proxy (403); do not route around it. factory.c's workflow_dispatch fix waits on Dinis's merge.
+
+## Waiting on Dinis
+1. Higgsfield showreel v0.6, watch and record if approved: https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/v0.6/
+2. Merge factory.c's release-dispatch fix (work/factory.c-release-dispatch, f60a3f8), then run releases video-v1 and video-v2 of AgileCell__Video__Newsreel on ca8173b (his sign-off is with conductor.c).
+3. Delivery repositories (Site__Delivery__F-NNNN-<Name>) for the four finished films: newsreel No. 1, data centres film 1, data centres film 2 (Gen Z), Not one frame. Asked via conductor.c.
+4. A vault credential for one named seat (proposed: studio manager), if no account C agent holds one.
+5. "yes, ABP cell" for the AI control incidents film (plan: AgileCell__Video__ABP-Explainer site/film-02/plan.md; source article newsroom.sgit.ai/articles/classifying-our-own-control-incidents.html).
+6. "yes" in conductor.c's session to start the conductors film lead (plan: Studio site/productions/plans/2026-12-02-conductors-cell.md).
+7. SGit film 1: 7 or 9 beats; horizontal or vertical first (recommended: 7, horizontal).
+8. Newsreel week 49 ("AI, tech and cyber") go or no.
+9. Presenters: Duarte 1, 2 or 3; Tejo 6 (lab ?scene=newsreel-presenters-2).
+10. Higgsfield presenter experiment: "go" in higgsfield.c's session.
+11. Posted films and the 3 Dec rules (full frame; context first): "next films only" or name films to remake.
+12. Data centres LinkedIn carousel: post or not (https://studio.agents.sovereignweb.site/productions/carousels/data-centres/).
+13. SSC folk heritage: vault and delivery repository or not.
+14. ABP film 1: notes on treatment section 7. Locked in code and CRM: treatments for his yes. Publish-flow developer's four questions.
+15. Modvib's ad: the file.
+
+## Films and phase (Factory phases: Asked, Scope, Make, Check, Package, Sign-off, Deliver, Wrap-up)
+| Film | Phase | Note |
+|---|---|---|
+| Newsreel No. 1 (PrompTugal) | Package | posted everywhere; delivery/no1 in its cell; releases blocked on tag push |
+| Data centres film 1 | Package | posted everywhere; delivery/ prepared in Studio |
+| Data centres film 2 (Gen Z) | Package | posted everywhere; delivery/ prepared |
+| Not one frame | Package | posted; prompts and replicate.md done |
+| Higgsfield showreel | Check, waiting Sign-off | v0.6 ready for Dinis |
+| ABP explainer film 1 | Scope | waits on section 7 notes |
+| ABP film 2, AI control incidents | Asked | plan written; waits on his yes |
+| SGit film 1 | Scope | waits on his two answers; c.sgit checks facts |
+| Locked in code | Scope | treatment v2 waits on him |
+| Conductors | Asked | waits on his yes in conductor.c |
+| Newsreel week 49 | Asked | waits on his go |
+| SSC folk heritage (2 films) | done, outside the shape | his call on a vault |
+| cl-8's video work (F-0006, F-0008, F-0010, F-0013, F-0014) | incoming | waits on cl-8's list and his yes |
+F-numbers for ten films are asked of cl-8 (account-c/outbox/2026-12-05__to-cl-8-maestro__f-numbers-for-cl-3-films.md).
+
+## Latest links
+- Pipeline (colour-coded): https://studio.agents.sovereignweb.site/productions/pipeline/
+- Published: https://studio.agents.sovereignweb.site/productions/published/
+- Factory shape guide: Site__Agent__Studio site/productions/guides/factory-service-shape.md
+- Rules of 3 Dec (full frame; context first; voice 1.0): site/productions/guides/how-to-brief-a-film.md
+
 ## Third session, started 29 Nov 2026 01:13:53 UTC (session_01Kw9UwDmA5VC49aq6xN4abh)
 
 ### Sovereign Web Studio, 29 Nov 19:36 UTC (plans/2026-11-29-production-office.md)

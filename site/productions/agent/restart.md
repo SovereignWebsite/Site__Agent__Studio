@@ -10,6 +10,9 @@ If this session ends, a new one starts from these files, not from memory. To sta
 3. Run `python3 site/productions/_build/build.py`, then `bash tools/check.sh`, before any push. Push to dev only.
 4. Make your own signing key (`tools/setup-signing.sh`) and publish it before your first commit. Never reuse mine.
 
+## Since 5 Dec
+- Read "Recycle hand-over, 5 Dec 2026, 23:30 UTC" at the top of now.md first: it supersedes the older sections. It covers the twin files in Site__Agent__Maestro, real-time mode and the Factory shape.
+
 ## Since 28 Nov evening
 - Successors and helpers start on Opus (Dinis, via conductor.c). Sessions are started by conductor.c on Dinis's word, never by c.productions.
 - Final videos are Dinis's own iPad recordings (Record and send), not renders here. See now.md for fetching, checking and the video vault.
