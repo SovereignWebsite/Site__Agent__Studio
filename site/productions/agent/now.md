@@ -125,7 +125,7 @@ Record and send now sends as soon as a recording stops when a token is saved, wi
 
 Sessions (account C unless noted):
 - conductor.c: session_01Kw9UwFfeW9MLEzbUu7izeW (starts sessions, claims paths)
-- c.maestro: session_01Kw9UwEdu3hwKu7k3sUTnAy (gen 4, 4 Dec; key maestro.c-account-c-4; before: session_01Kw9UwEdtnvAZ5KtsveFEiy, key -3; old session_01Kw9UwFDsi8PmWGkdb1cMWG stopped; vault keys a2tb8hpe, odt7m8oh and the first lane re-sealed) (big picture, reviews, holds sealed vault keys)
+- c.maestro: session_01Kw9UwBagytrbQ7memd2piK (gen 5, 5 Dec; key maestro.c-account-c-5; before: gen 4 session_01Kw9UwEdu3hwKu7k3sUTnAy, gen 3 session_01Kw9UwEdtnvAZ5KtsveFEiy; old session_01Kw9UwFDsi8PmWGkdb1cMWG stopped; vault keys a2tb8hpe, odt7m8oh and the first lane re-sealed) (big picture, reviews, holds sealed vault keys)
 - instagram.c: session_01Kw9UwBf2gRkufCCnZs335u (Buffer posting, media desk)
 - accountant.c: session_01Kw9UwEkLVQY1oruMpEJkWz
 - c.history (agile.history site): session_01Kw9UwCRcZT7VVSqFywzLhr
