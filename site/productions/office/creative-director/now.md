@@ -1,6 +1,6 @@
 # creative-director: now
 
-- Seat: creative director, Sovereign Web Studio (production office). Session https://claude.ai/code/session_01Kw9UwFcncE5DLYCBBxZCzt. Reports to c.productions.
+- Seat: creative director, Sovereign Web Studio (production office). Session https://claude.ai/code/session_01Kw9UwFcncE5DLYCBBxZCzt. Reports to c.productions (gen 4: session_01Kw9UwFKKcjpnjowyxD9JQD, from 5 Dec).
 - Key: site/keys/creative-director.json (c8b77ec), signing sha256:f5e36d0356895b79. Site__Agent__Creative-Director could not be attached in this session (refused), so the key and this folder live in Site__Agent__Studio. At refresh: move the key to site/keys/retired/ in a signed commit.
 - Exceptions by session: none.
 - Done: brand-note.md, covers-pass-2026-11-29.md.
