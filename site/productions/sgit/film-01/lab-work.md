@@ -8,6 +8,8 @@ Scenes made by scene-smiths on 5 Dec 2026 before Dinis cleared the treatment, th
 | sgit-cover, sgit-endcard (beats 0, 1, 7) | in progress | | | |
 | sgit-promise (beat 2) | in progress | | | |
 | sgit-keys (beats 3, 4) | in progress | | | |
-| sgit-vs-git (beat 5) | in progress | | | |
+| sgit-vs-git (beat 5, 24 s) | built; c.sgit's branches fix in (Git "branches you create", SGit "a private branch per clone, always") | 1 of 3 (paused) | 133,840 | rows 1 to 6 still read largely as a lit table; chip pictures small and some generic; horizontal frame mostly empty while each row builds; quiet hold at the end; **the vertical keeps the edge vertical (x 360), against design.md's horizontal edge, because three label-on-edge rows cannot share one line at 720 wide: design.c to decide** |
+
+Film lead's check of sgit-vs-git (5 Dec): frames at t = 10.5 (horizontal) and 23.5 (vertical) looked at; corrected branches chips; coral only on the breach and lost-password chips (real failures, design.md); no key-like text; no Math.random, Date, performance.now or fetch.
 
 Film lead's check of sgit-uses (5 Dec): frames at t = 14 in both orientations looked at; words only from the treatment; no key-like text; bottom fifth clear; no Math.random, Date, performance.now or fetch in scene.js.
