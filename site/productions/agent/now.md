@@ -125,7 +125,7 @@ Record and send now sends as soon as a recording stops when a token is saved, wi
 
 Sessions (account C unless noted):
 - conductor.c: session_01Kw9UwFfeW9MLEzbUu7izeW (starts sessions, claims paths)
-- c.maestro: session_01Kw9UwBagytrbQ7memd2piK (gen 5, 5 Dec; key maestro.c-account-c-5; before: gen 4 session_01Kw9UwEdu3hwKu7k3sUTnAy, gen 3 session_01Kw9UwEdtnvAZ5KtsveFEiy; old session_01Kw9UwFDsi8PmWGkdb1cMWG stopped; vault keys a2tb8hpe, odt7m8oh and the first lane re-sealed) (big picture, reviews, holds sealed vault keys)
+- c.maestro, renamed cl-3.maestro on 5 Dec: session_01Kw9UwBagytrbQ7memd2piK (gen 5, 5 Dec; key maestro.c-account-c-5; before: gen 4 session_01Kw9UwEdu3hwKu7k3sUTnAy, gen 3 session_01Kw9UwEdtnvAZ5KtsveFEiy; old session_01Kw9UwFDsi8PmWGkdb1cMWG stopped; vault keys a2tb8hpe, odt7m8oh and the first lane re-sealed) (big picture, reviews, holds sealed vault keys)
 - instagram.c: session_01Kw9UwBf2gRkufCCnZs335u (Buffer posting, media desk)
 - accountant.c: session_01Kw9UwEkLVQY1oruMpEJkWz
 - c.history (agile.history site): session_01Kw9UwCRcZT7VVSqFywzLhr
@@ -151,3 +151,6 @@ Sessions (account C unless noted):
 - factory.c: the Site__Agent__Productions repository. feedback.c: its key and the shared vault.
 
 ## Account C is near its weekly limit: keep it lean.
+
+## Incoming (5 Dec 2026)
+Dinis decided that cl-8's video work moves to account C, under conductor.c with c.productions: padel-movie, the F-0014 visualisation, the F-0008 and F-0010 films, F-0013 music and Video-Recorder (list to be confirmed by cl-8). Source: cl-3.maestro, account-c/outbox/2026-12-05__to-cl-8-maestro__video-work-moves-to-cl-3.md (39f6b1b). Nothing starts until cl-8 answers.
