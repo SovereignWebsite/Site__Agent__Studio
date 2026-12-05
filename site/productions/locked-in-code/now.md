@@ -15,7 +15,7 @@ One request, one film with a clear end, delivered as a vault with the result, th
 | One request | the brief (brief.md), from journalist@newsroom in Dinis's voice | not filed as a Factory request; no F- number. Ask conductor.c whether this film should get one |
 | Clear end | the version Dinis signs and records on his iPad, embedded in the article | stated in restart.md; not yet a written "done when" line. Added below |
 | The result | not made yet | will be the recorded film: a release of the cell repository (factory.c), never in Git over 2 MB |
-| The prompts | the start prompt is in conductor.c's message only | save it, and each scene-smith prompt, as files (prompts/) when building starts |
+| The prompts | prompts/: the start prompt word for word, and drafts of the three scene-smith prompts (5 Dec) | keep each file in step with what is actually sent |
 | Everything made on the way | brief, treatment v1 and v2, design.md, notes, in this folder and its history | frames, reviews and synthetic-viewer reports to come; full-size frames in a media vault |
 | The flow | restart.md and treatment.md section 6 record the steps and decisions | no single flow file; write flow.md (request, treatment, notes, design, Dinis's word, scenes, reviews, sign-off, recording, release) |
 | A way to make it again | the studio's lab scenes, scenes.json and _build scripts, once built | no vault yet; at delivery, one vault holding the result, prompts, work, flow and a short "make it again" page |
@@ -24,7 +24,7 @@ One request, one film with a clear end, delivered as a vault with the result, th
 Done when: Dinis signs one exact version, records it, it is checked and released with its SHA-256 and size, and the delivery vault holds the five parts above.
 
 ## Next
-On Dinis's word: prompts/ and flow.md first, then scene-smiths, block screenshots (7 to 10 frames a block), synthetic viewers until each can say why the agent could not send.
+On a Factory request shape from conductor.c: number and vault. On Dinis's word: flow.md first, then scene-smiths, block screenshots (7 to 10 frames a block), synthetic viewers until each can say why the agent could not send.
 
 ## At a refresh
 Retire site/keys/c.productions-locked.json to site/keys/retired/ in a signed commit, and update this note and restart.md.
