@@ -1,6 +1,6 @@
-# Treatment v2.3: What SGit is
+# Treatment v2.4: What SGit is
 
-Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.3: "encrypted data", not "scrambled data" (c.sgit: it is strong encryption, S2); v2.1's lines confirmed true; horizontal cover geometry from design.c. v2.2 added c.sgit's one line on private branches (its condition for the cut). v2.1 took the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
+Film lead: c.productions-sgit, 29 Nov 2026. Film 1 of the SGit series. From c.sgit's brief and map (brief.md). Every fact carries its source number from c.sgit's `sources.md` (S = public, sgit.ai and PyPI; R = a path in PrompTugal/PrompTugal__News__Website). v2.4: beat 1's picture opens from the cover that passed (one note, one block of static); no wording changed. v2.3: "encrypted data", not "scrambled data" (c.sgit: it is strong encryption, S2); v2.1's lines confirmed true; horizontal cover geometry from design.c. v2.2 added c.sgit's one line on private branches (its condition for the cut). v2.1 took the journalist's notes for a founder who knows neither git nor crypto (section 8). v2 cut beats 5 and 6 of v1 (branches; sealing and lanes) to keep film 1 to one idea, closes on the house end card and takes design.c's sizes (section 7). v1.1 applied c.sgit's fact check of 29 Nov (five corrections, seven answers; section 6). Nothing is built yet. This goes to c.sgit (facts), journalist@newsroom (words), design.c (look) and the creative director for one round, then to Dinis.
 
 ## 1. The line and the shape
 
@@ -67,10 +67,13 @@ VOICE (made by AI)
     on a server that cannot read a single one of them.
 
 PICTURE
-    The cover comes alive. On the left, a light (the developer) edits
-    plan.md; a commit gathers the three files; a push sends them right.
-    At the edge each file closes into a block. On the right the blocks
-    settle in a row, named by hashes. The left still reads; the right never does.
+    The cover (v2.3) comes alive. A small amber light (the developer)
+    touches the note, plan.md; "commit" ticks; "push" sends a copy of the
+    note right. As it crosses the edge the lock flashes amber (0.3 s) and
+    the copy turns into the sealed block of static. The note on the left
+    still reads; the block on the right never does. (v2.4: matches the
+    cover that passed the panel; the v1 picture of three files and
+    hash-named blocks is gone.)
 
 ON SCREEN
     commit  ·  push
@@ -188,7 +191,10 @@ PICTURE
     the winner lit, the other at 50%. No grid lines.
         Rows 1 to 3 (Git's side lit): tooling, archaeology, lost credential.
         Rows 4 to 6 (SGit's side lit): if the host is breached,
-            branches (a private branch per clone; publishing is explicit),
+            branches (Git "branches you create", SGit "a private branch per
+            clone, always"; c.sgit, 5 Dec: Git's local branches are private
+            until pushed too, so the difference is that SGit makes one for
+            every clone automatically and publishing is always a push),
             proposing a change without write access.
     Then one folder: some files with a Git mark, some with a vault drawer.
 
@@ -287,7 +293,7 @@ BEAT 5                                        BEAT 6                 BEAT 7
 | archaeology  | ######## |  some      |      |  lit in turn, with  | | store [cannot]   |
 | lost key     | reset    |  none      |      |  its film's title   | |  read            |
 | host breach  | content  | ciphertext |      |                     | | sgit.platform... |
-| branches     | shared   | private    |      |                     | | sources . AI vo. |
+| branches     | you make | per clone  |      |                     | | sources . AI vo. |
 | no write key | fork+PR  | a diff     |      +---------------------+ +------------------+
 +--------------------------------------+
 ```
@@ -324,7 +330,7 @@ Signed off with notes, all for the founder who knows neither git nor crypto.
 - Beat 2: "You save versions, branch and merge, the way developers already do." The rest kept word for word ("the strongest line in the film").
 - Beat 3: kept word for word.
 - Beat 4: "a one-way step"; "A label, not a lock".
-- Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice (v2.3: "encrypted data", c.sgit); the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
+- Beat 5 (Git): "bisect, blame and rebase" cut; "scrambled data" in the voice (v2.4: beat 1's picture opens from the cover that passed (one note, one block of static); no wording changed. v2.3: "encrypted data", c.sgit); the no-credential diff kept on screen only (row 5), not voiced. The journalist's "review, testing and twenty years of tools" is not taken: it rejoins the two rows of S10 that c.sgit separated (performance, ecosystem), so the line keeps "twenty years of optimisation, and the whole ecosystem of review and tools".
 - Notes 5 and 6 (branches; sealing and lanes) fall with v2's cut; kept for films 2, 3 and 4.
 - Every replaced line goes to c.sgit before voicing.
 
