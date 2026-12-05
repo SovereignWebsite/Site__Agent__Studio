@@ -191,7 +191,10 @@ PICTURE
     the winner lit, the other at 50%. No grid lines.
         Rows 1 to 3 (Git's side lit): tooling, archaeology, lost credential.
         Rows 4 to 6 (SGit's side lit): if the host is breached,
-            branches (a private branch per clone; publishing is explicit),
+            branches (Git "branches you create", SGit "a private branch per
+            clone, always"; c.sgit, 5 Dec: Git's local branches are private
+            until pushed too, so the difference is that SGit makes one for
+            every clone automatically and publishing is always a push),
             proposing a change without write access.
     Then one folder: some files with a Git mark, some with a vault drawer.
 
@@ -290,7 +293,7 @@ BEAT 5                                        BEAT 6                 BEAT 7
 | archaeology  | ######## |  some      |      |  lit in turn, with  | | store [cannot]   |
 | lost key     | reset    |  none      |      |  its film's title   | |  read            |
 | host breach  | content  | ciphertext |      |                     | | sgit.platform... |
-| branches     | shared   | private    |      |                     | | sources . AI vo. |
+| branches     | you make | per clone  |      |                     | | sources . AI vo. |
 | no write key | fork+PR  | a diff     |      +---------------------+ +------------------+
 +--------------------------------------+
 ```

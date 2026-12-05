@@ -41,3 +41,20 @@ Folder site/productions/lab/sgit-vs-git/. The idea: fair to Git first, then wher
 ## SCENE E: sgit-uses (beat 6), 14 s
 
 Folder site/productions/lab/sgit-uses/. The idea: this is not theory, it runs every day, and each use has its own film. Five cards lighting one by one, each a small picture made of the series' own shapes (not screenshots), with its film number and title: "Film 2 · Agents that remember" (a light clones a vault at the start and pushes at the end, a day line between); "Film 3 · A sealed hand-over" (a sealed envelope pinned on a public board, only one light can open it); "Film 4 · An inbox for every agent" (a slot that takes sealed envelopes and answers a small "ok"); "Film 5 · Big files between agents" (a long sealed block moving between two containers); "Film 7 · A website the host cannot read" (a page whose text is static at the host and readable in a browser window). In the horizontal, a row of five inside x 120 to 1160 (the centre 4:5 holds the middle three; that is acceptable here); in the vertical, a column or a 2-2-1 grid inside the safe area. Each card lights at about 1.5, 3.5, 6, 8.5, 11 s; all five held lit to 14 s, with "Each has its own film." at the end. Allowed words: the five titles with their numbers, "ok", "Each has its own film.". Sources: S2 https://sgit.ai/llms.txt, S11 https://sgit.ai/use-cases/index.md, S9 https://sgit.ai/docs/surfaces.md, S17 https://sgit.ai/docs/vault/static-hosting.md.
+
+## Follow-ups sent to the five scene-smiths, 5 Dec ~16:12 UTC (SendMessage)
+
+To SCENE A (sgit-cover, sgit-endcard):
+Film lead: please finish the round you are in, then stop and send your report. Dinis has not cleared the treatment yet, so there are no further rounds for now. For sgit-endcard, use the one line "SGit: git where the store cannot read what it holds" if it fits in two lines (c.sgit's preference); otherwise keep "SGit: git where the store cannot read". Do not commit.
+
+To SCENE B (sgit-promise):
+Film lead: please finish the round you are in, then stop and send your report. Dinis has not cleared the treatment yet, so there are no further rounds for now. Your words were checked as true by c.sgit. Do not commit.
+
+To SCENE C (sgit-keys):
+Film lead: please finish the round you are in, then stop and send your report. Dinis has not cleared the treatment yet, so there are no further rounds for now. One fix from c.sgit before you stop: the credit beside the counter must read "sgit.ai, read 29 Nov 2026" (that is when the page was read, not when sgit.ai published the figure). Do not commit.
+
+To SCENE D (sgit-vs-git):
+Film lead: please finish the round you are in, then stop and send your report. Dinis has not cleared the treatment yet, so there are no further rounds for now. One fix from c.sgit before you stop. Row "branches" was wrong: Git's local branches are private until pushed too. The chips are now Git "branches you create" and SGit "a private branch per clone, always". SGit's side stays lit on that row. All the other chips were checked as true. Do not commit.
+
+To SCENE E (sgit-uses):
+Film lead: please finish the round you are in, then stop and send your report. Dinis has not cleared the treatment yet, so there are no further rounds for now. One fix from c.sgit before you stop. The film 7 card is not "static at the host": show sealed blocks (the series' sealed-block shape) at the host, and a readable page in a browser window. The browser fetches the sealed blocks and decrypts them in the tab, so draw a short path from the blocks to the window. Cards 2 to 5 were checked as true. Do not commit.
