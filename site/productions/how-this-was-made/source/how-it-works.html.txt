@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How this was made</title>
+<style>
+:root{--cream:#f6efe0;--ink:#1d2b24;--green:#1f5d44;--orange:#d9692c;--sand:#e8dcc2;--paper:#fffaf0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--cream)}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%}
+#art{position:absolute;left:0;top:0;width:1280px;height:520px}
+#vids{position:absolute;left:0;top:0;width:1280px;height:520px;pointer-events:none}
+#vids figure{position:absolute;margin:0;border:5px solid var(--green);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#vids video{width:100%;height:100%;object-fit:cover;display:block}
+#vids figcaption{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(29,43,36,.85);color:#fff;font:700 17px/1.2 system-ui,sans-serif;text-align:center}
+#kicker{position:absolute;left:64px;top:36px;font:700 20px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+#cap{position:absolute;left:0;right:0;bottom:0;height:200px;padding:24px 70px 0;background:linear-gradient(to top,rgba(29,43,36,.95),rgba(29,43,36,.87));color:#fff;text-align:center}
+#cap .h{font:700 42px/1.12 Georgia,serif;margin:0 0 10px}
+#cap .s{font:400 26px/1.3 system-ui,sans-serif;color:#f2e6c9;margin:0}
+body.nocap #cap .s{display:none}
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--orange);width:0}
+#dots{position:absolute;right:48px;top:40px;display:flex;gap:8px}
+#dots i{width:10px;height:10px;border-radius:50%;background:rgba(29,43,36,.25)}
+#dots i.on{background:var(--orange)}
+#ui{position:fixed;left:12px;top:12px;font:14px system-ui,sans-serif;color:#fff;opacity:.85;z-index:5}
+#ui button{font:inherit;padding:6px 12px;margin-right:6px;border-radius:6px;border:0;background:#333;color:#fff;cursor:pointer}
+body.render #ui{display:none}
+#box{position:absolute;left:0;top:0;width:1280px;height:520px;transform-origin:0 0}
+body.portrait #stage{width:1080px;height:1920px}
+body.portrait #box{transform:translate(0,380px) scale(.84375)}
+body.portrait #kicker{left:60px;top:150px;font-size:30px}
+body.portrait #dots{right:60px;top:156px}
+body.portrait #cap{top:900px;bottom:auto;height:auto;padding:48px 70px 56px;background:rgba(29,43,36,.93);margin:0 40px;border-radius:28px}
+body.portrait #cap .h{font-size:62px;margin-bottom:22px}
+body.portrait #cap .s{font-size:40px}
+body.portrait #bar{height:12px}
+@font-face{font-family:'Fraunces';font-weight:700;src:url(fonts/Fraunces-700.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-weight:400;src:url(fonts/DMSerifDisplay-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url(fonts/Inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/Inter-600.woff2) format('woff2')}
+body.font-fraunces #cap .h{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:.005em}
+body.font-dmserif #cap .h{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:0}
+body.font-inter #cap .h{font-family:'Inter Display','Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+body.font-fraunces #cap .s,body.font-dmserif #cap .s,body.font-inter #cap .s{font-family:'Inter',system-ui,sans-serif;font-weight:500}
+html body.portrait.lay-d #cap{padding:0 120px}
+html body.portrait.lay-d #cap .h{font-size:68px;line-height:1.12;margin-bottom:28px}
+html body.portrait.lay-d #cap .s{font-size:38px;line-height:1.38}
+html body.portrait.lay-d #box{transform:translate(60px,780px) scale(.75)}
+html body.portrait.lay-d #box{width:1080px;height:1000px;transform:translate(0,700px)}
+html body.portrait.lay-d #art,html body.portrait.lay-d #vids{width:1080px;height:1000px}
+html body.portrait.lay-d #vids figcaption{font-size:30px;padding:10px}
+/* layout experiments: ?layout=a|b|c|d */
+body.lay-a #kicker,body.lay-a #dots,body.lay-b #kicker,body.lay-b #dots,body.lay-c #kicker,body.lay-c #dots,body.lay-d #kicker,body.lay-d #dots{display:none}
+body.lay-a #cap{top:0;bottom:auto;height:195px;padding:22px 70px 0}
+body.lay-a #box{transform:translate(19px,195px) scale(.97)}
+body.lay-b #cap{top:0;bottom:auto;height:100px;padding:24px 70px 0}
+body.lay-b #cap .s{position:absolute;left:0;right:0;top:620px;height:100px;padding:20px 70px 0;background:rgba(29,43,36,.93)}
+body.lay-b #box{transform:translate(26px,104px) scale(.96)}
+body.lay-c #cap,body.lay-d #cap{top:0;bottom:auto;height:auto;padding:30px 70px 0;background:none}
+body.lay-c #cap .h,body.lay-d #cap .h{color:#1d2b24;font-size:48px}
+body.lay-c #cap .s,body.lay-d #cap .s{color:#1f5d44;font-weight:600}
+body.lay-c #box,body.lay-d #box{transform:translate(26px,175px) scale(.96)}
+body.portrait.lay-a #cap{top:200px;height:auto;padding:48px 60px 56px;margin:0 40px;border-radius:28px;background:rgba(29,43,36,.93)}
+body.portrait.lay-a #box{transform:translate(0,720px) scale(.84375)}
+body.portrait.lay-b #cap{top:200px;height:auto;padding:40px 60px 44px;margin:0 40px;border-radius:28px;background:rgba(29,43,36,.93)}
+body.portrait.lay-b #cap .s{top:760px;height:auto;padding:40px 60px 44px;border-radius:28px}
+body.portrait.lay-b #box{transform:translate(0,470px) scale(.84375)}
+body.portrait.lay-c #cap,body.portrait.lay-d #cap{top:220px;padding:0 70px;margin:0;background:none;border-radius:0}
+body.portrait.lay-c #cap .h,body.portrait.lay-d #cap .h{font-size:72px}
+body.portrait.lay-c #cap .s,body.portrait.lay-d #cap .s{font-size:42px}
+body.portrait.lay-c #box,body.portrait.lay-d #box{transform:translate(0,760px) scale(.84375)}
+</style>
+</head>
+<body>
+<script>{const q=new URLSearchParams(location.search);if(q.has("portrait"))document.body.classList.add("portrait");if(q.get("layout"))document.body.classList.add("lay-"+q.get("layout"));if(q.get("font"))document.body.classList.add("font-"+q.get("font"))}</script>
+<div id="ui"><button id="pp">Pause</button><button id="cc">Captions: on</button><button id="rs">Restart</button> <span id="tt"></span></div>
+<div id="wrap"><div id="stage">
+<canvas id="gl" width="1280" height="720"></canvas>
+<div id="kicker"></div><div id="dots"></div>
+<div id="box"><svg id="art" viewBox="0 0 1280 520" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Animated diagram for the current step"></svg>
+<div id="vids"></div></div>
+<div id="cap" aria-live="polite"><p class="h" id="ch"></p><p class="s" id="cs"></p></div>
+<div id="bar"></div>
+</div></div>
+<script>
+"use strict";
+// How this was made: the way of working, for a partner's creative team. No company named in the words.
+const PA=[[.96,.93,.87],[.86,.9,.8]],PB=[[.95,.9,.82],[.93,.82,.7]],PC=[[.9,.94,.92],[.78,.9,.88]];
+const SCENES=[
+{k:"Who this is for",h:"For creative and marketing agencies",s:"You design brands and websites for small businesses. This is about doing more of that, faster, without losing what makes you good.",dur:7,pal:PB},
+{k:"What this is",h:"Sovereign Website: sites your clients own",s:"Plain files in a repository the client owns, built on top of what they already have, every change checked.",dur:7,pal:PC},
+{k:"Powered by",h:"Powered by RiskMandate Agent Behaviour Policies",s:"Every AI agent works under a published policy that says what it may do, and every change is checked before it goes live.",dur:7,pal:PA},
+{k:"Your partner",h:"We are the business partner behind your agency",s:"We bring the open-source factory and help set up your first sites. You keep the clients and the creative work.",dur:7,pal:PB},
+{k:"How this was made",h:"One person, Claude and a team of agents",s:"One afternoon. Here is how it works, so your team can do it too.",dur:6,pal:PA},
+{k:"The loop",h:"It works like a creative studio, only faster",s:"Say what you want, the agents make it, you look, you ask for changes. Minutes per round.",dur:7,pal:PC},
+{k:"Meanwhile",h:"You guide. You do not have to drive",s:"The agents keep working while you are in a meeting, on a call, or making a coffee.",dur:5,pal:PB},
+{k:"The team",h:"A small team, each with one job",s:"A lead agent starts the others and holds the keys. A maker builds the pack. A studio makes films. You sign off.",dur:6,pal:PA},
+{k:"Step 1",h:"Start with the words",s:"Two short propositions, approved before anything else is made.",dur:5,pal:PC},
+{k:"Step 2",h:"Then the pack, from one script",s:"Decks, infographics and one-page documents, in two languages, as PDFs.",dur:5,pal:PB},
+{k:"Step 3",h:"AI pictures: try three styles",s:"About two credits each. Pick the one that tells the story best.",dur:5,pal:PA},
+{k:"Step 4",h:"The story video is drawn in code",s:"Every word exact, every scene editable, free to render again. Like this one.",dur:6,pal:PC},
+{k:"Step 5",h:"Music made to fit",s:"Give the song the shape of the story: intro, build, chorus, a playful end.",dur:5,pal:PB},
+{k:"Step 6, first try",h:"Animating a picture: a gentle prompt",s:"Little movement, and the model rewrote the words in the picture.",dur:6,pal:PA},
+{k:"Step 6, second try",h:"Tell a story and move the camera",s:"Something breaks and the family fix it. Same picture, much more alive.",dur:9,pal:PC},
+{k:"Step 6, the lesson",h:"The starting picture decides a lot",s:"A busy poster full of words leaves the model little room. A clean scene with space to move works better. That is experience.",dur:9,pal:PB},
+{k:"What we learned",h:"Four rules of thumb",s:"Words in code. A story for the AI. A clean picture. Decide at 480p.",dur:6,pal:PA},
+{k:"What it cost",h:"Most of it cost nothing",s:"Code: zero. AI pictures: about 2 credits. Clips: 30 to 42. A song: 10.",dur:5,pal:PC},
+{k:"Your turn",h:"This is where your creative team comes in",s:"You bring the eye, the client's photographs and their story. Try it: once you experience it, you will see.",dur:8,pal:PB},
+{k:"Talk to us",h:"Want to try this with your agency?",s:"Talk to Dinis Cruz at sovereignwebsite.ai. Sovereign Website, powered by RiskMandate.",dur:8,pal:PA}
+];
+let T0=0;SCENES.forEach(s=>{s.t0=T0;T0+=s.dur});const TOTAL=T0;
+const G="#1f5d44",O="#d9692c",INK="#1d2b24",SAND="#e8dcc2",PAPER="#fffaf0",BR="#8a7a55";
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ap=(t,s,d=.8)=>ez((t-s)/d);
+const R=(x,y,w,h,f,o=1,r=10,st="none",sw=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" opacity="${o}" stroke="${st}" stroke-width="${sw}"/>`;
+const TX=(x,y,t,sz=28,f=INK,o=1,a="middle",w=700)=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="${sz}" font-weight="${w}" fill="${f}" opacity="${o}" text-anchor="${a}">${t}</text>`;
+const C=(x,y,r,f,o=1,st="none",sw=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(x1,y1,x2,y2,c=INK,w=4,o=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const tick=(x,y,o,c=G)=>`<path d="M${x-12} ${y} l9 10 l18 -22" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const person=(x,y,s,o,c=BR)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${C(0,-40,22,c)}<path d="M-38 30 q38 -70 76 0 z" fill="${c}"/></g>`;
+const bot=(x,y,s,o,c=G)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${R(-30,-58,60,48,c,1,12)}${C(-12,-34,6,"#fff")}${C(12,-34,6,"#fff")}${L(0,-58,0,-72,c,4)}${C(0,-76,6,O)}${R(-26,-6,52,40,c,1,10)}</g>`;
+const img=(href,x,y,w,h,o)=>`<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${o}" preserveAspectRatio="xMidYMid slice"/>`;
+
+const ART=[
+// A agencies: a team, a design board, client businesses
+(t)=>{const a=ap(t,.2);let g=person(170,330,1.3,a,G)+person(270,340,1.1,a,O)+person(90,345,1,a,BR)+TX(180,430,"your agency",24,INK,a);
+g+=`<g opacity="${ap(t,.8)}">${R(360,140,250,230,PAPER,1,14,G,5)}${TX(485,185,"Brand",26,G)}${["#1f5d44","#d9692c","#e8dcc2","#1d2b24"].map((c,j)=>R(385+j*55,210,45,45,c,1,8,BR,2)).join("")}${TX(485,320,"Aa",60,G)}</g>`;
+const lines=[],boxes=[];["Bakery","Shop","Studio","Clinic"].forEach((s,j)=>{const o=ap(t,1.6+j*.4,.5),x=760+(j%2)*250,y=110+Math.floor(j/2)*170;lines.push(L(612,255,x+100,y+80,O,4,o));boxes.push(`<g opacity="${o}">${`<path d="M${x} ${y+40} l100 -40 l100 40 z" fill="${j%2?O:G}"/>`}${R(x+15,y+40,170,80,PAPER,1,6,BR,4)}${TX(x+100,y+92,s,24,INK)}</g>`)});g+=lines.join("")+boxes.join("");
+return g+TX(990,470,"your clients",24,INK,ap(t,3,.5));},
+// B Sovereign Website: house, key, files, ticks
+(t)=>{const a=ap(t,.2),b=ap(t,1.2);let g=`<g opacity="${a}"><path d="M200 250 L400 120 L600 250 Z" fill="${O}"/>${R(240,245,320,190,PAPER,1,8,G,6)}${R(365,320,70,115,G,1,35)}</g>`+`<g transform="translate(610 360) scale(.8)" opacity="${b}"><circle cx="0" cy="0" r="38" fill="none" stroke="${O}" stroke-width="14"/><rect x="34" y="-7" width="150" height="14" rx="6" fill="${O}"/><rect x="132" y="6" width="14" height="30" rx="4" fill="${O}"/></g>`;
+["Plain files","The client owns them","Every change checked"].forEach((s,j)=>{const o=ap(t,1.8+j*.6,.5);g+=`<g opacity="${o}">${C(880,160+j*95,30,j===2?G:O)}${tick(880,160+j*95,1,"#fff")}${TX(930,170+j*95,s,30,INK,1,"start")}</g>`});return g;},
+// C RiskMandate ABP: shield, policy, agents with badges
+(t)=>{const a=ap(t,.2);let g=`<g opacity="${a}"><path d="M640 90 l150 50 v110 q0 110 -150 170 q-150 -60 -150 -170 v-110 z" fill="${G}"/>${TX(640,270,"ABP",64,"#fff")}${TX(640,315,"Agent Behaviour Policy",20,"#f2e6c9",1,"middle",600)}</g>`;
+[0,1,2].forEach(j=>{const o=ap(t,1.2+j*.4,.5),x=j<1?250:(j<2?1030:250+780*(j-1));});
+[[230,200],[230,370],[1050,200],[1050,370]].forEach(([x,y],j)=>{const o=ap(t,1.2+j*.35,.5);g+=bot(x,y,1.1,o,j%2?O:G)+`<g opacity="${o}">${C(x+40,y-60,16,"#fff",1,G,4)}${tick(x+40,y-60,1)}</g>`+L(x<640?x+60:x-60,y-30,x<640?480:800,260,BR,3,o*.6)});
+g+=TX(640,490,"riskmandate.ai",28,O,ap(t,3,.5));return g;},
+// D partner: your agency + us
+(t)=>{const a=ap(t,.2),b=ap(t,1.2);let g=`<g opacity="${a}">${R(110,110,440,330,PAPER,1,18,O,6)}${TX(330,165,"Your agency",34,O)}${["The clients","The design","Creative direction","The relationship"].map((s,j)=>TX(160,230+j*50,"· "+s,26,INK,1,"start",600)).join("")}</g>`;
+g+=TX(640,300,"+",110,G,ap(t,.8,.5));
+g+=`<g opacity="${b}">${R(730,110,440,330,G,1,18)}${TX(950,165,"Us",34,"#fff")}${["The open-source factory","Agent Behaviour Policies","Set-up of your first sites","Coaching your team"].map((s,j)=>TX(780,230+j*50,"· "+s,26,"#fff",1,"start",600)).join("")}</g>`;return g;},
+// 0 title: a person, a chat bubble, three agents
+(t)=>{const a=ap(t,.2),b=ap(t,1),c=[ap(t,1.8,.5),ap(t,2.2,.5),ap(t,2.6,.5)];
+return person(330,330,1.6,a)+`<g opacity="${b}">${R(410,140,300,90,"#fff",1,22,O,5)}${TX(560,195,"Make me a pitch pack",26,INK)}<path d="M440 228 l-20 30 l44 -28 z" fill="#fff" stroke="${O}" stroke-width="5"/></g>`
++bot(800,330,1.3,c[0])+bot(940,330,1.3,c[1],O)+bot(1080,330,1.3,c[2],BR)+TX(940,430,"the agent team",24,INK,c[2]);},
+// 1 the loop
+(t)=>{const cx=640,cy=270,r=170,lab=["Say","Make","Look","Change"],ang=[-90,0,90,180];let g=C(cx,cy,r,"none",ap(t,.1,.6),G,6);
+lab.forEach((s,i)=>{const a=ang[i]*Math.PI/180,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),o=ap(t,.4+i*.3,.5);g+=C(x,y,58,i%2?O:G,o)+TX(x,y+9,s,26,"#fff",o)});
+const p=(t*0.9)%4,a=(-90+p*90)*Math.PI/180;g+=C(cx+r*Math.cos(a),cy+r*Math.sin(a),14,INK,ap(t,1.6,.5));
+g+=TX(cx,cy-6,"minutes",36,G,ap(t,2,.6))+TX(cx,cy+30,"per round",24,INK,ap(t,2,.6));return g;},
+// 2 meanwhile: coffee, clock, progress bars filling
+(t)=>{const a=ap(t,.2);let g=`<g opacity="${a}">${C(260,260,110,PAPER,1,G,6)}${L(260,260,260,180,INK,8)}<line x1="260" y1="260" x2="${260+70*Math.cos(t*2-1.57)}" y2="${260+70*Math.sin(t*2-1.57)}" stroke="${O}" stroke-width="6" stroke-linecap="round"/></g>`;
+g+=`<g opacity="${ap(t,.6)}">${R(170,400,90,80,"#fff",1,10,BR,5)}<path d="M260 420 q30 0 30 25 q0 25 -30 25" fill="none" stroke="${BR}" stroke-width="5"/>${[0,1,2].map(i=>`<path d="M${190+i*25} 390 q-10 -${15+Math.sin(t*3+i)*5} 0 -30" fill="none" stroke="${BR}" stroke-width="3" opacity=".6"/>`).join("")}</g>`;
+["Deck","Infographic","Video","Song"].forEach((s,i)=>{const y=150+i*85,f=cl((t-.8-i*.4)/4.5);g+=TX(520,y+28,s,26,INK,a,"start")+R(700,y,440,40,SAND,a,10)+R(700,y,440*f,40,i%2?O:G,a,10)+(f>=1?tick(1170,y+20,1):"")});return g;},
+// 3 the team
+(t)=>{const cards=[["You","decide, sign off",BR],["Lead agent","starts agents, holds keys",G],["Maker","builds the pack",O],["Studio","makes films",G]];let g="";
+cards.forEach((c,i)=>{const x=80+i*290,o=ap(t,.3+i*.4,.6);g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*20})">${R(x,110,260,330,PAPER,1,18,c[2],5)}${i?bot(x+130,250,1.4,1,c[2]):person(x+130,260,1.4,1,c[2])}${TX(x+130,360,c[0],30,INK)}${TX(x+130,400,c[1],20,INK,1,"middle",500)}</g>`});
+const k=ap(t,3,.6);g+=`<g opacity="${k}">${[0,1,2,3].map(i=>`<g transform="translate(${170+i*290} 140)">${C(0,0,12,"none",1,O,5)}${R(10,-3,30,6,O,1,2)}</g>`).join("")}</g>`;return g;},
+// 4 words first
+(t)=>{let g="";[0,1].forEach(i=>{const x=300+i*380,o=ap(t,.3+i*.5,.6);g+=`<g opacity="${o}">${R(x,100,300,360,PAPER,1,14,G,5)}${TX(x+150,150,"Proposition "+(i+1),26,G)}${[0,1,2,3,4,5,6,7].map(j=>R(x+30,180+j*30,j%3==2?180:240,12,SAND,1,6)).join("")}</g>`+C(x+260,420,34,G,ap(t,2+i*.6,.4))+tick(x+260,420,ap(t,2+i*.6,.4),"#fff")});return g;},
+// 5 the pack
+(t)=>{let g="";for(let i=0;i<6;i++){const o=ap(t,.2+i*.25,.5),r=(i-2.5)*7*ap(t,1.8,1);g+=`<g opacity="${o}" transform="rotate(${r} 640 470)">${R(470,110,340,220,i%2?PAPER:"#fff",1,12,G,4)}${R(500,140,140,16,i%2?O:G,1,6)}${R(500,175,280,10,SAND,1,5)}${R(500,195,240,10,SAND,1,5)}${R(500,230,120,80,SAND,1,8)}</g>`}
+["PDF","EN","PT"].forEach((s,i)=>{const o=ap(t,3+i*.4,.4);g+=R(380+i*200,400,150,56,i?G:O,o,28)+TX(455+i*200,437,s,26,"#fff",o)});return g;},
+// 6 AI pictures
+(t)=>{const ims=[["clips/style-storybook.jpg","Storybook"],["clips/style-watercolour.jpg","Watercolour"],["clips/style-linocut.jpg","Linocut"]];let g="";
+ims.forEach((m,i)=>{const o=ap(t,.3+i*.6,.6),x=150+i*340,pick=i===1&&t>4.2;g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*24})">${R(x-6,84,312,372,pick?O:PAPER,1,14)}${img(m[0],x,90,300,320,1)}${TX(x+150,445,m[1],24,pick?"#fff":INK)}</g>`});
+g+=TX(640,60,"2 credits each",24,G,ap(t,2.2,.5));return g;},
+// 7 video in code: code lines draw a mini frame
+(t)=>{const code=["scene(t) {","  sky(t)","  house(x, y)","  family.wave(t)","  caption(words)","}"];let g=R(90,100,470,340,"#1d2b24",ap(t,.1,.5),14);
+code.forEach((s,i)=>{const o=ap(t,.4+i*.35,.3);g+=TX(120,160+i*48,s,26,i%2?"#f2e6c9":"#9fd3b8",o,"start",500)});
+const f=ap(t,1,.5);g+=R(660,100,520,340,PAPER,f,14,G,5);
+g+=C(1080,160,30,"#f2c14e",ap(t,1.2,.5))+`<path d="M760 330 L860 250 L960 330 Z" fill="${O}" opacity="${ap(t,1.6,.5)}"/>`+R(780,330,160,90,"#fff",ap(t,1.6,.5),4,G,4)+person(1040,400,.7,ap(t,2.2,.5))+R(700,445,440,0,INK,0)
++R(690,385,460,44,"rgba(29,43,36,.85)",ap(t,2.8,.5),6)+TX(920,415,"Every word exact",24,"#fff",ap(t,2.8,.5));return g;},
+// 8 music bars with sections
+(t)=>{let g="";const secs=["intro","build","chorus","bridge","end"];const n=40;for(let i=0;i<n;i++){const x=160+i*24,sec=Math.floor(i/8),amp=[.3,.55,1,.5,.35][sec],h=30+amp*200*(.5+.5*Math.abs(Math.sin(t*4+i*.7)));g+=R(x,380-h,16,h,sec===2?O:G,ap(t,.2+i*.02,.3),4)}
+secs.forEach((s,i)=>g+=TX(256+i*192,430,s,22,INK,ap(t,1+i*.3,.4)));return g;},
+// 9 first try: video
+()=>"",
+// 10 second try
+()=>"",
+// 11 picture matters
+(t)=>TX(640,500,"",1),
+// 12 rules of thumb
+(t)=>{const r=[["Words","in code, not in the AI picture"],["A story","for the AI, with the camera moving"],["A clean picture","with space to move"],["480p","while you decide"]];let g="";
+r.forEach((c,i)=>{const o=ap(t,.3+i*.5,.5),x=90+i*285;g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*20})">${R(x,120,260,300,PAPER,1,18,i%2?O:G,5)}${C(x+130,190,40,i%2?O:G)}${TX(x+130,203,String(i+1),36,"#fff")}${TX(x+130,280,c[0],28,INK)}${c[1].split(", ").length>1?"":""}${wrap(c[1],x+130,320,20)}</g>`});return g;},
+// 13 costs
+(t)=>{const r=[["Story video in code",0],["AI picture",2],["Song",10],["Animated clip",42]];let g="";
+r.forEach((c,i)=>{const y=120+i*85,w=c[1]===0?6:c[1]*10*ap(t,.6+i*.3,.8);g+=TX(470,y+36,c[0],26,INK,ap(t,.2+i*.3,.4),"end",600)+R(500,y+8,w,40,i?O:G,1,8)+TX(510+w,y+38,c[1]===0?"0":(c[1]===42?"30 to 42":String(c[1])),24,INK,ap(t,1+i*.3,.4),"start")});
+g+=TX(640,480,"credits",22,INK,ap(t,2,.5));return g;},
+// 14 your turn
+(t)=>{const a=ap(t,.2),p=1+.05*Math.sin(t*4);let g=person(260,330,1.5,a,G)+person(380,340,1.3,a,O)+person(160,345,1.2,a,BR)+TX(270,430,"your creative team",24,INK,a);
+g+=`<g transform="translate(820 260) scale(${p})" opacity="${ap(t,1.2,.6)}">${R(-200,-60,400,120,O,1,60)}${TX(0,16,"Try it",52,"#fff")}</g>`;
+g+=TX(820,390,"Experience it. Then you will see.",26,INK,ap(t,2.4,.6));return g;},
+// end: talk to us
+(t)=>{const a=ap(t,.2),p=1+.03*Math.sin(t*3);let g=`<g transform="translate(640 230) scale(${p})" opacity="${a}">${R(-380,-110,760,220,PAPER,1,28,G,6)}${TX(0,-30,"Dinis Cruz",48,G)}${TX(0,30,"sovereignwebsite.ai",40,O)}${TX(0,78,"Talk to us about your agency",24,INK,1,"middle",500)}</g>`;
+g+=TX(640,440,"Sovereign Website · powered by RiskMandate",26,INK,ap(t,1.2,.6),"middle",600);return g;}
+];
+function wrap(s,x,y,sz){const w=s.split(" ");let lines=[""];w.forEach(p=>{if((lines[lines.length-1]+" "+p).length>18)lines.push(p);else lines[lines.length-1]=(lines[lines.length-1]+" "+p).trim()});return lines.map((l,i)=>TX(x,y+i*(sz+8),l,sz,INK,1,"middle",500)).join("")}
+
+// video panels per scene: {src, x, y, w, h, at, label}
+// ---------- portrait compositions (1080 x 1000 art area, below the headline)
+const PV=document.body.classList.contains("portrait")&&document.body.classList.contains("lay-d");
+const keyP=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><circle cx="0" cy="0" r="38" fill="none" stroke="${O}" stroke-width="14"/><rect x="34" y="-7" width="150" height="14" rx="6" fill="${O}"/><rect x="132" y="6" width="14" height="30" rx="4" fill="${O}"/><rect x="160" y="6" width="14" height="22" rx="4" fill="${O}"/></g>`;
+const houseP=(x,y,w,label,c,o)=>`<g opacity="${o}"><path d="M${x} ${y+60} l${w/2} -60 l${w/2} 60 z" fill="${c}"/>${R(x+18,y+58,w-36,120,PAPER,1,8,BR,5)}${TX(x+w/2,y+132,label,36,INK)}</g>`;
+const ART_P=[
+// 0 agencies
+(t)=>{const a=ap(t,.2);let g=person(380,150,1.5,a,BR)+person(540,140,1.8,a,G)+person(700,150,1.5,a,O)+TX(540,250,"your agency",36,INK,a);
+const b=ap(t,.9);g+=`<g opacity="${b}">${R(330,300,420,250,PAPER,1,18,G,6)}${TX(540,355,"Brand",38,G)}${["#1f5d44","#d9692c","#e8dcc2","#1d2b24"].map((c,j)=>R(372+j*90,380,70,70,c,1,10,BR,2)).join("")}${TX(540,530,"Aa",70,G)}</g>`;
+const pos=[[80,610],[580,610],[80,780],[580,780]],names=["Bakery","Shop","Studio","Clinic"];let lines="",boxes="";
+pos.forEach(([x,y],j)=>{const o=ap(t,1.6+j*.35,.5);lines+=L(540,552,x+210,y+60,O,5,o);boxes+=houseP(x,y,420,names[j],j%2?O:G,o)});
+return g+lines+boxes+TX(540,1000-12,"your clients",34,INK,ap(t,3,.5));},
+// 1 sovereign website
+(t)=>{const a=ap(t,.2),b=ap(t,1.1);let g=`<g opacity="${a}"><path d="M200 300 L540 60 L880 300 Z" fill="${O}"/>${R(260,295,560,300,PAPER,1,10,G,7)}${R(480,420,120,175,G,1,60)}${R(310,350,120,90,SAND,1,8,G,5)}${R(650,350,120,90,SAND,1,8,G,5)}</g>`+keyP(820,560,1.1,b);
+["Plain files","The client owns them","Every change checked"].forEach((s,j)=>{const o=ap(t,1.8+j*.6,.5),y=700+j*95;g+=`<g opacity="${o}">${C(250,y,34,j===2?G:O)}${tick(250,y,1,"#fff")}${TX(310,y+13,s,40,INK,1,"start")}</g>`});return g;},
+// 2 ABP
+(t)=>{const a=ap(t,.2);let g=`<g opacity="${a}"><path d="M540 40 l230 75 v170 q0 170 -230 265 q-230 -95 -230 -265 v-170 z" fill="${G}"/>${TX(540,300,"ABP",100,"#fff")}${TX(540,365,"Agent Behaviour Policy",30,"#f2e6c9",1,"middle",600)}</g>`;
+[150,410,670,930].forEach((x,j)=>{const o=ap(t,1.2+j*.3,.5),y=780;g+=L(x,y-80,540,560,BR,3,o*.6)+bot(x,y,1.6,o,j%2?O:G)+`<g opacity="${o}">${C(x+60,y-95,22,"#fff",1,G,5)}${tick(x+60,y-95,1)}</g>`});
+return g+TX(540,960,"riskmandate.ai",36,O,ap(t,3,.5));},
+// 3 partner
+(t)=>{const a=ap(t,.2),b=ap(t,1.2);let g=`<g opacity="${a}">${R(110,10,860,420,PAPER,1,22,O,7)}${TX(540,80,"Your agency",46,O)}${["The clients","The design","Creative direction","The relationship"].map((s,j)=>TX(180,160+j*68,"· "+s,38,INK,1,"start",600)).join("")}</g>`;
+g+=TX(540,520,"+",110,G,ap(t,.8,.5));
+g+=`<g opacity="${b}">${R(110,570,860,420,G,1,22)}${TX(540,640,"Us",46,"#fff")}${["The open-source factory","Agent Behaviour Policies","Set-up of your first sites","Coaching your team"].map((s,j)=>TX(180,720+j*68,"· "+s,38,"#fff",1,"start",600)).join("")}</g>`;return g;},
+// 4 title: person, bubble, agents
+(t)=>{const a=ap(t,.2),b=ap(t,1),c=[ap(t,1.8,.5),ap(t,2.2,.5),ap(t,2.6,.5)];
+return person(330,330,2.6,a)+`<g opacity="${b}">${R(470,80,500,140,"#fff",1,30,O,6)}${TX(720,165,"Make me a pitch pack",38,INK)}<path d="M500 215 l-40 50 l80 -40 z" fill="#fff" stroke="${O}" stroke-width="6"/></g>`
++bot(270,800,2.2,c[0])+bot(540,800,2.2,c[1],O)+bot(810,800,2.2,c[2],BR)+TX(540,960,"the agent team",36,INK,c[2]);},
+// 5 loop
+(t)=>{const cx=540,cy=480,r=310,lab=["Say","Make","Look","Change"],ang=[-90,0,90,180];let g=C(cx,cy,r,"none",ap(t,.1,.6),G,8);
+lab.forEach((s,i)=>{const a=ang[i]*Math.PI/180,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),o=ap(t,.4+i*.3,.5);g+=C(x,y,92,i%2?O:G,o)+TX(x,y+14,s,40,"#fff",o)});
+const p=(t*0.9)%4,a=(-90+p*90)*Math.PI/180;g+=C(cx+r*Math.cos(a),cy+r*Math.sin(a),22,INK,ap(t,1.6,.5));
+return g+TX(cx,cy-6,"minutes",64,G,ap(t,2,.6))+TX(cx,cy+52,"per round",38,INK,ap(t,2,.6));},
+// 6 meanwhile
+(t)=>{const a=ap(t,.2);let g=`<g opacity="${a}">${C(400,200,170,PAPER,1,G,8)}${L(400,200,400,80,INK,10)}<line x1="400" y1="200" x2="${400+110*Math.cos(t*2-1.57)}" y2="${200+110*Math.sin(t*2-1.57)}" stroke="${O}" stroke-width="9" stroke-linecap="round"/></g>`;
+g+=`<g opacity="${ap(t,.6)}">${R(650,190,140,120,"#fff",1,14,BR,6)}<path d="M790 215 q45 0 45 38 q0 38 -45 38" fill="none" stroke="${BR}" stroke-width="7"/>${[0,1,2].map(i=>`<path d="M${685+i*35} 175 q-14 -${22+Math.sin(t*3+i)*7} 0 -45" fill="none" stroke="${BR}" stroke-width="4" opacity=".6"/>`).join("")}</g>`;
+["Deck","Infographic","Video","Song"].forEach((s,i)=>{const y=470+i*130,f=cl((t-.8-i*.4)/4.5);g+=TX(110,y,s,38,INK,a,"start")+R(110,y+20,860,56,SAND,a,14)+R(110,y+20,860*f,56,i%2?O:G,a,14)+(f>=1?tick(1010,y+48,1):"")});return g;},
+// 7 team
+(t)=>{const cards=[["You","decide, sign off",BR],["Lead agent","starts agents, holds keys",G],["Maker","builds the pack",O],["Studio","makes films",G]];let g="";
+cards.forEach((c,i)=>{const x=60+(i%2)*500,y=10+Math.floor(i/2)*500,o=ap(t,.3+i*.4,.6);g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*20})">${R(x,y,460,470,PAPER,1,22,c[2],6)}${i?bot(x+230,y+230,2.2,1,c[2]):person(x+230,y+240,2.2,1,c[2])}${TX(x+230,y+360,c[0],44,INK)}${TX(x+230,y+415,c[1],30,INK,1,"middle",500)}${`<g transform="translate(${x+50} ${y+50})" opacity="${ap(t,3,.6)}">${C(0,0,16,"none",1,O,6)}${R(14,-4,40,8,O,1,3)}</g>`}</g>`});return g;},
+// 8 words first
+(t)=>{let g="";[0,1].forEach(i=>{const x=70+i*500,o=ap(t,.3+i*.5,.6);g+=`<g opacity="${o}">${R(x,40,440,760,PAPER,1,18,G,6)}${TX(x+220,120,"Proposition "+(i+1),38,G)}${[0,1,2,3,4,5,6,7,8,9,10,11].map(j=>R(x+40,170+j*48,j%3==2?260:360,18,SAND,1,9)).join("")}</g>`+C(x+380,740,56,G,ap(t,2+i*.6,.4))+`<g transform="translate(${x+380} 740) scale(1.8) translate(${-(x+380)} -740)">${tick(x+380,740,ap(t,2+i*.6,.4),"#fff")}</g>`});return g;},
+// 9 the pack
+(t)=>{let g="";for(let i=0;i<6;i++){const o=ap(t,.2+i*.25,.5),r=(i-2.5)*7*ap(t,1.8,1);g+=`<g opacity="${o}" transform="rotate(${r} 540 760)">${R(240,120,600,400,i%2?PAPER:"#fff",1,16,G,5)}${R(290,170,240,28,i%2?O:G,1,10)}${R(290,230,480,16,SAND,1,8)}${R(290,265,420,16,SAND,1,8)}${R(290,320,220,150,SAND,1,12)}</g>`}
+["PDF","EN","PT"].forEach((s,i)=>{const o=ap(t,3+i*.4,.4);g+=R(130+i*290,780,240,90,i?G:O,o,45)+TX(250+i*290,840,s,42,"#fff",o)});return g;},
+// 10 AI pictures
+(t)=>{const ims=[["clips/style-watercolour.jpg","Watercolour",240,0,600,450],["clips/style-storybook.jpg","Storybook",60,520,450,430],["clips/style-linocut.jpg","Linocut",570,520,450,430]];let g="";
+ims.forEach((m,i)=>{const o=ap(t,.3+i*.6,.6),pick=i===0&&t>4;g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*24})">${R(m[2]-8,m[3]-8,m[4]+16,m[5]+16,pick?O:PAPER,1,18)}${img(m[0],m[2],m[3],m[4],m[5]-58,1)}${TX(m[2]+m[4]/2,m[3]+m[5]-14,m[1],32,pick?"#fff":INK)}</g>`});return g;},
+// 11 code
+(t)=>{const code=["scene(t) {","  sky(t)","  house(x, y)","  family.wave(t)","  caption(words)","}"];let g=R(90,0,900,430,"#1d2b24",ap(t,.1,.5),18);
+code.forEach((s,i)=>{const o=ap(t,.4+i*.35,.3);g+=TX(140,70+i*62,s,40,i%2?"#f2e6c9":"#9fd3b8",o,"start",500)});
+const f=ap(t,1,.5);g+=R(90,480,900,500,PAPER,f,18,G,6)+C(880,570,48,"#f2c14e",ap(t,1.2,.5))+`<path d="M260 800 L420 670 L580 800 Z" fill="${O}" opacity="${ap(t,1.6,.5)}"/>`+R(290,800,260,140,"#fff",ap(t,1.6,.5),6,G,5)+person(760,930,1.2,ap(t,2.2,.5))
++R(110,880,860,80,"rgba(29,43,36,.88)",ap(t,2.8,.5),10)+TX(540,935,"Every word exact",38,"#fff",ap(t,2.8,.5));return g;},
+// 12 music
+(t)=>{let g="";const secs=["intro","build","chorus","bridge","end"];const n=30;for(let i=0;i<n;i++){const x=75+i*31,sec=Math.floor(i/6),amp=[.3,.55,1,.5,.35][sec],h=40+amp*560*(.5+.5*Math.abs(Math.sin(t*4+i*.7)));g+=R(x,760-h,22,h,sec===2?O:G,ap(t,.2+i*.02,.3),6)}
+secs.forEach((s,i)=>g+=TX(168+i*186,830,s,34,INK,ap(t,1+i*.3,.4)));return g;},
+()=>"",()=>"",()=>"",
+// 16 rules
+(t)=>{const r=[["Words","in code, not in the AI picture"],["A story","for the AI, camera moving"],["A clean picture","with space to move"],["480p","while you decide"]];let g="";
+r.forEach((c,i)=>{const o=ap(t,.3+i*.5,.5),x=60+(i%2)*500,y=10+Math.floor(i/2)*500;g+=`<g opacity="${o}" transform="translate(0 ${(1-o)*20})">${R(x,y,460,460,PAPER,1,22,i%2?O:G,6)}${C(x+230,y+110,64,i%2?O:G)}${TX(x+230,y+132,String(i+1),60,"#fff")}${TX(x+230,y+260,c[0],46,INK)}${c[1].split(", ").map((l,k)=>TX(x+230,y+320+k*44,l,32,INK,1,"middle",500)).join("")}</g>`});return g;},
+// 17 costs
+(t)=>{const r=[["Story video in code",0],["AI picture",2],["Song",10],["Animated clip",42]];let g="";
+r.forEach((c,i)=>{const y=40+i*220,w=c[1]===0?10:c[1]*19*ap(t,.6+i*.3,.8);g+=TX(90,y+40,c[0],42,INK,ap(t,.2+i*.3,.4),"start",600)+R(90,y+70,w,70,i?O:G,1,12)+TX(110+w,y+122,c[1]===0?"0":(c[1]===42?"30 to 42":String(c[1])),40,INK,ap(t,1+i*.3,.4),"start")});
+return g+TX(540,960,"credits",34,INK,ap(t,2,.5));},
+// 18 your turn
+(t)=>{const a=ap(t,.2),p=1+.05*Math.sin(t*4);let g=person(330,330,2.2,a,BR)+person(540,310,2.6,a,G)+person(750,330,2.2,a,O)+TX(540,470,"your creative team",40,INK,a);
+g+=`<g transform="translate(540 700) scale(${p})" opacity="${ap(t,1.2,.6)}">${R(-300,-90,600,180,O,1,90)}${TX(0,26,"Try it",80,"#fff")}</g>`;
+return g+TX(540,920,"Experience it. Then you will see.",38,INK,ap(t,2.4,.6));},
+// 19 contact
+(t)=>{const a=ap(t,.2),p=1+.03*Math.sin(t*3);let g=`<g transform="translate(540 380) scale(${p})" opacity="${a}">${R(-440,-260,880,520,PAPER,1,36,G,8)}${TX(0,-120,"Dinis Cruz",72,G)}${TX(0,0,"sovereignwebsite.ai",58,O)}${TX(0,110,"Talk to us about your agency",36,INK,1,"middle",500)}</g>`;
+return g+TX(540,800,"Sovereign Website",44,INK,ap(t,1.2,.6),"middle",700)+TX(540,860,"powered by RiskMandate",34,INK,ap(t,1.4,.6),"middle",500);}
+];
+const VIDS_P={
+13:[{src:"clips/house-seedance-2.5-crop.webm",x:40,y:120,w:1000,h:678,at:.3,label:"First try: gentle prompt, 10 s"}],
+14:[{src:"clips/r2-house-seedance-2.5.webm",x:150,y:0,w:780,h:470,at:.2,label:"Seedance 2.5"},{src:"clips/r2-house-cinema-studio-3.0.webm",x:150,y:510,w:780,h:470,at:.2,label:"Cinema Studio 3.0"}],
+15:[{src:"clips/r2-orchard-seedance-2.5-trim.webm",x:30,y:40,w:500,h:680,at:.2,label:"Seedance 2.5"},{src:"clips/r2-orchard-cinema-studio-3.0.webm",x:550,y:40,w:500,h:680,at:.2,label:"Cinema Studio 3.0"}]
+};
+const VIDS={
+13:[{src:"clips/house-seedance-2.5-crop.webm",x:330,y:70,w:620,h:420,at:.3,label:"First try: gentle prompt, 10 s"}],
+14:[{src:"clips/r2-house-seedance-2.5.webm",x:70,y:80,w:560,h:400,at:.2,label:"Seedance 2.5"},{src:"clips/r2-house-cinema-studio-3.0.webm",x:650,y:80,w:560,h:400,at:.2,label:"Cinema Studio 3.0"}],
+15:[{src:"clips/r2-orchard-seedance-2.5-trim.webm",x:320,y:75,w:300,h:410,at:.2,label:"Seedance 2.5"},{src:"clips/r2-orchard-cinema-studio-3.0.webm",x:660,y:75,w:300,h:410,at:.2,label:"Cinema Studio 3.0"}]
+};
+const vbox=document.getElementById("vids");const VEL={};
+Object.entries(PV?VIDS_P:VIDS).forEach(([si,list])=>{VEL[si]=list.map(v=>{const f=document.createElement("figure");f.style.cssText=`left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px;display:none`;
+const e=document.createElement("video");e.src=v.src;e.muted=true;e.playsInline=true;e.preload="auto";f.appendChild(e);const c=document.createElement("figcaption");c.textContent=v.label;f.appendChild(c);vbox.appendChild(f);return {v,f,e}})});
+
+// WebGL background
+const PORT=document.body.classList.contains("portrait"),SW=PORT?1080:1280,SH=PORT?1920:720;const cv=document.getElementById("gl");cv.width=SW;cv.height=SH;let gl=null,U={};
+try{gl=cv.getContext("webgl",{preserveDrawingBuffer:true});}catch(e){}
+if(gl){const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+ const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec3 a;uniform vec3 b;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;
+ float v=n(q+vec2(t*.05,t*.03))*.6+n(q*2.1-vec2(t*.04,0.))*.3+n(q*4.3+t*.02)*.1;
+ vec3 c=mix(a,b,smoothstep(.2,.9,v));c+=(h(gl_FragCoord.xy+t)-.5)*.03;c*=1.-.25*length(uv-.5);gl_FragColor=vec4(c,1.);}`;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,2,gl.FLOAT,false,0,0);
+ ["r","t","a","b"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));gl.viewport(0,0,SW,SH);}
+const mix=(x,y,f)=>x.map((v,i)=>v+(y[i]-v)*f);
+function bg(t,i,lt){if(!gl)return;const s=SCENES[i],p=SCENES[Math.max(0,i-1)];const f=ez(lt/1.2);
+ gl.uniform2f(U.r,SW,SH);gl.uniform1f(U.t,t);gl.uniform3fv(U.a,mix(p.pal[0],s.pal[0],f));gl.uniform3fv(U.b,mix(p.pal[1],s.pal[1],f));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+
+if(PV)document.getElementById("art").setAttribute("viewBox","0 0 1080 1000");const art=document.getElementById("art"),ch=document.getElementById("ch"),cs=document.getElementById("cs"),kick=document.getElementById("kicker"),bar=document.getElementById("bar"),dots=document.getElementById("dots");
+dots.innerHTML=SCENES.map(()=>"<i></i>").join("");
+let last=-1;const Q=new URLSearchParams(location.search);const RENDER=Q.has("render");
+function seek(e,tt){return new Promise(res=>{if(Math.abs(e.currentTime-tt)<1e-3&&e.readyState>=2)return res();const done=()=>{e.removeEventListener("seeked",done);res()};e.addEventListener("seeked",done);e.currentTime=tt;setTimeout(res,3000)})}
+// draws any moment; in render mode returns a promise that resolves once video frames are in place
+window.setTime=function(t){t=cl(t,0,TOTAL-.001);const i=SCENES.findIndex(s=>t>=s.t0&&t<s.t0+s.dur);const s=SCENES[i],lt=t-s.t0;
+ bg(t,i,lt);art.innerHTML=(PV?ART_P:ART)[i](lt);
+ if(last!==i){ch.textContent=s.h;cs.textContent=s.s;kick.textContent=s.k;[...dots.children].forEach((d,j)=>d.className=j===i?"on":"");
+  Object.entries(VEL).forEach(([si,l])=>l.forEach(o=>{o.f.style.display=(+si===i)?"block":"none";if(+si!==i&&!o.e.paused)o.e.pause()}));last=i}
+ const f=i===SCENES.length-1?ez(lt/.6):Math.min(ez(lt/.6),ez((s.dur-lt)/.5));ch.style.opacity=f;cs.style.opacity=Math.min(f,ez((lt-.4)/.6));
+ if(document.body.classList.contains("lay-d")){const first=i===0,k=first?ez((lt-.6)/.8):ez((lt-.15)/.45),bx=document.getElementById("box");ch.style.transformOrigin="50% 0";ch.style.transform=first?`translateY(${(1-k)*(PORT?520:230)}px) scale(${1+(1-k)*(PORT?.06:.3)})`:`translateY(${(1-k)*(PORT?40:24)}px)`;bx.style.opacity=k;cs.style.opacity=Math.min(f,ez((lt-(first?1.2:.4))/.6));}
+ bar.style.width=(t/TOTAL*100)+"%";document.getElementById("tt").textContent=t.toFixed(1)+" / "+TOTAL+" s";
+ const waits=[];(VEL[i]||[]).forEach(o=>{const vt=Math.max(0,lt-o.v.at),d=(o.e.duration||12)-.05,tt=Math.min(vt,d);o.f.style.opacity=ap(lt,o.v.at,.5);o.f.style.transform=`translateY(${(1-ap(lt,o.v.at,.5))*20}px)`;
+  if(RENDER)waits.push(seek(o.e,tt));else{if(Math.abs(o.e.currentTime-tt)>.35)o.e.currentTime=tt;if(o.e.paused&&vt<d)o.e.play().catch(()=>{})}});
+ return Promise.all(waits);};
+function fit(){const k=Math.min(innerWidth/SW,innerHeight/SH);document.getElementById("stage").style.transform="scale("+k+")"}
+addEventListener("resize",fit);fit();if(RENDER)document.body.classList.add("render");
+let playing=!RENDER,tm=+(Q.get("t")||0),prev=null;
+function loop(ts){if(playing){if(prev!==null)tm+=(ts-prev)/1000;if(tm>=TOTAL)tm=0}prev=ts;window.setTime(tm);requestAnimationFrame(loop)}
+if(!RENDER)requestAnimationFrame(loop);else window.setTime(tm);
+document.getElementById("pp").onclick=e=>{playing=!playing;e.target.textContent=playing?"Pause":"Play"};
+document.getElementById("cc").onclick=e=>{const o=document.body.classList.toggle("nocap");e.target.textContent="Captions: "+(o?"headline only":"on")};
+document.getElementById("rs").onclick=()=>{tm=0};
+addEventListener("keydown",e=>{if(e.key===" "){playing=!playing;e.preventDefault()}else if(e.key==="ArrowRight")tm=Math.min(TOTAL-.1,tm+6);else if(e.key==="ArrowLeft")tm=Math.max(0,tm-6)});
+window.TOTAL=TOTAL;
+</script>
+</body>
+</html>
