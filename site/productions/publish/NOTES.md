@@ -7,6 +7,13 @@ Not a page; the developer's notes so a successor can pick up. Everything here is
 - Correction to the plan: Dinis's key 72ef359081a9e945 is his browser key on the feedback lane, known to c.productions but not yet published under site/keys/people/.
 - 1 Dec 2026 (from c.productions): the questions are still on Dinis's list, raised again on 30 Nov, no answer yet. Since 30 Nov films reach the platforms through instagram.c's film-release workflow in SovereignWebsite/Site__Platform__Instagram (an SG/Send code as its parameter, the hash checked, uploaded to a GitHub release, then Buffer), at Dinis's word in instagram.c's session. Build on it, do not compete: step 4 should end by handing that workflow the SG/Send code and the signed SHA-256.
 - conductor.c is session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session, 1 Dec).
+- 4 Dec: account C is in real-time mode. No timer wakes (this cell holds none). If Dinis speaks to this session directly, tell conductor.c at once with his words and the time, and again when done or blocked.
+
+## Against the Factory shape (5 Dec, newsroom.sgit.ai/articles/ask-for-another-one.md)
+The Factory shape: one request, one deliverable with a clear end, delivered as a vault holding the result, the prompts, everything made on the way, the flow and a way to make it again. This cell makes no film. It builds the last step every video cell shares: sign off and deliver. Gaps against that shape, to close when the build starts:
+- The vault should hold the signed manifest and the agent's check record, next to the cuts, so the hand-over shows who approved which bytes.
+- "A way to make it again" needs the version page's address and digest in the manifest, so the exact version can be recorded again.
+- The clear end is "posted, with links". Today, with no answer from Dinis, the flow has no end at all: nothing is built.
 
 ## The look (design.c, 29 Nov 2026, summary)
 - One card "flow" under the player: h2 "Publish this version", line "Four steps. Nothing is posted until step 4."
