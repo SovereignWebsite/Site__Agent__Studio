@@ -122,5 +122,5 @@
     }
   ],
   "vaults": "vaults.json",
-  "reports_to": "cl-3.services.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwAvgydjj1FU6YBMESS, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 7 (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr)"
+  "reports_to": "cl-3.services.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwAvgydjj1FU6YBMESS, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 8 (https://claude.ai/code/session_01Kw9UwF3D1arZF6649faYVA)"
 }
