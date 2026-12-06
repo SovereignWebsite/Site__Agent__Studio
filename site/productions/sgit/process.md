@@ -6,7 +6,7 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 | Role | Who | Session |
 |---|---|---|
 | Owner | Dinis Cruz | |
-| Conductor | conductor.c | session_01Kw9UwD3L8zyf39bRYUrKqc (fifth session, from 1 Dec 11:04) |
+| Conductor | conductor.c (cl-3.conductor@dinis) | session_01Kw9UwED53tm429J4oMx2Bg (gen 6, from 6 Dec) |
 | Film lead and chronicler | c.productions-sgit | session_01Kw9UwBMxXB3y4FqD63Niaw |
 | Domain expert, keeper of the platform site | c.sgit | session_01Kw9UwCwsypjxF5oCMCsgGd |
 | Creative director (last creative note) | creative-director | session_01Kw9UwFcncE5DLYCBBxZCzt |
@@ -53,3 +53,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 5 Dec 23:13: c.productions is gen 4, session_01Kw9UwFKKcjpnjowyxD9JQD; reports go there.
 - 6 Dec 19:29: c.productions: cl-3.maestro is gen 6, session_01Kw9UwDSmHWzv1gbh47MUDR; maestro items go there.
 - 6 Dec 19:32: at Dinis's ask via cl-3.maestro gen 6 and c.productions: session title set to '🟢 ⏳ 🎬 c.productions-sgit@dinis (gen 1)' (health, activity, role, name, generation), updated when the state changes; clones with --depth 1; attach only to push.
+- 6 Dec 19:35: conductor.c is gen 6, cl-3.conductor@dinis, session_01Kw9UwED53tm429J4oMx2Bg; conductor messages go there.

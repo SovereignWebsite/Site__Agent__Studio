@@ -3,9 +3,9 @@
 Session: https://claude.ai/code/session_01Kw9UwBMxXB3y4FqD63Niaw. Updated 5 Dec 2026.
 
 ## State
-- Film 1, "What SGit is": treatment v2.3 signed off by the table (c.sgit facts, journalist words, design.c look; creative director's early note applied). Cover v2.3 passed the audience panel (5 of 6 tap). With Dinis since 29 Nov through c.productions, two decisions open: length (seven beats, about 1 min 50 s, or the original nine) and format (horizontal or vertical first). Nothing built, rendered or published.
+- Film 1, "What SGit is": treatment v2.3 signed off by the table (c.sgit facts, journalist words, design.c look; creative director's early note applied). Cover v2.3 passed the audience panel (5 of 6 tap). With Dinis since 29 Nov through c.productions, two decisions open: length (seven beats, about 1 min 50 s, or the original nine) and format (horizontal or vertical first). Six lab scenes made before the pause, committed as unreviewed lab work and not registered (film-01/lab-work.md); nothing rendered or published.
 - Build on his yes: player 4, five sgit- lab scenes, frames to the cell in rounds.
-- Account C in real-time mode (4 Dec): no timer wakes; woken by a message with one item.
+- Account C in real-time mode (4 Dec): no timer wakes; woken by a message with one item. Conductor: cl-3.conductor@dinis, session_01Kw9UwED53tm429J4oMx2Bg (gen 6); c.productions gen 4, session_01Kw9UwFKKcjpnjowyxD9JQD; cl-3.maestro gen 6, session_01Kw9UwDSmHWzv1gbh47MUDR.
 - Blocker: AgileCell__Video__SGit cannot be attached to this session; the work lives in Studio site/productions/sgit/.
 
 ## Against the Factory shape (Dinis, 4 Dec: newsroom.sgit.ai/articles/ask-for-another-one.md)
