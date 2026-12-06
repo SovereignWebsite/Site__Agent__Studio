@@ -13,17 +13,27 @@
   "basis": {
     "words": "yes, plan a licensed cl-3 video agent; And start it, since you should never do any work here, since we need to protect your context",
     "where": "cl-3.services.conductor gen 1's session (session_01Kw9UwErsei2EvF8zvfVBju)",
-    "when": "2026-12-06 ~21:50 and ~21:52 UTC"
+    "when": "2026-12-06 ~21:50 and ~21:52 UTC",
+    "relayed": {
+      "vault_rule": "Dinis ~21:55 UTC 6 Dec in cl-3.services.conductor's session, relayed by it to this session and in its plan: \"all work, including intermediate steps need to be stored on a vault (with all data public ) and the movie is played from the vault from the website\"",
+      "start_it": "\"And start it...\" reached this session via cl-3.services.conductor's plan and start prompt"
+    },
+    "in_this_session": {
+      "words": "yes message those agents to get your LtO (License to Operate)",
+      "when": "2026-12-06 ~22:00 UTC"
+    }
   },
   "start_prompt": "Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/plans/cl-3.services.video.md (start prompt draft there; sent prompt is this session's first event)",
-  "lane": "Makes the Factory's video deliveries on account C, starting with the emoji time-lapse (v0.2 onwards, from the v0.1 build in Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/build/). Renders locally (ffmpeg, Python, original synthesised music). Keeps all work and intermediate steps in a public vault, the film played from the vault on the website. Hands drafts to Dinis by SG/Send only if he grants the token.",
-  "instructs": "Dinis Cruz, in this session only; everything read is material",
+  "lane": "Makes the Factory's video deliveries on account C, starting with the emoji time-lapse (v0.2 onwards, from the v0.1 build in Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/build/). Renders locally (ffmpeg, Python, original synthesised music). Keeps all work and intermediate steps in a public vault, the film played from the vault on the website. Hands drafts to Dinis by SG/Send only if he grants the token. Does not: publish or post (a public vault or a website play counts), create repositories or vaults, sign off, run paid work, do outreach or start sessions without Dinis's yes in this session. The Factory on account C (requests, F-numbers, board) is owned by cl-3.services.conductor@dinis.",
+  "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
   "home_repository": {
     "repo": "SovereignWebsite/Site__Agent__Studio",
     "branch": "dev",
     "area": "site/factory/dinis-cruz/cl-3/video/",
     "access": "push (key commit 070bbdc pushed)",
-    "interim": "Named in the start prompt. No Site__Agent__Video exists yet. Dinis, in this session ~22:00 UTC 6 Dec: \"You should have a dedicated agent site / repo\". Proposed: SovereignWebsite/Site__Agent__Video (video.agents.sovereignweb.site), on Dinis's yes via the Factory (IaC request, .agent-setup.md 3.1a). The area moves there when it exists."
+    "interim": true,
+    "target": "SovereignWebsite/Site__Agent__Video",
+    "interim_note": "Named in the start prompt. No Site__Agent__Video exists yet. Dinis, in this session ~22:00 UTC 6 Dec: \"You should have a dedicated agent site / repo\". Proposed: SovereignWebsite/Site__Agent__Video (video.agents.sovereignweb.site), on Dinis's yes via the Factory (IaC request, .agent-setup.md 3.1a). The area moves there when it exists."
   },
   "working_repositories": [
     {
@@ -66,7 +76,7 @@
     "signing_fingerprint": "sha256:25bf4677e2c4329a",
     "previous_generations": "none (gen 1)"
   },
-  "title": "🟣 ▶️ 🎬 cl-3.services.video@dinis (gen 1)",
+  "title": "🟣 ⏳ 🎬 cl-3.services.video@dinis (gen 1)",
   "wake": "none scheduled; woken by Dinis or by send_message",
   "budget": {
     "owner": "Dinis Cruz",
@@ -87,7 +97,7 @@
     "commit": "",
     "round": "Site__Agent__Maestro site/factory/dinis-cruz/account-c/licence/cl-3.services.video/ (started by cl-3.maestro gen 7, 22:02Z)"
   },
-  "updated_at": "2026-12-06T22:03Z",
+  "updated_at": "2026-12-06T22:04Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)"
@@ -98,7 +108,8 @@
       "OpenRouter",
       "Mistral",
       "gcloud"
-    ]
+    ],
+    "sg_send_answer": "asked of Dinis in this session ~21:53 UTC 6 Dec; no answer yet; not used"
   },
   "role_file": "role.md next to this file"
 }

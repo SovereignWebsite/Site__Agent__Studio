@@ -2,7 +2,7 @@
 
 Updated 2026-12-06T22:03Z. State: 🟣 set-up; licence round open (cl-3.maestro gen 7, 22:02Z; reviews at Site__Agent__Maestro site/factory/dinis-cruz/account-c/licence/cl-3.services.video/).
 
-**Cost:** 1.31 USD at 116k tokens of context (get_session, ~22:05Z 6 Dec). Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
+**Cost:** model opus (served claude-opus-5-5); context 116k tokens; cost_usd 1.31 (get_session, ~22:05Z 6 Dec); paid tools none; pushes today 3; wakes from others today 6. Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
 
 ## Done
 - Key published: 070bbdc (site/keys/cl-3.services.video.json).
