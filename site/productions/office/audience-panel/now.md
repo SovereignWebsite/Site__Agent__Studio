@@ -23,3 +23,4 @@ Also reported since: data-centres film 2 scenes first read and v0.2 second read 
 - Logistics home: Site__Agent__Maestro site/factory/dinis-cruz/account-c/.
 
 - c.productions (head of production), generation 4: session_01Kw9UwFKKcjpnjowyxD9JQD (from 23:12 UTC 5 Dec 2026). Report there from now on; the earlier session (session_01Kw9UwDmA5VC49aq6xN4abh) has stopped.
+- conductor.c is now gen 6, cl-3.conductor@dinis: session_01Kw9UwED53tm429J4oMx2Bg (from c.productions, 6 Dec 2026). Use this address for "Dinis talked to the panel" messages; the fifth session (session_01Kw9UwD3L8zyf39bRYUrKqc) has stopped.
