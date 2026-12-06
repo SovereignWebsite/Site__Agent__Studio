@@ -14,7 +14,7 @@ Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https:
 1a. Delivery repo SovereignWeb-Site/Site__Delivery__F-NNNN__Emoji-Timelapse (same words): F-number and repo asked of cl-3.services.conductor.
 2. Licence conditions: no public release until Counsel or Dinis clears it; no new credentials on the shared environment (SG_SEND_ACCESS_TOKEN included) until least access is settled.
 2a. SovereignWeb-Site push for account C: an org owner's grant (Dinis approved ~14:16Z), needed for the delivery repo.
-3. Emoji time-lapse: no F-number yet (cl-3.services.conductor, via cl-4.services.conductor); no vault yet (Dinis: name, and which website plays the film).
+3. Emoji time-lapse: no F-number yet (cl-3.services.conductor, via cl-4.services.conductor). Vault emoji-timelapse (id u4bflqi8) created locally ~22:10Z on Dinis's words in this session ("yes create the vault, call it emoji-timelapse"); seeded with README, request.md and the v0.1 build (commit f5f7cb325f6f). NOT pushed: sgit push needs an SG/Send access token, and the licence bars SG_SEND_ACCESS_TOKEN until least access is settled. Exists only in this container until then. Which website plays the film: Dinis.
 4. Source recordings: SG/Send friendly token from Dinis (and v0.1 draft's, optional).
 5. SG_SEND_ACCESS_TOKEN use for handing drafts: Dinis's yes.
 6. v0.2 notes: Dinis.
