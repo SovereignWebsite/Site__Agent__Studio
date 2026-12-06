@@ -21,8 +21,8 @@
     "fingerprint": "sha256:16e366eb701cbd59",
     "signing_fingerprint": "sha256:25bf4677e2c4329a"
   },
-  "state": "🟣 set-up, licence round open",
+  "state": "🟢 licensed with conditions",
   "setup": "site/factory/dinis-cruz/cl-3/video/setup.json",
-  "updated": "2026-12-06T22:04Z",
-  "licence": ""
+  "updated": "2026-12-06T22:06Z",
+  "licence": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json"
 }
