@@ -7,7 +7,8 @@
   "model": "opus",
   "parent": {
     "agent": "cl-3.services.conductor@dinis (gen 1)",
-    "session": "https://claude.ai/code/session_01Kw9UwErsei2EvF8zvfVBju"
+    "session": "https://claude.ai/code/session_01Kw9UwErsei2EvF8zvfVBju",
+    "successor": "cl-3.services.conductor@dinis gen 2, session_01Kw9UwAvgydjj1FU6YBMESS"
   },
   "started_at": "2026-12-06T21:51Z",
   "basis": {
@@ -98,7 +99,7 @@
     "state": "licensed with conditions",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-06T22:15Z",
+  "updated_at": "2026-12-06T22:21Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
@@ -120,5 +121,6 @@
       "closed": "2026-12-06T22:13Z: rotated with sgit vault move to usupzx9j; sgit reports the old key invalid; new key sealed to cl-3.maestro, never printed"
     }
   ],
-  "vaults": "vaults.json"
+  "vaults": "vaults.json",
+  "reports_to": "cl-3.services.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwAvgydjj1FU6YBMESS, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 7 (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr)"
 }

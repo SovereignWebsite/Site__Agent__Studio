@@ -14,7 +14,7 @@
     "basis": "yes, plan a licensed cl-3 video agent; And start it, since you should never do any work here, since we need to protect your context (Dinis Cruz, cl-3.services.conductor gen 1's session (session_01Kw9UwErsei2EvF8zvfVBju), 2026-12-06 ~21:50 and ~21:52 UTC)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
-  "reports_to": "cl-3.services.conductor@dinis (send_message); cl-3.maestro@dinis gen 7 (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr)",
+  "reports_to": "cl-3.services.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwAvgydjj1FU6YBMESS, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 7 (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr)",
   "key": {
     "file": "site/keys/cl-3.services.video.json",
     "commit": "070bbdc",
@@ -23,6 +23,6 @@
   },
   "state": "🟢 licensed with conditions",
   "setup": "site/factory/dinis-cruz/cl-3/video/setup.json",
-  "updated": "2026-12-06T22:06Z",
+  "updated": "2026-12-06T22:21Z",
   "licence": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json"
 }
