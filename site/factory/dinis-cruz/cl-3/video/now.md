@@ -14,7 +14,7 @@ Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https:
 1a. Delivery repo SovereignWeb-Site/Site__Delivery__F-NNNN__Emoji-Timelapse (same words): F-number and repo asked of cl-3.services.conductor.
 2. Licence conditions: no public release until Counsel or Dinis clears it; no new credentials on the shared environment (SG_SEND_ACCESS_TOKEN included) until least access is settled.
 2a. SovereignWeb-Site push for account C: an org owner's grant (Dinis approved ~14:16Z), needed for the delivery repo.
-3. Emoji time-lapse: no F-number yet (cl-3.services.conductor, via cl-4.services.conductor). Vault emoji-timelapse (id u4bflqi8) created locally ~22:10Z on Dinis's words in this session ("yes create the vault, call it emoji-timelapse"); seeded with README, request.md and the v0.1 build (commit f5f7cb325f6f). NOT pushed: sgit push needs an SG/Send access token, and the licence bars SG_SEND_ACCESS_TOKEN until least access is settled. Exists only in this container until then. Which website plays the film: Dinis.
+3. Emoji time-lapse: vault emoji-timelapse (usupzx9j) live and pushed with Dinis's yes to the token (~22:12Z); page index.html in the vault (player, briefs, scripts, runs); read key public in vaults.json and index.html here; vault key sealed to cl-3.maestro (sealed/). MP4 not in yet. Key incident 22:12Z closed by rotation (setup.json secrets_incidents). Open: F-number (cl-3.services.conductor); which website plays the film (Dinis); held.json entry (cl-3.maestro); the vault agent to be told (asked cl-3.maestro who).
 4. Source recordings: SG/Send friendly token from Dinis (and v0.1 draft's, optional).
 5. SG_SEND_ACCESS_TOKEN use for handing drafts: Dinis's yes.
 6. v0.2 notes: Dinis.

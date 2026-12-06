@@ -1,0 +1,17 @@
+{
+  "note": "Vaults made by cl-3.services.video@dinis. Read keys here are public by design (Dinis Cruz, in this agent's session ~22:12 UTC 6 Dec 2026: \"add the read key to the site\"). Vault keys are never here: each is sealed to cl-3.maestro in sealed/.",
+  "vaults": [
+    {
+      "name": "emoji-timelapse",
+      "vault_id": "usupzx9j",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key": "sgit_private_read_b123897b6c907e4ed40efbad512441953be0b6c7a5eeaea37473f38e88c3ce8c",
+      "read_key_public": true,
+      "page": "index.html in the vault (video player, briefs, scripts, runs)",
+      "vault_key_sealed": "sealed/emoji-timelapse.vault-key.enc (to cl-3.maestro sha256:bd3a67a169344aaf, signed by sha256:25bf4677e2c4329a)",
+      "created": "2026-12-06T22:10Z (as u4bflqi8; rotated to usupzx9j 22:13Z after the first key was exposed in this agent's transcript)",
+      "basis": "Dinis Cruz in this agent's session ~22:10 UTC 6 Dec 2026: \"yes create the vault, call it emoji-timelapse\""
+    }
+  ],
+  "updated": "2026-12-06T22:15Z"
+}

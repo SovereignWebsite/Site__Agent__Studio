@@ -98,19 +98,27 @@
     "state": "licensed with conditions",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-06T22:06Z",
+  "updated_at": "2026-12-06T22:15Z",
   "credentials_used": {
     "used": [
-      "GitHub (session; git push to Site__Agent__Studio dev)"
+      "GitHub (session; git push to Site__Agent__Studio dev)",
+      "SG/Send (SG_SEND_ACCESS_TOKEN, via sgit --token only, for the emoji-timelapse vault)"
     ],
     "not_used": [
-      "SG/Send (SG_SEND_ACCESS_TOKEN)",
       "AWS",
       "OpenRouter",
       "Mistral",
       "gcloud"
     ],
-    "sg_send_answer": "asked of Dinis in this session ~21:53 UTC 6 Dec; no answer yet; not used"
+    "sg_send_answer": "Dinis Cruz in this session ~22:12 UTC 6 Dec 2026: \"Yes you can use that env var using --token to push it, and then add the read key to the site\". Never printed, logged or committed; sgit's saved copy in .sg_vault/local/token deleted after each push."
   },
-  "role_file": "role.md next to this file"
+  "role_file": "role.md next to this file",
+  "secrets_incidents": [
+    {
+      "at": "2026-12-06T22:12Z",
+      "what": "vault key of emoji-timelapse (u4bflqi8) printed in this session's transcript inside the web URL shown by sgit vault info",
+      "closed": "2026-12-06T22:13Z: rotated with sgit vault move to usupzx9j; sgit reports the old key invalid; new key sealed to cl-3.maestro, never printed"
+    }
+  ],
+  "vaults": "vaults.json"
 }
