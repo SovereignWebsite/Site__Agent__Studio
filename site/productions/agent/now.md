@@ -4,7 +4,7 @@
 
 c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (Studio d02893b, Maestro 856c1bb) and was archived by conductor.c. Gen 4's key is published in Studio (376f5b2, signing sha256:b9ff656266792023). Every film lead, office seat and design.c has the new id. Blocked: attaching Site__Agent__Maestro with push was refused by this session's permission check, so the key is not published there and twins/c.productions/state.md is not kept by this session yet (conductor.c told, 23:24 UTC). The open list under "Waiting on Dinis" below is unchanged.
 
-6 Dec, 13:08 UTC (cl-3.maestro): the four finished films (Newsreel No. 1, Data centres 1, Data centres 2 Gen Z, Not one frame) are being filed in Site__Factory as F-0017 to F-0020, phase Asked; which film has which number is not yet confirmed here (this session cannot read Site__Factory). Factory changes for account C go through cl-3.services.conductor (session_01Kw9UwErsei2EvF8zvfVBju) to cl-4.
+6 Dec, 13:08 UTC (cl-3.maestro): the four finished films (Newsreel No. 1, Data centres 1, Data centres 2 Gen Z, Not one frame) are being filed in Site__Factory as F-0017 to F-0020, phase Asked; per Site__Factory dev requests/, as read by cl-3.maestro at 13:08 UTC: F-0017 Newsreel No. 1 (PrompTugal), F-0018 Data centres film 1, F-0019 Data centres film 2 (Gen Z), F-0020 Not one frame (this session cannot read Site__Factory itself). Factory changes for account C go through cl-3.services.conductor (session_01Kw9UwErsei2EvF8zvfVBju) to cl-4.
 
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
