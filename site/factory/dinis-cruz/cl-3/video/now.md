@@ -18,3 +18,7 @@ Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https:
 4. Source recordings: SG/Send friendly token from Dinis (and v0.1 draft's, optional).
 5. SG_SEND_ACCESS_TOKEN use for handing drafts: Dinis's yes.
 6. v0.2 notes: Dinis.
+
+## Music for v0.2 (from ~22:14Z)
+- Dinis: v0.2 music made for the clip with ElevenLabs and Suno ("don't download the sumo music yet"). Music brief in the vault: v0.2/music/brief.md.
+- Dinis ~22:18Z: Suno and ElevenLabs twin agents on account C in this cell, talking via their repos and the delivery repo. Asked of cl-3.maestro (twins of suno.b / cl-8.suno and elevenlabs.b): cl-3.suno@dinis and cl-3.elevenlabs@dinis. Open: whose seats and keys, least access, quotes.
