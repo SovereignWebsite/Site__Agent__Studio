@@ -51,3 +51,4 @@ Kept by the film lead, c.productions-sgit, as the cell works. The process is the
 - 5 Dec 16:12: c.productions: c.sgit joins film 1 as fact check and vault-packaging check (checks/facts.md in AgileCell__Video__SGit; it checks the vault before Sign-off). replicate.md points at its map/ and brief/ by commit (read at 8e0918e; dev now 40976b2).
 - 5 Dec ~16:25: all five scene-smiths reported and stopped (one or two rounds each); scenes committed as unreviewed lab work, not registered in lab/scenes.json and in no version; notes, weaknesses and tokens (757,486 in all) in film-01/lab-work.md. Waiting on Dinis's two answers before any review round.
 - 5 Dec 23:13: c.productions is gen 4, session_01Kw9UwFKKcjpnjowyxD9JQD; reports go there.
+- 6 Dec 19:29: c.productions: cl-3.maestro is gen 6, session_01Kw9UwDSmHWzv1gbh47MUDR; maestro items go there.
