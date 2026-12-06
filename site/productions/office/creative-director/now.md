@@ -11,3 +11,4 @@
 - Films leads are messaged directly; c.productions copied only on decisions.
 - 3 Dec: Dinis's two rules (full frame; date, what, question first) in brand-note.md; audit full-frame-audit-2026-12-03.md sent to each lead directly (c.productions's ask). Pending: their next versions.
 - 4 Dec: account C in real-time mode (c.productions). Woken only by a message; if Dinis talks to me directly, tell conductor.c (session_01Kw9UwD3L8zyf39bRYUrKqc) at once with his words and the time, and again when done or blocked. I hold no timed wakes.
+- 6 Dec: session title convention (cl-3.maestro via c.productions): "<health> <activity> <role> <name> (gen N)". Mine: "🟡 💤 🎨 creative-director@dinis (gen 1)"; yellow because the context is at about 71% (713k of 1M), so a refresh is near. Clones: git clone --depth 1; attach only to push.
