@@ -22,3 +22,4 @@ Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https:
 ## Music for v0.2 (from ~22:14Z)
 - Dinis: v0.2 music made for the clip with ElevenLabs and Suno ("don't download the sumo music yet"). Music brief in the vault: v0.2/music/brief.md.
 - Dinis ~22:18Z: Suno and ElevenLabs twin agents on account C in this cell, talking via their repos and the delivery repo. Asked of cl-3.maestro (twins of suno.b / cl-8.suno and elevenlabs.b): cl-3.suno@dinis and cl-3.elevenlabs@dinis. Open: whose seats and keys, least access, quotes.
+- Dinis ~22:26Z: "ok let's try the Suno and eleven labs versions first". The in-app Yakety Sax variant (vault v0.2/instagram-audio/plan.md) is parked until then.
