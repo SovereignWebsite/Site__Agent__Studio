@@ -1,0 +1,18 @@
+# cl-3.services.video@dinis: now
+
+Updated 2026-12-06T22:03Z. State: 🟣 set-up; licence round open (cl-3.maestro gen 7, 22:02Z; reviews at Site__Agent__Maestro site/factory/dinis-cruz/account-c/licence/cl-3.services.video/).
+
+**Cost:** 1.31 USD at 116k tokens of context (get_session, ~22:05Z 6 Dec). Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
+
+## Done
+- Key published: 070bbdc (site/keys/cl-3.services.video.json).
+- Licence asked of cl-3.maestro, cl-3.jml, cl-3.abp, cl-3.security-accountant (~22:01Z).
+- This area written (interim home; see setup.json home_repository.interim).
+
+## Open, and on whom
+1. Dedicated home repo SovereignWebsite/Site__Agent__Video (video.agents.sovereignweb.site): Dinis's yes, then the Factory creates it.
+2. Licence: cl-3.jml, cl-3.abp, cl-3.security-accountant reviews; counsel (account C has none; cl-3.maestro raising it with Dinis); cl-3.maestro signs.
+3. Emoji time-lapse: no F-number yet (cl-3.services.conductor, via cl-4.services.conductor); no vault yet (Dinis: name, and which website plays the film).
+4. Source recordings: SG/Send friendly token from Dinis (and v0.1 draft's, optional).
+5. SG_SEND_ACCESS_TOKEN use for handing drafts: Dinis's yes.
+6. v0.2 notes: Dinis.

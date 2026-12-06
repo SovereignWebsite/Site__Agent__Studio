@@ -1,0 +1,28 @@
+{
+  "agent": "cl-3.services.video@dinis",
+  "name": "cl-3.services.video",
+  "generation": 1,
+  "account": "cl-3",
+  "owner": "dinis-cruz",
+  "project": "Factory video deliveries, account C",
+  "role": "Makes the Factory's video deliveries on account C, starting with the emoji time-lapse (v0.2 onwards, from the v0.1 build in Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/build/). Renders locally (ffmpeg, Python, original synthesised music). Keeps all work and intermediate steps in a public vault, the film played from the vault on the website. Hands drafts to Dinis by SG/Send only if he grants the token.",
+  "session": "https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp",
+  "started": "2026-12-06T21:51Z",
+  "started_by": {
+    "agent": "cl-3.services.conductor@dinis (gen 1)",
+    "session": "https://claude.ai/code/session_01Kw9UwErsei2EvF8zvfVBju",
+    "basis": "yes, plan a licensed cl-3 video agent; And start it, since you should never do any work here, since we need to protect your context (Dinis Cruz, cl-3.services.conductor gen 1's session (session_01Kw9UwErsei2EvF8zvfVBju), 2026-12-06 ~21:50 and ~21:52 UTC)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "reports_to": "cl-3.services.conductor@dinis (send_message); cl-3.maestro@dinis gen 7 (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr)",
+  "key": {
+    "file": "site/keys/cl-3.services.video.json",
+    "commit": "070bbdc",
+    "fingerprint": "sha256:16e366eb701cbd59",
+    "signing_fingerprint": "sha256:25bf4677e2c4329a"
+  },
+  "state": "🟣 set-up, licence round open",
+  "setup": "site/factory/dinis-cruz/cl-3/video/setup.json",
+  "updated": "2026-12-06T22:03Z",
+  "licence": ""
+}
