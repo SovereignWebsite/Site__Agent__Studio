@@ -6,6 +6,8 @@ c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (
 
 6 Dec, 13:08 UTC (cl-3.maestro): the four finished films (Newsreel No. 1, Data centres 1, Data centres 2 Gen Z, Not one frame) are being filed in Site__Factory as F-0017 to F-0020, phase Asked; per Site__Factory dev requests/, as read by cl-3.maestro at 13:08 UTC: F-0017 Newsreel No. 1 (PrompTugal), F-0018 Data centres film 1, F-0019 Data centres film 2 (Gen Z), F-0020 Not one frame (this session cannot read Site__Factory itself). Factory changes for account C go through cl-3.services.conductor (session_01Kw9UwErsei2EvF8zvfVBju) to cl-4.
 
+6 Dec, 18:35 UTC: Dinis's word relayed by cl-3.maestro (~18:37 UTC): "move the film into the cell repository. I agree." (social-posting into AgileCell__Video__How-We-Publish). Blocked: c.productions-social cannot push there; needs Dinis to allow its attach, or conductor.c to start a session with the cell repository as source (told 18:36 UTC). Plan: social-posting/move-plan.md.
+
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
 The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
