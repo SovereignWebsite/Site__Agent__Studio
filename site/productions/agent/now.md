@@ -10,6 +10,8 @@ c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (
 
 6 Dec, 19:29 UTC: cl-3.maestro is now gen 6, session_01Kw9UwDSmHWzv1gbh47MUDR (started by Dinis); send maestro and twin items there. Gen 5 (session_01Kw9UwBagytrbQ7memd2piK) is handing over.
 
+6 Dec, 19:35 UTC: conductor.c is now gen 6, cl-3.conductor@dinis, session_01Kw9UwED53tm429J4oMx2Bg; send conductor messages there (old: session_01Kw9UwD3L8zyf39bRYUrKqc). Titles follow "<health> <activity> <role> <name> (gen N)" (Dinis, 19:30 UTC); this session is "🟡 ⏳ 🎬 c.productions@dinis (gen 4)". higgsfield.c is session_01Kw9UwDnbQcmkg41QpgtgNi.
+
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
 The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
