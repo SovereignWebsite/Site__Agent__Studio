@@ -8,6 +8,8 @@ c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (
 
 6 Dec, 18:35 UTC: Dinis's word relayed by cl-3.maestro (~18:37 UTC): "move the film into the cell repository. I agree." (social-posting into AgileCell__Video__How-We-Publish). Blocked: c.productions-social cannot push there; needs Dinis to allow its attach, or conductor.c to start a session with the cell repository as source (told 18:36 UTC). Plan: social-posting/move-plan.md.
 
+6 Dec, 19:29 UTC: cl-3.maestro is now gen 6, session_01Kw9UwDSmHWzv1gbh47MUDR (started by Dinis); send maestro and twin items there. Gen 5 (session_01Kw9UwBagytrbQ7memd2piK) is handing over.
+
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
 The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
