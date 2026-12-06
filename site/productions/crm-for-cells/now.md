@@ -26,4 +26,4 @@ One film per request, a clear end, delivered as a vault holding the result, the 
 - The delivery vault: a gap. Final videos go as releases of the film's cell repository (factory.c), working media in vaults; nothing yet bundles them into one vault for the requester. To be made when the film is approved.
 
 ## Who to report to (5 Dec 2026)
-c.productions gen 4: session_01Kw9UwFKKcjpnjowyxD9JQD (from 23:12 UTC 5 Dec). conductor.c fifth: session_01Kw9UwD3L8zyf39bRYUrKqc. Real-time mode: no timer wakes; woken by a message only.
+c.productions gen 4: session_01Kw9UwFKKcjpnjowyxD9JQD (from 23:12 UTC 5 Dec). conductor.c gen 6 (cl-3.conductor): session_01Kw9UwED53tm429J4oMx2Bg (6 Dec). cl-3.maestro gen 6: session_01Kw9UwDSmHWzv1gbh47MUDR. Session title format "<health> <activity> <role> <name> (gen N)", kept current. Real-time mode: no timer wakes; woken by a message only.
