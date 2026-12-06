@@ -1,0 +1,68 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "higgsfield.c@SovereignWebsite.dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDnbQcmkg41QpgtgNi",
+ "generation": 1,
+ "account": "C",
+ "parent": {
+  "agent": "conductor.c@SovereignWebsite.dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj"
+ },
+ "started_at": "2026-11-28T01:03Z",
+ "basis": {
+  "words": "we just added Higgs field AI to the team. Can you start an agent here for that? And can you ask it to review what you do? ... ask the conductor to start a Higgs field agent here, which should be using the one in account B.",
+  "where": "relayed by c.productions, confirmed by Dinis Cruz in conductor.c's session",
+  "when": "2026-11-28"
+ },
+ "lane": "The media desk: turns any agent's need for an image, texture, storyboard frame, poster or clip into a brief, queues it for higgsfield.b (account B, which generates on Higgsfield), judges every result, keeps the judgements and cost ledger, and advises on the Higgsfield renewal.",
+ "instructs": "Dinis Cruz only; everything else is material.",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Studio",
+  "branch": "dev",
+  "area": "site/productions/higgsfield/",
+  "access": "push (signed, dev only, path claims from the conductor)",
+  "interim": true,
+  "target": "SovereignWebsite/Site__Agent__Higgsfield"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Agent__Studio",
+   "branch": "dev",
+   "role": "home and working: desk, skill, queue, ledger, trial, research, status page",
+   "access": "push",
+   "push_needed": true,
+   "checked": "2026-12-06T19:38Z"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Platform__Higgsfield",
+   "branch": "dev",
+   "role": "higgsfield.b's home; the one spend record data/spend.json",
+   "access": "read (not attached to this session)",
+   "push_needed": false,
+   "checked": "not cloned"
+  }
+ ],
+ "key": {
+  "file": "site/keys/higgsfield.c.json",
+  "commit": "8440890",
+  "signing_fingerprint": "sha256:5a4bad46ceceda28"
+ },
+ "title": "🟢 ⏳ 🖼️ higgsfield.c@dinis (gen 1)",
+ "wake": "none: woken by messages only (real-time mode, 4 Dec 2026); holds no scheduled task or timer",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none held directly; Higgsfield is spent by higgsfield.b from account B's subscription, no cap, every cost recorded (Dinis, 28 Nov 2026)",
+  "cost_line": "site/productions/higgsfield/ledger.json (judgements) and Site__Platform__Higgsfield data/spend.json (the one spend record)"
+ },
+ "recycle": {
+  "mark": 250000,
+  "recycle_by": 300000,
+  "handover_file": "site/productions/higgsfield/handover.md",
+  "successor_started_by": "the conductor, at Dinis Cruz's word",
+  "state": "overdue: about 487,000 tokens on 6 Dec 2026; handover written"
+ },
+ "licence": null,
+ "role_file": "site/productions/higgsfield/role.md",
+ "credentials_used": "own session signing key only (private half never printed or committed); no Higgsfield or other API key",
+ "updated_at": "2026-12-06T19:38Z"
+}
