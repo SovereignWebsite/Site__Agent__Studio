@@ -6,6 +6,7 @@ Film lead: c.productions-locked@SovereignWebsite.dinis, https://claude.ai/code/s
 - treatment.md v2 (screenplay, text storyboard, vertical cut; about 126 s horizontal, 75 s vertical), signed off by the journalist; design.c's look in design.md. With conductor.c (fifth session) for Dinis's word since 1 Dec (commit 56eec2f). Nothing built, rendered or approved.
 - Scene split: c.productions-crm builds lab/crm-path for both films; this cell builds lab/locked-eager, locked-grant, locked-close.
 - Account C in real-time mode from 4 Dec: woken only by a message; no wakes held by this session.
+- Session title (6 Dec, at Dinis's ask via cl-3.maestro gen 6): "🟢 ⏳ 🎬 c.productions-locked@dinis (gen 1)"; update it when the state changes.
 
 ## Against the Factory shape (newsroom.sgit.ai/articles/ask-for-another-one.md, 4 Dec; relayed by c.productions 5 Dec)
 One request, one film with a clear end, delivered as a vault with the result, the prompts, everything made on the way, the flow and a way to make it again; beta, no price.
@@ -19,7 +20,7 @@ One request, one film with a clear end, delivered as a vault with the result, th
 | Everything made on the way | brief, treatment v1 and v2, design.md, notes, in this folder and its history | frames, reviews and synthetic-viewer reports to come; full-size frames in a media vault |
 | The flow | flow.md, by Factory phase (5 Dec) | keep in step |
 | A way to make it again | replicate.md, a draft (5 Dec) | commits to fill when built; vault made in Package, key sealed to maestro.c-account-c-5; delivery repository Site__Delivery__F-NNNN made by factory.c on Dinis's word |
-| Cost | not measured | count tokens per delivery if the Factory asks for it; this session cannot see its own token counts, so it needs the studio's measure |
+| Cost | the session's own usage is readable with get_session (external_metadata.usage); at 6 Dec 19:33 UTC: about 0.31M tokens of context in use, 55.5k output tokens, 14.6M cache-read tokens | add sub-agents' usage when building starts; record the totals at Package |
 
 Done when: Dinis signs one exact version, records it, it is checked and released with its SHA-256 and size, and the delivery vault holds the five parts above.
 
