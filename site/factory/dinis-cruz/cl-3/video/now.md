@@ -1,6 +1,6 @@
 # cl-3.services.video@dinis: now
 
-Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t), started by cl-3.services.conductor gen 3 on Dinis's "Yes, start video Gen 2." (00:23 UTC 11 Dec). State: 🟣 starting. Licence: gen 1's (Site__Agent__Maestro b503c71), carry-forward asked of cl-3.maestro gen 13.
+Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t), started by cl-3.services.conductor gen 3 on Dinis's "Yes, start video Gen 2." (00:23 UTC 11 Dec). State: 🟣 starting. Licence: gen 1's (Site__Agent__Maestro b503c71), carry-forward review T-019 open (cl-3.maestro gen 13, 00:25Z: reviewers cl-3.jml gen 7, cl-3.abp gen 7, cl-3.security-accountant gen 5). Until signed: gen 1's conditions, no new public step.
 
 ## Gen 2 open, and on whom
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
