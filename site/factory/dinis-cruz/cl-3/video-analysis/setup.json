@@ -1,0 +1,110 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-3.services.video-analysis@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwFDxAfbPwxyYLHkbpq",
+ "generation": 1,
+ "account": "cl-3 (account C)",
+ "model": "opus",
+ "parent": {
+  "agent": "cl-3.services.video@dinis (gen 1)",
+  "session": "https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp",
+  "note": "parent is past its recycle mark; its successor is started by cl-3.services.conductor gen 3"
+ },
+ "started_at": "2026-12-11T00:14Z",
+ "basis": {
+  "words": "So I have another video that I would like you guys to work on, which is a video with a paddle music and video created by Suno, and I also have a full description how it was created that I would like to be published that as a website. But again, same thing where we actually need a vault to put that information and publish that material so that, you know, all the images goes into the vault, and then we publish the public key, the read key of the vault, so that it can be accessed from the website. And then I would like you to create a variation of that video that explains and shows the gaps. So you need a new delivery focus on this, and the idea is to do an analysis. So basically, well, you almost play the video, but you highlight some of the gaps that exists in that video, where we basically show the current limitations of Suno, and it's okay, right? But I think it would be cool to show some of the gaps in a nice visual way. So can you create the agent, and then I'll upload the video to it, so then they can start working on that and the explanation.",
+  "where": "cl-3.services.video gen 1's session (session_01Kw9UwC7i3XuzvZgFa5csvp), relayed verbatim in this session's start prompt",
+  "when": "2026-12-11 ~00:14 UTC"
+ },
+ "start_prompt": "this session's first event (from cl-3.services.video gen 1)",
+ "lane": "One delivery: Dinis's Suno-made video and its how-it-was-made description. (1) vault with the video, description, all images and every intermediate step, public; (2) static page that tells how it was made and plays the video from the vault by its public read key; (3) an analysis variation of the video that highlights Suno's current gaps, fair and factual; (4) every prompt verbatim, script, run and hash in the vault. Does not: publish or post, create a vault, sign off, run paid work, outreach or start sessions without Dinis's yes in this session; touch repositories (R14).",
+ "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__Studio",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-3/video-analysis/",
+  "access": "push (key commit 8540dff pushed)",
+  "interim": true,
+  "target": "SovereignWebsite/Site__Agent__Video",
+  "interim_note": "Named in the start prompt, like the parent's interim area site/factory/dinis-cruz/cl-3/video/. Moves to Site__Agent__Video when it exists."
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "tools/setup-signing.sh",
+   "access": "read",
+   "push_needed": false,
+   "checked": "2026-12-11T00:15Z (clone --depth 1, origin and dev checked)"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__JML",
+   "branch": "dev",
+   "role": "set-up standard (.agent-setup.md, setup.template.json)",
+   "access": "read",
+   "push_needed": false,
+   "checked": "2026-12-11T00:15Z (clone --depth 1, origin and dev checked)"
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Factory",
+   "branch": "dev",
+   "role": "the Factory: flow (team/pipeline/flow.md, eight phases)",
+   "access": "read",
+   "push_needed": false,
+   "checked": "2026-12-11T00:15Z (clone --depth 1, origin and dev checked)"
+  }
+ ],
+ "planned_repositories": [
+  "SovereignWeb-Site/Site__Delivery__F-NNNN__<Name> (asked of cl-3.services.conductor gen 3)",
+  "SovereignWebsite/Site__Agent__Video (target home)"
+ ],
+ "key": {
+  "file": "site/keys/cl-3.services.video-analysis.json",
+  "commit": "8540dff",
+  "fingerprint": "sha256:f738badaebb67c44",
+  "signing_fingerprint": "sha256:2bef57dd6c36d810",
+  "previous_generations": "none (gen 1)"
+ },
+ "title": "🟢 ⏳ 🔍 cl-3.services.video-analysis@dinis (gen 1)",
+ "wake": "none scheduled; woken by Dinis or by send_message",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "opus (served claude-opus-5-5)",
+  "paid_tools": "none",
+  "sg_send": "free for now (Dinis, 6 Dec 2026); SG_SEND_ACCESS_TOKEN not used until Dinis grants it in this session",
+  "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 250000,
+  "recycle_by": 300000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-3.services.video@dinis (or its successor)"
+ },
+ "licence": {
+  "file": "",
+  "commit": "",
+  "state": "asked 2026-12-11 of cl-3.maestro gen 12"
+ },
+ "vaults": "vaults.json next to this file, once a vault exists (Dinis's yes first)",
+ "updated_at": "2026-12-11T00:20Z",
+ "credentials_used": {
+  "used": [
+   "GitHub (session; git push to Site__Agent__Studio dev)"
+  ],
+  "not_used": [
+   "SG_SEND_ACCESS_TOKEN (until Dinis grants it here)",
+   "AWS",
+   "OpenRouter",
+   "Mistral",
+   "gcloud",
+   "Slack",
+   "Gmail",
+   "Drive",
+   "Calendar",
+   "Discord"
+  ]
+ },
+ "secrets_incidents": [],
+ "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to cl-3.maestro)"
+}

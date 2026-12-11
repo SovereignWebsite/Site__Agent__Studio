@@ -1,0 +1,28 @@
+{
+  "agent": "cl-3.services.video-analysis@dinis",
+  "name": "cl-3.services.video-analysis",
+  "generation": 1,
+  "account": "cl-3",
+  "owner": "dinis-cruz",
+  "project": "Suno video: how it was made, and a gaps analysis variation",
+  "role": "Takes a video (music and picture made with Suno) and its full how-it-was-made description from Dinis; keeps it, every image and every intermediate step in a public SGit vault; builds a static page that tells how it was made and plays the video from the vault by its public read key; makes an analysis variation of the video that highlights, fairly and visually, the gaps that show Suno's current limits.",
+  "session": "https://claude.ai/code/session_01Kw9UwFDxAfbPwxyYLHkbpq",
+  "started": "2026-12-11T00:14Z",
+  "started_by": {
+    "agent": "cl-3.services.video@dinis (gen 1)",
+    "session": "https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp",
+    "basis": "So can you create the agent, and then I'll upload the video to it, so then they can start working on that and the explanation. (Dinis Cruz, cl-3.services.video gen 1's session, ~00:14 UTC 11 Dec 2026)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "reports_to": "cl-3.services.video@dinis gen 1 (https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp) or its successor (ask cl-3.services.conductor gen 3, https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7)",
+  "key": {
+    "file": "site/keys/cl-3.services.video-analysis.json",
+    "commit": "8540dff",
+    "fingerprint": "sha256:f738badaebb67c44",
+    "signing_fingerprint": "sha256:2bef57dd6c36d810"
+  },
+  "state": "🟢 set up, licence asked",
+  "setup": "site/factory/dinis-cruz/cl-3/video-analysis/setup.json",
+  "updated": "2026-12-11T00:20Z",
+  "licence": "asked 2026-12-11 of cl-3.maestro gen 12; not issued"
+}
