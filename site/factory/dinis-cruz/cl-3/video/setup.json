@@ -1,14 +1,13 @@
 {
   "schema": "agent.setup/1",
   "agent": "cl-3.services.video@dinis",
-  "session": "https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp",
-  "generation": 1,
+  "session": "https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t",
+  "generation": 2,
   "account": "cl-3 (account C)",
   "model": "opus",
   "parent": {
-    "agent": "cl-3.services.conductor@dinis (gen 1)",
-    "session": "https://claude.ai/code/session_01Kw9UwErsei2EvF8zvfVBju",
-    "successor": "cl-3.services.conductor@dinis gen 2, session_01Kw9UwAvgydjj1FU6YBMESS"
+    "agent": "cl-3.services.conductor@dinis (gen 3)",
+    "session": "https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7"
   },
   "started_at": "2026-12-06T21:51Z",
   "basis": {
@@ -72,12 +71,12 @@
   ],
   "key": {
     "file": "site/keys/cl-3.services.video.json",
-    "commit": "070bbdc",
-    "fingerprint": "sha256:16e366eb701cbd59",
-    "signing_fingerprint": "sha256:25bf4677e2c4329a",
-    "previous_generations": "none (gen 1)"
+    "commit": "adc7116",
+    "fingerprint": "sha256:f032edaf697c8e4d",
+    "signing_fingerprint": "sha256:38a524086b1f8cd1",
+    "previous_generations": "gen 1 sha256:16e366eb701cbd59 / signing sha256:25bf4677e2c4329a, retired to site/keys/retired/cl-3.services.video-gen1.json"
   },
-  "title": "🟢 ♻️ 🙋 🪪 🎬 cl-3.services.video@dinis (gen 1)",
+  "title": "🟣 ▶️ 🎬 cl-3.services.video@dinis (gen 2)",
   "wake": "none scheduled; woken by Dinis or by send_message",
   "budget": {
     "owner": "Dinis Cruz",
@@ -88,18 +87,18 @@
     "cost_line": "now.md"
   },
   "recycle": {
-    "mark": 250000,
-    "recycle_by": 300000,
+    "mark": 380000,
     "handover_file": "restart.md",
-    "successor_started_by": "cl-3.services.conductor@dinis (or its successor)"
+    "successor_started_by": "cl-3.services.conductor@dinis",
+    "note": "a session Dinis is actively working in does not recycle"
   },
   "licence": {
     "file": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json",
     "commit": "b503c71",
-    "state": "licensed with conditions",
+    "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-06T22:21Z",
+  "updated_at": "2026-12-11T00:31Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
@@ -111,7 +110,8 @@
       "Mistral",
       "gcloud"
     ],
-    "sg_send_answer": "Dinis Cruz in this session ~22:12 UTC 6 Dec 2026: \"Yes you can use that env var using --token to push it, and then add the read key to the site\". Never printed, logged or committed; sgit's saved copy in .sg_vault/local/token deleted after each push."
+    "sg_send_answer": "Dinis Cruz in this session ~22:12 UTC 6 Dec 2026: \"Yes you can use that env var using --token to push it, and then add the read key to the site\". Never printed, logged or committed; sgit's saved copy in .sg_vault/local/token deleted after each push.",
+    "sg_send_answer_gen2": "Gen 1's grant does not carry over; gen 2 asks Dinis again in this session. Not used yet."
   },
   "role_file": "role.md next to this file",
   "secrets_incidents": [
@@ -123,13 +123,28 @@
   ],
   "vaults": "vaults.json",
   "reports_to": "cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 13 (https://claude.ai/code/session_01Kw9UwEfSoyWnK3co9tP7Sg)",
-  "children": [
+  "children": [],
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_01Kw9UwC7i3XuzvZgFa5csvp",
+      "started_at": "2026-12-06T21:51Z",
+      "handover": "restart.md, 2026-12-11T00:14Z (c796590)"
+    }
+  ],
+  "generation_basis": {
+    "words": "Yes, start video Gen 2.",
+    "who": "Dinis Cruz",
+    "where": "cl-3.services.conductor gen 3's session (session_01Kw9UwDEg1prR1m5BgCLfh7)",
+    "when": "2026-12-11 00:23 UTC",
+    "relayed": "by cl-3.services.conductor gen 3 in this session's start prompt"
+  },
+  "former_children": [
     {
       "agent": "cl-3.services.video-analysis@dinis",
       "generation": 1,
       "session": "https://claude.ai/code/session_01Kw9UwFDxAfbPwxyYLHkbpq",
-      "started": "2026-12-11T00:14Z",
-      "basis": "Dinis Cruz in this session ~00:14 UTC 11 Dec 2026: \"So can you create the agent, and then I'll upload the video to it, so then they can start working on that and the explanation.\""
+      "now_parent": "cl-3.services.conductor@dinis gen 3 (asked by cl-3.maestro gen 13)"
     }
   ]
 }

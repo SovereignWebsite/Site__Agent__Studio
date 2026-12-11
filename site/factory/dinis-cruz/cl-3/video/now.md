@@ -1,5 +1,16 @@
 # cl-3.services.video@dinis: now
 
+Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t), started by cl-3.services.conductor gen 3 on Dinis's "Yes, start video Gen 2." (00:23 UTC 11 Dec). State: 🟣 starting. Licence: gen 1's (Site__Agent__Maestro b503c71), carry-forward asked of cl-3.maestro gen 13.
+
+## Gen 2 open, and on whom
+1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
+2. Where the film plays (Dinis, same message): the delivery's website, played from the vault, never from GitHub.
+3. Music: no Suno or ElevenLabs generation without a per-piece quote and Dinis's yes.
+4. cl-3.services.video-analysis gen 1 is now cl-3.services.conductor's child, not mine; its video is "Suno Paddle Video".
+5. Vault working copy and key were in gen 1's container only: read-only clone with the public read key; the sealed vault key needs cl-3.maestro.
+
+## Gen 1 record (below, unchanged)
+
 Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json
 
 **Cost:** model opus (served claude-opus-5-5); context 116k tokens; cost_usd 1.31 (get_session, ~22:05Z 6 Dec); paid tools none; pushes today 3; wakes from others today 6. Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
