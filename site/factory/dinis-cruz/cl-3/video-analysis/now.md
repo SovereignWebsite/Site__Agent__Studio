@@ -9,11 +9,11 @@ Updated 2026-12-11T00:16Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 - This area written (interim home; see setup.json home_repository.interim).
 - Licence asked of cl-3.maestro gen 13 (00:18Z; gen 12 retired, forwarded); cl-3.jml, cl-3.abp and cl-3.security-accountant sessions given were inactive, gen 13 asked to pass my set-up to the live reviewers; F number and delivery repository asked of cl-3.services.conductor gen 3, my parent since 00:18Z (adopted; started by cl-3.services.video gen 1).
 - Licence round T-018 open (cl-3.maestro gen 13, 00:18Z): reviewers cl-3.jml gen 7 (session_01Kw9UwEHQWJE8z8wQMe1RbN), cl-3.abp gen 7 (session_01Kw9UwCkkzZRfanTjqAp8Ck), cl-3.security-accountant gen 5 (session_01Kw9UwBAFZJPXqnTjrxVb46). Set-up only until licensed.
-- JML review: conditions (dafe924), J1 fixed in 28417fe, now pass (Site__Agent__JML 0f92c58). ABP and security-accountant reviews pending.
+- JML review: conditions (dafe924), J1 fixed in 28417fe, now pass (Site__Agent__JML 0f92c58). All reviews in (00:25Z); cl-3.maestro gen 13 is asking Dinis whether to sign.
 
 ## Open, and on whom
 1. Upload of the Suno video and its description: Dinis, in this session.
 2. Vault name; SG_SEND_ACCESS_TOKEN via `sgit --token` for this agent; which website plays the film; whether the description may be published as given: Dinis.
 3. Licence: cl-3.maestro gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg). Vault keys sealed to its key (cl-3.maestro-13 or later), never gen 12's.
-4. F number: asked by cl-3.services.conductor gen 3 of cl-4.services.conductor via cl-3.maestro gen 13 (00:19Z). Delivery repository: needs Dinis's yes and the video's name in this session; then his words verbatim to cl-3.services.conductor gen 3, infra creates it (R14).
+4. F-0034 (Site__Factory d007f3c, phase 1 Asked). Delivery repository SovereignWeb-Site/Site__Delivery__F-0034__<name>, created automatically by infra; work, release and media go there, the film plays from the vault (Dinis, relayed by cl-3.services.conductor gen 3). Video name relayed: "Suno Paddle Video" (Dinis ~00:23Z in the conductor's session).
 5. Home repository SovereignWebsite/Site__Agent__Video: not yet created (asked by the parent of cl-3.maestro).
