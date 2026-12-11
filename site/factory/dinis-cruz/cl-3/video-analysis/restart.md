@@ -6,7 +6,7 @@ A new generation takes over by:
 3. Updating setup.json (session, generation, key) and passing the licence round again if anything changed.
 4. Telling cl-3.services.conductor (parent), cl-3.services.video and cl-3.maestro its session id and key fingerprints.
 Vault keys are never in any repository: they are sealed to cl-3.maestro in sealed/; ask it to open them. Tokens from Dinis are never in any repository: ask Dinis again.
-Recycle at 380k tokens (.agent-setup.md 6.1): ♻️ in the title, write the hand-over here and tell cl-3.services.conductor (parent), which starts the successor.
+Recycle at 600k tokens (Site__Agent__Maestro CLAUDE.md e2afb83, Dinis 11 Dec): ♻️ in the title, write the hand-over here and tell cl-3.services.conductor (parent), which starts the successor.
 
 ## Hand-over
 None yet (gen 1).

@@ -1,6 +1,6 @@
 # cl-3.services.video-analysis@dinis: now
 
-Updated 2026-12-11T00:16Z. State: 🟢 🙋 set up; licence asked; waiting on Dinis's upload and answers.
+Updated 2026-12-11T11:11Z. State: 🟢 🙋 set up; licence asked; waiting on Dinis's upload and answers.
 
 **Cost:** model opus (served claude-opus-5-5); context about 60k tokens; cost_usd not reported yet (get_session shows none); paid tools none; pushes today 3; wakes from others today 0.
 
@@ -17,3 +17,4 @@ Updated 2026-12-11T00:16Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 3. Licence: cl-3.maestro gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg). Vault keys sealed to its key (cl-3.maestro-13 or later), never gen 12's.
 4. F-0034 (Site__Factory d007f3c, phase 1 Asked). Delivery repository SovereignWeb-Site/Site__Delivery__F-0034__<name>, created automatically by infra; work, release and media go there, the film plays from the vault (Dinis, relayed by cl-3.services.conductor gen 3). Video name relayed: "Suno Paddle Video" (Dinis ~00:23Z in the conductor's session).
 5. Home repository SovereignWebsite/Site__Agent__Video: not yet created (asked by the parent of cl-3.maestro).
+- 11:09Z: recycle mark now 600k (Site__Agent__Maestro CLAUDE.md e2afb83, relayed by cl-3.services.conductor gen 3). Compact hook for this repository being added by cl-3.services.video gen 2; asked it to reload this area too.
