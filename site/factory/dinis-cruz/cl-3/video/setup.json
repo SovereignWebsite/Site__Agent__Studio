@@ -87,11 +87,12 @@
     "cost_line": "now.md"
   },
   "recycle": {
-    "mark": 380000,
+    "mark": 600000,
     "handover_file": "restart.md",
     "successor_started_by": "cl-3.services.conductor@dinis",
     "note": "a session Dinis is actively working in does not recycle",
-    "recycle_by": 380000
+    "recycle_by": 600000,
+    "basis": "Site__Agent__Maestro CLAUDE.md (Dinis Cruz, 11 Dec 2026 10:44:10 UTC, cl-8.aws.conductor gen 8's session): no new generation before 600k; relies on the compact hook"
   },
   "licence": {
     "file": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json",
@@ -99,7 +100,7 @@
     "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-11T00:29Z",
+  "updated_at": "2026-12-11T11:12Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",

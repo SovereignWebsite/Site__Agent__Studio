@@ -6,7 +6,7 @@ A new generation takes over by:
 3. Updating setup.json (session, generation, key) and passing the licence round again if anything changed.
 4. Telling cl-3.services.conductor and cl-3.maestro its session id and key fingerprints.
 Tokens from Dinis (SG/Send) are never in any repository: ask Dinis again.
-Recycle at 380k tokens (mark and recycle_by both 380k): write the hand-over here and tell cl-3.services.conductor.
+Recycle at 600k tokens, not before (Site__Agent__Maestro CLAUDE.md, Dinis 11 Dec 10:44 UTC): write the hand-over here and tell cl-3.services.conductor.
 
 ## Hand-over (gen 1, 2026-12-11T00:14Z, ~360k tokens, past the 300k mark)
 Open, by item:
