@@ -23,7 +23,7 @@
       "when": "2026-12-06 ~22:00 UTC"
     }
   },
-  "start_prompt": "Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/plans/cl-3.services.video.md (start prompt draft there; sent prompt is this session's first event)",
+  "start_prompt": "Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/start-prompts/cl-3.services.video-gen2.md (sent prompt is this session's first event)",
   "lane": "Makes the Factory's video deliveries on account C, starting with the emoji time-lapse (v0.2 onwards, from the v0.1 build in Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/build/). Renders locally (ffmpeg, Python, original synthesised music). Keeps all work and intermediate steps in a public vault, the film played from the vault on the website. Hands drafts to Dinis by SG/Send only if he grants the token. Does not: publish or post (a public vault or a website play counts), create repositories or vaults, sign off, run paid work, do outreach or start sessions without Dinis's yes in this session. The Factory on account C (requests, F-numbers, board) is owned by cl-3.services.conductor@dinis.",
   "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
   "home_repository": {
@@ -90,7 +90,8 @@
     "mark": 380000,
     "handover_file": "restart.md",
     "successor_started_by": "cl-3.services.conductor@dinis",
-    "note": "a session Dinis is actively working in does not recycle"
+    "note": "a session Dinis is actively working in does not recycle",
+    "recycle_by": 380000
   },
   "licence": {
     "file": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json",
@@ -98,7 +99,7 @@
     "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-11T00:31Z",
+  "updated_at": "2026-12-11T00:29Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
