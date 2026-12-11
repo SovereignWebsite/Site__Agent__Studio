@@ -17,4 +17,4 @@ Updated 2026-12-11T11:11Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 3. Licence: cl-3.maestro gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg). Vault keys sealed to its key (cl-3.maestro-13 or later), never gen 12's.
 4. F-0034 (Site__Factory d007f3c, phase 1 Asked). Delivery repository SovereignWeb-Site/Site__Delivery__F-0034__<name>, created automatically by infra; work, release and media go there, the film plays from the vault (Dinis, relayed by cl-3.services.conductor gen 3). Video name relayed: "Suno Paddle Video" (Dinis ~00:23Z in the conductor's session).
 5. Home repository SovereignWebsite/Site__Agent__Video: not yet created (asked by the parent of cl-3.maestro).
-- 11:09Z: recycle mark now 600k (Site__Agent__Maestro CLAUDE.md e2afb83, relayed by cl-3.services.conductor gen 3). Compact hook for this repository being added by cl-3.services.video gen 2; asked it to reload this area too.
+- 11:09Z: recycle mark now 600k (Site__Agent__Maestro CLAUDE.md e2afb83, relayed by cl-3.services.conductor gen 3). Compact hook drafted by cl-3.services.video gen 2 covers this area (matches setup.json session); not pushed, waits on Dinis's yes in its session.
