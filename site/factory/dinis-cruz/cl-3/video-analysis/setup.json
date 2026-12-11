@@ -65,7 +65,7 @@
   "signing_fingerprint": "sha256:2bef57dd6c36d810",
   "previous_generations": "none (gen 1)"
  },
- "title": "🟢 ⏳ 🔍 cl-3.services.video-analysis@dinis (gen 1)",
+ "title": "🟢 🙋 🔍 cl-3.services.video-analysis@dinis (gen 1)",
  "wake": "none scheduled; woken by Dinis or by send_message",
  "budget": {
   "owner": "Dinis Cruz",
