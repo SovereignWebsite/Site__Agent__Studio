@@ -31,3 +31,4 @@ Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https:
 - 2026-12-11T00:14Z: this session at ~360k tokens, past recycle (300k): hand-over written in restart.md; successor asked of cl-3.services.conductor gen 2.
 - 2026-12-11T00:15Z: cl-3.services.conductor is now gen 3 (session_01Kw9UwDEg1prR1m5BgCLfh7); gen 2 forwarded my 00:14Z message there; child told.
 - 2026-12-11T00:15Z: cl-3.maestro is now gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg); gen 12 forwarded my message; child told.
+- 2026-12-11T00:15Z: cl-3.maestro gen 13: starting agents is the conductor's job (parent only); next one goes through cl-3.services.conductor even when Dinis asks here. Gen 13 asked conductor gen 3 to adopt cl-3.services.video-analysis and start my successor from c796590.
