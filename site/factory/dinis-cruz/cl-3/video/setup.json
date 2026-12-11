@@ -122,7 +122,7 @@
     }
   ],
   "vaults": "vaults.json",
-  "reports_to": "cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 12 (https://claude.ai/code/session_01Kw9UwE61uSXwbXASqqy6xJ)",
+  "reports_to": "cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 13 (https://claude.ai/code/session_01Kw9UwEfSoyWnK3co9tP7Sg)",
   "children": [
     {
       "agent": "cl-3.services.video-analysis@dinis",
