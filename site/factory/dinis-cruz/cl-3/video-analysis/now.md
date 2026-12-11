@@ -9,7 +9,7 @@ Updated 2026-12-11T00:16Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 - This area written (interim home; see setup.json home_repository.interim).
 - Licence asked of cl-3.maestro gen 13 (00:18Z; gen 12 retired, forwarded); cl-3.jml, cl-3.abp and cl-3.security-accountant sessions given were inactive, gen 13 asked to pass my set-up to the live reviewers; F number and delivery repository asked of cl-3.services.conductor gen 3, my parent since 00:18Z (adopted; started by cl-3.services.video gen 1).
 - Licence round T-018 open (cl-3.maestro gen 13, 00:18Z): reviewers cl-3.jml gen 7 (session_01Kw9UwEHQWJE8z8wQMe1RbN), cl-3.abp gen 7 (session_01Kw9UwCkkzZRfanTjqAp8Ck), cl-3.security-accountant gen 5 (session_01Kw9UwBAFZJPXqnTjrxVb46). Set-up only until licensed.
-- JML review conditions (Site__Agent__JML dafe924): J1 fixed (parent, recycle 380k, licence state), J2 title already 🟢.
+- JML review: conditions (dafe924), J1 fixed in 28417fe, now pass (Site__Agent__JML 0f92c58). ABP and security-accountant reviews pending.
 
 ## Open, and on whom
 1. Upload of the Suno video and its description: Dinis, in this session.
