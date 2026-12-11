@@ -14,7 +14,7 @@
     "basis": "yes, plan a licensed cl-3 video agent; And start it, since you should never do any work here, since we need to protect your context (Dinis Cruz, cl-3.services.conductor gen 1's session (session_01Kw9UwErsei2EvF8zvfVBju), 2026-12-06 ~21:50 and ~21:52 UTC)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
-  "reports_to": "cl-3.services.conductor@dinis gen 2 (https://claude.ai/code/session_01Kw9UwAvgydjj1FU6YBMESS, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 12 (https://claude.ai/code/session_01Kw9UwE61uSXwbXASqqy6xJ)",
+  "reports_to": "cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 12 (https://claude.ai/code/session_01Kw9UwE61uSXwbXASqqy6xJ)",
   "key": {
     "file": "site/keys/cl-3.services.video.json",
     "commit": "070bbdc",
