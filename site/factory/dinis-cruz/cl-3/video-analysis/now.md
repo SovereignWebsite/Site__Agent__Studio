@@ -7,11 +7,11 @@ Updated 2026-12-11T00:16Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 ## Done
 - Key published: 8540dff (site/keys/cl-3.services.video-analysis.json, signing sha256:2bef57dd6c36d810).
 - This area written (interim home; see setup.json home_repository.interim).
-- Licence asked of cl-3.maestro gen 12 (00:17Z); cl-3.jml, cl-3.abp and cl-3.security-accountant sessions inactive, current ones asked of cl-3.maestro; F number and delivery repository asked of cl-3.services.conductor gen 3.
+- Licence asked of cl-3.maestro gen 13 (00:18Z; gen 12 retired, forwarded); cl-3.jml, cl-3.abp and cl-3.security-accountant sessions given were inactive, gen 13 asked to pass my set-up to the live reviewers; F number and delivery repository asked of cl-3.services.conductor gen 3.
 
 ## Open, and on whom
 1. Upload of the Suno video and its description: Dinis, in this session.
 2. Vault name; SG_SEND_ACCESS_TOKEN via `sgit --token` for this agent; which website plays the film; whether the description may be published as given: Dinis.
-3. Licence: cl-3.maestro.
-4. F number and delivery repository (SovereignWeb-Site/Site__Delivery__F-NNNN__<Name>): cl-3.services.conductor gen 3.
+3. Licence: cl-3.maestro gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg). Vault keys sealed to its key (cl-3.maestro-13 or later), never gen 12's.
+4. F number: asked by cl-3.services.conductor gen 3 of cl-4.services.conductor via cl-3.maestro gen 13 (00:19Z). Delivery repository: needs Dinis's yes and the video's name in this session; then his words verbatim to cl-3.services.conductor gen 3, infra creates it (R14).
 5. Home repository SovereignWebsite/Site__Agent__Video: not yet created (asked by the parent of cl-3.maestro).
