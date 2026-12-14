@@ -1,6 +1,6 @@
 # Video standard for F-0041 (and Dinis's guided tours)
 
-Basis: Dinis Cruz, cl-2.services.video's session, 14 Dec 2026 ~19:20 UTC, on rec-02 v0.2 (MyKneeScore): "This is exactly the standard that I would like all of our videos now to go through, and I'm going to record a whole bunch of others, and then they should kind of have different styles a little bit, not all should look the same, but the key patterns are brilliant."
+Basis: Dinis Cruz, cl-2.services.video's session, 14 Dec 2026 ~20:27 UTC, on rec-02 v0.2 (MyKneeScore): "This is exactly the standard that I would like all of our videos now to go through, and I'm going to record a whole bunch of others, and then they should kind of have different styles a little bit, not all should look the same, but the key patterns are brilliant."
 Reference: rec-02 v1.0 in vault 1xbx1xfl, recordings/rec-02/work/ (build scripts, cards, provenance).
 
 ## Key patterns (every video)
