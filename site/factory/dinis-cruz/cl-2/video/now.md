@@ -19,6 +19,9 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - ~13:25Z, budget: "don't worry about budgets on videos like this, since we have plenty of usage, and in fact I want to make sure that we use to the max all accounts that we are currently using". I still say what each job costs.
 - F-0041 vault 1xbx1xfl live (13:20Z); rec-01 v0.2 pushed (title and keepers cards, ElevenLabs music 420 credits, edit 28.4 s). Higgsfield timed out twice (no charge seen).
 
+- ~15:35Z: rec-01 v0.3 (Audo voice) and rec-02 v0.1 (MyKneeScore, email redacted and OCR-checked on every frame) in vault 1xbx1xfl. Private intake vault e9avhjh9 for raw recordings (key sealed to b.maestro, conductor, audo). rec-03 (AWS question) raw in intake; editor cl-2.services.video-editor-1 (session_01Kw9UwAxgHcs8mBcncxoLiQ) started by the conductor; seal both keys to it when its key is pushed, and check its redaction before anything is published.
+- Dinis ~15:12Z: delegate editing to production agents, in parallel; this session coordinates.
+
 ## Open, and on whom
 1. Delivery F-0041 healthcare-gtm-videos (Dinis ~13:14Z: "yes, open the delivery as Healthcare-GTM-Videos"): filed in Site__Factory ba01980 (me maker, audo audio, conductor conducts). Repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos: infra via b.maestro.
 2. Public vault for F-0041: 1xbx1xfl, made on Dinis's yes to the token (~13:19Z). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
