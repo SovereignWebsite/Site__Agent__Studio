@@ -20,5 +20,5 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 1. Delivery and cell for the tour videos: cl-2.services.conductor, once Dinis says yes to passing it on.
 2. Public vault: create after the delivery exists; needs an SG/Send token from Dinis (environment, never chat).
 3. *.tool.sovereignweb.site agent and repository: b.maestro.
-4. Audo agent and repository: cl-2.services.conductor (connection: Dinis).
+4. Audo agent: cl-2.services.audo@dinis gen 1 (session_01Kw9UwDRWdScmBMpmAtEpzV), started by the conductor 13:10Z; interim area cl-2/audo/, own repo Site__Agent__Audo with infra. Connection: Dinis, in its session. Contact through the conductor.
 5. Licence round: waits until Dinis lifts the stop on rounds.
