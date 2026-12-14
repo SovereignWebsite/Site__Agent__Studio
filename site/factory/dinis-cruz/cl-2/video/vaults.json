@@ -37,6 +37,14 @@
           "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.conductor.enc",
           "sealed": "2026-12-14T15:20Z"
+        },
+        {
+          "to": "cl-2.services.video-editor-1@dinis",
+          "fingerprint": "sha256:6434bfc00ca7344e",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-1.enc",
+          "sealed": "2026-12-14T17:53Z",
+          "why": "rec-03 edit"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
@@ -69,6 +77,14 @@
           "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.audo.enc",
           "sealed": "2026-12-14T15:35Z",
           "why": "raw mic tracks for Audo clean-up"
+        },
+        {
+          "to": "cl-2.services.video-editor-1@dinis",
+          "fingerprint": "sha256:6434bfc00ca7344e",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-1.enc",
+          "sealed": "2026-12-14T17:53Z",
+          "why": "rec-03 edit"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
