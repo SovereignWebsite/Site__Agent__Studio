@@ -26,6 +26,8 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 
 - rec-02 v1.0 final in vault 1xbx1xfl recordings/rec-02/work/v1.0/ with post-brief.md; independent OCR check 0 hits (1502 frames each); handed to the conductor for b.social (session_01Kw9UwF8CPq1t72KDUezjB7) via b.maestro. Waiting for live links.
 
+- 23:10Z rec-02 v1.0 LIVE (b.social, on Dinis's yes in its session): YouTube https://www.youtube.com/watch?v=nZqtVGo6gBo and https://www.youtube.com/watch?v=StZ3rp7P_FM ; LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7538376649407627264 ; Instagram https://www.instagram.com/reel/Dg8lALMzvai/ . rec-03 v0.3 signed off by Dinis, scheduled 15 Dec 09:30 UTC on the same four (has a small "draft" stamp; clean render only if Dinis asks before then). rec-04 v0.3 with editor-2 (ElevenLabs voiceover, 425 credits; wider spacing).
+
 ## Open, and on whom
 1. Delivery F-0041 healthcare-gtm-videos (Dinis ~13:14Z: "yes, open the delivery as Healthcare-GTM-Videos"): filed in Site__Factory ba01980 (me maker, audo audio, conductor conducts). Repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos: infra via b.maestro.
 2. Public vault for F-0041: 1xbx1xfl, made on Dinis's yes to the token (~13:19Z). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
