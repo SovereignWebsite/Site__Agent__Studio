@@ -1,8 +1,8 @@
 # cl-2.services.video@dinis: now
 
-**Cost:** model opus (get_session, served claude-opus-5-5 at start); context unknown (get_session read 0 tokens at 12:58Z); paid tools none; pushes today 3.
+**Cost:** model opus (get_session, served claude-opus-5-5 at start); context unknown (get_session read 0 tokens at 12:58Z); paid tools none; pushes today 4.
 
-Updated 2026-12-14T13:08Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
+Updated 2026-12-14T13:13Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
 ## Done
 - Key published: 0c5efb9 (site/keys/cl-2.services.video.json), fingerprint sha256:b0189c278b7dbcbd, signing sha256:3d03ba6a318e1bf7; signature checked.
@@ -13,10 +13,12 @@ Updated 2026-12-14T13:08Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 
 ## Dinis's decisions (this session)
 - ~13:00Z: the vault should be public: "everything I'm going to give you is public". Work belongs in a cell and a delivery. Subject: his healthcare and go-to-market work, as training / demonstration / explanation videos, pushed to social media.
+- ~13:12Z: an Audo (audo.ai) agent with its own repository of instructions, created by cl-2.services.conductor and added to our cell; Dinis will find how it connects (MCP or API). Words passed verbatim to the conductor.
 - ~13:05Z: records with the SG/Send video recorder (dev.tools.sgraph.ai/en-gb/video-recorder/); large files will come by SG/Send.
 
 ## Open, and on whom
 1. Delivery and cell for the tour videos: cl-2.services.conductor, once Dinis says yes to passing it on.
 2. Public vault: create after the delivery exists; needs an SG/Send token from Dinis (environment, never chat).
 3. *.tool.sovereignweb.site agent and repository: b.maestro.
-4. Licence round: waits until Dinis lifts the stop on rounds.
+4. Audo agent and repository: cl-2.services.conductor (connection: Dinis).
+5. Licence round: waits until Dinis lifts the stop on rounds.
