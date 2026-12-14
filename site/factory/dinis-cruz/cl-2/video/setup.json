@@ -1,0 +1,76 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-2.services.video@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "model": "opus (read from get_session)",
+  "parent": {
+    "agent": "cl-2.services.conductor@dinis (gen 4)",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "grandparent": {
+    "agent": "b.maestro (gen 14)",
+    "session": "session_01Kw9UwFF68a65ZgYuy11P3x"
+  },
+  "started_at": "2026-12-14T12:57Z",
+  "basis": {
+    "words": "ok, so can you start that services video agent here on account b (since this is also where we have the social, suno , higsfield agents)",
+    "context": "what is the agent here for me to give a number of raw video recordings to convert into videos (i.e. guided tours the multiple projects I'm working on)",
+    "who": "Dinis Cruz",
+    "where": "b.maestro gen 14's session (session_01Kw9UwFF68a65ZgYuy11P3x)",
+    "when": "2026-12-14 ~12:56 UTC",
+    "relayed": "by b.maestro gen 14 to cl-2.services.conductor gen 4, then in this session's start prompt"
+  },
+  "start_prompt": "Site__Agent__Conductor dev site/factory/dinis-cruz/cl-2/services/start-prompts/cl-2.services.video.md (cb9dfb5)",
+  "lane": "Turns Dinis's raw recordings (received by vault or SG/Send, never Git) into finished guided-tour videos of his projects: cuts, chapters, captions, titles, audio clean-up; music via account B's Suno agent and stills or inserts via account B's Higgsfield agents, reached through the conductor. Working media in an sgit vault; Git holds text, scripts, hashes and vault references only. Paid generation quoted first and waits for Dinis's yes in this session. Nothing public (public vault, website, post) until Dinis clears it in this session.",
+  "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
+  "home_repository": {
+    "repo": "SovereignWebsite/Site__Agent__Studio",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cl-2/video/",
+    "access": "push (key commit 0c5efb9)"
+  },
+  "working_repositories": [],
+  "key": {
+    "file": "site/keys/cl-2.services.video.json",
+    "commit": "0c5efb9",
+    "fingerprint": "sha256:b0189c278b7dbcbd",
+    "signing_fingerprint": "sha256:3d03ba6a318e1bf7"
+  },
+  "title": "🟢 ⏳ 🎬 cl-2.services.video@dinis (gen 1): waiting for Dinis",
+  "wake": "none scheduled; woken by Dinis or by send_message",
+  "budget": {
+    "owner": "Dinis Cruz",
+    "paid_tools": "none used",
+    "quote_rule": "quote (what, how much, who pays) and Dinis's yes in this session before any paid run",
+    "sg_send": "no token used; ask Dinis in this session",
+    "cost_line": "now.md"
+  },
+  "recycle": {
+    "mark": 600000,
+    "handover_file": "restart.md",
+    "rule": "recycle at 600k tokens with a hand-over, or compact instead while Dinis is working here; keep everything committed and pushed",
+    "successor_started_by": "cl-2.services.conductor@dinis"
+  },
+  "licence": {
+    "state": "not started",
+    "rule": "round waits until Dinis lifts the stop on rounds; reviewers not asked",
+    "model_condition": "twin's: Site__Agent__Maestro site/factory/dinis-cruz/account-c/licence/cl-3.services.video/"
+  },
+  "credentials_used": {
+    "used": [
+      "GitHub (session; git push to Site__Agent__Studio dev)"
+    ],
+    "not_used": [
+      "SG/Send",
+      "Suno",
+      "Higgsfield",
+      "ElevenLabs",
+      "any paid tool"
+    ]
+  },
+  "secrets_incidents": [],
+  "children": [],
+  "role_file": "role.md next to this file"
+}
