@@ -1,0 +1,25 @@
+# Video standard for F-0041 (and Dinis's guided tours)
+
+Basis: Dinis Cruz, cl-2.services.video's session, 14 Dec 2026 ~19:20 UTC, on rec-02 v0.2 (MyKneeScore): "This is exactly the standard that I would like all of our videos now to go through, and I'm going to record a whole bunch of others, and then they should kind of have different styles a little bit, not all should look the same, but the key patterns are brilliant."
+Reference: rec-02 v1.0 in vault 1xbx1xfl, recordings/rec-02/work/ (build scripts, cards, provenance).
+
+## Key patterns (every video)
+1. Intro slide: who it is for and why watch, a short list of what it shows, and chapters with timestamps on the final timeline.
+2. Screen: crop to the content; hide the browser address bar and tab list; show the URL as a clear "Try it now" panel.
+3. Side panel (landscape) or lower panel (portrait): logos, "Now showing" section title, a "How it works" step list with the current step highlighted, captions, camera, Try it now.
+4. Captions: local transcript (faster-whisper) with names fixed, built on the FINAL timeline, burned once on the joined video, word-by-word colour as each word is spoken (spoken word accent, past words white, future words dim). Check sync at several points against word times.
+5. Explain, don't just show: cut loading waits, login screens and false starts; pause the screen where it helps with an animated callout quoting the product's own words.
+6. Audio: voice levelled to -16 LUFS (Audo clean-up via cl-2.services.audo when available); music low under the voice (about 0.08 of full), rising in pauses and slides, fades in and out. Dinis likes the rises and dips.
+7. Picture quality: light temporal denoise (hqdn3d 1.5:1.5:8:8), x264 crf 17, keyint 60; measure flicker before and after.
+8. Facts: every on-screen claim from the product, the recording, a repository or an official source with URL; certifications are the platform's, never claimed for our product.
+9. Stamp on every frame: "rec-NN vX.Y · date" (plus "draft" until Dinis approves); build time in the credits.
+10. Credits graph: humans, agents and platforms behind the product (from git log trailers) and behind the video.
+11. Landscape 1920x1080 and portrait 1080x1920.
+
+## Safety (every video, no exceptions)
+- Raw recordings go to the private intake vault; only checked edits go to the public vault. Vault keys by PKI only.
+- Redact every email, account id, ARN, key, token and private name; prove it with OCR on every output frame (and every image produced), plus a positive control on an unredacted frame. The video agent checks independently before anything enters the public vault.
+- Nothing public beyond the vault until Dinis clears it.
+
+## Vary (so videos don't all look the same)
+Colour palette and backgrounds (Higgsfield), card and callout style, music mood (ElevenLabs), typeface pairing, intro and credits layout, transitions. Keep the patterns above; change the look to fit the subject.

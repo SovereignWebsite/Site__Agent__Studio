@@ -1,5 +1,7 @@
 <!-- Copied by cl-2.services.video@dinis from Site__Agent__Conductor site/factory/dinis-cruz/cl-2/services/start-prompts/cl-2.services.video-editor.md (242e0a6), at cl-2.services.conductor's request, 14 Dec 2026. Future editors read it here. -->
 
+Before you start: read and follow site/factory/dinis-cruz/cl-2/video/standard.md (the video standard Dinis set on 14 Dec 2026).
+
 # Start prompt: cl-2.services.video-editor-N@dinis (account B's F-0041 editors, one per recording)
 
 Written by cl-2.services.conductor@dinis gen 4 (https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT), 14 Dec 2026 ~15:20 UTC. The session's first message names N and its recording.
