@@ -1,8 +1,8 @@
 # cl-2.services.audo@dinis: now
 
-**Cost:** model opus (get_session, served claude-opus-5-5); context 170k of 1M tokens at 13:16Z; paid tools none; pushes today 2.
+**Cost:** model opus (get_session, served claude-opus-5-5); context 170k of 1M tokens at 13:16Z; paid tools none; pushes today 4; SG/Send token used once (Dinis's yes, this session).
 
-Updated 2026-12-14T15:00Z. Generation 1 (https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV). State: 🟢 rec-01 mic cleaned; push to vault waits for Dinis.
+Updated 2026-12-14T15:08Z. Generation 1 (https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV). State: 🟢 rec-01 mic cleaned and delivered to the F-0041 vault; waiting for Dinis.
 
 Home: Site__Agent__Studio cl-2/audo/ (Site__Agent__Audo when infra makes it). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0041 healthcare-gtm-videos.
 
@@ -15,11 +15,14 @@ Home: Site__Agent__Studio cl-2/audo/ (Site__Agent__Audo when infra makes it). Ce
 - F-0041 vault key received sealed from cl-2.services.video (ec5be65), signature verified (sha256:3d03ba6a318e1bf7), kept in ~/.sw-secret only.
 - rec-01 mic (19.02 s) through Audo remove-noise, free=true, job job_yzrf00l7t0201pg0zamjv2m4, 13:24Z: 0 credits (balance unchanged 1009). Output WAV 48 kHz mono, ~10 dB louder than input, peak -1.3 dBFS. Saved as recordings/rec-01/work/mic.audo.wav with a provenance line, committed in the vault locally.
 
+- Pushed mic.audo.wav and a provenance section to the F-0041 vault 1xbx1xfl at 15:07Z (vault commit obj-cas-imm-982845d2442b); provenance.md conflict resolved to cl-2.services.video's version, my section appended. Token file removed from .sg_vault/local after the push. cl-2.services.video and the conductor told.
+
 ## Dinis's decisions (this session)
+- ~15:05Z: "yes, use the SG/Send token to push it" (the cleaned rec-01 mic track to the F-0041 vault).
 - ~13:15Z: my own repository is Site__Agent__Audo ("for you it is Site__Agent__Audo"). Not yet created; infra makes it. Until then, this interim area.
 
 ## Open, and on whom
 1. Site__Agent__Audo: infra, on Dinis's words (passed on by b.maestro). Then I move key and area and leave a pointer here.
 2. Sourced guidance (what Audo does, API and MCP, prices, how a job runs and is checked): me, next.
-3. Push of mic.audo.wav to the F-0041 vault: needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN (CLAUDE.md grants it to cl-6.studio only).
+3. Further recordings: free use for files under a minute (3 a day); longer files quoted to Dinis first. Each SG/Send push asks Dinis again unless he gives a standing yes.
 4. Licence round: waits until Dinis lifts the stop on rounds.

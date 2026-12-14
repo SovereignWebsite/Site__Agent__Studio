@@ -22,9 +22,9 @@
     "fingerprint": "sha256:d0346911391b50fc",
     "signing_fingerprint": "sha256:ffd50f9c4d50c8bc"
   },
-  "state": "🟢 rec-01 mic cleaned (free use), committed in vault locally; push waits for Dinis's yes on the SG/Send token",
+  "state": "🟢 rec-01 mic cleaned and delivered to the F-0041 vault; waiting for Dinis",
   "setup": "site/factory/dinis-cruz/cl-2/audo/setup.json",
-  "updated": "2026-12-14T15:00Z",
+  "updated": "2026-12-14T15:08Z",
   "licence": "not yet: round waits until Dinis lifts the stop on rounds",
   "home": "Site__Agent__Studio site/factory/dinis-cruz/cl-2/audo/ (Site__Agent__Audo when infra makes it)",
   "cell": "account B services cell (cl-2.services.conductor@dinis gen 4)",
