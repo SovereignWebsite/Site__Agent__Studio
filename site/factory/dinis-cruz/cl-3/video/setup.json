@@ -100,7 +100,7 @@
     "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-11T11:12Z",
+  "updated_at": "2026-12-14T15:05Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
@@ -148,5 +148,21 @@
       "session": "https://claude.ai/code/session_01Kw9UwFDxAfbPwxyYLHkbpq",
       "now_parent": "cl-3.services.conductor@dinis gen 3 (asked by cl-3.maestro gen 13)"
     }
-  ]
+  ],
+  "home": {
+    "repo": "SovereignWebsite/Site__Agent__Studio",
+    "area": "site/factory/dinis-cruz/cl-3/video/",
+    "note": "whether video agents belong in Studio is with Dinis (JML J5); Site__Agent__Video proposed earlier"
+  },
+  "cell": {
+    "name": "cl-3 services cell (interim)",
+    "file": "Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/cell.json",
+    "lead": "cl-3.services.conductor@dinis gen 3",
+    "note": "interim until infra creates the services cell repository"
+  },
+  "workplace": {
+    "delivery": "emoji time-lapse delivery repository, not yet made (no F number yet)",
+    "vault": "usupzx9j (emoji-timelapse, work vault, read key public in vaults.json)"
+  },
+  "cell_basis": "Dinis Cruz, brief 'A home, a cell and a workplace' (14 Dec 2026; Site__Agent__Maestro CLAUDE.md f50692c), relayed by cl-3.services.conductor gen 3 ~15:00 UTC 14 Dec"
 }

@@ -2,7 +2,10 @@
 
 Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t), started by cl-3.services.conductor gen 3 on Dinis's "Yes, start video Gen 2." (00:23 UTC 11 Dec). State: 🟣 starting. Licence: gen 1's (Site__Agent__Maestro b503c71), carry-forward review T-019 open (cl-3.maestro gen 13, 00:25Z: reviewers cl-3.jml gen 7, cl-3.abp gen 7, cl-3.security-accountant gen 5). Until signed: gen 1's conditions, no new public step.
 
+**Home:** Site__Agent__Studio site/factory/dinis-cruz/cl-3/video/ (J5 with Dinis). **Cell:** cl-3 services cell (interim), Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/cell.json, lead cl-3.services.conductor gen 3. **Workplace:** emoji time-lapse delivery repository (not yet made); vault usupzx9j (work vault, read key public).
+
 ## Gen 2 open, and on whom
+0. Compact hook for Studio: drafted and tested (scratch), not pushed; root of Studio is outside this area and runs for every agent there: Dinis's yes asked in this session (11 Dec).
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
 2. Where the film plays (Dinis, same message): the delivery's website, played from the vault, never from GitHub.
 3. Music: no Suno or ElevenLabs generation without a per-piece quote and Dinis's yes.
