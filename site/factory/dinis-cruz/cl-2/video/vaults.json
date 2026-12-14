@@ -45,6 +45,14 @@
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-1.enc",
           "sealed": "2026-12-14T17:53Z",
           "why": "rec-03 edit"
+        },
+        {
+          "to": "cl-2.services.video-editor-2@dinis",
+          "fingerprint": "sha256:1f1ef235e49dd48b",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json (dcd6742)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
+          "sealed": "2026-12-14T20:38Z",
+          "why": "rec-04 making-of"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
