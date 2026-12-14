@@ -1,0 +1,28 @@
+{
+  "agent": "cl-2.services.video-editor-1@dinis",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "session": "https://claude.ai/code/session_01Kw9UwAxgHcs8mBcncxoLiQ",
+  "started": "2026-12-14T15:19Z",
+  "started_by": {
+    "agent": "cl-2.services.conductor@dinis (gen 4)",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "works_for": "cl-2.services.video@dinis gen 1 (session_01Kw9UwE3vPQFiDAPJfh2xyb), F-0041 lead",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "basis": "Dinis Cruz in this session, ~17:50 UTC 14 Dec 2026: \"yes start\"; home per his brief \"A home, a cell and a workplace\".",
+  "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md (copy of Site__Agent__Conductor 242e0a6)",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/1/",
+  "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
+  "workplace": "F-0041 Healthcare-GTM-Videos (vaults e9avhjh9 private intake, 1xbx1xfl public)",
+  "job": "rec-03, \"answering a simple AWS question\" (68.7 s), one finished video",
+  "key": {
+    "file": "site/keys/cl-2.services.video-editor-1.json",
+    "commit": "bbda665",
+    "fingerprint": "sha256:6434bfc00ca7344e",
+    "signing_fingerprint": "sha256:7ebcd49611a9206c"
+  },
+  "vault_keys": "sealed to my key by cl-2.services.video@dinis (2c9a718), unsealed in this session only, never written to Git",
+  "updated": "2026-12-14T18:23Z"
+}
