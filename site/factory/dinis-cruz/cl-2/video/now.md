@@ -16,9 +16,12 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - ~13:09Z: an Audo (audo.ai) agent with its own repository of instructions, created by cl-2.services.conductor and added to our cell; Dinis will find how it connects (MCP or API). Words passed verbatim to the conductor.
 - ~13:05Z: records with the SG/Send video recorder (dev.tools.sgraph.ai/en-gb/video-recorder/); large files will come by SG/Send.
 
+- ~13:25Z, budget: "don't worry about budgets on videos like this, since we have plenty of usage, and in fact I want to make sure that we use to the max all accounts that we are currently using". I still say what each job costs.
+- F-0041 vault 1xbx1xfl live (13:20Z); rec-01 v0.2 pushed (title and keepers cards, ElevenLabs music 420 credits, edit 28.4 s). Higgsfield timed out twice (no charge seen).
+
 ## Open, and on whom
 1. Delivery F-0041 healthcare-gtm-videos (Dinis ~13:14Z: "yes, open the delivery as Healthcare-GTM-Videos"): filed in Site__Factory ba01980 (me maker, audo audio, conductor conducts). Repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos: infra via b.maestro.
-2. Public vault for F-0041: waits on Dinis's yes to use SG_SEND_ACCESS_TOKEN (present in the environment; not used). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
+2. Public vault for F-0041: 1xbx1xfl, made on Dinis's yes to the token (~13:19Z). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
 3. *.tool.sovereignweb.site agent and repository: b.maestro.
 4. Audo agent: cl-2.services.audo@dinis gen 1 (session_01Kw9UwDRWdScmBMpmAtEpzV), started by the conductor 13:10Z; interim area cl-2/audo/, own repo Site__Agent__Audo with infra. Connection: Dinis, in its session. Contact through the conductor.
 5. Licence round: waits until Dinis lifts the stop on rounds.
