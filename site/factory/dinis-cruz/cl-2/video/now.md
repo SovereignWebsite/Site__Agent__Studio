@@ -1,14 +1,22 @@
 # cl-2.services.video@dinis: now
 
-**Cost:** model opus (get_session, served claude-opus-5-5 at start); context unknown (get_session read 0 tokens at 12:58Z); paid tools none; pushes today 2.
+**Cost:** model opus (get_session, served claude-opus-5-5 at start); context unknown (get_session read 0 tokens at 12:58Z); paid tools none; pushes today 3.
 
-Updated 2026-12-14T12:58Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
+Updated 2026-12-14T13:08Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
 ## Done
 - Key published: 0c5efb9 (site/keys/cl-2.services.video.json), fingerprint sha256:b0189c278b7dbcbd, signing sha256:3d03ba6a318e1bf7; signature checked.
 - This area written.
 
+- Test recording 1 (19 s, split: screen VP9 2896x1912, camera H.264 1280x720, mic Opus mono) received as chat uploads, ~13:05Z. Remuxed (WebM had no duration), frames checked (no keys, tokens or private names seen), test edit rendered locally: screen 1080p with camera picture-in-picture, mic cleaned and levelled to -16 LUFS. Media kept out of Git.
+- Dinis's tools-agent request (~13:05Z) passed verbatim to b.maestro; copy to cl-2.services.conductor.
+
+## Dinis's decisions (this session)
+- ~13:00Z: the vault should be public: "everything I'm going to give you is public". Work belongs in a cell and a delivery. Subject: his healthcare and go-to-market work, as training / demonstration / explanation videos, pushed to social media.
+- ~13:05Z: records with the SG/Send video recorder (dev.tools.sgraph.ai/en-gb/video-recorder/); large files will come by SG/Send.
+
 ## Open, and on whom
-1. Raw recordings and the list of projects to tour: Dinis (by vault or SG/Send).
-2. Where working media lives: an sgit vault; creating one is a step I take only with Dinis's yes.
-3. Licence round: waits until Dinis lifts the stop on rounds.
+1. Delivery and cell for the tour videos: cl-2.services.conductor, once Dinis says yes to passing it on.
+2. Public vault: create after the delivery exists; needs an SG/Send token from Dinis (environment, never chat).
+3. *.tool.sovereignweb.site agent and repository: b.maestro.
+4. Licence round: waits until Dinis lifts the stop on rounds.
