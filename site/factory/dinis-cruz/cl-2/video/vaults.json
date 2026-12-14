@@ -62,6 +62,13 @@
           "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
           "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.conductor.enc",
           "sealed": "2026-12-14T15:20Z"
+        },
+        {
+          "to": "cl-2.services.audo@dinis",
+          "fingerprint": "sha256:d0346911391b50fc",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.audo.enc",
+          "sealed": "2026-12-14T15:35Z",
+          "why": "raw mic tracks for Audo clean-up"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
