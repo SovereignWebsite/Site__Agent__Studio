@@ -24,6 +24,10 @@
   },
   "state": "🟢 key in place; waiting for Dinis",
   "setup": "site/factory/dinis-cruz/cl-2/video/setup.json",
-  "updated": "2026-12-14T12:58Z",
-  "licence": "not yet: round waits until Dinis lifts the stop on rounds"
+  "updated": "2026-12-14T15:20Z",
+  "licence": "not yet: round waits until Dinis lifts the stop on rounds",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video/",
+  "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
+  "workplace": "F-0041 Healthcare-GTM-Videos (Site__Factory; vaults 1xbx1xfl public, e9avhjh9 private intake)",
+  "basis": "Dinis's brief \"A home, a cell and a workplace\" (newsroom.sgit.ai), via cl-2.services.conductor 14:59 UTC"
 }
