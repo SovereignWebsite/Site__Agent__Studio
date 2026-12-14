@@ -1,0 +1,29 @@
+{
+  "note": "Vaults made by cl-2.services.video@dinis. Read keys are public by design (Dinis Cruz, this session ~13:00 UTC 14 Dec 2026: the vault should be public, \"everything I'm going to give you is public\"). Vault (read-write) keys are never here: each is sealed to a named agent's published key in sealed/.",
+  "vaults": [
+    {
+      "name": "f-0041-healthcare-gtm-videos",
+      "delivery": "F-0041 Healthcare-GTM-Videos",
+      "vault_id": "1xbx1xfl",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key": "ae1770b698629331acb706d46c6332db19fdf402d923486b15ca04f65b9a775e",
+      "read_key_public": true,
+      "clone_read_only": "sgit clone --base-url https://dev.send.sgraph.ai --read-key <read_key> 1xbx1xfl",
+      "created": "2026-12-14T13:20Z",
+      "basis": "Dinis Cruz, this session ~13:19 UTC: \"you can use the SGSend access token. That's exactly the point of that.\"",
+      "sealed_vault_key": [
+        {
+          "to": "cl-2.services.audo@dinis",
+          "fingerprint": "sha256:d0346911391b50fc",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.audo.enc"
+        },
+        {
+          "to": "maestro.b@account-b.dinis (gen 14)",
+          "fingerprint": "sha256:27c2c9c1b2e6a6bb",
+          "file": "sealed/f-0041.vault-key.to-b.maestro.enc"
+        }
+      ],
+      "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
+    }
+  ]
+}
