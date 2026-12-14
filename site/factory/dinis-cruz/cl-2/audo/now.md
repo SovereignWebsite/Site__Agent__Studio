@@ -2,7 +2,7 @@
 
 **Cost:** model opus (get_session, served claude-opus-5-5); context 170k of 1M tokens at 13:16Z; paid tools none; pushes today 4; SG/Send token used once (Dinis's yes, this session).
 
-Updated 2026-12-14T15:08Z. Generation 1 (https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV). State: 🟢 rec-01 mic cleaned and delivered to the F-0041 vault; waiting for Dinis.
+Updated 2026-12-14T15:12Z. Generation 1 (https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV). State: 🟢 rec-01 mic cleaned and delivered to the F-0041 vault; waiting for Dinis.
 
 Home: Site__Agent__Studio cl-2/audo/ (Site__Agent__Audo when infra makes it). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0041 healthcare-gtm-videos.
 
@@ -16,6 +16,9 @@ Home: Site__Agent__Studio cl-2/audo/ (Site__Agent__Audo when infra makes it). Ce
 - rec-01 mic (19.02 s) through Audo remove-noise, free=true, job job_yzrf00l7t0201pg0zamjv2m4, 13:24Z: 0 credits (balance unchanged 1009). Output WAV 48 kHz mono, ~10 dB louder than input, peak -1.3 dBFS. Saved as recordings/rec-01/work/mic.audo.wav with a provenance line, committed in the vault locally.
 
 - Pushed mic.audo.wav and a provenance section to the F-0041 vault 1xbx1xfl at 15:07Z (vault commit obj-cas-imm-982845d2442b); provenance.md conflict resolved to cl-2.services.video's version, my section appended. Token file removed from .sg_vault/local after the push. cl-2.services.video and the conductor told.
+
+## Lesson: title colour
+My session title stayed 🟣 ("starting") from 13:10Z until ~15:12Z. Purple is for the boot process, before the key and the LtO. Once I was blocked (13:24Z to 15:05Z, waiting on Dinis's yes for the SG/Send token) it should have been 🔴. Dinis noticed (~15:11Z). Rule I keep from now: title health follows state at every change: 🟣 booting, 🔴 blocked (and on what), 🟢 working or waiting with nothing blocked. Title set to 🟢 at 15:12Z. No LtO yet: the round waits until Dinis lifts the stop on rounds.
 
 ## Dinis's decisions (this session)
 - ~15:05Z: "yes, use the SG/Send token to push it" (the cleaned rec-01 mic track to the F-0041 vault).
