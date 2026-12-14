@@ -1,0 +1,29 @@
+{
+  "agent": "cl-2.services.audo@dinis",
+  "name": "cl-2.services.audo",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "project": "Audo (audo.ai) audio clean-up for Dinis's work, account B",
+  "role": "Account B's agent for Dinis's Audo account (audo.ai, AI audio clean-up such as background noise removal). First job: sourced instructions and guidance from Audo's public documentation (what it does, how to connect by API or MCP, what each operation costs, how a job runs and is checked), nothing invented. Audio and media in an sgit vault, never Git. Every paid job quoted first (tool, minutes, credits, who pays) and waits for Dinis's yes in this session. First use once cleared: clean-up of cl-2.services.video's raw tour recordings, through the conductor.",
+  "session": "https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV",
+  "started": "2026-12-14T13:10Z",
+  "started_by": {
+    "agent": "cl-2.services.conductor@dinis (gen 4)",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT",
+    "basis": "yes that works and I will see what is the way to connect (via MCP or API) can you ask the services.conductor to create it and add it to our cell"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "reports_to": "cl-2.services.conductor@dinis (gen 4) (https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT) (send_message)",
+  "own_repository": "SovereignWebsite/Site__Agent__Audo (confirmed by Dinis in this session ~13:15Z; not yet created; for infra)",
+  "key": {
+    "file": "site/keys/cl-2.services.audo.json",
+    "commit": "840d233",
+    "fingerprint": "sha256:d0346911391b50fc",
+    "signing_fingerprint": "sha256:ffd50f9c4d50c8bc"
+  },
+  "state": "🟢 key in place; Audo key connected by Dinis; waiting for Dinis",
+  "setup": "site/factory/dinis-cruz/cl-2/audo/setup.json",
+  "updated": "2026-12-14T13:17Z",
+  "licence": "not yet: round waits until Dinis lifts the stop on rounds"
+}

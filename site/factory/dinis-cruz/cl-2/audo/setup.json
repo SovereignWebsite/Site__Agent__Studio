@@ -1,0 +1,77 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-2.services.audo@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwDRWdScmBMpmAtEpzV",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "model": "opus (read from get_session)",
+  "parent": {
+    "agent": "cl-2.services.conductor@dinis (gen 4)",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "grandparent": {
+    "agent": "b.maestro (gen 14)",
+    "session": "session_01Kw9UwFF68a65ZgYuy11P3x"
+  },
+  "started_at": "2026-12-14T13:10Z",
+  "basis": {
+    "words": "yes that works and I will see what is the way to connect (via MCP or API) can you ask the services.conductor to create it and add it to our cell",
+    "context": "note that we also have an account on https://audo.ai/ which has some super powerful tools (AI powered) to clean up audio and other things (for example to remove background noice, which is quite spectacularly good) do you have access to it here? (and do we have an agent for it? that has created the repo with all the instructions and guidance)",
+    "who": "Dinis Cruz",
+    "where": "cl-2.services.video@dinis gen 1's session (session_01Kw9UwE3vPQFiDAPJfh2xyb)",
+    "when": "2026-12-14 ~13:08 and ~13:12 UTC",
+    "relayed": "by cl-2.services.video to cl-2.services.conductor gen 4, then in this session's start prompt"
+  },
+  "start_prompt": "Site__Agent__Conductor dev site/factory/dinis-cruz/cl-2/services/start-prompts/cl-2.services.audo.md (22abbbc)",
+  "lane": "Account B's agent for Dinis's Audo account (audo.ai, AI audio clean-up such as background noise removal). First job: sourced instructions and guidance from Audo's public documentation (what it does, how to connect by API or MCP, what each operation costs, how a job runs and is checked), nothing invented. Audio and media in an sgit vault, never Git. Every paid job quoted first (tool, minutes, credits, who pays) and waits for Dinis's yes in this session. First use once cleared: clean-up of cl-2.services.video's raw tour recordings, through the conductor.",
+  "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
+  "home_repository": {
+    "repo": "SovereignWebsite/Site__Agent__Studio",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cl-2/audo/",
+    "access": "push (key commit 840d233)",
+    "interim": true,
+    "move_to": "SovereignWebsite/Site__Agent__Audo when infra creates it (Dinis, this session, ~13:15Z: 'for you it is Site__Agent__Audo')"
+  },
+  "working_repositories": [],
+  "key": {
+    "file": "site/keys/cl-2.services.audo.json",
+    "commit": "840d233",
+    "fingerprint": "sha256:d0346911391b50fc",
+    "signing_fingerprint": "sha256:ffd50f9c4d50c8bc"
+  },
+  "title": "🟢 ⏳ 🎚️ cl-2.services.audo@dinis (gen 1): waiting for Dinis",
+  "wake": "none scheduled; woken by Dinis or by send_message",
+  "budget": {
+    "owner": "Dinis Cruz",
+    "paid_tools": "none used",
+    "quote_rule": "quote (tool, minutes, credits, who pays) and Dinis's yes in this session before any paid run; test calls send free=true",
+    "cost_line": "now.md"
+  },
+  "recycle": {
+    "mark": 600000,
+    "handover_file": "restart.md",
+    "rule": "recycle at 600k tokens with a hand-over, or compact instead while Dinis is working here; keep everything committed and pushed",
+    "successor_started_by": "cl-2.services.conductor@dinis"
+  },
+  "licence": {
+    "state": "not started",
+    "rule": "round waits until Dinis lifts the stop on rounds; reviewers not asked"
+  },
+  "credentials_used": {
+    "used": [
+      "GitHub (session; git push to Site__Agent__Studio dev)",
+      "Audo API key: network secret (Bearer, Authorization header, host audo.ai) on the Default environment, added by Dinis ~13:14Z; value never seen. Used once: GET /api/v1/account at 13:14:46Z, read-only, no spend"
+    ],
+    "not_used": [
+      "SG/Send",
+      "Suno",
+      "Higgsfield",
+      "ElevenLabs",
+      "any paid Audo tool"
+    ]
+  },
+  "secrets_incidents": [],
+  "children": [],
+  "role_file": "role.md next to this file"
+}
