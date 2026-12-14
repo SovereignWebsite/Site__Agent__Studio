@@ -17,8 +17,8 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - ~13:05Z: records with the SG/Send video recorder (dev.tools.sgraph.ai/en-gb/video-recorder/); large files will come by SG/Send.
 
 ## Open, and on whom
-1. Delivery and cell for the tour videos: cl-2.services.conductor, once Dinis says yes to passing it on.
-2. Public vault: create after the delivery exists; needs an SG/Send token from Dinis (environment, never chat).
+1. Delivery F-0041 healthcare-gtm-videos (Dinis ~13:14Z: "yes, open the delivery as Healthcare-GTM-Videos"): filed in Site__Factory ba01980 (me maker, audo audio, conductor conducts). Repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos: infra via b.maestro.
+2. Public vault for F-0041: waits on Dinis's yes to use SG_SEND_ACCESS_TOKEN (present in the environment; not used). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
 3. *.tool.sovereignweb.site agent and repository: b.maestro.
 4. Audo agent: cl-2.services.audo@dinis gen 1 (session_01Kw9UwDRWdScmBMpmAtEpzV), started by the conductor 13:10Z; interim area cl-2/audo/, own repo Site__Agent__Audo with infra. Connection: Dinis, in its session. Contact through the conductor.
 5. Licence round: waits until Dinis lifts the stop on rounds.
