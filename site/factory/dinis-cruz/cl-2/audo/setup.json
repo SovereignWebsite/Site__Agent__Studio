@@ -22,7 +22,7 @@
     "when": "2026-12-14 ~13:08 and ~13:12 UTC",
     "relayed": "by cl-2.services.video to cl-2.services.conductor gen 4, then in this session's start prompt"
   },
-  "start_prompt": "Site__Agent__Conductor dev site/factory/dinis-cruz/cl-2/services/start-prompts/cl-2.services.audo.md (22abbbc)",
+  "start_prompt": "Site__Agent__Conductor dev site/factory/dinis-cruz/cl-2/services/start-prompts/cl-2.services.audo.md (3d6d843)",
   "lane": "Account B's agent for Dinis's Audo account (audo.ai, AI audio clean-up such as background noise removal). First job: sourced instructions and guidance from Audo's public documentation (what it does, how to connect by API or MCP, what each operation costs, how a job runs and is checked), nothing invented. Audio and media in an sgit vault, never Git. Every paid job quoted first (tool, minutes, credits, who pays) and waits for Dinis's yes in this session. First use once cleared: clean-up of cl-2.services.video's raw tour recordings, through the conductor.",
   "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
   "home_repository": {
@@ -73,5 +73,9 @@
   },
   "secrets_incidents": [],
   "children": [],
-  "role_file": "role.md next to this file"
+  "role_file": "role.md next to this file",
+  "home": "Site__Agent__Studio site/factory/dinis-cruz/cl-2/audo/ (Site__Agent__Audo when infra makes it)",
+  "cell": "account B services cell (cl-2.services.conductor@dinis gen 4)",
+  "workplace": "F-0041 healthcare-gtm-videos (audio clean-up; maker cl-2.services.video)",
+  "home_cell_workplace_basis": "Dinis's brief 'A home, a cell and a workplace' (newsroom.sgit.ai), via b.maestro; start prompt Site__Agent__Conductor 3d6d843"
 }
