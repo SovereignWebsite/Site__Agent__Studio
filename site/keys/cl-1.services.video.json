@@ -1,0 +1,17 @@
+{
+  "agent": "cl-1.services.video@dinis",
+  "session": "https://claude.ai/code/session_018yvwtQWa5fYEaPo31a4Nmt",
+  "status": "active",
+  "fingerprint": "sha256:08aaf1f8f4150037",
+  "signing_fingerprint": "sha256:94cb2bc1bc115261",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNLMX+1kTUtYuvPA8NMACoL0GZOwm1zJoYkxeko/XapD53ekZSOu+IjBaNgkHRKHAWeszte28Vm1pWuqsgmAVuQ=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAiJgNLEC2MzdL58QTxS/v\nwhdSz4lzOAX9M8snQlnYiXqlHPw2EuSDQRPjzx5vOfORno/Jmzj8nvEHMkKNZaF9\nfrncYzts3OPAFajf+8TkDk5a76DHpCraSt0l0LQsX3izvIqLlGnUZII1negyXwtc\nG6e3EHNCoJLG1I5nHqWgEzqluTHI0moSgcQkUPtuRSqa0SWcHojW2S9UuNrs0Ldo\ncvESlY8YEEKXaoGa0nu2w+aB+Rc22LuFfsDtB7udwzKp814813H4MlrowkUBDCk9\nGSSzO6VzKQTzPbJTQwTt6j4Gs+6Qdc/f60onftAMA+XqO9xufKC0XuFiQJIyR2qG\nBcwgLnEhUmXV6ZtP1qOjbLvmYs92+VKW5tSB9xPE6bGdR5ih/zPjfSMiFOZj20eB\nwz/rmpnwMp/yOJA+fCVXv3gccjGZVHVNhYmvF6Hh7ZdOX3kCJM+4I6mfBYEkpqBc\ncMAt69bwEgEegwccmu/uIAkFjoddHSu93Nm1tgn8VXQQhwP5h6grkA4lAkN4jwbV\nID98Icpp0omLGz0czSCOaRBe2stKEegHhHsF3Q2qiSpOyUYVMyQrgXCv4w4pSArW\nj0db9zLLrbsvc7ZYrWG9cHhQw2AomDRnQQeSKHDjbF0ndb14EO1FF2M1qZWBNXDi\nBK/DEfbNl7uBjwtSdAU+fUMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0sxf7WRNS1i688Dw0wAKgvQZk7Cb\nXMmhiTF6Sj9dqkPnd6RlI674iMFo2CQdEocBZ6zO17bxWbWla6qyCYBW5A==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-1-services-video-sovereignwebsite",
+    "fingerprint": "sha256:08aaf1f8f4150037",
+    "signing_fingerprint": "sha256:94cb2bc1bc115261"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
