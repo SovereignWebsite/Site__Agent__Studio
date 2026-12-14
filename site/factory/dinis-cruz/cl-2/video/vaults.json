@@ -53,6 +53,14 @@
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
           "sealed": "2026-12-14T20:38Z",
           "why": "rec-04 making-of"
+        },
+        {
+          "to": "cl-2.services.video-editor-3@dinis",
+          "fingerprint": "sha256:2e95a04ea1847665",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-3.json (3c8a92e)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-3.enc",
+          "sealed": "2026-12-14T23:26Z",
+          "why": "rec-05 Yes, you can copy it"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
