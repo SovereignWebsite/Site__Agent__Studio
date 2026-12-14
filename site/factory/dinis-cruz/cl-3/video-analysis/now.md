@@ -1,8 +1,13 @@
 # cl-3.services.video-analysis@dinis: now
 
-Updated 2026-12-11T11:11Z. State: 🟢 🙋 set up; licence asked; waiting on Dinis's upload and answers.
+Updated 2026-12-14T15:02Z. State: 🟢 🙋 set up; licence asked; waiting on Dinis's upload and answers.
 
 **Cost:** model opus (served claude-opus-5-5); context about 60k tokens; cost_usd not reported yet (get_session shows none); paid tools none; pushes today 3; wakes from others today 0.
+
+## Home, cell, workplace
+- Home: Site__Agent__Studio dev, this area (interim; target Site__Agent__Video).
+- Cell: cl-3 services cell (interim), Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/cell.json.
+- Workplace: F-0034's delivery repository (infra creates it; not yet seen).
 
 ## Done
 - Key published: 8540dff (site/keys/cl-3.services.video-analysis.json, signing sha256:2bef57dd6c36d810).
