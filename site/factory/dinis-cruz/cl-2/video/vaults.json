@@ -33,6 +33,24 @@
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
+    },
+    {
+      "name": "f-0041-intake",
+      "delivery": "F-0041 Healthcare-GTM-Videos",
+      "vault_id": "e9avhjh9",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key_public": false,
+      "purpose": "Private intake for raw recordings before they are checked; only checked, redacted edits go to the public vault 1xbx1xfl.",
+      "why": "14 Dec ~15:15 UTC: pushing rec-02's raw screen (shows an account email) to the public vault was refused; raw material needs a private vault.",
+      "created": "2026-12-14T15:20Z",
+      "sealed_vault_key": [
+        {
+          "to": "maestro.b@account-b.dinis (gen 14)",
+          "fingerprint": "sha256:27c2c9c1b2e6a6bb",
+          "file": "sealed/f-0041-intake.vault-key.to-b.maestro.enc"
+        }
+      ],
+      "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
     }
   ],
   "rule": "Vault keys are delivered only by PKI: sealed with sgit pki encrypt to the recipient's published key, signed by the sender, never in plain text (Dinis Cruz, this session ~14:30 UTC 14 Dec 2026: \"the key is to make sure that those vault keys are all delivered via PKI\"; \"yes please use vaults like that (across agents and accounts)\")."
