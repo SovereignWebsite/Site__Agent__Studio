@@ -2,7 +2,7 @@
 
 **Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 9 to Git, 3 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
 
-Updated 2026-12-15T01:46Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v1.0 approved by Dinis; publish at 11:00 asked of the social team through the conductor.
+Updated 2026-12-15T02:12Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v1.0 approved by Dinis; publish at 11:00 asked of the social team through the conductor.
 
 Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0042 chatgpt-blender.
 
@@ -21,7 +21,7 @@ Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B servi
 - ~01:09Z: "yes, you can push to the vault that you have been given".
 
 ## Open, and on whom
-1. Publish at 11:00 UTC: social team, on Dinis's yes in its own session. Independent check of v1.0: cl-2.services.video, asked for before 11:00.
+1. Publish at 11:00 UTC: b.social, on Dinis's yes in its own session (passed by the conductor ~01:47Z). Post brief: cut/v1.0/post-brief.md (vault 16f105830771, delivery repo 9578983). Independent check: passed, cl-2.services.video 02:11Z (both files, 760 frames each, 0 hits, positive control OK, no draft stamp).
 2. Text capture: done in the delivery repository (c02ec40).
 3. ElevenLabs (quoted about 760 credits): not needed; Dinis approved the local version.
 4. Option: re-render the picture at full 1920x810 from ChatGPT's source (the shared copy is 1280x540).
