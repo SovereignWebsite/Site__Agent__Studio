@@ -30,6 +30,8 @@ Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 
 - 23:14Z rec-01 (first test recording) removed from vault 1xbx1xfl's head on Dinis's word ("just an experiment"); still in the vault history.
 
+- 15 Dec ~00:45Z rec-04 (making-of) signed off by Dinis: "The how to video is perfect, can you hand it over to social and ask to be published at 12pm". editor-2 rendering v1.0 (stamp only); then my check, post brief, conductor to b.social for 12:00 (UK time = UTC, to confirm). rec-06 Knee VR MVP: editor-4 started, key sealed (a0af673).
+
 ## Open, and on whom
 1. Delivery F-0041 healthcare-gtm-videos (Dinis ~13:14Z: "yes, open the delivery as Healthcare-GTM-Videos"): filed in Site__Factory ba01980 (me maker, audo audio, conductor conducts). Repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos: infra via b.maestro.
 2. Public vault for F-0041: 1xbx1xfl, made on Dinis's yes to the token (~13:19Z). Vault key to be sealed to cl-2.services.audo (sha256:d0346911391b50fc) and b.maestro, per Dinis's recommendation ~13:14Z; only the vault id and how it is sealed go in this area.
