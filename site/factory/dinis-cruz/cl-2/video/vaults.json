@@ -132,6 +132,13 @@
           "to": "cl-2.services.conductor@dinis (gen 4)",
           "fingerprint": "sha256:b151588cb20e9f94",
           "file": "sealed/f-0042.vault-key.to-cl-2.services.conductor.enc"
+        },
+        {
+          "to": "cl-2.services.blender-curator@dinis",
+          "fingerprint": "sha256:2e681367792e9de2",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.blender-curator.json (38e4f79)",
+          "file": "sealed/f-0042.vault-key.to-cl-2.services.blender-curator.enc",
+          "sealed": "2026-12-15T01:08Z"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, signed sha256:b0189c278b7dbcbd"
