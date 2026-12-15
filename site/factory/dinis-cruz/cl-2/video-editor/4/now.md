@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-15T03:15Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟡 rec-06 v0.1 (landscape) and v0.2 (portrait, 2:53, safe zones) in vault 1xbx1xfl and shown to Dinis; waiting on his review and the video agent's redaction check.
+Updated 2026-12-15T06:21Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟡 rec-06 v0.1 (landscape) and v0.2 (portrait, 2:53, safe zones) in vault 1xbx1xfl and shown to Dinis; video agent's independent check CLEAN on both (06:20Z); waiting on Dinis's review.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
@@ -16,7 +16,9 @@ Updated 2026-12-15T03:15Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 - rec-06 v0.2 portrait on Dinis's note (~02:40Z): 2:53 (N11 and N13 left out, shorter cards), all text between y 270 and 1580 for Instagram and YouTube. Vault head c546d65644ae, recordings/rec-06-knee-vr-mvp/v0.2/. OCR 1933 frames, 0 hits.
 - Delivery repo SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev (Dinis's yes ~02:40Z to attach it): my key, then videos/rec-06-knee-vr-mvp/ script-v0.1.md, facts.md, provenance-v0.1.md, provenance-v0.2.md.
 
+- Lifted OCR pass (standard 818c98f): v0.1 2112 frames, v0.2 1933 frames, 0 hits; faint-colour control found. In provenance (vault 8002c58480c6, delivery repo c7bee1f).
+- cl-2.services.video independent check: v0.2 portrait clean (05:55Z), v0.1 landscape clean (06:20Z).
+
 ## Open, and on whom
 1. Dinis's review of v0.1: Dinis, here or via the video agent.
-2. Independent redaction check: cl-2.services.video.
-3. Public release beyond the vault: Dinis, in the video agent's session.
+2. Public release beyond the vault: Dinis, in the video agent's session.
