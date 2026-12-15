@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-15T16:06Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟡 rec-06 done (v1.0 checked clean by the video agent 16:04Z, handed to b.social); see restart.md. rec-10 waiting on Dinis's yes in this session.
+Updated 2026-12-15T18:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟢 rec-06 done (see restart.md); rec-10 (Health check template) started.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
@@ -21,10 +21,10 @@ Updated 2026-12-15T16:06Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 
 - rec-06 v1.0 on Dinis's approval (relayed 14:25Z): card zoom removed, stamp without draft; landscape 3:15 f82f2b4a..., portrait 2:53 c49d9480...; plain and lifted OCR 0 hits (1942 and 1818 frames); provenance and post brief in vault and delivery repo (588407d).
 
-## Next job offered: rec-10 (Health check template), not started
-- Basis, Dinis Cruz in cl-2.services.video's session, 15 Dec 2026, relayed verbatim by it: ~15:05 UTC "have we created a video for https://health-check.template.sovereignweb.site/ ?"; asked by the video agent "Shall I brief editor-4 for a health-check template video as rec-10?", ~15:10 UTC "which now has really cool 3D features". Not an explicit yes, so asked in this session ~15:16 UTC; waiting on his answer.
+## rec-10 (Health check template): started 18:53Z
+- Basis, Dinis Cruz in cl-2.services.video's session, 15 Dec 2026, relayed verbatim by it: ~15:05 UTC "have we created a video for https://health-check.template.sovereignweb.site/ ?"; asked by the video agent "Shall I brief editor-4 for a health-check template video as rec-10?", ~15:10 UTC "which now has really cool 3D features". Not an explicit yes, so asked in this session ~15:16 UTC. Dinis's yes, typed in the video agent's session ~16:45 UTC and relayed verbatim by it (18:52Z): "Can you say yes for me on session 4?" Paid generation still needs his yes to a quote in this session.
 - Brief: site/factory/dinis-cruz/cl-2/video/briefs/rec-10-health-check-template.md (3dc5bf7). Conductor's yes to taking it in this session after rec-06 (15:14Z), with text in the F-0041 delivery repo, media in the vault, quotes before paid generation, both OCR passes; recycle at 600k tokens.
 
 ## Open, and on whom
-1. rec-10: Dinis's yes in this session.
+1. rec-10 script fact check, narration and music: cl-2.services.video.
 2. Public release beyond the vault: Dinis, in the video agent's session.
