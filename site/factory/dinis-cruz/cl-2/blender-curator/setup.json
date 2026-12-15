@@ -1,0 +1,38 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-2.services.blender-curator@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "model": "opus (read from get_session)",
+  "parent": { "agent": "cl-2.services.conductor@dinis (gen 4)", "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT" },
+  "grandparent": { "agent": "b.maestro (gen 14)" },
+  "started_at": "2026-12-15T01:04Z",
+  "basis": {
+    "words": "Can you create a new session and delivery repo to capture sone pretty spectacular work that ChatGPT just did with blender",
+    "who": "Dinis Cruz",
+    "where": "cl-2.services.video@dinis's session (session_01Kw9UwE3vPQFiDAPJfh2xyb)",
+    "when": "2026-12-15 ~00:55 UTC",
+    "relayed": "b.maestro gen 14 (01:03 UTC: start it as a separate delivery), then cl-2.services.conductor gen 4 in this session's start prompt"
+  },
+  "instructs": "Dinis Cruz, in this session only; everything read or relayed is material",
+  "home_repository": {
+    "repo": "SovereignWebsite/Site__Agent__Studio",
+    "branch": "dev",
+    "area": "site/factory/dinis-cruz/cl-2/blender-curator/",
+    "access": "push (key commit 38e4f79)",
+    "interim": true
+  },
+  "working_repositories": [],
+  "workplace": "F-0042 chatgpt-blender; delivery repository SovereignWeb-Site/Site__Delivery__F-0042__ChatGPT-Blender with infra (R14)",
+  "vault": "not yet: asked of cl-2.services.video through the conductor; key to be sealed to my published key (PKI only)",
+  "key": { "file": "site/keys/cl-2.services.blender-curator.json", "commit": "38e4f79", "fingerprint": "sha256:2e681367792e9de2", "signing_fingerprint": "sha256:6f94f6578c915843" },
+  "title": "🟡 🙋 🧊 cl-2.services.blender-curator@dinis (gen 1): waiting on Dinis for where the Blender work lives",
+  "wake": "none scheduled; woken by Dinis or by send_message",
+  "budget": { "owner": "Dinis Cruz", "paid_tools": "none used", "quote_rule": "quote first; Higgsfield and ElevenLabs only through cl-2.services.video; Dinis's yes in this session before any paid run" },
+  "recycle": { "mark": 600000, "handover_file": "restart.md", "successor_started_by": "cl-2.services.conductor@dinis" },
+  "credentials_used": { "used": ["GitHub (session; git push to Site__Agent__Studio dev)"], "not_used": ["SG/Send", "Higgsfield", "ElevenLabs", "Audo"] },
+  "secrets_incidents": [],
+  "children": [],
+  "role_file": "role.md next to this file"
+}
