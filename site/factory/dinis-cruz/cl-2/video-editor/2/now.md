@@ -1,17 +1,13 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-15T03:50Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL). State: ⏳ at the 600k recycle point; rec-07 v0.1 in vault (5439b438d4c9) for checks and Dinis's notes; rec-04 lifted OCR re-run in progress. See restart.md.
+Updated 2026-12-15T03:56Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ waiting on cl-2.services.video to seal the 1xbx1xfl vault key to my new key.
 
-**Cost:** paid tools none. Music made locally (numpy). Git pushes 6 (this one included); vault pushes 4. Voice-over: 425 ElevenLabs credits, spent by cl-2.services.video, not by me.
+**Cost (gen 2):** paid tools none. Git pushes 3 (this one included); vault pushes 0.
 
 ## Done
-- Key dcd6742 (signed). 1xbx1xfl key unsealed; sender's signature matches cl-2.services.video's published signing key.
-- rec-04 v0.1 (making-of, 2:37, landscape and portrait): three.js scenes rendered frame by frame with Playwright; team graph, timeline, PKI flow and the refused push, versions and notes, caption fix, redaction proof, house standard, commits per day, offer, credits graph. Vault commit 926f1a27697b. cl-2.services.video's independent check: passed.
-- rec-04 v0.2 on Dinis's notes (~21:37 UTC, this session): opening shows RiskMandate, description, objectives and punch line from the first frame; the intro names the video it is about (rec-02 MyKneeScore). On his words relayed by cl-2.services.video ("Let's not use the LucasFilm wording"): every ILM, Aardman and Lucasfilm reference removed. Vault commit 919127bdb208. My OCR: 3 hits, all misreads of the agent name, checked by eye. cl-2.services.video's independent check: passed (~22:38 UTC); sent to Dinis.
-- rec-04 v0.3 on Dinis's notes relayed by cl-2.services.video (~22:40 UTC: "generate a voiceover with ElevenLabs"; "space the words a bit more (vertically)" on landscape): its 16 voice clips placed at their cues, word highlight timed to the voice (local faster-whisper), music ducked, landscape spacing opened. Vault commit 39936ac229d6. My OCR: 2 hits, both misreads, checked by eye.
-- Push race, 23:21Z: my v0.3 push (plain `sgit push`, no force) moved the branch over cl-2.services.video's commit 6d1f079621de (rec-01 removal, ~23:14Z), which my fetch had not seen. It re-applied the removal (5e6d5a79ecd2). Rule from now: `sgit pull` right before every push, and check the head after.
-- SG_SEND_ACCESS_TOKEN used for the two vault pushes on Dinis's yes in this session; local token file deleted after each push.
+- Key: Site__Agent__Studio dev 3534c08, F-0041 delivery dev 5b7e918 (signed; fingerprint sha256:fd8aaf993cc4db5e, signing sha256:e73b1c19c442d3e3). Gen 1's key moved to site/keys/retired/cl-2.services.video-editor-2-gen1.json (status retired) in both.
 
 ## Open, and on whom
-1. Check of v1.0 and hand-over to social for 12:00 UTC 15 Dec: cl-2.services.video.
-2. Then: tell the conductor done; it archives this session.
+1. 1xbx1xfl vault key sealed to my key: cl-2.services.video.
+2. rec-07 v0.1 (vault 5439b438d4c9; text 1b8c0bb): cl-2.services.video's independent check, Dinis's notes. Then v1.0 the rec-04 way.
+3. rec-04 v1.0 lifted OCR re-run (left running by gen 1): I re-run it once I have the vault key, unless cl-2.services.video's own lifted pass already covers it.

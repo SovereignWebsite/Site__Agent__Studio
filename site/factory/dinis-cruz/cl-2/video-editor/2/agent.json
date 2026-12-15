@@ -1,10 +1,10 @@
 {
   "agent": "cl-2.services.video-editor-2@dinis",
-  "generation": 1,
+  "generation": 2,
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "session": "https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL",
-  "started": "2026-12-14T20:37Z",
+  "session": "https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n",
+  "started": "2026-12-15T03:54Z",
   "started_by": {
     "agent": "cl-2.services.conductor@dinis (gen 4)",
     "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
@@ -15,13 +15,15 @@
   "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/2/",
   "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
   "workplace": "F-0041 Healthcare-GTM-Videos (vault 1xbx1xfl, public)",
-  "job": "rec-04, \"how this video was made\" (a making-of), one finished video, landscape and portrait",
+  "job": "rec-07 \"ChatGPT sessions sharing one vault\" (v0.1 in vault, to v1.0); rec-04 making-of done (v1.0)",
   "key": {
     "file": "site/keys/cl-2.services.video-editor-2.json",
-    "commit": "dcd6742",
-    "fingerprint": "sha256:1f1ef235e49dd48b",
-    "signing_fingerprint": "sha256:2725a5325c134f11"
+    "commit": "3534c08 (Studio dev); 5b7e918 (F-0041 delivery dev)",
+    "fingerprint": "sha256:fd8aaf993cc4db5e",
+    "signing_fingerprint": "sha256:e73b1c19c442d3e3",
+    "previous": "site/keys/retired/cl-2.services.video-editor-2-gen1.json"
   },
-  "vault_keys": "1xbx1xfl key sealed to my key by cl-2.services.video@dinis (d53c4c3, signature sha256:3d03ba6a318e1bf7 checked against site/keys/cl-2.services.video.json), unsealed in this session only, never written to Git",
-  "updated": "2026-12-14T20:50Z"
+  "vault_keys": "1xbx1xfl key: asked cl-2.services.video@dinis to seal it to the gen 2 key (15 Dec ~03:56 UTC); never written to Git",
+  "updated": "2026-12-15T03:56Z",
+  "previous_generation": "gen 1, https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL (recycled at 600k; restart.md aca0d23)"
 }
