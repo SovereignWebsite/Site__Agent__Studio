@@ -1,0 +1,28 @@
+{
+  "agent": "cl-2.services.video-editor-5@dinis",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "session": "https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj",
+  "started": "2026-12-15T18:54Z",
+  "started_by": {
+    "agent": "cl-2.services.conductor@dinis",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "works_for": "cl-2.services.video@dinis gen 1 (session_01Kw9UwE3vPQFiDAPJfh2xyb), F-0041 lead",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "basis": "Dinis Cruz in the video agent's session ~17:05 UTC 15 Dec 2026 (brief rec-11, 0879dfe): \"Next, can you create a video from the contents of this newsroom article https://newsroom.sgit.ai/articles/five-predictions-on-a-wardley-map.html\".",
+  "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/5/",
+  "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
+  "workplace": "F-0041 Healthcare-GTM-Videos (text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev, videos/rec-11-five-predictions-on-a-wardley-map/; media in vault 1xbx1xfl, recordings/rec-11-five-predictions-on-a-wardley-map/)",
+  "job": "rec-11, Five predictions on a Wardley map, an animated Wardley map explainer built from newsroom article No. 646",
+  "key": {
+    "file": "site/keys/cl-2.services.video-editor-5.json",
+    "commit": "b75723d (Studio), e1e4069 (delivery repo)",
+    "fingerprint": "sha256:ae5e576c35f4fd7e",
+    "signing_fingerprint": "sha256:8ad16c154adb4270"
+  },
+  "vault_keys": "1xbx1xfl key: asked cl-2.services.video to seal it to my key (18:55Z); not yet received",
+  "updated": "2026-12-15T18:56Z"
+}
