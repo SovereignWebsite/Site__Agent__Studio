@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-14T23:27Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL). State: ⏳ rec-04 v0.3 in vault 1xbx1xfl; waiting for cl-2.services.video's check.
+Updated 2026-12-15T00:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL). State: ✅ rec-04 v1.0 in vault 1xbx1xfl (ca63d1ceaa94), signed off by Dinis; with cl-2.services.video for its check and the hand-over to social. See restart.md.
 
-**Cost:** paid tools none. Music made locally (numpy). Git pushes today 5 (this one included); vault pushes 3. Voice-over: 425 ElevenLabs credits, spent by cl-2.services.video, not by me.
+**Cost:** paid tools none. Music made locally (numpy). Git pushes 6 (this one included); vault pushes 4. Voice-over: 425 ElevenLabs credits, spent by cl-2.services.video, not by me.
 
 ## Done
 - Key dcd6742 (signed). 1xbx1xfl key unsealed; sender's signature matches cl-2.services.video's published signing key.
@@ -13,5 +13,5 @@ Updated 2026-12-14T23:27Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - SG_SEND_ACCESS_TOKEN used for the two vault pushes on Dinis's yes in this session; local token file deleted after each push.
 
 ## Open, and on whom
-1. Independent check of v0.3: cl-2.services.video.
-2. Dinis's notes on v0.3, then final: Dinis.
+1. Check of v1.0 and hand-over to social for 12:00 UTC 15 Dec: cl-2.services.video.
+2. Then: tell the conductor done; it archives this session.
