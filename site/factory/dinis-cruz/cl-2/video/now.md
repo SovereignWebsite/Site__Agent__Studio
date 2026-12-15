@@ -4,6 +4,13 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
+## 15 Dec 2026, 04:30 UTC (latest)
+- Today's slots all checked clean with plain and lifted OCR (lifted pass added to standard.md at 818c98f after editor-2's finding): rec-03 09:30, SAGRES 11:00, rec-04 12:00, rec-05 v1.0 13:00 (editor-3 pushed 835b0492 on Dinis's yes). rec-02 (live) clean on the lifted pass.
+- F-0041 text moved to Site__Delivery__F-0041__Healthcare-GTM-Videos dev (da18da4 key, 690cb68 text).
+- New videos on Dinis's word: rec-07 "ChatGPT sessions sharing one vault" (editor-2, now gen 2; v0.1 in the vault, script checked), rec-08 ABP and Licence to Operate (editor-3; script v0.2 checked, L11 fixed). Briefs: briefs/rec-07-*.md, briefs/rec-08-*.md.
+- rec-06: v0.1 landscape and v0.2 portrait in the vault; editor-4's lifted pass clean; mine queued, then rec-07; then both go to Dinis.
+- 1xbx1xfl key sealed to editor-2 gen 2 (468f044).
+
 ## Done
 - Key published: 0c5efb9 (site/keys/cl-2.services.video.json), fingerprint sha256:b0189c278b7dbcbd, signing sha256:3d03ba6a318e1bf7; signature checked.
 - This area written.
