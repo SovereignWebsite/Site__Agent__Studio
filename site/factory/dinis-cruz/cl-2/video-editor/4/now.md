@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-15T15:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ rec-06 v1.0 (final, approved by Dinis with one change: slides still) in vault 1xbx1xfl head 2c7c16941c91; waiting on the video agent's independent check, then restart.md and done.
+Updated 2026-12-15T16:06Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟡 rec-06 done (v1.0 checked clean by the video agent 16:04Z, handed to b.social); see restart.md. rec-10 waiting on Dinis's yes in this session.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
@@ -26,5 +26,5 @@ Updated 2026-12-15T15:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 - Brief: site/factory/dinis-cruz/cl-2/video/briefs/rec-10-health-check-template.md (3dc5bf7). Conductor's yes to taking it in this session after rec-06 (15:14Z), with text in the F-0041 delivery repo, media in the vault, quotes before paid generation, both OCR passes; recycle at 600k tokens.
 
 ## Open, and on whom
-1. Independent check of v1.0, then b.social: cl-2.services.video.
+1. rec-10: Dinis's yes in this session.
 2. Public release beyond the vault: Dinis, in the video agent's session.
