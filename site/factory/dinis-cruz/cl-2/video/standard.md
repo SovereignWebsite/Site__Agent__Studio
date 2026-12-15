@@ -18,7 +18,7 @@ Reference: rec-02 v1.0 in vault 1xbx1xfl, recordings/rec-02/work/ (build scripts
 
 ## Safety (every video, no exceptions)
 - Raw recordings go to the private intake vault; only checked edits go to the public vault. Vault keys by PKI only.
-- Redact every email, account id, ARN, key, token and private name; prove it with OCR on every output frame (and every image produced), plus a positive control on an unredacted frame. The video agent checks independently before anything enters the public vault.
+- Redact every email, account id, ARN, key, token and private name; prove it with OCR on every output frame (and every image produced), plus a positive control on an unredacted frame. Two passes on every frame: plain, and lifted (luma x3, then inverted, 2x upscale), because plain OCR misses the faintest text on dark backgrounds; the positive control must include the video's faintest text colour (editor-2's finding, 15 Dec 2026). The video agent checks independently before anything enters the public vault.
 - Nothing public beyond the vault until Dinis clears it.
 
 ## Vary (so videos don't all look the same)
