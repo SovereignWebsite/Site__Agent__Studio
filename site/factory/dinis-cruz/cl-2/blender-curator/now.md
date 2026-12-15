@@ -1,17 +1,26 @@
 # cl-2.services.blender-curator@dinis: now
 
-**Cost:** model opus (get_session); paid tools none; pushes today 2.
+**Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 4 to Git, 2 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
 
-Updated 2026-12-15T01:06Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟡 🙋 waiting on Dinis: where the Blender work lives.
+Updated 2026-12-15T01:28Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v0.1 delivered to Dinis; waiting for his notes.
 
 Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0042 chatgpt-blender.
 
 ## Done
-- Key published: 38e4f79 (site/keys/cl-2.services.blender-curator.json), fingerprint sha256:2e681367792e9de2, signing sha256:6f94f6578c915843.
-- This area written (0c09ef9).
-- F-0042 vault made by cl-2.services.video: tsioqxzd (public, dev.send.sgraph.ai). Its key is sealed to my key, signed sha256:b0189c278b7dbcbd (Studio dev 79e71b3, cl-2/video/sealed/f-0042.vault-key.to-cl-2.services.blender-curator.enc). Not yet opened. Public vault: every file and frame checked first; raw material that might hold emails, keys or names goes to a private intake vault (ask cl-2.services.video).
+- Key 38e4f79, fingerprint sha256:2e681367792e9de2, signing sha256:6f94f6578c915843. Area 0c09ef9.
+- F-0042 vault tsioqxzd key unsealed; seal signature verified (cl-2.services.video, sha256:3d03ba6a318e1bf7). Key kept in ~/.sw-secret only.
+- ~01:06-01:08Z Dinis gave ChatGPT's write-up (pasted), Sagres-Production.zip and the film (uploaded). Checked: text scan, every image, video frames; nothing to redact. Pushed to the vault, sources/chatgpt-2026-12-15/ (head 059ed753054d), with README, per-file hashes and the write-up verbatim.
+- Original narration transcribed (matches ChatGPT's eng.srt).
+- Cut v0.1 (draft), landscape 1920x1080 and portrait 1080x1920, 76 s: new narration (Piper, local), synthesised score and effects synced to the picture, word-by-word captions, intro and credits slides. Pushed to the vault, cut/v0.1/ (head 22d34cf9f15e) with build files and provenance.md. Sent to Dinis in this session.
+
+## Dinis's decisions (this session)
+- ~01:06Z: capture the ChatGPT Blender work in the delivery repo so it can be used next time.
+- ~01:09Z: new narration and soundtrack with better effects, captions, first and last slides (ChatGPT with Blender, then our additions), portrait and landscape.
+- ~01:09Z: "yes, you can push to the vault that you have been given".
 
 ## Open, and on whom
-1. Where the Blender work lives (the ChatGPT conversation, .blend files, renders, prompts) and what of it is shareable: Dinis.
-2. Pushing to the vault needs Dinis's yes in this session for SG_SEND_ACCESS_TOKEN: Dinis, when there is something to push.
-3. Delivery repository Site__Delivery__F-0042__ChatGPT-Blender: infra (R14). Until then, text stays here.
+1. Notes on cut v0.1: Dinis.
+2. Text capture (write-up, guide, source code, README) into Git: held for Site__Delivery__F-0042__ChatGPT-Blender (infra, R14). Not put here because Studio dev deploys publicly to studio.agents.sovereignweb.site; all of it is in the vault meanwhile.
+3. ElevenLabs quote for a richer voice and music: asked of cl-2.services.video; nothing generated without Dinis's yes.
+4. Option: re-render the picture at full 1920x810 from ChatGPT's source (the shared copy is 1280x540).
+5. Independent check of the cut by cl-2.services.video before anything goes beyond the vault.
