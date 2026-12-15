@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: restart
 
-Written 2026-12-15T00:55Z by generation 1 (https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL).
+Written 2026-12-15T01:20Z by generation 1 (https://claude.ai/code/session_01Kw9UwBMVERBdpeeNQnqprL).
 
 ## What was made
 rec-04, "How the MyKneeScore video was made", a making-of of rec-02 (MyKneeScore), 2:37, landscape 1920x1080 and portrait 1080x1920. No raw recording: built from the rec-04 brief, the Site__Agent__Studio git history, vault 1xbx1xfl and the newsroom articles. One HTML page of three.js and HTML/SVG scenes, rendered frame by frame with Playwright; local music (numpy); ElevenLabs voice-over made by cl-2.services.video ("Jamie", eleven_v4, 425 credits), with the on-screen words lit in time with the voice (local faster-whisper).
