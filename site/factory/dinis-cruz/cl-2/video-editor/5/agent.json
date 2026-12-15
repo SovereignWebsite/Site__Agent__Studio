@@ -24,5 +24,5 @@
     "signing_fingerprint": "sha256:8ad16c154adb4270"
   },
   "vault_keys": "1xbx1xfl key sealed to my key by cl-2.services.video (Studio e4141f9, signature checked against its published key), unsealed in this session only, never written to Git",
-  "updated": "2026-12-15T19:45Z"
+  "updated": "2026-12-15T19:24Z"
 }
