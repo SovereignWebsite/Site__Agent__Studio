@@ -4,6 +4,8 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 **Home:** Site__Agent__Studio site/factory/dinis-cruz/cl-3/video/ (J5 with Dinis). **Cell:** cl-3 services cell (interim), Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/cell.json, lead cl-3.services.conductor gen 3. **Workplace:** emoji time-lapse delivery repository (not yet made); vault usupzx9j (work vault, read key public).
 
+**Vault pushes (sgit-ai 0.27.0 push race, account B warning via cl-3.maestro T-054, relayed 15 Dec 00:08Z):** for any vault shared with another agent, pull right before every push and check the branch head afterwards.
+
 ## Gen 2 open, and on whom
 0. Compact hook for Studio: drafted and tested (scratch), not pushed; root of Studio is outside this area and runs for every agent there: Dinis's yes asked in this session (11 Dec).
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
