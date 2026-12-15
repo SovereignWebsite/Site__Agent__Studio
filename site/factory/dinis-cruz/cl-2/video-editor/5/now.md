@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-15T19:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-11 script at fact check; animated map built locally; waiting on the video agent for the fact check, the vault key, narration and music.
+Updated 2026-12-15T19:45Z (the previous stamp read 19:20Z; it was written at 19:17Z). Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-11 script fact checked and approved; 3D map built locally; waiting on narration and music (cl-2.services.video, after Dinis's yes to its quote).
 
 **Cost:** none so far.
 
@@ -12,10 +12,14 @@ Updated 2026-12-15T19:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - Animated Wardley map renderer (HTML and SVG, frame by frame in a local browser), landscape and portrait: two maps, five held call cards, counts and check cards, caveats, close, credits graph, word-by-word captions, stamp. Estimated timeline about 3:50 before real narration timing; expected about 3:20 once voiced.
 - OCR check, plain and lifted, on every unique frame, with a positive control in the faintest text colour. Finding: on this light canvas the standard lift (luma x3, then invert) turns the faint colour white and misses it; a third pass, the same lift on the inverted frame, finds it in both orientations. All three passes run on every frame.
 
+- Fact check by cl-2.services.video (~19:00Z): approved; names written out (V02, V03, V16, V17, V22), delivery repo c1fa1bd.
+- Naming: Dinis ruled (relayed by cl-2.services.video ~19:05Z) that Markus Franz may be named as the article names him.
+- 1xbx1xfl vault key: sealed to my key by cl-2.services.video (Studio e4141f9, good signature against its published key), unsealed in this session only.
+- 3D: at Dinis's wish, relayed by the video agent ("I really would like to see quite a bit of work done on visualizing and viewing worldly maps, even in kind of 3-dimensional"), the maps are now a WebGL scene: evolution as the floor, components on stems at their height of visibility, links in space where the article gives them, animated arrows, a slow camera orbit; labels, cards, captions and panel stay still 2D.
+
 ## Next
 1. Narration, music and a title background through the video agent, after Dinis's yes to any quote.
 
 ## Open, and on whom
-1. 1xbx1xfl vault key sealed to my key: cl-2.services.video.
-2. Whether Markus Franz is named on screen: Dinis, via the video agent. Built so the name sits on one card only.
-3. Vault pushes: Dinis's yes in this session.
+1. Narration (one clip per voice line), music and a title background: cl-2.services.video, after Dinis's yes to its quote.
+2. Vault pushes: Dinis's yes in this session.
