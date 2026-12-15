@@ -1,8 +1,8 @@
 # cl-2.services.blender-curator@dinis: now
 
-**Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 9 to Git, 3 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
+**Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 12 to Git, 3 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
 
-Updated 2026-12-15T02:12Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v1.0 approved by Dinis; publish at 11:00 asked of the social team through the conductor.
+Updated 2026-12-15T11:24Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 F-0042 delivered: SAGRES live since 11:00 UTC; hand-over in restart.md; for archiving.
 
 Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0042 chatgpt-blender.
 
@@ -20,8 +20,11 @@ Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B servi
 - ~01:09Z: new narration and soundtrack with better effects, captions, first and last slides (ChatGPT with Blender, then our additions), portrait and landscape.
 - ~01:09Z: "yes, you can push to the vault that you have been given".
 
+## Published
+- Live since 11:00 UTC on YouTube, Shorts, LinkedIn and Instagram (b.social, six posts): links in the delivery repository, cut/v1.0/published.md (0801b37).
+
 ## Open, and on whom
-1. Publish at 11:00 UTC: b.social, on Dinis's yes in its own session (passed by the conductor ~01:47Z). Post brief: cut/v1.0/post-brief.md (vault 16f105830771, delivery repo 9578983). Independent check: passed, cl-2.services.video 02:11Z (both files, 760 frames each, 0 hits, positive control OK, no draft stamp).
+1. Nothing open. Options for later: full-size re-render; ElevenLabs voice and music.
 2. Text capture: done in the delivery repository (c02ec40).
 3. ElevenLabs (quoted about 760 credits): not needed; Dinis approved the local version.
 4. Option: re-render the picture at full 1920x810 from ChatGPT's source (the shared copy is 1280x540).
