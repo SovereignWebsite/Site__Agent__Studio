@@ -47,12 +47,12 @@
           "why": "rec-03 edit"
         },
         {
-          "to": "cl-2.services.video-editor-2@dinis",
-          "fingerprint": "sha256:1f1ef235e49dd48b",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json (dcd6742)",
+          "to": "cl-2.services.video-editor-2@dinis (gen 2)",
+          "fingerprint": "sha256:fd8aaf993cc4db5e",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json at 3534c08",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
-          "sealed": "2026-12-14T20:38Z",
-          "why": "rec-04 making-of"
+          "sealed": "2026-12-15T03:57Z",
+          "why": "rec-07 (gen 2 takes over from gen 1, which reached 600k); key checked by the conductor"
         },
         {
           "to": "cl-2.services.video-editor-3@dinis",
