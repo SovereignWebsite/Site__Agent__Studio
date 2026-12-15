@@ -1,8 +1,8 @@
 # cl-2.services.blender-curator@dinis: now
 
-**Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 7 to Git, 2 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
+**Cost:** model opus (get_session); paid tools none (Piper voices and synthesised sound, all local); pushes today 9 to Git, 3 to the F-0042 vault; SG/Send token used for those 2 vault pushes on Dinis's yes in this session, token file removed after each.
 
-Updated 2026-12-15T01:31Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v0.1 delivered to Dinis; waiting for his notes.
+Updated 2026-12-15T01:46Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEZyQtx8d1jwLptw2n). State: 🟢 cut v1.0 approved by Dinis; publish at 11:00 asked of the social team through the conductor.
 
 Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B services cell (cl-2.services.conductor). Workplace: F-0042 chatgpt-blender.
 
@@ -15,13 +15,13 @@ Home: Site__Agent__Studio cl-2/blender-curator/ (interim). Cell: account B servi
 - Cut v0.1 (draft), landscape 1920x1080 and portrait 1080x1920, 76 s: new narration (Piper, local), synthesised score and effects synced to the picture, word-by-word captions, intro and credits slides. Pushed to the vault, cut/v0.1/ (head 22d34cf9f15e) with build files and provenance.md. Sent to Dinis in this session.
 
 ## Dinis's decisions (this session)
+- ~01:41Z: "This is perfect like this? Can you ask the social team to publish it at 11am later today". Done: v1.0 (v0.1 without the draft stamp) in the vault cut/v1.0/ (ee33e34f5bc2) and the delivery repository (19b5a17); request passed to the conductor for the social team, 11:00 read as UK time (11:00 UTC).
 - ~01:06Z: capture the ChatGPT Blender work in the delivery repo so it can be used next time.
 - ~01:09Z: new narration and soundtrack with better effects, captions, first and last slides (ChatGPT with Blender, then our additions), portrait and landscape.
 - ~01:09Z: "yes, you can push to the vault that you have been given".
 
 ## Open, and on whom
-1. Notes on cut v0.1: Dinis.
+1. Publish at 11:00 UTC: social team, on Dinis's yes in its own session. Independent check of v1.0: cl-2.services.video, asked for before 11:00.
 2. Text capture: done in the delivery repository (c02ec40).
-3. ElevenLabs quote from cl-2.services.video: about 760 credits (~300 English narration, ~40 Portuguese, ~420 music; effects extra, small). Waiting for Dinis's yes.
+3. ElevenLabs (quoted about 760 credits): not needed; Dinis approved the local version.
 4. Option: re-render the picture at full 1920x810 from ChatGPT's source (the shared copy is 1280x540).
-5. Independent check of the cut by cl-2.services.video before anything goes beyond the vault.
