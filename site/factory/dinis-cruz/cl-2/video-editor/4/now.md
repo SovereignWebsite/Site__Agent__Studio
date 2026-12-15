@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-15T06:21Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟡 rec-06 v0.1 (landscape) and v0.2 (portrait, 2:53, safe zones) in vault 1xbx1xfl and shown to Dinis; video agent's independent check CLEAN on both (06:20Z); waiting on Dinis's review.
+Updated 2026-12-15T15:35Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ rec-06 v1.0 (final, approved by Dinis with one change: slides still) in vault 1xbx1xfl head 2c7c16941c91; waiting on the video agent's independent check, then restart.md and done.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
@@ -19,6 +19,8 @@ Updated 2026-12-15T06:21Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 - Lifted OCR pass (standard 818c98f): v0.1 2112 frames, v0.2 1933 frames, 0 hits; faint-colour control found. In provenance (vault 8002c58480c6, delivery repo c7bee1f).
 - cl-2.services.video independent check: v0.2 portrait clean (05:55Z), v0.1 landscape clean (06:20Z).
 
+- rec-06 v1.0 on Dinis's approval (relayed 14:25Z): card zoom removed, stamp without draft; landscape 3:15 f82f2b4a..., portrait 2:53 c49d9480...; plain and lifted OCR 0 hits (1942 and 1818 frames); provenance and post brief in vault and delivery repo (588407d).
+
 ## Open, and on whom
-1. Dinis's review of v0.1: Dinis, here or via the video agent.
+1. Independent check of v1.0, then b.social: cl-2.services.video.
 2. Public release beyond the vault: Dinis, in the video agent's session.
