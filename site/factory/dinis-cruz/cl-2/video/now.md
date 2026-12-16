@@ -4,7 +4,7 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 16 Dec 2026, 19:55 UTC (latest)
+## 16 Dec 2026, 21:45 UTC (latest)
 - Live today: rec-06 (09:30), rec-08 (11:50); links in the delivery README (2794fab).
 - With Dinis for review, all checked clean by me (three passes): rec-10 v0.1 (editor-4 gen 2), rec-11 v0.1 (editor-5 gen 2), rec-12 v0.2 (editor-3), rec-13 v1.1 (editor-5 gen 2).
 - Coming: rec-09 v0.2 (editor-2, script checked; OCR then my check); rec-14 Os Baleeiros do Pico (editor-4 gen 2; 32 keyframes made, 327 of 2,400 Higgsfield; clips wait on the song file and alignment, asked of cl-8.suno via b.maestro).
