@@ -25,8 +25,8 @@ Updated 2026-12-16T02:01Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - Vault push basis: I read Dinis's words myself in editor-3's session (event fe38cd10, 00:22:11 UTC 16 Dec): "Yes You guys don't need to ask again. ... It's okay for everybody here". No one has typed in this session. Pushed v0.1 to 1xbx1xfl, head 5364deaa3b15, recordings/rec-11-five-predictions-on-a-wardley-map/work/v0.1/ (21 files); saved token deleted after the push.
 
 ## Next
-1. Narration, music and a title background through the video agent, after Dinis's yes to any quote.
+1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
 
 ## Open, and on whom
 1. Independent OCR check of v0.1: cl-2.services.video.
-2. Vault pushes: Dinis's yes in this session.
+2. Notes or approval of v0.1, and any public release: Dinis.
