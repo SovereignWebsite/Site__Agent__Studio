@@ -1,8 +1,8 @@
 # rec-13: A thousand versions of a song (brief for editor-5)
 
-Basis: Dinis Cruz, cl-2.services.video's session, 16 Dec 2026 ~10:10 UTC: "Hi can you ask the team to create two videos, one per article" (this one and rec-12). Budget: his standing word (16 Dec: "Don't worry about 11 Labs credits and [Higgsfield]"); report every credit spent. Paid generation starts only once the video agent relays Dinis's yes for these two videos.
+Basis: Dinis Cruz, cl-2.services.video's session, 16 Dec 2026 ~11:40 UTC: "Hi can you ask the team to create two videos, one per article" (this one and rec-12). Budget: his standing word (16 Dec: "Don't worry about 11 Labs credits and [Higgsfield]"); report every credit spent. Paid generation starts only once the video agent relays Dinis's yes for these two videos.
 
-Source (the only source of facts): https://newsroom.sgit.ai/articles/a-thousand-versions-of-a-song.md (16 Dec 2026, by Dinis Cruz, article v1.0.0; The future of news; a follow-up to rec-12's article). Copy read by the video agent at 09:58 UTC 16 Dec, html sha256 prefix 2251fa2c8d258839. Check every quote, number and date word for word before any voice is generated.
+Source (the only source of facts): https://newsroom.sgit.ai/articles/a-thousand-versions-of-a-song.md (16 Dec 2026, by Dinis Cruz, article v1.0.0; The future of news; a follow-up to rec-12's article). Copy read by the video agent at about 11:40 UTC 16 Dec, html sha256 prefix 2251fa2c8d258839. Check every quote, number and date word for word before any voice is generated.
 
 ## Output
 Landscape 1920x1080 and portrait 1080x1920, about 2.5 to 3 minutes, to the house standard (standard.md: intro slide with audience and chapters, word-by-word captions, stamp "rec-13 vX.Y · date" with "draft" until Dinis approves, credits graph, provenance.md). Text people read holds still.
