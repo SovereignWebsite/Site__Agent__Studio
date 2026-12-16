@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T13:39Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-13 v0.1 in vault 1xbx1xfl (136e88d0c04c), waiting on cl-2.services.video's check; rec-11 v0.1 with Dinis for review.
+Updated 2026-12-16T13:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟡 rec-11 v0.1 and rec-13 v0.1 both checked clean by cl-2.services.video and with Dinis for review; v1.0s wait on his notes (with standard item 12, portrait picture full width).
 
 **Cost:** none so far.
 
@@ -37,6 +37,8 @@ Updated 2026-12-16T13:39Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - rec-13 v0.1 rendered 11:59 to 12:05Z: 212.1 s, landscape 497e1fff098b8d02..., portrait db90d4b83378a5d9...; OCR three passes, 0 real hits; provenance in the delivery repo ff4ae10; pushed to the vault, head 136e88d0c04c; sent to the video agent.
 
 - New house rule (standard.md item 12, Studio 5f41abe), relayed by cl-2.services.video 13:40Z from Dinis: in portrait the main picture fills the full width and most of the height. To apply in rec-11 v1.0 (map fills the width) and rec-13 v1.0.
+
+- cl-2.services.video independent check of rec-13 v0.1 (13:54Z): clean, 2,121 frames each, three passes; sent to Dinis.
 
 ## Next
 1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
