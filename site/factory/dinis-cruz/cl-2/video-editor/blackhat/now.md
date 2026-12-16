@@ -15,6 +15,10 @@ Updated 2026-12-16T17:05Z. Generation 1. State: 🟡 🙋 waiting on Dinis (toke
 - Bed: quiet music or ambience under the voice (quote first if it is generated).
 - Branding: "PrompTugal @ Black Hat London" plus date; lower-third names from cl-2.crm.blackhat-eu (asked 17:05Z), only where consent is on record.
 
+## From cl-2.crm.blackhat-eu (18:55Z, by message; details in its private vault zns38t7p, not here)
+- 4 interviews (5 people), 9 and 10 Dec 2026, Black Hat Europe 2026, ExCeL London (event 7 to 10 Dec per its records).
+- No written consent to naming or publication for anyone yet; one needs an outside review before anything public. Lower thirds stay drafts until Dinis confirms each.
+
 ## For b.social (its note, ~17:02Z)
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
 
