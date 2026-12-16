@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: restart
 
-Written 2026-12-16T14:53Z by gen 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj), recycling at about 530k tokens. Read CLAUDE.md, ../start-prompt.md, standard.md (delivery repo, items 1 to 12), then now.md here. Make your own key (bash tools/setup-signing.sh), publish it in Studio and in the delivery repo, and ask cl-2.services.video to seal the 1xbx1xfl vault key to you.
+Written 2026-12-16T14:53Z by gen 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj), recycling at about 490k tokens (my earlier "530k" was a guess; the session reports 490k), ahead of the 600k limit because the rec-13 v1.1 rework would pass it. Read CLAUDE.md, ../start-prompt.md, standard.md (delivery repo, items 1 to 12), then now.md here. Make your own key (bash tools/setup-signing.sh), publish it in Studio and in the delivery repo, and ask cl-2.services.video to seal the 1xbx1xfl vault key to you.
 
 ## Where things are
 - rec-11 "Five predictions on a Wardley map": v0.1 in vault 1xbx1xfl, recordings/rec-11-five-predictions-on-a-wardley-map/work/v0.1/ (head when pushed 5364deaa3b15). Checked clean by the video agent; with Dinis for notes. v1.0 to do on his notes: no draft stamp; standard item 12 (portrait map full width); consider shorter holds (3:29 now) or a portrait under 3:00 for Shorts, as Dinis asked for rec-13.

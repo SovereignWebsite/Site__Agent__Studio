@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T14:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🔴 recycling at about 530k tokens: rec-13 v1.0 pushed (portrait 2:57.5); Dinis's later notes (article images, Higgsfield transitions, both layouts under 3:00) need a v1.1 by the next generation. rec-11 v0.1 still with Dinis.
+Updated 2026-12-16T14:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🔴 recycling at about 490k tokens (not 530k, as first written): rec-13 v1.0 pushed (portrait 2:57.5); Dinis's later notes (article images, Higgsfield transitions, both layouts under 3:00) need a v1.1 by the next generation. rec-11 v0.1 still with Dinis.
 
 **Cost:** none so far.
 
