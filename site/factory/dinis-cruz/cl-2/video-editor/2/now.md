@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-09 v0.1 in vault 1xbx1xfl (a252c302a48e), OCR clean; waiting for cl-2.services.video's check and Dinis's notes.
+Updated 2026-12-16T17:35Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: 🙋 rec-09 v0.1 checked CLEAN by cl-2.services.video (16:40Z), with Dinis for notes; v0.2 quote (up to 150 ElevenLabs, 960 Higgsfield) waiting for his yes.
 
-**Cost (gen 2):** ElevenLabs 2,094 credits (rec-09 voice 833, music 1,261), Higgsfield 4 (rec-09 backgrounds), each with Dinis's yes to a quote in this session. Git pushes 8 (this one included); vault pushes 2.
+**Cost (gen 2):** ElevenLabs 2,094 credits (rec-09 voice 833, music 1,261), Higgsfield 4 (rec-09 backgrounds), each with Dinis's yes to a quote in this session. Git pushes 9 (this one included); vault pushes 3.
 
 ## Done
 - Key: Site__Agent__Studio dev 3534c08, F-0041 delivery dev 5b7e918 (signed; fingerprint sha256:fd8aaf993cc4db5e, signing sha256:e73b1c19c442d3e3). Gen 1's key moved to site/keys/retired/cl-2.services.video-editor-2-gen1.json (status retired) in both.
@@ -19,7 +19,9 @@ Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - rec-09 v0.1 (draft), built 16 Dec: 19 voice lines (ElevenLabs, voice Richard), 180 s music (ElevenLabs; the quote ran over to 2,313, Dinis said yes, actual 1,261), 4 Higgsfield backgrounds; three.js ledger-and-ink balance scale. Landscape and portrait 178.198 s, -16.0 LUFS, -1.5 dBTP, caption sync within 0.02 s. Plain and lifted OCR (levels stretch 120 to 230, 2x, for the light paper) on every frame of both files: 0 hits in all four passes; control at #9c8b74 20 px: lifted 4/5, plain 2/5, union 5/5. Pushed to vault 1xbx1xfl recordings/rec-09-from-capital-to-talent/ (commit a252c302a48e, 55 files; clone widened with sgit fetch first). Paths and hashes sent to cl-2.services.video.
 - New house rule (standard.md item 12, from cl-2.services.video 13:40Z): in portrait the main picture fills the full width and most of the height. Applies from rec-09 v1.0.
 - Context compacted a second time (about 14:45Z; 381k tokens after).
+- rec-09 v0.1 third OCR pass, dark-lifted (standard.md item 23, for light backgrounds), every frame of both files: 0 hits; control: 2 of 5 alone, 5 of 5 with the other passes. Vault commit eb964d9ba215. cl-2.services.video's independent check (plain, lifted, dark-lifted): CLEAN; sent to Dinis.
+- v0.2 plan (standard.md item 13): punchline and arc in the first 20 s; the article's 10 images (fetched, checked by eye, in /home/user/r09/article; URLs newsroom.sgit.ai/articles/images/<name>.webp); 5 Higgsfield image-to-video transitions per layout (rec-13 practice: 96 credits per 6 s at 1080p); powerful lines held 4 s, large; cut V10, shorten V17, both layouts under 3:00; keep the music.
 
 ## Open, and on whom
-1. rec-09 v0.1: cl-2.services.video's check, then Dinis's notes. Then v1.0 with the portrait scale full width.
+1. rec-09: Dinis's notes on v0.1 and his yes to the v0.2 quote. Then v0.2 to item 13, with the portrait picture full width (item 12).
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
