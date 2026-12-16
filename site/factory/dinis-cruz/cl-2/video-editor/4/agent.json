@@ -23,8 +23,8 @@
     "fingerprint": "sha256:566107eb76db1d52",
     "signing_fingerprint": "sha256:4c6ec79576a2e1fe"
   },
-  "vault_keys": "gen 2: 1xbx1xfl seal to the new key asked of cl-2.services.video via the conductor (19:0xZ 16 Dec); not yet held",
-  "updated": "2026-12-16T19:05Z",
+  "vault_keys": "gen 2: 1xbx1xfl seal to the new key asked of cl-2.services.video via the conductor (18:54Z 16 Dec); not yet held",
+  "updated": "2026-12-16T18:55Z",
   "previous_generations": [
     {
       "generation": 1,

@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-16T19:05Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEK9vqXLqfQVBhWfQq), after generation 1 recycled at ~530k (restart.md). State: ⏳ new key published (Studio a488273, delivery repo a79de86; fingerprint sha256:566107eb76db1d52, signing sha256:4c6ec79576a2e1fe), waiting for the conductor's check and the 1xbx1xfl seal. Next: rec-10 v1.0 after the video agent's check and Dinis's notes; then rec-14 storyboard (to the video agent before any generation).
+Updated 2026-12-16T18:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEK9vqXLqfQVBhWfQq), after generation 1 recycled at ~530k (restart.md). State: ⏳ new key published (Studio a488273, delivery repo a79de86; fingerprint sha256:566107eb76db1d52, signing sha256:4c6ec79576a2e1fe), waiting for the conductor's check and the 1xbx1xfl seal. Next: rec-10 v1.0 after the video agent's check and Dinis's notes; then rec-14 storyboard (to the video agent before any generation).
 
 ## Generation 1's record (kept below)
 Updated 2026-12-16T18:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ recycling: rec-06 done; rec-10 v0.1 at review; rec-14 offered, not started. See restart.md.
