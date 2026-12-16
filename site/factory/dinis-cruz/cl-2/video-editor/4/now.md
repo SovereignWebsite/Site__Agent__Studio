@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-15T18:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: 🟢 rec-06 done (see restart.md); rec-10 (Health check template) started.
+Updated 2026-12-16T17:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ rec-10 v0.1 (draft) in vault 1xbx1xfl c5a066e217df and shown to Dinis; waiting on the video agent's check and Dinis's review.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
@@ -24,6 +24,9 @@ Updated 2026-12-15T18:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 ## rec-10 (Health check template): started 18:53Z
 - Basis, Dinis Cruz in cl-2.services.video's session, 15 Dec 2026, relayed verbatim by it: ~15:05 UTC "have we created a video for https://health-check.template.sovereignweb.site/ ?"; asked by the video agent "Shall I brief editor-4 for a health-check template video as rec-10?", ~15:10 UTC "which now has really cool 3D features". Not an explicit yes, so asked in this session ~15:16 UTC. Dinis's yes, typed in the video agent's session ~16:45 UTC and relayed verbatim by it (18:52Z): "Can you say yes for me on session 4?" Paid generation still needs his yes to a quote in this session.
 - Brief: site/factory/dinis-cruz/cl-2/video/briefs/rec-10-health-check-template.md (3dc5bf7). Conductor's yes to taking it in this session after rec-06 (15:14Z), with text in the F-0041 delivery repo, media in the vault, quotes before paid generation, both OCR passes; recycle at 600k tokens.
+
+- rec-10: script v0.2 (punchline first, standard item 13) fact-checked by the video agent; narration (ElevenLabs, voice Grace, 839 credits), music (1,051) and 8 Higgsfield transitions (640, 1080p) made by the video agent on Dinis's yes in its session (12:55Z "Yes on both"; 15:35Z "yes, generate the rec-10 transitions"); costs above my estimates (1,320 ElevenLabs and 280 Higgsfield), reported to Dinis. v0.1 2:52 both layouts, portrait full width (item 12); plain and lifted OCR 0 hits. Text in delivery repo videos/rec-10-health-check-template/.
+- Lesson for later generations: a caption must clear before the next appears (rec-06 v1.0 had brief two-line overlaps at handovers; fixed in rec-10 build.py).
 
 ## Open, and on whom
 1. rec-10 script fact check, narration and music: cl-2.services.video.
