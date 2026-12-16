@@ -1,0 +1,17 @@
+{
+  "agent": "cl-2.services.video-editor-3@dinis",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "session": "https://claude.ai/code/session_01Kw9UwB1JYkjE9qvn1B411H",
+  "started": "2026-12-14T23:24Z",
+  "started_by": {"agent": "cl-2.services.conductor@dinis (gen 4)", "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"},
+  "works_for": "cl-2.services.video@dinis gen 1 (session_01Kw9UwE3vPQFiDAPJfh2xyb), F-0041 lead",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/3/",
+  "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
+  "workplace": "F-0041 Healthcare-GTM-Videos (vault 1xbx1xfl, public; text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev)",
+  "job": "rec-05 \"Yes, you can copy it\" (v1.0 released); rec-08 \"Agent Behaviour Policies and the Licence to Operate\" (v0.1 in vault, with the video agent)",
+  "key": {"file": "site/keys/cl-2.services.video-editor-3.json", "fingerprint": "sha256:2e95a04ea1847665", "signing_fingerprint": "sha256:12751e591200a9b6"}
+}
