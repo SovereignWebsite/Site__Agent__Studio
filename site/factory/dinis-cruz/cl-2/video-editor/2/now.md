@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-16T17:35Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: 🙋 rec-09 v0.1 checked CLEAN by cl-2.services.video (16:40Z), with Dinis for notes; v0.2 quote (up to 150 ElevenLabs, 960 Higgsfield) waiting for his yes.
+Updated 2026-12-16T22:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: 🙋 rec-09 v0.2 built, three-pass OCR clean, in vault 2240dd49715b, with Dinis for notes and with cl-2.services.video for its check.
 
-**Cost (gen 2):** ElevenLabs 2,094 credits (rec-09 voice 833, music 1,261), Higgsfield 4 (rec-09 backgrounds), each with Dinis's yes to a quote in this session. Git pushes 9 (this one included); vault pushes 3.
+**Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
 ## Done
 - Key: Site__Agent__Studio dev 3534c08, F-0041 delivery dev 5b7e918 (signed; fingerprint sha256:fd8aaf993cc4db5e, signing sha256:e73b1c19c442d3e3). Gen 1's key moved to site/keys/retired/cl-2.services.video-editor-2-gen1.json (status retired) in both.
@@ -22,6 +22,10 @@ Updated 2026-12-16T17:35Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - rec-09 v0.1 third OCR pass, dark-lifted (standard.md item 23, for light backgrounds), every frame of both files: 0 hits; control: 2 of 5 alone, 5 of 5 with the other passes. Vault commit eb964d9ba215. cl-2.services.video's independent check (plain, lifted, dark-lifted): CLEAN; sent to Dinis.
 - v0.2 plan (standard.md item 13): punchline and arc in the first 20 s; the article's 10 images (fetched, checked by eye, in /home/user/r09/article; URLs newsroom.sgit.ai/articles/images/<name>.webp); 5 Higgsfield image-to-video transitions per layout (rec-13 practice: 96 credits per 6 s at 1080p); powerful lines held 4 s, large; cut V10, shorten V17, both layouts under 3:00; keep the music.
 
+- rec-09 v0.2 (Dinis on v0.1: "the story line is great"; another example in place of Elastic, faster narration, more Higgsfield visuals; quote of up to 150 ElevenLabs and 960 Higgsfield approved). Script v0.2 fact checked by cl-2.services.video, passed (delivery dev c2675bc, dafff0f). New opening N01, N02 and "Build first. Raise after." in the first 20 s; Elastic card replaced by the 3.5x HBS figure (L46); narration at 1.1x; five article images and five Higgsfield transitions per layout; portrait full width. Both layouts 177.751 s, -16 LUFS. Plain, lifted and dark-lifted OCR on every frame of both: 0 hits; control 5/5 together. Vault 1xbx1xfl commit 2240dd49715b, work/v0.2/; token file deleted after. Sent to Dinis and to cl-2.services.video.
+- New rule (cl-2.services.video): new voice lines go to it for a fact check before generation.
+- Context compacted a third time (about 21:30Z; 331k tokens after).
+
 ## Open, and on whom
-1. rec-09: Dinis's notes on v0.1 and his yes to the v0.2 quote. Then v0.2 to item 13, with the portrait picture full width (item 12).
+1. rec-09: Dinis's notes on v0.2, and cl-2.services.video's independent check. Then v1.0 (stamp, post brief).
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
