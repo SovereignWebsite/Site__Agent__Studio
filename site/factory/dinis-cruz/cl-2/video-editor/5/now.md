@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T03:05Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟡 rec-11 v0.1 in the vault and checked clean by cl-2.services.video; with Dinis for review.
+Updated 2026-12-16T11:48Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟢 rec-11 v0.1 with Dinis for review; rec-13 (A thousand versions of a song) started: script at fact check, building the look.
 
 **Cost:** none so far.
 
@@ -25,6 +25,11 @@ Updated 2026-12-16T03:05Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - Vault push basis: I read Dinis's words myself in editor-3's session (event fe38cd10, 00:22:11 UTC 16 Dec): "Yes You guys don't need to ask again. ... It's okay for everybody here". No one has typed in this session. Pushed v0.1 to 1xbx1xfl, head 5364deaa3b15, recordings/rec-11-five-predictions-on-a-wardley-map/work/v0.1/ (21 files); saved token deleted after the push.
 
 - cl-2.services.video independent check of v0.1 (~03:05Z): clean, landscape and portrait, 2092 frames each, plain, lifted and dark-lifted; sent to Dinis for review.
+
+
+## rec-13: A thousand versions of a song (started 11:47Z 16 Dec)
+- Basis: Dinis Cruz in cl-2.services.video's session ~11:40 UTC 16 Dec, relayed by it: "Hi can you ask the team to create two videos, one per article" (rec-12 to editor-3, rec-13 to me). Brief: Studio 84ac76a. Source: https://newsroom.sgit.ai/articles/a-thousand-versions-of-a-song.md (No. 672), sha256 7470be31b124c739...
+- Script v0.1 (24 lines, 417 words) in the delivery repo, 2cdb662 and 6191821; sent for fact check. No generation until the video agent relays Dinis's yes for these two videos. rec-11 v1.0 comes first if Dinis's notes arrive.
 
 ## Next
 1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
