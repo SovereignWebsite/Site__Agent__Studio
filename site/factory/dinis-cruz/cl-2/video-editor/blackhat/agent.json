@@ -14,12 +14,12 @@
   "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
   "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/blackhat/",
   "cell": "Black Hat Europe follow-ups, with cl-2.crm.blackhat-eu gen 4 (session_01Kw9UwBrRXQQvYmHBDfoVPw)",
-  "workplace": "a private SG/Send vault for the interviews (not yet created; waiting on Dinis's yes to use the SG/Send token)",
+  "workplace": "private SG/Send vault e71mb7m7 (blackhat-interviews), created 2026-12-16T18:57Z on Dinis's yes typed in this session; key sealed in sealed/",
   "key": {
     "file": "site/keys/cl-2.services.video-editor-blackhat.json",
     "commit": "c2a3ebe (Studio)",
     "fingerprint": "sha256:5755df0d75afccf5",
     "signing_fingerprint": "sha256:59387360d708bdb1"
   },
-  "updated": "2026-12-16T17:05Z"
+  "updated": "2026-12-16T19:00Z"
 }

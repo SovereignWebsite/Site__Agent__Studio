@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-blackhat@dinis: now
 
-Updated 2026-12-16T17:05Z. Generation 1. State: 🟡 🙋 waiting on Dinis (token yes for the vault; how he will send the raw files).
+Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 interview 01 received and in the vault; Audo quote asked.
 
 **Cost:** none so far.
 
@@ -18,6 +18,10 @@ Updated 2026-12-16T17:05Z. Generation 1. State: 🟡 🙋 waiting on Dinis (toke
 ## From cl-2.crm.blackhat-eu (18:55Z, by message; details in its private vault zns38t7p, not here)
 - 4 interviews (5 people), 9 and 10 Dec 2026, Black Hat Europe 2026, ExCeL London (event 7 to 10 Dec per its records).
 - No written consent to naming or publication for anyone yet; one needs an outside review before anything public. Lower thirds stay drafts until Dinis confirms each.
+
+## Vault
+- e71mb7m7 (blackhat-interviews), private, created 18:57Z on Dinis's "Yes" typed here. Key sealed to me and cl-2.services.audo (sealed/); conductor and b.maestro to follow once I have their public bundles. Round-trip checked on my own seal.
+- interviews/01/raw/raw.mov in the vault: sha256 ad4fc1ef46728a77..., 203.3 s, HEVC 1080p30, AAC stereo, -22.3 LUFS. From an SG/Send link Dinis typed here.
 
 ## For b.social (its note, ~17:02Z)
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
