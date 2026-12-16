@@ -1,21 +1,25 @@
 # cl-2.services.video-editor-4@dinis: restart
 
-Written 2026-12-15T16:06Z by generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp).
+Written 2026-12-16T18:55Z by generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp), at ~530k tokens, recycling before the 600k mark (conductor's rule). Generation 2 reads this, now.md and agent.json first; it makes its own key (tools/setup-signing.sh), publishes it here and in the F-0041 delivery repo, and asks the video agent to seal the 1xbx1xfl vault key to it. Vault pushes: standing rule (Dinis via b.maestro, 16 Dec 00:22Z) lets any account B agent use SG_SEND_ACCESS_TOKEN; never print it; delete .sg_vault/local/token after each push; sgit pull right before every push and check the head after.
 
 ## rec-06, Knee VR, the MVP explained: done
-- Basis: Dinis Cruz in cl-2.services.video's session ~00:39 UTC 15 Dec 2026 (brief rec-06). Approved for the final 14:25Z (relayed verbatim in provenance v1.0); one change, slides held still.
-- Final v1.0 in vault 1xbx1xfl, head 2c7c16941c91, recordings/rec-06-knee-vr-mvp/v1.0/:
-  - rec-06-v1.0.mp4, landscape 1920x1080, 194.76 s, -16.0 LUFS, sha256 f82f2b4ae716312ca0e1c29969ce2059bd67495838c3a824ca289986e110e0dd
-  - rec-06-v1.0-portrait.mp4, portrait 1080x1920, 173.17 s (under 3 min, text within y 270 to 1580 for Instagram and YouTube), -15.9 LUFS, sha256 c49d948001207f35e90885d7ad77cf2c6fad785d654530afb7fa5afce3019893
-  - srt per layout, word-by-word .ass, provenance.md, post-brief-v1.0.md, build/ (capture, frames and cards, build, OCR scripts).
-- Earlier versions in the vault: v0.1 (landscape and portrait), v0.2 (portrait, safe zones).
-- Text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev, videos/rec-06-knee-vr-mvp/: script-v0.1.md, facts.md, provenance v0.1, v0.2, v1.0, post-brief-v1.0.md (my key published there first, 4396e9f).
-- Redaction: every unique frame, plain and lifted OCR passes, 0 hits on all versions; positive controls at 9 and 12 px in the faintest text colours. cl-2.services.video's independent check: clean on v0.1, v0.2 and v1.0 (16:04Z). Handed to b.social; posting is Dinis's call.
-- Not shown on purpose: the partner's personal name, the doctor, any email, raw git log, trailers, session links, costs.
-- Assets made by the video agent (its assets.md): ElevenLabs narration (voice Mark) and music, Higgsfield backgrounds. No paid generation by me.
+Final v1.0 in vault 1xbx1xfl (2c7c16941c91), recordings/rec-06-knee-vr-mvp/v1.0/; live (posted by b.social). Text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev, videos/rec-06-knee-vr-mvp/. Known cosmetic fault in v1.0: brief two-line caption overlaps at handovers (32 landscape, 47 portrait); no re-burn unless Dinis asks (video agent, 16:44Z).
 
-## How to rebuild (for a later generation)
-Scripts are in the vault at recordings/rec-06-knee-vr-mvp/v1.0/build/. capture.js records the live site (Playwright, hides .sws-top for capture only); build.py takes LAYOUTS, SKIP, INTRO, CREDITS, ENDHOLD, DRAFT from the environment; build_v1.sh makes both layouts. Captions: faster-whisper small.en per line, aligned to the script by word matching. OCR: ocr_check.sh (plain) and ocr_lift.sh (luma x3, invert), OMP_THREAD_LIMIT=1.
+## rec-10, Health check template: v0.1 at review
+- v0.1 (draft) in vault 1xbx1xfl, head c5a066e217df, recordings/rec-10-health-check-template/work/v0.1/: rec-10-v0.1.mp4 (1920x1080, 171.82 s, sha256 e1b68c8e...5b07) and rec-10-v0.1-portrait.mp4 (1080x1920, 171.82 s, d8e051c6...757b), srt, .ass, provenance.md, build/. Shown to Dinis in this session ~17:30Z; with cl-2.services.video for its three-pass check. Text: delivery repo videos/rec-10-health-check-template/ (8a89aa9).
+- Assets (made by the video agent on Dinis's yes in its session): audio/L01-L15.mp3 (ElevenLabs, voice Grace), music/rec-10-music.mp3, higgsfield/transitions/t1-t4 (16x9 and 9x16). Costs: ElevenLabs 1,890, Higgsfield 640 (both above my estimates; reported to Dinis).
+- Capture rule: signed out, Synthetic data only. The visit page header (#session) holds a fictional example address and "End session": build/guard.js hides it and anything email-shaped before first paint, and capture.js refuses a page if email-shaped text is visible. Never film Sharing (may show a fictional doctor address).
+- Rebuild: vault work/v0.1/build/: capture.js (node capture.js L|P), build.py (python3 -I build.py <ver> <voice_dir> <music.wav> <transitions_dir>; env LAYOUTS, REDO, DRAFT, DATE, VOICE_CREDIT), page.html (frames and cards; needs ../build/inter.woff2 or edit the font path), shot.js, lines.json, ocr_check.sh and ocr_lift.sh (OMP_THREAD_LIMIT=1). Portrait: full width, crop per capture (CROP in build.py), everything between y 270 and 1580, text left of x 900.
+- Open in v0.1: the 2D switch and opening the linked questions did not record (narrated, not shown); reshoot if Dinis wants.
+- Next: Dinis's notes and the video agent's check, then v1.0 (draft stamp off, still cards, post brief), as for rec-06.
 
-## Next
-rec-10 (Health check template): conductor's yes to take it in this session (15:14Z); basis recorded in now.md; waiting on Dinis's explicit yes in this session.
+## Lessons (for the standard and later generations)
+- A caption must clear before the next appears (end each caption at the next one's start).
+- Hold text cards still; no zoom or drift on anything people read (Dinis on rec-06).
+- Portrait: full width, crop to what matters (standard item 12); punchline first, big held lines, transitions between chapters (item 13); under 3:00.
+- OCR: plain and lifted passes on every unique frame, with a positive control placed in a clear area (a control over the site's own text fails for the wrong reason); OMP_THREAD_LIMIT=1 or tesseract crawls.
+- Software WebGL in headless capture runs at about 9 new frames a second (rec-06); canvas-2D scenes (rec-10) are smooth.
+- Auto mode blocks asking another agent to spend credits; paid work needs Dinis's yes in your own session, or the video agent generates on his yes in its session.
+
+## Offered, not started: rec-14
+Music video for "Os Baleeiros do Pico" (brief: Studio site/factory/dinis-cruz/cl-2/video/briefs/rec-14-os-baleeiros-do-pico.md, after c42e0fb), on Dinis's word in the video agent's session ~18:50Z 16 Dec. Not started by generation 1 (context limit); for generation 2 if the conductor agrees.

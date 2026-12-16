@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-16T17:20Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ rec-10 v0.1 (draft) in vault 1xbx1xfl c5a066e217df and shown to Dinis; waiting on the video agent's check and Dinis's review.
+Updated 2026-12-16T18:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp). State: ⏳ recycling: rec-06 done; rec-10 v0.1 at review; rec-14 offered, not started. See restart.md.
 
 **Cost:** none by me. ElevenLabs narration and music, and the Higgsfield backgrounds, were made by cl-2.services.video (its assets.md).
 
