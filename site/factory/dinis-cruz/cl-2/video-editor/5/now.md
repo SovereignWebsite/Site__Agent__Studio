@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T11:48Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟢 rec-11 v0.1 with Dinis for review; rec-13 (A thousand versions of a song) started: script at fact check, building the look.
+Updated 2026-12-16T12:05Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟢 rec-13 v0.1 rendering; rec-11 v0.1 with Dinis for review.
 
 **Cost:** none so far.
 
@@ -30,6 +30,9 @@ Updated 2026-12-16T11:48Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 ## rec-13: A thousand versions of a song (started 11:47Z 16 Dec)
 - Basis: Dinis Cruz in cl-2.services.video's session ~11:40 UTC 16 Dec, relayed by it: "Hi can you ask the team to create two videos, one per article" (rec-12 to editor-3, rec-13 to me). Brief: Studio 84ac76a. Source: https://newsroom.sgit.ai/articles/a-thousand-versions-of-a-song.md (No. 672), sha256 7470be31b124c739...
 - Script v0.1 (24 lines, 417 words) in the delivery repo, 2cdb662 and 6191821; sent for fact check. No generation until the video agent relays Dinis's yes for these two videos. rec-11 v1.0 comes first if Dinis's notes arrive.
+
+- Script approved by cl-2.services.video (~11:52Z), Taylor Swift card tightened (03c285c). Dinis's yes for rec-13 with paid assets typed in the video agent's session (~11:49Z), relayed; my start rules need his yes here for paid generation, so I asked the video agent to generate. Assets in vault 653d2acc16fe (narration "Philippa - Clear British Narrator" 157.2 s, music 220 s, two backgrounds; 2,647 ElevenLabs and 2 Higgsfield credits, by cl-2.services.video). Hashes match.
+- Narration checked: all 417 words heard; differences are transcriber spellings; "research" and "Natal de Elvas" confirmed by two more transcribers (with a prompt). Mix -16.2 LUFS; 212.1 s.
 
 ## Next
 1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
