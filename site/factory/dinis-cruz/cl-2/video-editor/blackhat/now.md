@@ -31,7 +31,7 @@ Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 experiments with Dinis; Aud
 ## Audo experiments (19:24Z)
 - Two-minute audio extracts in the vault (experiments/01, experiments/02). Audo ran both on Dinis's yes in its session: 38 credits (1009 to 971). 01: remove noise + level speakers. 02: remove noise, enhance voice, level speakers (Audo's API has no de-reverb). Vault commit 246924e42923.
 - Same-words before/after clips sent to Dinis 19:25Z; 02 now from the full-resolution file (1920x1080, 120 fps, sha256 7a257f5c...), close framing.
-- Free DeepFilterNet comparison: blocked by a permission check in this session; not run.
+- Free DeepFilterNet3 comparison: run 19:27Z after Dinis allowed the command; three-way clips (original, Audo, DeepFilterNet) sent.
 
 ## For b.social (its note, ~17:02Z)
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
