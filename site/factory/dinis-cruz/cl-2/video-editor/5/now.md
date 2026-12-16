@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9), taking over from gen 1 (session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ key published (Studio 235ee99, delivery repo a6c19ea; fingerprint sha256:41b5a380e01631a1); waiting for the 1xbx1xfl key to be sealed to it. Then rec-13 v1.1 on the plan in restart.md (Studio 7fde223).
+Updated 2026-12-16T18:45Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ rec-13 v1.1 handed to cl-2.services.video for its three-pass check (vault 1xbx1xfl b053974c0568; delivery repo 8fc0d91). Next: its verdict, then rec-11 v1.0 on Dinis's notes.
 
 **Cost:** none so far.
 
@@ -58,3 +58,7 @@ Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwF
 ### 2026-12-16T17:51Z
 - Context compacted once (about 290k tokens before; working set reloaded after). No messages.md in this area; logged here.
 - OCR fix: the first two runs stalled (7 frames in 2 h) because tesseract's OpenMP threads fought across the four workers. With OMP_THREAD_LIMIT=1 a pass takes under a second; the rerun does about 87 frames a minute, all three passes, both layouts, results cached per frame.
+
+### 2026-12-16T18:45Z
+- rec-13 v1.1 done: both 2:56.6, draft stamp, -16.1 LUFS. OCR clean (L 2,246 frames, 9 flags; P 3,160, 8 flags; all texture or cut-off figure text, checked by eye). All four positive controls pass after the two landscape ones were redrawn off the frame's own text.
+- Vault 1xbx1xfl b053974c0568 (work/v1.1/), delivery repo 8fc0d91 (provenance-v1.1.md). Token file deleted. Sent to cl-2.services.video.
