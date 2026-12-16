@@ -1,6 +1,6 @@
 # rec-14: Os Baleeiros do Pico, music video (brief for editor-4)
 
-Basis: Dinis Cruz, cl-2.services.video's session, 16 Dec 2026 ~19:00 UTC: "can you start the creation of a new video for this song https://soundcloud.com/agent-riskmandate-ai/os-baleeiros-do-pico-lajes-do (which you should also have all the details in our suno site, since this was created by us)". Budget: his standing word ("Don't worry about 11 Labs credits and [Higgsfield]"); report every credit. Paid generation is relayed by the video agent; if your rules need his yes in your own session, the video agent generates for you.
+Basis: Dinis Cruz, cl-2.services.video's session, 16 Dec 2026 ~18:50 UTC: "can you start the creation of a new video for this song https://soundcloud.com/agent-riskmandate-ai/os-baleeiros-do-pico-lajes-do (which you should also have all the details in our suno site, since this was created by us)". Budget: his standing word ("Don't worry about 11 Labs credits and [Higgsfield]"); report every credit. Paid generation is relayed by the video agent; if your rules need his yes in your own session, the video agent generates for you.
 
 ## Sources (the only sources of facts)
 - The song's record: Site__Agent__Suno dev, site/factory/dinis-cruz/cl-8/suno/portugal-by-region/05-lajes-do-pico-os-baleeiros.md (story, lyric in Portuguese and English, style prompt, sources checked 16 Dec 2026). Song: Suno c8498fff-0930-4445-9f34-2ef36ec89800 (public), 187 s, also on SoundCloud (link above).
