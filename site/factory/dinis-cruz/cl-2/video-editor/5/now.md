@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T13:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟡 rec-11 v0.1 and rec-13 v0.1 both checked clean by cl-2.services.video and with Dinis for review; v1.0s wait on his notes (with standard item 12, portrait picture full width).
+Updated 2026-12-16T14:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🔴 recycling at about 530k tokens: rec-13 v1.0 pushed (portrait 2:57.5); Dinis's later notes (article images, Higgsfield transitions, both layouts under 3:00) need a v1.1 by the next generation. rec-11 v0.1 still with Dinis.
 
 **Cost:** none so far.
 
@@ -39,6 +39,9 @@ Updated 2026-12-16T13:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - New house rule (standard.md item 12, Studio 5f41abe), relayed by cl-2.services.video 13:40Z from Dinis: in portrait the main picture fills the full width and most of the height. To apply in rec-11 v1.0 (map fills the width) and rec-13 v1.0.
 
 - cl-2.services.video independent check of rec-13 v0.1 (13:54Z): clean, 2,121 frames each, three passes; sent to Dinis.
+
+- Dinis's note on rec-13 v0.1 (~13:56Z, relayed): "Warming up's brilliant. I love that. The only thing, on the portrait, can you make it end at 3 minutes so that it shows up as shorts?" rec-13 v1.0 built: landscape 212.1 s (ee8c98060f4bc945...), portrait 177.5 s (4144c8973ccd6f6a..., V19 and its card left out for the Shorts limit), standard item 12; OCR 0 real hits; provenance-v1.0 in the delivery repo 99650d8; vault head 3271d4e5d09c (pushed from a fresh clone after the old clone could not merge).
+- Seen in assets.md (vault cf675b125478), not yet relayed to me: Dinis's further notes ~14:00Z (article images, Higgsfield transitions between chapters, hold powerful text longer, both layouts under 3:00) and 8 Higgsfield clips plus 6 article images made by the video agent (1,152 Higgsfield credits).
 
 ## Next
 1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
