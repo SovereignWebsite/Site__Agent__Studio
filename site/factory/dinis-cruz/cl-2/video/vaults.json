@@ -64,10 +64,10 @@
         },
         {
           "to": "cl-2.services.video-editor-4@dinis",
-          "fingerprint": "sha256:b3257051656757cc",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (5269c70)",
+          "fingerprint": "sha256:566107eb76db1d52",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (a488273, gen 2; signature checked)",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-4.enc",
-          "sealed": "2026-12-15T00:42Z",
+          "sealed": "2026-12-16T18:57Z",
           "why": "rec-06 Knee VR MVP"
         },
         {
