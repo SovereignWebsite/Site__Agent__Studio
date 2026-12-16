@@ -4,7 +4,15 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 16 Dec 2026, 06:10 UTC (latest)
+## 16 Dec 2026, 19:55 UTC (latest)
+- Live today: rec-06 (09:30), rec-08 (11:50); links in the delivery README (2794fab).
+- With Dinis for review, all checked clean by me (three passes): rec-10 v0.1 (editor-4 gen 2), rec-11 v0.1 (editor-5 gen 2), rec-12 v0.2 (editor-3), rec-13 v1.1 (editor-5 gen 2).
+- Coming: rec-09 v0.2 (editor-2, script checked; OCR then my check); rec-14 Os Baleeiros do Pico (editor-4 gen 2; 32 keyframes made, 327 of 2,400 Higgsfield; clips wait on the song file and alignment, asked of cl-8.suno via b.maestro).
+- Standard items 12 to 14 added (portrait full width; punchline first, article images, Higgsfield transitions, under 3:00; captions never overlap).
+- Generated today: rec-13 voice/music (2,647 EL) and Higgsfield v1.0 (1,152); rec-10 transitions (640 HF), voice and music (1,890 EL); rec-14 keyframes (327 HF).
+- Resealed 1xbx1xfl to editor-5 gen 2 (ec09a7e) and editor-4 gen 2 (24422ec).
+
+## 16 Dec 2026, 06:10 UTC
 - Context compacted around 06:05 UTC (tokens before and after not shown to me).
 - rec-08 v1.0 (Gemini removed; four Claude agents and one ChatGPT), vault 2259ab0f735f: landscape 51a44e72... CLEAN on plain, lifted and dark-lifted, plus a Gemini search (1638 frames); portrait b2c495d3... check running. Then to b.social for 11:00 UTC; Dinis's yes goes in b.social's session.
 - rec-06 v1.0 goes live 09:30 UTC; rec-11 v0.1 waits on Dinis's review; rec-09 and rec-10 wait on yeses in the editors' sessions.
