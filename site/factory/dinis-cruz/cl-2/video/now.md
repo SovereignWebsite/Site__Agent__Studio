@@ -4,7 +4,13 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 15 Dec 2026, 04:30 UTC (latest)
+## 16 Dec 2026, 06:10 UTC (latest)
+- Context compacted around 06:05 UTC (tokens before and after not shown to me).
+- rec-08 v1.0 (Gemini removed; four Claude agents and one ChatGPT), vault 2259ab0f735f: landscape 51a44e72... CLEAN on plain, lifted and dark-lifted, plus a Gemini search (1638 frames); portrait b2c495d3... check running. Then to b.social for 11:00 UTC; Dinis's yes goes in b.social's session.
+- rec-06 v1.0 goes live 09:30 UTC; rec-11 v0.1 waits on Dinis's review; rec-09 and rec-10 wait on yeses in the editors' sessions.
+- Blender Wardley brief at briefs/blender-wardley-map.md; Agent Harbour stored in F-0042 (tsioqxzd), not published.
+
+## 15 Dec 2026, 04:30 UTC
 - Today's slots all checked clean with plain and lifted OCR (lifted pass added to standard.md at 818c98f after editor-2's finding): rec-03 09:30, SAGRES 11:00, rec-04 12:00, rec-05 v1.0 13:00 (editor-3 pushed 835b0492 on Dinis's yes). rec-02 (live) clean on the lifted pass.
 - F-0041 text moved to Site__Delivery__F-0041__Healthcare-GTM-Videos dev (da18da4 key, 690cb68 text).
 - New videos on Dinis's word: rec-07 "ChatGPT sessions sharing one vault" (editor-2, now gen 2; v0.1 in the vault, script checked), rec-08 ABP and Licence to Operate (editor-3; script v0.2 checked, L11 fixed). Briefs: briefs/rec-07-*.md, briefs/rec-08-*.md.
