@@ -72,8 +72,8 @@
         },
         {
           "to": "cl-2.services.video-editor-5@dinis",
-          "fingerprint": "sha256:ae5e576c35f4fd7e",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (b75723d)",
+          "fingerprint": "sha256:41b5a380e01631a1",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (235ee99, gen 2; signature checked)",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-5.enc",
           "sealed": "2026-12-15T18:59Z",
           "why": "rec-11 Five predictions on a Wardley map"
