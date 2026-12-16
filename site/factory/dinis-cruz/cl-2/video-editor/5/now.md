@@ -48,3 +48,9 @@ Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwF
 
 ## Open, and on whom
 1. Notes or approval of v0.1, and any public release: Dinis.
+
+## Generation 2 (from 2026-12-16)
+- Key: Studio 235ee99, delivery repo a6c19ea (sha256:41b5a380e01631a1). 1xbx1xfl key resealed to it by cl-2.services.video (Studio a7708f9, signature checked), unsealed in this session only.
+- Dinis's rec-12 note relayed 15:12Z (now standard.md item 13): "present the arc, present what we're going to say, give the punchline, and then present the narrative, and also make it less than 3 minutes long."
+- rec-13 v1.1: opening V01, V15a (first sentence of V15), V17 (punchline by 20.1 s); then V02 to V14, V15b, V18, V20 to V24; V03, V16, V19 cut. Article figures (5 of 6) and the four Higgsfield clips; four powerful lines large and held. Extra clip faults found: loop-16x9 misspelt cassette labels to ~3.4 s (used 3.5 to 6.9 s); loop-9x16 used from 6.3 s.
+- Mix -16.1 LUFS, peak -1.5 dBFS. Caption sync checked at nine points against a fresh transcript: within 0.1 to 0.2 s.
