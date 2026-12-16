@@ -54,3 +54,7 @@ Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwF
 - Dinis's rec-12 note relayed 15:12Z (now standard.md item 13): "present the arc, present what we're going to say, give the punchline, and then present the narrative, and also make it less than 3 minutes long."
 - rec-13 v1.1: opening V01, V15a (first sentence of V15), V17 (punchline by 20.1 s); then V02 to V14, V15b, V18, V20 to V24; V03, V16, V19 cut. Article figures (5 of 6) and the four Higgsfield clips; four powerful lines large and held. Extra clip faults found: loop-16x9 misspelt cassette labels to ~3.4 s (used 3.5 to 6.9 s); loop-9x16 used from 6.3 s.
 - Mix -16.1 LUFS, peak -1.5 dBFS. Caption sync checked at nine points against a fresh transcript: within 0.1 to 0.2 s.
+
+### 2026-12-16T17:51Z
+- Context compacted once (about 290k tokens before; working set reloaded after). No messages.md in this area; logged here.
+- OCR fix: the first two runs stalled (7 frames in 2 h) because tesseract's OpenMP threads fought across the four workers. With OMP_THREAD_LIMIT=1 a pass takes under a second; the rerun does about 87 frames a minute, all three passes, both layouts, results cached per frame.
