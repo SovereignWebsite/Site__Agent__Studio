@@ -20,7 +20,7 @@ Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 interview 01 received and i
 - No written consent to naming or publication for anyone yet; one needs an outside review before anything public. Lower thirds stay drafts until Dinis confirms each.
 
 ## Vault
-- e71mb7m7 (blackhat-interviews), private, created 18:57Z on Dinis's "Yes" typed here. Key sealed to me and cl-2.services.audo (sealed/); conductor and b.maestro to follow once I have their public bundles. Round-trip checked on my own seal.
+- e71mb7m7 (blackhat-interviews), private, created 18:57Z on Dinis's "Yes" typed here. Key sealed (sealed/) to me, cl-2.services.audo, cl-2.services.conductor (sha256:b151588cb20e9f94, Conductor repo site/keys/cl-2.services.conductor.json) and b.maestro (maestro.b, sha256:27c2c9c1b2e6a6bb, Maestro repo site/keys/maestro.b.json). Round-trip checked on my own seal.
 - interviews/01/raw/raw.mov in the vault: sha256 ad4fc1ef46728a77..., 203.3 s, HEVC 1080p30, AAC stereo, -22.3 LUFS. From an SG/Send link Dinis typed here.
 
 ## For b.social (its note, ~17:02Z)
