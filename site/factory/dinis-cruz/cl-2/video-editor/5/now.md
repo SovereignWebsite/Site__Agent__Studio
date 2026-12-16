@@ -2,7 +2,7 @@
 
 Updated 2026-12-16T18:45Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ rec-13 v1.1 handed to cl-2.services.video for its three-pass check (vault 1xbx1xfl b053974c0568; delivery repo 8fc0d91). Next: its verdict, then rec-11 v1.0 on Dinis's notes.
 
-**Cost:** none so far.
+**Cost:** Higgsfield 462.75 credits for rec-13 v1.2 (Dinis approved a quote of about 520, at most 700, in this session); balance 1,311.52.
 
 ## Done
 - Key: Studio b75723d, delivery repo e1e4069 (fingerprint sha256:ae5e576c35f4fd7e, signing sha256:8ad16c154adb4270). Sha sent to the conductor.
@@ -62,3 +62,10 @@ Updated 2026-12-16T18:45Z. Generation 2 (https://claude.ai/code/session_01Kw9UwF
 ### 2026-12-16T18:45Z
 - rec-13 v1.1 done: both 2:56.6, draft stamp, -16.1 LUFS. OCR clean (L 2,246 frames, 9 flags; P 3,160, 8 flags; all texture or cut-off figure text, checked by eye). All four positive controls pass after the two landscape ones were redrawn off the frame's own text.
 - Vault 1xbx1xfl b053974c0568 (work/v1.1/), delivery repo 8fc0d91 (provenance-v1.1.md). Token file deleted. Sent to cl-2.services.video.
+
+## rec-13 v1.2 (16 Dec, 21:00 to 23:18Z)
+- Dinis, in this session after viewing v1.1: more animation; a timeline on the Strawberry Fields scene; small movement inside the pictures; "you have the Higgsfield, so go to town". Approved 720p up to 700 credits.
+- Made: a filling Strawberry Fields timeline with a 26-take counter; diagrams drawing in; cards rising in; royalty bars growing; seven Higgsfield clips (hfloop, studio, booth, band, stage, village, people). The av-loop diagram test was rejected because it garbled the text.
+- Compaction at about 23:15Z: used 349k of a 1M window after the reload (the threshold is 784k).
+- OCR, three passes: L 3,335 / P 3,522 unique frames, 8 flags each, all false positives; controls pass. Provenance in delivery repo 9cff790; vault 02669c554339 work/v1.2/; token file deleted.
+- Sent to Dinis (both mp4s) and to cl-2.services.video (23:18Z) for its check and its fact check of the timeline labels.
