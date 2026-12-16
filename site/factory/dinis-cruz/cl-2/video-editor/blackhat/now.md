@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-blackhat@dinis: now
 
-Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 interview 01 received and in the vault; Audo quote asked.
+Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 experiments with Dinis; Audo option B approved for 01.
 
 **Cost:** none so far.
 
@@ -22,6 +22,11 @@ Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 interview 01 received and i
 ## Vault
 - e71mb7m7 (blackhat-interviews), private, created 18:57Z on Dinis's "Yes" typed here. Key sealed (sealed/) to me, cl-2.services.audo, cl-2.services.conductor (sha256:b151588cb20e9f94, Conductor repo site/keys/cl-2.services.conductor.json) and b.maestro (maestro.b, sha256:27c2c9c1b2e6a6bb, Maestro repo site/keys/maestro.b.json). Round-trip checked on my own seal.
 - interviews/01/raw/raw.mov in the vault: sha256 ad4fc1ef46728a77..., 203.3 s, HEVC 1080p30, AAC stereo, -22.3 LUFS. From an SG/Send link Dinis typed here.
+
+## Work (19:05Z)
+- Dinis (typed here ~19:00Z): local free clean-up yes; Audo use authorised ("don't worry about the Audo budget ... I authorise it's use"); option B approved ("Yes I approve"); raw videos need not go to the vault (he keeps originals on his phone). Relayed verbatim to cl-2.services.audo for its own confirm.
+- 01: local clean-up v0.1 (highpass, afftdn, anlmdn, dynaudnorm, compressor, -16 LUFS); 60 s before/after sent to Dinis.
+- 02 (a stage session, 30:56, received as a 640x360 120 fps copy, sha256 29b593d7...): not put in the vault. Experiment 1 sent: 2 min zoomed on the stage, sound O/A/B. The zoom is soft at this size: full-resolution file asked for.
 
 ## For b.social (its note, ~17:02Z)
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
