@@ -1,0 +1,25 @@
+{
+  "agent": "cl-2.services.video-editor-blackhat@dinis",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "session": "https://claude.ai/code/session_01Kw9UwDgBgPgaygexCVLBfu",
+  "started": "2026-12-16T17:00Z",
+  "started_by": {
+    "agent": "cl-2.services.conductor@dinis",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "basis": "Dinis Cruz in b.maestro's session, ~16:55 UTC 16 Dec 2026, relayed by the conductor: a services video editor for the Black Hat Europe interviews: clean the video and audio (Audo), trim, a professional full-interview version, then shorter clips for release, then articles.",
+  "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/blackhat/",
+  "cell": "Black Hat Europe follow-ups, with cl-2.crm.blackhat-eu gen 4 (session_01Kw9UwBrRXQQvYmHBDfoVPw)",
+  "workplace": "a private SG/Send vault for the interviews (not yet created; waiting on Dinis's yes to use the SG/Send token)",
+  "key": {
+    "file": "site/keys/cl-2.services.video-editor-blackhat.json",
+    "commit": "c2a3ebe (Studio)",
+    "fingerprint": "sha256:5755df0d75afccf5",
+    "signing_fingerprint": "sha256:59387360d708bdb1"
+  },
+  "updated": "2026-12-16T17:05Z"
+}
