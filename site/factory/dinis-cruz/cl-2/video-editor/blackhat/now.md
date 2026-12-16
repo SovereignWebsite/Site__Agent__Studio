@@ -33,6 +33,11 @@ Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 experiments with Dinis; Aud
 - Same-words before/after clips sent to Dinis 19:25Z; 02 now from the full-resolution file (1920x1080, 120 fps, sha256 7a257f5c...), close framing.
 - Free DeepFilterNet3 comparison: run 19:27Z after Dinis allowed the command; three-way clips (original, Audo, DeepFilterNet) sent.
 
+## Since 19:30Z
+- Full-length audio for 01 and 02 in the vault (interviews/0N/audio/full.wav); full Audo runs asked of cl-2.services.audo after Dinis: "ok both improvements are great , MASSIVE difference".
+- Recording 03 received (13:39, a corridor conversation with two guests; sha256 d406a959...); audio in the vault; guests not yet identified.
+- Branding draft: PrompTugal.news wordmark in the site's colours, "@ Black Hat Europe 2026", "ExCeL London · December 2026"; corner mark "PrompTugal @ Black Hat London". 64 s preview on 01 sent. No name bars, no music yet.
+
 ## For b.social (its note, ~17:02Z)
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
 
