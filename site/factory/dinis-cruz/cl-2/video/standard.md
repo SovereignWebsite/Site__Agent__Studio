@@ -15,6 +15,7 @@ Reference: rec-02 v1.0 in vault 1xbx1xfl, recordings/rec-02/work/ (build scripts
 9. Stamp on every frame: "rec-NN vX.Y · date" (plus "draft" until Dinis approves); build time in the credits.
 10. Credits graph: humans, agents and platforms behind the product (from git log trailers) and behind the video.
 11. Landscape 1920x1080 and portrait 1080x1920.
+12. In portrait, the main picture (screen capture, map, model or scene) fills the frame's full width, edge to edge or close to it, and takes most of the height; crop or zoom to the part that matters rather than shrinking the whole landscape screen. Panels, captions and text go above and below it, never beside it. (Dinis's note on rec-06's Instagram reel, 16 Dec 2026: "we don't need to make the main portrait video so small".)
 
 ## Safety (every video, no exceptions)
 - Raw recordings go to the private intake vault; only checked edits go to the public vault. Vault keys by PKI only.
