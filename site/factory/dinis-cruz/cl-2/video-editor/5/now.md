@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T00:48Z (4ef7429 read 00:50Z; written at 00:47Z). Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟢 rec-11 v0.1 rendered (3D, voiced, 3:29, landscape and portrait); OCR running (three passes, every unique frame).
+Updated 2026-12-16T02:01Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-11 v0.1 in vault 1xbx1xfl (head 5364deaa3b15); waiting on cl-2.services.video's independent OCR check and Dinis's notes.
 
 **Cost:** none so far.
 
@@ -21,9 +21,12 @@ Updated 2026-12-16T00:48Z (4ef7429 read 00:50Z; written at 00:47Z). Generation 1
 - rec-11 v0.1 rendered 00:29 to 00:37Z (16 Dec): 209.2 s, 1920x1080 sha256 6713eed049e1a8ff..., 1080x1920 b6162992db4a9d78...; mix -16.6 LUFS; captions in sync at four checks.
 - Standing rule relayed by the conductor (00:25Z, from b.maestro): account B agents may use SG_SEND_ACCESS_TOKEN for vault pushes without asking again. Not checked at source by me; I have asked Dinis in this session.
 
+- OCR, three passes on every unique frame (4,334 landscape, 3,665 portrait): 0 real hits, two false positives explained; faint control found by the dark-lifted pass in both. Provenance in the delivery repo 802101d.
+- Vault push basis: I read Dinis's words myself in editor-3's session (event fe38cd10, 00:22:11 UTC 16 Dec): "Yes You guys don't need to ask again. ... It's okay for everybody here". No one has typed in this session. Pushed v0.1 to 1xbx1xfl, head 5364deaa3b15, recordings/rec-11-five-predictions-on-a-wardley-map/work/v0.1/ (21 files); saved token deleted after the push.
+
 ## Next
 1. Narration, music and a title background through the video agent, after Dinis's yes to any quote.
 
 ## Open, and on whom
-1. Vault push of v0.1: Dinis's yes in this session (asked 00:34Z).
+1. Independent OCR check of v0.1: cl-2.services.video.
 2. Vault pushes: Dinis's yes in this session.
