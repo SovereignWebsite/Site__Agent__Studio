@@ -16,6 +16,7 @@ Reference: rec-02 v1.0 in vault 1xbx1xfl, recordings/rec-02/work/ (build scripts
 10. Credits graph: humans, agents and platforms behind the product (from git log trailers) and behind the video.
 11. Landscape 1920x1080 and portrait 1080x1920.
 12. In portrait, the main picture (screen capture, map, model or scene) fills the frame's full width, edge to edge or close to it, and takes most of the height; crop or zoom to the part that matters rather than shrinking the whole landscape screen. Panels, captions and text go above and below it, never beside it. (Dinis's note on rec-06's Instagram reel, 16 Dec 2026: "we don't need to make the main portrait video so small".)
+13. Shape: say the arc and the punchline in the first 20 seconds or so (what the video will say, then the conclusion), then tell the narrative. Use the article's own images, and Higgsfield image-to-video clips as smooth transitions between chapters (as in Natal de Elvas), so the story comes alive; hold powerful lines at least 4 s, large. Both layouts under 3:00. (Dinis's notes on rec-12 and rec-13, 16 Dec 2026.)
 
 ## Safety (every video, no exceptions)
 - Raw recordings go to the private intake vault; only checked edits go to the public vault. Vault keys by PKI only.
