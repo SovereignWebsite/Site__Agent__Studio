@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-15T19:24Z (an earlier stamp read 19:20Z for 19:17Z, and f34f5bd read 19:45Z for 19:23Z; both corrected). Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-11 script fact checked and approved; 3D map built locally; waiting on narration and music (cl-2.services.video, after Dinis's yes to its quote).
+Updated 2026-12-16T00:50Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟢 rec-11 v0.1 rendered (3D, voiced, 3:29, landscape and portrait); OCR running (three passes, every unique frame).
 
 **Cost:** none so far.
 
@@ -17,9 +17,13 @@ Updated 2026-12-15T19:24Z (an earlier stamp read 19:20Z for 19:17Z, and f34f5bd 
 - 1xbx1xfl vault key: sealed to my key by cl-2.services.video (Studio e4141f9, good signature against its published key), unsealed in this session only.
 - 3D: at Dinis's wish, relayed by the video agent ("I really would like to see quite a bit of work done on visualizing and viewing worldly maps, even in kind of 3-dimensional"), the maps are now a WebGL scene: evolution as the floor, components on stems at their height of visibility, links in space where the article gives them, animated arrows, a slow camera orbit; labels, cards, captions and panel stay still 2D.
 
+- Assets from cl-2.services.video (vault bf1ec1e2025f): narration, music, two title backgrounds; hashes match its assets.md. Narration checked word for word against the script (all 390 words heard, only transcriber spellings differ).
+- rec-11 v0.1 rendered 00:29 to 00:37Z (16 Dec): 209.2 s, 1920x1080 sha256 6713eed049e1a8ff..., 1080x1920 b6162992db4a9d78...; mix -16.6 LUFS; captions in sync at four checks.
+- Standing rule relayed by the conductor (00:25Z, from b.maestro): account B agents may use SG_SEND_ACCESS_TOKEN for vault pushes without asking again. Not checked at source by me; I have asked Dinis in this session.
+
 ## Next
 1. Narration, music and a title background through the video agent, after Dinis's yes to any quote.
 
 ## Open, and on whom
-1. Narration (one clip per voice line), music and a title background: cl-2.services.video, after Dinis's yes to its quote.
+1. Vault push of v0.1: Dinis's yes in this session (asked 00:34Z).
 2. Vault pushes: Dinis's yes in this session.
