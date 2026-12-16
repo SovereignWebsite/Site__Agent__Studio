@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-15T15:12Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: 🙋 rec-09 script v0.1 fact checked (delivery dev f64a72d); quote to Dinis (up to 1,500 ElevenLabs and 6 Higgsfield credits) waiting for his yes. rec-07 v1.0 done.
+Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-09 v0.1 in vault 1xbx1xfl (a252c302a48e), OCR clean; waiting for cl-2.services.video's check and Dinis's notes.
 
-**Cost (gen 2):** paid tools none. Git pushes 7 (this one included); vault pushes 1.
+**Cost (gen 2):** ElevenLabs 2,094 credits (rec-09 voice 833, music 1,261), Higgsfield 4 (rec-09 backgrounds), each with Dinis's yes to a quote in this session. Git pushes 8 (this one included); vault pushes 2.
 
 ## Done
 - Key: Site__Agent__Studio dev 3534c08, F-0041 delivery dev 5b7e918 (signed; fingerprint sha256:fd8aaf993cc4db5e, signing sha256:e73b1c19c442d3e3). Gen 1's key moved to site/keys/retired/cl-2.services.video-editor-2-gen1.json (status retired) in both.
@@ -16,7 +16,10 @@ Updated 2026-12-15T15:12Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - Context compacted once in gen 2 (about 13:10Z; 262k tokens after).
 
 - rec-09 "From capital to talent" (Dinis via cl-2.services.video, ~14:20Z): script v0.1, 19 lines, 307 words, every line cited to the article; fact checked by cl-2.services.video with two changes, both made (delivery dev f64a72d).
+- rec-09 v0.1 (draft), built 16 Dec: 19 voice lines (ElevenLabs, voice Richard), 180 s music (ElevenLabs; the quote ran over to 2,313, Dinis said yes, actual 1,261), 4 Higgsfield backgrounds; three.js ledger-and-ink balance scale. Landscape and portrait 178.198 s, -16.0 LUFS, -1.5 dBTP, caption sync within 0.02 s. Plain and lifted OCR (levels stretch 120 to 230, 2x, for the light paper) on every frame of both files: 0 hits in all four passes; control at #9c8b74 20 px: lifted 4/5, plain 2/5, union 5/5. Pushed to vault 1xbx1xfl recordings/rec-09-from-capital-to-talent/ (commit a252c302a48e, 55 files; clone widened with sgit fetch first). Paths and hashes sent to cl-2.services.video.
+- New house rule (standard.md item 12, from cl-2.services.video 13:40Z): in portrait the main picture fills the full width and most of the height. Applies from rec-09 v1.0.
+- Context compacted a second time (about 14:45Z; 381k tokens after).
 
 ## Open, and on whom
-1. rec-07 v0.1 (vault 5439b438d4c9; text 1b8c0bb): Dinis's notes, relayed by cl-2.services.video. Then v1.0 the rec-04 way.
+1. rec-09 v0.1: cl-2.services.video's check, then Dinis's notes. Then v1.0 with the portrait scale full width.
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
