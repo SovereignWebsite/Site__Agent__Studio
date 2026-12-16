@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T14:53Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🔴 recycling at about 490k tokens (not 530k, as first written): rec-13 v1.0 pushed (portrait 2:57.5); Dinis's later notes (article images, Higgsfield transitions, both layouts under 3:00) need a v1.1 by the next generation. rec-11 v0.1 still with Dinis.
+Updated 2026-12-16T14:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9), taking over from gen 1 (session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ key published (Studio 235ee99, delivery repo a6c19ea; fingerprint sha256:41b5a380e01631a1); waiting for the 1xbx1xfl key to be sealed to it. Then rec-13 v1.1 on the plan in restart.md (Studio 7fde223).
 
 **Cost:** none so far.
 

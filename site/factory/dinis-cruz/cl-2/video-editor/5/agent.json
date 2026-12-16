@@ -1,9 +1,9 @@
 {
   "agent": "cl-2.services.video-editor-5@dinis",
-  "generation": 1,
+  "generation": 2,
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "session": "https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj",
+  "session": "https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9",
   "started": "2026-12-15T18:54Z",
   "started_by": {
     "agent": "cl-2.services.conductor@dinis",
@@ -16,13 +16,20 @@
   "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/5/",
   "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
   "workplace": "F-0041 Healthcare-GTM-Videos (text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev, videos/rec-11-five-predictions-on-a-wardley-map/; media in vault 1xbx1xfl, recordings/rec-11-five-predictions-on-a-wardley-map/)",
-  "job": "rec-11, Five predictions on a Wardley map, an animated Wardley map explainer built from newsroom article No. 646",
+  "job": "rec-11 (Five predictions on a Wardley map) and rec-13 (A thousand versions of a song)",
   "key": {
     "file": "site/keys/cl-2.services.video-editor-5.json",
-    "commit": "b75723d (Studio), e1e4069 (delivery repo)",
-    "fingerprint": "sha256:ae5e576c35f4fd7e",
-    "signing_fingerprint": "sha256:8ad16c154adb4270"
+    "commit": "235ee99 (Studio), a6c19ea (delivery repo)",
+    "fingerprint": "sha256:41b5a380e01631a1",
+    "signing_fingerprint": "sha256:f63d07486becabeb"
   },
-  "vault_keys": "1xbx1xfl key sealed to my key by cl-2.services.video (Studio e4141f9, signature checked against its published key), unsealed in this session only, never written to Git",
-  "updated": "2026-12-15T19:24Z"
+  "vault_keys": "1xbx1xfl key: asked to be sealed to the gen 2 key (via the conductor); gen 1 seal ends with gen 1",
+  "updated": "2026-12-16T14:55Z",
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj",
+      "key": "sha256:ae5e576c35f4fd7e (retired)"
+    }
+  ]
 }
