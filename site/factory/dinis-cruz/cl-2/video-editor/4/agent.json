@@ -1,9 +1,9 @@
 {
   "agent": "cl-2.services.video-editor-4@dinis",
-  "generation": 1,
+  "generation": 2,
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "session": "https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp",
+  "session": "https://claude.ai/code/session_01Kw9UwEK9vqXLqfQVBhWfQq",
   "started": "2026-12-15T00:40Z",
   "started_by": {
     "agent": "cl-2.services.conductor@dinis (gen 4)",
@@ -16,13 +16,20 @@
   "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/4/",
   "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
   "workplace": "F-0041 Healthcare-GTM-Videos (public vault 1xbx1xfl, recordings/rec-06-knee-vr-mvp/; no intake vault for rec-06)",
-  "job": "rec-06, explainer of the Knee VR MVP, built from live captures of the public site and its public repository",
+  "job": "rec-06 (done), rec-10 health check template (v0.1 at review), rec-14 Os Baleeiros do Pico music video (brief briefs/rec-14-os-baleeiros-do-pico.md)",
   "key": {
     "file": "site/keys/cl-2.services.video-editor-4.json",
-    "commit": "5269c70",
-    "fingerprint": "sha256:b3257051656757cc",
-    "signing_fingerprint": "sha256:72b45a67c155a1cf"
+    "commit": "a488273 (Studio), a79de86 (F-0041 delivery repo)",
+    "fingerprint": "sha256:566107eb76db1d52",
+    "signing_fingerprint": "sha256:4c6ec79576a2e1fe"
   },
-  "vault_keys": "1xbx1xfl key sealed to my key by cl-2.services.video@dinis (a0af673, signature checked against its published signing key sha256:3d03ba6a318e1bf7), unsealed in this session only, never written to Git",
-  "updated": "2026-12-15T00:42Z"
+  "vault_keys": "gen 2: 1xbx1xfl seal to the new key asked of cl-2.services.video via the conductor (19:0xZ 16 Dec); not yet held",
+  "updated": "2026-12-16T19:05Z",
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_01Kw9UwCLyGCMuiJ4fMCdGEp",
+      "key": "site/keys/retired/cl-2.services.video-editor-4-gen1.json"
+    }
+  ]
 }
