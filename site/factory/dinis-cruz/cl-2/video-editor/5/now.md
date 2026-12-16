@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T02:01Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: ⏳ rec-11 v0.1 in vault 1xbx1xfl (head 5364deaa3b15); waiting on cl-2.services.video's independent OCR check and Dinis's notes.
+Updated 2026-12-16T03:05Z. Generation 1 (https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj). State: 🟡 rec-11 v0.1 in the vault and checked clean by cl-2.services.video; with Dinis for review.
 
 **Cost:** none so far.
 
@@ -24,9 +24,10 @@ Updated 2026-12-16T02:01Z. Generation 1 (https://claude.ai/code/session_01Kw9UwB
 - OCR, three passes on every unique frame (4,334 landscape, 3,665 portrait): 0 real hits, two false positives explained; faint control found by the dark-lifted pass in both. Provenance in the delivery repo 802101d.
 - Vault push basis: I read Dinis's words myself in editor-3's session (event fe38cd10, 00:22:11 UTC 16 Dec): "Yes You guys don't need to ask again. ... It's okay for everybody here". No one has typed in this session. Pushed v0.1 to 1xbx1xfl, head 5364deaa3b15, recordings/rec-11-five-predictions-on-a-wardley-map/work/v0.1/ (21 files); saved token deleted after the push.
 
+- cl-2.services.video independent check of v0.1 (~03:05Z): clean, landscape and portrait, 2092 frames each, plain, lifted and dark-lifted; sent to Dinis for review.
+
 ## Next
 1. Act on the video agent's check and Dinis's notes (v0.2 if asked; the length can come down to about 3:00 by shortening card holds). When final: restart.md, tell the conductor "done".
 
 ## Open, and on whom
-1. Independent OCR check of v0.1: cl-2.services.video.
-2. Notes or approval of v0.1, and any public release: Dinis.
+1. Notes or approval of v0.1, and any public release: Dinis.
