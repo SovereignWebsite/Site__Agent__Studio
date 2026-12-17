@@ -13,7 +13,8 @@ Editor for Dinis Cruz's Black Hat Europe interviews.
 ## Care
 - Interviewees are private people: names, faces, voices and details stay in the private vault, never in Git or any public repository. Here they are "interview 01", "interview 02" and so on.
 - Nothing goes public without the interviewee's yes; unlisted first.
-- Paid credits (Audo, ElevenLabs, Higgsfield, Suno) are quoted to Dinis and wait for his yes in this session. Straight after any paid run: report job ids, credits, balance after and the yes it ran on to higgsfield.b and b.maestro (rule relayed by the conductor, 17 Dec 12:50Z, after the Higgsfield hold was lifted).
+- Paid credits (Audo, ElevenLabs, Higgsfield, Suno) are quoted to Dinis and wait for his yes in this session. Straight after any paid run: report job ids, credits, balance after and the yes it ran on to higgsfield.b (session_01Kw9UwEGeMxuWoVhS1jSUoQ) and b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x) (rule relayed by the conductor, 17 Dec 12:50Z, after the Higgsfield hold was lifted).
 - OCR every output frame: plain, lifted and (on light backgrounds) dark-lifted, with a positive control (house standard, site/factory/dinis-cruz/cl-2/video/standard.md).
 - No media in Git. Vault keys move only sealed (PKI).
 - Never read, clone or attach SovereignWebsite/Site__Factory: infra only (Dinis, 17 Dec ~12:51Z in b.maestro gen 14's session, relayed by the conductor). Ask the conductor instead.
+- Key rotation (IaC a6c0a54, relayed by cl-2.services.video 17 Dec ~13:07Z): hold all key rotations until Dinis merges it to main. After that, at handover, commit the next generation's key file signed with my current key before ending.
