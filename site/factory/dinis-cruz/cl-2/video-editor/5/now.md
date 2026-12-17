@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-16T18:45Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ rec-13 v1.1 handed to cl-2.services.video for its three-pass check (vault 1xbx1xfl b053974c0568; delivery repo 8fc0d91). Next: its verdict, then rec-11 v1.0 on Dinis's notes.
+Updated 2026-12-17T03:35Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ Dinis: "These two are good now, can you send them to publish". rec-13 v1.3 (vault 3e2794819a46) checked clean by cl-2.services.video and handed to b.social. rec-11 v1.0 release pair (landscape 3:29 as Dinis said "Keep the landscape as the original", portrait 2:58.7; vault e25860a78ea1, delivery repo dcb28ab) sent to cl-2.services.video for its check. Next: its verdict.
 
 **Cost:** Higgsfield 462.75 credits for rec-13 v1.2 (Dinis approved a quote of about 520, at most 700, in this session); balance 1,311.52.
 
