@@ -10,3 +10,4 @@
 - Context compacted about 13:30 UTC 16 Dec (about 780k tokens before, 316k after).
 - Context compacted about 17:10 UTC 16 Dec (about 784k tokens before, 315k after).
 - HOLD on all Higgsfield generation from the conductor (17 Dec 12:17 UTC: balance fell 2,699.75 credits since 19:05 UTC 16 Dec). My last Higgsfield job was 15:09 UTC 16 Dec (rec-12 total 113 credits); replied with the list.
+- Higgsfield hold lifted ~12:50 UTC 17 Dec (Dinis via b.maestro, relayed by the video agent) with a reporting rule (start-prompt.md, Studio 6e156c6): before each run, a quote and Dinis's yes typed in my session; straight after, job ids, credits, balance after and the yes (words, time) to higgsfield.b and b.maestro (via the video agent for now). Balance 58.52: nothing runs until topped up.
