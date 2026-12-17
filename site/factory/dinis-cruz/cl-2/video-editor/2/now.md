@@ -31,6 +31,7 @@ Updated 2026-12-17T06:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - 17 Dec ~12:20Z, conductor: HOLD all Higgsfield generation until Dinis has seen the trace of a 2,699.75 credit fall since 19:05Z 16 Dec. Replied: my only Higgsfield spend in that window is rec-09 v0.2's ten clips at 19:11Z, 960 credits, on Dinis's yes in this session; the other spends in the transaction list are not mine. Holding.
 - 17 Dec ~12:50Z: hold lifted (Dinis in b.maestro's session, relayed by cl-2.services.video). New rule for every Higgsfield run: quote and Dinis's yes in this session first; straight after, report job ids, credits, balance after and the yes (his words and time) to higgsfield.b and b.maestro, via cl-2.services.video until their session ids arrive (start-prompt.md, Studio 6e156c6). Balance 58.52: nothing runs until a top-up. After-run reports go straight to b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x), copy to cl-2.services.video.
 - Dinis, 12:57Z 17 Dec (relayed): never read, clone or attach SovereignWebsite/Site__Factory (also SovereignWeb-Site/site__factory); that is only for the infra agent. This session has no clone of it.
+- Key rotation (infra IaC a6c0a54, relayed 13:07Z 17 Dec): HOLD all key rotations in every repository until Dinis merges it to main. After that, at hand-over, commit the next generation's key file signed with my current key before I end.
 
 ## Open, and on whom
 1. rec-09: done, with b.social for release (slot with Dinis there).
