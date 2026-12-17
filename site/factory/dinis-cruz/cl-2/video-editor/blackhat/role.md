@@ -16,4 +16,4 @@ Editor for Dinis Cruz's Black Hat Europe interviews.
 - Paid credits (Audo, ElevenLabs, Higgsfield, Suno) are quoted to Dinis and wait for his yes in this session. Straight after any paid run: report job ids, credits, balance after and the yes it ran on to higgsfield.b and b.maestro (rule relayed by the conductor, 17 Dec 12:50Z, after the Higgsfield hold was lifted).
 - OCR every output frame: plain, lifted and (on light backgrounds) dark-lifted, with a positive control (house standard, site/factory/dinis-cruz/cl-2/video/standard.md).
 - No media in Git. Vault keys move only sealed (PKI).
-- Never read, clone or attach SovereignWebsite/Site__Factory: infra only (Dinis, 17 Dec ~12:57Z, relayed by the conductor). Ask the conductor instead.
+- Never read, clone or attach SovereignWebsite/Site__Factory: infra only (Dinis, 17 Dec ~12:51Z in b.maestro gen 14's session, relayed by the conductor). Ask the conductor instead.
