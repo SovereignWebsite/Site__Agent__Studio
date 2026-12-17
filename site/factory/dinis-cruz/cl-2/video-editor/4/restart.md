@@ -13,7 +13,7 @@ Written 2026-12-17T15:01Z by generation 2 (https://claude.ai/code/session_01Kw9U
 - rec-14 Os Baleeiros do Pico v1.0 portrait (release, Dinis in the video agent's session ~11:40 UTC 17 Dec: watermark https://sovereignwebsite.org, no stamp). Vault 31f9b99de241 rec-14-os-baleeiros-do-pico/work/v1.0/ (mp4 59b4abb2..., srt, thumbnail, provenance, post brief, build/build14.py); delivery 3b0711e. Checked clean; with b.social. No landscape: the video agent's v1.0 ask was portrait only; Higgsfield credits also ran out.
 
 ## Rules learnt this generation
-- Higgsfield: quote and Dinis's yes in the generating session; after every run report job ids, credits, balance after and the yes to b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x), copy cl-2.services.video. Real costs ran far above the free estimates (stills ~10 each not 0.75; 720p clips ~7 a second).
+- Higgsfield: quote and Dinis's yes in the generating session; after every run report job ids, credits, balance after and the yes to higgsfield.b (session_01Kw9UwEGeMxuWoVhS1jSUoQ) and b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x), copy cl-2.services.video. Real costs ran far above the free estimates (stills ~10 each not 0.75; 720p clips ~7 a second).
 - Never read, clone or attach SovereignWebsite/Site__Factory (Dinis, 12:57 UTC 17 Dec).
 - Release renders: no version or date stamp unless asked (lead's ask on rec-14).
 - OCR passes write 2x PNGs: delete frames after each pass or the disk allowance fills.
