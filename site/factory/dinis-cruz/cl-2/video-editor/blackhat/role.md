@@ -17,4 +17,4 @@ Editor for Dinis Cruz's Black Hat Europe interviews.
 - OCR every output frame: plain, lifted and (on light backgrounds) dark-lifted, with a positive control (house standard, site/factory/dinis-cruz/cl-2/video/standard.md).
 - No media in Git. Vault keys move only sealed (PKI).
 - Never read, clone or attach SovereignWebsite/Site__Factory: infra only (Dinis, 17 Dec ~12:51Z in b.maestro gen 14's session, relayed by the conductor). Ask the conductor instead.
-- Key rotation (IaC a6c0a54, relayed by cl-2.services.video 17 Dec ~13:07Z): hold all key rotations until Dinis merges it to main. After that, at handover, commit the next generation's key file signed with my current key before ending.
+- Key rotation (live since ~13:22Z 17 Dec, new signers.mjs; relayed by cl-2.services.video ~13:53Z): a key file change passes if signed by the outgoing key (best), a voucher in the key file, or infra. At handover, commit the next generation's key file signed with my current key before ending.

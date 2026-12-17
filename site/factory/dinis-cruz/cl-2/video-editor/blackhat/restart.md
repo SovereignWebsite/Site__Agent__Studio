@@ -5,4 +5,4 @@ Written 2026-12-16T17:05Z by gen 1 at start. Read CLAUDE.md, ../start-prompt.md,
 Nothing in progress yet beyond what now.md says.
 
 ## Handover
-When recycling: once the key-rotation path is merged to main (IaC a6c0a54), the outgoing generation commits the next generation's key file signed with its own key before it ends. Until the merge, no key rotations.
+When recycling: the outgoing generation commits the next generation's key file signed with its own key before it ends (rule live since ~13:22Z 17 Dec).
