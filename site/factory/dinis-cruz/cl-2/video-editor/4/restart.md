@@ -10,7 +10,7 @@ Written 2026-12-17T15:01Z by generation 2 (https://claude.ai/code/session_01Kw9U
 
 ## Done
 - rec-10 v1.0 (release, Dinis in this session ~23:50 UTC 16 Dec): Digital Me figure on the first card, no draft. Vault ec1b8fe2c9f0 rec-10-health-check-template/v1.0/; delivery 8397425. Checked clean by cl-2.services.video; with b.social.
-- rec-14 Os Baleeiros do Pico v1.0 portrait (release, Dinis in the video agent's session ~11:40 UTC 17 Dec: watermark https://sovereignwebsite.org, no stamp). Vault 31f9b99de241 rec-14-os-baleeiros-do-pico/work/v1.0/ (mp4 59b4abb2..., srt, thumbnail, provenance, post brief, build/build14.py); delivery 3b0711e. Checked clean; with b.social. No landscape (Dinis: portrait only for now; credits).
+- rec-14 Os Baleeiros do Pico v1.0 portrait (release, Dinis in the video agent's session ~11:40 UTC 17 Dec: watermark https://sovereignwebsite.org, no stamp). Vault 31f9b99de241 rec-14-os-baleeiros-do-pico/work/v1.0/ (mp4 59b4abb2..., srt, thumbnail, provenance, post brief, build/build14.py); delivery 3b0711e. Checked clean; with b.social. No landscape: the video agent's v1.0 ask was portrait only; Higgsfield credits also ran out.
 
 ## Rules learnt this generation
 - Higgsfield: quote and Dinis's yes in the generating session; after every run report job ids, credits, balance after and the yes to b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x), copy cl-2.services.video. Real costs ran far above the free estimates (stills ~10 each not 0.75; 720p clips ~7 a second).
