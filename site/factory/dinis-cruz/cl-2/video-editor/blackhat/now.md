@@ -38,7 +38,8 @@ Updated 2026-12-16T19:00Z. Generation 1. State: 🟢 experiments with Dinis; Aud
 - Recording 03 received (13:39, a corridor conversation with two guests; sha256 d406a959...); audio in the vault; guests not yet identified.
 - Branding draft: PrompTugal.news wordmark in the site's colours, "@ Black Hat Europe 2026", "ExCeL London · December 2026"; corner mark "PrompTugal @ Black Hat London". 64 s preview on 01 sent. No name bars, no music yet.
 
-## For b.social (its note, ~17:02Z)
+## For b.social (its notes, 16 Dec ~17:02Z and 17 Dec ~02:07Z)
+Buffer unlisted test passed (17 Dec): landscape as a regular video, portrait as a Short, both unlisted, only on Dinis's typed go in b.social's session.
 Each finished cut needs: sha256, a post brief (title, description, credits, interviewee consent status), the frame check result, and the AI note (voice, music, images). Names only with written consent, in the post brief only.
 
 ## Waiting
