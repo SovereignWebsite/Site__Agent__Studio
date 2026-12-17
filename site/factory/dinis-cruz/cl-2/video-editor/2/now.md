@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-16T22:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: 🙋 rec-09 v0.2 built, three-pass OCR clean, in vault 2240dd49715b, with Dinis for notes and with cl-2.services.video for its check.
+Updated 2026-12-17T03:15Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-09 v1.0 in vault 58d62cb1db22, with cl-2.services.video for its check and the hand-off to b.social.
 
 **Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
@@ -26,6 +26,8 @@ Updated 2026-12-16T22:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - New rule (cl-2.services.video): new voice lines go to it for a fact check before generation.
 - Context compacted a third time (about 21:30Z; 331k tokens after).
 
+- rec-09 v1.0 (Dinis, ~00:20Z 17 Dec: "You can make rec-09 v1.0 and send it to social for release"): v0.2 with the final stamp, nothing else changed. Both 177.751 s. Plain, lifted and dark-lifted OCR on every decoded frame of both: 0 hits. Post brief: delivery dev 5e11fa5. Vault 1xbx1xfl commit 58d62cb1db22, work/v1.0/; token file deleted after. Sent to cl-2.services.video for its check and b.social. No paid generation.
+
 ## Open, and on whom
-1. rec-09: Dinis's notes on v0.2 (cl-2.services.video's check: CLEAN). Then v1.0 (stamp, post brief).
+1. rec-09 v1.0: cl-2.services.video's check, then b.social releases (slot with Dinis there).
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
