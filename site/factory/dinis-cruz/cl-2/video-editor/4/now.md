@@ -34,3 +34,8 @@ Updated 2026-12-16T18:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 ## Open, and on whom
 1. rec-10 script fact check, narration and music: cl-2.services.video.
 2. Public release beyond the vault: Dinis, in the video agent's session.
+
+## Gen 2 (17 Dec 2026, 01:06 UTC)
+- rec-10 v1.0 (release) on Dinis's word in this session (~23:50 UTC 16 Dec): Digital Me figure on the first card, no draft stamp; screens recaptured live (v0.1's captures were not in the vault), captions reused (identical timeline). Three-pass OCR clean (hits all explained). Vault 1xbx1xfl ec1b8fe2c9f0, rec-10-health-check-template/v1.0/; delivery repo 8397425 (provenance, post brief). With cl-2.services.video for its check, then social for the next slot on 17 Dec.
+- rec-14: storyboard approved; prompts in vault (3aad6570911b); 32 keyframes made by the video agent (about 327 of the 2,400 Higgsfield ceiling Dinis approved in its session); my OCR and picks f093f12489f8 (k16-l redone). Clips wait for the song audio and word timings from cl-8.
+- Vault note: the first sparse clone could not pull two rec-14 objects; v1.0 was pushed from a fresh clone scoped to rec-10.
