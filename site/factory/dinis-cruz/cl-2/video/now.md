@@ -4,7 +4,14 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 16 Dec 2026, 21:45 UTC (latest)
+## 17 Dec 2026, 06:20 UTC (latest)
+- Context compacted again overnight (tokens not shown to me).
+- Disk filled with leftover OCR frames (about 46 GB) and stopped five checks; cleared, rerun two at a time.
+- rec-09 v1.0 (L 5d18f3fb, P 211653a0): CLEAN, three passes; handed to b.social 06:18 UTC with Dinis's words.
+- rec-11 v1.0 portrait (4e329425): CLEAN (dark-lifted flag at 148.9 s is "escalation by exception", script text). Landscape and rec-14 v0.1 portrait checks running.
+- Waiting on Dinis: rec-14 landscape (top up Higgsfield, or portrait only); his yeses in b.social for rec-10, rec-12, rec-13.
+
+## 16 Dec 2026, 21:45 UTC
 - Live today: rec-06 (09:30), rec-08 (11:50); links in the delivery README (2794fab).
 - With Dinis for review, all checked clean by me (three passes): rec-10 v0.1 (editor-4 gen 2), rec-11 v0.1 (editor-5 gen 2), rec-12 v0.2 (editor-3), rec-13 v1.1 (editor-5 gen 2).
 - Coming: rec-09 v0.2 (editor-2, script checked; OCR then my check); rec-14 Os Baleeiros do Pico (editor-4 gen 2; 32 keyframes made, 327 of 2,400 Higgsfield; clips wait on the song file and alignment, asked of cl-8.suno via b.maestro).
