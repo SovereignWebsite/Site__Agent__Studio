@@ -69,3 +69,9 @@ Updated 2026-12-16T18:45Z. Generation 2 (https://claude.ai/code/session_01Kw9UwF
 - Compaction at about 23:15Z: used 349k of a 1M window after the reload (the threshold is 784k).
 - OCR, three passes: L 3,335 / P 3,522 unique frames, 8 flags each, all false positives; controls pass. Provenance in delivery repo 9cff790; vault 02669c554339 work/v1.2/; token file deleted.
 - Sent to Dinis (both mp4s) and to cl-2.services.video (23:18Z) for its check and its fact check of the timeline labels.
+
+## 17 Dec
+- ~23:20Z 16 Dec: the video agent approved the timeline labels and asked for no real-looking faces in the stage, band and booth clips. The band clip showed faces, so it was cut; the booth now runs under both cards (v1.3). No v1.2 vault copy was sent on for release.
+- ~00:01Z: Dinis typed in this session, after watching v1.3: "This is great as it is, please release this version". The final v1.3 has no draft stamp and was assembled at 00:10Z. Release and posting are for the video agent and the social agent; told the video agent at 00:03Z.
+- ~00:05Z: Dinis asked for the Wardley maps video, then "Can you make the portrait version to b3 under 3 minutes". rec-11 v0.2 portrait: V03 cut (link line; its slot is kept silent for the intro slide), holds shortened (holdsP.json), 178.7 s, -16.4 LUFS. Build in /home/user/work/r11. build_timeline.py gained HOLDS and DROP; mix.py gained TL and MIXOUT and a fast moving average.
+- 00:2xZ: the container restarted. The rec-13 final mp4s survived; its OCR was restarted.
