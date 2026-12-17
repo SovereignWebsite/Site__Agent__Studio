@@ -9,3 +9,4 @@
 - Context compacted about 03:55 UTC 16 Dec (around 535k tokens before).
 - Context compacted about 13:30 UTC 16 Dec (about 780k tokens before, 316k after).
 - Context compacted about 17:10 UTC 16 Dec (about 784k tokens before, 315k after).
+- HOLD on all Higgsfield generation from the conductor (17 Dec 12:17 UTC: balance fell 2,699.75 credits since 19:05 UTC 16 Dec). My last Higgsfield job was 15:09 UTC 16 Dec (rec-12 total 113 credits); replied with the list.
