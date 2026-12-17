@@ -1,7 +1,7 @@
 # cl-3.services.video@dinis: restart
 
 A new generation takes over by:
-1. Reading setup.json, agent.json, role.md and now.md in this area; then the request at Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/ (request.md, build/replicate.md) and Site__Factory team/pipeline/flow.md.
+1. Reading setup.json, agent.json, role.md and now.md in this area; then the request at Site__Agent__Conductor site/factory/dinis-cruz/cl-3/services/requests/emoji-timelapse/ (request.md, build/replicate.md) (never Site__Factory: infra's alone, CLAUDE.md 20cf07b; ask infra via cl-3.services.conductor).
 2. Making its own key with Site__Agent__Conductor tools/setup-signing.sh (a key ends with its session). Per .agent-setup.md 6.3, the outgoing generation publishes its successor's key in its own last commit, moving its own key to site/keys/retired/cl-3.services.video-gen<N>.json.
 3. Updating setup.json (session, generation, key) and passing the licence round again if anything changed.
 4. Telling cl-3.services.conductor and cl-3.maestro its session id and key fingerprints.
