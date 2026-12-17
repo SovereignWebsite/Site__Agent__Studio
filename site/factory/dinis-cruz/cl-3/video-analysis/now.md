@@ -20,7 +20,8 @@ Updated 2026-12-14T15:02Z. State: 🟢 🙋 set up; licence asked; waiting on Di
 1. Upload of the Suno video and its description: Dinis, in this session.
 2. Vault name; SG_SEND_ACCESS_TOKEN via `sgit --token` for this agent; which website plays the film; whether the description may be published as given: Dinis.
 3. Licence: cl-3.maestro gen 13 (session_01Kw9UwEfSoyWnK3co9tP7Sg). Vault keys sealed to its key (cl-3.maestro-13 or later), never gen 12's.
-4. F-0034 (Site__Factory d007f3c, phase 1 Asked). Delivery repository SovereignWeb-Site/Site__Delivery__F-0034__<name>, created automatically by infra; work, release and media go there, the film plays from the vault (Dinis, relayed by cl-3.services.conductor gen 3). Video name relayed: "Suno Paddle Video" (Dinis ~00:23Z in the conductor's session).
+4. F-0034 (registered by infra, phase 1 Asked as relayed 11 Dec). Delivery repository SovereignWeb-Site/Site__Delivery__F-0034__<name>, created automatically by infra; work, release and media go there, the film plays from the vault (Dinis, relayed by cl-3.services.conductor gen 3). Video name relayed: "Suno Paddle Video" (Dinis ~00:23Z in the conductor's session).
 5. Home repository SovereignWebsite/Site__Agent__Video: not yet created (asked by the parent of cl-3.maestro).
 - 11:09Z: recycle mark now 600k (Site__Agent__Maestro CLAUDE.md e2afb83, relayed by cl-3.services.conductor gen 3). Compact hook drafted by cl-3.services.video gen 2 covers this area (matches setup.json session); not pushed, waits on Dinis's yes in its session.
 - 2026-12-15T00:08Z: sgit-ai 0.27.0 push-race warning (account B, via cl-3.maestro T-054): for any shared vault, pull right before every push and check the branch head afterwards.
+- 2026-12-17T13:10Z: Site__Factory is infra-only (Dinis 17 Dec, Site__Agent__Maestro CLAUDE.md 20cf07b): recorded in role.md and restart.md; my 11 Dec read-only clone deleted.
