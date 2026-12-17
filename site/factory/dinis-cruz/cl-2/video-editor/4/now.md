@@ -39,3 +39,8 @@ Updated 2026-12-16T18:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 - rec-10 v1.0 (release) on Dinis's word in this session (~23:50 UTC 16 Dec): Digital Me figure on the first card, no draft stamp; screens recaptured live (v0.1's captures were not in the vault), captions reused (identical timeline). Three-pass OCR clean (hits all explained). Vault 1xbx1xfl ec1b8fe2c9f0, rec-10-health-check-template/v1.0/; delivery repo 8397425 (provenance, post brief). With cl-2.services.video for its check, then social for the next slot on 17 Dec.
 - rec-14: storyboard approved; prompts in vault (3aad6570911b); 32 keyframes made by the video agent (about 327 of the 2,400 Higgsfield ceiling Dinis approved in its session); my OCR and picks f093f12489f8 (k16-l redone). Clips wait for the song audio and word timings from cl-8.
 - Vault note: the first sparse clone could not pull two rec-14 objects; v1.0 was pushed from a fresh clone scoped to rec-10.
+
+## 17 Dec 2026, 06:45 UTC
+- rec-10 v1.0: the video agent's check clean; handed to b.social with the post brief for the next slot on 17 Dec.
+- rec-14 portrait v0.1 (draft, 2:58.5): vault 1xbx1xfl 0e4b3faa653d, work/v0.1/; delivery repo 7702eec. 21 of 22 clips (c17-p refused, Higgsfield balance empty; still cross-fade stands in). My OCR and the video agent's check clean; with Dinis for review. Higgsfield about 1,643 of the 2,400 ceiling; landscape (about 1,316 more at 720p) waits on Dinis's top-up and a new ceiling.
+- Edit pipeline: vault work/v0.1/build/build14.py (clips fitted to windows from clips.json, lyric mapped to the record's lines by letters, cards, gradient band, OCR scripts).
