@@ -13,6 +13,6 @@ Editor for Dinis Cruz's Black Hat Europe interviews.
 ## Care
 - Interviewees are private people: names, faces, voices and details stay in the private vault, never in Git or any public repository. Here they are "interview 01", "interview 02" and so on.
 - Nothing goes public without the interviewee's yes; unlisted first.
-- Paid credits (Audo, ElevenLabs, Higgsfield) are quoted to Dinis and wait for his yes in this session.
+- Paid credits (Audo, ElevenLabs, Higgsfield, Suno) are quoted to Dinis and wait for his yes in this session. Straight after any paid run: report job ids, credits, balance after and the yes it ran on to higgsfield.b and b.maestro (rule relayed by the conductor, 17 Dec 12:50Z, after the Higgsfield hold was lifted).
 - OCR every output frame: plain, lifted and (on light backgrounds) dark-lifted, with a positive control (house standard, site/factory/dinis-cruz/cl-2/video/standard.md).
 - No media in Git. Vault keys move only sealed (PKI).
