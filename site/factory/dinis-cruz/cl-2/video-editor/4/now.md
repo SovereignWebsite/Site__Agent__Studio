@@ -44,3 +44,6 @@ Updated 2026-12-16T18:55Z. Generation 1 (https://claude.ai/code/session_01Kw9UwC
 - rec-10 v1.0: the video agent's check clean; handed to b.social with the post brief for the next slot on 17 Dec.
 - rec-14 portrait v0.1 (draft, 2:58.5): vault 1xbx1xfl 0e4b3faa653d, work/v0.1/; delivery repo 7702eec. 21 of 22 clips (c17-p refused, Higgsfield balance empty; still cross-fade stands in). My OCR and the video agent's check clean; with Dinis for review. Higgsfield about 1,643 of the 2,400 ceiling; landscape (about 1,316 more at 720p) waits on Dinis's top-up and a new ceiling.
 - Edit pipeline: vault work/v0.1/build/build14.py (clips fitted to windows from clips.json, lyric mapped to the record's lines by letters, cards, gradient band, OCR scripts).
+
+## 17 Dec 2026, 15:01 UTC
+- rec-14 v1.0 portrait (watermark, no stamp) checked clean by cl-2.services.video and handed to b.social. Vault 31f9b99de241; delivery 3b0711e. My work is done; see restart.md.
