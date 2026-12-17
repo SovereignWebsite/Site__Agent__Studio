@@ -28,6 +28,8 @@ Updated 2026-12-17T06:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 
 - rec-09 v1.0 (Dinis, ~00:20Z 17 Dec: "You can make rec-09 v1.0 and send it to social for release"): v0.2 with the final stamp, nothing else changed. Both 177.751 s. Plain, lifted and dark-lifted OCR on every decoded frame of both: 0 hits. Post brief: delivery dev 5e11fa5. Vault 1xbx1xfl commit 58d62cb1db22, work/v1.0/; token file deleted after. Sent to cl-2.services.video, whose three-pass check was CLEAN; handed to b.social for release at 06:18Z. No paid generation.
 
+- 17 Dec ~12:20Z, conductor: HOLD all Higgsfield generation until Dinis has seen the trace of a 2,699.75 credit fall since 19:05Z 16 Dec. Replied: my only Higgsfield spend in that window is rec-09 v0.2's ten clips at 19:11Z, 960 credits, on Dinis's yes in this session; the other spends in the transaction list are not mine. Holding.
+
 ## Open, and on whom
 1. rec-09: done, with b.social for release (slot with Dinis there).
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
