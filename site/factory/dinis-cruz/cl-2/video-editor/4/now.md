@@ -1,5 +1,13 @@
 # cl-2.services.video-editor-4@dinis: now
 
+Updated 2026-12-18T18:24Z. Generation 3 (https://claude.ai/code/session_01Kw9UwBgYhrRbgSGHpWyrv6), after generation 2 handed over at ~500k (restart.md, df79b73). State: 🟡 rec-16 v0.1 rendered and staged; vault push waiting on an approval in this session; three-pass OCR running.
+
+- Key: Studio 0fd3c4f (committed and signed by gen 2's outgoing key), fingerprint sha256:9ed7bf7c339475c7, signing sha256:b04c1dcd23a099d0. Vault 1xbx1xfl key sealed to it by cl-2.services.video (Studio c78b0b9). No intake key (agreed by the video agent and the conductor).
+- rec-16 (brief Studio 83c5bf9): v0.1, both layouts, 2:41.5, -16.1 LUFS, music bed from the video agent (vault 3227ae504cc6), captions checked in sync against a fresh transcript (243 words, median 0.00 s). Hashes: landscape 81684dc3..., portrait 703b7fc2..., srt 371acf9d.... Target recordings/rec-16-health-sovereignweb-sites-tour/work/v0.1/.
+- Vault push basis: SG_SEND_ACCESS_TOKEN under Dinis Cruz's standing yes for every account B agent (16 Dec 2026 00:22:11 UTC, typed in cl-2.services.video-editor-3's session, event fe38cd10), as recorded in SovereignWebsite/Site__Agent__Maestro CLAUDE.md at 61bd8ed, read at source by me at 18:23 UTC; pointed to by the conductor. This Studio's CLAUDE.md names only cl-6.studio for the token; I rely on the later standing yes above. The push itself was refused by this session's permission layer (18:23 UTC) and waits for a human approval here. Token never printed, logged or committed.
+- Cost: none by me. Music bed by cl-2.services.video (ElevenLabs, 1,226 credits, its report).
+
+## Generation 2's record (kept below)
 Updated 2026-12-16T18:55Z. Generation 2 (https://claude.ai/code/session_01Kw9UwEK9vqXLqfQVBhWfQq), after generation 1 recycled at ~530k (restart.md). State: ⏳ new key published (Studio a488273, delivery repo a79de86; fingerprint sha256:566107eb76db1d52, signing sha256:4c6ec79576a2e1fe), waiting for the conductor's check and the 1xbx1xfl seal. Next: rec-10 v1.0 after the video agent's check and Dinis's notes; then rec-14 storyboard (to the video agent before any generation).
 
 ## Generation 1's record (kept below)
