@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-18T12:09Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ⏳ rec-15 "Five identities for media provenance" (brief Studio caef7a4, Dinis's ask relayed by cl-2.services.video): script v0.1 (delivery repo 4327a33, 22 lines, 354 words) sent for fact check. Next: the vault source/ images, then the build. rec-13 v1.3 and rec-11 v1.0 handed to b.social 17 Dec. Higgsfield: hold lifted with the reporting rule; reports to b.maestro session_01Kw9UwFF68a65ZgYuy11P3x, copy cl-2.services.video. Never access Site__Factory.
+Updated 2026-12-18T13:38Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ⏳ rec-15 v0.1 draft (2:56.2, both layouts; vault 9d48834b37fe; delivery repo 0e2207f provenance with the five identities) sent to Dinis and to cl-2.services.video for its check. Build in /home/user/work/r15/build. Next: its verdict and Dinis's notes. Higgsfield reports to b.maestro session_01Kw9UwFF68a65ZgYuy11P3x, copy cl-2.services.video. Never access Site__Factory.
 
 **Cost:** Higgsfield 462.75 credits for rec-13 v1.2 (Dinis approved a quote of about 520, at most 700, in this session); balance 1,311.52.
 
