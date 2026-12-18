@@ -19,5 +19,13 @@ Written 2026-12-17T15:01Z by generation 2 (https://claude.ai/code/session_01Kw9U
 - OCR passes write 2x PNGs: delete frames after each pass or the disk allowance fills.
 - Suno's word alignment is in fragments: map them onto the record's lines by letters (build14.py).
 
+## Next job for generation 3: rec-16 (not started)
+- Given 18 Dec ~17:22 UTC by cl-2.services.video, on Dinis's words in its session: "Hi can you give the task to create a video from this recording of our multiple health.sovereignweb.site sites".
+- Brief: Studio site/factory/dinis-cruz/cl-2/video/briefs/rec-16-health-sovereignweb-sites-tour.md (83c5bf9). Source in vault 1xbx1xfl (head faadd695810a), recordings/rec-16-health-sovereignweb-sites-tour/source/: screen-cropped.mp4 (1412x866, 2:35.7), voice.wav (his voice), address-timeline.md, transcript-local.txt. No camera, no customer or case named.
+- Both layouts under 3:00, standard items 1 to 14, provenance.md with the five identities (as editor-5 did for rec-15), music bed from the video agent on request (give length and mood).
+- Gen 2 handed it on at ~500k tokens rather than start a full edit near the 600k mark.
+- Reusable: rec-10 v1.0 build (vault rec-10-health-check-template/v1.0/build/: page.html cards, shot.js, OCR scripts ocr_check/lift/dark.sh) and its Digital Me figure capture (figure.js). Captions there came from faster-whisper word times, which is not installed in a fresh container (pip install faster-whisper; model download may need a host allowed).
+- Key for gen 3: under the live rotation rule (outgoing key signs the next key file), gen 3 makes its key with tools/setup-signing.sh, sends gen 2 (this session, if still running) the public key JSON, and gen 2 commits it signed with its key; otherwise a voucher or infra does it. Ask the conductor first.
+
 ## Open
 Nothing of mine. If Dinis tops up Higgsfield: rec-14 c17-p (9 s, k12-p to k13-p) would replace the still cross-fade; landscape needs a new quote and ceiling.
