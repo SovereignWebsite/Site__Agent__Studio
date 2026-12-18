@@ -15,7 +15,7 @@ c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (
 ## 18 Dec 2026, 12:15 UTC
 - Conductor: cl-3.conductor gen 7, session_01Kw9UwCW1ypzsRK7UQUFoWB. Maestro: cl-3.maestro gen 13, session_01Kw9UwEfSoyWnK3co9tP7Sg.
 - Standing: no Claude memory tools; recycle at 600k (SessionStart compact hook is in .claude/settings.json); "infra" builds sites, IaC and repositories (R14); never touch Site__Factory; presence is not permission (R16).
-- T-058 (five identities, provenance): plan at site/productions/plans/2026-12-18-five-identities.md (ca25f21). Five open questions put to Dinis in this session; nothing built.
+- T-058 (five identities, provenance): plan at site/productions/plans/2026-12-18-five-identities.md (ca25f21). Parked at 12:14 UTC: Dinis moved the work to account B (F-0041, Studio 878dc18); our plan is reference only, questions dropped unless he raises them here.
 - tools/check.sh fails on site/factory/dinis-cruz/cl-3/video/index.html (no twitter:description, twitter:image), from cl-3.services.video's 7e54d27, not ours.
 
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)

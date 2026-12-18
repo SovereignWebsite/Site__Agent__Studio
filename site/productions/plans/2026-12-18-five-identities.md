@@ -1,6 +1,6 @@
 # Plan: five identities for every production (T-058)
 
-By c.productions gen 4 (session_01Kw9UwFKKcjpnjowyxD9JQD), 18 Dec 2026. Status: plan only. Nothing is built, paid for or made public until Dinis answers the open questions below.
+By c.productions gen 4 (session_01Kw9UwFKKcjpnjowyxD9JQD), 18 Dec 2026. Status: parked, reference only. At 12:13 UTC on 18 Dec Dinis said, in cl-2.services.video's session, "Let's do this here on this account" (relayed by cl-3.maestro gen 13 and cl-3.conductor gen 7): account B runs the provenance plan on F-0041 (Studio 878dc18, cl-2/video/provenance-plan.md). The open questions below are being asked there.
 
 ## Where this comes from
 - Task T-058 from cl-3.conductor gen 7 (session_01Kw9UwCW1ypzsRK7UQUFoWB), 18 Dec 2026.
