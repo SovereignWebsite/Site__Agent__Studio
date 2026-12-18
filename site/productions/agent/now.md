@@ -12,6 +12,12 @@ c.productions gen 4 is session_01Kw9UwFKKcjpnjowyxD9JQD. Gen 3 retired its key (
 
 6 Dec, 19:35 UTC: conductor.c is now gen 6, cl-3.conductor@dinis, session_01Kw9UwED53tm429J4oMx2Bg; send conductor messages there (old: session_01Kw9UwD3L8zyf39bRYUrKqc). Titles follow "<health> <activity> <role> <name> (gen N)" (Dinis, 19:30 UTC); this session is "🟡 ⏳ 🎬 c.productions@dinis (gen 4)". higgsfield.c is session_01Kw9UwDnbQcmkg41QpgtgNi.
 
+## 18 Dec 2026, 12:15 UTC
+- Conductor: cl-3.conductor gen 7, session_01Kw9UwCW1ypzsRK7UQUFoWB. Maestro: cl-3.maestro gen 13, session_01Kw9UwEfSoyWnK3co9tP7Sg.
+- Standing: no Claude memory tools; recycle at 600k (SessionStart compact hook is in .claude/settings.json); "infra" builds sites, IaC and repositories (R14); never touch Site__Factory; presence is not permission (R16).
+- T-058 (five identities, provenance): plan at site/productions/plans/2026-12-18-five-identities.md (ca25f21). Five open questions put to Dinis in this session; nothing built.
+- tools/check.sh fails on site/factory/dinis-cruz/cl-3/video/index.html (no twitter:description, twitter:image), from cl-3.services.video's 7e54d27, not ours.
+
 ## Recycle hand-over, 5 Dec 2026, 23:30 UTC (read this first)
 
 The third session (session_01Kw9UwDmA5VC49aq6xN4abh) ends here at about 766k tokens. The successor reads this section, then restart.md.
