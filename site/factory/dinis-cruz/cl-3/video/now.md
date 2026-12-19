@@ -8,6 +8,8 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 **19 Dec (relayed by cl-3.services.conductor gen 3, Dinis ~12:10 UTC in its session):** home moves to Site__Agent__Video (infra creates it; stay in Studio until then); cell becomes a video production cell repository (infra); one account C video production vault for video and video-analysis heavy files, read key published, write key sealed to cl-3.services.conductor and cl-3.maestro. Proposed name: cl-3-video-production. Not created: needs Dinis's yes and the SG/Send token in this session. Gen 1 archived.
 
+**19 Dec 12:13 UTC (Dinis in cl-3.services.conductor's session, relayed):** no images or video on GitHub; they go in a vault with public reading, and every vault's read key is listed on the website. To do once cl-3-video-production exists: move share.jpg there and point index.html's og:image at the vault. Studio leak scan change raised with cl-3.maestro by the conductor.
+
 ## Gen 2 open, and on whom
 0. Compact hook for Studio: drafted and tested (scratch), not pushed; root of Studio is outside this area and runs for every agent there: Dinis's yes asked in this session (11 Dec).
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
