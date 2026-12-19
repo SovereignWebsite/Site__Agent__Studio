@@ -4,7 +4,11 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 19 Dec 2026, 11:40 UTC (latest)
+## 19 Dec 2026, 11:55 UTC (latest)
+- Context compacted around 11:43 UTC (756k of 1,000k tokens used after; before not shown).
+- rec-20 metrics: script v0.1 approved; voice "Clara V" (0ggs85h7hrWz8ExXnsBc, series narrator) 424 credits and music 100 s 701 credits in vault 1xbx1xfl head 1f49fb95a301; editor-3 told. Waiting on scripts for rec-18, rec-19, rec-21 and editor-5 gen 3's key file.
+
+## 19 Dec 2026, 11:40 UTC
 - Live: rec-02 to rec-15 (links in the delivery README). rec-17 09:30 UK and rec-16 11:30 UK today, on Dinis's yes in b.social's session.
 - Provenance (Dinis: "Let's do this here on this account"): signed packs for rec-14, rec-15, rec-16, rec-17 in the delivery repo videos/<rec>/provenance/ (manifest + sgit signature, PROV graph, test C2PA specs); credentialed copies in vault work/v1.0/credentials/. Plan: provenance-plan.md. Tools in scratchpad: scripts/c2pa_sign.py (venv c2venv), scripts/prov_draw.py, test certs c2test/ (keys never committed). Open for Dinis: own key for approvals; model names; credentials in posted files; trusted certificate.
 - Health sites series (brief briefs/health-sites-series.md, 1cc8551): rec-18 health (editor-4 gen 3), rec-19 wellness (editor-2), rec-20 metrics (editor-3), rec-21 supplements (editor-5, may recycle). Scripts come to me for fact check; I make voice and music (narrator for rec-15/17 was "Ian" 70HFmYdPmz1aKiKW6Zx3).
