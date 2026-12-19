@@ -2,7 +2,7 @@
 
 Basis: Dinis Cruz, cl-2.services.video's session, 18 Dec 2026: "Hi can you give the task to create a video from this recording of our multiple health.sovereignweb.site sites". Budget: his standing word ("Don't worry about 11 Labs credits and [Higgsfield]"); Higgsfield only with a quote and his yes in your session first, then the report to higgsfield.b and b.maestro.
 
-Source: Dinis's screen recording with his own voice, 2:35.7 (SG/Send dove-horizon-5496). Raw in the private intake vault e9avhjh9 (rec-16/raw), never published. You get a checked working copy in vault 1xbx1xfl, recordings/rec-16-health-sovereignweb-sites-tour/source/: the screen (cropped to the page, browser bar and side panel removed) and the audio. The camera file is NOT used: no real person's face (house rule), unless Dinis says otherwise.
+Source: Dinis's screen recording with his own voice, 2:35.7 (an SG/Send share; its code is a key and is not written here). Raw in the private intake vault e9avhjh9 (rec-16/raw), never published. You get a checked working copy in vault 1xbx1xfl, recordings/rec-16-health-sovereignweb-sites-tour/source/: the screen (cropped to the page, browser bar and side panel removed) and the audio. The camera file is NOT used: no real person's face (house rule), unless Dinis says otherwise.
 
 What he shows, in order (from a local transcript, for orientation; his voice is the narration):
 1. health.sovereignweb.site: "How are you feeling today?", a body you touch to go to each part; an open-source template for medical professionals.
