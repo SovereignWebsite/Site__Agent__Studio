@@ -4,7 +4,7 @@
   "session": "https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t",
   "generation": 2,
   "account": "cl-3 (account C)",
-  "model": "opus (served model read from get_session)",
+  "model": "the account's default model, read from get_session",
   "parent": {
     "agent": "cl-3.services.conductor@dinis (gen 3)",
     "session": "https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7"
@@ -70,7 +70,7 @@
   "wake": "none scheduled; woken by Dinis or by send_message",
   "budget": {
     "owner": "Dinis Cruz",
-    "model": "opus (served model read from get_session)",
+    "model": "the account's default model, read from get_session",
     "paid_tools": "none",
     "sg_send": "SG_SEND_ACCESS_TOKEN granted to gen 2 in this session for the cl-3-video-production vault only: Dinis Cruz in this session, 19 Dec 2026 13:06:03 UTC (event 5bf25b0b-f714-818e-82f1-ced4f616eaf6): \"Yes\"; asked which of my two questions it covered, he answered \"Both\" at 13:06:13 UTC (event 5a2bc9fd-c3fd-4472-a57d-bd2c83305763): (1) create cl-3-video-production on dev.send.sgraph.ai using SG_SEND_ACCESS_TOKEN through sgit --token; (2) push the compact hook (not done: infra keeps root files)",
     "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",

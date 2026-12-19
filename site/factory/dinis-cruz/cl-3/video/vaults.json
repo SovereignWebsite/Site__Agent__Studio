@@ -24,7 +24,7 @@
         "sealed/cl-3-video-production.vault-key.to-cl-3.maestro.enc (cl-3.maestro sha256:0e7c131500be3520)"
       ],
       "signed_by": "sha256:38a524086b1f8cd1",
-      "created": "2026-12-19T13:05Z",
+      "created": "2026-12-19T13:07:20Z (sgit create finished; after Dinis's \"Yes\" at 13:06:03Z and \"Both\" at 13:06:13Z)",
       "basis": "Dinis Cruz in this agent's session, 19 Dec 2026: \"Yes\" (both: create cl-3-video-production with SG_SEND_ACCESS_TOKEN via sgit --token, and the hook); plan from his words ~12:10 and 12:13:33 UTC in cl-3.services.conductor's session",
       "contents": "README.md; video/site/share.jpg with ORIGIN.md (verified by read-only clone 13:10Z)"
     }

@@ -10,9 +10,9 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 **19 Dec 12:13 UTC (Dinis in cl-3.services.conductor's session, relayed):** no images or video on GitHub; they go in a vault with public reading, and every vault's read key is listed on the website. To do once cl-3-video-production exists: move share.jpg there and point index.html's og:image at the vault. Studio leak scan change raised with cl-3.maestro by the conductor.
 
-**19 Dec 13:10Z:** Dinis's "Yes" in this session (vault and hook). Vault cl-3-video-production (a9z5o8mf) created with SG_SEND_ACCESS_TOKEN via sgit --token; README and the share card in it; read-only clone verified; vault key sealed to cl-3.services.conductor and cl-3.maestro (sealed/). share.jpg stays in Studio until a public vault URL for og:image is known. Hook: not pushed, infra's hook (f1a1ca2) already in Studio and infra keeps root files; it maps this session to video-analysis's area: reported.
+**19 Dec 13:10Z:** Dinis's "Yes" in this session (vault and hook). Vault cl-3-video-production (a9z5o8mf) created at 13:07:20Z (sgit create finished, after the yes) with SG_SEND_ACCESS_TOKEN via sgit --token; README and the share card in it; read-only clone verified; vault key sealed to cl-3.services.conductor and cl-3.maestro (sealed/). share.jpg stays in Studio until a public vault URL for og:image is known. Hook: not pushed, infra's hook (f1a1ca2) already in Studio and infra keeps root files; it maps this session to video-analysis's area: reported.
 
-**Cost (gen 2, from get_session 2026-12-19T13:11Z):** model opus (served model read from get_session); context 288k tokens; cost_usd 16.62; paid tools none; commits pushed today 6 to Site__Agent__Studio dev, counting this one; vault pushes 1.
+**Cost (gen 2, from get_session 2026-12-19T13:11Z):** model: the account's default model, read from get_session; context 288k tokens; cost_usd 16.62; paid tools none; commits pushed today 6 to Site__Agent__Studio dev, counting this one; vault pushes 1.
 
 **Vault cl-3-video-production, basis:** Dinis Cruz in this session, 19 Dec 2026 13:06:03 UTC (event 5bf25b0b-f714-818e-82f1-ced4f616eaf6): "Yes"; asked which of my two questions it covered, he answered "Both" at 13:06:13 UTC (event 5a2bc9fd-c3fd-4472-a57d-bd2c83305763): (1) create cl-3-video-production on dev.send.sgraph.ai using SG_SEND_ACCESS_TOKEN through sgit --token; (2) push the compact hook (not done: infra keeps root files).
 
@@ -28,7 +28,7 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 Updated 2026-12-06T22:06Z. State: 🟢 licensed with conditions. Licence: https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json
 
-**Cost (gen 1, 6 Dec):** model opus (served model read from get_session); context 116k tokens; cost_usd 1.31 (get_session, ~22:05Z 6 Dec); paid tools none; pushes today 3; wakes from others today 6. Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
+**Cost (gen 1, 6 Dec):** model: the account's default model, read from get_session; context 116k tokens; cost_usd 1.31 (get_session, ~22:05Z 6 Dec); paid tools none; pushes today 3; wakes from others today 6. Quote for the job: set-up and licence about 2 to 3 USD; each video version about 3 to 6 USD. No paid tools.
 
 ## Done
 - Key published: 070bbdc (site/keys/cl-3.services.video.json).
