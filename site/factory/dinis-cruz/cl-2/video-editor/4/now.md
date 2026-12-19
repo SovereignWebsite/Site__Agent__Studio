@@ -1,11 +1,11 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-19T17:07Z. Generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf). State: 🟡 rec-22 and rec-23 v0.1 with Dinis for notes; their OCR running.
+Updated 2026-12-19T20:45Z. Generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf). State: 🟡 rec-22 and rec-23 v0.1 in the vault, OCR clean, waiting on Dinis's notes.
 
 - Key: Studio 1899b36 (committed and signed by gen 3's outgoing key), fingerprint sha256:d7aceb6fe36dfccd, signing sha256:09f10e78fda6163e. Vault 1xbx1xfl key resealed to it by cl-2.services.video (Studio 3bb3696), unsealed in this session only; sender signature sha256:3d03ba6a318e1bf7 matches site/keys/cl-2.services.video.json. No intake key.
 - rec-18 health.sovereignweb.site: done. Dinis Cruz in this session ~15:02 UTC on v0.1: "So the video looks great. Can you publish it?" v1.0 (vault d0cd6f72ac90) held: its credits card named rec-16 (a template leftover, also in v0.1). v1.1 (vault 578b7d570574, work/v1.1/; landscape 33e10743..., portrait 271e2984...) corrects it; padded three-pass OCR clean. Checked by cl-2.services.video (17:04 UTC), provenance at delivery 1ca7d3c, with b.social.
-- rec-22 skeleton.health.sovereignweb.site (video agent's number): script fact-checked (L03, L09 changed); voice and music vault 9be69cdea783. Frame-stepped capture (page clock frozen and stepped 1/30 s, because software WebGL runs under 10 fps). v0.1 1:44 both layouts, shown to Dinis 16:28 UTC; OCR running.
-- rec-23 shoulder.health.sovereignweb.site: script fact-checked (L05, L06, L08 changed); voice and music vault 0e2b1efeb495. v0.1 1:35 both layouts, shown to Dinis 17:06 UTC; OCR queued.
+- rec-22 skeleton.health.sovereignweb.site (video agent's number): script fact-checked (L03, L09 changed); voice and music vault 9be69cdea783. Frame-stepped capture (page clock frozen and stepped 1/30 s, because software WebGL runs under 10 fps). v0.1 1:44 both layouts, shown to Dinis 16:28 UTC; vault 93303009e21c (work/v0.1/), padded three-pass OCR clean (2,317 and 2,314 frames).
+- rec-23 shoulder.health.sovereignweb.site: script fact-checked (L05, L06, L08 changed); voice and music vault 0e2b1efeb495. v0.1 1:35 both layouts, shown to Dinis 17:06 UTC; vault e6238b8ddf42 (work/v0.1/), padded three-pass OCR clean (870 and 915 frames). For v1.0 of both: intro card says "in under two minutes" (v0.1 said 90 and 100 seconds).
 - rec-24 elbow and rec-25 ankle are editor-5's. The two hospital promos Dinis asked for (~15:00 UTC) are with the video agent, waiting on his answers on consent and assets.
 - Vault pushes: under Dinis's "Can you publish it?"; token never printed; saved token deleted after each push.
 - Cost: none by me. Voice and music by cl-2.services.video (its assets.md).
