@@ -20,7 +20,7 @@
       "read_key_public": true,
       "purpose": "account C video production vault: heavy files (images, video, renders) of cl-3.services.video and cl-3.services.video-analysis",
       "vault_key_sealed": [
-        "sealed/cl-3-video-production.vault-key.to-cl-3.conductor.enc (cl-3.services.conductor sha256:7f1a7bbd39ad1000)",
+        "sealed/cl-3-video-production.vault-key.to-cl-3.services.conductor.enc (cl-3.services.conductor sha256:7f1a7bbd39ad1000)",
         "sealed/cl-3-video-production.vault-key.to-cl-3.maestro.enc (cl-3.maestro sha256:0e7c131500be3520)"
       ],
       "signed_by": "sha256:38a524086b1f8cd1",
