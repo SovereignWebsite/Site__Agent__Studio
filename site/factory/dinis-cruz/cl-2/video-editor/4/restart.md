@@ -16,6 +16,7 @@ Written 2026-12-19T02:40Z by generation 3 (https://claude.ai/code/session_01Kw9U
 - Dinis's camera: corridor ceiling, cabinets, an exit sign, a door marked TOILET; no screen, paper or other person.
 
 ## Rules learnt this generation
+- Never write an SG/Send share code into any file, commit or message: it is a decryption key. Name it "Dinis's SG/Send share" (the video agent, 19 Dec 03:24 UTC).
 - Dinis's camera and raw files are in his SG/Send share (code = key; Studio site/productions/_build/fetch_transfer.py, send.sgraph.ai), not only the intake vault. Keep raw files out of vaults and git; only edits go in.
 - This session's permission layer may refuse a vault push until a human approves it here, even with the standing token yes; do not work round it.
 - Dinis wants no gap before his narration: no cold open, no silent cards; put the punchline and intro as overlays over the site while he speaks.
