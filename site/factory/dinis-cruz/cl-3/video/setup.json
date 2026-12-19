@@ -4,12 +4,12 @@
   "session": "https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t",
   "generation": 2,
   "account": "cl-3 (account C)",
-  "model": "opus",
+  "model": "opus (served model read from get_session)",
   "parent": {
     "agent": "cl-3.services.conductor@dinis (gen 3)",
     "session": "https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7"
   },
-  "started_at": "2026-12-06T21:51Z",
+  "started_at": "2026-12-11T00:24Z",
   "basis": {
     "words": "yes, plan a licensed cl-3 video agent; And start it, since you should never do any work here, since we need to protect your context",
     "where": "cl-3.services.conductor gen 1's session (session_01Kw9UwErsei2EvF8zvfVBju)",
@@ -33,7 +33,7 @@
     "access": "push (key commit 070bbdc pushed)",
     "interim": true,
     "target": "SovereignWebsite/Site__Agent__Video",
-    "interim_note": "Named in the start prompt. No Site__Agent__Video exists yet. Dinis, in this session ~22:00 UTC 6 Dec: \"You should have a dedicated agent site / repo\". Proposed: SovereignWebsite/Site__Agent__Video (video.agents.sovereignweb.site), on Dinis's yes via the Factory (IaC request, .agent-setup.md 3.1a). The area moves there when it exists."
+    "interim_note": "Interim in Site__Agent__Studio, a studio-type repository (ABP VD1). Dinis, ~12:10 UTC 19 Dec in cl-3.services.conductor gen 3's session (relayed): \"we don't have a side agent video. If not, then that's created.\" Site__Agent__Video is being asked of infra (factory.c) by cl-3.maestro; the area moves there when it exists (R14: infra creates repositories). Dinis's word in this session on the interim Studio home is asked."
   },
   "working_repositories": [
     {
@@ -64,17 +64,15 @@
   "key": {
     "file": "site/keys/cl-3.services.video.json",
     "commit": "adc7116",
-    "fingerprint": "sha256:f032edaf697c8e4d",
-    "signing_fingerprint": "sha256:38a524086b1f8cd1",
-    "previous_generations": "gen 1 sha256:16e366eb701cbd59 / signing sha256:25bf4677e2c4329a, retired to site/keys/retired/cl-3.services.video-gen1.json"
+    "previous_generations": "site/keys/retired/cl-3.services.video-gen1.json"
   },
   "title": "🟣 ▶️ 🎬 cl-3.services.video@dinis (gen 2)",
   "wake": "none scheduled; woken by Dinis or by send_message",
   "budget": {
     "owner": "Dinis Cruz",
-    "model": "opus (served claude-opus-5-5)",
+    "model": "opus (served model read from get_session)",
     "paid_tools": "none",
-    "sg_send": "free for now (Dinis, 6 Dec 2026); SG_SEND_ACCESS_TOKEN not used until Dinis grants it in this session",
+    "sg_send": "SG_SEND_ACCESS_TOKEN granted to gen 2 in this session for the cl-3-video-production vault only: Dinis Cruz in this session, 19 Dec 2026 13:06:03 UTC (event 5bf25b0b-f714-818e-82f1-ced4f616eaf6): \"Yes\"; asked which of my two questions it covered, he answered \"Both\" at 13:06:13 UTC (event 5a2bc9fd-c3fd-4472-a57d-bd2c83305763): (1) create cl-3-video-production on dev.send.sgraph.ai using SG_SEND_ACCESS_TOKEN through sgit --token; (2) push the compact hook (not done: infra keeps root files)",
     "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
     "cost_line": "now.md"
   },
@@ -89,14 +87,14 @@
   "licence": {
     "file": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json",
     "commit": "b503c71",
-    "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
-    "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
+    "state": "gen 2 carry-forward T-019: JML pass (5d2c008); ABP VD1, VD2, security S1, S2, accountant A1 to A4 being met (Site__Agent__Maestro e94b300, 7e28dfa); cl-3.maestro signs license_gen2.json when they pass",
+    "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN only as Dinis grants it in this session, until least access is settled; quote and Dinis's yes before any paid run; recycle at 600k (Site__Agent__Maestro CLAUDE.md, 11 Dec), and not while Dinis is working in this session"
   },
-  "updated_at": "2026-12-19T13:10Z",
+  "updated_at": "2026-12-19T13:20Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
-      "SG/Send (SG_SEND_ACCESS_TOKEN, via sgit --token only, for the emoji-timelapse vault)"
+      "SG/Send (SG_SEND_ACCESS_TOKEN via sgit --token only, from 19 Dec 13:06Z, for creating and pushing cl-3-video-production)"
     ],
     "not_used": [
       "AWS",
@@ -104,8 +102,8 @@
       "Mistral",
       "gcloud"
     ],
-    "sg_send_answer": "Dinis Cruz in this session ~22:12 UTC 6 Dec 2026: \"Yes you can use that env var using --token to push it, and then add the read key to the site\". Never printed, logged or committed; sgit's saved copy in .sg_vault/local/token deleted after each push.",
-    "sg_send_answer_gen2": "Dinis Cruz in this session, 19 Dec 2026: \"Yes\" to creating cl-3-video-production using SG_SEND_ACCESS_TOKEN via sgit --token. Never printed, logged or committed; sgit's saved copy (.sg_vault/local/token) deleted after each push."
+    "sg_send_gen2": "Dinis Cruz in this session, 19 Dec 2026 13:06:03 UTC (event 5bf25b0b-f714-818e-82f1-ced4f616eaf6): \"Yes\"; asked which of my two questions it covered, he answered \"Both\" at 13:06:13 UTC (event 5a2bc9fd-c3fd-4472-a57d-bd2c83305763): (1) create cl-3-video-production on dev.send.sgraph.ai using SG_SEND_ACCESS_TOKEN through sgit --token; (2) push the compact hook (not done: infra keeps root files). Never printed, logged or committed; sgit's saved copy (.sg_vault/local/token) deleted after each push.",
+    "sg_send_gen1_history": "Gen 1 used it for emoji-timelapse on Dinis's words in gen 1's session (22:12 UTC 6 Dec); that grant did not carry to gen 2."
   },
   "role_file": "role.md next to this file",
   "secrets_incidents": [
@@ -163,5 +161,6 @@
       "repo": "Site__Factory (SovereignWebsite / SovereignWeb-Site)",
       "rule": "Never read, clone, attach or write Site__Factory: it is infra's alone (Dinis Cruz, 17 Dec 2026 ~12:51 UTC, b.maestro gen 14's session: \"yes you should never access SovereignWebsite/Site__Factory that is only for the infra agent\"; Site__Agent__Maestro CLAUDE.md 20cf07b). A delivery's registration or phase is asked of infra through cl-3.services.conductor or cl-3.maestro."
     }
-  ]
+  ],
+  "gen1_started_at": "2026-12-06T21:51Z"
 }

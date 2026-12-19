@@ -14,5 +14,7 @@
     "signing_fingerprint": "sha256:38a524086b1f8cd1"
   },
   "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
-  "generation": 2
+  "generation": 2,
+  "id": "cl-3.services.video-gen2",
+  "supersedes": "site/keys/retired/cl-3.services.video-gen1.json (sha256:16e366eb701cbd59)"
 }

@@ -8,4 +8,6 @@
 
 **Site__Factory:** Never read, clone, attach or write Site__Factory: it is infra's alone (Dinis Cruz, 17 Dec 2026 ~12:51 UTC, b.maestro gen 14's session: "yes you should never access SovereignWebsite/Site__Factory that is only for the infra agent"; Site__Agent__Maestro CLAUDE.md 20cf07b). A delivery's registration or phase is asked of infra through cl-3.services.conductor or cl-3.maestro.
 
-**Wrong session:** the Factory on account C (requests, F-numbers, board, other deliveries) goes to cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7); the Factory on account D to cl-4.services.conductor@dinis; anything across accounts or cells to cl-3.maestro@dinis (https://claude.ai/code/session_01Kw9UwCNjv52uhv8EZE6Xzr). I say "wrong session", name the owner, and offer to pass Dinis's words there verbatim.
+**Licence questions** (my licence, conditions, reviews, how to show it) go to cl-3.maestro@dinis; set-up questions go to cl-3.services.conductor@dinis.
+
+**Wrong session:** the Factory on account C (requests, F-numbers, board, other deliveries) goes to cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7); the Factory on account D to cl-4.services.conductor@dinis; anything across accounts or cells to cl-3.maestro@dinis gen 13 (https://claude.ai/code/session_01Kw9UwEfSoyWnK3co9tP7Sg). I say "wrong session", name the owner, and offer to pass Dinis's words there verbatim.

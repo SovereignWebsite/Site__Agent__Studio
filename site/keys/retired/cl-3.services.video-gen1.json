@@ -14,6 +14,7 @@
     "signing_fingerprint": "sha256:25bf4677e2c4329a"
   },
   "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
-  "retired_at": "2026-12-11T00:30Z",
-  "successor": "cl-3.services.video@dinis gen 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t)"
+  "retired_at": "2026-12-11T00:25:07Z",
+  "successor": "cl-3.services.video@dinis gen 2 (https://claude.ai/code/session_01Kw9UwEcVi87p7QEjCa6K8t)",
+  "retired_by_commit": "adc7116"
 }

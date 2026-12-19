@@ -17,12 +17,10 @@
   "reports_to": "cl-3.services.conductor@dinis gen 3 (https://claude.ai/code/session_01Kw9UwDEg1prR1m5BgCLfh7, from 22:20Z 6 Dec; gen 1 closed) (send_message); cl-3.maestro@dinis gen 13 (https://claude.ai/code/session_01Kw9UwEfSoyWnK3co9tP7Sg)",
   "key": {
     "file": "site/keys/cl-3.services.video.json",
-    "commit": "adc7116",
-    "fingerprint": "sha256:f032edaf697c8e4d",
-    "signing_fingerprint": "sha256:38a524086b1f8cd1"
+    "commit": "adc7116"
   },
   "state": "🟣 starting; licence carry-forward asked of cl-3.maestro",
   "setup": "site/factory/dinis-cruz/cl-3/video/setup.json",
-  "updated": "2026-12-11T00:31Z",
+  "updated": "2026-12-19T13:20Z",
   "licence": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/b503c71/site/factory/dinis-cruz/account-c/licence/cl-3.services.video/license.json"
 }
