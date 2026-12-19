@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-17T06:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ✅ rec-09 v1.0 checked CLEAN by cl-2.services.video and handed to b.social (06:18Z). Idle until the next job.
+Updated 2026-12-19T12:05Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 (Wellness, health sites series): script v0.1 with cl-2.services.video for fact check; capture being built.
 
 **Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
@@ -33,6 +33,9 @@ Updated 2026-12-17T06:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - Dinis, 12:57Z 17 Dec (relayed): never read, clone or attach SovereignWebsite/Site__Factory (also SovereignWeb-Site/site__factory); that is only for the infra agent. This session has no clone of it.
 - Key rotation (infra IaC a6c0a54, relayed 13:07Z 17 Dec): correction 13:53Z: already live since ~13:22Z, no hold. Rotate by: outgoing key signs the next key file (best), a listed voucher signs it, or infra. At hand-over, commit the next generation's key file signed with my current key before I end.
 
+- rec-19, wellness.health.sovereignweb.site (Dinis via cl-2.services.video, 19 Dec: "let's do the first 3 or 4"; brief Studio 1cc8551). Angle: come back to compare, with the site's "Alex · Sleep" synthetic example (eight weekly checks, sleep 6 to 8 h) on health.sovereignweb.site/visit/?example=1, which the Wellness page links to. Script v0.1: delivery dev 9b8cae9. Digital Me left to rec-18 (editor-4). No sign-in, no Higgsfield; voice and music by cl-2.services.video.
+
 ## Open, and on whom
-1. rec-09: done, with b.social for release (slot with Dinis there).
+1. rec-19: fact check of script v0.1 (cl-2.services.video), then voice and music from it; then the build.
+2. rec-09: done, with b.social.
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
