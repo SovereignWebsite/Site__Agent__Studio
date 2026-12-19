@@ -10,6 +10,8 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 **19 Dec 12:13 UTC (Dinis in cl-3.services.conductor's session, relayed):** no images or video on GitHub; they go in a vault with public reading, and every vault's read key is listed on the website. To do once cl-3-video-production exists: move share.jpg there and point index.html's og:image at the vault. Studio leak scan change raised with cl-3.maestro by the conductor.
 
+**19 Dec 13:10Z:** Dinis's "Yes" in this session (vault and hook). Vault cl-3-video-production (a9z5o8mf) created with SG_SEND_ACCESS_TOKEN via sgit --token; README and the share card in it; read-only clone verified; vault key sealed to cl-3.services.conductor and cl-3.maestro (sealed/). share.jpg stays in Studio until a public vault URL for og:image is known. Hook: not pushed, infra's hook (f1a1ca2) already in Studio and infra keeps root files; it maps this session to video-analysis's area: reported.
+
 ## Gen 2 open, and on whom
 0. Compact hook for Studio: drafted and tested (scratch), not pushed; root of Studio is outside this area and runs for every agent there: Dinis's yes asked in this session (11 Dec).
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.

@@ -92,7 +92,7 @@
     "state": "gen 1 licence (with conditions); carries forward only if nothing checked has changed: confirmation asked of cl-3.maestro",
     "conditions": "no public release until Counsel or Dinis (in this session) clears it; interim home until Site__Agent__Video exists (Dinis said yes ~22:06Z); no new credentials on the shared environment, SG_SEND_ACCESS_TOKEN included, until least access is settled; quote and Dinis's yes before any paid run"
   },
-  "updated_at": "2026-12-17T13:12Z",
+  "updated_at": "2026-12-19T13:10Z",
   "credentials_used": {
     "used": [
       "GitHub (session; git push to Site__Agent__Studio dev)",
@@ -105,7 +105,7 @@
       "gcloud"
     ],
     "sg_send_answer": "Dinis Cruz in this session ~22:12 UTC 6 Dec 2026: \"Yes you can use that env var using --token to push it, and then add the read key to the site\". Never printed, logged or committed; sgit's saved copy in .sg_vault/local/token deleted after each push.",
-    "sg_send_answer_gen2": "Gen 1's grant does not carry over; gen 2 asks Dinis again in this session. Not used yet."
+    "sg_send_answer_gen2": "Dinis Cruz in this session, 19 Dec 2026: \"Yes\" to creating cl-3-video-production using SG_SEND_ACCESS_TOKEN via sgit --token. Never printed, logged or committed; sgit's saved copy (.sg_vault/local/token) deleted after each push."
   },
   "role_file": "role.md next to this file",
   "secrets_incidents": [
@@ -154,7 +154,8 @@
   },
   "workplace": {
     "delivery": "emoji time-lapse delivery repository, not yet made (no F number yet)",
-    "vault": "usupzx9j (emoji-timelapse, work vault, read key public in vaults.json)"
+    "vault": "usupzx9j (emoji-timelapse, work vault, read key public in vaults.json)",
+    "production_vault": "cl-3-video-production (a9z5o8mf), read key in vaults.json"
   },
   "cell_basis": "Dinis Cruz, brief 'A home, a cell and a workplace' (14 Dec 2026; Site__Agent__Maestro CLAUDE.md f50692c), relayed by cl-3.services.conductor gen 3 ~15:00 UTC 14 Dec",
   "never_access": [
