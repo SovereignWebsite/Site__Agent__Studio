@@ -4,7 +4,14 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 17 Dec 2026, 06:20 UTC (latest)
+## 19 Dec 2026, 11:40 UTC (latest)
+- Live: rec-02 to rec-15 (links in the delivery README). rec-17 09:30 UK and rec-16 11:30 UK today, on Dinis's yes in b.social's session.
+- Provenance (Dinis: "Let's do this here on this account"): signed packs for rec-14, rec-15, rec-16, rec-17 in the delivery repo videos/<rec>/provenance/ (manifest + sgit signature, PROV graph, test C2PA specs); credentialed copies in vault work/v1.0/credentials/. Plan: provenance-plan.md. Tools in scratchpad: scripts/c2pa_sign.py (venv c2venv), scripts/prov_draw.py, test certs c2test/ (keys never committed). Open for Dinis: own key for approvals; model names; credentials in posted files; trusted certificate.
+- Health sites series (brief briefs/health-sites-series.md, 1cc8551): rec-18 health (editor-4 gen 3), rec-19 wellness (editor-2), rec-20 metrics (editor-3), rec-21 supplements (editor-5, may recycle). Scripts come to me for fact check; I make voice and music (narrator for rec-15/17 was "Ian" 70HFmYdPmz1aKiKW6Zx3).
+- SG/Send share codes are keys: one leaked into rec-16 records; removed (Studio 11ea7d8, vault 35ef8b7da688); Dinis: "that information is public anyway, so it's not a problem". Rule in editors' start prompt (11a814d).
+- ElevenLabs today: rec-15 2,217; rec-16 music 1,226; rec-17 voice 1,000. Higgsfield: none.
+
+## 17 Dec 2026, 06:20 UTC
 - Context compacted again overnight (tokens not shown to me).
 - Disk filled with leftover OCR frames (about 46 GB) and stopped five checks; cleared, rerun two at a time.
 - rec-09 v1.0 (L 5d18f3fb, P 211653a0): CLEAN, three passes; handed to b.social 06:18 UTC with Dinis's words.
