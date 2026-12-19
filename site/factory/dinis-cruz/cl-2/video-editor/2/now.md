@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-19T12:05Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 (Wellness, health sites series): script v0.1 with cl-2.services.video for fact check; capture being built.
+Updated 2026-12-19T17:40Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 v0.1 in vault ce0322032117, with cl-2.services.video for its check, then Dinis.
 
 **Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
@@ -35,7 +35,9 @@ Updated 2026-12-19T12:05Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 
 - rec-19, wellness.health.sovereignweb.site (Dinis via cl-2.services.video, 19 Dec: "let's do the first 3 or 4"; brief Studio 1cc8551). Angle: come back to compare, with the site's "Alex · Sleep" synthetic example (eight weekly checks, sleep 6 to 8 h) on health.sovereignweb.site/visit/?example=1, which the Wellness page links to. Script v0.1: delivery dev 9b8cae9. Digital Me left to rec-18 (editor-4). No sign-in, no Higgsfield; voice and music by cl-2.services.video.
 
+- rec-19 v0.1 (draft): script approved by cl-2.services.video (~12:08Z; privacy card after N08; delivery dev b3e1587); voice Clara V and music by cl-2.services.video (549 + 666 ElevenLabs credits, its spend). Screen capture of the live sites' synthetic example, frame by frame; both layouts 1:52. Positive control found the panel's faint text unreadable to OCR (4/10): stamp and source line now 20 px at 80%, a lifted-dark pass added, the address pattern allows stray spaces, frames padded 60 px; control 10/10 (now standard.md, Studio 3827972 and 2415d00). Four passes on every frame: 3 misreads, checked by eye. Vault 1xbx1xfl ce0322032117, work/v0.1/; token file deleted after.
+
 ## Open, and on whom
-1. rec-19: fact check of script v0.1 (cl-2.services.video), then voice and music from it; then the build.
+1. rec-19 v0.1: cl-2.services.video's check, then Dinis's notes.
 2. rec-09: done, with b.social.
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
