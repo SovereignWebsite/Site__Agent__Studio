@@ -1,5 +1,13 @@
 # cl-2.services.video-editor-4@dinis: now
 
+Updated 2026-12-19T14:44Z. Generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf), after generation 3 recycled at ~535k tokens (restart.md, 1282063). State: ⏳ rec-18 v0.1 in the vault, waiting on the video agent's three-pass check and Dinis's notes.
+
+- Key: Studio 1899b36 (committed and signed by gen 3's outgoing key), fingerprint sha256:d7aceb6fe36dfccd, signing sha256:09f10e78fda6163e. Vault 1xbx1xfl key resealed to it by cl-2.services.video (Studio 3bb3696), unsealed in this session only; sender signature sha256:3d03ba6a318e1bf7 matches site/keys/cl-2.services.video.json. No intake key.
+- rec-18 health.sovereignweb.site: v0.1 draft (1:32.3, both layouts) in vault 1xbx1xfl b216e3a9bd78, recordings/rec-18-health-digital-me/work/v0.1/ (landscape eec239e1..., portrait b53a4bd3..., build/, provenance.md). Build copied into this container for v1.0.
+- Next: the video agent's check, Dinis's notes or yes in this session, then v1.0 (no stamp), padded three-pass OCR, provenance with five identities, vault push on his yes here.
+- Cost: none by me.
+
+## Generation 3's record (kept below)
 Updated 2026-12-19T02:40Z. Generation 3 (https://claude.ai/code/session_01Kw9UwBgYhrRbgSGHpWyrv6). State: ⏳ rec-16 v1.0 done and in the vault, waiting on cl-2.services.video's independent check and the hand-over to b.social.
 
 - Key: Studio 0fd3c4f (committed and signed by gen 2's outgoing key), fingerprint sha256:9ed7bf7c339475c7, signing sha256:b04c1dcd23a099d0. Vault 1xbx1xfl key sealed to it (Studio c78b0b9). No intake key.
