@@ -63,12 +63,12 @@
      "why": "rec-05 Yes, you can copy it"
     },
     {
-     "to": "cl-2.services.video-editor-4@dinis (gen 3)",
-     "fingerprint": "sha256:9ed7bf7c339475c7",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (0fd3c4f, signed by gen 2's key)",
+     "to": "cl-2.services.video-editor-4@dinis (gen 4)",
+     "fingerprint": "sha256:d7aceb6fe36dfccd",
+     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (1899b36, signed by gen 3's key, verified)",
      "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-4.enc",
-     "sealed": "2026-12-18T17:27Z",
-     "why": "rec-16; intake key not sealed (agreed with the conductor)"
+     "sealed": "2026-12-19T14:47Z",
+     "why": "rec-18 handover from gen 3; intake key not sealed"
     },
     {
      "to": "cl-2.services.video-editor-5@dinis",
