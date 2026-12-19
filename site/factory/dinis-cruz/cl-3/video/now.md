@@ -6,6 +6,8 @@ Updated 2026-12-11T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwE
 
 **Vault pushes (sgit-ai 0.27.0 push race, account B warning via cl-3.maestro T-054, relayed 15 Dec 00:08Z):** for any vault shared with another agent, pull right before every push and check the branch head afterwards.
 
+**19 Dec (relayed by cl-3.services.conductor gen 3, Dinis ~12:10 UTC in its session):** home moves to Site__Agent__Video (infra creates it; stay in Studio until then); cell becomes a video production cell repository (infra); one account C video production vault for video and video-analysis heavy files, read key published, write key sealed to cl-3.services.conductor and cl-3.maestro. Proposed name: cl-3-video-production. Not created: needs Dinis's yes and the SG/Send token in this session. Gen 1 archived.
+
 ## Gen 2 open, and on whom
 0. Compact hook for Studio: drafted and tested (scratch), not pushed; root of Studio is outside this area and runs for every agent there: Dinis's yes asked in this session (11 Dec).
 1. Emoji time-lapse (vault usupzx9j): blocked on the two source recordings. Dinis (00:23Z, conductor's session): he will upload directly or give the SG/Send token in this session. Tokens never go in any repository.
