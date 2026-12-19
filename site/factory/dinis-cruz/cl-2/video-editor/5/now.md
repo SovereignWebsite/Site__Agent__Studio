@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-18T20:32Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ⏳ rec-17 v0.1 draft (2:58.4, both layouts; vault e416f6a3c681; delivery repo 1fed441) shown to Dinis and sent to cl-2.services.video for its check. rec-15 v1.0 live. Build kits: /home/user/work/r15/build, /home/user/work/r17/build (v1.0 = drop the stamp via optsX NOSTAMP, re-run). Context about 470k of 600k. Never access Site__Factory.
+Updated 2026-12-19T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ rec-17 v1.0 release render (2:58.4, no stamp; vault 593af0e29e02; delivery repo 5807171) on Dinis's "Perfect, please publish it", sent to cl-2.services.video for its check and the hand-off to b.social. rec-15 live. Kits: /home/user/work/r15/build, /home/user/work/r17/build. Context near 500k of 600k: the next video should go to a fresh generation. Never access Site__Factory.
 
 **Cost:** Higgsfield 462.75 credits for rec-13 v1.2 (Dinis approved a quote of about 520, at most 700, in this session); balance 1,311.52.
 
