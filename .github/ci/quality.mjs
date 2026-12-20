@@ -129,6 +129,13 @@ const LEAK = [
 const VAULT_PAIR = /(?<![A-Za-z0-9_\/.-])([a-z0-9]{16,64}):([a-z0-9]{4,24})(?![A-Za-z0-9_\/.-])/g;
 const vaultPair = (s) => { for (const m of s.matchAll(VAULT_PAIR)) { const p = m[1]; if (/[a-z]/.test(p) && /[0-9]/.test(p) && !/^[0-9a-f]+$/.test(p)) return true; } return false; };
 const leaks = [];
+// Published vault READ keys are not secrets: Dinis Cruz, 19 Dec 2026 12:13:33 UTC, "every vault that we create here
+// should be public, right? So we should also have a section on our website ... where we link and we share every single
+// public vault key, the read key". So a read key listed with "read_key_public": true in this repository's own
+// vaults.json files (under site/) is taken out of the text before the scan; nothing else is allowed, and any other key
+// shape, vault key or token still fails.
+const PUBLIC_READ = (() => { const out = new Set(); const find = (d) => { if (!existsSync(d)) return; for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) find(p); else if (e.name === 'vaults.json') { try { for (const v of JSON.parse(readFileSync(p, 'utf8')).vaults || []) if (v.read_key_public === true && typeof v.read_key === 'string' && /^sgit_private_read_[A-Za-z0-9:]{8,}$/.test(v.read_key)) out.add(v.read_key); } catch { leaks.push(`${relative('.', p)}: not valid JSON, so its read keys are not allowed`); } } } }; find('site'); return [...out]; })();
+const unpublic = (s) => { for (const k of PUBLIC_READ) s = s.split(k).join('[public read key]'); return s; };
 // A zip (found by its content, whatever its name) is opened and every entry is scanned: a sealed vault's entries are
 // ciphertext and pass, a plain zip with a key inside does not. A zip that cannot be read fails (security.b, reviews 004).
 const MAX_ENTRY = 200 * 1024 * 1024;
@@ -149,7 +156,7 @@ function zipEntries(b) {
 const isZip = (b) => b.length >= 22 && (b.readUInt32LE(0) === 0x04034b50 || b.subarray(Math.max(0, b.length - 65558)).includes(Buffer.from([0x50, 0x4b, 0x05, 0x06])));
 // Large files are scanned in 4 MB pieces that overlap by 8 KB, so a secret across a boundary is still found.
 const scan = (label, buf) => { const step = 4 * 1024 * 1024, lap = 8192;
-  for (let o = 0; o < buf.length; o += step) { const s = buf.subarray(o, Math.min(buf.length, o + step + lap)).toString('latin1'); for (const re of LEAK) if (re.test(s)) leaks.push(`${label}: matches ${re.source.slice(0, 24)}`); if (vaultPair(s)) leaks.push(`${label}: an sgit vault key shape (passphrase:vault_id)`); } };
+  for (let o = 0; o < buf.length; o += step) { const s = unpublic(buf.subarray(o, Math.min(buf.length, o + step + lap)).toString('latin1')); for (const re of LEAK) if (re.test(s)) leaks.push(`${label}: matches ${re.source.slice(0, 24)}`); if (vaultPair(s)) leaks.push(`${label}: an sgit vault key shape (passphrase:vault_id)`); } };
 // A vault (any zip with a manifest.json) must hold only ciphertext: each entry but manifest.json over 1 KB must look
 // random (more than 7.5 bits of entropy per byte), so a plaintext letter inside it fails even with no secret in it.
 // Entropy cannot tell an unencrypted JPEG or PDF from ciphertext: the sealing tool is the real control here.
