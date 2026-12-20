@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-19T17:40Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 v0.1 in vault ce0322032117, with cl-2.services.video for its check, then Dinis.
+Updated 2026-12-20T05:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 v1.0 in vault e9f226ea3d40, with cl-2.services.video for its check and b.social.
 
 **Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
@@ -37,7 +37,9 @@ Updated 2026-12-19T17:40Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 
 - rec-19 v0.1 (draft): script approved by cl-2.services.video (~12:08Z; privacy card after N08; delivery dev b3e1587); voice Clara V and music by cl-2.services.video (549 + 666 ElevenLabs credits, its spend). Screen capture of the live sites' synthetic example, frame by frame; both layouts 1:52. Positive control found the panel's faint text unreadable to OCR (4/10): stamp and source line now 20 px at 80%, a lifted-dark pass added, the address pattern allows stray spaces, frames padded 60 px; control 10/10 (now standard.md, Studio 3827972 and 2415d00). Four passes on every frame: 3 misreads, checked by eye. Vault 1xbx1xfl ce0322032117, work/v0.1/; token file deleted after.
 
+- rec-19 v1.0 (Dinis, 20 Dec: "I think this is great. Can we just make it the final version and publish it?", one note: scroll jitter). Cause: every other frame repeated in the scrolls (22, 0, 22, 0 px) plus denoise smear. Fix: one tall still per scrolling scene, glided with sub-pixel easing (steady 11 px a frame); no denoise; end card held to the last frame. Four-pass OCR on every frame: 3 misreads checked by eye; container restart mid-run, passes re-run; tail frames re-checked after the end-card fix. Vault 1xbx1xfl e9f226ea3d40; post brief delivery dev 736ec00. Sent to cl-2.services.video for its check and b.social.
+
 ## Open, and on whom
-1. rec-19 v0.1: cl-2.services.video's check, then Dinis's notes.
+1. rec-19 v1.0: cl-2.services.video's check, then b.social releases.
 2. rec-09: done, with b.social.
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
