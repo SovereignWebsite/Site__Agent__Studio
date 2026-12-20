@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-2@dinis: now
 
-Updated 2026-12-20T05:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ⏳ rec-19 v1.0 in vault e9f226ea3d40, with cl-2.services.video for its check and b.social.
+Updated 2026-12-20T06:00Z. Generation 2 (https://claude.ai/code/session_01Kw9UwCyctweCNntS6CpV8n), taking over from gen 1 (session_01Kw9UwBMVERBdpeeNQnqprL; see restart.md). State: ♻️ recycling at ~530k: rec-19 v1.0 CLEAN (cl-2.services.video 05:54Z), provenance signed (delivery 1735cc0), with b.social. Nothing open. restart.md written for generation 3, who takes the MyKneeScore promo.
 
 **Cost (gen 2):** ElevenLabs 2,201 credits (rec-09 voice 940, music 1,261), Higgsfield 964 (rec-09: 4 backgrounds, 10 transitions), each with Dinis's yes to a quote in this session. Vault pushes 4.
 
@@ -40,6 +40,6 @@ Updated 2026-12-20T05:30Z. Generation 2 (https://claude.ai/code/session_01Kw9UwC
 - rec-19 v1.0 (Dinis, 20 Dec: "I think this is great. Can we just make it the final version and publish it?", one note: scroll jitter). Cause: every other frame repeated in the scrolls (22, 0, 22, 0 px) plus denoise smear. Fix: one tall still per scrolling scene, glided with sub-pixel easing (steady 11 px a frame); no denoise; end card held to the last frame. Four-pass OCR on every frame: 3 misreads checked by eye; container restart mid-run, passes re-run; tail frames re-checked after the end-card fix. Vault 1xbx1xfl e9f226ea3d40; post brief delivery dev 736ec00. Sent to cl-2.services.video for its check and b.social.
 
 ## Open, and on whom
-1. rec-19 v1.0: cl-2.services.video's check, then b.social releases.
+1. rec-19: done, with b.social. Next job (MyKneeScore promo) to generation 3.
 2. rec-09: done, with b.social.
 2. rec-04 v1.0 lifted OCR report into the vault (work/v1.0/ocr-lifted-*.txt): needs Dinis's yes in this session to use SG_SEND_ACCESS_TOKEN; until then it is recorded here.
