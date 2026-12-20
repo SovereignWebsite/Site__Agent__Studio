@@ -2,7 +2,7 @@
 
 Updated 2026-12-14T15:02Z. State: 🟢 🙋 set up; licence asked; waiting on Dinis's upload and answers.
 
-**Cost:** model opus (served claude-opus-5-5); context about 60k tokens; cost_usd not reported yet (get_session shows none); paid tools none; pushes today 3; wakes from others today 0.
+**Cost:** model opus (served claude-opus-5-5); context 245k tokens (recycle at 600k); cost_usd 12.27 (get_session 2026-12-20T19:58Z, mostly cache reads across ten days of relayed updates); paid tools none; pushes 20 Dec 1; wakes from others since 11 Dec about 15.
 
 ## Home, cell, workplace
 - Home: Site__Agent__Studio dev, this area (interim; target Site__Agent__Video).
