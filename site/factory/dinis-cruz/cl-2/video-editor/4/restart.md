@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-4@dinis: restart
 
-Written 2026-12-19T20:45Z, updated 2026-12-20T04:05Z, by generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf), at about 475k tokens. Gen 3's restart (rec-18 in progress) is in git history (1282063).
+Written 2026-12-19T20:45Z, updated 2026-12-21T13:53Z, by generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf), at about 510k tokens, handing over to gen 5. Gen 3's restart (rec-18 in progress) is in git history (1282063).
 
 ## Key and vault
 - Gen 4 key: site/keys/cl-2.services.video-editor-4.json (Studio 1899b36), fingerprint sha256:d7aceb6fe36dfccd, signing sha256:09f10e78fda6163e. Gen 5: run tools/setup-signing.sh, send gen 4 your public key JSON; gen 4 commits it with its outgoing key (if gen 4 has stopped, ask the conductor).
@@ -14,6 +14,9 @@ Written 2026-12-19T20:45Z, updated 2026-12-20T04:05Z, by generation 4 (https://c
 - rec-22 skeleton: v1.0 in vault debc3e115170 (work/v1.0/), cleared by Dinis to publish; with the video agent for its check and b.social.
 - rec-23 shoulder: v1.0 in vault 3d4497b06630 (work/v1.0/), OCR clean; publication waits for Dinis's yes in this session.
 - rec-26 "Give Claude its own account" (Newsroom No. 725; brief Studio 06a41cd): script v0.2 fact-checked 13:50 UTC 21 Dec (rec-26/script-v0.2.md here); voice and music from the video agent in vault recordings/rec-26-give-claude-its-own-account/ (ten lines, punchline "assume it is ten times worse", the banner as the one image). Next: its verdict, voice (Ian) and music from it, then build in the rec-15/rec-17 form (drawn by code), padded OCR, v0.1 to Dinis.
+  - Template: rec-17's build in vault 1xbx1xfl, recordings/rec-17-software-needs-a-grant-too/work/v0.1/build/ (r17.html, build_timeline.py, render.js, mix15.py, words_from_lines.py, ocr.py, holds.json, optsL/P.json, run01.sh; README.md beside it). Fetch with `sgit fetch recordings/rec-17-software-needs-a-grant-too`.
+  - Source: the article page and its banner (sha256 f79d8461d9f7a3c5... and 98e42d32595d058c..., read 13:47 UTC 21 Dec); put both in recordings/rec-26-give-claude-its-own-account/source/ as rec-17 does.
+  - Before release: grep every frame's OCR text for other rec numbers, old titles and names; check the intro's stated length against the real length.
 
 ## Rules learnt
 - 3D sites: software WebGL here draws under 10 fps. Capture frame by frame: vtime.js freezes the page clock and the capture steps it 1/30 s, then screenshots. Smooth 3D gives 2,000+ unique frames a pass, so OCR takes about 2 hours for both layouts.
