@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#1C1F19;overflow:hidden}#stage{position:relative;overflow:hidden}svg,canvas{position:absolute;left:0;top:0}</style></head>
+<body><div id="stage"><canvas id="cv"></canvas><svg id="svg"></svg></div>
+<script>
+// rec-30: One chat is one desk. Every fact on screen comes from the script, which cites article No. 728.
+// Look: a dark olive room with gold, unlike rec-27's light paper.
+let TL=null,O='L',W=1920,H=1080,VERSION='v0.1',DATE='21 Dec 2026',DRAFT=true,BUILD='',NOSTAMP=false,ENDCARD=false;
+const C={bg:'#1C1F19',bg2:'#242820',card:'#2C3127',ink:'#F2EEE3',ink2:'#BDB9A8',dim:'#6E7264',rule:'#3E4436',amb:'#D4AE3A',org:'#9CC46E',red:'#E06A5A',grn:'#7FB069',yel:'#D4AE3A',dark:'#12140F',paper:'#F4F1EA'};
+function setup(tl,orient,opts){TL=tl;O=orient;W=O==='L'?1920:1080;H=O==='L'?1080:1920;opts=opts||{};
+  if(opts.DATE)DATE=opts.DATE;if(opts.BUILD)BUILD=opts.BUILD;if(opts.VERSION)VERSION=opts.VERSION;if('DRAFT' in opts)DRAFT=opts.DRAFT;if(opts.NOSTAMP)NOSTAMP=true;if(opts.ENDCARD)ENDCARD=true;
+  const st=document.getElementById('stage');st.style.width=W+'px';st.style.height=H+'px';
+  const cv=document.getElementById('cv');cv.width=W;cv.height=H;
+  const s=document.getElementById('svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const P=(t,t0,d)=>ease((t-t0)/d);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const L=id=>TL.lines[id];
+const v=id=>L(id).s, e=id=>L(id).e;
+function at(id,key,n){const l=L(id);if(!l)return 1e9;if(!key)return l.s;let k=0;for(const w of l.words){const c=w.w.replace(/^[^A-Za-z0-9£$]+/,'').toLowerCase();if(c.startsWith(key.toLowerCase())){if(!n||++k===n)return w.s}}return l.s}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function wrap(txt,maxw,size){const cw=size*0.53;const max=Math.max(4,Math.floor(maxw/cw));const out=[];let cur='';
+  for(const w of txt.split(' ')){if((cur+' '+w).trim().length>max&&cur){out.push(cur);cur=w}else cur=(cur+' '+w).trim()}if(cur)out.push(cur);return out}
+function T(x,y,txt,o={}){const sz=o.size||24,fam=o.fam||'Inter',wt=o.wt||400,fill=o.fill||C.ink,anc=o.anchor||'start',op=o.op??1,lh=o.lh||1.3,st=o.italic?'font-style:italic;':'';
+  const lines=o.maxw?wrap(txt,o.maxw,sz*(o.wfac||1)):[txt];
+  return lines.map((l,i)=>`<text x="${x}" y="${y+i*sz*lh}" font-family="${fam}" font-size="${sz}" font-weight="${wt}" fill="${fill}" text-anchor="${anc}" opacity="${op}" style="${st}${o.ls?'letter-spacing:'+o.ls+'px;':''}">${esc(l)}</text>`).join('')}
+function nl(txt,maxw,size){return wrap(txt,maxw,size).length}
+function G(){return O==='L'?{mx:80,my:150,mw:1140,mh:760,px:1290,pw:580}:{mx:24,my:400,mw:1032,mh:860,px:60,pw:960}}
+function fade(t,a,b,d=0.35){return Math.min(P(t,a,d),1-P(t,b-d,d))}
+
+// ---------- chapters ----------
+const CH=[['V01','In short'],['V03','The lost conversation'],['V04','A desk of fixed size'],['V06','Start again, with a brief'],['V07','Session, role, agent'],['V08','The olive oil team'],['V11','A map, not magic'],['V12','The more mature, the less AI']];
+function chapterAt(t){let k=0;for(let i=0;i<CH.length;i++)if(t>=v(CH[i][0])-0.4)k=i;return k}
+
+// ---------- media: the article's own images ----------
+const IMG={};
+function loadImg(src){if(IMG[src])return IMG[src].p;const im=new Image();const p=new Promise(res=>{im.onload=()=>im.decode().then(res,res);im.onerror=()=>{console.log('missing '+src);res()}});im.src=src;IMG[src]={im,p};return p}
+function plan(){const P_=O==='P';
+  const pan=(x0,x1)=>({z0:1.0,z1:1.0,x0,x1,y0:0.5,y1:0.5});
+  return [
+   {src:'banner',a:0,b:e('V02')+0.6,fi:0.6,fo:0.6,kb:{z0:1.0,z1:1.08,x0:0.5,x1:0.56,y0:0.5,y1:0.5}},
+   {src:'banner',a:e('V02')+0.2,b:v('V04')-0.2,fi:0.5,fo:0.5,lvl:0.14,full:1},
+   {src:'ax-desk',a:v('V04')-0.4,b:e('V05')+0.4,fi:0.6,fo:0.5,...(P_?{kb:{z0:1,z1:1,x0:0.12,x1:0.88,y0:0.5,y1:0.5}}:{}),dim:[[at('V04','fixed')-0.2,e('V04')+0.3]]},
+   {src:'ax-reset',a:v('V06')-0.4,b:v('V07')-0.2,fi:0.6,fo:0.5,rv:{dur:2.6},dim:[[at('V06','ask')-0.2,e('V06')+0.2]]},
+   P_?{src:'ax-words',a:v('V07')-0.4,b:v('V08')-0.2,fi:0.6,fo:0.5,kb:pan(0.1,0.9)}:{src:'ax-words',a:v('V07')-0.4,b:v('V08')-0.2,fi:0.6,fo:0.5,rv:{dur:3.0}},
+   {src:'banner',a:v('V08')-0.4,b:v('V09')-0.2,fi:0.5,fo:0.5,lvl:0.14,full:1},
+   {src:'ax-team',a:v('V09')-0.4,b:v('V11')-0.2,fi:0.6,fo:0.5,rv:{dur:2.6},dim:[[at('V10','there')-0.2,e('V10')+0.3]]},
+   P_?{src:'ax-map',a:v('V11')-0.4,b:v('V12')-0.2,fi:0.6,fo:0.5,kb:pan(0.1,0.9),dim:[[at('V11','step')-0.2,e('V11')+0.3]]}:{src:'ax-map',a:v('V11')-0.4,b:v('V12')-0.2,fi:0.6,fo:0.5,rv:{dur:3.0},dim:[[at('V11','step')-0.2,e('V11')+0.3]]},
+   P_?{src:'ax-mature',a:v('V12')-0.4,b:v('V13')-0.2,fi:0.6,fo:0.5,kb:pan(0.1,0.9)}:{src:'ax-mature',a:v('V12')-0.4,b:v('V13')-0.2,fi:0.6,fo:0.5,rv:{dur:3.0}},
+   {src:'banner',a:v('V13')-0.4,b:TL.close_end,fi:0.5,fo:0.5,lvl:0.14,full:1},
+  ]}
+let PLAN=null;
+function mediaAt(t){if(!PLAN)PLAN=plan();const out=[];
+  for(const m of PLAN){if(t<m.a||t>m.b)continue;let op=Math.min(clamp((t-m.a)/m.fi),clamp((m.b-t)/m.fo));
+    if(m.dim)for(const [a,b] of m.dim)op*=1-0.8*fade(t,a,b,0.4);if(m.lvl)op*=m.lvl;if(op<=0)continue;
+    out.push({...m,op,file:`img/${m.src}.${m.src==='banner'?'jpg':'webp'}`,u:(t-m.a)/(m.b-m.a)})}
+  return out}
+async function prep(t){const ms=mediaAt(t);await Promise.all(ms.map(m=>loadImg(m.file)))}
+function drawMedia(t){const cv=document.getElementById('cv'),x=cv.getContext('2d');x.globalAlpha=1;x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  for(const m of mediaAt(t)){const im=IMG[m.file]&&IMG[m.file].im;if(!im||!im.naturalWidth)continue;x.globalAlpha=m.op;const iw=im.naturalWidth,ih=im.naturalHeight;
+    if(m.full){const sc=Math.max(W/iw,H/ih)*1.06;x.filter='blur(18px)';x.drawImage(im,W/2-iw*sc/2,H/2-ih*sc/2,iw*sc,ih*sc);x.filter='none';continue}
+    const g=G(),bx=g.mx-20,by=g.my-20,bw=g.mw+40,bh=g.mh+40;x.save();x.beginPath();x.roundRect(bx,by,bw,bh,18);x.clip();
+    x.fillStyle='#FAF8F3';x.fillRect(bx,by,bw,bh);
+    let dx,dy,w,h;
+    if(m.kb){const u=ease(clamp(m.u/0.9)),z=m.kb.z0+(m.kb.z1-m.kb.z0)*u,cxf=m.kb.x0+(m.kb.x1-m.kb.x0)*u,cyf=m.kb.y0+(m.kb.y1-m.kb.y0)*u;
+      const fit=Math.max(bw/iw,bh/ih);const sc=fit*z;w=iw*sc;h=ih*sc;
+      dx=bx+bw/2-w*cxf;dy=by+bh/2-h*cyf;dx=Math.min(bx,Math.max(bx+bw-w,dx));if(h>bh)dy=Math.min(by,Math.max(by+bh-h,dy));else dy=by+(bh-h)/2;if(w<bw)dx=bx+(bw-w)/2}
+    else{const sc=Math.min(bw/iw,bh/ih)*0.98;w=iw*sc;h=ih*sc;dx=bx+(bw-w)/2;dy=by+(bh-h)/2}
+    if(m.rv){const p=P(t,m.a+(m.rv.d0||0.3),m.rv.dur);const a0=x.globalAlpha;x.globalAlpha=a0*0.12;x.drawImage(im,dx,dy,w,h);x.globalAlpha=a0;
+      x.save();x.beginPath();x.rect(dx,dy,w*p,h);x.clip();x.drawImage(im,dx,dy,w,h);x.restore()}
+    else x.drawImage(im,dx,dy,w,h);
+    x.restore();
+    x.globalAlpha=m.op*0.9;x.strokeStyle=C.rule;x.lineWidth=2;x.beginPath();x.roundRect(bx,by,bw,bh,18);x.stroke()}
+  x.globalAlpha=1}
+
+// ---------- threads of light joining chapters ----------
+function thread(t,a,col){const p=P(t,a-0.5,1.1),q=1-P(t,a+0.6,0.6);if(p<=0||q<=0)return'';const g=G();const y=g.my+g.mh+(O==='L'?42:-6);const x0=g.mx-20,x1=g.mx+g.mw+20;
+  return `<line x1="${x0}" y1="${y}" x2="${x0+(x1-x0)*p}" y2="${y}" stroke="${col||C.org}" stroke-width="3" stroke-linecap="round" opacity="${0.9*q}"/><circle cx="${x0+(x1-x0)*p}" cy="${y}" r="6" fill="${col||C.org}" opacity="${q}"/>`}
+
+// ---------- overlays ----------
+function strip(t,a,b,txt,o={}){const op=fade(t,a,b,0.45);if(op<=0)return'';const g=G();const sz=O==='L'?(o.size||30):(o.sizeP||28);const n=nl(txt,g.mw-60,sz);const h=n*sz*1.32+40;
+  const y=o.top?g.my-20:g.my+g.mh+20-h;
+  return `<g opacity="${op}"><rect x="${g.mx-20}" y="${y}" width="${g.mw+40}" height="${h}" rx="${o.top?0:0}" fill="${C.dark}" opacity="0.94"/>${T(g.mx+10,y+20+sz,txt,{size:sz,fam:o.fam||'Bitstream Charter',italic:!o.plain,fill:o.fill||'#F6F1E6',maxw:g.mw-60,wt:o.wt||400,lh:1.32})}</g>`}
+function bigQuote(t,a,b,txt,attr,o={}){const op=fade(t,a,b,0.4);if(op<=0)return'';const g=G();
+  const sz=O==='L'?(o.size||58):(o.sizeP||54),maxw=g.mw-90,lh=1.28,n=nl(txt,maxw,sz*0.92),bh=n*sz*lh;const cy=g.my+g.mh*(o.cy||0.46),y0=cy-bh/2+sz*0.75;
+  let s=`<g opacity="${op}"><rect x="${g.mx-20}" y="${g.my-20}" width="${g.mw+40}" height="${g.mh+40}" rx="18" fill="${o.darkbg?C.dark:C.bg}" opacity="${o.scrim??0.94}"/>`;
+  s+=T(g.mx+g.mw/2,y0,txt,{size:sz,fam:'Bitstream Charter',italic:true,anchor:'middle',fill:o.fill||(o.darkbg?'#F6F1E6':C.amb),maxw,lh,wfac:0.92});
+  if(attr)s+=T(g.mx+g.mw/2,y0+bh+40,attr,{size:o.asize||26,maxw,fill:o.darkbg?'#F6F1E6':C.ink,anchor:'middle',wt:600});
+  return s+'</g>'}
+function cardBox(op,content,h,y){const g=G();const x=g.mx-20,w=g.mw+40;y=y??(g.my+(g.mh-h)/2);const dy=(1-op)*28;
+  return `<g opacity="${op}" transform="translate(0 ${dy.toFixed(1)})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${C.card}" stroke="${C.rule}" stroke-width="2"/>${content(x,y,w,h)}</g>`}
+function listCard(t,a,b,title,items,o={}){const op=fade(t,a,b);if(op<=0)return'';const g=G();const fs=O==='L'?(o.size||26):(o.sizeP||26),mw=g.mw+40-140;
+  let hh=112;for(const it of items)hh+=nl(it[1]||it,mw,fs)*fs*1.36+16;if(o.foot)hh+=nl(o.foot,mw+30,21)*21*1.35+22;hh+=22;
+  return cardBox(op,(x,y,w,h)=>{let s=T(x+50,y+66,title.toUpperCase(),{size:20,wt:700,ls:2.5,fill:o.tcol||C.amb,maxw:w-100});let yy=y+120;
+    items.forEach((it,i)=>{const at0=o.times?o.times[i]:a+0.3+i*(o.stagger||0);const p=(o.stagger||o.times)?P(t,at0,0.5):1;const lab=Array.isArray(it)?it[0]:null,txt=Array.isArray(it)?it[1]:it;
+      s+=`<g opacity="${p}">`+(o.num?`<circle cx="${x+64}" cy="${yy-9}" r="17" fill="${o.ncol?o.ncol(i):C.amb}"/>`+T(x+64,yy-1,String(i+1),{size:18,wt:800,anchor:'middle',fill:'#fff'}):T(x+52,yy,'·',{size:28,wt:700,fill:C.org}));
+      if(lab){const ls=wrap(lab+' '+txt,mw,fs);ls.forEach((ln,j)=>{let a1='',b1=ln;if(j===0&&ln.startsWith(lab)){a1=lab;b1=ln.slice(lab.length)}
+        s+=`<text x="${x+92}" y="${yy+j*fs*1.36}" font-family="Inter" font-size="${fs}">`+(a1?`<tspan font-weight="700" fill="${o.lcol?o.lcol(i):C.amb}">${esc(a1)}</tspan>`:'')+`<tspan fill="${C.ink}">${esc(b1)}</tspan></text>`})}
+      else s+=T(x+92,yy,txt,{size:fs,maxw:mw,lh:1.36});
+      s+='</g>';yy+=nl(lab?lab+' '+txt:txt,mw,fs)*fs*1.36+16});
+    if(o.foot)s+=T(x+50,yy+16,o.foot,{size:21,fill:C.ink2,maxw:w-100,lh:1.35,italic:o.footItalic});return s},hh,o.y)}
+
+// ---------- scenes drawn by code ----------
+// V03: one long chat, lost, and a fresh one
+function chatWin(t){const a=v('V03')-0.2,b=e('V03')+0.4;const op=fade(t,a,b,0.45);if(op<=0)return'';const g=G();
+  const w=O==='L'?520:470,h=O==='L'?600:640,gap=O==='L'?60:44,x1=g.mx+g.mw/2-w-gap/2,x2=g.mx+g.mw/2+gap/2,y=g.my+(O==='L'?60:110);
+  const lost=P(t,at('V03','lost')-0.1,0.6),fresh=P(t,at('V03','started')-0.1,0.5);
+  let s=`<g opacity="${op}">`;
+  const win=(x,title,col,o)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${C.card}" stroke="${col}" stroke-width="3"/>${T(x+28,y+48,title,{size:O==='L'?26:26,wt:700,fill:col})}<line x1="${x}" y1="${y+70}" x2="${x+w}" y2="${y+70}" stroke="${C.rule}" stroke-width="2"/>`;
+  s+=win(x1,'One long conversation',C.ink2,1-0.55*lost);
+  const topics=['labels','prices','VAT','a complaint','shipping','an old draft','prices v2','a tangent','retry','photos','the label','prices v3'];
+  topics.forEach((tp,i)=>{const p=P(t,v('V03')+0.2+i*0.22,0.3)*(1-lost);if(p<=0)return;const bw=tp.length*13+40,bx=x1+24+(i%2)*(w/2-10),by=y+96+Math.floor(i/2)*(O==='L'?78:84);
+    s+=`<g opacity="${p}"><rect x="${bx}" y="${by}" width="${Math.min(bw,w/2-34)}" height="52" rx="14" fill="${C.bg2}" stroke="${C.rule}" stroke-width="2"/>${T(bx+18,by+34,tp,{size:22,fill:C.ink2})}</g>`});
+  if(lost>0)s+=T(x1+w/2,y+h/2+12,'lost',{size:54,wt:800,anchor:'middle',fill:C.red,op:lost,fam:'Inter Display'});
+  s+='</g>';
+  s+=win(x2,'A new conversation',C.amb,fresh);
+  [['Your brief','amb'],['One question','ink']].forEach(([tp,c],i)=>{const p=P(t,at('V03','started')+0.4+i*0.5,0.4);if(p<=0)return;const bx=x2+24,by=y+96+i*78;
+    s+=`<g opacity="${p}"><rect x="${bx}" y="${by}" width="${w-48}" height="56" rx="14" fill="${i?C.bg2:C.amb}" stroke="${C.rule}" stroke-width="2"/>${T(bx+18,by+37,tp,{size:24,wt:700,fill:i?C.ink:C.dark})}</g>`});
+  const foc=P(t,at('V03','focused')-0.1,0.4);if(foc>0)s+=T(x2+w/2,y+h-40,'more focused',{size:34,wt:800,anchor:'middle',fill:C.org,op:foc,fam:'Inter Display'});
+  return s+'</g>'}
+// V08: everything on one desk
+function oneDesk(t){const a=v('V08')-0.2,b=e('V08')+0.5;const op=fade(t,a,b,0.45);if(op<=0)return'';const g=G();
+  const cx=g.mx+g.mw/2,dw=O==='L'?900:960,dh=O==='L'?520:640,dx=cx-dw/2,dy=g.my+(O==='L'?110:130);
+  let s=`<g opacity="${op}">`+T(cx,g.my+(O==='L'?70:90),'One long chat, one desk',{size:O==='L'?34:36,wt:700,fam:'Inter Display',anchor:'middle'});
+  s+=`<rect x="${dx}" y="${dy}" width="${dw}" height="${dh+24}" rx="20" fill="${C.card}" stroke="${C.rule}" stroke-width="3" stroke-dasharray="10 8"/>`;
+  const items=[['400 litres of olive oil',C.amb,0.05,0.07,'litres'],['the copy for the shop',C.ink2,0.45,0.29,'chat'],['the VAT thresholds',C.org,0.05,0.51,'vat'],['a complaint about a broken bottle',C.red,0.30,0.73,'complaint']];
+  items.forEach(([tx,col,fx,fy,k],i)=>{const p=P(t,at('V08',k)-0.2,0.45);if(p<=0)return;const bw=tx.length*(O==='L'?15:15)+56,x=dx+fx*dw,y=dy+fy*dh+(1-p)*24;
+    s+=`<g opacity="${p}"><rect x="${x}" y="${y}" width="${Math.min(bw,dw*0.58)}" height="72" rx="16" fill="${C.bg2}" stroke="${col}" stroke-width="3"/>${T(x+26,y+46,tx,{size:O==='L'?27:27,wt:700,fill:col})}</g>`});
+  return s+'</g>'}
+function sizes(t){return listCard(t,at('V04','fixed')-0.2,e('V04')+0.6,'How big is the desk? Read on 21 December 2026',[['ChatGPT:','from 27,000 tokens on the free plan\'s quick model to 400,000 on Pro\'s reasoning model (its pricing page).'],['Claude:','current models a million tokens, about 555,000 words (Anthropic); older ones 200,000.'],['OpenAI\'s rule of thumb:','100 tokens are about 75 words.']],{size:25,sizeP:25,stagger:0.5,foot:'The vendors call it the context window. Sizes change often.'})}
+function badge(t,a,b,txt,col){const op=fade(t,a,b,0.4);if(op<=0)return'';const g=G();const w=txt.length*14+48;const x=g.mx+g.mw-w,y=g.my-4;
+  return `<g opacity="${op}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="22" fill="${col||C.red}"/>${T(x+w/2,y+30,txt,{size:20,wt:800,ls:2.5,anchor:'middle',fill:'#fff'})}</g>`}
+// ---------- opening name card, intro slide, close, credits ----------
+function nameCard(t){const op=fade(t,v('V01')+0.6,e('V02')+0.3,0.5);if(op<=0)return'';const g=G();const h=O==='L'?100:108,y=g.my+g.mh+20-h;
+  return `<g opacity="${op}"><rect x="${g.mx-20}" y="${y}" width="${g.mw+40}" height="${h}" fill="${C.dark}" opacity="0.92"/>${T(g.mx+10,y+42,'Dinis Cruz',{size:O==='L'?30:28,wt:800,fam:'Inter Display',fill:'#F6F1E6'})}${T(g.mx+10,y+80,'SGit Newsroom · Article No. 728 · 21 December 2026',{size:O==='L'?22:21,fill:'#E4DDCF'})}</g>`}
+function punch(t){return bigQuote(t,v('V01')-0.1,e('V01')+0.9,'A licence written in a chat is a promise, not a lock.','The real protection is the access Claude does not have.',{asize:O==='L'?34:32,size:66,sizeP:60,scrim:0.97,cy:0.4})}
+function introSlide(t){const a=e('V02')+0.15,b=v('V03')-0.2;const op=fade(t,a,b,0.45);if(op<=0)return'';
+  let s=`<g opacity="${op}"><rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}" opacity="0.6"/>`;
+  const lx=O==='L'?120:80,mw=O==='L'?860:920;
+  s+=`<rect x="${lx-40}" y="${O==='L'?100:250}" width="${O==='L'?1680:W-80}" height="${O==='L'?860:1400}" rx="22" fill="${C.card}" stroke="${C.rule}" stroke-width="2"/>`;
+  let y=O==='L'?185:350;
+  s+=T(lx,y,'One chat is one desk',{size:O==='L'?60:54,wt:800,fam:'Inter Display',maxw:O==='L'?1560:900});y+=O==='L'?62:140;
+  s+=T(lx,y,'Sessions, roles and agents, explained for someone who has just started with ChatGPT or Claude',{size:O==='L'?28:27,fill:C.ink2,maxw:O==='L'?1500:900});y+=O==='L'?90:120;
+  s+=T(lx,y,'FOR',{size:20,wt:700,ls:2.5,fill:C.org});
+  s+=T(lx,y+38,'Anyone new to ChatGPT or Claude who still thinks of it as one big conversation that keeps going.',{size:26,maxw:mw,lh:1.35});
+  let y2=y+(O==='L'?150:170);
+  s+=T(lx,y2,'WHAT IT SHOWS',{size:20,wt:700,ls:2.5,fill:C.org});
+  ['Why a fresh conversation gives better answers','A desk of fixed size, and what happens when it fills','Model, role, session, tools: an agent','An olive oil team, as a map of the work','Why mature work needs less AI'].forEach((q,i)=>{s+=T(lx,y2+42+i*40,'· '+q,{size:24})});
+  const cx=O==='L'?1080:lx, cy=O==='L'?y:y2+290;
+  s+=T(cx,cy,'CHAPTERS',{size:20,wt:700,ls:2.5,fill:C.org});
+  CH.forEach((c,i)=>{s+=`<text x="${cx}" y="${cy+40+i*37}" font-family="JetBrains Mono" font-size="21" fill="${C.ink2}">${fmt(v(c[0]))}</text>`+T(cx+80,cy+40+i*37,c[1],{size:23})});
+  return s+'</g>'}
+function closeCard(t){const a=v('V13')-0.1,b=TL.close_end;const op=fade(t,a,b,0.4);if(op<=0)return'';
+  return cardBox(op,(x,y,w,h)=>T(x+50,y+72,'READ THE ARTICLE',{size:20,wt:700,ls:2.5,fill:C.org,maxw:w-100})+T(x+50,y+(O==='L'?138:160),'One chat is one desk',{size:O==='L'?46:40,wt:800,fam:'Inter Display',maxw:w-100})+
+    T(x+50,y+(O==='L'?196:220),'Dinis Cruz · 21 December 2026 · Article No. 728',{size:24,fill:C.ink2})+
+    T(x+50,y+(O==='L'?268:296),'newsroom.sgit.ai/articles/',{size:O==='L'?29:27,fam:'JetBrains Mono',wt:600,fill:C.amb})+T(x+50,y+(O==='L'?308:336),'one-chat-is-one-desk.html',{size:O==='L'?29:25,fam:'JetBrains Mono',wt:600,fill:C.amb})+
+    T(x+50,y+(O==='L'?370:400),'Try it: one chat per job; a brief at the top; notice the drift.',{size:24,fill:C.ink,maxw:w-100,wt:600})+
+    T(x+50,y+(O==='L'?420:480),'It builds on "From the can to the table", the olive oil map.',{size:22,fill:C.ink2,maxw:w-100}),O==='L'?470:540)}
+function credits(t){const a=TL.credits_s;const op=P(t,a,0.5);if(op<=0)return'';
+  let s=`<g opacity="${op}"><rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>`;const cx=W/2;
+  s+=T(cx,O==='L'?100:250,'Who made this',{size:42,wt:800,fam:'Inter Display',anchor:'middle'});
+  const groups=[['People',C.org,[['Dinis Cruz','wrote the article and its figures']]],['Agents',C.amb,[['cl-2.services.video-editor-6','script, build, captions'],['cl-2.services.video','lead, fact check, sound'],['cl-2.services.conductor','the cell']]],['Platforms',C.ink2,[['newsroom.sgit.ai','the source, its images'],['ElevenLabs','narration, music'],['SG/Send vault','media']]]];
+  const cy=O==='L'?800:760;s+=`<circle cx="${cx}" cy="${cy}" r="62" fill="${C.amb}"/>`+T(cx,cy+9,'rec-30',{size:27,wt:800,fill:C.dark,anchor:'middle'});
+  groups.forEach((g,gi)=>{const n=g[2].length;g[2].forEach((nd,i)=>{let nx,ny;
+      if(O==='L'){nx=cx+(gi-1)*580;ny=262+i*104+(n<4?(4-n)*52:0);}else{nx=W/2+(i-(n-1)/2)*(n>2?320:300);ny=cy+[-360,240,520][gi];}
+      const p=P(t,a+0.4+gi*0.4+i*0.15,0.5);const bw=O==='L'?370:310;
+      s+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${g[1]}" stroke-width="2" opacity="${0.45*p}"/><rect x="${nx-bw/2}" y="${ny-44}" width="${bw}" height="88" rx="12" fill="${C.card}" stroke="${g[1]}" stroke-width="2.5" opacity="${p}"/>`+T(nx,ny-8,nd[0],{size:O==='L'?22:(nd[0].length>24?17:20),wt:700,anchor:'middle',op:p})+T(nx,ny+24,nd[1],{size:O==='L'?20:18,fill:C.ink2,anchor:'middle',op:p})});
+    s+=T(O==='L'?cx+(gi-1)*580:W/2,O==='L'?180:cy+[-360,240,520][gi]-70,g[0].toUpperCase(),{size:20,wt:700,ls:3,fill:g[1],anchor:'middle'})});
+  s+=T(cx,O==='L'?H-40:1730,'All agents @dinis. Every fact from article No. 728. '+BUILD,{size:20,fill:C.ink2,anchor:'middle'});
+  return s+'</g>'}
+function endCard(t){if(!ENDCARD)return'';const a=TL.total-4.2;const op=P(t,a,0.5);if(op<=0)return'';const cx=W/2,cy=H/2;const mw=O==='L'?1400:940;
+  let s=`<g opacity="${op}"><rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>`;
+  s+=T(cx,cy-(O==='L'?120:200),"THIS VIDEO'S OWN PROVENANCE",{size:20,wt:700,ls:3,fill:C.org,anchor:'middle'});
+  s+=T(cx,cy-(O==='L'?60:140),'Every file hashed and signed, its graph, and its Content Credentials',{size:O==='L'?40:36,wt:800,fam:'Inter Display',anchor:'middle',maxw:mw,lh:1.25});
+  const y2=cy+(O==='L'?50:60);
+  s+=T(cx,y2,'github.com/SovereignWeb-Site/',{size:O==='L'?28:26,fam:'JetBrains Mono',wt:600,anchor:'middle'});
+  s+=T(cx,y2+(O==='L'?40:38),'Site__Delivery__F-0041__Healthcare-GTM-Videos',{size:O==='L'?28:24,fam:'JetBrains Mono',wt:600,anchor:'middle'});
+  s+=T(cx,y2+(O==='L'?95:100),'videos/rec-30-one-chat-is-one-desk/provenance',{size:O==='L'?24:20,fam:'JetBrains Mono',fill:C.amb,anchor:'middle'});
+  return s+'</g>'}
+
+// ---------- panel and captions ----------
+function captions(t,x,y,w,size){let pg=null;for(const p of TL.pages)if(t>=p.s-0.05&&t<p.hide)pg=p;if(!pg)return'';
+  const cw=size*0.52;let lines=[[]],len=0;
+  for(const wd of pg.words){if(len+wd.w.length+1>w/cw&&lines[lines.length-1].length){lines.push([]);len=0}lines[lines.length-1].push(wd);len+=wd.w.length+1}
+  let s='';lines.forEach((ln,i)=>{s+=`<text x="${x}" y="${y+i*size*1.35}" font-family="Inter" font-size="${size}" font-weight="600">`;
+    ln.forEach((wd,j)=>{const col=t>=wd.e?C.ink:(t>=wd.s-0.03?C.org:C.dim);s+=`<tspan fill="${col}">${esc(wd.w)}${j<ln.length-1?' ':''}</tspan>`});s+='</text>'});return s}
+function panel(t){let s='';const g=G();const k=chapterAt(t);
+  if(O==='L'){const x=g.px,w=g.pw;
+    s+=`<rect x="${x-30}" y="0" width="${W-x+30}" height="${H}" fill="${C.bg2}" /><line x1="${x-30}" y1="0" x2="${x-30}" y2="${H}" stroke="${C.rule}" stroke-width="2"/>`;
+    s+=T(x,64,'SGit Newsroom',{size:26,wt:800,fam:'Inter Display',fill:C.amb})+T(x,96,'Article No. 728 · 21 Dec 2026',{size:20,fill:C.ink2});
+    s+=T(x,146,'NOW SHOWING',{size:20,wt:700,ls:2.5,fill:C.org})+T(x,182,(k+1)+'. '+CH[k][1],{size:28,wt:700,fam:'Inter Display',maxw:w});
+    s+=T(x,234,'CHAPTERS',{size:20,wt:700,ls:2.5,fill:C.ink2});
+    CH.forEach((c,i)=>{const y=268+i*31,cur=i===k;if(cur)s+=`<rect x="${x-12}" y="${y-23}" width="${w}" height="30" rx="6" fill="${C.amb}" opacity="0.14"/>`;
+      s+=T(x,y,(i+1)+'  '+c[1],{size:20,wt:cur?700:400,fill:cur?C.amb:(i<k?C.ink:C.ink2)})});
+    s+=captions(t,x,640,w,31);
+    s+=`<rect x="${x-12}" y="900" width="${w+12}" height="128" rx="12" fill="${C.card}" stroke="${C.rule}" stroke-width="2"/>`;
+    s+=T(x+8,936,'READ IT NOW',{size:20,wt:700,ls:2.5,fill:C.org})+T(x+8,972,'newsroom.sgit.ai/articles/',{size:22,fam:'JetBrains Mono',wt:600})+T(x+8,1006,'one-chat-is-one-desk.html',{size:20,fam:'JetBrains Mono',wt:600});
+  }else{
+    s+=T(44,282,'SGit Newsroom · Article No. 728',{size:26,wt:800,fam:'Inter Display',fill:C.amb});
+    s+=T(44,322,'NOW SHOWING  '+(k+1)+'/'+CH.length,{size:20,wt:700,ls:2.5,fill:C.org})+T(360,322,CH[k][1],{size:26,wt:700,fam:'Inter Display'});
+    s+=`<rect x="24" y="1290" width="${W-48}" height="150" rx="16" fill="${C.bg2}" stroke="${C.rule}" stroke-width="2"/>`;
+    s+=captions(t,50,1340,W-100,36);
+    s+=`<rect x="24" y="1450" width="${W-48}" height="130" rx="14" fill="${C.card}" stroke="${C.rule}" stroke-width="2"/>`;
+    s+=T(50,1486,'READ IT NOW',{size:20,wt:700,ls:2.5,fill:C.org})+T(50,1522,'newsroom.sgit.ai/articles/',{size:24,fam:'JetBrains Mono',wt:600})+T(50,1558,'one-chat-is-one-desk.html',{size:23,fam:'JetBrains Mono',wt:600});}
+  return s}
+function stamp(){if(NOSTAMP)return'';const txt='rec-30 '+VERSION+' · '+DATE+(DRAFT?' · draft':'');
+  return O==='L'?`<rect x="${G().mx-50}" y="${H-48}" width="${txt.length*12.2+24}" height="36" rx="8" fill="${C.card}" opacity="0.92"/>`+T(G().mx-38,H-23,txt,{size:20,fill:C.ink2,fam:'JetBrains Mono'}):`<rect x="${W-48-txt.length*12.2-20}" y="1600" width="${txt.length*12.2+24}" height="36" rx="8" fill="${C.card}" opacity="0.92"/>`+T(W-36,1625,txt,{size:20,fill:C.ink2,fam:'JetBrains Mono',anchor:'end'})}
+
+// ---------- which scene when ----------
+// ---------- which scene when ----------
+function render(t){drawMedia(t);let s='';
+  for(const c of CH.slice(1))s+=thread(t,v(c[0]));
+  s+=bigQuote(t,v('V01')-0.1,e('V01')+0.9,'One chat is one desk.','An agent is not magic: it is the same model with a role, a clean desk and a few tools.',{asize:O==='L'?34:32,size:84,sizeP:76,scrim:0.96,cy:0.38});
+  s+=nameCard(t);
+  s+=chatWin(t);
+  s+=sizes(t);
+  s+=strip(t,at('V05','context')-0.2,at('V05','then')-0.1,'Context rot: Chroma tested 18 models and found that "performance degrades as the input grows longer".',{size:27,sizeP:26,plain:1,fam:'Inter',wt:600});
+  s+=strip(t,at('V05','then')-0.1,at('V05','summary',2)-0.1,'When the desk is full, the app summarises the start, or asks you to begin again.',{size:28,sizeP:27,plain:1,fam:'Inter',wt:600});
+  s+=strip(t,at('V05','summary',2)-0.15,e('V05')+0.5,'"A summary is a photocopy of a photocopy."',{size:36,sizeP:34});
+  s+=listCard(t,at('V06','ask')-0.2,e('V06')+0.6,'Start again, with a brief',[['Ask for a summary.','What was decided, what is still open, what to avoid.'],['Open a new chat.','Paste the summary first, with the one thing you want now.'],['Keep the brief.','Save it in a document: it starts every chat on that subject.']],{num:1,times:[at('V06','ask'),at('V06','open'),at('V06','keep')],size:27,sizeP:26});
+  s+=strip(t,at('V07','ten')-0.2,e('V07')+0.5,'"So ten agents can be ten conversations with one model, each with its own role, its own desk and its own tools."',{size:28,sizeP:27});
+  s+=oneDesk(t);
+  s+=badge(t,at('V09','design')-0.2,e('V10')+0.3,'A DESIGN, NOT A RUNNING BUSINESS');
+  s+=strip(t,v('V10')-0.1,at('V10','there')-0.1,'They share files: the order, the lot number, the price list. The farmer reads them and approves.',{size:28,sizeP:27,plain:1,fam:'Inter',wt:600});
+  s+=bigQuote(t,at('V10','there')-0.2,e('V10')+0.6,'About 15 times the tokens of a chat.','Anthropic, measuring its own multi-agent research system',{size:60,sizeP:54,scrim:0.94,fill:C.amb});
+  s+=bigQuote(t,at('V11','step')-0.2,e('V11')+0.7,'A step you cannot describe is a step no agent can do well.','',{size:58,sizeP:52,scrim:0.94});
+  s+=strip(t,at('V12','routine')-0.2,e('V12')+0.6,'The bars in this figure are illustrative, not measurements.',{size:24,sizeP:24,plain:1,fam:'Inter',fill:'#D8D3C2'});
+  s+=closeCard(t);
+  s+=panel(t);s+=introSlide(t);s+=credits(t);s+=endCard(t);s+=stamp();
+  document.getElementById('svg').innerHTML=s}
+</script></body></html>
