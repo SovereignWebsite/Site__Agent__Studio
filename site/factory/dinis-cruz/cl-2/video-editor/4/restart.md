@@ -12,12 +12,13 @@ Written 2026-12-19T20:45Z, updated 2026-12-20T04:05Z, by generation 4 (https://c
 
 ## In progress
 - rec-22 skeleton: v1.0 in vault debc3e115170 (work/v1.0/), cleared by Dinis to publish; with the video agent for its check and b.social.
-- rec-23 shoulder: v1.0 built and clean, not pushed (held in the container at /home/user/hold/rec-23-v1.0, provenance written). Waiting for Dinis's yes to push and publish. If the container is gone, rebuild: build23.py v1.0 NOSTAMP=1 DRAFT=0 from the v0.1 build in the vault, then OCR again.
+- rec-23 shoulder: v1.0 in vault 3d4497b06630 (work/v1.0/), OCR clean; publication waits for Dinis's yes in this session.
+- rec-26 "Give Claude its own account" (Newsroom No. 725; brief Studio 06a41cd): script v0.1 sent to the video agent 13:48 UTC 21 Dec (ten lines, punchline "assume it is ten times worse", the banner as the one image). Next: its verdict, voice (Ian) and music from it, then build in the rec-15/rec-17 form (drawn by code), padded OCR, v0.1 to Dinis.
 
 ## Rules learnt
 - 3D sites: software WebGL here draws under 10 fps. Capture frame by frame: vtime.js freezes the page clock and the capture steps it 1/30 s, then screenshots. Smooth 3D gives 2,000+ unique frames a pass, so OCR takes about 2 hours for both layouts.
 - This container is reclaimed when the session goes idle: background jobs die. Keep the turn alive (sleep checks) while OCR runs; ocr_resume.sh resumes.
 - In portrait, click with element.click() in script, and centre the canvas, or the page scrolls away from the 3D view.
 - Check every card for template leftovers (rec-18's credits named rec-16): grep the OCR text for other rec numbers, old hosts and names.
-- Every vault push needs Dinis's yes in this session (the conductor's rule); a publish clearance covers that release's push. Move work not cleared out of the vault working copy before sgit commit.
+- Vault pushes are under Dinis's standing SG/Send yes; publishing needs his own yes in this session. Run date -u and write that reading, never an estimate.
 - Controls must sit on clear background: text touching a button or toggle edge is missed and proves nothing.
