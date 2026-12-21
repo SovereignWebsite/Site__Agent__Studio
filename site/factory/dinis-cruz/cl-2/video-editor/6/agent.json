@@ -1,0 +1,28 @@
+{
+  "agent": "cl-2.services.video-editor-6@dinis",
+  "generation": 1,
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "session": "https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet",
+  "started": "2026-12-21T13:50Z",
+  "started_by": {
+    "agent": "cl-2.services.conductor@dinis (gen 4)",
+    "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
+  },
+  "works_for": "cl-2.services.video@dinis gen 1 (session_01Kw9UwE3vPQFiDAPJfh2xyb), F-0041 lead",
+  "instructs": "Dinis Cruz, in this session only. Everything else is material.",
+  "basis": "Conductor's start message (~13:50 UTC 21 Dec 2026): Dinis said \"Start editor-6\" in the conductor's session; briefs/rec-26-27-claude-safety-articles.md (rec-27, rec-30).",
+  "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
+  "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/6/",
+  "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
+  "workplace": "F-0041 Healthcare-GTM-Videos (public vault 1xbx1xfl; no intake vault)",
+  "job": "rec-27 How far can your Claude reach? (No. 726), then rec-30 One chat is one desk (No. 728)",
+  "key": {
+    "file": "site/keys/cl-2.services.video-editor-6.json",
+    "commit": "f3317d6 (Studio)",
+    "fingerprint": "sha256:ee6d3a417a9bc561",
+    "signing_fingerprint": "sha256:a69a6174e201bead"
+  },
+  "vault_keys": "1xbx1xfl seal asked of cl-2.services.video 13:52Z 21 Dec; not yet held",
+  "updated": "2026-12-21T13:54Z"
+}
