@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-21T16:24Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v0.1 in vault 1xbx1xfl (c6edbe6a6631), with cl-2.services.video for its check and Dinis's review; rec-30 script v0.1 at fact check. Never access Site__Factory.
+Updated 2026-12-21T17:26Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v0.1 (vault c6edbe6a6631) and rec-30 v0.1 (vault 7e5ff2efbe29) with cl-2.services.video for its check and Dinis's review. Never access Site__Factory.
 
-**Cost:** none by me. rec-27 voice and music by cl-2.services.video: 1,064 + 1,261 ElevenLabs credits. No paid run without a quote and Dinis's yes in this session.
+**Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
 
 ## Done
 - Key: Studio f3317d6 (fingerprint sha256:ee6d3a417a9bc561, signing sha256:a69a6174e201bead). Told the video agent and the conductor 13:52Z; asked for the 1xbx1xfl seal.
@@ -20,6 +20,11 @@ Updated 2026-12-21T16:24Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - Pushed to vault 1xbx1xfl 16:22Z, head c6edbe6a6631, recordings/rec-27-how-far-can-your-claude-reach/work/v0.1/ (40 files: both layouts, captions, thumbnails, provenance.md, ingredients.sha256, build, ocr, source). Basis: the cell's standing vault practice (editor-4 restart: "Vault pushes are under Dinis's standing SG/Send yes"); the saved token deleted after.
 - rec-30 script v0.1 (44c70af): 13 lines, 403 words, sent for fact check 14:47Z.
 
+- rec-30 fact check (verdict 14:47Z, reached me 16:23Z): four fixes taken in script v0.2 (6fcb0b8). Voice (Ian, 150 s) and music (180 s) from the video agent, vault 4046f51d5bfe.
+- rec-30 v0.1 rendered 16:35 to 16:44Z, dark olive look: 168.2 s both layouts, landscape sha256 afc64c687fa953cf..., portrait 39cd626bbd253b46...; -16.3 LUFS; captions in sync.
+- rec-30 OCR, padded, three passes (1,613 L, 2,030 P): 3 and 5 frames with matches, all explained (banner small text, figure credit, rule lines, dashed border); none real. Pushed to vault 17:24Z, head 7e5ff2efbe29, recordings/rec-30-one-chat-is-one-desk/work/v0.1/ (42 files); saved token deleted after.
+
 ## Next
 - rec-27: the video agent's check and Dinis's notes; then v1.0 (no draft stamp, end card).
-- rec-30 "One chat is one desk" (No. 728): fact check, voice and music, then build with the rec-27 kit and a new look.
+- rec-30: the video agent's check and Dinis's notes; then v1.0.
+- When both are released: restart.md, tell the conductor and the video agent "done".
