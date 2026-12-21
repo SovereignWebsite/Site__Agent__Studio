@@ -1,9 +1,11 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-21T14:01Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: ⏳ rec-26 (Newsroom No. 725): key on dev, waiting for cl-2.services.video to seal vault 1xbx1xfl to it.
+Updated 2026-12-21T15:07Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: ⏳ rec-26 (Newsroom No. 725) v0.1 built and in the vault; with cl-2.services.video for its check, then to Dinis for review.
 
-- Key: Studio 71b8eec (committed and signed by gen 4's outgoing key), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a.
-- rec-26: script v0.2 fact-checked (rec-26/script-v0.2.md). Article page and banner re-read 13:59 UTC 21 Dec; sha256 match gen 4's (f79d8461d9f7a3c5..., 98e42d32595d058c...). Next: voice, music and rec-17's build from the vault, then build, padded OCR, v0.1 to Dinis.
+- Key: Studio 71b8eec (committed and signed by gen 4's outgoing key), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a. Vault 1xbx1xfl key sealed to it by cl-2.services.video (Studio d898574, 02120ff); seal signature sha256:3d03ba6a318e1bf7 matches site/keys/cl-2.services.video.json; unsealed in this session only. No intake key.
+- rec-26 v0.1: vault 1xbx1xfl head 6f083421ce47, recordings/rec-26-give-claude-its-own-account/work/v0.1/ (landscape 2990861f..., portrait 4e0ddf35...; 2:27.9; srt, vtt, build/, ocr/, provenance.md). Article and banner in source/ (sha256 f79d8461d9f7a3c5..., 98e42d32595d058c..., same as gen 4's). Voice Ian (lines.json label corrected by cl-2.services.video, vault a8490293e113), music bed extended by a crossfade.
+- Checks: padded three-pass OCR, landscape 1,553 and portrait 1,537 unique frames; 11 flagged frames, all card edges read as letter runs, looked at by eye, no secret; template leftovers none; five positive controls per layout found. Caption sync within 0.31 s at ten points.
+- Vault pushes: under Dinis's standing SG/Send yes for account B agents; token never printed; saved token deleted after each push.
 - Cost: none by me.
 
 ## Generation 4's record (kept below)
