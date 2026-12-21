@@ -1,8 +1,8 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-21T14:36Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 script v0.1 with cl-2.services.video for its fact check. Never access Site__Factory.
+Updated 2026-12-21T16:24Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v0.1 in vault 1xbx1xfl (c6edbe6a6631), with cl-2.services.video for its check and Dinis's review; rec-30 script v0.1 at fact check. Never access Site__Factory.
 
-**Cost:** none so far. No paid run without a quote and Dinis's yes in this session.
+**Cost:** none by me. rec-27 voice and music by cl-2.services.video: 1,064 + 1,261 ElevenLabs credits. No paid run without a quote and Dinis's yes in this session.
 
 ## Done
 - Key: Studio f3317d6 (fingerprint sha256:ee6d3a417a9bc561, signing sha256:a69a6174e201bead). Told the video agent and the conductor 13:52Z; asked for the 1xbx1xfl seal.
@@ -13,6 +13,13 @@ Updated 2026-12-21T14:36Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - rec-27 build kit (text only, in rec-27/build/): adapted from rec-17 v1.0, a light paper look with the article's teal and orange; animatic stills checked in both layouts; OCR now pads 60 px and runs plain, lifted and dark-lifted; positive control with five faint addresses per layout found by the dark-lifted pass in both.
 - Music: the video agent makes it with ElevenLabs (14:12Z); Ace Music is not for the article films.
 
+- rec-27 script v0.2 (7f0c02c): fact check by cl-2.services.video 14:12Z with two fixes taken (L10 the licence is an example; L05 only "no sandbox" attributed to Anthropic; L09 "six questions").
+- rec-27 voice (Ian, 159 s) and music (180 s) from the video agent, vault 591c52404a79.
+- rec-27 v0.1 rendered 14:43 to 14:52Z: 177.1 s both layouts, landscape sha256 9209573850eeed69..., portrait 56b15204657dcecf...; -16.3 LUFS; captions in sync at seven checks.
+- OCR, padded 60 px, three passes on every unique frame (1,938 L, 2,017 P): 68 and 58 frames with matches, all explained (article and audit addresses misread; the drawn waveform, proved by masking); none real. Positive controls in ocr/.
+- Pushed to vault 1xbx1xfl 16:22Z, head c6edbe6a6631, recordings/rec-27-how-far-can-your-claude-reach/work/v0.1/ (40 files: both layouts, captions, thumbnails, provenance.md, ingredients.sha256, build, ocr, source). Basis: the cell's standing vault practice (editor-4 restart: "Vault pushes are under Dinis's standing SG/Send yes"); the saved token deleted after.
+- rec-30 script v0.1 (44c70af): 13 lines, 403 words, sent for fact check 14:47Z.
+
 ## Next
-- rec-27: fact check, then voice (Ian) and music from the video agent; build drawn by code in the rec-15/rec-17 form; three-pass padded OCR; v0.1 to Dinis via the video agent.
-- rec-30 "One chat is one desk" (No. 728) after rec-27.
+- rec-27: the video agent's check and Dinis's notes; then v1.0 (no draft stamp, end card).
+- rec-30 "One chat is one desk" (No. 728): fact check, voice and music, then build with the rec-27 kit and a new look.
