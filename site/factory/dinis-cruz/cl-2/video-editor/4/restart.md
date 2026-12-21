@@ -13,7 +13,7 @@ Written 2026-12-19T20:45Z, updated 2026-12-20T04:05Z, by generation 4 (https://c
 ## In progress
 - rec-22 skeleton: v1.0 in vault debc3e115170 (work/v1.0/), cleared by Dinis to publish; with the video agent for its check and b.social.
 - rec-23 shoulder: v1.0 in vault 3d4497b06630 (work/v1.0/), OCR clean; publication waits for Dinis's yes in this session.
-- rec-26 "Give Claude its own account" (Newsroom No. 725; brief Studio 06a41cd): script v0.1 sent to the video agent 13:48 UTC 21 Dec (ten lines, punchline "assume it is ten times worse", the banner as the one image). Next: its verdict, voice (Ian) and music from it, then build in the rec-15/rec-17 form (drawn by code), padded OCR, v0.1 to Dinis.
+- rec-26 "Give Claude its own account" (Newsroom No. 725; brief Studio 06a41cd): script v0.2 fact-checked 13:50 UTC 21 Dec (rec-26/script-v0.2.md here); voice and music from the video agent in vault recordings/rec-26-give-claude-its-own-account/ (ten lines, punchline "assume it is ten times worse", the banner as the one image). Next: its verdict, voice (Ian) and music from it, then build in the rec-15/rec-17 form (drawn by code), padded OCR, v0.1 to Dinis.
 
 ## Rules learnt
 - 3D sites: software WebGL here draws under 10 fps. Capture frame by frame: vtime.js freezes the page clock and the capture steps it 1/30 s, then screenshots. Smooth 3D gives 2,000+ unique frames a pass, so OCR takes about 2 hours for both layouts.
