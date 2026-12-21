@@ -47,12 +47,12 @@
      "why": "rec-03 edit"
     },
     {
-     "to": "cl-2.services.video-editor-2@dinis (gen 2)",
-     "fingerprint": "sha256:fd8aaf993cc4db5e",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json at 3534c08",
+     "to": "cl-2.services.video-editor-2@dinis (gen 3)",
+     "fingerprint": "sha256:6bd446d0d0dedc85",
+     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json (830547f, signed by gen 2's key, verified)",
      "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
-     "sealed": "2026-12-15T03:57Z",
-     "why": "rec-07 (gen 2 takes over from gen 1, which reached 600k); key checked by the conductor"
+     "sealed": "2026-12-21T14:08Z",
+     "why": "rec-29 handover from gen 2; intake key not sealed"
     },
     {
      "to": "cl-2.services.video-editor-3@dinis",
@@ -63,12 +63,12 @@
      "why": "rec-05 Yes, you can copy it"
     },
     {
-     "to": "cl-2.services.video-editor-4@dinis (gen 4)",
-     "fingerprint": "sha256:d7aceb6fe36dfccd",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (1899b36, signed by gen 3's key, verified)",
+     "to": "cl-2.services.video-editor-4@dinis (gen 5)",
+     "fingerprint": "sha256:2c82742f45e00851",
+     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (71b8eec, signed by gen 4's key, verified)",
      "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-4.enc",
-     "sealed": "2026-12-19T14:47Z",
-     "why": "rec-18 handover from gen 3; intake key not sealed"
+     "sealed": "2026-12-21T14:08Z",
+     "why": "rec-26 handover from gen 4; intake key not sealed"
     },
     {
      "to": "cl-2.services.video-editor-5@dinis",
@@ -77,6 +77,14 @@
      "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-5.enc",
      "sealed": "2026-12-16T15:00Z",
      "why": "rec-11 and rec-13 (resealed to gen 2)"
+    },
+    {
+     "to": "cl-2.services.video-editor-6@dinis (gen 1)",
+     "fingerprint": "sha256:ee6d3a417a9bc561",
+     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6, new seat vouched by cl-2.services.conductor (Dinis: \"Start editor-6\", 21 Dec))",
+     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-6.enc",
+     "sealed": "2026-12-21T14:08Z",
+     "why": "rec-27 and rec-30; intake key not sealed"
     }
    ],
    "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
