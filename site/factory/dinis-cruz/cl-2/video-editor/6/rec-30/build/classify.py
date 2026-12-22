@@ -6,7 +6,7 @@ import json, glob, re, sys, os
 sys.argv = ['x']; exec(open(os.path.join(os.path.dirname(__file__), 'ocr.py')).read().split('if __name__')[0])
 from PIL import Image, ImageDraw
 BOX = {'L': (0, 0, 1, 1), 'P': (0, 0, 1, 1)}  # rec-30 has no waveform; anything not an address goes to review
-URLISH = re.compile(r'(one-chat|is-one|-desk|chat-is|arti|newsr|sgit)', re.I)
+URLISH = re.compile(r'(one-chat|is-one|-desk|chat-is|arti|newsr|sgit|deliver|health|sovereign|provenance|videos/rec)', re.I)
 tmp = '/tmp/claude-0/s/774457503938/scratchpad/cls'
 os.makedirs(tmp, exist_ok=True)
 def run(png, kind):

@@ -11,7 +11,7 @@ r(){ O=$1; Q=$(python3 -c "print($E/4)")
 r P; r L
 sha256sum out/rec-27-v1.0-*.mp4
 echo rendered $(date -u +%H:%M:%S)
-EOT=88
+EOT=30
 node control.js timeline.json L $EOT ocr/control-L.png; node control.js timeline.json P $EOT ocr/control-P.png
 export OMP_THREAD_LIMIT=1
 python3 ocr.py out/rec-27-v1.0-P.mp4 ocr/P ocr/control-P.png > ocr/summaryP.txt 2>&1 &

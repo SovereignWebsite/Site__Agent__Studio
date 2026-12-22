@@ -39,7 +39,7 @@ function loadImg(src){if(IMG[src])return IMG[src].p;const im=new Image();const p
 function plan(){const P_=O==='P';
   const pan=(x0,x1)=>({z0:1.0,z1:1.0,x0,x1,y0:0.5,y1:0.5});
   return [
-   {src:'banner',a:0,b:e('V02')+0.6,fi:0.6,fo:0.6,kb:{z0:1.0,z1:1.08,x0:0.5,x1:0.56,y0:0.5,y1:0.5}},
+   {src:'banner',a:0,b:e('V02')+0.6,fi:0.6,fo:0.6,top:1},
    {src:'banner',a:e('V02')+0.2,b:v('V04')-0.2,fi:0.5,fo:0.5,lvl:0.14,full:1},
    {src:'ax-desk',a:v('V04')-0.4,b:e('V05')+0.4,fi:0.6,fo:0.5,...(P_?{kb:{z0:1,z1:1,x0:0.12,x1:0.88,y0:0.5,y1:0.5}}:{}),dim:[[at('V04','fixed')-0.2,e('V04')+0.3]]},
    {src:'ax-reset',a:v('V06')-0.4,b:v('V07')-0.2,fi:0.6,fo:0.5,rv:{dur:2.6},dim:[[at('V06','ask')-0.2,e('V06')+0.2]]},
@@ -66,7 +66,7 @@ function drawMedia(t){const cv=document.getElementById('cv'),x=cv.getContext('2d
     if(m.kb){const u=ease(clamp(m.u/0.9)),z=m.kb.z0+(m.kb.z1-m.kb.z0)*u,cxf=m.kb.x0+(m.kb.x1-m.kb.x0)*u,cyf=m.kb.y0+(m.kb.y1-m.kb.y0)*u;
       const fit=Math.max(bw/iw,bh/ih);const sc=fit*z;w=iw*sc;h=ih*sc;
       dx=bx+bw/2-w*cxf;dy=by+bh/2-h*cyf;dx=Math.min(bx,Math.max(bx+bw-w,dx));if(h>bh)dy=Math.min(by,Math.max(by+bh-h,dy));else dy=by+(bh-h)/2;if(w<bw)dx=bx+(bw-w)/2}
-    else{const sc=Math.min(bw/iw,bh/ih)*0.98;w=iw*sc;h=ih*sc;dx=bx+(bw-w)/2;dy=by+(bh-h)/2}
+    else{const sc=Math.min(bw/iw,bh/ih)*(m.top?1:0.98);w=iw*sc;h=ih*sc;dx=bx+(bw-w)/2;dy=m.top?by:by+(bh-h)/2}
     if(m.rv){const p=P(t,m.a+(m.rv.d0||0.3),m.rv.dur);const a0=x.globalAlpha;x.globalAlpha=a0*0.12;x.drawImage(im,dx,dy,w,h);x.globalAlpha=a0;
       x.save();x.beginPath();x.rect(dx,dy,w*p,h);x.clip();x.drawImage(im,dx,dy,w,h);x.restore()}
     else x.drawImage(im,dx,dy,w,h);
