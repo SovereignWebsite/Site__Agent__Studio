@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-21T17:26Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v0.1 (vault c6edbe6a6631) and rec-30 v0.1 (vault 7e5ff2efbe29) with cl-2.services.video for its check and Dinis's review. Never access Site__Factory.
+Updated 2026-12-22T00:15Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v0.1 (vault c6edbe6a6631) and rec-30 v0.1 (vault 7e5ff2efbe29) with cl-2.services.video for its check and Dinis's review. Never access Site__Factory.
 
 **Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
 
@@ -23,6 +23,9 @@ Updated 2026-12-21T17:26Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - rec-30 fact check (verdict 14:47Z, reached me 16:23Z): four fixes taken in script v0.2 (6fcb0b8). Voice (Ian, 150 s) and music (180 s) from the video agent, vault 4046f51d5bfe.
 - rec-30 v0.1 rendered 16:35 to 16:44Z, dark olive look: 168.2 s both layouts, landscape sha256 afc64c687fa953cf..., portrait 39cd626bbd253b46...; -16.3 LUFS; captions in sync.
 - rec-30 OCR, padded, three passes (1,613 L, 2,030 P): 3 and 5 frames with matches, all explained (banner small text, figure credit, rule lines, dashed border); none real. Pushed to vault 17:24Z, head 7e5ff2efbe29, recordings/rec-30-one-chat-is-one-desk/work/v0.1/ (42 files); saved token deleted after.
+
+- rec-27 v0.1 and rec-30 v0.1: the video agent's independent checks clean (17:20Z and 18:15Z); both shown to Dinis in this session.
+- Dinis Cruz, typed in this session, about 00:13 UTC 22 Dec 2026: "Red 30 is perfect" (rec-30 approved). rec-30 v1.0 render started 00:15Z (no draft stamp, provenance end card).
 
 ## Next
 - rec-27: the video agent's check and Dinis's notes; then v1.0 (no draft stamp, end card).
