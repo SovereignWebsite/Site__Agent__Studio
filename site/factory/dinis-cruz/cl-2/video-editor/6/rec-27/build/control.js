@@ -9,9 +9,9 @@ const { chromium } = require('playwright'); const fs = require('fs');
     const s = document.getElementById('svg');
     const add = (x, y, txt, col, sz) => s.insertAdjacentHTML('beforeend', `<text x="${x}" y="${y}" font-family="Inter" font-size="${sz}" fill="${col}">${txt}</text>`);
     // five places per layout, in the faintest text colour (#B3AC9D, the future-caption colour), on each background; one in ink
-    const spots = O === 'L' ? [[100, 135], [1300, 615], [1300, 890], [600, 520], [900, 1060]] : [[40, 380], [50, 1430], [520, 1570], [300, 820], [60, 1700]];
+    const spots = O === 'L' ? [[100, 95], [1300, 800], [1300, 890], [600, 990], [900, 1060]] : [[40, 230], [50, 1425], [520, 1570], [300, 1700], [60, 1850]];
     spots.forEach(([x, y], i) => add(x, y, `control${i + 1}.faint@example.org AKIAABCDEFGHIJKLMNOP`, '#B3AC9D', 20));
-    add(O === 'L' ? 100 : 60, O === 'L' ? 1000 : 1750, 'control.ink@example.org 123456789012', '#1B1A17', 20);
+    add(O === 'L' ? 100 : 60, O === 'L' ? 1025 : 1780, 'control.ink@example.org 123456789012', '#1B1A17', 20);
   }, [tl, O, parseFloat(t), opts]);
   await pg.screenshot({ path: out }); await b.close();
 })();

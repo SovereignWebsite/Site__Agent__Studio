@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-22T01:28Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: 🟢 rec-27 and rec-30 v1.0 rendering, both approved by Dinis with the opening fix. Never access Site__Factory.
+Updated 2026-12-22T02:34Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: 🟢 rec-27 v1.0 in vault 865ce7c80b72, with cl-2.services.video for its check; rec-30 v1.0 rendering. Never access Site__Factory.
 
 **Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
 
@@ -30,6 +30,10 @@ Updated 2026-12-22T01:28Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - Dinis Cruz, typed in this session, about 00:16 UTC 22 Dec: "Red 27 I also almost perfect, can you see the issue on the to me page?" with a screenshot of the opening. Issue: the banner was cropped by the zoom (title cut on the left) and its footer showed through the name card. Fixed in r27.html: the whole banner held still at the top of the picture, the name card below it. Fixed stills shown to him; v1.0 waits on his yes.
 
 - Dinis Cruz, typed in this session, about 01:26 UTC 22 Dec: "Yes", to "Shall I build rec-27 v1.0 with the fix, and re-render rec-30 v1.0 with it too?" A first rec-30 v1.0 without the fix was rendered and checked but never pushed. Kits: /home/user/work/r27/kit and r30/kit, run10.sh.
+
+- Release: Dinis typed "Yes publish them" in cl-2.services.video's session at 01:27 UTC 22 Dec (rec-27, rec-30, rec-23, each after its check), relayed by it. Publishing is its job and b.social's.
+- rec-27 v1.0: 179.5 s, landscape sha256 51958c30949cd247..., portrait bd3dc21cb2a053e0...; OCR all explained, none real; pushed 02:32Z, head 865ce7c80b72. pkg.py and push.sh here package and push a v1.0.
+- Correction: rec-30 v0.1's provenance says every control in the caption panel was found; one beside the captions was missed. Controls now sit on clear background: all found. ocr.py caches control results as json: delete ocr/control-*.json before a new run.
 
 ## Next
 - rec-27: the video agent's check and Dinis's notes; then v1.0 (no draft stamp, end card).

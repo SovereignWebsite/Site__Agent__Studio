@@ -6,8 +6,8 @@ import json, glob, re, sys, os
 sys.argv = ['x']; exec(open(os.path.join(os.path.dirname(__file__), 'ocr.py')).read().split('if __name__')[0])
 from PIL import Image, ImageDraw
 BOX = {'L': (260, 310, 1040, 500), 'P': (100, 590, 980, 780)}
-URLISH = re.compile(r'(clau|reach|reacn|arti|licen|operat|audit|newsr|sgit|far-can|-can-|your-)', re.I)
-tmp = '/tmp/claude-0/s/774457503938/scratchpad/cls'
+URLISH = re.compile(r'(clau|reach|reacn|arti|licen|operat|audit|newsr|sgit|far-can|-can-|your-|deliver|health|sovereign|provenance|videos)', re.I)
+tmp = '/tmp/claude-0/s/774457503938/scratchpad/cls' + os.environ.get('LAY', '') + os.path.basename(os.path.dirname(os.getcwd()))
 os.makedirs(tmp, exist_ok=True)
 def run(png, kind):
     pp = f'{tmp}/p.png'; padded(png, pp); src = pp
@@ -21,7 +21,8 @@ def matches(txt):
                 if not (k == 'long_secret' and ('how-far-can-your-claude-reach' in m.group(0) or 'licence-to-operate-light' in m.group(0)))]
     return out
 rep = {}
-for O in 'LP':
+LAY = os.environ.get('LAY', 'LP')
+for O in LAY:
     res = {'url': 0, 'waveform': 0, 'review': []}
     for f in sorted(glob.glob(f'ocr/{O}/frames/f*.json')):
         r = json.load(open(f))
@@ -39,4 +40,4 @@ for O in 'LP':
             else: res['waveform'] += len(left)
     rep[O] = res
     print(O, 'url', res['url'], 'waveform', res['waveform'], 'review', len(res['review']), res['review'][:10])
-json.dump(rep, open('ocr/classified.json', 'w'), indent=1)
+json.dump(rep, open('ocr/classified-' + LAY + '.json', 'w'), indent=1)
