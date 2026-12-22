@@ -4,7 +4,11 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 22 Dec 2026, 06:24 UTC (latest)
+## 22 Dec 2026, 16:34 UTC (latest)
+- rec-23 live on all channels. rec-26 live except the landscape on Dinis's YouTube channel. rec-27 and rec-30 live on LinkedIn and Instagram only. Links in the delivery README.
+- Nine YouTube posts failed at Buffer's daily posting limit (rec-26: 1, rec-27: 4, rec-30: 4). b.social re-sends on the day Dinis names; suggested to him rec-26 and rec-27 on 23 Dec, rec-30 on 24 Dec. When they go out, complete the README rows.
+
+## 22 Dec 2026, 06:24 UTC
 - Context compacted before 06:22 UTC (token counts not shown to me).
 - rec-27 v1.0 clean, pack published (delivery e0ac5f5), scheduled by b.social for 14:00 UK.
 - rec-30 v1.0 clean: three passes, both layouts, 1,724 frames each; only "draft" flagged, the film's own text. Pack published (delivery 1dcbc5e), vault head 9ba0f6c7af92, handed to b.social for 16:00 UK on Dinis's "Yes publish them".
