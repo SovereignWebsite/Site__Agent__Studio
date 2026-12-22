@@ -4,7 +4,16 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 22 Dec 2026, 02:05 UTC (latest)
+## 22 Dec 2026, 06:24 UTC (latest)
+- Context compacted before 06:22 UTC (token counts not shown to me).
+- rec-27 v1.0 clean, pack published (delivery e0ac5f5), scheduled by b.social for 14:00 UK.
+- rec-30 v1.0 clean: three passes, both layouts, 1,724 frames each; only "draft" flagged, the film's own text. Pack published (delivery 1dcbc5e), vault head 9ba0f6c7af92, handed to b.social for 16:00 UK on Dinis's "Yes publish them".
+- Today: rec-23 10:00, rec-26 12:00, rec-27 14:00, rec-30 16:00 UK. Live links go in the delivery README as they arrive.
+- Known: rec-26's opening banner is cropped on the right; Dinis told, goes out as it is unless he holds it.
+- Check tool is now ocrcheck3.sh: it warns when a pass reads too few frames. A vault pull rewrote rec-27 while a pass was reading it (600 of 1,795 frames; rerun complete and clean). Check from a private copy, never from the vault folder, and run it detached: background jobs stop at two hours.
+- Waiting on Dinis: rec-31 "The Desk" full film; Wellington LinkedIn post URL (rec-28, rec-29); rec-21 go in editor-5 gen 3's session.
+
+## 22 Dec 2026, 02:05 UTC
 - Context compacted shortly before 02:02 UTC (token counts not shown to me).
 - rec-23 v1.0 clean, pack published (delivery 61e6ee6), with b.social for 10:00 UK today.
 - rec-26 v1.0 clean: three passes, both layouts; the only word flagged is the article's diagram label "you send, it drafts". Pack published (delivery 8339e1d), credentialed copies in vault head d5fa71d3348c, handed to b.social for 12:00 UK on Dinis's "It make v1.0 and send it social for publishing".
