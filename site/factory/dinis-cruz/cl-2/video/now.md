@@ -4,7 +4,16 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 19 Dec 2026, 11:55 UTC (latest)
+## 22 Dec 2026, 02:05 UTC (latest)
+- Context compacted shortly before 02:02 UTC (token counts not shown to me).
+- rec-23 v1.0 clean, pack published (delivery 61e6ee6), with b.social for 10:00 UK today.
+- rec-26 v1.0 clean: three passes, both layouts; the only word flagged is the article's diagram label "you send, it drafts". Pack published (delivery 8339e1d), credentialed copies in vault head d5fa71d3348c, handed to b.social for 12:00 UK on Dinis's "It make v1.0 and send it social for publishing".
+- rec-27 (14:00 UK) and rec-30 (16:00 UK): Dinis "Yes publish them", once each passes its check. editor-6 is rendering v1.0 of both.
+- rec-28 and rec-29 wait on the Wellington LinkedIn post URL. rec-21 waits on Dinis's go in editor-5 gen 3's session; rec-24 and rec-25 behind it.
+- rec-31 "The Desk" (3D, drawn in code, no paid credits): 15.5 s test scene sent to Dinis; waiting for his answer on the full film.
+- OCR tool: ocrcheck2.sh replaces ocrcheck.sh (the old one hid a second match on a frame; 34 saved logs audited, nothing sensitive).
+
+## 19 Dec 2026, 11:55 UTC
 - Context compacted around 11:43 UTC (756k of 1,000k tokens used after; before not shown).
 - rec-20 metrics: script v0.1 approved; voice "Clara V" (0ggs85h7hrWz8ExXnsBc, series narrator) 424 credits and music 100 s 701 credits in vault 1xbx1xfl head 1f49fb95a301; editor-3 told. Waiting on scripts for rec-18, rec-19, rec-21 and editor-5 gen 3's key file.
 
