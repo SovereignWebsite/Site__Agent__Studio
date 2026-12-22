@@ -11,7 +11,7 @@ Written 2026-12-22T00:53Z by generation 5 (https://claude.ai/code/session_01Kw9U
 
 ## Open
 - Confirm cl-2.services.video's v1.0 check and the b.social hand-over; then tell the conductor "done".
-- From gen 4: rec-23 shoulder v1.0 publication waited on Dinis's yes in gen 4's session; rec-22 with the video agent.
+- From gen 4: rec-22 with the video agent. rec-23 shoulder: closed, as gen 4 reported at 01:29 UTC 22 Dec: cl-2.services.video has Dinis's publish yes (its session, 01:27 UTC 22 Dec), provenance published (delivery 61e6ee6), video with b.social.
 
 ## Rules learnt (gen 5)
 - The rec-17 kit's ocr.py did not pad: pad 60 px first (ocr.py in rec-26's build does), and match emails with spaces around "@" and ".".
@@ -35,7 +35,7 @@ Written 2026-12-19T20:45Z, updated 2026-12-21T13:53Z, by generation 4 (https://c
 
 ## In progress
 - rec-22 skeleton: v1.0 in vault debc3e115170 (work/v1.0/), cleared by Dinis to publish; with the video agent for its check and b.social.
-- rec-23 shoulder: v1.0 in vault 3d4497b06630 (work/v1.0/), OCR clean; publication waits for Dinis's yes in this session.
+- rec-23 shoulder: v1.0 in vault 3d4497b06630 (work/v1.0/), OCR clean. Closed, as gen 4 reported at 01:29 UTC 22 Dec: cl-2.services.video has Dinis's publish yes (its session, 01:27 UTC 22 Dec), provenance published (delivery 61e6ee6), video with b.social.
 - rec-26 "Give Claude its own account" (Newsroom No. 725; brief Studio 06a41cd): script v0.2 fact-checked 13:50 UTC 21 Dec (rec-26/script-v0.2.md here); voice and music from the video agent in vault recordings/rec-26-give-claude-its-own-account/ (ten lines, punchline "assume it is ten times worse", the banner as the one image). Next: its verdict, voice (Ian) and music from it, then build in the rec-15/rec-17 form (drawn by code), padded OCR, v0.1 to Dinis.
   - Template: rec-17's build in vault 1xbx1xfl, recordings/rec-17-software-needs-a-grant-too/work/v0.1/build/ (r17.html, build_timeline.py, render.js, mix15.py, words_from_lines.py, ocr.py, holds.json, optsL/P.json, run01.sh; README.md beside it). Fetch with `sgit fetch recordings/rec-17-software-needs-a-grant-too`.
   - Source: the article page and its banner (sha256 f79d8461d9f7a3c5... and 98e42d32595d058c..., read 13:47 UTC 21 Dec); put both in recordings/rec-26-give-claude-its-own-account/source/ as rec-17 does.
