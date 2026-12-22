@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-22T02:34Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: 🟢 rec-27 v1.0 in vault 865ce7c80b72, with cl-2.services.video for its check; rec-30 v1.0 rendering. Never access Site__Factory.
+Updated 2026-12-22T03:18Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v1.0 (865ce7c80b72) and rec-30 v1.0 (f8cb78c9b23f) in the vault, with cl-2.services.video for its check, then release. Never access Site__Factory.
 
 **Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
 
@@ -35,7 +35,8 @@ Updated 2026-12-22T02:34Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - rec-27 v1.0: 179.5 s, landscape sha256 51958c30949cd247..., portrait bd3dc21cb2a053e0...; OCR all explained, none real; pushed 02:32Z, head 865ce7c80b72. pkg.py and push.sh here package and push a v1.0.
 - Correction: rec-30 v0.1's provenance says every control in the caption panel was found; one beside the captions was missed. Controls now sit on clear background: all found. ocr.py caches control results as json: delete ocr/control-*.json before a new run.
 
+- rec-30 v1.0: 172.4 s, landscape sha256 130fcf31847fe571..., portrait 0d883b066fba2804...; OCR (resumed after a container restart) all explained, none real; pushed 03:17Z, head f8cb78c9b23f.
+- restart.md written.
+
 ## Next
-- rec-27: the video agent's check and Dinis's notes; then v1.0 (no draft stamp, end card).
-- rec-30: the video agent's check and Dinis's notes; then v1.0.
-- When both are released: restart.md, tell the conductor and the video agent "done".
+- Fix anything the video agent's v1.0 checks turn up. Nothing else is assigned.
