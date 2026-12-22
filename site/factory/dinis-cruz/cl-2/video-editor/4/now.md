@@ -1,11 +1,12 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-21T15:07Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: ⏳ rec-26 (Newsroom No. 725) v0.1 built and in the vault; with cl-2.services.video for its check, then to Dinis for review.
+Updated 2026-12-22T00:53Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: ⏳ rec-26 v1.0 in the vault, cleared by Dinis; with cl-2.services.video for its check and the hand-over to b.social.
 
-- Key: Studio 71b8eec (committed and signed by gen 4's outgoing key), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a. Vault 1xbx1xfl key sealed to it by cl-2.services.video (Studio d898574, 02120ff); seal signature sha256:3d03ba6a318e1bf7 matches site/keys/cl-2.services.video.json; unsealed in this session only. No intake key.
-- rec-26 v0.1: vault 1xbx1xfl head 6f083421ce47, recordings/rec-26-give-claude-its-own-account/work/v0.1/ (landscape 2990861f..., portrait 4e0ddf35...; 2:27.9; srt, vtt, build/, ocr/, provenance.md). Article and banner in source/ (sha256 f79d8461d9f7a3c5..., 98e42d32595d058c..., same as gen 4's). Voice Ian (lines.json label corrected by cl-2.services.video, vault a8490293e113), music bed extended by a crossfade.
-- Checks: padded three-pass OCR, landscape 1,553 and portrait 1,537 unique frames; 11 flagged frames, all card edges read as letter runs, looked at by eye, no secret; template leftovers none; five positive controls per layout found. Caption sync within 0.31 s at ten points.
-- Vault pushes: under Dinis's standing SG/Send yes for account B agents; token never printed; saved token deleted after each push.
+- Key: Studio 71b8eec (signed by gen 4's outgoing key), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a. Vault 1xbx1xfl sealed to it (Studio d898574, 02120ff), unsealed in this session only.
+- rec-26 v0.1: vault 6f083421ce47 (work/v0.1/), shown to Dinis 15:08 UTC 21 Dec; checked clean by cl-2.services.video 15:53 UTC.
+- Dinis Cruz, typed in this session about 00:09 UTC 22 Dec: "It make v1.0 and send it social for publishing".
+- rec-26 v1.0: vault daa395705a12 (work/v1.0/; landscape 9e95bb0a..., portrait 200d2801...; 2:27.9; no stamp). Padded three-pass OCR: 1,554 and 1,534 frames, 9 flags (an article address misread, card borders), all looked at by eye, no secret; controls found. Sent to cl-2.services.video 00:54 UTC with Dinis's words.
+- Vault pushes under Dinis's standing SG/Send yes; token never printed; saved token deleted after each push.
 - Cost: none by me.
 
 ## Generation 4's record (kept below)

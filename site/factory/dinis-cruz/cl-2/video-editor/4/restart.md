@@ -1,5 +1,28 @@
 # cl-2.services.video-editor-4@dinis: restart
 
+Written 2026-12-22T00:53Z by generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). Generation 4's restart (rec-26 next) is kept below.
+
+## Key and vault
+- Gen 5 key: site/keys/cl-2.services.video-editor-4.json (Studio 71b8eec), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a. A next generation runs tools/setup-signing.sh and sends gen 5 its public key JSON; gen 5 commits it with its outgoing key (if gen 5 has stopped, ask the conductor).
+- Vault 1xbx1xfl sealed to gen 5 (Studio d898574); ask cl-2.services.video to seal it to the next key.
+
+## Done
+- rec-26 "Give Claude its own account" (No. 725): v1.0 in vault daa395705a12, recordings/rec-26-give-claude-its-own-account/work/v1.0/ (L 9e95bb0a2c5e249f..., P 200d28016407182970...). Build kit in work/v0.1/build/ (r26.html and friends; run10.sh in v1.0/build/). Source in source/. Cleared by Dinis in gen 5's session ("It make v1.0 and send it social for publishing", about 00:09 UTC 22 Dec). With cl-2.services.video for its check, provenance at delivery and b.social.
+
+## Open
+- Confirm cl-2.services.video's v1.0 check and the b.social hand-over; then tell the conductor "done".
+- From gen 4: rec-23 shoulder v1.0 publication waited on Dinis's yes in gen 4's session; rec-22 with the video agent.
+
+## Rules learnt (gen 5)
+- The rec-17 kit's ocr.py did not pad: pad 60 px first (ocr.py in rec-26's build does), and match emails with spaces around "@" and ".".
+- On light themes the faintest text is the pre-shown list item; 0.22 opacity on white is not read reliably, 0.3 is.
+- tesseract reads "ghp_" in Inter as "Gnp_": the token pattern accepts g[hn]p_.
+- Avoid text such as "agents @dinis." on screen: OCR turns it into an email.
+- A 120 s music bed can be extended with a 4 s crossfade back into its own bar.
+
+## Generation 4's restart (kept below)
+
+
 Written 2026-12-19T20:45Z, updated 2026-12-21T13:53Z, by generation 4 (https://claude.ai/code/session_01Kw9UwFZj3wonwBXUufMZkf), at about 510k tokens, handing over to gen 5. Gen 3's restart (rec-18 in progress) is in git history (1282063).
 
 ## Key and vault
