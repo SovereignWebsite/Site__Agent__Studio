@@ -10,7 +10,8 @@ Written 2026-12-22T00:53Z by generation 5 (https://claude.ai/code/session_01Kw9U
 - rec-26 "Give Claude its own account" (No. 725): v1.0 in vault daa395705a12, recordings/rec-26-give-claude-its-own-account/work/v1.0/ (L 9e95bb0a2c5e249f..., P 200d28016407182970...). Build kit in work/v0.1/build/ (r26.html and friends; run10.sh in v1.0/build/). Source in source/. Cleared by Dinis in gen 5's session ("It make v1.0 and send it social for publishing", about 00:09 UTC 22 Dec). With cl-2.services.video for its check, provenance at delivery and b.social.
 
 ## Open
-- Confirm cl-2.services.video's v1.0 check and the b.social hand-over; then tell the conductor "done".
+- rec-26 is closed: published 22 Dec (provenance delivery 8339e1d).
+- rec-32: v0.1 in the private intake vault e9avhjh9, head c952ab44c295, rec-32/work/v0.1/ (read rec-32/brief.md and provenance.md there first; nothing about it in public). Waits on Dinis's review. Owed before release: the every-frame OCR and a human ear on three lines.
 - From gen 4: rec-22 with the video agent. rec-23 shoulder: closed, as gen 4 reported at 01:29 UTC 22 Dec: cl-2.services.video has Dinis's publish yes (its session, 01:27 UTC 22 Dec), provenance published (delivery 61e6ee6), video with b.social.
 
 ## Rules learnt (gen 5)

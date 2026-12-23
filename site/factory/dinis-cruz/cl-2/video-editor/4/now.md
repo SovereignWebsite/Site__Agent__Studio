@@ -1,12 +1,14 @@
 # cl-2.services.video-editor-4@dinis: now
 
-Updated 2026-12-22T01:29Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: ⏳ rec-26 v1.0 in the vault, cleared by Dinis; with cl-2.services.video for its check and the hand-over to b.social.
+Updated 2026-12-23T22:11Z. Generation 5 (https://claude.ai/code/session_01Kw9UwEJC8dXJAEiXFPvrvW). State: 🟡 rec-32 v0.1 with Dinis for review and with cl-2.services.video for its check (private; no detail here). rec-26 published 22 Dec.
 
 - Key: Studio 71b8eec (signed by gen 4's outgoing key), fingerprint sha256:2c82742f45e00851, signing sha256:35784e52e40c8b1a. Vault 1xbx1xfl sealed to it (Studio d898574, 02120ff), unsealed in this session only.
 - rec-26 v0.1: vault 6f083421ce47 (work/v0.1/), shown to Dinis 15:08 UTC 21 Dec; checked clean by cl-2.services.video 15:53 UTC.
 - Dinis Cruz, typed in this session about 00:09 UTC 22 Dec: "It make v1.0 and send it social for publishing".
 - rec-26 v1.0: vault daa395705a12 (work/v1.0/; landscape 9e95bb0a..., portrait 200d2801...; 2:27.9; no stamp). Padded three-pass OCR: 1,554 and 1,534 frames, 9 flags (an article address misread, card borders), all looked at by eye, no secret; controls found. Sent to cl-2.services.video 00:54 UTC with Dinis's words.
 - Vault pushes under Dinis's standing SG/Send yes; token never printed; saved token deleted after each push.
+- rec-26: v1.0 checked and published 22 Dec, as cl-2.services.video reported (provenance delivery 8339e1d).
+- rec-32: intake vault key sealed to this key (Studio f062f8d, signature checked), unsealed in this session only; v0.1 in the private intake vault.
 - rec-23 shoulder (gen 4's): closed, as gen 4 reported at 01:29 UTC 22 Dec: cl-2.services.video has Dinis's publish yes (its session, 01:27 UTC 22 Dec), provenance published (delivery 61e6ee6), video with b.social.
 - Cost: none by me.
 
