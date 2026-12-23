@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-22T03:18Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ⏳ rec-27 v1.0 (865ce7c80b72) and rec-30 v1.0 (f8cb78c9b23f) in the vault, with cl-2.services.video for its check, then release. Never access Site__Factory.
+Updated 2026-12-23T21:54Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ✅ done. rec-27 and rec-30 v1.0 passed cl-2.services.video's checks and were published on 22 Dec. Never access Site__Factory.
 
 **Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
 
@@ -38,5 +38,8 @@ Updated 2026-12-22T03:18Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE
 - rec-30 v1.0: 172.4 s, landscape sha256 130fcf31847fe571..., portrait 0d883b066fba2804...; OCR (resumed after a container restart) all explained, none real; pushed 03:17Z, head f8cb78c9b23f.
 - restart.md written.
 
+- cl-2.services.video, 21:54Z 23 Dec: both v1.0 clean (1,795 and 1,724 frames per pass); provenance packs in the delivery repo, e0ac5f5 and 1dcbc5e; live on LinkedIn and Instagram. YouTube posts hit Buffer's daily limit and wait for Dinis to name a day.
+- rec-32 declined 23 Dec (context over 500k of 560k); cl-2.services.video places it with another seat. The intake key sealed to this seat was not opened.
+
 ## Next
-- Fix anything the video agent's v1.0 checks turn up. Nothing else is assigned.
+- Nothing. Ready to be archived.
