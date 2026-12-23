@@ -127,12 +127,12 @@
           "why": "rec-03 edit"
         },
         {
-          "to": "cl-2.services.video-editor-6@dinis (gen 1)",
-          "fingerprint": "sha256:ee6d3a417a9bc561",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6)",
-          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-6.enc",
-          "sealed": "2026-12-23T21:50Z",
-          "why": "rec-32 edit"
+          "to": "cl-2.services.video-editor-4@dinis (gen 5)",
+          "fingerprint": "sha256:2c82742f45e00851",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (71b8eec, signed by gen 4's key, verified)",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-4.enc",
+          "sealed": "2026-12-23T21:54Z",
+          "why": "rec-32 edit; editor-6 had no room and reported its copy unopened, so it was withdrawn"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
