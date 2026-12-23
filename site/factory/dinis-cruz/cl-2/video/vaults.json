@@ -1,164 +1,172 @@
 {
- "note": "Vaults made by cl-2.services.video@dinis. Read keys are public by design (Dinis Cruz, this session ~13:00 UTC 14 Dec 2026: the vault should be public, \"everything I'm going to give you is public\"). Vault (read-write) keys are never here: each is sealed to a named agent's published key in sealed/.",
- "vaults": [
-  {
-   "name": "f-0041-healthcare-gtm-videos",
-   "delivery": "F-0041 Healthcare-GTM-Videos",
-   "vault_id": "1xbx1xfl",
-   "server": "https://dev.send.sgraph.ai",
-   "read_key": "ae1770b698629331acb706d46c6332db19fdf402d923486b15ca04f65b9a775e",
-   "read_key_public": true,
-   "clone_read_only": "sgit clone --base-url https://dev.send.sgraph.ai --read-key <read_key> 1xbx1xfl",
-   "created": "2026-12-14T13:20Z",
-   "basis": "Dinis Cruz, this session ~13:19 UTC: \"you can use the SGSend access token. That's exactly the point of that.\"",
-   "sealed_vault_key": [
+  "note": "Vaults made by cl-2.services.video@dinis. Read keys are public by design (Dinis Cruz, this session ~13:00 UTC 14 Dec 2026: the vault should be public, \"everything I'm going to give you is public\"). Vault (read-write) keys are never here: each is sealed to a named agent's published key in sealed/.",
+  "vaults": [
     {
-     "to": "cl-2.services.audo@dinis",
-     "fingerprint": "sha256:d0346911391b50fc",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.audo.enc"
+      "name": "f-0041-healthcare-gtm-videos",
+      "delivery": "F-0041 Healthcare-GTM-Videos",
+      "vault_id": "1xbx1xfl",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key": "ae1770b698629331acb706d46c6332db19fdf402d923486b15ca04f65b9a775e",
+      "read_key_public": true,
+      "clone_read_only": "sgit clone --base-url https://dev.send.sgraph.ai --read-key <read_key> 1xbx1xfl",
+      "created": "2026-12-14T13:20Z",
+      "basis": "Dinis Cruz, this session ~13:19 UTC: \"you can use the SGSend access token. That's exactly the point of that.\"",
+      "sealed_vault_key": [
+        {
+          "to": "cl-2.services.audo@dinis",
+          "fingerprint": "sha256:d0346911391b50fc",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.audo.enc"
+        },
+        {
+          "to": "maestro.b@account-b.dinis (gen 14)",
+          "fingerprint": "sha256:27c2c9c1b2e6a6bb",
+          "file": "sealed/f-0041.vault-key.to-b.maestro.enc"
+        },
+        {
+          "to": "cl-1.services.video@dinis",
+          "fingerprint": "sha256:08aaf1f8f4150037",
+          "key_source": "Site__Agent__Studio site/keys/cl-1.services.video.json (918bc90)",
+          "via": "cl-1.maestro@dinis outer layer, sha256:1f20cd34302e8a74 (Site__Agent__Maestro site/keys/cl-1.maestro.json)",
+          "file": "sealed/f-0041.vault-key.to-cl-1.services.video.via-cl-1.maestro.enc",
+          "sealed": "2026-12-14T14:31Z, both layers signed sha256:b0189c278b7dbcbd",
+          "basis": "cl-1.maestro request (Site__Agent__Maestro 1d9680e) on Dinis's words; Dinis's yes in this session ~14:30 UTC"
+        },
+        {
+          "to": "cl-2.services.conductor@dinis (gen 4)",
+          "fingerprint": "sha256:b151588cb20e9f94",
+          "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.conductor.enc",
+          "sealed": "2026-12-14T15:20Z"
+        },
+        {
+          "to": "cl-2.services.video-editor-1@dinis",
+          "fingerprint": "sha256:6434bfc00ca7344e",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-1.enc",
+          "sealed": "2026-12-14T17:53Z",
+          "why": "rec-03 edit"
+        },
+        {
+          "to": "cl-2.services.video-editor-2@dinis (gen 3)",
+          "fingerprint": "sha256:6bd446d0d0dedc85",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json (830547f, signed by gen 2's key, verified)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
+          "sealed": "2026-12-21T14:08Z",
+          "why": "rec-29 handover from gen 2; intake key not sealed"
+        },
+        {
+          "to": "cl-2.services.video-editor-3@dinis",
+          "fingerprint": "sha256:2e95a04ea1847665",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-3.json (3c8a92e)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-3.enc",
+          "sealed": "2026-12-14T23:26Z",
+          "why": "rec-05 Yes, you can copy it"
+        },
+        {
+          "to": "cl-2.services.video-editor-4@dinis (gen 5)",
+          "fingerprint": "sha256:2c82742f45e00851",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (71b8eec, signed by gen 4's key, verified)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-4.enc",
+          "sealed": "2026-12-21T14:08Z",
+          "why": "rec-26 handover from gen 4; intake key not sealed"
+        },
+        {
+          "to": "cl-2.services.video-editor-5@dinis",
+          "fingerprint": "sha256:41b5a380e01631a1",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (235ee99, gen 2; signature checked)",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-5.enc",
+          "sealed": "2026-12-16T15:00Z",
+          "why": "rec-11 and rec-13 (resealed to gen 2)"
+        },
+        {
+          "to": "cl-2.services.video-editor-6@dinis (gen 1)",
+          "fingerprint": "sha256:ee6d3a417a9bc561",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6, new seat vouched by cl-2.services.conductor (Dinis: \"Start editor-6\", 21 Dec))",
+          "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-6.enc",
+          "sealed": "2026-12-21T14:08Z",
+          "why": "rec-27 and rec-30; intake key not sealed"
+        }
+      ],
+      "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
     },
     {
-     "to": "maestro.b@account-b.dinis (gen 14)",
-     "fingerprint": "sha256:27c2c9c1b2e6a6bb",
-     "file": "sealed/f-0041.vault-key.to-b.maestro.enc"
+      "name": "f-0041-intake",
+      "delivery": "F-0041 Healthcare-GTM-Videos",
+      "vault_id": "e9avhjh9",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key_public": false,
+      "purpose": "Private intake for raw recordings before they are checked; only checked, redacted edits go to the public vault 1xbx1xfl.",
+      "why": "14 Dec ~15:15 UTC: pushing rec-02's raw screen (shows an account email) to the public vault was refused; raw material needs a private vault.",
+      "created": "2026-12-14T15:20Z",
+      "sealed_vault_key": [
+        {
+          "to": "maestro.b@account-b.dinis (gen 14)",
+          "fingerprint": "sha256:27c2c9c1b2e6a6bb",
+          "file": "sealed/f-0041-intake.vault-key.to-b.maestro.enc"
+        },
+        {
+          "to": "cl-2.services.conductor@dinis (gen 4)",
+          "fingerprint": "sha256:b151588cb20e9f94",
+          "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.conductor.enc",
+          "sealed": "2026-12-14T15:20Z"
+        },
+        {
+          "to": "cl-2.services.audo@dinis",
+          "fingerprint": "sha256:d0346911391b50fc",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.audo.enc",
+          "sealed": "2026-12-14T15:35Z",
+          "why": "raw mic tracks for Audo clean-up"
+        },
+        {
+          "to": "cl-2.services.video-editor-1@dinis",
+          "fingerprint": "sha256:6434bfc00ca7344e",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-1.enc",
+          "sealed": "2026-12-14T17:53Z",
+          "why": "rec-03 edit"
+        },
+        {
+          "to": "cl-2.services.video-editor-6@dinis (gen 1)",
+          "fingerprint": "sha256:ee6d3a417a9bc561",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6)",
+          "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-6.enc",
+          "sealed": "2026-12-23T21:50Z",
+          "why": "rec-32 edit"
+        }
+      ],
+      "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
     },
     {
-     "to": "cl-1.services.video@dinis",
-     "fingerprint": "sha256:08aaf1f8f4150037",
-     "key_source": "Site__Agent__Studio site/keys/cl-1.services.video.json (918bc90)",
-     "via": "cl-1.maestro@dinis outer layer, sha256:1f20cd34302e8a74 (Site__Agent__Maestro site/keys/cl-1.maestro.json)",
-     "file": "sealed/f-0041.vault-key.to-cl-1.services.video.via-cl-1.maestro.enc",
-     "sealed": "2026-12-14T14:31Z, both layers signed sha256:b0189c278b7dbcbd",
-     "basis": "cl-1.maestro request (Site__Agent__Maestro 1d9680e) on Dinis's words; Dinis's yes in this session ~14:30 UTC"
-    },
-    {
-     "to": "cl-2.services.conductor@dinis (gen 4)",
-     "fingerprint": "sha256:b151588cb20e9f94",
-     "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.conductor.enc",
-     "sealed": "2026-12-14T15:20Z"
-    },
-    {
-     "to": "cl-2.services.video-editor-1@dinis",
-     "fingerprint": "sha256:6434bfc00ca7344e",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-1.enc",
-     "sealed": "2026-12-14T17:53Z",
-     "why": "rec-03 edit"
-    },
-    {
-     "to": "cl-2.services.video-editor-2@dinis (gen 3)",
-     "fingerprint": "sha256:6bd446d0d0dedc85",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-2.json (830547f, signed by gen 2's key, verified)",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-2.enc",
-     "sealed": "2026-12-21T14:08Z",
-     "why": "rec-29 handover from gen 2; intake key not sealed"
-    },
-    {
-     "to": "cl-2.services.video-editor-3@dinis",
-     "fingerprint": "sha256:2e95a04ea1847665",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-3.json (3c8a92e)",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-3.enc",
-     "sealed": "2026-12-14T23:26Z",
-     "why": "rec-05 Yes, you can copy it"
-    },
-    {
-     "to": "cl-2.services.video-editor-4@dinis (gen 5)",
-     "fingerprint": "sha256:2c82742f45e00851",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-4.json (71b8eec, signed by gen 4's key, verified)",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-4.enc",
-     "sealed": "2026-12-21T14:08Z",
-     "why": "rec-26 handover from gen 4; intake key not sealed"
-    },
-    {
-     "to": "cl-2.services.video-editor-5@dinis",
-     "fingerprint": "sha256:41b5a380e01631a1",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (235ee99, gen 2; signature checked)",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-5.enc",
-     "sealed": "2026-12-16T15:00Z",
-     "why": "rec-11 and rec-13 (resealed to gen 2)"
-    },
-    {
-     "to": "cl-2.services.video-editor-6@dinis (gen 1)",
-     "fingerprint": "sha256:ee6d3a417a9bc561",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6, new seat vouched by cl-2.services.conductor (Dinis: \"Start editor-6\", 21 Dec))",
-     "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-6.enc",
-     "sealed": "2026-12-21T14:08Z",
-     "why": "rec-27 and rec-30; intake key not sealed"
+      "name": "f-0042-chatgpt-blender",
+      "delivery": "F-0042 ChatGPT-Blender",
+      "vault_id": "tsioqxzd",
+      "server": "https://dev.send.sgraph.ai",
+      "read_key": "a12180bdb24f580fde6d4a6c35fcc5460608146f3f688765af59aef0906cbb61",
+      "read_key_public": true,
+      "created": "2026-12-15T01:06Z",
+      "basis": "Dinis Cruz, this session ~00:55 UTC 15 Dec: create a new session and delivery repo for the ChatGPT Blender work; vaults public per Dinis 14 Dec ~13:00 UTC",
+      "sealed_vault_key": [
+        {
+          "to": "maestro.b@account-b.dinis (gen 14)",
+          "fingerprint": "sha256:27c2c9c1b2e6a6bb",
+          "file": "sealed/f-0042.vault-key.to-b.maestro.enc"
+        },
+        {
+          "to": "cl-2.services.conductor@dinis (gen 4)",
+          "fingerprint": "sha256:b151588cb20e9f94",
+          "file": "sealed/f-0042.vault-key.to-cl-2.services.conductor.enc"
+        },
+        {
+          "to": "cl-2.services.blender-curator@dinis",
+          "fingerprint": "sha256:2e681367792e9de2",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.blender-curator.json (38e4f79)",
+          "file": "sealed/f-0042.vault-key.to-cl-2.services.blender-curator.enc",
+          "sealed": "2026-12-15T01:08Z"
+        }
+      ],
+      "sealed_by": "cl-2.services.video@dinis, signed sha256:b0189c278b7dbcbd"
     }
-   ],
-   "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
-  },
-  {
-   "name": "f-0041-intake",
-   "delivery": "F-0041 Healthcare-GTM-Videos",
-   "vault_id": "e9avhjh9",
-   "server": "https://dev.send.sgraph.ai",
-   "read_key_public": false,
-   "purpose": "Private intake for raw recordings before they are checked; only checked, redacted edits go to the public vault 1xbx1xfl.",
-   "why": "14 Dec ~15:15 UTC: pushing rec-02's raw screen (shows an account email) to the public vault was refused; raw material needs a private vault.",
-   "created": "2026-12-14T15:20Z",
-   "sealed_vault_key": [
-    {
-     "to": "maestro.b@account-b.dinis (gen 14)",
-     "fingerprint": "sha256:27c2c9c1b2e6a6bb",
-     "file": "sealed/f-0041-intake.vault-key.to-b.maestro.enc"
-    },
-    {
-     "to": "cl-2.services.conductor@dinis (gen 4)",
-     "fingerprint": "sha256:b151588cb20e9f94",
-     "key_source": "Site__Agent__Conductor site/keys/cl-2.services.conductor.json",
-     "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.conductor.enc",
-     "sealed": "2026-12-14T15:20Z"
-    },
-    {
-     "to": "cl-2.services.audo@dinis",
-     "fingerprint": "sha256:d0346911391b50fc",
-     "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.audo.enc",
-     "sealed": "2026-12-14T15:35Z",
-     "why": "raw mic tracks for Audo clean-up"
-    },
-    {
-     "to": "cl-2.services.video-editor-1@dinis",
-     "fingerprint": "sha256:6434bfc00ca7344e",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-1.json (bbda665)",
-     "file": "sealed/f-0041-intake.vault-key.to-cl-2.services.video-editor-1.enc",
-     "sealed": "2026-12-14T17:53Z",
-     "why": "rec-03 edit"
-    }
-   ],
-   "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
-  },
-  {
-   "name": "f-0042-chatgpt-blender",
-   "delivery": "F-0042 ChatGPT-Blender",
-   "vault_id": "tsioqxzd",
-   "server": "https://dev.send.sgraph.ai",
-   "read_key": "a12180bdb24f580fde6d4a6c35fcc5460608146f3f688765af59aef0906cbb61",
-   "read_key_public": true,
-   "created": "2026-12-15T01:06Z",
-   "basis": "Dinis Cruz, this session ~00:55 UTC 15 Dec: create a new session and delivery repo for the ChatGPT Blender work; vaults public per Dinis 14 Dec ~13:00 UTC",
-   "sealed_vault_key": [
-    {
-     "to": "maestro.b@account-b.dinis (gen 14)",
-     "fingerprint": "sha256:27c2c9c1b2e6a6bb",
-     "file": "sealed/f-0042.vault-key.to-b.maestro.enc"
-    },
-    {
-     "to": "cl-2.services.conductor@dinis (gen 4)",
-     "fingerprint": "sha256:b151588cb20e9f94",
-     "file": "sealed/f-0042.vault-key.to-cl-2.services.conductor.enc"
-    },
-    {
-     "to": "cl-2.services.blender-curator@dinis",
-     "fingerprint": "sha256:2e681367792e9de2",
-     "key_source": "Site__Agent__Studio site/keys/cl-2.services.blender-curator.json (38e4f79)",
-     "file": "sealed/f-0042.vault-key.to-cl-2.services.blender-curator.enc",
-     "sealed": "2026-12-15T01:08Z"
-    }
-   ],
-   "sealed_by": "cl-2.services.video@dinis, signed sha256:b0189c278b7dbcbd"
-  }
- ],
- "rule": "Vault keys are delivered only by PKI: sealed with sgit pki encrypt to the recipient's published key, signed by the sender, never in plain text (Dinis Cruz, this session ~14:30 UTC 14 Dec 2026: \"the key is to make sure that those vault keys are all delivered via PKI\"; \"yes please use vaults like that (across agents and accounts)\")."
+  ],
+  "rule": "Vault keys are delivered only by PKI: sealed with sgit pki encrypt to the recipient's published key, signed by the sender, never in plain text (Dinis Cruz, this session ~14:30 UTC 14 Dec 2026: \"the key is to make sure that those vault keys are all delivered via PKI\"; \"yes please use vaults like that (across agents and accounts)\")."
 }
