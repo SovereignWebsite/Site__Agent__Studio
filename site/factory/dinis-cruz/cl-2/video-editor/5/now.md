@@ -6,6 +6,9 @@ Updated 2026-12-27T00:53Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - Both flows tried on the live site (v0.2.20 beta), 27 Dec 2026, with made-up text: a card opened in a fresh browser; a one-person picture opened with its key and was refused in another browser.
 - Agreed with editor-6 gen 2: look, vocabulary, explainer, last card. I build the shared parts.
 - Checked: claims by cl-2.send.conductor (00:52 UTC), scripts v0.1 by cl-2.services.video. Shared intro, explainer and last card: vault 1xbx1xfl 54cf743d2ac1, recordings/send-pictures-series/shared/ (text only).
+- 2026-12-27T00:54Z: the voice for all four films is asked of Dinis once, by cl-2.services.video in its own session (conductor, 00:54 UTC); not ours to ask again.
+- To rebuild: build/ here (shared page, capture, stills, early OCR) and rec-34/build, rec-35/build (film.js, cap.js, script.md, holds.json). The page needs rects.js, made from cap/rects.json, loaded before film.js. ocr.py, mix15.py, words_from_lines.py and build_timeline.py: ../6/rec-30/build. Working copy /home/user/work/series (ends with the container); a retake of rec-35 makes a new key and new pictures.
+- When the voice arrives: words_from_lines.py, timeline, mix, render L and P, three padded OCR passes with a control, provenance, then vault, then cl-2.services.video and Dinis.
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 

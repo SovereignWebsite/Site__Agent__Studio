@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Messages in pictures: shared parts, rec-34 to rec-37</title>
+<style>html,body{margin:0;background:#22112F;overflow:hidden}#stage{position:relative;overflow:hidden}svg,canvas{position:absolute;left:0;top:0}</style></head>
+<body><div id="stage"><canvas id="cv"></canvas><svg id="svg"></svg></div>
+<script>
+// Shared look, intro, explainer and last card. Each film gives a film.js that sets window.FILM (see README.md).
+let TL=null,O='L',W=1920,H=1080,OPT={};
+const C={bg:'#22112F',bg2:'#2E1A3D',card:'#38224A',ink:'#FFEFCF',ink2:'#D8C6BE',dim:'#A08FA6',rule:'#5A4169',org:'#FF9A45',mag:'#B93366',teal:'#5FDCC9',tealD:'#0B7A6F',dark:'#160A20'};
+const acc=()=>FILM.kind==='in'?C.org:C.teal;
+function setup(tl,orient,opts){TL=tl;O=orient;W=O==='L'?1920:1080;H=O==='L'?1080:1920;OPT=opts||{};
+  const st=document.getElementById('stage');st.style.width=W+'px';st.style.height=H+'px';
+  const cv=document.getElementById('cv');cv.width=W;cv.height=H;
+  const s=document.getElementById('svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`)}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const P=(t,t0,d)=>ease((t-t0)/d);
+const fade=(t,a,b,d=0.35)=>Math.max(0,Math.min(P(t,a,d),1-P(t,b-d,d)));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const v=id=>TL.lines[id].s,e=id=>TL.lines[id].e;
+// time at which the nth word starting with key is spoken in a line
+function at(id,key,n=1){let k=0;for(const w of TL.lines[id].words)if(w.w.replace(/^[^A-Za-z0-9]+/,'').toLowerCase().startsWith(key)&&++k===n)return w.s;throw new Error(`no word ${key} in ${id}`)}
+function wrap(txt,maxw,size){const max=Math.max(4,Math.floor(maxw/(size*0.53)));const out=[];let cur='';
+  for(const w of txt.split(' ')){if((cur+' '+w).trim().length>max&&cur){out.push(cur);cur=w}else cur=(cur+' '+w).trim()}if(cur)out.push(cur);return out}
+function T(x,y,txt,o={}){const sz=o.size||24,lines=o.maxw?wrap(txt,o.maxw,sz):[txt];
+  return lines.map((l,i)=>`<text x="${x}" y="${y+i*sz*(o.lh||1.3)}" font-family="${o.fam||'Inter'}" font-size="${sz}" font-weight="${o.wt||400}" fill="${o.fill||C.ink}" text-anchor="${o.anchor||'start'}" opacity="${o.op??1}"${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(l)}</text>`).join('')}
+const G=()=>O==='L'?{x:40,y:60,w:1240,h:930,px:1330,pw:550}:{x:0,y:190,w:1080,h:1200,px:50,pw:980};
+const IMG={};
+function load(src){if(!IMG[src]){const im=new Image();IMG[src]={im,p:new Promise((ok,no)=>{im.onload=()=>im.decode().then(ok,ok);im.onerror=()=>no(new Error('missing '+src))})};im.src=src}return IMG[src].p}
+const X=()=>document.getElementById('cv').getContext('2d');
+function img(src,x,y,w,h,op=1,r=16){const c=X(),im=IMG[src].im;c.save();c.globalAlpha=op;c.beginPath();c.roundRect(x,y,w,h,r);c.clip();c.drawImage(im,x,y,w,h);c.restore()}
+// a page capture, fitted by width into the main area, with its highlight box in page fractions
+function page(t,a,b,src,o={}){const op=o.cut?(t<b?P(t,a,o.f??0.3):0):fade(t,a,b,o.f??0.3);if(op<=0)return'';const g=G(),im=IMG[src].im,k=Math.min(g.w/im.width,g.h/im.height),w=im.width*k,h=im.height*k,x=g.x+(g.w-w)/2,y=g.y+(g.h-h)/2;
+  img(src,x,y,w,h,op,O==='L'?18:0);if(!o.hl)return'';const [hx,hy,hw]=o.hl,hh=Math.min(o.hl[3],0.985-hy),p=fade(t,(o.ha??a)+0.1,b);
+  return `<rect x="${x+hx*w-8}" y="${y+hy*h-8}" width="${hw*w+16}" height="${hh*h+16}" rx="14" fill="none" stroke="${C.mag}" stroke-width="6" opacity="${p}"/>`}
+const key=(x,y,s,col,op=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle cx="-38" cy="0" r="25"/><path d="M-13 0H62M62 0V24M38 0V18"/></g>`;
+const who=(x,y,s,col,op=1)=>FILM.actor==='agent'
+ ?`<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><rect x="-52" y="-46" width="104" height="80" rx="20" fill="${col}"/><circle cx="-20" cy="-6" r="9" fill="${C.bg}"/><circle cx="20" cy="-6" r="9" fill="${C.bg}"/><path d="M0 -46V-68" stroke="${col}" stroke-width="8"/><circle cx="0" cy="-72" r="9" fill="${col}"/></g>`
+ :`<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}" fill="${col}"><circle cx="0" cy="-38" r="30"/><path d="M-54 46C-54 6-30-2 0-2S54 6 54 46Z"/></g>`;
+// real cells: points of the shown picture whose colour is one of its own four legend colours
+const CELLS={};
+function cells(src){if(CELLS[src])return CELLS[src];const im=IMG[src].im,c=document.createElement('canvas');c.width=1200;c.height=1500;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,1200,1500);
+  const d=x.getImageData(0,0,1200,1500).data,px=(a,b)=>{const i=(b*1200+a)*4;return[d[i],d[i+1],d[i+2]]},leg=[105,232,356,480].map(q=>px(q,1306)),out=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const [x0,y0,x1,y1]=FILM.drawing;let n=0;
+  while(out.length<96&&n++<60000){const a=Math.round(x0+rnd()*(x1-x0)),b=Math.round(y0+rnd()*(y1-y0)),q=px(a,b);
+    const k=leg.findIndex(l=>Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])+Math.abs(l[2]-q[2])<12);const near=[-34,34].some(z=>[px(clamp(a+z,0,1199),b),px(a,clamp(b+z,0,1499))].some(w=>leg.slice(1).some(l=>Math.abs(l[0]-w[0])+Math.abs(l[1]-w[1])+Math.abs(l[2]-w[2])<12)));const sk=FILM.skip&&a>FILM.skip[0]&&a<FILM.skip[2]&&b>FILM.skip[1]&&b<FILM.skip[3];
+    if(k>=0&&!sk&&(k>0||(near&&out.filter(z=>z.k===0).length<24)))out.push({x:a/1200,y:b/1500,k})}
+  return CELLS[src]={pts:out,leg:leg.map(l=>`rgb(${l})`)}}
+// EXPLAINER: a..b on the timeline, tk = when the voice reaches the key
+function explainer(t,a,b,tk){const op=fade(t,a,b);if(op<=0)return'';const src=FILM.picture,{pts,leg}=cells(src),g=G(),isL=O==='L';
+  const pw=isL?520:560,ph=pw*1.25,px=isL?g.x+20:g.x+40,py=isL?g.y+(g.h-ph)/2:g.y+30;img(src,px,py,pw,ph,op);
+  const gx=isL?px+pw+70:640,gy=isL?g.y+190:g.y+130,cz=isL?46:42,cols=isL?12:8,shown=isL?96:64;let s=`<g opacity="${op}">`;
+  s+=T(gx,gy-64,'The coloured squares hold',{size:isL?34:28,wt:700})+T(gx,gy-24,'the message, encrypted',{size:isL?34:28,wt:700});
+  for(let i=0;i<shown;i++){const p=P(t,a+0.4+i*0.018,0.8),q=pts[i];if(p<=0)continue;const x=(px+q.x*pw)*(1-p)+(gx+(i%cols)*cz)*p,y=(py+q.y*ph)*(1-p)+(gy+Math.floor(i/cols)*cz)*p,z=10+(cz-16)*p;
+    s+=`<rect x="${x}" y="${y}" width="${z}" height="${z}" rx="3" fill="${leg[q.k]}" stroke="${C.dim}" stroke-width="1.5"/>`}
+  const rows=Math.ceil(shown/cols),y2=gy+rows*cz+34;s+=T(gx,y2,'Four colours, two bits each',{size:22,fill:C.ink2});
+  const k=P(t,tk-0.2,1.0),kin=FILM.kind==='in';
+  if(kin){const x0=isL?gx+280:540,y0=isL?y2+190:py+ph+170,x1=px+pw/2,y1=py+ph*0.5,m=P(t,tk+0.7,1.1);s+=`<circle cx="${x1}" cy="${y1}" r="${150*m}" fill="${C.dark}" opacity="${0.7*m}"/>`+key(x0+(x1-x0)*m,y0+(y1-y0)*m,1.7,acc(),k);
+    s+=T(isL?gx:50,isL?y2+190:py+ph+110,'The squares hold the key too',{size:isL?34:44,wt:700,fill:acc(),op:m,maxw:isL?580:980})+T(isL?gx:50,isL?y2+240:py+ph+175,'Whoever has the picture can read it.',{size:isL?30:38,op:m,maxw:isL?580:980})}
+  else{const x0=isL?gx+90:130,y0=isL?y2+150:py+ph+150;s+=who(x0,y0,1.4,C.ink,k)+key(x0+170,y0,1.5,acc(),k)+T(isL?gx:50,isL?y2+280:py+ph+285,'The private key is not in the picture',{size:isL?30:44,wt:700,fill:acc(),op:k,maxw:isL?600:980})+T(isL?gx:50,isL?y2+328:py+ph+345,'Only the private key opens the message.',{size:isL?28:38,op:k,maxw:isL?600:980})}
+  return s+'</g>'}
+// LAST CARD: identical in all four films
+function lastCard(t,a,b){const op=fade(t,a,b);if(op<=0)return'';const isL=O==='L';let s=`<g opacity="${op}"><rect width="${W}" height="${H}" fill="${C.bg}"/>`;
+  s+=T(W/2,isL?150:300,'Which kind?',{size:isL?84:92,wt:700,fam:'Bitstream Charter',anchor:'middle'});
+  const bw=isL?800:980,bh=isL?600:560,box=(x,y,col,h1,l1,l2,kin)=>{let q=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="26" fill="${C.card}" stroke="${col}" stroke-width="4"/>`+key(x+130,y+105,kin?0.95:1.2,col);
+    if(kin)q+=`<rect x="${x+42}" y="${y+42}" width="176" height="126" rx="14" fill="none" stroke="${C.ink}" stroke-width="5"/>`;else q+=`<rect x="${x+250}" y="${y+42}" width="176" height="126" rx="14" fill="none" stroke="${C.ink}" stroke-width="5"/>`;
+    const n=wrap(h1,bw-90,44).length;return q+T(x+46,y+240,h1,{size:44,wt:700,maxw:bw-90})+T(x+46,y+240+n*57+16,l1,{size:36,fill:col,wt:600,maxw:bw-90})+T(x+46,y+bh-90,l2,{size:32,fill:C.ink2,maxw:bw-90})};
+  s+=box(isL?130:50,isL?230:400,C.org,'A greeting, or anything that may be public','The key goes in the picture.','Whoever has the picture can read it.',true);
+  s+=box(isL?990:50,isL?230:1000,C.teal,'A password, or anything for one reader','Encrypt it with their public key.','Only the private key opens the message.',false);
+  return s+T(W/2,isL?930:1680,'send.sgit.ai',{size:isL?52:60,wt:700,anchor:'middle'})+T(W/2,isL?980:1740,'beta · free · no account',{size:30,fill:C.ink2,anchor:'middle'})+'</g>'}
+// INTRO: title, who it is for, what it shows, chapters on the final timeline
+function intro(t,a,b){const op=fade(t,a,b);if(op<=0)return'';const isL=O==='L';let y=isL?210:420;const x=isL?130:60;let s=`<g opacity="${op}"><rect width="${W}" height="${H}" fill="${C.bg}"/>`+T(x,y-90,'MESSAGES IN PICTURES',{size:24,wt:700,ls:3,fill:acc()});
+  s+=T(x,y,FILM.title,{size:isL?92:88,wt:700,fam:'Bitstream Charter',maxw:isL?1500:940,lh:1.1});y+=(wrap(FILM.title,isL?1500:940,isL?92:88).length-1)*100+90;
+  s+=T(x,y,FILM.forWhom,{size:34,fill:C.ink2,maxw:isL?1500:940});y+=wrap(FILM.forWhom,isL?1500:940,34).length*44+60;
+  const fmt=q=>Math.floor(q/60)+':'+String(Math.floor(q%60)).padStart(2,'0');
+  s+=T(x,y,'WHAT IT SHOWS',{size:22,wt:700,ls:2.5,fill:acc()});FILM.shows.forEach((q,i)=>s+=T(x,y+58+i*52,q,{size:32}));
+  const cx=isL?1080:x,cy=isL?y:y+130+FILM.shows.length*52;s+=T(cx,cy,'CHAPTERS',{size:22,wt:700,ls:2.5,fill:acc()});FILM.chapters.forEach((c,i)=>s+=T(cx,cy+58+i*52,fmt(v(c[0])),{size:30,fam:'JetBrains Mono',fill:C.ink2})+T(cx+110,cy+58+i*52,c[1],{size:32}));return s+'</g>'}
+function captions(t){let pg=null;for(const p of TL.pages)if(t>=p.s-0.05&&t<p.hide)pg=p;if(!pg)return'';const isL=O==='L',g=G(),size=isL?36:46,x=isL?g.px:50,y=isL?560:1480,w=isL?g.pw:980;
+  const lines=[[]];let len=0;for(const q of pg.words){if(len+q.w.length+1>w/(size*0.54)&&lines.at(-1).length){lines.push([]);len=0}lines.at(-1).push(q);len+=q.w.length+1}
+  return lines.map((l,i)=>`<text x="${x}" y="${y+i*size*1.32}" font-family="Inter" font-size="${size}" font-weight="600">`+l.map((q,j)=>`<tspan fill="${t>=q.e?C.ink:t>=q.s-0.03?acc():C.dim}">${esc(q.w)}${j<l.length-1?' ':''}</tspan>`).join('')+'</text>').join('')}
+function chrome(t){const isL=O==='L',g=G();let k=0;FILM.chapters.forEach((c,i)=>{if(t>=v(c[0])-0.3)k=i});let s='';
+  if(isL){s+=T(g.px,100,'MESSAGES IN PICTURES',{size:22,wt:700,ls:2.5,fill:acc()})+T(g.px,152,FILM.title,{size:36,wt:700,fam:'Bitstream Charter',maxw:g.pw});
+    s+=T(g.px,250,'HOW IT WORKS',{size:20,wt:700,ls:2.5,fill:C.ink2});FILM.chapters.forEach((c,i)=>s+=T(g.px,290+i*38,`${i+1}  ${c[1]}`,{size:25,wt:i===k?700:400,fill:i===k?acc():i<k?C.ink:C.ink2}));
+    s+=`<rect x="${g.px-10}" y="860" width="${g.pw}" height="120" rx="16" fill="${C.card}"/>`+T(g.px+18,900,'TRY IT NOW (BETA)',{size:20,wt:700,ls:2,fill:acc()})+T(g.px+18,948,FILM.url,{size:FILM.url.length>32?22:27,wt:600,fam:'JetBrains Mono'})}
+  else{s+=T(50,84,'MESSAGES IN PICTURES',{size:24,wt:700,ls:2.5,fill:acc()})+T(50,148,`${k+1}/${FILM.chapters.length}  ${FILM.chapters[k][1]}`,{size:44,wt:700,fam:'Bitstream Charter'})+T(50,1790,'TRY IT NOW (BETA)',{size:22,wt:700,ls:2,fill:acc()})+T(50,1836,FILM.url,{size:32,wt:600,fam:'JetBrains Mono'})}
+  return s}
+function sweep(t){let s='';const {leg}=cells(FILM.picture);for(const c of FILM.chapters.slice(1)){const u=(t-(v(c[0])-0.55))/0.8;if(u<=0||u>=1)continue;const n=O==='L'?9:16,z=H/n;
+    for(let r=0;r<n;r++)for(let j=0;j<5;j++){const x=-6*z+u*(W+10*z)+j*z-((r*37)%5)*z*0.5;s+=`<rect x="${x}" y="${r*z}" width="${z-6}" height="${z-6}" rx="8" fill="${leg[1+(r*3+j)%3]}"/>`}}return s}
+function credits(t,a){const op=P(t,a,0.4);if(op<=0)return'';const isL=O==='L';let y=isL?250:480;const x=isL?260:70;let s=`<g opacity="${op}"><rect width="${W}" height="${H}" fill="${C.bg}"/>`+T(x,y-80,'Who made this',{size:58,wt:700,fam:'Bitstream Charter'});
+  for(const [h,items] of FILM.credits){s+=T(x,y,h.toUpperCase(),{size:22,wt:700,ls:2.5,fill:acc()});items.forEach((q,i)=>s+=T(x,y+44+i*42,q,{size:28}));y+=items.length*42+86}return s+T(x,y,OPT.BUILD||'',{size:22,fill:C.ink2})+'</g>'}
+function stamp(){if(OPT.NOSTAMP)return'';return T(O==='L'?W-40:W-40,O==='L'?H-26:H-26,`${FILM.id} ${OPT.VERSION||'v0.1'} · ${OPT.DATE||''}${OPT.DRAFT===false?'':' · draft'}`,{size:22,fill:C.ink2,fam:'JetBrains Mono',anchor:'end'})}
+async function prep(t){await Promise.all([...new Set([FILM.picture,...FILM.assets(O)])].map(load))}
+function render(t){const c=X();c.globalAlpha=1;c.fillStyle=C.bg;c.fillRect(0,0,W,H);
+  document.getElementById('svg').innerHTML=chrome(t)+captions(t)+FILM.scenes(t)+sweep(t)+(FILM.introAt?intro(t,...FILM.introAt()):'')+lastCard(t,...FILM.lastAt())+credits(t,TL.credits_s)+stamp()}
+</script><script src="film.js"></script></body></html>
