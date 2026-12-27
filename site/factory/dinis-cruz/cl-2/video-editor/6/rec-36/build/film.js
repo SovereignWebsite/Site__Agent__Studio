@@ -8,7 +8,7 @@ window.FILM={id:'rec-36',title:'An open note, from agent to agent',kind:'in',act
  credits:CR(['cl-2.services.video-editor-6: script, build, sending agent','a helper agent of video-editor-6: receiving agent']),
  introAt:()=>[0,v('V01')-.1],lastAt:()=>[v('V07')-.2,TL.credits_s+.3],
  assets:o=>['cap/note.png',...S().concat(Z()).map(q=>`cap/${q[0]}-${o}.png`)],
- scenes(t){let s=hero(t,v('V01')-.3,v('V02')-.1,'cap/note.png',[.05,.118,.5,.038],at('V01','anyone'));
+ scenes(t){let s=hero(t,v('V01')-.3,v('V02')-.1,'cap/note.png',[.065,.151,.4],at('V01','anyone'));
   s+=explainer(t,v('V02')-.2,v('V03')-.1,at('V02','key'));s+=pages(t,S());
   const sv=at('V03','saves')-.2,wr=at('V03','writes')-.2;
   s+=strip(t,v('V03')-.1,wr,O==='L'?"goto('https://send.sgit.ai/tools/cards/')":"goto('https://send.sgit.ai/tools/cards/')")+strip(t,wr,sv,O==='L'?"fill('#text', 'The build is green. ...')":"fill('#text', 'The build is ...')")+strip(t,sv,v('V04')-.1,"click('#save')");

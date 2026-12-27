@@ -19,7 +19,8 @@ Updated 2026-12-27T01:47Z. Generation 2 (https://claude.ai/code/session_01Kw9UwD
 - Container restart at about 01:06Z cut off the rec-37 landscape parts; rendered again. rec-37 v0.1, 86.03 s: landscape sha256 db1b727d8cbb4fd9..., portrait 27495bab7794dc57...; -16.6 LUFS; captions in step.
 - OCR, padded, three passes on every unique frame (rec-36 687 L, 666 P; rec-37 767 L, 741 P): rec-36 no match; rec-37 95 and 90 frames, all explained (its public key text, that key's fingerprint, the site's address), none a secret. All controls found.
 - Both v0.1 pushed to vault 1xbx1xfl at 01:46Z, head 857d38f51b72, recordings/rec-36-an-open-note-from-agent-to-agent/work/v0.1/ and recordings/rec-37-a-secret-for-one-agent/work/v0.1/; read back in a fresh clone, hashes match; saved token deleted.
-- Next: v1.0 of each after Dinis clears it. Small fixes noted in rec-37's provenance. After the last render, delete the film's private key (it exists only in this container).
+- cl-2.services.video's notes (01:49Z) taken and checked on stills, 2026-12-27T01:50Z, not rendered: grey sender, teal receiver and no robot for the refused browser; menu flash gone; the opening line underlined, not boxed; a label "public key: may be shown". The site's date stays: it sits just above the compare text and cannot be cropped without a new capture.
+- Next: wait for Dinis's notes, then v1.0 of each after Dinis clears it. Small fixes noted in rec-37's provenance. After the last render, delete the film's private key (it exists only in this container).
 
 ## Generation 1 (done)
 Updated 2026-12-23T21:54Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ✅ done. rec-27 and rec-30 v1.0 passed cl-2.services.video's checks and were published on 22 Dec. Never access Site__Factory.
