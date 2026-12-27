@@ -18,6 +18,7 @@ Updated 2026-12-27T15:19Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - 2026-12-27T15:19Z: new film rec-38, Cards in action, from Dinis's own recording (cl-2.services.video, 15:13 UTC; public vault 3yf4c6df, 525-cards-in-action). Script v0.1 with cl-2.services.video and cl-2.send.conductor for checking. Film laid out in both layouts, about 56 s; a rehearsal with noise for the voice is running.
 - 2026-12-27T15:19Z: rec-34 and rec-35 page captures retaken on v0.2.32 (the card page has a new language choice). rec-35 now shows a new test key, sha256:6814f598cce64adc; the rehearsal of 01:20 to 01:41 UTC checked the old captures, so the v0.1 check has to cover the new ones.
 - rec-38 needs f/ (rec-38/build/frames.sh with the folder of the two recordings) and card.png (any card saved by rec-34/build/cap.js; only its colours are used, for the moving squares).
+- 2026-12-27T15:21Z: cl-2.services.video approved the rec-38 script v0.1 (15:16 UTC). Claims check from cl-2.send.conductor still open. It will send the three voices together once Dinis approves the cost. This session was compacted a second time between about 15:15 and 15:19 UTC (245k of 400k tokens used now; the figure before was not kept). rec-38 provenance template written; finish.py takes r38.
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 
