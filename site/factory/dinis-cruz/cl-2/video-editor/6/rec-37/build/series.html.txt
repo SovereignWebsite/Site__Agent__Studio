@@ -66,7 +66,7 @@ function lastCard(t,a,b){const op=fade(t,a,b);if(op<=0)return'';const isL=O==='L
     const n=wrap(h1,bw-90,44).length;return q+T(x+46,y+240,h1,{size:44,wt:700,maxw:bw-90})+T(x+46,y+240+n*57+16,l1,{size:36,fill:col,wt:600,maxw:bw-90})+T(x+46,y+bh-90,l2,{size:32,fill:C.ink2,maxw:bw-90})};
   s+=box(isL?130:50,isL?230:400,C.org,'A greeting, or anything that may be public','The key goes in the picture.','Whoever has the picture can read it.',true);
   s+=box(isL?990:50,isL?230:1000,C.teal,'A password, or anything for one reader','Encrypt it with their public key.','Only the private key opens the message.',false);
-  return s+T(W/2,isL?930:1680,'send.sgit.ai',{size:isL?52:60,wt:700,anchor:'middle'})+T(W/2,isL?980:1740,'beta · free · no account',{size:30,fill:C.ink2,anchor:'middle'})+'</g>'}
+  return s+T(W/2,isL?930:1680,'send.sgit.ai',{size:isL?52:60,wt:700,anchor:'middle'})+T(W/2,isL?980:1740,'Making a picture is free · no account · Send is a beta',{size:30,fill:C.ink2,anchor:'middle'})+'</g>'}
 // INTRO: title, who it is for, what it shows, chapters on the final timeline
 function intro(t,a,b){const op=fade(t,a,b);if(op<=0)return'';const isL=O==='L';let y=isL?210:420;const x=isL?130:60;let s=`<g opacity="${op}"><rect width="${W}" height="${H}" fill="${C.bg}"/>`+T(x,y-90,'MESSAGES IN PICTURES',{size:24,wt:700,ls:3,fill:acc()});
   s+=T(x,y,FILM.title,{size:isL?92:88,wt:700,fam:'Bitstream Charter',maxw:isL?1500:940,lh:1.1});y+=(wrap(FILM.title,isL?1500:940,isL?92:88).length-1)*100+90;

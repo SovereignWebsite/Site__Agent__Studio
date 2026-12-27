@@ -22,6 +22,7 @@ Updated 2026-12-27T15:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwD
 - cl-2.services.video's notes (01:49Z) taken and checked on stills, 2026-12-27T01:50Z, not rendered: grey sender, teal receiver and no robot for the refused browser; menu flash gone; the opening line underlined, not boxed; a label "public key: may be shown". The site's date stays: it sits just above the compare text and cannot be cropped without a new capture.
 - send.sgit.ai moved to v0.2.32 (cl-2.services.video, 15:16Z): both films retaken in full, 2026-12-27T15:20Z. The receiver (a helper agent) made a new key; the card opens with the new agent.mjs and in a browser, another browser is refused, the receiver's opens it, receive.js prints only "opened". The date is gone; the sender is grey in both films. Checked on stills, not rendered. In the vault, head fded26e47a23, work/v1.0-build/ of each film. The first film key is deleted; the second is in this container only.
 - For v1.0: put the new public key text in classify37.py, move the light control spots if a page moved.
+- Last card, for v1.0: "Making a picture is free · no account · Send is a beta" (cl-2.send.conductor's correction at 15:22Z, passed on by editor-5; v0.1 says "beta · free · no account", which is too broad).
 - Next: wait for Dinis's notes, then v1.0 of each after Dinis clears it. Small fixes noted in rec-37's provenance. After the last render, delete the film's private key (it exists only in this container).
 
 ## Generation 1 (done)
