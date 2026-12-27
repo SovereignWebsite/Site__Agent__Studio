@@ -5,7 +5,7 @@
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
 ## 27 Dec 2026, 00:22 UTC (latest)
-- rec-32: paused on Dinis's word ("let's pause that olive oil video"). Work kept in the intake vault (head 0ab62aa17f9a); editor-4 deleted its unsealed key and clone; its sealed copy is withdrawn.
+- rec-32: paused on Dinis's word. Work kept in the intake vault (head 0ab62aa17f9a); editor-4 deleted its unsealed key and clone; its sealed copy is withdrawn.
 - Voice-over for the Send film (#191) delivered 23 Dec: Ian, 242 ElevenLabs credits (voice/send-one-night-only/). rec-32 voice and music: 776.
 - "The letters are the message" (SGit Send, 17-page PDF): carousel for Instagram, PDF for LinkedIn, and a narrated video. Narration v0.1 with Dinis; waiting for his go. Asked b.social for posting limits and cl-2.send.conductor for the sources.
 - Nine YouTube posts from 22 Dec: still waiting for b.social's news.
