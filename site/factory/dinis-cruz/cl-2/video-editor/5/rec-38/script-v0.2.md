@@ -20,7 +20,7 @@ V07 Make one at send dot sgit dot ai. Making a card is free, and needs no accoun
 |---|---|---|
 | start | SGit Send logo and the title, over the rocket card | drawn |
 | V01 | The rocket card on the left; on the right it is dropped and opens. Then close on the message | 9.7 to 12.6 s |
-| V02 | The form: what it is for, the large words, the message; then the card, close | 5.8 to 8 s |
+| V02 | The form: what it is for, the large words, the message; then the card, close | 6.1 to 8 s |
 | V03 | The balloon is made, dropped and opened | 14.1 to 15 and 20.7 to 22.5 s |
 | V04 | The card alone, large, through the drawings; the drawing buttons beside it | seven short pieces, 56.3 to 66.8 s |
 | V05 | "Copy the picture", then "Paste picture", then the drawing opens. The message under it is cropped out | 69 to 70.3 and 72.7 to 74.8 s |

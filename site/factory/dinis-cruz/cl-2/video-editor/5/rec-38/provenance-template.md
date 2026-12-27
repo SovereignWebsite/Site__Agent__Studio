@@ -13,7 +13,7 @@ Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/
 
 ### 1. The world
 By IPTC Digital Source Type, per ingredient (this editor's classification, to be confirmed with the Content Credentials):
-- The recording: Dinis Cruz's own screen recording of send.sgit.ai (v0.2.32 beta, as its header shows) on his computer, supplied as two halves, make-left.mp4 and open-right.mp4 ("screenCapture"). Cropped, enlarged, cut, and in places faster, slower or held still. The order is changed: the film opens on 9.7 to 12.6 s, then goes back to 5.8 s. No page is a mock-up.
+- The recording: Dinis Cruz's own screen recording of send.sgit.ai (v0.2.32 beta, as its header shows) on his computer, supplied as two halves, make-left.mp4 and open-right.mp4 ("screenCapture"). Cropped, enlarged, cut, and in places faster, slower or held still. The order is changed: the film opens on 9.7 to 12.6 s, then goes back to 6.1 s. No page is a mock-up.
 - Left out on purpose: 24 to 27 s (a wrong message on the card), 30 to 45 s (typing) and the unfinished own message, which is never shown opened. When the pasted card opens, the picture is cropped above its message.
 - Added by code: the title, labels, arrows, highlight boxes, underline, captions, and coloured squares that pass between some chapters (colours only, from another real card).
 - The SGit Send logo: the site's own drawing, taken from its header.

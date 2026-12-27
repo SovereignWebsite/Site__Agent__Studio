@@ -18,9 +18,9 @@ function clips(){if(CL&&KEY===O)return CL;KEY=O;const x=(l,w,n)=>at(l,w,n),v1=v(
  ['r',v1-.4,op+.05,9.7,11.72,open0,null,RP()],
  ['r',op+.05,may-.25,11.95,12.4,openA,null,RP(),.12],['r',may-.25,v2,12.4,12.4,openA,close,RP(),0],
  // V02 the form, then the card
- ['l',v2,msg-.2,5.8,6.6,R([70,246,345,423.7],[70,322,345,201.8]),null,R([40,140,605,743],[40,200,1000,585])],
+ ['l',v2,msg-.2,6.1,6.6,R([70,246,345,423.7],[70,322,345,201.8]),null,R([40,140,605,743],[40,200,1000,585])],
  ['l',msg-.2,v3,6.6,8.0,R([70,320,345,423.7],[70,560,345,201.8]),null,R([40,140,605,743],[40,200,1000,585]),.2],
- ['l',v2,v3,5.8,8.0,CARD,null,R([675,140,605,743],[300,810,480,589.5])],
+ ['l',v2,v3,6.3,8.0,CARD,null,R([675,140,605,743],[300,810,480,589.5])],
  // V03 the balloon: made, dropped, opened
  ['l',v3,oth,14.1,15.0,CARD,null,LP()],['r',v3,oth,14.1,15.0,openA,null,RP()],
  ['l',oth,v4,20.7,22.5,CARD,null,LP()],['r',oth,v4,20.7,22.5,openA,null,RP()],
@@ -30,7 +30,7 @@ function clips(){if(CL&&KEY===O)return CL;KEY=O;const x=(l,w,n)=>at(l,w,n),v1=v(
  ['l',v5,paste-.45,69.0,70.2,[460,232,320,393],null,R([275,80,730,896.6],BIG())],['l',paste-.45,v6,70.3,70.3,[460,232,320,393],null,LP()],
  ['r',paste-.45,paste+.75,72.7,73.7,R([0,246,446,548],[0,525,446,261]),null,RP(),.25],['r',paste+.75,v6,74.1,74.8,R([102,47,244,299.7],[0,48,446,261]),null,RP(),.12],
  // V06 who can read it
- ['l',v6,v7,9.0,9.0,CARD,[470,245,300,368.4],R([280,80,730,896.6],[70,200,940,1154.5])]]}
+ ['l',v6,v7,9.0,9.0,CARD,[481,258,277,340.2],R([280,80,730,896.6],[70,200,940,1154.5])]]}
 const cur=t=>clips().filter(c=>t>=c[1]&&t<c[2]),file=(c,t)=>{const p=clamp((t-c[1])/(c[2]-c[1]));return`f/${c[0]}${Math.round((c[3]+(c[4]-c[3])*p)*30)}.jpg`};
 function draw(c,t){const X2=X(),im=IMG[file(c,t)].im,p=P(t,c[1],1.1),cr=c[6]?lerp(c[5],c[6],p):c[5],[x,y,w,h]=c[7],op=c[8]?P(t,c[1],c[8]):1;
  X2.save();X2.imageSmoothingQuality='high';X2.globalAlpha=op;X2.beginPath();X2.roundRect(x,y,w,h,18);X2.clip();X2.drawImage(im,cr[0]*2,cr[1]*2,cr[2]*2,cr[3]*2,x,y,w,h);X2.restore()}
