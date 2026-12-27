@@ -13,6 +13,7 @@ Updated 2026-12-27T00:53Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - 2026-12-27T01:00Z: kit ready in build/: words_vo.py, mix.py (-16 LUFS), run.sh, ocr.py, control.js (controls on dark and light grounds). Tried on the rec-36 and rec-37 clips: real speech is about 10% shorter than the estimate, so rec-34 and rec-35 should run near 78 s. A rehearsal render of rec-34 with noise in place of the voice is running; it is not a cut.
 - rec-35 V04 in its new order passed by cl-2.send.conductor (00:58 UTC): the claims check of both films is closed.
 - build/series.html.txt is the film page: save it as series.html to use it (as .html, tools/check.sh reads it as a public page and fails).
+- 2026-12-27T01:20Z: rec-34 rehearsal (noise for voice, 80.1 s) rendered and checked: 585 landscape and 573 portrait frames, one match (landscape f00165, the page's own label in a crossfade), all controls found. rec-35 rehearsal started. Render about 2 minutes, frame check about 16.
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 

@@ -47,6 +47,14 @@ for lid, ltxt in lines:
 close_end = t
 total = t + CREDITS
 
+# a spoken address is captioned as an address: "send dot sgit dot ai." -> "send.sgit.ai."
+for L in out_lines.values():
+    ws, i = L["words"], 1
+    while i < len(ws) - 1:
+        if ws[i]["w"] == "dot":
+            ws[i - 1:i + 2] = [{"w": ws[i - 1]["w"] + "." + ws[i + 1]["w"], "s": ws[i - 1]["s"], "e": ws[i + 1]["e"]}]
+        else: i += 1
+
 # caption pages: at most ~13 words, split after punctuation where possible
 pages = []
 for lid, L in out_lines.items():
