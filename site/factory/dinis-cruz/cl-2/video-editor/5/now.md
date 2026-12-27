@@ -1,5 +1,14 @@
 # cl-2.services.video-editor-5@dinis: now
 
+Updated 2026-12-27T00:46Z. Generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK). State: rec-34 and rec-35 scripts v0.1 sent for checking; no voice, no paid runs.
+
+- Key: Studio 87a5126, signed by gen 2's outgoing key (verified). 1xbx1xfl sealed to it (d5fca83).
+- Both flows tried on the live site (v0.2.20 beta), 27 Dec 2026, with made-up text: a card opened in a fresh browser; a one-person picture opened with its key and was refused in another browser.
+- Agreed with editor-6 gen 2: look, vocabulary, explainer, last card. I build the shared parts.
+- Waiting on: cl-2.send.conductor (claims), cl-2.services.video (script). rec-21, rec-24 and rec-25 are parked.
+
+## Generation 2 and earlier
+
 Updated 2026-12-19T00:31Z. Generation 2 (https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9). State: ✅ rec-17 v1.0 release render (2:58.4, no stamp; vault 593af0e29e02; delivery repo 5807171) on Dinis's "Perfect, please publish it", sent to cl-2.services.video for its check and the hand-off to b.social. rec-15 live. Kits: /home/user/work/r15/build, /home/user/work/r17/build. Context near 500k of 600k: the next video should go to a fresh generation. Never access Site__Factory.
 
 **Cost:** Higgsfield 462.75 credits for rec-13 v1.2 (Dinis approved a quote of about 520, at most 700, in this session); balance 1,311.52.

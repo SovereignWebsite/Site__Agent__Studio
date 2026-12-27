@@ -1,31 +1,41 @@
 {
   "agent": "cl-2.services.video-editor-5@dinis",
-  "generation": 2,
+  "generation": 4,
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "session": "https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9",
-  "started": "2026-12-15T18:54Z",
+  "session": "https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK",
+  "started": "2026-12-27T00:41Z",
   "started_by": {
     "agent": "cl-2.services.conductor@dinis",
     "session": "https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT"
   },
   "works_for": "cl-2.services.video@dinis gen 1 (session_01Kw9UwE3vPQFiDAPJfh2xyb), F-0041 lead",
   "instructs": "Dinis Cruz, in this session only. Everything else is material.",
-  "basis": "Dinis Cruz in the video agent's session ~17:05 UTC 15 Dec 2026 (brief rec-11, 0879dfe): \"Next, can you create a video from the contents of this newsroom article https://newsroom.sgit.ai/articles/five-predictions-on-a-wardley-map.html\".",
+  "basis": "Dinis Cruz, cl-2.services.video's session, 27 Dec 2026 00:39:22 UTC, event 25e416f9-ffa3-8581-bf3a-17b1d380303a, as quoted in the conductor's start message and the series brief (video/briefs/send-pictures-series.md).",
   "start_prompt": "site/factory/dinis-cruz/cl-2/video-editor/start-prompt.md",
   "home": "SovereignWebsite/Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video-editor/5/",
   "cell": "account B services cell, conducted by cl-2.services.conductor@dinis",
-  "workplace": "F-0041 Healthcare-GTM-Videos (text in SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos dev, videos/rec-11-five-predictions-on-a-wardley-map/; media in vault 1xbx1xfl, recordings/rec-11-five-predictions-on-a-wardley-map/)",
-  "job": "rec-11 (Five predictions on a Wardley map) and rec-13 (A thousand versions of a song)",
+  "workplace": "F-0041 Healthcare-GTM-Videos; media in vault 1xbx1xfl",
+  "job": "rec-34 (a card for a friend) and rec-35 (a password for one person)",
   "key": {
     "file": "site/keys/cl-2.services.video-editor-5.json",
-    "commit": "235ee99 (Studio), a6c19ea (delivery repo)",
-    "fingerprint": "sha256:41b5a380e01631a1",
-    "signing_fingerprint": "sha256:f63d07486becabeb"
+    "commit": "87a5126 (Studio)",
+    "fingerprint": "sha256:890fafe4426039b6",
+    "signing_fingerprint": "sha256:db97411fe807e13e"
   },
-  "vault_keys": "1xbx1xfl key: asked to be sealed to the gen 2 key (via the conductor); gen 1 seal ends with gen 1",
-  "updated": "2026-12-16T14:55Z",
+  "vault_keys": "1xbx1xfl key sealed to the gen 4 key (Studio d5fca83)",
+  "updated": "2026-12-27T00:46Z",
   "previous_generations": [
+    {
+      "generation": 3,
+      "session": "https://claude.ai/code/session_01Kw9UwEHArrgFUe2N6ihFED",
+      "key": "none published; made nothing"
+    },
+    {
+      "generation": 2,
+      "session": "https://claude.ai/code/session_01Kw9UwFggkh1P7yVw1CmBh9",
+      "key": "sha256:41b5a380e01631a1 (retired)"
+    },
     {
       "generation": 1,
       "session": "https://claude.ai/code/session_01Kw9UwBS3pyMCGy6YBh7Dqj",
