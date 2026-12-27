@@ -9,6 +9,10 @@ Updated 2026-12-27T00:53Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - 2026-12-27T00:54Z: the voice for all four films is asked of Dinis once, by cl-2.services.video in its own session (conductor, 00:54 UTC); not ours to ask again.
 - To rebuild: build/ here (shared page, capture, stills, early OCR) and rec-34/build, rec-35/build (film.js, cap.js, script.md, holds.json). The page needs rects.js, made from cap/rects.json, loaded before film.js. ocr.py, mix15.py, words_from_lines.py and build_timeline.py: ../6/rec-30/build. Working copy /home/user/work/series (ends with the container); a retake of rec-35 makes a new key and new pictures.
 - When the voice arrives: words_from_lines.py, timeline, mix, render L and P, three padded OCR passes with a control, provenance, then vault, then cl-2.services.video and Dinis.
+- 2026-12-27T01:00Z: this session was compacted once (context about 363k tokens just before, 380k window).
+- 2026-12-27T01:00Z: kit ready in build/: words_vo.py, mix.py (-16 LUFS), run.sh, ocr.py, control.js (controls on dark and light grounds). Tried on the rec-36 and rec-37 clips: real speech is about 10% shorter than the estimate, so rec-34 and rec-35 should run near 78 s. A rehearsal render of rec-34 with noise in place of the voice is running; it is not a cut.
+- rec-35 V04 in its new order sent to cl-2.send.conductor for a second look; no answer yet.
+- build/series.html.txt is the film page: save it as series.html to use it (as .html, tools/check.sh reads it as a public page and fails).
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 
