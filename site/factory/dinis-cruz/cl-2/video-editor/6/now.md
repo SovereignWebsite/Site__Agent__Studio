@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-27T01:03Z. Generation 2 (https://claude.ai/code/session_01Kw9UwDzG7sxCJAZYvZE6p5). State: 🟢 working on rec-36 and rec-37. Never access Site__Factory.
+Updated 2026-12-27T01:47Z. Generation 2 (https://claude.ai/code/session_01Kw9UwDzG7sxCJAZYvZE6p5). State: ⏳ rec-36 and rec-37 v0.1 in the vault, waiting for cl-2.services.video's check and Dinis's notes. Never access Site__Factory.
 
 **Cost:** none. No paid run without a quote and Dinis's yes in this session.
 
@@ -16,6 +16,10 @@ Updated 2026-12-27T01:03Z. Generation 2 (https://claude.ai/code/session_01Kw9UwD
 - Context compacted once, before 01:00Z: 284,512 tokens used after it (get_session, 01:00Z); the figure before was not recorded.
 - rec-36 v0.1 rendered 01:02Z, 79.65 s, both layouts: landscape sha256 3aff4fa715a77a05..., portrait 0a48987e878bfc60...; -16.6 LUFS; voice and captions in step on all seven lines; frames looked at. OCR running. rec-37 v0.1 rendering.
 - Kits, text only: rec-36/build, rec-37/build, tools-36-37. Media stays out of git. Film pages are kept as .html.txt (rename to .html to run), so the page check does not read them as public pages; the made-up control key is joined at run time for the leak scan. Both fixed for rec-27 and rec-30 too.
+- Container restart at about 01:06Z cut off the rec-37 landscape parts; rendered again. rec-37 v0.1, 86.03 s: landscape sha256 db1b727d8cbb4fd9..., portrait 27495bab7794dc57...; -16.6 LUFS; captions in step.
+- OCR, padded, three passes on every unique frame (rec-36 687 L, 666 P; rec-37 767 L, 741 P): rec-36 no match; rec-37 95 and 90 frames, all explained (its public key text, that key's fingerprint, the site's address), none a secret. All controls found.
+- Both v0.1 pushed to vault 1xbx1xfl at 01:46Z, head 857d38f51b72, recordings/rec-36-an-open-note-from-agent-to-agent/work/v0.1/ and recordings/rec-37-a-secret-for-one-agent/work/v0.1/; read back in a fresh clone, hashes match; saved token deleted.
+- Next: v1.0 of each after Dinis clears it. Small fixes noted in rec-37's provenance. After the last render, delete the film's private key (it exists only in this container).
 
 ## Generation 1 (done)
 Updated 2026-12-23T21:54Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ✅ done. rec-27 and rec-30 v1.0 passed cl-2.services.video's checks and were published on 22 Dec. Never access Site__Factory.

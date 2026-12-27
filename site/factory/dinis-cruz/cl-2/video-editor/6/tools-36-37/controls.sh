@@ -6,4 +6,4 @@ node control.js timeline.json L 18.4 ocr/control-light-L.png "[[100,650,\"$M\"]]
 node control.js timeline.json P 18.4 ocr/control-light-P.png "[[90,900,\"$M\"],[90,1000,\"$M\"]]"
 cd ../r37
 node control.js timeline.json L 26 ocr/control-light-L.png "[[760,300,\"$M\"],[760,500,\"$M\"],[1320,700,\"$D\"]]"
-node control.js timeline.json P 26 ocr/control-light-P.png "[[60,1385,\"$M\"],[60,1700,\"$D\"]]"
+node control.js timeline.json P 26 ocr/control-light-P.png "[[655,750,\"$M\"],[60,1700,\"$D\"]]"

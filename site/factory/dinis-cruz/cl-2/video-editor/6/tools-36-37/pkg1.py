@@ -32,7 +32,7 @@ for O in 'LP':
     shutil.copy(K+f'ocr/{O}/report.json',W+f'ocr/{O}/')
 for f in glob.glob(K+'ocr/control-*.png'): shutil.copy(f,W+'ocr/')
 for f in ('series.html','film.js','common.js','rects.js','render.js','control.js','ocr.py','build_timeline.py','mix.py','ln.json','holds.json','opts.json','script.md','timeline.json','words.json'): shutil.copy(K+f,W+'build/'+('series.html.txt' if f=='series.html' else f))
-for f in ('crops.py','run.sh','controls.sh','sync.py','pkg1.py','cap.js'): shutil.copy(H+f,W+'build/')
+for f in (['classify37.py'] if r=='37' else [])+['fix37.sh']*(r=='37')+['crops.py','run.sh','controls.sh','sync.py','pkg1.py','cap.js']: shutil.copy(H+f,W+'build/')
 for f in glob.glob(K+'cap/*.png'): shutil.copy(f,W+'build/cap/')
 src={'36':['passed/note.png','sender/send-note.js','receiver/term36.txt'],'37':['passed/public-key.png','passed/secret.png','passed/compare.txt','sender/send-secret.js','sender/refuse.js','receiver/receive.js','receiver/term37.txt']}[r]
 for f in src: shutil.copy(H+f,W+'source/')
@@ -71,7 +71,7 @@ Basis: Dinis Cruz's words in cl-2.services.video's session, 27 Dec 2026 00:39 UT
 - tesseract: the redaction check.
 
 ### 5. The time (UTC)
-- 27 Dec 2026: captures and tests from 00:45 to 00:57; v0.1 rendered 00:58 to about 01:06; this record {now}.
+- 27 Dec 2026: tests and captures before 00:58; v0.1 rendered 00:58 to 01:09 (a container restart interrupted it; the cut-off parts were rendered again); redaction check to 01:44; this record {now}.
 
 ## Checks
 - Length {tl['total']} s. Both layouts at 30 frames a second, landscape 1920x1080 and portrait 1080x1920.
