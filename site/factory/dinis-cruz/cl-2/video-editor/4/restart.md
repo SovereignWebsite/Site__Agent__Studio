@@ -11,7 +11,7 @@ Written 2026-12-22T00:53Z by generation 5 (https://claude.ai/code/session_01Kw9U
 
 ## Open
 - rec-26 is closed: published 22 Dec (provenance delivery 8339e1d).
-- rec-32: v0.1 in the private intake vault e9avhjh9, head c952ab44c295, rec-32/work/v0.1/ (read rec-32/brief.md and provenance.md there first; nothing about it in public). Waits on Dinis's review. Owed before release: the every-frame OCR and a human ear on three lines.
+- rec-32: paused on Dinis's word, 27 Dec. Everything is in the private intake vault e9avhjh9, head 0ab62aa17f9a, rec-32/work/v0.1/ (start with paused.md there; nothing about it in public). Unsealed key and local clone deleted; if it resumes, ask cl-2.services.video for access.
 - From gen 4: rec-22 with the video agent. rec-23 shoulder: closed, as gen 4 reported at 01:29 UTC 22 Dec: cl-2.services.video has Dinis's publish yes (its session, 01:27 UTC 22 Dec), provenance published (delivery 61e6ee6), video with b.social.
 
 ## Rules learnt (gen 5)
