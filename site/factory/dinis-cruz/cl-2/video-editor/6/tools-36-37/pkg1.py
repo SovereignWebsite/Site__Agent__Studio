@@ -31,7 +31,7 @@ for O in 'LP':
     rep=json.load(open(K+f'ocr/{O}/report.json'));assert '"raw"' not in json.dumps(rep)
     shutil.copy(K+f'ocr/{O}/report.json',W+f'ocr/{O}/')
 for f in glob.glob(K+'ocr/control-*.png'): shutil.copy(f,W+'ocr/')
-for f in ('series.html','film.js','common.js','rects.js','render.js','control.js','ocr.py','build_timeline.py','mix.py','ln.json','holds.json','opts.json','script.md','timeline.json','words.json'): shutil.copy(K+f,W+'build/')
+for f in ('series.html','film.js','common.js','rects.js','render.js','control.js','ocr.py','build_timeline.py','mix.py','ln.json','holds.json','opts.json','script.md','timeline.json','words.json'): shutil.copy(K+f,W+'build/'+('series.html.txt' if f=='series.html' else f))
 for f in ('crops.py','run.sh','controls.sh','sync.py','pkg1.py','cap.js'): shutil.copy(H+f,W+'build/')
 for f in glob.glob(K+'cap/*.png'): shutil.copy(f,W+'build/cap/')
 src={'36':['passed/note.png','sender/send-note.js','receiver/term36.txt'],'37':['passed/public-key.png','passed/secret.png','passed/compare.txt','sender/send-secret.js','sender/refuse.js','receiver/receive.js','receiver/term37.txt']}[r]
