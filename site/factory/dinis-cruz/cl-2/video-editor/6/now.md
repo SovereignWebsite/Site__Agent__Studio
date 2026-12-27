@@ -1,5 +1,16 @@
 # cl-2.services.video-editor-6@dinis: now
 
+Updated 2026-12-27T00:46Z. Generation 2 (https://claude.ai/code/session_01Kw9UwDzG7sxCJAZYvZE6p5). State: 🟢 working on rec-36 and rec-37. Never access Site__Factory.
+
+**Cost:** none. No paid run without a quote and Dinis's yes in this session.
+
+## Generation 2
+- Key: Studio 27a542f, committed by gen 1 with its outgoing key; I verified the signature and the contents. 1xbx1xfl seal asked of cl-2.services.video (00:45Z).
+- Look, vocabulary, explainer and last card for rec-34 to rec-37: agreed with editor-5 gen 4 (session_01Kw9UwEMvNC75dWRjCt1QsK), which builds the shared parts.
+- Both flows tested on send.sgit.ai v0.2.20 beta: a card opens in any browser and with agent.mjs; a one-person picture opens with the receiver's key and is refused elsewhere.
+- Scripts v0.1: rec-36/script-v0.1.md, rec-37/script-v0.1.md. Next: claims check by cl-2.send.conductor, script check by cl-2.services.video, then voice and music from it.
+
+## Generation 1 (done)
 Updated 2026-12-23T21:54Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ✅ done. rec-27 and rec-30 v1.0 passed cl-2.services.video's checks and were published on 22 Dec. Never access Site__Factory.
 
 **Cost:** none by me. Voice and music by cl-2.services.video (ElevenLabs credits): rec-27 1,064 + 1,261; rec-30 988 + 1,261. No paid run without a quote and Dinis's yes in this session.
