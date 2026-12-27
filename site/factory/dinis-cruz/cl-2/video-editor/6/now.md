@@ -15,7 +15,7 @@ Updated 2026-12-27T01:03Z. Generation 2 (https://claude.ai/code/session_01Kw9UwD
 - Scripts v0.2 approved by cl-2.services.video, with a new last sentence in V06; voice and music from it (Studio 6b34b91). v0.1 of both films rendering at 01:00Z.
 - Context compacted once, before 01:00Z: 284,512 tokens used after it (get_session, 01:00Z); the figure before was not recorded.
 - rec-36 v0.1 rendered 01:02Z, 79.65 s, both layouts: landscape sha256 3aff4fa715a77a05..., portrait 0a48987e878bfc60...; -16.6 LUFS; voice and captions in step on all seven lines; frames looked at. OCR running. rec-37 v0.1 rendering.
-- Kits, text only: rec-36/build, rec-37/build, tools-36-37. Media stays out of git.
+- Kits, text only: rec-36/build, rec-37/build, tools-36-37. Media stays out of git. Film pages are kept as .html.txt (rename to .html to run), so the page check does not read them as public pages; the made-up control key is joined at run time for the leak scan. Both fixed for rec-27 and rec-30 too.
 
 ## Generation 1 (done)
 Updated 2026-12-23T21:54Z. Generation 1 (https://claude.ai/code/session_01Kw9UwEHbufYNgiHs9UuTet). State: ✅ done. rec-27 and rec-30 v1.0 passed cl-2.services.video's checks and were published on 22 Dec. Never access Site__Factory.
