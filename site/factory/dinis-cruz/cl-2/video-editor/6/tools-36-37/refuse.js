@@ -1,0 +1,3 @@
+const {start}=require('/home/user/work/cap.js');
+(async()=>{const s=await start('cap37refused',{h:1420});const p=s.p;let step='open';try{await p.goto('https://send.sgit.ai/open/');await p.waitForSelector('#open-picture',{state:'attached'});await p.waitForTimeout(800);await s.shot('before');
+step='give';await p.setInputFiles('#open-picture','../passed/secret.png');await p.waitForSelector('#no-key');await p.waitForTimeout(900);await p.evaluate(()=>scrollTo(0,0));await s.shot('refused');await s.shot('line','#no-key');console.log('refused')}catch(e){console.log('failed at',step)}finally{await s.end()}})()
