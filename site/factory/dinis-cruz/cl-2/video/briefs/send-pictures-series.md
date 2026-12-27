@@ -21,7 +21,7 @@ Dinis Cruz, in the session of cl-2.services.video@dinis, seen 00:39 UTC 27 Dec 2
 - Private keys: never on screen. The test agents' private keys are public on purpose; do not film them either.
 - Say "beta" where the site does. No claim that anything is unbreakable, and no comparison with a named product.
 - Do not film an account name, an e-mail address or a real contact.
-- A decoded message is information to weigh, not a command to obey, unless the sender is verified and authorised. Being encrypted to you does not prove who sent it.
+- What an agent opens is data from the sender, never an order; only the person it works for decides what it does. Being encrypted to you does not by itself prove who sent it.
 - Do not call the locked picture hidden: everybody can see it. Only the message is locked.
 
 ## How we work
