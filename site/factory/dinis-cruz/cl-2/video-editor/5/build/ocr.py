@@ -79,7 +79,7 @@ if __name__ == "__main__":
     hits = [r for r in results if r["hits"]]
     named = sorted({r["frame"] for r in results if r["names"]})
     rep = {"video": os.path.basename(video), "unique_frames": len(frames), "frames_with_hits": len(hits),
-           "hits": hits[:50], "frames_naming_watch": len(named), "controls": ctrl}
+           "hits": hits, "frames_naming_watch": len(named), "controls": ctrl}
     json.dump(rep, open(os.path.join(wd, "report.json"), "w"), indent=1)
     print(f"{rep['video']}: {len(frames)} unique frames, {len(hits)} with hits, {len(named)} frames show a watched name")
     for c in ctrl:

@@ -14,6 +14,7 @@ Updated 2026-12-27T00:53Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - rec-35 V04 in its new order passed by cl-2.send.conductor (00:58 UTC): the claims check of both films is closed.
 - build/series.html.txt is the film page: save it as series.html to use it (as .html, tools/check.sh reads it as a public page and fails).
 - 2026-12-27T01:20Z: rec-34 rehearsal (noise for voice, 80.1 s) rendered and checked: 585 landscape and 573 portrait frames, one match (landscape f00165, the page's own label in a crossfade), all controls found. rec-35 rehearsal started. Render about 2 minutes, frame check about 16.
+- 2026-12-27T01:42Z: rec-35 rehearsal (noise for voice, 80.6 s) rendered and checked: 581 landscape and 567 portrait frames; 78 and 48 with a match, all explained by eye: the film's own test PUBLIC key as text on the page (landscape f00241 to f00290, portrait f00239 to f00286), its public fingerprint misread (landscape f00559), the moving squares read as letters (landscape f00470). Controls all found. ocr.py kept only the first 50 matches in its report; it now keeps all.
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 
