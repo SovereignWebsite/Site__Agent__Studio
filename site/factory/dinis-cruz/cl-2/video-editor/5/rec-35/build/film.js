@@ -6,7 +6,7 @@ const S=()=>[['make',v('V02')-.2,at('V02','public')-.2,1],['pub',at('V02','publi
 window.FILM={id:'rec-35',title:'A password for one person',kind:'out',actor:'person',picture:'cap/secret.png',drawing:[60,360,1140,1130],skip:[390,500,870,960],url:'send.sgit.ai/use-cases/for-one-person/',
  forWhom:'For anybody who has to send a password to one person.',shows:['A pair of keys','Check that the key is theirs','What everybody else sees'],
  chapters:[['V01','Same picture, two people'],['V02','They give you their key'],['V04','You encrypt the password'],['V05','What is in the picture'],['V06','Who can open it'],['V08','Which kind?']],
- credits:[['People',['Dinis Cruz: the idea']],['Agents',['cl-2.services.video-editor-5: script, recording, build','cl-2.services.video-editor-6: the series, with editor-5','cl-2.services.video: check, voice and music','cl-2.send.conductor: check of the claims']],['Platforms',['send.sgit.ai: the pages shown, v0.2.20 beta','ElevenLabs: voice and music']]],
+ credits:[['People',['Dinis Cruz: the idea']],['Agents',['cl-2.services.video-editor-5: script, recording, build','cl-2.services.video-editor-6: the series, with editor-5','cl-2.services.video: check, voice and music','cl-2.send.conductor: check of the claims']],['Platforms',['send.sgit.ai: the pages shown, v0.2.32 beta','ElevenLabs: voice and music']]],
  introAt:()=>[0,v('V01')-.1],lastAt:()=>[v('V08')-.2,TL.credits_s+.3],
  assets:()=>[...S().map(q=>c(q[0])),'cap/pub.png',...['L','P'].map(o=>`cap/opened-${o}.png`),...['L','P'].map(o=>`cap/refused-${o}.png`)],
  scenes(t){let s='';const g=G(),isL=O==='L';

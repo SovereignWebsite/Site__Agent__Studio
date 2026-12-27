@@ -19,9 +19,9 @@ V07 Make one at send dot sgit dot ai. Send is a beta, and it is free.
 | start | SGit Send logo and the title, over the rocket card | drawn |
 | V01 | The rocket card on the left; on the right it is dropped and opens. Then close on the message | 9.7 to 12.6 s |
 | V02 | The form: what it is for, the large words, the message; then the card, close | 5.8 to 8 s |
-| V03 | The balloon is made, dropped and opened | 14 to 22 s, faster |
-| V04 | The card alone, large, through the drawings; the drawing buttons beside it | 56.5 to 58.5 and 62.5 to 67 s, faster |
-| V05 | "Copy the picture", then "Paste picture", then the drawing opens. The message under it is cropped out | 69 to 70 and 71.5 to 74.5 s |
+| V03 | The balloon is made, dropped and opened | 14.1 to 15 and 20.7 to 22.5 s |
+| V04 | The card alone, large, through the drawings; the drawing buttons beside it | seven short pieces, 56.3 to 66.8 s |
+| V05 | "Copy the picture", then "Paste picture", then the drawing opens. The message under it is cropped out | 69 to 70.3 and 72.7 to 74.8 s |
 | V06 | The rocket card again, the line "Whoever has this can read it." underlined | 9 s, held |
 | V07 | SGit Send logo, send.sgit.ai/tools/cards/, "beta, free" | drawn |
 

@@ -7,7 +7,7 @@ const S=()=>[ // [capture, start, end, highlight?]
 window.FILM={id:'rec-34',title:'A card for a friend',kind:'in',actor:'person',picture:'cap/card.png',drawing:[230,270,970,930],url:'send.sgit.ai/tools/cards/',
  forWhom:'For anybody who wants to send a greeting with a message inside.',shows:['Make a card, and save it','What the coloured squares hold','Who can read it: whoever has it'],
  chapters:[['V01','Who can read it'],['V03','Make the card'],['V05','What is in the picture'],['V06','Your friend opens it'],['V08','Which kind?']],
- credits:[['People',['Dinis Cruz: the idea']],['Agents',['cl-2.services.video-editor-5: script, recording, build','cl-2.services.video-editor-6: the series, with editor-5','cl-2.services.video: check, voice and music','cl-2.send.conductor: check of the claims']],['Platforms',['send.sgit.ai: the pages shown, v0.2.20 beta','ElevenLabs: voice and music']]],
+ credits:[['People',['Dinis Cruz: the idea']],['Agents',['cl-2.services.video-editor-5: script, recording, build','cl-2.services.video-editor-6: the series, with editor-5','cl-2.services.video: check, voice and music','cl-2.send.conductor: check of the claims']],['Platforms',['send.sgit.ai: the pages shown, v0.2.32 beta','ElevenLabs: voice and music']]],
  introAt:()=>[0,v('V01')-.1],lastAt:()=>[v('V08')-.2,TL.credits_s+.3],
  assets:()=>[...new Set(S().map(q=>c(q[0])))],
  scenes(t){let s='';const g=G(),h=g.h-(O==='L'?0:40),w=h*.8,x=g.x+(g.w-w)/2,y=g.y+(g.h-h)/2;

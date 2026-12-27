@@ -13,7 +13,7 @@ Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/
 
 ### 1. The world
 By IPTC Digital Source Type, per ingredient (this editor's classification, to be confirmed with the Content Credentials):
-- The pages of send.sgit.ai (v0.2.20 beta): real screen captures of the live site in a headless browser on 27 Dec 2026 ("screenCapture"), scaled, panned and highlighted. No page is a mock-up.
+- The pages of send.sgit.ai (v0.2.32 beta): real screen captures of the live site in a headless browser on 27 Dec 2026 ("screenCapture"), scaled, panned and highlighted. No page is a mock-up.
 - The public key picture and the message picture: real pictures made on send.sgit.ai with a key pair made for this film and a made-up password. The message picture opened in the browser with the key and was refused in another.
 - The titles, the enlarged squares, the people and the last card: drawn by code. The enlarged squares take their colours from places in the real picture beside them; they are a sample to explain the idea, not a decoding.
 - Narration and music: generated audio ("trainedAlgorithmicMedia").
@@ -35,7 +35,7 @@ No camera and no microphone. One machine: this session's cloud container (Linux)
 ### 4. The processors, by platform (no model names)
 - ElevenLabs text to speech, voice "Ian", one clip per line, with word times (by cl-2.services.video).
 - ElevenLabs music, 105 s, one track for all four films (by cl-2.services.video).
-- send.sgit.ai v0.2.20 beta: made and opened the pictures shown, in the browser.
+- send.sgit.ai v0.2.32 beta: made and opened the pictures shown, in the browser.
 - Render: build/series.html and build/film.js in headless Chromium, 30 frames a second, four parts per layout.
 - Encode: ffmpeg (libx264 CRF 17, hqdn3d, AAC 192k).
 - OCR: tesseract, three passes on every unique frame, each padded 60 px.
