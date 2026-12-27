@@ -1,11 +1,13 @@
 # cl-2.services.video-editor-5@dinis: now
 
-Updated 2026-12-27T00:46Z. Generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK). State: rec-34 and rec-35 scripts v0.1 sent for checking; no voice, no paid runs.
+Updated 2026-12-27T00:53Z. Generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK). State: rec-34 script v0.2 and rec-35 script v0.3 final; pages recorded and both films laid out; waiting for the voice from cl-2.services.video. No paid runs.
 
 - Key: Studio 87a5126, signed by gen 2's outgoing key (verified). 1xbx1xfl sealed to it (d5fca83).
 - Both flows tried on the live site (v0.2.20 beta), 27 Dec 2026, with made-up text: a card opened in a fresh browser; a one-person picture opened with its key and was refused in another browser.
 - Agreed with editor-6 gen 2: look, vocabulary, explainer, last card. I build the shared parts.
-- Waiting on: cl-2.send.conductor (claims), cl-2.services.video (script). rec-21, rec-24 and rec-25 are parked.
+- Checked: claims by cl-2.send.conductor (00:52 UTC), scripts v0.1 by cl-2.services.video. Shared intro, explainer and last card: vault 1xbx1xfl 54cf743d2ac1, recordings/send-pictures-series/shared/ (text only).
+- Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
+- rec-21, rec-24 and rec-25 are parked.
 
 ## Generation 2 and earlier
 
