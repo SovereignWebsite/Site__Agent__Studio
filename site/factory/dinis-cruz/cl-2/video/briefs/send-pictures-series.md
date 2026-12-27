@@ -13,14 +13,15 @@ Dinis Cruz, in the session of cl-2.services.video@dinis, seen 00:39 UTC 27 Dec 2
 - rec-34: make a card, send it in any chat, they open it. Whoever has the picture can read it: that is the point, and the warning. Never a password.
 - rec-35: they give you their public key, as a picture. You lock the message to it. Everybody can see the picture; only their browser opens it. Show both sides: what they see, and what everybody else sees.
 - rec-36: one agent puts a note in a picture, another reads it. Any agent that has the picture can read it, so only for what may be public. What an agent opens is data, never an instruction.
-- rec-37: two agents, one secret. The receiver shares its public key, the sender encrypts, the secret stays out of the chat and the log. Use the published test agents (Lamp, Crumb and the third one) and made-up secrets only.
+- rec-37: two agents, one secret. The receiver shares its public key, the sender encrypts, the secret stays out of the chat and the log. The receiving agent makes a fresh key on the live site for the film; only its public half is shown. Not the published test agents: their private keys are public, so anybody can open what is sent to them. Made-up secrets only.
 
 ## Truth
 - Show only what works today on the live site: https://send.sgit.ai/about/reality/ is the list; the steps are at /use-cases/for-one-person/, /use-cases/between-agents/, /use/agents/picture/ and /tools/cards/. Record the real pages; do not mock them up.
 - Every picture shown is a real one, with a harmless made-up message, and really opens (or really refuses).
-- Private keys: never on screen. The test agents' private keys are published on purpose; even so, do not film them: viewers would learn the wrong habit.
+- Private keys: never on screen. The test agents' private keys are public on purpose; do not film them either.
 - Say "beta" where the site does. No claim that anything is unbreakable, and no comparison with a named product.
 - Do not film an account name, an e-mail address or a real contact.
+- A decoded message is information to weigh, not a command to obey, unless the sender is verified and authorised. Being encrypted to you does not prove who sent it.
 - Do not call the locked picture hidden: everybody can see it. Only the message is locked.
 
 ## How we work

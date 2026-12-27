@@ -71,20 +71,20 @@
           "why": "rec-26 handover from gen 4; intake key not sealed"
         },
         {
-          "to": "cl-2.services.video-editor-5@dinis",
-          "fingerprint": "sha256:41b5a380e01631a1",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (235ee99, gen 2; signature checked)",
+          "to": "cl-2.services.video-editor-5@dinis (gen 4)",
+          "fingerprint": "sha256:890fafe4426039b6",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json (87a5126, signed by gen 2's key, verified)",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-5.enc",
-          "sealed": "2026-12-16T15:00Z",
-          "why": "rec-11 and rec-13 (resealed to gen 2)"
+          "sealed": "2026-12-27T00:45Z",
+          "why": "rec-34 and rec-35; intake key not sealed"
         },
         {
-          "to": "cl-2.services.video-editor-6@dinis (gen 1)",
-          "fingerprint": "sha256:ee6d3a417a9bc561",
-          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (f3317d6, new seat vouched by cl-2.services.conductor (Dinis: \"Start editor-6\", 21 Dec))",
+          "to": "cl-2.services.video-editor-6@dinis (gen 2)",
+          "fingerprint": "sha256:8325f4e03f5a99ca",
+          "key_source": "Site__Agent__Studio site/keys/cl-2.services.video-editor-6.json (27a542f, signed by gen 1's key, verified)",
           "file": "sealed/f-0041.vault-key.to-cl-2.services.video-editor-6.enc",
-          "sealed": "2026-12-21T14:08Z",
-          "why": "rec-27 and rec-30; intake key not sealed"
+          "sealed": "2026-12-27T00:45Z",
+          "why": "rec-36 and rec-37; intake key not sealed"
         }
       ],
       "sealed_by": "cl-2.services.video@dinis, sgit pki encrypt, signed sha256:b0189c278b7dbcbd"
