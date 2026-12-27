@@ -11,7 +11,7 @@ window.FILM={id:'rec-34',title:'A card for a friend',kind:'in',actor:'person',pi
  introAt:()=>[0,v('V01')-.1],lastAt:()=>[v('V08')-.2,TL.credits_s+.3],
  assets:()=>[...new Set(S().map(q=>c(q[0])))],
  scenes(t){let s='';const g=G(),h=g.h-(O==='L'?0:40),w=h*.8,x=g.x+(g.w-w)/2,y=g.y+(g.h-h)/2;
-  const o1=fade(t,v('V01')-.3,v('V03')-.1);if(o1>0){img('cap/card.png',x,y,w,h,o1);const p=fade(t,at('V02','whoever')-.1,v('V03')-.1);s+=`<rect x="${x+w*.045}" y="${y+h*.122}" width="${w*.5}" height="${h*.036}" rx="10" fill="none" stroke="${C.mag}" stroke-width="6" opacity="${p}"/>`}
+  const o1=fade(t,v('V01')-.3,v('V03')-.1);if(o1>0){img('cap/card.png',x,y,w,h,o1);const p=fade(t,at('V02','whoever')-.1,v('V03')-.1);s+=`<path d="M${x+w*.063} ${y+h*.158}h${w*.425*P(t,at('V02','whoever')-.1,.9)}" stroke="${C.mag}" stroke-width="7" stroke-linecap="round" opacity="${p}"/>`}
   s+=explainer(t,v('V05')-.2,v('V06')-.1,at('V05','key'));
   const a=v('V06')-.1,b=at('V06','give')-.3,o2=fade(t,a,b);if(o2>0){const m=P(t,a+.3,1),pw=O==='L'?300:380,x0=g.x+g.w*.2,x1=g.x+g.w*.8,yy=g.y+g.h*.5;s+=`<g opacity="${o2}">`+who(x0,yy+pw*.95,1.3,C.ink2)+who(x1,yy+pw*.95,1.3,C.org)+T(x0,yy+pw*.95+100,'you',{size:34,anchor:'middle'})+T(x1,yy+pw*.95+100,'your friend',{size:34,anchor:'middle'})+'</g>';img('cap/card.png',x0+(x1-x0)*m-pw/2,yy-pw*.75,pw,pw*1.25,o2)}
   const A=S();for(let i=0;i<A.length;i++){const [n,p,q,k]=A[i];s+=page(t,p-.12,q+.12,c(n),{f:.24,cut:!!A[i+1]&&A[i+1][1]===q,hl:k?RECTS[`${n}-${O}`]:null})}return s}}})();
