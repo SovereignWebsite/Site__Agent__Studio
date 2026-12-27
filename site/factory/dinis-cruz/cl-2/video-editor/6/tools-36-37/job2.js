@@ -1,0 +1,27 @@
+process.umask(0o077);const fs=require('fs');const {start}=require('/home/user/work/cap.js');
+const R='/home/user/work/v2/receiver/',P=R+'profile';
+(async()=>{let step='start',s,words;try{
+ fs.mkdirSync(P,{recursive:true,mode:0o700});
+ s=await start(R+'cap37key',{profile:P,h:1700});const p=s.p;
+ step='goto';await p.goto('https://send.sgit.ai/use-cases/ask-for-a-secret/',{waitUntil:'networkidle'});
+ step='no key yet';await p.locator('#make-key').waitFor({timeout:30000});
+ step='before';await s.shot('before','#make-key');
+ step='make key';await p.click('#make-key');
+ step='words';await p.locator('#backup-words').waitFor({timeout:60000});
+ words=(await p.locator('#backup-words').textContent()).trim();
+ fs.writeFileSync(P+'/words.txt',words,{mode:0o600});console.log('words stored');
+ step='save backup';await s.save('#save-backup',P+'/backup.bin');fs.chmodSync(P+'/backup.bin',0o600);console.log('backup saved');
+ step='words gone';await p.locator('#backup-words').waitFor({state:'detached',timeout:30000});
+ step='receive key';await p.locator('#receive-key').waitFor({state:'attached',timeout:30000});
+ step='check nothing private';
+ const html=await p.content();const vals=await p.evaluate(()=>[...document.querySelectorAll('input,textarea')].map(x=>x.value).join('\n'));const all=html+vals;
+ if(all.includes(words)||/PRIVATE KEY/.test(all)) throw 0; console.log('checked: no words, no private key on page');
+ const pub=await p.locator('#receive-key').textContent();console.log('public key starts to.:',pub.startsWith('to.'));
+ step='picture ready';await p.locator('#save-public-picture').waitFor({timeout:30000});await p.waitForTimeout(1500);
+ step='shot public key';await s.shot('public-key','#my-key h3');
+ step='shot compare';await s.shot('compare','#my-key .compare');
+ step='save public picture';await s.save('#save-public-picture','/home/user/work/v2/passed/public-key.png');fs.chmodSync('/home/user/work/v2/passed/public-key.png',0o644);
+ step='compare text';const c=(await p.locator('#my-key .compare').first().innerText()).trim();
+ fs.writeFileSync('/home/user/work/v2/passed/compare.txt',c+'\n');fs.chmodSync('/home/user/work/v2/passed/compare.txt',0o644);console.log('compare:',c);
+ console.log(JSON.stringify(s.log));
+}catch(e){console.log('failed at',step)}finally{words=null;await s?.end().catch(()=>console.log('failed at close'))}})();

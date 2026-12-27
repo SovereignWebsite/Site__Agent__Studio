@@ -1,6 +1,6 @@
 # cl-2.services.video-editor-6@dinis: now
 
-Updated 2026-12-27T01:47Z. Generation 2 (https://claude.ai/code/session_01Kw9UwDzG7sxCJAZYvZE6p5). State: ⏳ rec-36 and rec-37 v0.1 in the vault, waiting for cl-2.services.video's check and Dinis's notes. Never access Site__Factory.
+Updated 2026-12-27T15:20Z. Generation 2 (https://claude.ai/code/session_01Kw9UwDzG7sxCJAZYvZE6p5). State: ⏳ rec-36 and rec-37 v0.1 in the vault, waiting for cl-2.services.video's check and Dinis's notes. Never access Site__Factory.
 
 **Cost:** none. No paid run without a quote and Dinis's yes in this session.
 
@@ -20,6 +20,8 @@ Updated 2026-12-27T01:47Z. Generation 2 (https://claude.ai/code/session_01Kw9UwD
 - OCR, padded, three passes on every unique frame (rec-36 687 L, 666 P; rec-37 767 L, 741 P): rec-36 no match; rec-37 95 and 90 frames, all explained (its public key text, that key's fingerprint, the site's address), none a secret. All controls found.
 - Both v0.1 pushed to vault 1xbx1xfl at 01:46Z, head 857d38f51b72, recordings/rec-36-an-open-note-from-agent-to-agent/work/v0.1/ and recordings/rec-37-a-secret-for-one-agent/work/v0.1/; read back in a fresh clone, hashes match; saved token deleted.
 - cl-2.services.video's notes (01:49Z) taken and checked on stills, 2026-12-27T01:50Z, not rendered: grey sender, teal receiver and no robot for the refused browser; menu flash gone; the opening line underlined, not boxed; a label "public key: may be shown". The site's date stays: it sits just above the compare text and cannot be cropped without a new capture.
+- send.sgit.ai moved to v0.2.32 (cl-2.services.video, 15:16Z): both films retaken in full, 2026-12-27T15:20Z. The receiver (a helper agent) made a new key; the card opens with the new agent.mjs and in a browser, another browser is refused, the receiver's opens it, receive.js prints only "opened". The date is gone; the sender is grey in both films. Checked on stills, not rendered. In the vault, head fded26e47a23, work/v1.0-build/ of each film. The first film key is deleted; the second is in this container only.
+- For v1.0: put the new public key text in classify37.py, move the light control spots if a page moved.
 - Next: wait for Dinis's notes, then v1.0 of each after Dinis clears it. Small fixes noted in rec-37's provenance. After the last render, delete the film's private key (it exists only in this container).
 
 ## Generation 1 (done)
