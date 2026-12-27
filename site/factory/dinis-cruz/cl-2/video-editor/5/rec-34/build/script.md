@@ -5,4 +5,4 @@ V04 Pick a drawing and its colours, and save the picture. It is made in your bro
 V05 How does it work? The coloured squares hold the message, encrypted, and the key that opens it. That is why anyone with the picture can open it.
 V06 Send it to your friend. They save the picture, give it to the open page, and read it. No account needed.
 V07 And so can anyone else who gets the picture, and the chat that carries it.
-V08 So, for a greeting, the key can go in the picture. For a password, encrypt it for one person instead. Send is a beta, and it is free.
+V08 So, for a greeting, the key can go in the picture. For a password, encrypt it for one person instead. Making a card is free. Send is a beta.

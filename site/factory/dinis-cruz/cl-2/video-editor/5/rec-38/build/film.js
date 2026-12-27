@@ -9,7 +9,7 @@ const CARD=[460,237,320,393],CARD2=[460,119,320,393],isL=()=>O==='L';
 const LP=()=>isL()?[40,140,605,743]:[300,200,480,589.5],RP=()=>isL()?[675,140,605,743]:[40,815,1000,585],BIG=()=>isL()?[40,80,730,896.6]:[190,200,700,859.7];
 const R=(L,P)=>isL()?L:P;
 let CL=null,KEY='';
-function clips(){if(CL&&KEY===O)return CL;KEY=O;const x=(l,w,n)=>at(l,w,n),v1=v('V01'),drop=x('V01','drop'),op=x('V01','opens'),may=x('V01','may'),v2=v('V02')-.15,v3=v('V03')-.15,v4=v('V04')-.15,v5=v('V05')-.15,v6=v('V06')-.15,v7=v('V07')-.15;
+function clips(){if(CL&&KEY===O)return CL;KEY=O;const x=(l,w,n)=>at(l,w,n),v1=v('V01'),drop=x('V01','drops'),op=x('V01','opens'),may=x('V01','may'),v2=v('V02')-.15,v3=v('V03')-.15,v4=v('V04')-.15,v5=v('V05')-.15,v6=v('V06')-.15,v7=v('V07')-.15;
  const msg=x('V02','write'),dr=x('V02','the',1),paste=x('V05','paste'),oth=x('V03','same');
  const open0=R([0,246,446,548],[0,440,446,261]),openA=R([0,46,446,548],[0,335,446,261]),close=R([6,335,286,351.3],[0,350,400,234]);
  return CL=[
@@ -44,9 +44,9 @@ window.FILM={id:'rec-38',title:'Cards in action',kind:'in',actor:'person',pictur
  scenes(t){let s='';for(const c of cur(t))draw(c,t);const C0=clips(),v3=v('V03')-.15,x=at;
   const lab=(a,b,l,r)=>{const o=fade(t,a,b,.25);if(o<=0)return'';const q={size:26,wt:700,op:o,fill:C.ink2};return isL()?T(LP()[0]+4,115,l,q)+T(RP()[0]+RP()[2]-4,115,r,{...q,anchor:'end'}):T(50,240,l,{...q,maxw:190})+T(50,770,r,{...q,maxw:190})};
   s+=lab(v('V01')-.4,v('V02')-.15,'You make it','Your friend opens it')+lab(v3,v('V04')-.15,'You make it','Your friend opens it');
-  s+=arrow(P(t,x('V01','drop'),.9),fade(t,x('V01','drop'),x('V01','opens')+.2,.2))+arrow(P(t,x('V03','same')+.1,.7),fade(t,x('V03','same')+.1,x('V03','drawing')+.3,.2));
+  s+=arrow(P(t,x('V01','drops'),.9),fade(t,x('V01','drops'),x('V01','opens')+.2,.2))+arrow(P(t,x('V03','same')+.1,.7),fade(t,x('V03','same')+.1,x('V03','drawing')+.3,.2));
   const f1=C0[4],f2=C0[5];s+=box(f1,[80,322,332,140],fade(t,x('V02','choose'),f1[2],.2))+box(f2,[81,562,331,133],fade(t,f2[1]+.1,x('V02','the')-.1,.2));
   const k=C0.at(-1),p6=P(t,x('V06','whoever'),.8);if(t>=k[1]&&t<k[2]){const cr=lerp(k[5],k[6],P(t,k[1],1.1)),z=k[7][2]/cr[2];s+=`<path d="M${k[7][0]+(491-cr[0])*z} ${k[7][1]+(309-cr[1])*z}h${116*z*p6}" stroke="${C.mag}" stroke-width="7" stroke-linecap="round" opacity="${p6>0?1:0}"/>`}
   s+=plate(t,-1,v('V01')-.35,(L,cy)=>logo(W/2,L?330:760,L?760:800)+T(W/2,L?610:1060,'Cards in action',{size:L?96:104,wt:700,fam:'Bitstream Charter',anchor:'middle'})+T(W/2,L?690:1150,'A picture with a message inside',{size:L?38:42,fill:C.ink2,anchor:'middle'}));
-  s+=plate(t,v('V07')-.15,TL.credits_s+.3,(L,cy)=>logo(W/2,L?250:640,L?620:760)+T(W/2,L?510:960,'Make one at',{size:L?44:50,fill:C.ink2,anchor:'middle'})+T(W/2,L?600:1050,'send.sgit.ai/tools/cards/',{size:L?72:64,wt:700,anchor:'middle',fill:C.org})+T(W/2,L?700:1150,'beta · free · no account',{size:L?36:40,anchor:'middle'})+T(W/2,L?810:1300,'Whoever has the card can read it. Never a password.',{size:L?32:36,fill:C.ink2,anchor:'middle'}));
+  s+=plate(t,v('V07')-.15,TL.credits_s+.3,(L,cy)=>logo(W/2,L?250:640,L?620:760)+T(W/2,L?510:960,'Make one at',{size:L?44:50,fill:C.ink2,anchor:'middle'})+T(W/2,L?600:1050,'send.sgit.ai/tools/cards/',{size:L?72:64,wt:700,anchor:'middle',fill:C.org})+T(W/2,L?700:1150,'Making a card is free · no account · Send is a beta',{size:L?36:40,anchor:'middle'})+T(W/2,L?810:1300,'Whoever has the card can read it. Never a password.',{size:L?32:36,fill:C.ink2,anchor:'middle'}));
   return s}}})();

@@ -2,7 +2,7 @@
 
 Status: {V} draft (stamp "rec-35 {V} · 27 Dec 2026 · draft" on every frame). Not public until Dinis Cruz clears it. The signed manifest, PROV graph and Content Credentials are made by cl-2.services.video after its check of v1.0.
 
-Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK) for cl-2.services.video@dinis. Series: Messages in pictures, rec-34 to rec-37. Brief: Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video/briefs/send-pictures-series.md. Script: script-v0.3.md there, video-editor/5/rec-35/.
+Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK) for cl-2.services.video@dinis. Series: Messages in pictures, rec-34 to rec-37. Brief: Site__Agent__Studio dev, site/factory/dinis-cruz/cl-2/video/briefs/send-pictures-series.md. Script: script-v0.4.md there, video-editor/5/rec-35/.
 
 ## Basis
 - Dinis Cruz, in cl-2.services.video's session, 27 Dec 2026 00:39:22 UTC (event 25e416f9-ffa3-8581-bf3a-17b1d380303a), as the assignment quotes it: "create multiple videos explaining this, how it works and how it can be used for sending messages (via images) between persons and between agents / Show both the case when the decryption key is in the image , and when we use PKi".

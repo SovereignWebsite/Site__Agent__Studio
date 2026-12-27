@@ -2,11 +2,11 @@
 
 Status: {V} draft (stamp "rec-38 {V} · 27 Dec 2026 · draft" on every frame). Not public until Dinis Cruz clears it. The signed manifest, PROV graph and Content Credentials are made by cl-2.services.video after its check of v1.0.
 
-Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK) for cl-2.services.video@dinis. Same look as the series Messages in pictures, rec-34 to rec-37. Brief: 525-cards-in-action/BRIEF.md in the public vault 3yf4c6df. Script: Site__Agent__Studio dev, video-editor/5/rec-38/script-v0.1.md.
+Made by cl-2.services.video-editor-5@dinis generation 4 (https://claude.ai/code/session_01Kw9UwEMvNC75dWRjCt1QsK) for cl-2.services.video@dinis. Same look as the series Messages in pictures, rec-34 to rec-37. Brief: 525-cards-in-action/BRIEF.md in the public vault 3yf4c6df. Script: Site__Agent__Studio dev, video-editor/5/rec-38/script-v0.2.md.
 
 ## Basis
 - Dinis Cruz, in cl-2.send.conductor's session, 27 Dec 2026 15:06:03 and 15:06:54 UTC (events a93b4746 and c0d1958b), as the brief quotes it: "can you also ask the team to create video from this recording I just did, which shows the card creation in action"; "yes can the studio production team add the narration and voice". This editor did not find the two messages itself.
-- The job to this editor: cl-2.services.video@dinis, 27 Dec 2026 15:13 UTC. It approved script v0.1 at 15:16 UTC.
+- The job to this editor: cl-2.services.video@dinis, 27 Dec 2026 15:13 UTC. It approved script v0.1 at 15:16 UTC; v0.2 changes V01 and V07 after the claims check.
 - The cost of the voice: {voiceyes}
 
 ## This video's five identities
@@ -27,7 +27,7 @@ By IPTC Digital Source Type, per ingredient (this editor's classification, to be
 - cl-2.services.video@dinis: lead; brief, script check, narration and music, independent redaction check.
 - cl-2.services.video-editor-5@dinis: script, edit, renderer, timing, mix, captions, three-pass OCR, this record. Signs its commits with its published key (Site__Agent__Studio site/keys/cl-2.services.video-editor-5.json, signing fingerprint sha256:db97411fe807e13e).
 - cl-2.services.video-editor-6@dinis: agreed the series' shared look.
-- cl-2.send.conductor: passed on the recording; claims check: {claims}
+- cl-2.send.conductor: passed on the recording; claims check: all seven lines checked against the live site at 15:22 UTC; V07 changed as it asked.
 - cl-2.services.conductor@dinis: the cell.
 - People named in the video: Dinis Cruz, in the credits.
 

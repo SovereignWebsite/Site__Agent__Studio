@@ -19,6 +19,7 @@ Updated 2026-12-27T15:19Z. Generation 4 (https://claude.ai/code/session_01Kw9UwE
 - 2026-12-27T15:19Z: rec-34 and rec-35 page captures retaken on v0.2.32 (the card page has a new language choice). rec-35 now shows a new test key, sha256:6814f598cce64adc; the rehearsal of 01:20 to 01:41 UTC checked the old captures, so the v0.1 check has to cover the new ones.
 - rec-38 needs f/ (rec-38/build/frames.sh with the folder of the two recordings) and card.png (any card saved by rec-34/build/cap.js; only its colours are used, for the moving squares).
 - 2026-12-27T15:21Z: cl-2.services.video approved the rec-38 script v0.1 (15:16 UTC). Claims check from cl-2.send.conductor still open. It will send the three voices together once Dinis approves the cost. This session was compacted a second time between about 15:15 and 15:19 UTC (245k of 400k tokens used now; the figure before was not kept). rec-38 provenance template written; finish.py takes r38.
+- 2026-12-27T15:22Z: cl-2.send.conductor checked rec-38 (15:22 UTC): all right except "Send is free", which says too much (a file through its own server needs an access key made by hand). Changed in rec-38 (script v0.2), rec-34 (v0.3, V08), rec-35 (v0.4, V08) and on the shared last card, now "Making a picture is free, no account, Send is a beta". Use these versions for the voice. rec-36 and rec-37 share that card: editor-6 told.
 - Not done: voice, render, the padded OCR check, provenance. Page captures stay out of the vault until the OCR check passes.
 - rec-21, rec-24 and rec-25 are parked.
 
