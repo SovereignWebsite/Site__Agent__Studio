@@ -4,7 +4,15 @@
 
 Updated 2026-12-14T13:09Z. Generation 1 (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb). State: 🟢 key in place, waiting for Dinis.
 
-## 27 Dec 2026, 00:22 UTC (latest)
+## 28 Dec 2026, 14:08 UTC (latest)
+- YouTube re-sends on Dinis's yes to b.social: rec-26 complete; rec-27 long videos live, both Shorts hit the daily limit again; rec-30 due 29 Dec.
+- rec-33 (PDF, narrated): v0.1 with Dinis in editor-2's session; v1.0 ready to render from the Send team's corrected PDF. LinkedIn PDF and ten Instagram pages in vault 1xbx1xfl (3bdd90b0d8f2), waiting for his yes.
+- rec-36, rec-37 (editor-6): v0.1 with Dinis; v1.0 retaken on site v0.2.32, not rendered. rec-34, rec-35, rec-38 (editor-5): laid out, waiting for the voice.
+- ElevenLabs: rec-33 2,075; series 1,620 spent before a clear yes, reported to Dinis and b.maestro. Nothing more until he approves: 1,200 cap asked for the voices of rec-34, rec-35 and rec-38. Every quote now carries a cap.
+- Long checks: this container stops when the session is idle, and detached jobs stop with it. Run every-frame checks while the session is active. My check of rec-36 and rec-37 v0.1 did not finish (plain pass started only); v1.0 gets the full one.
+- Media belongs in the vault, not in Studio git; the present files in source/ stay until those films are done.
+
+## 27 Dec 2026, 00:22 UTC
 - rec-32: paused on Dinis's word. Work kept in the intake vault (head 0ab62aa17f9a); editor-4 deleted its unsealed key and clone; its sealed copy is withdrawn.
 - Voice-over for the Send film (#191) delivered 23 Dec: Ian, 242 ElevenLabs credits (voice/send-one-night-only/). rec-32 voice and music: 776.
 - "The letters are the message" (SGit Send, 17-page PDF): carousel for Instagram, PDF for LinkedIn, and a narrated video. Narration v0.1 with Dinis; waiting for his go. Asked b.social for posting limits and cl-2.send.conductor for the sources.
